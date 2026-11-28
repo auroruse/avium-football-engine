@@ -821,3 +821,6 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 343	1936	2026-11-28T18:47:21.294Z	player	p1632	Cooper SAINT JOHN	LB/CB	79	24	9400000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
 343	1936	2026-11-28T18:47:21.294Z	cash		Cash					t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	15000000
 344	1936	2026-11-28T18:51:18.458Z	player	p5199	Yūta HIGUCHI	AM	74	22	4300000	t0205	Dynamo Mizuhara			auroruse	
+345	1936	2026-11-28T18:53:57.871Z	player	p3535	Michiya ŌKUBO	ST	71	27	2100000	t0216	Satsuno Nightingales	t0220	Kōshū Sentinels	auroruse	
+345	1936	2026-11-28T18:53:57.871Z	player	p2367	Cael PRICE	ST	76	28	6200000	t0220	Kōshū Sentinels	t0216	Satsuno Nightingales	auroruse	
+345	1936	2026-11-28T18:53:57.871Z	cash		Cash					t0216	Satsuno Nightingales	t0220	Kōshū Sentinels	auroruse	6000000
