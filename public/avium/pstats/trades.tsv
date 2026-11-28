@@ -816,3 +816,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 340	1936	2026-11-28T18:44:56.004Z	player	p3417	Sōma KIRISHIMA	ST/RW	79	31	7300000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
 340	1936	2026-11-28T18:44:56.004Z	cash		Cash					t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	20000000
 341	1936	2026-11-28T18:46:08.480Z	player	p5430	Kagetsuna YUGAMI	ST	74	22	4700000	t0207	Tsukumo Shinkeisei			auroruse	
+342	1936	2026-11-28T18:46:56.194Z	player	p1381	Warrik WIRANDARU	LB/CB	78	26	7500000	t0203	Spartak Kanagawa	t0222	Toyama Thunderbolts	auroruse	
+342	1936	2026-11-28T18:46:56.194Z	cash		Cash					t0222	Toyama Thunderbolts	t0203	Spartak Kanagawa	auroruse	10000000
