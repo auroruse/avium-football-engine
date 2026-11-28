@@ -29,7 +29,8 @@ const require_fs_shim = { readdirSync, existsSync };
 const __rec = (f) => JSON.parse(readFileSync(__root + "src/data/" + f, "utf8"));
 const playersRec = __rec("players.json"), managersRec = __rec("managers.json"),
       teamsRec = __rec("teams.json"), sheetsRec = __rec("sheets.json"), leaguesRec = __rec("leagues.json"), editorsRec = __rec("editors.json"),
-      atlasRec = __rec("atlas.json");
+      atlasRec = __rec("atlas.json"), loansRec = __rec("loans.json"), draftsRec = __rec("drafts.json"), booksRec = __rec("books.json"),
+      formRec = __rec("form.json");
 // The sheets in src/presets are written FROM the records, for the tools that still read sheets. One edited by hand
 // never reaches the app, and every tool reading it would quietly disagree with the app -- so no harness loads then.
 {

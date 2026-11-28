@@ -1963,6 +1963,9 @@ function seasonCupDraw(ko, rng) {
 }
 // A season keeps the title as a line of its own, with no zone of its own to draw it (groupStakeLines).
 const T_SEASON_STAKES = { pre: [], koFollows: false, useZones: false, advPerGroup: 0, title: true };
+// A long list draws a hundred rows and a Load More under them (the user, 28 November 2026: "Most people don't look past the
+// top 100 anyway, so maybe a load more button?").
+const LIST_STEP = 100;
 const T_SEASON_ZONE_COLORS = { cwc: "#5e9c6b", cws: "#4a7ab5", up: "#5e9c6b", playoff: "#4a7ab5", down: "#bf616a" };
 function bracketSeeds(n) {
   let s = [1]; while (s.length < n) { const m = s.length * 2 + 1; const e = []; for (const v of s) { e.push(v); e.push(m - v); } s = e; } return s;
@@ -13627,6 +13630,7 @@ export default function App() {
   const [uxRcSide, setUxRcSide] = useState(null);
   const [uxTrQ, setUxTrQ] = useState("");                         // Trades: the search, and the club picked in Clubs
   const [uxTrClub, setUxTrClub] = useState(null);
+  const [listLim, setListLim] = useState({});   // how far each long list has been opened: { [list]: { sig, n } }
   const [uxTrSort, setUxTrSort] = useState({ k: "date", asc: false });   // Trades: the table's order
   const [uxTrF, setUxTrF] = useState(TRL_F0);                             // Trades: league, nation, types, positions, age and fee ranges
   const [uxSwapTip, setUxSwapTip] = useState(null);                       // Trades: the swap deal hovered, { deal, x, y, top }
@@ -19258,6 +19262,12 @@ export default function App() {
   };
   // A long table draws only the rows in view, from an even one, below two spacers that are always there (the scroll's
   // height above, and an empty row), so every row keeps the stripe it would have in a whole table as the view moves.
+  // HOW MUCH OF A LONG LIST IS DRAWN: a hundred rows, a hundred more each press of Load More. `sig` is the sort and the
+  // filters it was opened under; a list sorted or filtered anew starts back at a hundred.
+  const listN = (key, sig) => (listLim[key]?.sig === sig ? listLim[key].n : LIST_STEP);
+  const listMore = (key, sig, shown, total, cols) => (total > shown ? (
+    <tr key="more" className="ux-more"><td colSpan={cols}><button type="button" className="ux-btnreset ux-btn"
+      onClick={(e) => { e.stopPropagation(); setListLim(m => ({ ...m, [key]: { sig, n: shown + LIST_STEP } })); }}>Load More</button></td></tr>) : null);
   const uxGapTop = (n, cols) => [<tr key="g0" className="ux-gap" style={{ height: n * UX_ROW_H }}><td colSpan={cols} /></tr>,
     <tr key="g1" className="ux-gap" aria-hidden="true"><td colSpan={cols} /></tr>];
   const uxNum = (v, c = "ux-n") => <td className={c + (v == null ? " ux-dim" : "")} style={mono}>{v ?? "–"}</td>;
@@ -19437,6 +19447,7 @@ export default function App() {
       if (na || nb) return na === nb ? b.m.ovr - a.m.ovr : na ? 1 : -1;
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb; return d ? d * dir : b.m.ovr - a.m.ovr || a.m.name.localeCompare(b.m.name); });
     const pick = rows.find(r => r.m.id === uxMgPick) || rows[0] || null;
+    const mgSig = [uxMgSort.k, uxMgSort.asc, rows.length, q, uxMgStyle, uxMgSeat, uxMgNat].join("|"), mgN = listN("mg", mgSig);
     const S = (key, label, cls, text, title) => uxSortTh(uxMgSort, setUxMgSort, key, label, cls, text, title);
     const seat = (t, cls) => (
       <td className={cls} title={t?.name}>
@@ -19466,7 +19477,7 @@ export default function App() {
               <thead><tr><th>#</th>{S("name", "Manager", null, true)}{S("age", "Age", "ux-c")}{S("nat", "Nat", null, true, "Nationality")}{S("style", "Style", null, true)}
                 {S("ovr", "OVR", "ux-c")}{S("cwin", "Club Win %", "ux-n", false, "Club Win Rate")}{S("nwin", "NT Win %", "ux-n", false, "National Team Win Rate")}
                 {S("club", "Club", "ux-sep", true)}{S("nt", "National Team", null, true)}</tr></thead>
-              <tbody>{rows.map((r, i) => (
+              <tbody>{rows.slice(0, mgN).map((r, i) => (
                 <tr key={r.m.id} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxMgPick(r.m.id)} onDoubleClick={() => openManager(r.m)}>
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><button type="button" className="ux-btnreset ux-a ux-nm" onClick={(e) => { e.stopPropagation(); openManager(r.m); }}><SlideName text={r.m.name} /></button></td>
@@ -19477,6 +19488,7 @@ export default function App() {
                   {winTd(r.rec?.club, r.cw)}{winTd(r.rec?.nt, r.nw)}
                   {seat(r.m.club, "ux-sep")}{seat(r.m.nt)}
                 </tr>))}
+                {listMore("mg", mgSig, mgN, rows.length, COLS.length)}
                 {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">No Managers Found</td></tr>}</tbody>
             </table>
           </div>
@@ -19553,6 +19565,7 @@ export default function App() {
       if (na || nb) return na === nb ? a.rank - b.rank : na ? 1 : -1;
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb; return d ? d * dir : a.rank - b.rank; });
     const pick = rows.find(r => r.name === uxStPick) || rows.find(r => r.photo) || rows[0] || null;
+    const stSig = [uxStSort.k, uxStSort.asc, rows.length, q, uxStNat].join("|"), stN = listN("st", stSig);
     const S = (key, label, cls, text, title) => uxSortTh(uxStSort, setUxStSort, key, label, cls, text, title);
     const COLS = [40, 250, 56, 64, 150, 84, null, 170];
     const dash = <span className="ux-dim">&#8211;</span>;
@@ -19607,7 +19620,7 @@ export default function App() {
               <colgroup>{COLS.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", "Stadium", null, true)}{S("img", "Image", "ux-c")}{S("nat", "Nation", null, true)}{S("city", "City", null, true)}
                 {S("cap", "Capacity", "ux-n")}{S("club", "Club", "ux-sep", true)}{S("nt", "National Team", null, true)}</tr></thead>
-              <tbody>{rows.map((r, i) => (
+              <tbody>{rows.slice(0, stN).map((r, i) => (
                 <tr key={r.name} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxStPick(r.name)} onDoubleClick={() => open(r)}>
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td title={r.name}><span className="ux-nm"><SlideName text={r.name} /></span></td>
@@ -19621,6 +19634,7 @@ export default function App() {
                   <td className="ux-sep">{r.clubs.length ? <div className="ux-st-many">{r.clubs.map(side)}</div> : dash}</td>
                   <td>{r.nts.length ? <div className="ux-st-many">{r.nts.map(side)}</div> : dash}</td>
                 </tr>))}
+                {listMore("st", stSig, stN, rows.length, COLS.length)}
                 {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">No Stadiums Found</td></tr>}</tbody>
             </table>
           </div>
@@ -19646,6 +19660,7 @@ export default function App() {
       if (na || nb) return na === nb ? (b.t.skill || 0) - (a.t.skill || 0) : na ? 1 : -1;
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb; return d ? d * dir : (b.t.skill || 0) - (a.t.skill || 0) || a.t.name.localeCompare(b.t.name); });
     const pick = rows.find(r => r.t.id === uxTmPick) || rows[0] || null;
+    const tmSig = [uxTmSort.k, uxTmSort.asc, rows.length, rows[0]?.t.id].join("|"), tmN = listN("tm", tmSig);
     const S = (key, label, cls, text, title) => uxSortTh(uxTmSort, setUxTmSort, key, label, cls, text, title);
     // Each column at the width its widest entry and its heading (with the sort arrow) measured in the browser (11 October
     // 2026); the side's name takes whatever is left, and below the sum the list scrolls inside itself rather than cutting
@@ -19693,7 +19708,7 @@ export default function App() {
                 : <>{S("ovr", "OVR", "ux-c")}{S("att", "ATT", "ux-c", false, "Attack")}{S("mid", "MID", "ux-c", false, "Midfield")}{S("def", "DEF", "ux-c", false, "Defence")}
                 {S("bench", "BENCH", "ux-c", false, "Bench")}{S("city", "City", null, true)}{S("style", "Style", null, true)}{S("shape", "Formation", null, true)}</>}
                 {S("value", "Value", "ux-n", false, "Squad Value")}</tr></thead>
-              <tbody>{rows.map((r, i) => (
+              <tbody>{rows.slice(0, tmN).map((r, i) => (
                 <tr key={r.t.id} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxTmPick(r.t.id)} onDoubleClick={() => openTeam(r.t)}>
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><div className="ux-tc"><TeamCrest team={r.t} size={18} />
@@ -19712,6 +19727,7 @@ export default function App() {
                   <td style={mono}>{r.t.formation || "4-3-3"}</td></>}
                   <td className="ux-n" style={mono}>{r.value != null ? moneyLabel(r.value) : dash}</td>
                 </tr>))}
+                {listMore("tm", tmSig, tmN, rows.length, COLS.length)}
                 {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">{nt ? "No National Teams Found" : "No Clubs Found"}</td></tr>}</tbody>
             </table>
           </div>
@@ -20245,6 +20261,9 @@ export default function App() {
       : dir * (a.r.deal - b.r.deal)) || a.i - b.i).map(x => x.r);
     // In date order, the rows in runs of one deal each.
     const runs = []; for (const r of list) { const last = runs[runs.length - 1]; if (grouped && last && last[0].deal === r.deal && r.from && r.to && last[0].from && last[0].to) last.push(r); else runs.push([r]); }
+    // A hundred rows at a time, a deal never cut in two (listN).
+    const trSig = [k, uxTrSort.asc, list.length, list[0]?.id, list[0]?.deal].join("|"), trCap = listN("tr", trSig), runsShown = [];
+    let trShown = 0; for (const d of runs) { if (trShown >= trCap) break; runsShown.push(d); trShown += d.length; }
     // The totals of what is shown.
     const fees = shown.reduce((a, r) => a + (r.fee || 0), 0), top = shown.filter(r => r.fee).sort((a, b) => b.fee - a.fee)[0] || null;
     const nOf = (t) => shown.filter(r => typeOf(r) === t).length;
@@ -20341,11 +20360,12 @@ export default function App() {
                   {uxSortTh(uxTrSort, setUxTrSort, "ovr", "Rtg", "ux-c")}{uxSortTh(uxTrSort, setUxTrSort, "value", "Value", "ux-n")}
                   <th className="ux-sep">From</th><th aria-label="To" /><th>To</th>
                   {uxSortTh(uxTrSort, setUxTrSort, "date", "OOC Date", "ux-n")}{uxSortTh(uxTrSort, setUxTrSort, "fee", "Fee", "ux-n")}</tr></thead>
-                {runs.map(d => (
+                {runsShown.map(d => (
                   <tbody key={d[0].deal + "-" + d[0].id} className={"ux-trl-g" + (d.length > 1 ? " ux-trl-multi" : "")}>
                     {d.length > 1 && dealHead(d)}
                     {d.map((r, i) => row(r, i > 0))}
                   </tbody>))}
+                {list.length > trShown && <tbody>{listMore("tr", trSig, trShown, list.length, 10)}</tbody>}
               </table>)}
           </div>
         </section>
@@ -20969,6 +20989,7 @@ export default function App() {
         if (k === "RTG" && x.ok !== y.ok) return x.ok ? -1 : 1;
         const d = typeof a === "string" ? a.localeCompare(b) : (a ?? 0) - (b ?? 0);
         return (sort.asc ? d : -d) || (y.G ?? 0) - (x.G ?? 0); });
+    const arSig = [s.id, sort.k, sort.asc, rows.length, q, tournPosF, tournTeamF].join("|"), arN = listN("ar", arSig);
     const S = (k, label, cls, text, title) => uxSortTh(sort, setTournSort, k, label, cls, text, title);
     const STATS = [["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["RTG", "Avg", "Average Rating"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]];
     return (<>
@@ -20984,7 +21005,7 @@ export default function App() {
         <colgroup><col style={{ width: 40 }} /><col style={{ width: 230 }} /><col style={{ width: 56 }} /><col style={{ width: 210 }} />{STATS.map(([k]) => <col key={k} style={{ width: 52 }} />)}</colgroup>
         <thead><tr><th>#</th>{S("name", "Player", null, true)}<th>Pos</th><th>{nt ? "National Team" : "Club"}</th>{STATS.map(([k, l, t]) => S(k, l, "ux-n", false, t))}</tr></thead>
         <tbody>
-          {rows.map((r, i) => { const t = teamOf(r.team), go = playerByName.has(r.player);
+          {rows.slice(0, arN).map((r, i) => { const t = teamOf(r.team), go = playerByName.has(r.player);
             return (
               <tr key={r.player}>
                 <td className="ux-dim" style={mono}>{i + 1}</td>
@@ -20996,6 +21017,7 @@ export default function App() {
                 {STATS.map(([k]) => <td key={k} className={"ux-n" + (k === sort.k ? " ux-strong" : "") + (r[k] == null ? " ux-dim" : "")} style={{ ...mono, ...(k === "RTG" && r[k] != null ? { color: r.ok ? ratingColor(r[k]) : "var(--ux-text-3)" } : null) }}>
                   {r[k] == null ? "–" : k === "RTG" ? Number(r[k]).toFixed(2).replace(/0$/, "") : r[k]}</td>)}
               </tr>); })}
+          {listMore("ar", arSig, arN, rows.length, 4 + STATS.length)}
           {!rows.length && <tr><td colSpan={4 + STATS.length} className="ux-dim">No Players Found</td></tr>}
         </tbody>
       </table></div>
@@ -22320,6 +22342,7 @@ export default function App() {
     const k = tPsSort.k, val = (r) => k === "name" ? r.nm : k === "gp" ? r.gp : k === "avg" ? (r.ok ? r.avg : null) : (r.p[k] ?? 0);
     rows.sort((a, b) => { const x = val(a), y = val(b); if ((x == null) !== (y == null)) return x == null ? 1 : -1;
       const d = typeof x === "string" ? x.localeCompare(y) : (x ?? 0) - (y ?? 0); return (tPsSort.asc ? d : -d) || (b.p.goals || 0) - (a.p.goals || 0); });
+    const tpSig = [tPsComp, tPsSort.k, tPsSort.asc, rows.length, q, tPsPos, tPsSide].join("|"), tpN = listN("tp", tpSig);
     const S = (key, label, cls, text, title) => uxSortTh(tPsSort, setTPsSort, key, label, cls, text, title);
     const STATS = [["gp", "GP", "Games Played"], ["goals", "G", "Goals"], ["assists", "A", "Assists"], ["avg", "Avg", "Average Rating"], ["cc", "CC", "Chances Created"],
       ["defActs", "DC", "Defensive Actions"], ["saves", "SV", "Saves"]];
@@ -22339,7 +22362,7 @@ export default function App() {
             <colgroup><col style={{ width: 40 }} /><col style={{ width: 230 }} /><col style={{ width: 56 }} /><col style={{ width: 220 }} />{STATS.map(([key]) => <col key={key} style={{ width: 56 }} />)}</colgroup>
             <thead><tr><th>#</th>{S("name", "Player", null, true)}<th>Pos</th><th>Side</th>{STATS.map(([key, l, t]) => S(key, l, "ux-n", false, t))}</tr></thead>
             <tbody>
-              {rows.map((r, i) => { const t = uxTSideOf(r.p.team), go = playerByName.has(r.nm); return (
+              {rows.slice(0, tpN).map((r, i) => { const t = uxTSideOf(r.p.team), go = playerByName.has(r.nm); return (
                 <tr key={r.p.team + "|" + r.p.name}>
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><div className="ux-tc"><PlayerShot name={r.nm} size={18} />
@@ -22348,6 +22371,7 @@ export default function App() {
                   <td><div className="ux-tc">{t ? <TeamCrest team={t} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}<span>{r.p.team}</span></div></td>
                   {uxNum(r.gp)}{uxNum(r.p.goals || 0)}{uxNum(r.p.assists || 0)}{uxAvgTd(r.avg, r.ok)}{uxNum(r.p.cc || 0)}{uxNum(r.p.defActs || 0)}{uxNum(r.p.saves || 0)}
                 </tr>); })}
+              {listMore("tp", tpSig, tpN, rows.length, 4 + STATS.length)}
               {!rows.length && <tr><td colSpan={4 + STATS.length} className="ux-dim">No Players Found</td></tr>}
             </tbody>
           </table></div>

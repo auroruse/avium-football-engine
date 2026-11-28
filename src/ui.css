@@ -3351,3 +3351,7 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-trl-loan { color: var(--ux-accent-ink); background: color-mix(in srgb, var(--ux-accent) 16%, transparent); }
 .ux-trl-swap { color: var(--ux-draw); background: color-mix(in srgb, var(--ux-draw) 15%, transparent); cursor: help; }
 .ux-trl-release { color: var(--ux-text-3); background: var(--ux-panel-3); }
+
+/* Load More under a long list (LIST_STEP in App.tsx). */
+.ux-tbl tr.ux-more td { text-align: center; padding: 10px 0; border-bottom: 0; }
+.ux-tbl tr.ux-more:hover td { background: none; }

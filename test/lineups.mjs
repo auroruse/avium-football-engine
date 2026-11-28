@@ -73,7 +73,8 @@ function pick(t) {
     // Within each group the strongest first: re-deal each group's men over its own places in rating order.
     for (const g of new Set(labels)) {
       const idx = labels.map((l, i) => (l === g ? i : -1)).filter(i => i >= 0);
-      const got = idx.map(i => bench[i]).filter(Boolean).sort((a, b) => ovr(b) - ovr(a));
+      // (Equal ratings keep the order they stand in, or two of them trade places on every run.)
+      const got = idx.map(i => bench[i]).filter(Boolean).sort((a, b) => ovr(b) - ovr(a) || sq.indexOf(a) - sq.indexOf(b));
       idx.forEach((i, k) => { bench[i] = got[k] ?? null; });
     }
   } else {
