@@ -1,40 +1,6 @@
 [
  {
   "by": "mrrv533-creator",
-  "at": "2026-11-28T22:34:00.896Z",
-  "approved": [],
-  "id": "8905cd63",
-  "kind": "deal",
-  "team": "t0012",
-  "teamName": "VfB Veynach",
-  "sides": [
-   "t0012",
-   "t0206"
-  ],
-  "names": {
-   "t0012": "VfB Veynach",
-   "t0206": "Imperial Sports Society"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3255",
-    "to": "t0012",
-    "fee": 30500000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0206": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p3255"
-  ]
- },
- {
-  "by": "mrrv533-creator",
   "at": "2026-11-28T22:37:57.225Z",
   "approved": [],
   "id": "6f022ae4",
