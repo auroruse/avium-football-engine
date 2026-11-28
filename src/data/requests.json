@@ -32,46 +32,5 @@
   "locks": [
    "p:p3862"
   ]
- },
- {
-  "by": "auroruse",
-  "at": "2026-11-28T22:58:21.361Z",
-  "approved": [],
-  "id": "6945a446",
-  "kind": "deal",
-  "team": "t0056",
-  "teamName": "Atletico Olisibona",
-  "sides": [
-   "t0056",
-   "t0285"
-  ],
-  "names": {
-   "t0056": "Atletico Olisibona",
-   "t0285": "Pas Nourabad"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1358",
-    "to": "t0056",
-    "fee": 79500000
-   },
-   {
-    "kind": "player",
-    "id": "p0935",
-    "to": "t0285",
-    "fee": 21600000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0285": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p1358",
-   "p:p0935"
-  ]
  }
 ]
