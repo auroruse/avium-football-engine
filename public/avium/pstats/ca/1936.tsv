@@ -1,0 +1,113 @@
+#	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S		#	INJURED	POS	TEAM	INJURY	AT	ID
+1	Nicolas Boulloche	FWD	ULT	12	11	1021	7		1	Jean-Pierre Susilovic	MID	LUT	12	11	970	5		1	Émile D'Artagnan	DEF	LUT	12	11	969	7.6		1	Jean-Pierre Susilovic	MID	LUT	12	11	970	39		1	Rémy Bourdelle	DEF	RCC	12	11	1009	72		1	Sacha Bonnefoy	GK	RCC	12	12	1080	67		1	Julien Kirsch	MID	LUZ	ank-lig	1.00	p0886
+2	Rosendo Zapatero	FWD	LUT	12	11	920	6		2	Vincent Tremblay	FWD	ULT	11	11	823	4		2	Rosendo Zapatero	FWD	LUT	12	11	920	7.6		2	Dorian Roussel	MID	OL	12	12	931	39		2	Valentin Peixoto	DEF	RCC	12	11	996	64		2	Mathis Weiler	GK	LUZ	12	12	1080	60
+3	Hervé Thibodeau	FWD	OL	12	11	950	6		3	Rosendo Zapatero	FWD	LUT	12	11	920	4		3	Federico Cardinale	MID	OL	12	12	930	7.6		3	Fernand Mullenbach	MID	LUZ	12	11	983	36		3	Baptiste Noirclerc	DEF	ULT	11	11	952	62		3	Wouter Claessens	GK	BLG	12	12	1080	54
+4	Édouard Pescatore	FWD	LUZ	12	12	1056	5		4	Federico Cardinale	MID	OL	12	12	930	4		4	Jean-Pierre Susilovic	MID	LUT	12	11	970	7.5		4	Hervé Thibodeau	FWD	OL	12	11	950	34		4	Fabio Marchisio	DEF	CDM	12	12	1080	61		4	Étienne Barral	GK	CDM	12	12	1080	41
+5	Grzegorz Brzęczyszczykiewicz	FWD	LUT	10	9	745	4		5	Marin Chassagne	FWD	ULT	12	11	930	4		5	Côme Delacroix	MID	LUT	12	10	733	7.5		5	Federico Cardinale	MID	OL	12	12	930	30		5	Aurélien Fouché	DEF	ULT	12	11	1029	59		5	Brice Viardot	GK	ULT	12	12	1080	38
+6	Dorian Roussel	MID	OL	12	12	931	4		6	Fernand Mullenbach	MID	LUZ	12	11	983	4		6	Grzegorz Brzęczyszczykiewicz	FWD	LUT	10	9	745	7.4		6	Adrien Vauthier	MID	ULT	12	11	892	25		6	Jonas Verstraete	DEF	BLG	12	10	907	57		6	Christophe Gagnon	GK	OL	12	12	1080	33
+7	Siegmund Stracke	FWD	LUT	11	10	705	3		7	Côme Delacroix	MID	LUT	12	10	733	3		7	Fabio Marchisio	DEF	CDM	12	12	1080	7.4		7	Laurent Cantet	MID	RCC	12	11	931	24		7	Laurent Cantet	MID	RCC	12	11	931	54		7	Fabien Blanchet	GK	LUT	12	12	1080	31
+8	Dario Spinetta	FWD	CDM	12	11	996	3		8	Dorian Roussel	MID	OL	12	12	931	3		8	Brice Viardot	GK	ULT	12	12	1080	7.3		8	Marin Chassagne	FWD	ULT	12	11	930	24		8	Stijn Delvaux	MID	BLG	12	11	954	52
+9	Federico Cardinale	MID	OL	12	12	930	3		9	Nicolas Boulloche	FWD	ULT	12	11	1021	3		9	Nicolas Boulloche	FWD	ULT	12	11	1021	7.3		9	Nicolas Boulloche	FWD	ULT	12	11	1021	22		9	Sylvain Courtemanche	DEF	OL	12	11	951	47
+10	Lander Bruneel	FWD	BLG	12	11	789	3		10	Adrien Vauthier	MID	ULT	12	11	892	3		10	Lothaire Chalumeau	DEF	OL	12	10	709	7.2		10	Léo Origer	MID	LUZ	12	12	829	21		10	Séverin Malbranque	DEF	ULT	12	10	981	47
+11	Théophile Anquetil	MID	ULT	12	10	669	3		11	Édouard Pescatore	FWD	LUZ	12	12	1056	3		11	Mathis Weiler	GK	LUZ	12	12	1080	7.2		11	Grzegorz Brzęczyszczykiewicz	FWD	LUT	10	9	745	19		11	Camille Theisen	DEF	LUZ	12	11	945	46
+12	Adrien Vauthier	MID	ULT	12	11	892	3		12	Grzegorz Brzęczyszczykiewicz	FWD	LUT	10	9	745	2		12	Hugo Saint-Laurent	DEF	LUT	12	11	870	7.1		12	Rosendo Zapatero	FWD	LUT	12	11	920	19		12	Émile D'Artagnan	DEF	LUT	12	11	969	44
+13	Damien Scholtes	MID	LUZ	12	12	967	3		13	Charles-Henri Boissieu	MID	CDM	10	9	692	2		13	Dorian Roussel	MID	OL	12	12	931	7.1		13	Dario Spinetta	FWD	CDM	12	11	996	19		13	Laurent Grimaldi	DEF	CDM	12	12	1080	43
+14	Itsuki Sakagami	FWD	LUT	6	1	180	2		14	Émile D'Artagnan	DEF	LUT	12	11	969	2		14	Clément Desrosiers	DEF	ULT	12	11	771	7.1		14	Thibaut Maesschalck	MID	BLG	12	11	969	18		14	Lothaire Chalumeau	DEF	OL	12	10	709	42
+15	Charles-Henri Boissieu	MID	CDM	10	9	692	2		15	Tristan Fabron	MID	LUT	12	3	438	2		15	Théophile Anquetil	MID	ULT	12	10	669	7.1		15	Lander Bruneel	FWD	BLG	12	11	789	17		15	Cyprien Malartre	MID	RCC	12	10	865	42
+16	Vincent Tremblay	FWD	ULT	11	11	823	2		16	Dario Spinetta	FWD	CDM	12	11	996	2		16	Adrien Vauthier	MID	ULT	12	11	892	7.1		16	Jocelyn Teissier	MID	RCC	10	10	833	15		16	Bruno Vandeputte	DEF	BLG	12	10	970	41
+17	Émile D'Artagnan	DEF	LUT	12	11	969	2		17	Félicien Couture	MID	OL	12	12	871	2		17	Philippe Taillardat	DEF	LUT	11	10	656	7.0		17	Côme Delacroix	MID	LUT	12	10	733	15		17	Hugo Saint-Laurent	DEF	LUT	12	11	870	38
+18	Tristan Fabron	MID	LUT	12	3	438	2		18	Stijn Delvaux	MID	BLG	12	11	954	2		18	Baptiste Noirclerc	DEF	ULT	11	11	952	7.0		18	Renzo Pastorelli	MID	CDM	12	11	1023	14		18	Thibaut Maesschalck	MID	BLG	12	11	969	38
+19	Keiran Standish	FWD	LUT	12	3	475	2		19	Édouard Laroche	FWD	RCC	12	4	478	2		19	Fabien Blanchet	GK	LUT	12	12	1080	7.0		19	Félicien Couture	MID	OL	12	12	871	14		19	Jean-Michel Roubaud	MID	CDM	10	10	898	37
+20	Côme Delacroix	MID	LUT	12	10	733	2		20	Élie Marchesseau	FWD	RCC	12	11	1026	2		20	Oriol Montagut	DEF	LUT	12	10	920	7.0		20	Élie Marchesseau	FWD	RCC	12	11	1026	14		20	Jocelyn Teissier	MID	RCC	10	10	833	37
+21	Renzo Pastorelli	MID	CDM	12	11	1023	2		21	Théophile Anquetil	MID	ULT	12	10	669	2		21	Pierrick Berthelot	DEF	OL	12	11	971	7.0		21	Édouard Pescatore	FWD	LUZ	12	12	1056	14		21	Oriol Montagut	DEF	LUT	12	10	920	37
+22	Pierre-Louis Anfossi	MID	CDM	12	8	599	2		22	Antoine Bagradian	MID	LUT	2	0	41	1		22	Hervé Thibodeau	FWD	OL	12	11	950	7.0		22	Yvan Massena	MID	CDM	12	10	690	13		22	Jean-Pierre Susilovic	MID	LUT	12	11	970	37
+23	Élie Marchesseau	FWD	RCC	12	11	1026	2		23	Jean-Michel Roubaud	MID	CDM	10	10	898	1		23	Wouter Claessens	GK	BLG	12	12	1080	7.0		23	Damien Scholtes	MID	LUZ	12	12	967	13		23	Léandre Pochard	MID	OL	11	10	907	36
+24	Damien Roquefeuil	FWD	RCC	12	10	770	2		24	Siegmund Stracke	FWD	LUT	11	10	705	1		24	Valentin Peixoto	DEF	RCC	12	11	996	7.0		24	Charles-Henri Boissieu	MID	CDM	10	9	692	12		24	Etienne Balibar	MID	LUT	12	11	934	35
+25	Sébastien Lauriol	MID	ULT	12	4	545	2		25	Baptiste Noirclerc	DEF	ULT	11	11	952	1		25	Aurélien Fouché	DEF	ULT	12	11	1029	7.0		25	Tristan Fabron	MID	LUT	12	3	438	12		25	Killian Charpentier	DEF	LUZ	12	10	927	35
+26	Fernand Mullenbach	MID	LUZ	12	11	983	2		26	Keiran Standish	FWD	LUT	12	3	475	1		26	Séverin Malbranque	DEF	ULT	12	10	981	7.0		26	Gauthier Dewinter	FWD	BLG	12	11	1004	12		26	Dorian Roussel	MID	OL	12	12	931	34
+27	Pieter-Jan Moens	FWD	BLG	7	2	199	1		27	Fabio Marchisio	DEF	CDM	12	12	1080	1		27	Marin Chassagne	FWD	ULT	12	11	930	7.0		27	Kobe Servais	MID	BLG	12	10	851	12		27	Pierrick Berthelot	DEF	OL	12	11	971	33
+28	Joris Lambrechts	MID	BLG	8	1	222	1		28	Pierre-Louis Anfossi	MID	CDM	12	8	599	1		28	Gaspard Reuter	DEF	LUZ	12	5	595	7.0		28	Sébastien Lauriol	MID	ULT	12	4	545	12		28	Octave Faravel	MID	OL	12	11	1025	33
+29	Léandre Pochard	MID	OL	11	10	907	1		29	Yvan Massena	MID	CDM	12	10	690	1		29	Tahat Bekri	DEF	LUZ	12	11	953	7.0		29	Siegmund Stracke	FWD	LUT	11	10	705	11		29	Frantz Fanon	DEF	BLG	12	10	916	33
+30	Etienne Balibar	MID	LUT	12	11	934	1		30	Octave Faravel	MID	OL	12	11	1025	1		30	Édouard Pescatore	FWD	LUZ	12	12	1056	7.0		30	Vincent Tremblay	FWD	ULT	11	11	823	11		30	Fernand Mullenbach	MID	LUZ	12	11	983	33
+31	Jean-Pierre Susilovic	MID	LUT	12	11	970	1		31	Hervé Thibodeau	FWD	OL	12	11	950	1		31	Killian Charpentier	DEF	LUZ	12	10	927	7.0		31	Émile D'Artagnan	DEF	LUT	12	11	969	11		31	Norbert Schiltz	DEF	LUZ	12	9	680	32
+32	Ruben Decoster	MID	BLG	12	4	501	1		32	Guillaume Apollinaire	DEF	OL	12	10	800	1		32	Siegmund Stracke	FWD	LUT	11	10	705	6.9		32	Renaat Houthoofd	MID	BLG	12	11	809	11		32	Tahat Bekri	DEF	LUZ	12	11	953	32
+33	Gauthier Dewinter	FWD	BLG	12	11	1004	1		33	Thibaut Maesschalck	MID	BLG	12	11	969	1		33	Vincent Tremblay	FWD	ULT	11	11	823	6.9		33	Théophile Anquetil	MID	ULT	12	10	669	11		33	Julien Kirsch	MID	LUZ	12	11	973	32
+34	Stijn Delvaux	MID	BLG	12	11	954	1		34	Ruben Decoster	MID	BLG	12	4	501	1		34	Étienne Barral	GK	CDM	12	12	1080	6.9		34	Octave Faravel	MID	OL	12	11	1025	10		34	Rémi Wagener	MID	LUZ	12	11	859	32
+35	Laurent Cantet	MID	RCC	12	11	931	1		35	Gauthier Dewinter	FWD	BLG	12	11	1004	1		35	Antoine Faravel	DEF	CDM	12	12	1080	6.9		35	Stijn Delvaux	MID	BLG	12	11	954	10		35	Gaël Bonnafous	DEF	ULT	10	6	620	30
+36	Séverin Malbranque	DEF	ULT	12	10	981	1		36	Kobe Servais	MID	BLG	12	10	851	1		36	Pierre-Louis Anfossi	MID	CDM	12	8	599	6.9		36	Lothaire Chalumeau	DEF	OL	12	10	709	9		36	Alban Fresnaye	DEF	RCC	12	10	734	30
+37	Marin Chassagne	FWD	ULT	12	11	930	1		37	Tahat Bekri	DEF	LUZ	12	11	953	1		37	Sylvain Courtemanche	DEF	OL	12	11	951	6.9		37	Nolan Perrigault	FWD	RCC	12	11	966	9		37	Osamu Matsumoto	MID	RCC	12	7	709	30
+38	Gaspard Reuter	DEF	LUZ	12	5	595	1		38	Camille Theisen	DEF	LUZ	12	11	945	1		38	Guillaume Apollinaire	DEF	OL	12	10	800	6.9		38	Aurélien Vanhecke	MID	BLG	10	10	821	8		38	Gaspard Reuter	DEF	LUZ	12	5	595	29
+39	Rémi Wagener	MID	LUZ	12	11	859	1		39	Damien Scholtes	MID	LUZ	12	12	967	1		39	Félicien Couture	MID	OL	12	12	871	6.9		39	Etienne Balibar	MID	LUT	12	11	934	8		39	Aymeric Lescure	DEF	RCC	11	4	428	27
+40	Léo Origer	MID	LUZ	12	12	829	1											40	Bruno Vandeputte	DEF	BLG	12	10	970	6.9		40	Pierre-Louis Anfossi	MID	CDM	12	8	599	8		40	Danilo Della Rocca	DEF	LUT	12	5	572	27
+																		41	Sacha Bonnefoy	GK	RCC	12	12	1080	6.9		41	Ruben Decoster	MID	BLG	12	4	501	8		41	Louis-Marie Gerbault	MID	ULT	12	11	813	27
+																		42	Damien Scholtes	MID	LUZ	12	12	967	6.9		42	Fabio Marchisio	DEF	CDM	12	12	1080	7		42	Olivier Sanguinetti	DEF	CDM	12	12	1080	26
+																		43	Fernand Mullenbach	MID	LUZ	12	11	983	6.9		43	Édouard Laroche	FWD	RCC	12	4	478	7		43	Antoine Faravel	DEF	CDM	12	12	1080	26
+																		44	Itsuki Sakagami	FWD	LUT	6	1	180	6.8		44	Jean-Michel Roubaud	MID	CDM	10	10	898	6		44	Amaury Brissaud	DEF	OL	12	4	494	26
+																		45	Olivier Zenner	DEF	LUZ	9	2	220	6.8		45	Keiran Standish	FWD	LUT	12	3	475	6		45	Guillaume Apollinaire	DEF	OL	12	10	800	26
+																		46	Charles-Henri Boissieu	MID	CDM	10	9	692	6.8		46	Antoine Faravel	DEF	CDM	12	12	1080	6		46	Federico Cardinale	MID	OL	12	12	930	25
+																		47	Gaël Bonnafous	DEF	ULT	10	6	620	6.8		47	Guillaume Apollinaire	DEF	OL	12	10	800	6		47	Clément Desrosiers	DEF	ULT	12	11	771	25
+																		48	Léandre Pochard	MID	OL	11	10	907	6.8		48	Lucien Debaets	MID	BLG	12	6	652	6		48	Félicien Couture	MID	OL	12	12	871	24
+																		49	Tristan Fabron	MID	LUT	12	3	438	6.8		49	Cyprien Malartre	MID	RCC	12	10	865	6		49	Damien Scholtes	MID	LUZ	12	12	967	24
+																		50	Etienne Balibar	MID	LUT	12	11	934	6.8		50	Tahat Bekri	DEF	LUZ	12	11	953	6		50	Renaat Houthoofd	MID	BLG	12	11	809	23
+																		51	Renzo Pastorelli	MID	CDM	12	11	1023	6.8		51	Rémi Wagener	MID	LUZ	12	11	859	6		51	Philippe Taillardat	DEF	LUT	11	10	656	22
+																		52	Dario Spinetta	FWD	CDM	12	11	996	6.8		52	Timothée Arsenault	MID	OL	9	1	303	5		52	Côme Delacroix	MID	LUT	12	10	733	22
+																		53	Christophe Gagnon	GK	OL	12	12	1080	6.8		53	Osamu Matsumoto	MID	RCC	12	7	709	5		53	Renzo Pastorelli	MID	CDM	12	11	1023	22
+																		54	Amaury Brissaud	DEF	OL	12	4	494	6.8		54	Julien Kirsch	MID	LUZ	12	11	973	5		54	Adrien Vauthier	MID	ULT	12	11	892	22
+																		55	Octave Faravel	MID	OL	12	11	1025	6.8		55	Julien Bellando	FWD	CDM	7	1	168	4		55	Hervé Thibodeau	FWD	OL	12	11	950	20
+																		56	Frantz Fanon	DEF	BLG	12	10	916	6.8		56	Hugo Saint-Laurent	DEF	LUT	12	11	870	4		56	Marin Chassagne	FWD	ULT	12	11	930	20
+																		57	Thibaut Maesschalck	MID	BLG	12	11	969	6.8		57	Camille Theisen	DEF	LUZ	12	11	945	4		57	Aurélien Vanhecke	MID	BLG	10	10	821	19
+																		58	Lander Bruneel	FWD	BLG	12	11	789	6.8		58	Itsuki Sakagami	FWD	LUT	6	1	180	3		58	Lucien Debaets	MID	BLG	12	6	652	19
+																		59	Élie Marchesseau	FWD	RCC	12	11	1026	6.8		59	Ruben Delacroix	MID	LUT	8	1	205	3		59	Ambroise Guerrier	MID	RCC	10	7	657	18
+																		60	Sébastien Lauriol	MID	ULT	12	4	545	6.8		60	Ambroise Guerrier	MID	RCC	10	7	657	3		60	Élie Marchesseau	FWD	RCC	12	11	1026	18
+																		61	Camille Theisen	DEF	LUZ	12	11	945	6.8		61	Kazuma Shiomi	MID	CDM	10	2	402	3		61	Charles-Henri Boissieu	MID	CDM	10	9	692	17
+																		62	Rémi Wagener	MID	LUZ	12	11	859	6.8		62	Émeric Boisclair	MID	OL	11	1	302	3		62	Léo Origer	MID	LUZ	12	12	829	17
+																		63	Léo Origer	MID	LUZ	12	12	829	6.8		63	Hippolyte Sergent	FWD	ULT	11	2	400	3		63	Siegmund Stracke	FWD	LUT	11	10	705	16
+																		64	Pieter-Jan Moens	FWD	BLG	7	2	199	6.7		64	Olivier Sanguinetti	DEF	CDM	12	12	1080	3		64	Gaspard Moulinier	DEF	OL	12	3	485	16
+																		65	Ruben Delacroix	MID	LUT	8	1	205	6.7		65	Gaspard Moulinier	DEF	OL	12	3	485	3		65	Kobe Servais	MID	BLG	12	10	851	16
+																		66	Jean-Michel Roubaud	MID	CDM	10	10	898	6.7		66	Rémy Bourdelle	DEF	RCC	12	11	1009	3		66	Grzegorz Brzęczyszczykiewicz	FWD	LUT	10	9	745	15
+																		67	Anselme Vauquelin	DEF	LUT	11	3	456	6.7		67	Damien Roquefeuil	FWD	RCC	12	10	770	3		67	Anselme Vauquelin	DEF	LUT	11	3	456	15
+																		68	Émeric Boisclair	MID	OL	11	1	302	6.7		68	Aurélien Fouché	DEF	ULT	12	11	1029	3		68	Nolan Perrigault	FWD	RCC	12	11	966	15
+																		69	Aymeric Lescure	DEF	RCC	11	4	428	6.7		69	Clément Desrosiers	DEF	ULT	12	11	771	3		69	Antoine Ferracci	MID	CDM	12	10	658	14
+																		70	Gilles Champeaux	MID	RCC	11	3	312	6.7		70	Nicolas Glesener	MID	LUZ	12	2	435	3		70	Vincent Tremblay	FWD	ULT	11	11	823	13
+																		71	Danilo Della Rocca	DEF	LUT	12	5	572	6.7		71	Nathan Grandmaison	FWD	OL	6	1	149	2		71	Édouard Pescatore	FWD	LUZ	12	12	1056	13
+																		72	Keiran Standish	FWD	LUT	12	3	475	6.7		72	Pieter-Jan Moens	FWD	BLG	7	2	199	2		72	Timothée Arsenault	MID	OL	9	1	303	11
+																		73	Laurent Grimaldi	DEF	CDM	12	12	1080	6.7		73	Anatole Vergnaud	MID	ULT	11	0	291	2		73	Rosendo Zapatero	FWD	LUT	12	11	920	9
+																		74	Gaspard Moulinier	DEF	OL	12	3	485	6.7		74	Baptiste Noirclerc	DEF	ULT	11	11	952	2		74	Sébastien Lauriol	MID	ULT	12	4	545	9
+																		75	Ruben Decoster	MID	BLG	12	4	501	6.7		75	Laurent Grimaldi	DEF	CDM	12	12	1080	2		75	Théophile Anquetil	MID	ULT	12	10	669	9
+																		76	Stijn Delvaux	MID	BLG	12	11	954	6.7		76	Amaury Brissaud	DEF	OL	12	4	494	2		76	Tristan Fabron	MID	LUT	12	3	438	8
+																		77	Rémy Bourdelle	DEF	RCC	12	11	1009	6.7		77	Valentin Peixoto	DEF	RCC	12	11	996	2		77	Dario Spinetta	FWD	CDM	12	11	996	8
+																		78	Alban Fresnaye	DEF	RCC	12	10	734	6.7		78	Louis-Marie Gerbault	MID	ULT	12	11	813	2		78	Nicolas Boulloche	FWD	ULT	12	11	1021	8
+																		79	Édouard Laroche	FWD	RCC	12	4	478	6.7		79	Antoine Bagradian	MID	LUT	2	0	41	1		79	Olivier Zenner	DEF	LUZ	9	2	220	7
+																		80	Joris Lambrechts	MID	BLG	8	1	222	6.6		80	Théo Gastaldi	MID	CDM	10	0	354	1		80	Gilles Champeaux	MID	RCC	11	3	312	7
+																		81	Théo Gastaldi	MID	CDM	10	0	354	6.6		81	Anselme Vauquelin	DEF	LUT	11	3	456	1		81	Gauthier Dewinter	FWD	BLG	12	11	1004	7
+																		82	Jocelyn Teissier	MID	RCC	10	10	833	6.6		82	Philippe Taillardat	DEF	LUT	11	10	656	1		82	Émeric Boisclair	MID	OL	11	1	302	6
+																		83	Ambroise Guerrier	MID	RCC	10	7	657	6.6		83	Léandre Pochard	MID	OL	11	10	907	1		83	Yvan Massena	MID	CDM	12	10	690	6
+																		84	Anatole Vergnaud	MID	ULT	11	0	291	6.6		84	Aymeric Lescure	DEF	RCC	11	4	428	1		84	Pierre-Louis Anfossi	MID	CDM	12	8	599	5
+																		85	Hippolyte Sergent	FWD	ULT	11	2	400	6.6		85	Gilles Champeaux	MID	RCC	11	3	312	1		85	Émile Vandersteen	DEF	BLG	8	2	236	4
+																		86	Olivier Sanguinetti	DEF	CDM	12	12	1080	6.6		86	Oriol Montagut	DEF	LUT	12	10	920	1		86	Théo Gastaldi	MID	CDM	10	0	354	4
+																		87	Yvan Massena	MID	CDM	12	10	690	6.6		87	Danilo Della Rocca	DEF	LUT	12	5	572	1		87	Keiran Standish	FWD	LUT	12	3	475	4
+																		88	Antoine Ferracci	MID	CDM	12	10	658	6.6		88	Antoine Ferracci	MID	CDM	12	10	658	1		88	Lander Bruneel	FWD	BLG	12	11	789	4
+																		89	Lucien Debaets	MID	BLG	12	6	652	6.6		89	Pierrick Berthelot	DEF	OL	12	11	971	1		89	Marc Duhr	MID	LUZ	12	1	314	4
+																		90	Renaat Houthoofd	MID	BLG	12	11	809	6.6		90	Sylvain Courtemanche	DEF	OL	12	11	951	1		90	Édouard Laroche	FWD	RCC	12	4	478	3
+																		91	Cyprien Malartre	MID	RCC	12	10	865	6.6		91	Bruno Vandeputte	DEF	BLG	12	10	970	1		91	Damien Roquefeuil	FWD	RCC	12	10	770	3
+																		92	Norbert Schiltz	DEF	LUZ	12	9	680	6.6		92	Jonas Verstraete	DEF	BLG	12	10	907	1		92	Antoine Bagradian	MID	LUT	2	0	41	2
+																		93	Julien Kirsch	MID	LUZ	12	11	973	6.6		93	Alban Fresnaye	DEF	RCC	12	10	734	1		93	Itsuki Sakagami	FWD	LUT	6	1	180	2
+																		94	Marc Duhr	MID	LUZ	12	1	314	6.6		94	Killian Charpentier	DEF	LUZ	12	10	927	1		94	Hippolyte Sergent	FWD	ULT	11	2	400	2
+																		95	Nicolas Glesener	MID	LUZ	12	2	435	6.6											95	Ruben Decoster	MID	BLG	12	4	501	2
+																		96	Aurélien Vanhecke	MID	BLG	10	10	821	6.5											96	Ruben Delacroix	MID	LUT	8	1	205	1
+																		97	Kazuma Shiomi	MID	CDM	10	2	402	6.5											97	Kazuma Shiomi	MID	CDM	10	2	402	1
+																		98	Jonas Verstraete	DEF	BLG	12	10	907	6.5											98	Anatole Vergnaud	MID	ULT	11	0	291	1
+																		99	Gauthier Dewinter	FWD	BLG	12	11	1004	6.5											99	Fabien Blanchet	GK	LUT	12	12	1080	1
+																		100	Kobe Servais	MID	BLG	12	10	851	6.5											100	Brice Viardot	GK	ULT	12	12	1080	1
+																		101	Osamu Matsumoto	MID	RCC	12	7	709	6.5											101	Nicolas Glesener	MID	LUZ	12	2	435	1
+																		102	Louis-Marie Gerbault	MID	ULT	12	11	813	6.5
+																		103	Émile Vandersteen	DEF	BLG	8	2	236	6.4
+																		104	Timothée Arsenault	MID	OL	9	1	303	6.4
+																		105	Damien Roquefeuil	FWD	RCC	12	10	770	6.4
+																		106	Laurent Cantet	MID	RCC	12	11	931	6.4
+																		107	Nolan Perrigault	FWD	RCC	12	11	966	6.2
+																		108	Antoine Bagradian	MID	LUT	2	0	41	6.8
+																		109	Victorin Dauphiné	MID	RCC	4	0	86	6.7
+																		110	Paul Scholer	MID	LUZ	4	0	64	6.6
+																		111	Julien Bellando	FWD	CDM	7	1	168	6.6
+																		112	Nathan Grandmaison	FWD	OL	6	1	149	6.4
