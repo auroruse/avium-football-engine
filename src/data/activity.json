@@ -1,5 +1,61 @@
 [
  {
+  "id": "46713180",
+  "by": "vlxq2",
+  "at": "2026-11-28T17:34:21.529Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0046",
+    "name": "FC Barcino",
+    "field": "stadium",
+    "from": "Estadi Hans Haessig",
+    "to": "Estadi Hans Haessig (85,000)"
+   },
+   {
+    "kind": "teams",
+    "id": "t0048",
+    "name": "Olympique de Massilia",
+    "field": "stadium",
+    "from": "Stade du Bon Dieu Phébus",
+    "to": "Stade du Bon Dieu Phébus (49,500)"
+   },
+   {
+    "kind": "teams",
+    "id": "t0419",
+    "name": "AS Canas",
+    "field": "stadium",
+    "from": "Estadi de Las Esperidas (21,000)",
+    "to": "Estadi de Las Esperidas (18,500)"
+   },
+   {
+    "kind": "teams",
+    "id": "t0051",
+    "name": "Stade Bordigal",
+    "field": "stadium",
+    "from": "Perle du Golfe",
+    "to": "Perle du Golfe (35,000)"
+   },
+   {
+    "kind": "teams",
+    "id": "t0420",
+    "name": "Estadi Olimpic de Pestelliére",
+    "field": "stadium",
+    "from": "Parc dels Espòrts del Pont Jovenal (12,000)",
+    "to": "Parc dels Espòrts del Pont Jovenal (28,000)"
+   },
+   {
+    "kind": "teams",
+    "id": "t0416",
+    "name": "Carestur",
+    "field": "stadium",
+    "from": "Vélodrome-du-Lion (67,000)",
+    "to": "Vélodrome-du-Lion (85,000)"
+   }
+  ]
+ },
+ {
   "id": "5f861634",
   "by": "vlxq2",
   "at": "2026-11-28T17:27:01.801Z",
