@@ -30,9 +30,10 @@ const DIR = mkdtempSync(join(tmpdir(), "lineups-")), ENTRY = join(DIR, "entry.js
 writeFileSync(ENTRY, `export * from ${JSON.stringify(join(ROOT, "src/data/positions.js"))};\n`
   + `export { sposFor } from ${JSON.stringify(join(ROOT, "src/engine/formations.ts"))};\n`
   + `export { meHungarian } from ${JSON.stringify(join(ROOT, "src/engine/assignment.ts"))};\n`
-  + `export { dumpRecords } from ${JSON.stringify(join(ROOT, "src/data/draft.js"))};\n`);
+  + `export { dumpRecords } from ${JSON.stringify(join(ROOT, "src/data/draft.js"))};\n`
+  + `export { bestSquad } from ${JSON.stringify(join(ROOT, "src/data/squads.js"))};\n`);
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [ENTRY, "--bundle", "--format=esm", "--platform=node", `--outfile=${OUT}`, "--log-level=error"]);
-const { ovrAt, posFitCost, posList, fitsPlace, slotLabels, sposFor, meHungarian, dumpRecords } = await import(pathToFileURL(OUT).href);
+const { ovrAt, posFitCost, posList, fitsPlace, slotLabels, sposFor, meHungarian, dumpRecords, bestSquad } = await import(pathToFileURL(OUT).href);
 
 const read = (f) => JSON.parse(readFileSync(join(ROOT, "src/data", f), "utf8"));
 const players = new Map(read("players.json").map(p => [p.id, p]));
@@ -57,32 +58,8 @@ function assign(places, men, score) {
   return places.map((_, i) => (res[i] >= 0 && res[i] < men.length ? men[res[i]] : null));
 }
 
-function pick(t) {
-  const club = !NATIONAL.has(t.file), sq = t.squad, n = sq.length;
-  const xiPos = sposFor(String(t.formation || "4-3-3").trim());
-  const men = sq.filter(Boolean);
-  // The eleven: rating as played, then nearness to his own position, then who stands there now.
-  const xi = assign(xiPos, men, (i, v) => at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + (sq[i] === v ? 1 : 0));
-  const left = men.filter(v => !xi.includes(v));
-  // The bench's places, as the sheet labels them once the eleven is set (a national bench takes its starters' groups).
-  const labels = slotLabels(sposFor, t.formation, n, club).slice(11);
-  let bench;
-  if (club) {
-    // Men of a place's group in it, strongest first, a man staying out of a place he does not fit wherever he can.
-    bench = assign(labels, left, (i, v) => (fitsPlace(own(v), labels[i]) ? 1e6 : 0) + ovr(v) * 100 - i * 0.01 * ovr(v));
-    // Within each group the strongest first: re-deal each group's men over its own places in rating order.
-    for (const g of new Set(labels)) {
-      const idx = labels.map((l, i) => (l === g ? i : -1)).filter(i => i >= 0);
-      // (Equal ratings keep the order they stand in, or two of them trade places on every run.)
-      const got = idx.map(i => bench[i]).filter(Boolean).sort((a, b) => ovr(b) - ovr(a) || sq.indexOf(a) - sq.indexOf(b));
-      idx.forEach((i, k) => { bench[i] = got[k] ?? null; });
-    }
-  } else {
-    // Each bench place covers the starter in the same slot: the best man left for his position, his group first.
-    bench = assign(labels, left, (i, v) => (fitsPlace(own(v), labels[i]) ? 1e6 : 0) + at(v, xiPos[i]) * 100);
-  }
-  return [...xi, ...bench].slice(0, n).concat(Array(Math.max(0, n - 11 - bench.length)).fill(null)).slice(0, n);
-}
+// The eleven and bench, as every deal leaves a club too (src/data/squads.js bestSquad).
+const pick = (t) => bestSquad(t.squad, slotLabels(sposFor, t.formation, t.squad.length, !NATIONAL.has(t.file)), ovr, own, !NATIONAL.has(t.file));
 
 // A national side's 22 from its whole nation. The assignment runs over the men who could matter: for each place, the
 // best few for it, which keeps Nichirin's 875 to a few hundred.

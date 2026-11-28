@@ -4,6 +4,9 @@
 // where given, is a man's own positions; without it a man is judged by the place he stands in. Squads stay at twenty-two
 // places, club and country alike (a club's six newest open until they are filled), so a man comes in only where a place is open.
 
+import { fitsPlace, ovrAt, posFitCost } from "./positions.js";
+import { meHungarian } from "../engine/assignment.ts";
+
 // A man leaving. A starting place he leaves goes to the bench player who fits it best (then the higher rated), whose
 // bench place stays open; a bench place he leaves simply opens.
 export function vacate(squad, i, labels, fit, ovrOf, posOf) {
@@ -56,4 +59,41 @@ export function arrangeBench(squad, labels, posOf, fits) {
   for (const i of idx) { const m = sq[i]; if (!m || placeOf.has(m)) continue;
     const at = out[i] == null ? i : idx.find(j => out[j] == null); if (at != null) out[at] = m; }
   return out;
+}
+
+// THE BEST ELEVEN AND ITS BENCH (test/lineups.mjs, 14 October 2026; and after every deal, Moukden and Kirin, 29 November
+// 2026: "Make clubs reorganize their roster for the best XI automatically after completing a trade"). One optimal
+// assignment of the whole squad to the formation's eleven places: rating as played first (ovrAt, out-of-position drops
+// counted), then the man nearest his own position (posFitCost), then the man already in that place. A club's bench keeps
+// its places by group, each filled by men of that group, strongest first; a national bench covers its eleven slot for slot.
+// `labels` are the squad's slot labels (the formation's eleven, then the bench places); `ovrOf(v)` and `posOf(v)` a man's
+// rating and own positions, for whatever a squad entry is.
+function assign(places, men, score) {
+  const n = Math.max(places.length, men.length);
+  if (!n || !men.length) return places.map(() => null);
+  const a = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i < places.length && j < men.length ? -score(i, men[j]) : 0)));
+  const res = meHungarian(a, n);
+  return places.map((_, i) => (res[i] >= 0 && res[i] < men.length ? men[res[i]] : null));
+}
+export function bestSquad(squad, labels, ovrOf, posOf, club = true) {
+  const sq = squad, n = sq.length, xiPos = labels.slice(0, 11), benchLab = labels.slice(11);
+  const own = (v) => posOf(v) || [], at = (v, place) => ovrAt(ovrOf(v), own(v), place);
+  const men = sq.filter(Boolean);
+  const xi = assign(xiPos, men, (i, v) => at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + (sq[i] === v ? 1 : 0));
+  const left = men.filter(v => !xi.includes(v));
+  let bench;
+  if (club) {
+    // Men of a place's group in it, strongest first, a man staying out of a place he does not fit wherever he can.
+    bench = assign(benchLab, left, (i, v) => (fitsPlace(own(v), benchLab[i]) ? 1e6 : 0) + ovrOf(v) * 100 - i * 0.01 * ovrOf(v));
+    // Within each group the strongest first (equal ratings keep the order they stand in, or two trade places every run).
+    for (const g of new Set(benchLab)) {
+      const idx = benchLab.map((l, i) => (l === g ? i : -1)).filter(i => i >= 0);
+      const got = idx.map(i => bench[i]).filter(Boolean).sort((a, b) => ovrOf(b) - ovrOf(a) || sq.indexOf(a) - sq.indexOf(b));
+      idx.forEach((i, k) => { bench[i] = got[k] ?? null; });
+    }
+  } else {
+    // Each bench place covers the starter in the same slot: the best man left for his position, his group first.
+    bench = assign(benchLab, left, (i, v) => (fitsPlace(own(v), benchLab[i]) ? 1e6 : 0) + at(v, xiPos[i]) * 100);
+  }
+  return [...xi, ...bench].slice(0, n).concat(Array(Math.max(0, n - 11 - bench.length)).fill(null)).slice(0, n);
 }

@@ -1014,7 +1014,9 @@ in the deal and for Free Agents (a search over every free player and manager, be
 click asks where he goes (each club, or free agency).
 Clicking him again takes him out. A man coming in takes the place of a man leaving, the one that fits him best, starters
 first, but never a keeper's place for an outfielder or the other way round; a starting place left with nobody coming in is
-filled from the bench, and anyone still coming in takes an open place. A club that would hold more men than places, or
+filled from the bench, and anyone still coming in takes an open place. Then each club is put in its best eleven and bench
+(squads.js bestSquad, the same assignment as test/lineups.mjs; the user, 29 November 2026: "Make clubs reorganize their
+roster for the best XI automatically after completing a trade"). A club that would hold more men than places, or
 two managers, asks who makes way: each of its men gets Release beside him, and the man picked either goes in the deal (a
 click) or to free agency (Release). Every player shows his transfer value where he stands now (user, the same day). Beside
 the clubs the deal reads as each club's comings and goings, with the value it gets and gives, the place each newcomer

@@ -8,11 +8,12 @@
 // dealPlan works a deal out on the records (a cart's draft laid over them): a man coming in takes the place of a man
 // leaving, the one that fits him best (starters first), never a keeper's place for an outfielder or the other way round;
 // a starting place left with nobody coming in is filled from the bench, the man who fits it best (then the higher rated);
-// any man still coming in takes an open place; the bench is then sorted into its groups.
+// any man still coming in takes an open place; the bench is then sorted into its groups; then each club is put in its
+// best eleven and bench (squads.js bestSquad, Moukden and Kirin, 29 November 2026).
 // A side may not end with more men than places, or with two managers: `need` says which side must pick who makes way.
 // `h` judges squads as rules.js does: h.labels(team), h.fit(own, label), h.ovr(id), h.pos(id).
 import { applyDraft, draftWith, idOf, teamKey } from "./draft.js";
-import { arrangeBench } from "./squads.js";
+import { arrangeBench, bestSquad } from "./squads.js";
 import { fitsPlace, posList } from "./positions.js";
 
 const isNat = (t) => t.file === "AVIUM" || t.file === "ARTERRA";
@@ -133,7 +134,8 @@ export function dealPlan(rec, draft, deal, h) {
       const at = open.reduce((b, i) => (h.fit(own(m.id, lab, i), lab[i]) < h.fit(own(m.id, lab, b), lab[b]) ? i : b));
       sq[at] = m.id; placed.push({ id: m.id, i: at, was: left.find(x => x.i === at)?.was || null });
     }
-    const fin = after > len ? sq : arrangeBench(sq, lab, (id) => posList(h.pos?.(id)), fitsPlace);
+    // Then the club reorganises for its best eleven and bench with the men it now has (squads.js bestSquad).
+    const fin = after > len ? sq : bestSquad(arrangeBench(sq, lab, (id) => posList(h.pos?.(id)), fitsPlace), lab, (id) => h.ovr(id), (id) => posList(h.pos?.(id)), true);
     // Managers: one a side. A man coming in takes the dugout and brings his style.
     const mGo = moves.filter(m => m.kind === "manager" && m.from === k), mCome = moves.filter(m => m.kind === "manager" && m.to === k);
     const mWas = idOf(t.manager) ?? null;

@@ -575,5 +575,15 @@ console.log("\nmoney in deals (28 November 2026)");
   const closed = R.closeRows({ clubs: [{ key: kB, name: "x", year: 1937, income: 2, lines: { gate: 2, tv: 0, prize: 0, commercial: 0, wages: 1, staff: 0, ground: 0, ops: 0 } }] }, led, {});
   ok("closing a season cuts a balance over that season's income to it, then adds the lines", closed[0].line === "cap" && closed[0].amount === -1 && R.balanceOf([...led, ...closed], kB) === 3 && !R.closeRows({ clubs: [{ key: kB, name: "x", year: 1936, income: 2, lines: {} }] }, led, {}).length, closed); }
 
+console.log("a club after a deal stands in its best eleven");
+{ // Moukden and Kirin, 29 November 2026: "Make clubs reorganize their roster for the best XI automatically after completing a trade".
+  const F = rec.teams.find(t => t.code === "FCH"), S = rec.teams.find(t => t.code === "SPK");
+  const star = ids(S).slice(0, 11).filter(Boolean).sort((x, y) => ovr.get(y) - ovr.get(x))[0], back = ids(F).slice(11).find(Boolean);
+  const p = R.dealPlan(rec, null, { sides: [teamKey(F), teamKey(S)], moves: [{ kind: "player", id: star, to: teamKey(F) }, { kind: "player", id: back, to: teamKey(S) }] }, h);
+  const best = (t, sq) => R.bestSquad(sq, h.labels(t), (id) => ovr.get(id) ?? 0, (id) => R.posList(posOfRec.get(id)), true);
+  const f = p.sides?.[teamKey(F)]?.squad, sp = p.sides?.[teamKey(S)]?.squad;
+  ok("the man bought starts, and both clubs end in their best eleven and bench", !p.errors.length && f.slice(0, 11).includes(star)
+    && JSON.stringify(best(F, f)) === JSON.stringify(f) && JSON.stringify(best(S, sp)) === JSON.stringify(sp), p.errors); }
+
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);
