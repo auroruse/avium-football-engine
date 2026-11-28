@@ -830,3 +830,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 346	1936	2026-11-28T18:56:44.208Z	player	p3273	Maxime VAILLANCOURT	CM	78	23	9400000	t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	
 346	1936	2026-11-28T18:56:44.208Z	player	p3469	Ákos TOLVAJ	ST	78	24	14000000	t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	
 346	1936	2026-11-28T18:56:44.208Z	cash		Cash					t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	99400000
+347	1936	2026-11-28T19:01:36.527Z	player	p1213	Orlando CORREA	RB	77	22	7700000	t0204	Viridia Shikisen	t0206	Imperial Sports Society	auroruse	
+347	1936	2026-11-28T19:01:36.527Z	player	p5568	Yuto TOYAMA	CB	75	21	4600000	t0204	Viridia Shikisen	t0206	Imperial Sports Society	auroruse	
+347	1936	2026-11-28T19:01:36.527Z	player	p3243	Ryūnosuke TŌDŌ	ST	78	25	11000000	t0204	Viridia Shikisen	t0206	Imperial Sports Society	auroruse	
+347	1936	2026-11-28T19:01:36.527Z	player	p1526	Sheng HUANG	AM/LW	82	24	23000000	t0206	Imperial Sports Society	t0204	Viridia Shikisen	auroruse	
