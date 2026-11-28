@@ -35,38 +35,6 @@
  },
  {
   "by": "mrrv533-creator",
-  "at": "2026-11-28T23:11:08.867Z",
-  "approved": [],
-  "id": "cdb48b18",
-  "kind": "deal",
-  "team": "t0001",
-  "teamName": "Arminia Berelstein",
-  "sides": [
-   "t0001",
-   "t0124"
-  ],
-  "names": {
-   "t0001": "Arminia Berelstein",
-   "t0124": "Winscor FC"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1057",
-    "to": "t0001",
-    "fee": 26800000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0124": []
-  },
-  "locks": [
-   "p:p1057"
-  ]
- },
- {
-  "by": "mrrv533-creator",
   "at": "2026-11-28T23:14:02.033Z",
   "approved": [],
   "id": "80ed6339",
