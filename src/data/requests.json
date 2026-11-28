@@ -32,5 +32,37 @@
   "locks": [
    "p:p3862"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-28T22:51:46.002Z",
+  "approved": [],
+  "id": "c3379ace",
+  "kind": "deal",
+  "team": "t0013",
+  "teamName": "HFC Zürmark",
+  "sides": [
+   "t0013",
+   "t0192"
+  ],
+  "names": {
+   "t0013": "HFC Zürmark",
+   "t0192": "Olimpia Trinacria"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3164",
+    "to": "t0013",
+    "fee": 18600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0192": []
+  },
+  "locks": [
+   "p:p3164"
+  ]
  }
 ]
