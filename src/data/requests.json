@@ -98,5 +98,37 @@
   "locks": [
    "p:p5482"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-28T23:14:02.033Z",
+  "approved": [],
+  "id": "80ed6339",
+  "kind": "deal",
+  "team": "t0002",
+  "teamName": "Alemannia Haneburg 1900",
+  "sides": [
+   "t0002",
+   "t0045"
+  ],
+  "names": {
+   "t0002": "Alemannia Haneburg 1900",
+   "t0045": "Stade Lutècienne"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3257",
+    "to": "t0002",
+    "fee": 12900000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0045": []
+  },
+  "locks": [
+   "p:p3257"
+  ]
  }
 ]
