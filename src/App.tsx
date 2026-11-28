@@ -44,7 +44,11 @@ import { OVERSEER, clubLevel, clubNations, isNational, liveNewMan, mgrNations, n
 import { activitySize, publicLog } from "./data/activity.js";
 import { cartItems, withoutItem } from "./data/cart.js";
 import { arrangeBench, placeFor, vacate, without } from "./data/squads.js";
-import { dealPlan } from "./data/deals.js";
+import { dealMoney, dealPlan } from "./data/deals.js";
+import { COSTS as FIN_COSTS, F as FIN, INCOME as FIN_INCOME, LINE_NAME as FIN_LINE, LINE_SHORT as FIN_SHORT, balancesOf, booksSet, feesOf, managerWage, parseLedger, pickValue, projection, seasonsOf, wageOf } from "./data/finance.js";
+import booksRec from "./data/books.json";
+import loansRec from "./data/loans.json";
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from "recharts";
 // The position grid and the fit cost (src/data/positions.js), shared with the registry server.
 import { CLUB_BENCH, GROUP_NAME, POSITIONS, POS_GROUP as GROUP_OF, POS_ROLE, clubBench, fitsPlace, ovrAt, ownFor, posDrop, posFitCost, posList, posText } from "./data/positions.js";
 import stadiumsTSV from "./stadiums.tsv?raw";
@@ -108,7 +112,15 @@ const readPatch = (k) => { try { const d = JSON.parse(localStorage.getItem(k)); 
 // THE RECORDS AS MAIN HAS THEM (src/data/live.js): the bundle's, with what main has changed since the commit it was
 // built from laid over, as the registry answered before the app loaded (src/main.tsx). Changes after that come in while
 // the page is open (the App's live poll), so a save shows for everyone without waiting for the site to redeploy.
-const RAW_BUILT = { players: playersRec, managers: managersRec, teams: teamsRec, sheets: sheetsRec, leagues: leaguesRec, editors: editorsRec };
+const RAW_BUILT = { players: playersRec, managers: managersRec, teams: teamsRec, sheets: sheetsRec, leagues: leaguesRec, editors: editorsRec, loans: loansRec };
+// THE LATEST BOOKS (src/data/finance.js, written by `node test/finance.mjs close`): each club's season as it was read and
+// what each league pays. Avium's only: Arterra has no money at all (the user, 28 November 2026).
+const BOOKS = ARTERRA ? { leagues: {}, clubs: {} } : booksRec;
+// A sum of money to a tenth of a million: $324.3M, $832K, -$6.9M, +$11.5M with `sign`.
+const finM = (v, sign) => { if (v == null) return "\u2013"; const a = Math.abs(v), s = v < 0 ? "\u2212" : sign && v > 0 ? "+" : "";
+  return s + "$" + (a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : String(Math.round(a))); };
+// The colour each line of the books wears on every screen.
+const FIN_CLR = { gate: "#81a1c1", tv: "#b48ead", prize: "#ebcb8b", commercial: "#8fbcbb", wages: "#bf616a", staff: "#d08770", ground: "#8a9ab0", ops: "#5e6f88" };
 let LIVE = (globalThis as any).__aviumLive || null;
 let RAW = applyLive(RAW_BUILT, LIVE);
 let EDITORS = RAW.editors;
@@ -3457,7 +3469,8 @@ const REG_PORTAL = { ...REG_HOME, sec: "home" };
 // Players and Managers are pages of Registry (its page bar), not sections of their own (the user, 9 Oct 2026). Registry
 // was Home until the user renamed it the same day; its id stays home.
 const UX_SECS = [["home", "Registry"], ["competitions", "Competitions"], ...(TOURNAMENTS_ENABLED ? [["tournaments", "Tournaments"]] : [])];
-const UX_HOME_PAGES = [["home", "Overview"], ["teams", "Teams"], ["players", "Players"], ["managers", "Managers"], ["stadiums", "Stadiums"], ["trades", "Trades"], ["changes", "Rating Changes"]];
+const UX_HOME_PAGES = [["home", "Overview"], ["teams", "Teams"], ["players", "Players"], ["managers", "Managers"], ["stadiums", "Stadiums"], ["trades", "Trades"],
+  ...(ARTERRA ? [] : [["finances", "Finances"]]), ["changes", "Rating Changes"]];
 // THE ARCHIVE'S COMPETITIONS (Competitions, 9 October 2026): what kind each is, the nation a domestic one belongs to, and
 // every name one goes by, for an address read before the archive's index has arrived.
 const UX_KINDS = [["league", "Leagues"], ["cup", "Cups"], ["intl", "International"], ["retired", "Retired"]];
@@ -3483,6 +3496,9 @@ const UX_AGES = [["", "All Ages"], ["u21", "Under 21"], ["u23", "Under 23"], ["2
 const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23" ? a < 23 : k === "24" ? a >= 24 && a <= 29 : a >= 30));
 const UX_POS_GROUPS = [["GK", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
 // A manager's seats, as the Managers page filters them: a club, a national side, both, or neither.
+// Registry, Teams, Finances: each money column's value off a club's books (finClub).
+const FIN_TM = { bal: c => c.balance, inc: c => c.last.income, wage: c => c.wages, wpct: c => c.wages / (c.last.income || 1), res: c => c.last.result,
+  fees: c => c.fees.got - c.fees.paid, fans: c => c.detail?.following ?? null };
 const UX_SEATS = [["", "All Seats"], ["club", "Clubs"], ["nt", "National Teams"], ["both", "Both"], ["none", "Free Agents"]];
 // A list table's row height (ux-tbl's): the Players table draws only the rows in view, and arrow keys keep the picked
 // row in view.
@@ -8995,11 +9011,12 @@ export default function App() {
     if ((tab !== "leagues" && tab !== "live" && tab !== "editor") || pstats) return;
     let dead = false;
     (async () => {
-      const seasons = [], changelog = [], hof = [], winnersRaw = [], trades = [];
+      const seasons = [], changelog = [], hof = [], winnersRaw = [], trades = [], finance = [];
       const mdFiles = new Set(PSTATS_HERE.filter(f => /\.md$/i.test(f)).map(f => f.replace(/\.md$/i, "")));
       await Promise.all(PSTATS_HERE.map(async (f) => {
         if (/\.md$/i.test(f)) return;                             // reports are fetched when opened
         if (/^trades\.tsv$/i.test(f) && liveText(LIVE, "trades/" + WORLD) != null) { trades.push(...parseTrades(liveText(LIVE, "trades/" + WORLD))); return; }
+        if (/^finance\.tsv$/i.test(f) && liveText(LIVE, "finance/" + WORLD) != null) { finance.push(...parseLedger(liveText(LIVE, "finance/" + WORLD))); return; }
         const res = await fetch(PSTATS_DIR + f).catch(() => null);
         if (!res || !res.ok) return;
         const text = await res.text();
@@ -9007,6 +9024,7 @@ export default function App() {
         if (/(^|\/)winners\.tsv$/i.test(f)) { winnersRaw.push([f.split("/")[0], text]); return; }
         if (/(^|\/)hof\.tsv$/i.test(f)) { hof.push(...parseHof(text)); return; }
         if (/^trades\.tsv$/i.test(f)) { trades.push(...parseTrades(text)); return; }
+        if (/^finance\.tsv$/i.test(f)) { finance.push(...parseLedger(text)); return; }
         const m = f.match(/^(.+)\/(?:(\d{2})-(\d{2})|(\d{4}))\.tsv$/i);
         if (!m) return;
         const yr = m[4] ? +m[4] : pstatsYear(m[3]);
@@ -9062,7 +9080,7 @@ export default function App() {
       if (dead) return;
       seasons.sort((a, b) => a.ord - b.ord || a.comp.localeCompare(b.comp));   // chronological, as the changelog is
       if (Object.keys(mdSeed).length) setLgMd(m => ({ ...mdSeed, ...m }));
-      setPstats({ seasons, changelog, hof, trades });
+      setPstats({ seasons, changelog, hof, trades, finance });
     })();
     return () => { dead = true; };
   }, [tab, pstats]);
@@ -10511,11 +10529,13 @@ export default function App() {
         const r = await fetch(`${REGISTRY}/live?built=${sha}`), d = r.ok ? await r.json() : null;
         if (!d || d.v !== 1 || !d.files || d.head === LIVE?.head) return;
         const trades = liveText(d, "trades/" + WORLD), tradesWas = liveText(LIVE, "trades/" + WORLD);
+        const books = liveText(d, "finance/" + WORLD), booksWas = liveText(LIVE, "finance/" + WORLD);
         const raw = applyLive(RAW_BUILT, d);
         LIVE = d; RAW = raw; EDITORS = raw.editors; BUILT_NOW = recordsOf(raw);
         const base = baseOver(BUILT_NOW);
         recBaseRef.current = base; setRecBase(base); showRecords(applyDraft(base, draftRef.current));
         if (trades != null && trades !== tradesWas) setPstats(p => (p ? { ...p, trades: parseTrades(trades) } : p));
+        if (books != null && books !== booksWas) { setPstats(p => (p ? { ...p, finance: parseLedger(books) } : p)); setLedgerAdd([]); }
       } catch {} finally { busy = false; }
     };
     const id = setInterval(ask, 60e3);
@@ -10561,6 +10581,8 @@ export default function App() {
       if (!res.ok) { setReqMsg(m => ({ ...m, [r.id]: (data.errors || [data.error || `The registry answered ${res.status}`]).join(" ") })); loadRequests(); return false; }
       if (data.apply) showRecords(applyDraft(landed(data.apply), draft));
       if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
+      if (data.money?.length) setLedgerAdd(a => [...a, ...data.money]);
+      if ((r.moves || []).some(m => m.kind === "pick")) loadDrafts();
       return true;
     } catch (e) { setReqMsg(m => ({ ...m, [r.id]: String(e?.message || e) })); return false; }
     finally { setReqBusy(null); }
@@ -12302,6 +12324,28 @@ export default function App() {
   // laid over them, and his rating's trend off the changelog, read the same way test/values.mjs reads them.
   const uxValueCtx = useMemo(() => valueContext(applyDraft(recBase, draft).teams, (f) => sposFor(FORM_SPOS[f] ? f : "4-3-3"), idOf), [recBase, draft]);
   const uxTrends = useMemo(() => trendsOf(pstats?.changelog || []), [pstats]);
+  // THE BOOKS, AS THIS PAGE HAS THEM (src/data/finance.js; DESIGN.md, Finances and fees): the ledger off the archive, with
+  // the rows this page's own deals have just added until main's ledger comes round again; every club's balance; and
+  // today's wages, a man's weight times what his club's league paid a weight of 1 in the latest closed books.
+  const [ledgerAdd, setLedgerAdd] = useState([]);
+  const ledger = useMemo(() => (ARTERRA ? [] : [...(pstats?.finance || []), ...ledgerAdd]), [pstats, ledgerAdd]);
+  const finBal = useMemo(() => balancesOf(ledger), [ledger]);
+  const finIdx = useMemo(() => { const by = new Map(); for (const r of ledger) (by.get(r.team) || by.set(r.team, []).get(r.team)).push(r); return by; }, [ledger]);
+  const finBooks = useMemo(() => (ARTERRA ? new Set() : booksSet(recBase)), [recBase]);
+  const finLeagueOf = (k) => BOOKS.clubs[k]?.league || recTeam.get(k)?.group || "";
+  const finScaleOf = (k) => BOOKS.leagues[finLeagueOf(k)]?.scale || 0;
+  const finWage = (id, k) => { const r = recNow(id), at = k || whereIs.get(id)?.club?.key; return r && at && finBooks.has(at) ? wageOf(r, finScaleOf(at)) : null; };
+  const finMgrWage = (id, k) => { const r = id ? mgrNow(id) : null; return r && k && finBooks.has(k) ? managerWage(r, finScaleOf(k)) : null; };
+  // A club's books: its balance, its closed seasons, today's wages, and the season to come as it would close today.
+  const finClub = (k) => { if (!finBooks.has(k)) return null;
+    const t = curRecs.teams.find(x => teamKey(x) === k), rows = finIdx.get(k) || [], seasons = seasonsOf(rows, k), last = seasons[0] || null;
+    const men = (t?.squad || []).map(idOf).filter(Boolean), wages = men.reduce((a, id) => a + (finWage(id, k) || 0), 0), staff = finMgrWage(idOf(t?.manager), k) || 0;
+    return { k, team: t, men, rows, balance: finBal.get(k) || 0, seasons, last, wages, staff, next: projection(last, wages, staff), fees: feesOf(rows, k, null), detail: BOOKS.clubs[k] || null }; };
+  // How the books stand, for a deal's money to be judged here as the server will judge it (src/data/deals.js dealMoney).
+  const finNow = () => (ARTERRA ? null : { books: finBooks, balance: finBal, value: (id) => trValueAll("player", id) || 0, pickValue,
+    draft: draftNow && draftNow.status !== "done" ? draftNow : null, loans: RAW.loans || [], over: overseer });
+  const [uxFinCities, setUxFinCities] = useState(false);            // Club finances: every city it is followed in, open
+  const [uxFinLg, setUxFinLg] = useState(null);                   // Finances: the league picked
   // When each changelog batch fell, on uxWhen's scale: a competition season's batch at that season; a batch tied to no
   // competition (a general rebalance, the international one) just after the newest season filed before it, since the
   // file runs in the order the batches were made.
@@ -12561,7 +12605,7 @@ export default function App() {
   const [mgEdit, setMgEdit] = useState(false);       // a manager's own page open for editing (the overseer's)
   const [mgOvr, setMgOvr] = useState(null);         // the rating being typed on a manager's page
   const [edRoll, setEdRoll] = useState({});         // the Roll panel's figures, by side: { target, lo, hi }
-  const [ucAdd, setUcAdd] = useState("fa");          // where men come from beside a club's squad: "fa", "mine", "new"
+  const [ucAddRaw, setUcAdd] = useState("fa");          // where men come from beside a club's squad: "fa", "mine", "new"
   const [ucQ, setUcQ] = useState("");                // the search over that list
   const [ucLine2, setUcLine2] = useState("ALL");     // a national side's nationals by line
   const [ucForOff, setUcForOff] = useState(false);   // the list's "for the place picked" let go
@@ -12608,6 +12652,8 @@ export default function App() {
   const [uxTmNat, setUxTmNat] = useState("");
   const [uxTmLg, setUxTmLg] = useState("");
   const [uxTmSort, setUxTmSort] = useState({ k: "ovr", asc: false });
+  const [uxTmFin, setUxTmFin] = useState(false);
+  const [uxTmHov, setUxTmHov] = useState(null);                   // Teams, Finances card: the ring slice under the pointer                  // Teams, clubs: the money columns in place of the squad's
   const [uxTmPick, setUxTmPick] = useState(null);
   const uxTmBox = useRef(null), uxTmTop = useRef(0);
   // THE STADIUMS PAGE (Moukden and Kirin, 14 October 2026): the search, the nation, the sort and the ground on the card.
@@ -12623,11 +12669,12 @@ export default function App() {
     if (tab === "leagues" && reg.sec === "nations") {
       const tm = reg.team ? teams.find(x => x.id === reg.team) : null;
       if (tm) { segs.push(isIntlLeague(tm.league) ? "national-teams" : "clubs", String(tm.code || urlSlug(tm.name)).toLowerCase());
-                if (reg.tab === "history" || reg.tab === "honours") segs.push("history"); }
+                if (reg.tab === "history" || reg.tab === "honours") segs.push("history"); else if (reg.tab === "finances") segs.push("finances"); }
       else if (reg.nation) segs.push("nations", reg.nation.toLowerCase());
     }
     if (tab === "leagues" && reg.sec === "teams") { segs.push("teams"); if (uxTmView !== TM_VIEW0) segs.push(uxTmView === "nt" ? "national-teams" : "clubs"); }
     if (tab === "leagues" && reg.sec === "trades") { segs.push("trades"); if (reg.trSeason) segs.push(String(reg.trSeason)); }
+    if (tab === "leagues" && reg.sec === "finances") segs.push("finances");
     if (tab === "leagues" && reg.sec === "stadiums") segs.push("stadiums");
     if (tab === "leagues" && reg.sec === "managers") {
       segs.push("managers");
@@ -12710,7 +12757,7 @@ export default function App() {
       : teams.find(x => isIntlLeague(x.league) === nt && sideShown(x) && (x.code || "").toLowerCase() === String(code).toLowerCase()) || null;
     const teamPage = (tm, tb) => { if (worldOf(tm) !== w) setWorld(worldOf(tm));
       setReg({ ...REG_HOME, nation: nationCodeOf(tm), team: tm.id,
-               tab: tb === "history" || tb === "honours" ? "history" : null }); };
+               tab: tb === "history" || tb === "honours" ? "history" : tb === "finances" ? "finances" : null }); };
     const people = (face, item, sub) => {
       setReg({ ...REG_HOME, sec: face === "managers" ? "managers" : "players", tab: String(sub || "").toLowerCase() === "history" ? "history" : null });
       setLgComp(LG_ALL_PLAYERS); setLgSub(face);
@@ -12758,6 +12805,7 @@ export default function App() {
     if (s1 === "clubs" || s1 === "national-teams") { const tm = byCode(s1 === "national-teams", s2); if (tm) teamPage(tm, s3); else setReg(REG_HOME); return; }
     if (s1 === "teams") { setReg({ ...REG_HOME, sec: "teams" }); setUxTmView(s2.toLowerCase() === "national-teams" ? "nt" : s2.toLowerCase() === "clubs" ? "clubs" : TM_VIEW0); return; }
     if (s1 === "trades") { setReg({ ...REG_HOME, sec: "trades", trSeason: /^\d{4}$/.test(s2) ? +s2 : null }); return; }
+    if (s1 === "finances") { setReg({ ...REG_HOME, sec: "finances" }); return; }
     if (s1 === "stadiums") { setReg({ ...REG_HOME, sec: "stadiums" }); return; }
     if (s1 === "players") {
       const f = s2.toLowerCase();
@@ -12947,7 +12995,7 @@ export default function App() {
     setRegQ(""); setRegQOpen(false);
     if (sec === "nations") { regGo({}); return; }
     setPlayerOpen(null); setTab("leagues");
-    if (sec === "teams" || sec === "trades" || sec === "stadiums") { setReg({ ...REG_HOME, sec }); return; }
+    if (sec === "teams" || sec === "trades" || sec === "stadiums" || sec === "finances") { setReg({ ...REG_HOME, sec }); return; }
     if (sec === "competitions") { setReg({ ...REG_HOME, sec }); if (world !== "avium") setWorld("avium"); return; }
     setReg({ ...REG_HOME, sec });
     lgOpenComp(LG_ALL_PLAYERS);
@@ -13567,12 +13615,12 @@ export default function App() {
   // A manager's page, opened from the Managers page or wherever his name is shown.
   const uxMgr = tab === "leagues" && reg.sec === "managers" && reg.mgr ? uxManagers.find(m => m.id === reg.mgr) || null : null;
   const uxScreen = tab !== "leagues" ? null : uxPlayerName ? (reg.tab === "history" ? "playerhist" : "player")
-    : uxMgr ? "manager" : reg.sec === "managers" ? "managers" : reg.sec === "teams" ? "teams" : reg.sec === "trades" ? "trades" : reg.sec === "stadiums" ? "stadiums"
+    : uxMgr ? "manager" : reg.sec === "managers" ? "managers" : reg.sec === "teams" ? "teams" : reg.sec === "trades" ? "trades" : reg.sec === "finances" ? "finances" : reg.sec === "stadiums" ? "stadiums"
     : reg.sec === "players" && lgSub === "changelog" && !playerOpen ? "changes"
     : reg.sec === "players" && lgSub !== "changelog" && !playerOpen ? "players"
     : reg.sec === "home" || (reg.sec === "nations" && !reg.nation && !reg.team) ? "home"
     : reg.sec === "nations" && !reg.team && reg.nation && regNationBy.has(reg.nation) ? "nation"
-    : reg.sec === "nations" && regTeamObj ? (reg.tab === "history" || reg.tab === "honours" ? "clubhist" : "club")
+    : reg.sec === "nations" && regTeamObj ? (reg.tab === "history" || reg.tab === "honours" ? "clubhist" : reg.tab === "finances" && finBooks.has(regTeamObj.rkey) ? "clubfin" : "club")
     : reg.sec === "competitions" ? (reg.page === "h2h" ? "h2h" : reg.page === "afa" ? "cafa" : reg.page === "years" || reg.year ? "cyear" : !reg.comp ? "comps" : reg.tab === "season" ? "cseason" : reg.tab === "records" ? "crecords" : reg.tab === "draft" ? "cdraft" : "comp")
     : null;
   // Play Match: its page while no match is on (a live or finished match draws over the whole window).
@@ -13899,7 +13947,7 @@ export default function App() {
   // ── The top bar ──
   // A nation's pages and its clubs', the players and the managers are all reached from Home, so Home stays lit on them.
   const uxSecOn = (id) => id === "editor" ? tab === "editor" : id === "tournaments" ? tab === "tournament"
-    : tab === "leagues" && (reg.sec === id || (id === "home" && ["nations", "players", "managers", "teams", "stadiums"].includes(reg.sec)));
+    : tab === "leagues" && (reg.sec === id || (id === "home" && ["nations", "players", "managers", "teams", "stadiums", "trades", "finances"].includes(reg.sec)));
   const uxGoSec = (id) => {
     setUxMenu(null); setAcctOpen(false);
     if (id === "editor") { setTab("editor"); return; }
@@ -15292,6 +15340,15 @@ export default function App() {
   const trFrom = (m) => { if (m.kind !== "manager") return whereIs.get(m.id)?.club?.key || null;
     const t = edSidesOfMgr(m.id).find(x => !isNational(x)); return t ? teamKey(t) : null; };
   const trPlanOf = (dl) => (dl && dl.sides.length && (dl.sides.length > 1 || dl.fa) ? dealPlan(recBase, draft, { sides: dl.sides, moves: dl.moves }, judge) : null);
+  // THE MONEY IN IT (src/data/deals.js dealMoney; the user, 28 November 2026), judged here as the server will: who pays what,
+  // each club's balance after, and, where one person answers for every club, what each gives against what it gets.
+  const trIsMan = (m) => m.kind !== "pick" && m.kind !== "cash";
+  const trBanded = (plan) => !overseer && (plan?.parts || []).every(k => edMine(k));
+  const trPayOf = (plan) => (!ARTERRA && plan?.moves && plan.parts ? dealMoney(recBase, plan, finNow(), { banded: trBanded(plan) }) : null);
+  // A club's picks in the coming draft: those it holds on the board and, for the overseer, the one the tables give it.
+  const trPicksOf = (key) => (!draftNow || draftNow.status === "done" || !finBooks.has(key) ? []
+    : draftNow.picks.filter(p => !p.player && (p.club === key || (p.club == null && overseer && drTables?.[p.n - 1] === key))));
+  const trLoan = (id) => (RAW.loans || []).find(l => l.id === id) || null;
   const trNew = (side) => { setTrOpen(null); setTrArm(null); setTrMsg(null); setTrNote(""); setTrQ(""); setTrPick(null); setTrDeal(trFresh(side)); };
   // An offer opened: this person's club on the left (the one they sent it for, or the one it waits on them for).
   const trMineIn = (r) => { const ss = r.sides || [r.team, r.other].filter(Boolean);
@@ -15299,7 +15356,7 @@ export default function App() {
     return ss.find(k => Object.keys(r.needs || {}).includes(k) && (overseer ? (scope.nations || []).includes(edNatOf(k)) : ownsKey(k)))
       || Object.keys(r.needs || {})[0] || ss[0]; };
   const trView = (r) => { const ss = r.sides || [r.team, r.other].filter(Boolean), mine = trMineIn(r), sides = [mine, ...ss.filter(k => k !== mine)];
-    const fa = (r.moves || []).some(m => !trFrom(m) && m.to);
+    const fa = (r.moves || []).some(m => trIsMan(m) && !trFrom(m) && m.to);
     setTrOpen(r.id); setTrArm(null); setTrMsg(null); setTrNote(""); setTrQ(""); setTrPick(null);
     setTrDeal({ sides, fa, tab: sides[1] || (fa ? "FA" : null), moves: r.moves || [] }); };
 
@@ -15324,6 +15381,7 @@ export default function App() {
             <PlayerShot name={r?.name || ""} size={26} />
             <span className="ux-tr-nm"><SlideName text={fullDisplayName(r?.name || id)} /></span>
             {m && <span className={"ux-tr-tag" + st}>{tagOf()}</span>}
+            {!m && kind === "player" && trLoan(id) && <span className="ux-tr-tag">On Loan</span>}
             {trValue(kind, id)}
             {r && (kind === "manager" ? uxBadge(r.ovr) : manBadge(id, r.ovr))}
           </button>
@@ -15355,6 +15413,7 @@ export default function App() {
         {tm && <TeamCrest team={tm} size={34} />}
         <span className="ux-tr-hn">{head || <b><SlideName text={t.name.trim()} /></b>}
           <span>{edDots(tm?.league || t.group, natOptions.name.get(edNatOf(key)) || edNatOf(key))}</span></span>
+        {finBooks.has(key) && pstats && <span className="ux-tr-bal" title="Balance"><b style={{ ...mono, color: (finBal.get(key) || 0) < 0 ? "var(--ux-loss)" : undefined }}>{finM(finBal.get(key) || 0)}</b><span>Balance</span></span>}
         <span className={"ux-tr-cnt" + (count > sq.length ? " ux-over" : "")} title="Men For Places"><b style={mono}>{count}</b>/<span style={mono}>{sq.length}</span></span>
       </div>
       {need.length > 0 && <div className="ux-tr-need" role="status">{askM ? `Pick Where ${trManName("manager", mgr)} Goes` : `${count - sq.length} Too Many: Pick Who Makes Way`}</div>}
@@ -15366,6 +15425,21 @@ export default function App() {
         {sq.slice(0, 11).map((id, i) => (id ? trRow(dl, "player", id, lab[i], key, live, askP) : open(i)))}
         <div className="ux-tr-sub">Bench</div>
         {sq.slice(11).map((id, j) => (id ? trRow(dl, "player", id, benchPos(id, 11 + j), key, live, askP) : open(11 + j)))}
+        {trPicksOf(key).length > 0 && <div className="ux-tr-sub">Picks</div>}
+        {trPicksOf(key).map(p => { const m = dl.moves.find(x => x.kind === "pick" && x.draft === draftNow.id && x.n === p.n) || null, dests = dl.sides.filter(x => x !== key && finBooks.has(x));
+          const held = requests.some(r => !r.declined && r.id !== trOpen && (r.locks || []).includes(`k:${draftNow.id}:${p.n}`));
+          // A click sends it to the next club it can go to, and past the last takes it out.
+          const click = () => trSet(d => { const rest = d.moves.filter(x => !(x.kind === "pick" && x.draft === draftNow.id && x.n === p.n)), at = m ? dests.indexOf(m.to) : -1, to = dests[at + 1];
+            return { ...d, moves: to ? [...rest, { kind: "pick", draft: draftNow.id, n: p.n, from: key, to }] : rest }; });
+          return (
+            <div key={"pk" + p.n} className={"ux-tr-row" + (m ? " ux-st-out" : "") + (held ? " ux-held" : "")}>
+              <button type="button" className="ux-btnreset ux-tr-man" disabled={!live || held || !dests.length} aria-pressed={!!m} onClick={click}>
+                <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>PK</b>
+                <span className="ux-tr-nm">Pick <span style={mono}>{p.n}</span>, {draftNow.year} Draft</span>
+                {m && <span className="ux-tr-tag ux-st-out">To {edTeamRec(m.to)?.code || trName(m.to)}</span>}
+                <span className="ux-tr-val" style={mono}>{finM(pickValue(p.n, draftNow.picks.length))}</span>
+              </button>
+            </div>); })}
       </div></>);
   };
   // Free agency in the deal: every free player and manager, best first, searched; a click signs him.
@@ -15394,8 +15468,8 @@ export default function App() {
   const trOthers = (dl, plan, edit) => {
     const others = dl.sides.slice(1), tabs = [...others, ...(dl.fa ? ["FA"] : [])], tab = tabs.includes(dl.tab) ? dl.tab : tabs[0] || null;
     const changing = edit && !dl.counter;
-    const drop = (k) => trSet(d => ({ ...d, ...(k === "FA" ? { fa: false, moves: d.moves.filter(m => trFrom(m)) }
-      : { sides: d.sides.filter(x => x !== k), moves: d.moves.filter(m => m.to !== k && trFrom(m) !== k) }), tab: null }));
+    const drop = (k) => trSet(d => ({ ...d, ...(k === "FA" ? { fa: false, moves: d.moves.filter(m => !trIsMan(m) || trFrom(m)) }
+      : { sides: d.sides.filter(x => x !== k), moves: d.moves.filter(m => m.to !== k && (trIsMan(m) ? trFrom(m) : m.from) !== k) }), tab: null }));
     const add = (it) => trSet(d => (it.k === "FA" ? { ...d, fa: true, tab: "FA" } : { ...d, sides: [...d.sides, it.k], tab: it.k }));
     const need = (k) => (plan?.need || []).some(n => n.side === k);
     return (
@@ -15416,25 +15490,56 @@ export default function App() {
   // THE DEAL: each club's comings and goings (the place each man coming in takes, and whose it was), whether it fits, and
   // what can be done with it: Confirm, Send Offer, Apply Now (the overseer), or an offer's Accept, Counter and Decline.
   const trSum = (dl, plan, r, edit) => {
-    const moves = dl.moves.map(m => ({ ...m, from: trFrom(m) })), fits = !!plan && !plan.errors.length;
-    const keys = dl.sides.filter(k => k === dl.sides[0] || moves.some(m => m.from === k || m.to === k));
+    const all = dl.moves.map(m => (trIsMan(m) ? { ...m, from: trFrom(m) } : m)), moves = all.filter(trIsMan), extra = all.filter(m => !trIsMan(m));
+    const pay = trPayOf(plan), fits = !!plan && !plan.errors.length && !(pay && pay.errors.length);
+    const keys = dl.sides.filter(k => k === dl.sides[0] || all.some(m => m.from === k || m.to === k));
+    const setMan = (m, patch) => trSet(d => ({ ...d, moves: d.moves.map(x => (x.kind === m.kind && x.id === m.id ? { ...x, ...patch } : x)) }));
+    const amount = (e) => { const v = parseFloat(e.target.value); return Number.isFinite(v) && v > 0 ? Math.round(v * 1e6) : 0; };
+    // A fee rides on a man who goes from one club with books to another: what the club he joins pays the one he leaves.
+    const feeRow = (m) => { if (!(m.from && m.to && finBooks.has(m.from) && finBooks.has(m.to))) return null;
+      if (!edit) return m.fee || m.loan ? <div className="ux-tr-fee">{m.loan && <span className="ux-tr-tag">Loan</span>}{m.fee ? <span>Fee <b style={mono}>{finM(m.fee)}</b></span> : null}</div> : null;
+      return (
+        <div className="ux-tr-fee">
+          <label>Fee<span className="ux-tr-money"><i>$</i><input type="number" min="0" step="0.1" inputMode="decimal" style={mono} aria-label={"Fee For " + trManName(m.kind, m.id)}
+            value={m.fee ? m.fee / 1e6 : ""} placeholder="0" onChange={e => setMan(m, { fee: amount(e) || undefined })} /><i>M</i></span></label>
+          {m.kind === "player" && <label className="ux-tr-chk"><input type="checkbox" checked={!!m.loan} onChange={e => setMan(m, { loan: e.target.checked || undefined })} />Loan</label>}
+          {m.kind === "player" && <span className="ux-dim">Wage <b style={mono}>{finM(finWage(m.id, m.to) || 0)}</b></span>}
+        </div>); };
     const line = (m, side) => {
       const p = m.kind === "manager" ? mgrNow(m.id) : recNow(m.id), s = plan?.sides?.[side], at = s?.ins.find(x => x.id === m.id), lab = edLab(edTeamRec(side));
       const pos = m.kind === "manager" ? "MGR" : posOfId(m.id);
       const where = m.kind === "manager" ? "Manager" : at ? <>{at.was ? <>For {fullDisplayName(recNow(at.was)?.name || "")}</> : at.i < 11 ? "Starts" : "Bench"}<span className="ux-ed-dot">&middot;</span>
         <b style={{ ...mono, color: POS_CLR[lab[at.i]] }}>{lab[at.i]}</b></> : m.from ? <>From <SlideName text={trName(m.from)} /></> : "Free Agent";
       return (
-        <div key={"i" + m.kind + m.id} className="ux-tr-line">
+        <Fragment key={"i" + m.kind + m.id}>
+        <div className="ux-tr-line">
           <b className="ux-tr-pos" style={{ ...mono, color: m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</b>
           <span className="ux-tr-ln"><b><SlideName text={fullDisplayName(p?.name || m.id)} /></b><span>{where}</span></span>
           {trValue(m.kind, m.id)}
           {p && (m.kind === "manager" ? uxBadge(p.ovr) : manBadge(m.id, p.ovr))}
-        </div>);
+        </div>
+        {feeRow(m)}
+        </Fragment>);
     };
+    // A pick or a line of cash in the deal, as the club getting it or giving it reads it.
+    const extraLine = (m, k) => (
+      <div key={m.kind + (m.kind === "pick" ? m.n : m.from + m.to) + k} className="ux-tr-line">
+        <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>{m.kind === "pick" ? "PK" : "$"}</b>
+        <span className="ux-tr-ln"><b>{m.kind === "pick" ? <>Pick <span style={mono}>{m.n}</span></> : "Cash"}</b>
+          <span>{m.to === k ? <>From <SlideName text={trName(m.from)} /></> : <>To <SlideName text={trName(m.to)} /></>}</span></span>
+        <span className="ux-tr-val" style={mono}>{m.kind === "pick" ? finM(pickValue(m.n, draftNow?.picks.length || 44)) : finM(m.amount)}</span>
+      </div>);
+    const wageNow = (k) => finClub(k)?.wages || 0;
+    const wageAfter = (k) => wageNow(k) - moves.filter(m => m.kind === "player" && m.from === k).reduce((a, m) => a + (finWage(m.id, k) || 0), 0)
+      + moves.filter(m => m.kind === "player" && m.to === k).reduce((a, m) => a + (finWage(m.id, k) || 0), 0);
     // The value of the men a club gets and of those it gives, each man at his value where he stands now.
     const worth = (list) => { const vs = list.map(m => trValueOf(m.kind, m.id)).filter(v => v != null); return vs.length ? moneyLabel(vs.reduce((a, b) => a + b, 0)) : "–"; };
     const block = (k) => {
       const ins = moves.filter(m => m.to === k), outs = moves.filter(m => m.from === k), s = plan?.sides?.[k], tm = teamOfKey(k);
+      const xIn = extra.filter(m => m.to === k), xOut = extra.filter(m => m.from === k), $ = pay?.sides?.[k], book = finBooks.has(k) && !!pstats;
+      const others = keys.filter(o => o !== k && finBooks.has(o));
+      const setCash = (to, v) => trSet(d => { const rest = d.moves.filter(x => !(x.kind === "cash" && x.from === k && x.to === to));
+        return { ...d, moves: v > 0 ? [...rest, { kind: "cash", from: k, to, amount: v }] : rest }; });
       return (
         <div key={k} className="ux-tr-blk">
           <div className="ux-tr-bh">{tm && <TeamCrest team={tm} size={20} />}<b><SlideName text={trName(k)} /></b>
@@ -15443,16 +15548,27 @@ export default function App() {
           <div className="ux-tr-vals"><span>Incoming <b style={mono}>{worth(ins.filter(m => m.kind === "player"))}</b></span>
             <span>Outgoing <b style={mono}>{worth(outs.filter(m => m.kind === "player"))}</b></span></div>
           <div className="ux-tr-lh">Gets</div>
-          {ins.length ? ins.map(m => line(m, k)) : <div className="ux-empty-sm">Nobody</div>}
+          {ins.length || xIn.length ? <>{ins.map(m => line(m, k))}{xIn.map(m => extraLine(m, k))}</> : <div className="ux-empty-sm">Nobody</div>}
           <div className="ux-tr-lh">Gives</div>
+          {xOut.map(m => extraLine(m, k))}
           {outs.length ? outs.map(m => (
             <div key={"o" + m.kind + m.id} className="ux-tr-line">
               <b className="ux-tr-pos" style={{ ...mono, color: m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[posOfId(m.id)] }}>{m.kind === "manager" ? "MGR" : posOfId(m.id)}</b>
               <span className="ux-tr-ln"><b><SlideName text={trManName(m.kind, m.id)} /></b><span>{m.to ? <>To <SlideName text={trName(m.to)} /></> : "Released"}</span></span>
               {trValue(m.kind, m.id)}
               {m.kind === "manager" ? uxBadge(mgrNow(m.id)?.ovr) : manBadge(m.id, recNow(m.id)?.ovr)}
-            </div>)) : <div className="ux-empty-sm">Nobody</div>}
+            </div>)) : xOut.length ? null : <div className="ux-empty-sm">Nobody</div>}
           {(s?.up || []).map(u => <div key={"u" + u.id} className="ux-tr-up">{fullDisplayName(recNow(u.id)?.name || "")} Moves Up To <b style={mono}>{edLab(edTeamRec(k))[u.i]}</b></div>)}
+          {edit && book && others.map(o => { const cur = extra.find(m => m.kind === "cash" && m.from === k && m.to === o); return (
+            <div key={"c" + o} className="ux-tr-fee"><label>Cash To {edTeamRec(o)?.code || trName(o)}<span className="ux-tr-money"><i>$</i>
+              <input type="number" min="0" step="0.1" inputMode="decimal" style={mono} aria-label={"Cash To " + trName(o)} value={cur ? cur.amount / 1e6 : ""} placeholder="0" onChange={e => setCash(o, amount(e))} /><i>M</i></span></label></div>); })}
+          {book && (moves.length > 0 || extra.length > 0) && <dl className="ux-tr-money-dl">
+            {$ && ($.paid > 0 || $.got > 0) && <><div><dt>Pays</dt><dd style={mono}>{finM($.paid)}</dd></div><div><dt>Receives</dt><dd style={mono}>{finM($.got)}</dd></div></>}
+            <div><dt>Balance</dt><dd style={mono}>{finM(finBal.get(k) || 0)}{$ && $.net ? <> <span className="ux-dim">To</span> <b style={{ color: $.after < 0 ? "var(--ux-loss)" : undefined }}>{finM($.after)}</b></> : null}</dd></div>
+            <div><dt>Wages</dt><dd style={mono}>{finM(wageNow(k))}{wageAfter(k) !== wageNow(k) ? <> <span className="ux-dim">To</span> <b>{finM(wageAfter(k))}</b></> : null}</dd></div>
+            {trBanded(plan) && $ && ($.gives > 0 || $.gets > 0) && <div><dt>Value Out / In</dt><dd style={mono}>{finM($.gives)} <span className="ux-dim">/</span> {finM($.gets)}
+              <b style={{ marginLeft: 6, color: $.gets && $.gives / $.gets >= FIN.BAND[0] && $.gives / $.gets <= FIN.BAND[1] ? "var(--ux-win)" : "var(--ux-loss)" }}>{$.gets ? ($.gives / $.gets).toFixed(2) : "\u2013"}</b></dd></div>}
+          </dl>}
         </div>);
     };
     const parts = keys.slice(1);
@@ -15484,12 +15600,12 @@ export default function App() {
         <div className="ux-ph"><h2 className="ux-pt">{r ? ((r.rounds || 1) > 1 ? "Counter" : "Offer") : "Deal"}</h2>
           {r && <span className="ux-rq-by" style={{ marginLeft: "auto" }}><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>}</div>
         <div className="ux-tr-sbody">
-          {moves.length > 0 ? keys.map(block) : <div className="ux-empty">No One In The Deal</div>}
+          {all.length > 0 ? keys.map(block) : <div className="ux-empty">No One In The Deal</div>}
           {r?.declined && <div className="ux-tr-msg ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</div>}
         </div>
         <div className="ux-tr-foot">
-          {moves.length > 0 && plan && (plan.errors.length
-            ? <div className="ux-tr-msg ux-bad" role="alert">{plan.errors.map((e, i) => <div key={i}>{e}</div>)}</div>
+          {all.length > 0 && plan && (plan.errors.length || pay?.errors.length
+            ? <div className="ux-tr-msg ux-bad" role="alert">{[...plan.errors, ...(plan.errors.length ? [] : pay.errors)].map((e, i) => <div key={i}>{e}</div>)}</div>
             : <div className="ux-tr-msg ux-good">{uxIcon("check", "ux-xs")}{keys.length > 1 ? "Fits Every Squad" : "Fits The Squad"}</div>)}
           {msg && <div className={"ux-tr-msg" + (msg.bad ? " ux-bad" : " ux-good")} role={msg.bad ? "alert" : "status"}>{msg.text}</div>}
           {r && !r.declined && (trSentByMe(r) || (r.approved || []).length > 0) && <div className="ux-tr-wait">{uxReqWait(r)}</div>}
@@ -15506,7 +15622,7 @@ export default function App() {
         {groups.map(([h, list]) => list.length > 0 && (
           <Fragment key={h}>
             <div className="ux-ed-lh">{h}<b style={mono}>{list.length}</b></div>
-            {list.map(r => { const ss = r.sides || [r.team, r.other].filter(Boolean), mine = trMineIn(r), them = ss.filter(k => k !== mine), tm = teamOfKey(them[0]), n = (r.moves || []).length;
+            {list.map(r => { const ss = r.sides || [r.team, r.other].filter(Boolean), mine = trMineIn(r), them = ss.filter(k => k !== mine), tm = teamOfKey(them[0]), n = (r.moves || []).filter(trIsMan).length;
               const nm = (k) => (r.names || {})[k] || trName(k);
               return (
               <button key={r.id} type="button" role="option" aria-selected={open?.id === r.id} className={"ux-btnreset ux-ed-row ux-tr-rr" + (open?.id === r.id ? " ux-on" : "")} onClick={() => trView(r)}>
@@ -15530,6 +15646,9 @@ export default function App() {
     let d2 = draft; for (const it of items) d2 = withoutItem(recBase, d2, it);
     const next = landed(data.apply); saveDraft(d2); showRecords(applyDraft(next, d2));
     if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
+    // What the deal did to the books shows at once: its rows on the ledger here, the picks it moved on the board.
+    if (data.money?.length) setLedgerAdd(a => [...a, ...data.money]);
+    if ((cart.deals || []).some(d => (d.moves || []).some(m => m.kind === "pick"))) loadDrafts();
     return data;
   };
   // Confirm, Apply Now or Send Offer: the deal (with the cart's changes to its clubs) to the server.
@@ -15592,7 +15711,7 @@ export default function App() {
     const man = (m) => { const p = m.kind === "manager" ? recMgr.get(m.id) : recById.get(m.id), from = trFrom(m);
       return uxReqMan(m.kind + m.id, p?.name || m.id, p?.ovr, m.kind === "manager" ? "MGR" : posOfId(m.id), from ? teamOfKey(from) : null,
         from ? <>From <SlideName text={nm(from)} /></> : "Free Agent"); };
-    const rel = (r.moves || []).filter(m => !m.to);
+    const rel = (r.moves || []).filter(m => trIsMan(m) && !m.to), xs = (r.moves || []).filter(m => !trIsMan(m)), fees = (r.moves || []).filter(m => trIsMan(m) && (m.fee || m.loan));
     return (
       <div key={r.id} className="ux-rq">
         <div className="ux-rq-h">
@@ -15601,10 +15720,14 @@ export default function App() {
           <span className="ux-rq-by"><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>
         </div>
         <div className="ux-rq-cols" style={{ gridTemplateColumns: `repeat(${Math.min(ss.length, 3)}, minmax(0, 1fr))` }}>
-          {ss.map(k => { const gets = (r.moves || []).filter(m => m.to === k);
+          {ss.map(k => { const gets = (r.moves || []).filter(m => trIsMan(m) && m.to === k);
             return <div key={k}><div className="ux-rq-lh">To <SlideName text={nm(k)} /></div>{gets.length ? gets.map(man) : <div className="ux-empty-sm">Nobody</div>}</div>; })}
         </div>
         {rel.length > 0 && <div className="ux-rq-also">{uxCbRow("rel", "Released", rel.map(m => trManName(m.kind, m.id)).join(", "))}</div>}
+        {(fees.length > 0 || xs.length > 0) && <div className="ux-rq-also">
+          {fees.length > 0 && uxCbRow("fee", "Fees", fees.map(m => `${trManName(m.kind, m.id)} ${m.loan ? "Loan" : ""}${m.loan && m.fee ? " " : ""}${m.fee ? finM(m.fee) : ""}`).join(", "))}
+          {xs.filter(m => m.kind === "pick").length > 0 && uxCbRow("pk", "Picks", xs.filter(m => m.kind === "pick").map(m => `Pick ${m.n} To ${nm(m.to)}`).join(", "))}
+          {xs.filter(m => m.kind === "cash").length > 0 && uxCbRow("cash", "Cash", xs.filter(m => m.kind === "cash").map(m => `${finM(m.amount)} ${nm(m.from)} To ${nm(m.to)}`).join(", "))}</div>}
         <div className="ux-rq-f">{r.declined ? <span className="ux-rq-wait"><span className="ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span></span> : uxReqWait(r)}
           <button type="button" className="ux-btnreset ux-btn ux-btn-pri" onClick={() => { closeInbox(); edOpen("trades"); trView(r); }}>Open</button></div>
       </div>);
@@ -16338,6 +16461,9 @@ export default function App() {
   // WHERE MEN COME FROM, beside a club's squad: Free Agents, My Clubs, or one New Player, for the open place picked.
   const uxAddPanel = (T, k, i, sqIds, lab, onTake, onNew) => {
     const place = i != null ? lab[i] : null, forOn = place && !ucForOff;
+    // A move between two clubs with books is a deal, with its fee (DESIGN.md, Finances and fees): an editor makes it on
+    // Trades, so My Clubs is the overseer's here, and anyone's for a club without books.
+    const mineOk = overseer || !finBooks.has(k), ucAdd = ucAddRaw === "mine" && !mineOk ? "fa" : ucAddRaw;
     const f = edFold(ucQ), hit = (n) => !f || (" " + edFold(n)).includes(" " + f);
     const fit = (id) => (place ? posFitCost(ownOfId(id).length ? ownOfId(id) : ["CM"], place) : 0);
     let ids = [];
@@ -16345,7 +16471,7 @@ export default function App() {
     else if (ucAdd === "mine") ids = edHomeSides.filter(x => !isNational(x) && teamKey(x) !== k).flatMap(x => edSq(x).filter(Boolean));
     ids = ids.filter(id => !sqIds.includes(id) && hit(recNow(id)?.name) && !edLockedMen.has("p:" + id))
       .sort((a, b) => (forOn ? fit(a) - fit(b) : 0) || (seen(b, recNow(b)?.ovr) ?? 0) - (seen(a, recNow(a)?.ovr) ?? 0)).slice(0, 60);
-    const tabs = [["fa", "Free Agents"], ["mine", "My Clubs"], ["new", "New Player"]];
+    const tabs = [["fa", "Free Agents"], ...(mineOk ? [["mine", "My Clubs"]] : []), ["new", "New Player"]];
     return uxPanel(place ? `Add To ${place}${i >= 11 ? ", Bench" : ""}` : "Add Players", null, (<>
       <div className="ux-uce-tabs">
         <div className="ux-seg" role="tablist" aria-label="From">{tabs.map(([v, l]) => (
@@ -17456,7 +17582,7 @@ export default function App() {
       if (overseer && (!(uxMgr.club || uxMgr.nt) || reg.tab !== "history"))
         right = <button type="button" className={"ux-btnreset ux-btn ux-uce-tog" + (mgEdit ? " ux-on" : "")} aria-pressed={mgEdit}
           onClick={() => { setMgEdit(!mgEdit); setMgOvr(null); }}>{uxIcon("edit", "ux-s")}{mgEdit ? "Editing" : "Edit Manager"}</button>;
-    } else if (tab === "leagues" && (uxScreen === "home" || (!uxPl && (reg.sec === "players" || reg.sec === "managers" || reg.sec === "teams" || reg.sec === "trades" || reg.sec === "stadiums")))) {
+    } else if (tab === "leagues" && (uxScreen === "home" || (!uxPl && (reg.sec === "players" || reg.sec === "managers" || reg.sec === "teams" || reg.sec === "trades" || reg.sec === "finances" || reg.sec === "stadiums")))) {
       const cur = uxScreen === "home" ? "home" : reg.sec === "players" && lgSub === "changelog" ? "changes" : reg.sec;
       title = <h1>Registry</h1>;
       UX_HOME_PAGES.forEach(([id, label]) => tabs.push(pageTab(id, label, cur === id, () => uxGoSec(id))));
@@ -17508,8 +17634,9 @@ export default function App() {
       if (t) {
         const isNT = isIntlLeague(t.league);
         // A team's Overview carries its squad and tactics, so a club and a national side both have Overview and History.
-        const list = [["overview", "Overview"], ["history", "History"]];
-        const cur = reg.tab === "history" || reg.tab === "honours" ? "history" : "overview";
+        // A club with books has a third page, Finances (DESIGN.md, Finances and fees).
+        const list = [["overview", "Overview"], ["history", "History"], ...(!isNT && finBooks.has(t.rkey) ? [["finances", "Finances"]] : [])];
+        const cur = reg.tab === "history" || reg.tab === "honours" ? "history" : reg.tab === "finances" && list.length > 2 ? "finances" : "overview";
         title = (<>
           {n && <button type="button" className="ux-btnreset ux-pb-up" onClick={() => openNation(n.code)}><TeamCrest team={n.nt} size={18} />{n.nt.name}{uxIcon("fwd", "ux-s")}</button>}
           <TeamCrest team={t} size={22} /><h1>{t.name}</h1></>);
@@ -17517,8 +17644,9 @@ export default function App() {
         // EDITING, ON ONE'S OWN SIDE'S PAGE (DESIGN.md "The Editor, redesigned"): Edit turns the page into its editor, and a run
         // of one's sides steps on with Previous and Next Club (Open Places Only narrows it to the sides with room).
         // Browsing, a club steps through its nation's clubs in the nation page's order.
-        const natClubs = !isNT && n ? n.groups.flatMap(g => g.clubs) : [], bx = natClubs.findIndex(c => c.id === t.id);
-        const browse = (d) => { const m = natClubs.length; if (m < 2) return; openTeam(natClubs[((bx < 0 ? 0 : bx) + d + m) % m]); };
+        const natClubs = !isNT && n ? uxNatClubs(n) : [], bx = natClubs.findIndex(c => c.id === t.id);
+        // Stepping keeps the page it was on; a club without books shows its Overview for Finances.
+        const browse = (d) => { const m = natClubs.length; if (m < 2) return; const tb = reg.tab; openTeam(natClubs[((bx < 0 ? 0 : bx) + d + m) % m]); if (tb) setReg(r => ({ ...r, tab: tb })); };
         const nav = natClubs.length > 1 && (<>
           <span className="ux-uce-run">{bx >= 0 && <><b style={mono}>{bx + 1}</b> / </>}<b style={mono}>{natClubs.length}</b> Clubs</span>
           <button type="button" className="ux-btnreset ux-btn" onClick={() => browse(-1)}>{uxIcon("back", "ux-s")}Previous</button>
@@ -18423,22 +18551,8 @@ export default function App() {
       </div>);
   };
 
-  // ════ A NATION: its national side as a banner, then its football as a pyramid ════
-  const renderUxNation = (n) => {
-    const nt = n.nt, st = stripVenue(nt.stadium || ""), cap = venueCap(nt.stadium) || nt.stadiumCap || null, photo = hasStadiumImg(st);
-    const c1 = nt.primaryColor || "#2a3a50", ink = (lumOf(c1) ?? 0) > 0.55 ? "#101418" : "#ffffff";
-    const conf = confLabel(String(nt.conference || CONF_BY_CODE.get(nt.code) || "")) || null;
-    // Where it stands in the AFA ranking (src/data/afa.js), and how far it moved from the year before.
-    const afaYears = Object.keys(AFA_HERE).map(Number).sort((a, b) => a - b);
-    const afaRank = (y) => { const i = (AFA_HERE[y] || []).findIndex(([c]) => c === nt.code); return i < 0 ? null : i + 1; };
-    const afaNow = afaYears.length ? afaRank(afaYears[afaYears.length - 1]) : null, afaThen = afaYears.length > 1 ? afaRank(afaYears[afaYears.length - 2]) : null;
-    // Its last five internationals, oldest first, the way form is read.
-    const ntKey = archKey(nt.name), ntComps = regRecordComps(nt);
-    const form = (pstats?.seasons || []).filter(s => s.md && ntComps.includes(s.comp))
-      .flatMap(s => (uxClubRows(s, ntKey) || []).map(m => ({ ...m, s, comp: uxCompAbbr(s) })))
-      .sort((a, b) => uxWhen(b.s) - uxWhen(a.s) || b.t - a.t || b.cup - a.cup).slice(0, 5).reverse();
-    // Every title the national side has won, the retired championships with them.
-    const titles = pstats ? regRecord(nt).titles.filter(([c]) => UX_HONOURS.includes(c)).sort((a, b) => UX_HONOURS.indexOf(a[0]) - UX_HONOURS.indexOf(b[0])) : [];
+  // ════ A NATION'S CLUBS IN THE PYRAMID'S ORDER: shared by the nation page and a club's Previous and Next ════
+  const uxNatLayout = (n) => {
     // Each division in last season's finishing order, with who came up or went down marked off the archive.
     const tiers = n.groups.filter(g => g.real), pools = n.groups.filter(g => !g.real);
     const lasts = new Map(tiers.map(g => [g.comp, lastTable(g.comp)]));
@@ -18469,6 +18583,44 @@ export default function App() {
         .sort((a, b) => a.band - b.band || (a.was?.pos ?? 999) - (b.was?.pos ?? 999) || (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0));
       return { g, tier, clubs };
     });
+    return { tiers, pools, lasts, placeOf, rows };
+  };
+  // A college league's conferences, each in its last season's finishing order.
+  const uxNatConfs = (r, lasts) => {
+    const lg = (curRecs.leagues || []).find(l => l.college && (l.name === r.g.comp || (l.formerly || []).includes(r.g.comp)));
+    if (!lg?.conferences?.length) return null;
+    const L = lasts.get(r.g.comp), text = L ? lgMd[L.s.id.replace(/\.tsv$/i, ".md")] : null, ok = typeof text === "string";
+    // A conference lists its clubs' records; the clubs here are the app's sides, matched by name as the preset is.
+    const nameOf = new Map((curRecs.teams || RECORDS.teams).map(t => [t.id, String(t.name).trim().normalize("NFC")]));
+    const byName = new Map(r.g.clubs.map(t => [String(t.name).trim().normalize("NFC"), t]));
+    const confs = lg.conferences.map(c => ({ name: c.name, clubs: (c.clubs || []).map(id => byName.get(nameOf.get(id))).filter(Boolean)
+      .map(t => { const cl = ok ? confLine(text, archKey(t.name)) : null;
+        return { t, pos: cl?.pos ?? null, was: cl ? { comp: r.g.comp, pos: cl.pos, of: cl.of, season: L.s.season } : null }; })
+      .sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0)) }));
+    return { confs, text, ok };
+  };
+  // Every club the nation page shows, top division first, each row left to right, then the pools.
+  const uxNatClubs = (n) => { const { rows, pools, lasts } = uxNatLayout(n);
+    return [...rows.flatMap(r => (COLLEGE_COMPS.has(r.g.comp) && uxNatConfs(r, lasts)?.confs.flatMap(c => c.clubs.map(x => x.t))) || r.clubs.map(x => x.t)),
+      ...pools.flatMap(p => p.clubs)]; };
+
+  // ════ A NATION: its national side as a banner, then its football as a pyramid ════
+  const renderUxNation = (n) => {
+    const nt = n.nt, st = stripVenue(nt.stadium || ""), cap = venueCap(nt.stadium) || nt.stadiumCap || null, photo = hasStadiumImg(st);
+    const c1 = nt.primaryColor || "#2a3a50", ink = (lumOf(c1) ?? 0) > 0.55 ? "#101418" : "#ffffff";
+    const conf = confLabel(String(nt.conference || CONF_BY_CODE.get(nt.code) || "")) || null;
+    // Where it stands in the AFA ranking (src/data/afa.js), and how far it moved from the year before.
+    const afaYears = Object.keys(AFA_HERE).map(Number).sort((a, b) => a - b);
+    const afaRank = (y) => { const i = (AFA_HERE[y] || []).findIndex(([c]) => c === nt.code); return i < 0 ? null : i + 1; };
+    const afaNow = afaYears.length ? afaRank(afaYears[afaYears.length - 1]) : null, afaThen = afaYears.length > 1 ? afaRank(afaYears[afaYears.length - 2]) : null;
+    // Its last five internationals, oldest first, the way form is read.
+    const ntKey = archKey(nt.name), ntComps = regRecordComps(nt);
+    const form = (pstats?.seasons || []).filter(s => s.md && ntComps.includes(s.comp))
+      .flatMap(s => (uxClubRows(s, ntKey) || []).map(m => ({ ...m, s, comp: uxCompAbbr(s) })))
+      .sort((a, b) => uxWhen(b.s) - uxWhen(a.s) || b.t - a.t || b.cup - a.cup).slice(0, 5).reverse();
+    // Every title the national side has won, the retired championships with them.
+    const titles = pstats ? regRecord(nt).titles.filter(([c]) => UX_HONOURS.includes(c)).sort((a, b) => UX_HONOURS.indexOf(a[0]) - UX_HONOURS.indexOf(b[0])) : [];
+    const { tiers, pools, lasts, placeOf, rows } = uxNatLayout(n);
     // The crest's place and how much of the pyramid the panel shows, in the pyramid's own coordinates.
     const hoverAt = (e, t, x) => {
       const el = e.currentTarget, pyr = el.closest(".ux-pyr"); if (!pyr) return;
@@ -18499,17 +18651,8 @@ export default function App() {
     // with the place under every crest, and the playoff's winner on gold (the user, 24 October 2026: "Split this into four
     // conferences and have the results reflect properly"). A club the season file does not hold shows a dash, after the rest.
     const confRail = (r) => {
-      const lg = (curRecs.leagues || []).find(l => l.college && (l.name === r.g.comp || (l.formerly || []).includes(r.g.comp)));
-      if (!lg?.conferences?.length) return null;
-      const L = lasts.get(r.g.comp), text = L ? lgMd[L.s.id.replace(/\.tsv$/i, ".md")] : null, ok = typeof text === "string";
-      const won = ok ? tournWinner(text) : null, wonKey = won ? archKey(won) : null;
-      // A conference lists its clubs' records; the clubs here are the app's sides, matched by name as the preset is.
-      const nameOf = new Map((curRecs.teams || RECORDS.teams).map(t => [t.id, String(t.name).trim().normalize("NFC")]));
-      const byName = new Map(r.g.clubs.map(t => [String(t.name).trim().normalize("NFC"), t]));
-      const confs = lg.conferences.map(c => ({ name: c.name, clubs: (c.clubs || []).map(id => byName.get(nameOf.get(id))).filter(Boolean)
-        .map(t => { const cl = ok ? confLine(text, archKey(t.name)) : null;
-          return { t, pos: cl?.pos ?? null, was: cl ? { comp: r.g.comp, pos: cl.pos, of: cl.of, season: L.s.season } : null }; })
-        .sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0)) }));
+      const cf = uxNatConfs(r, lasts); if (!cf) return null;
+      const { confs, text, ok } = cf, won = ok ? tournWinner(text) : null, wonKey = won ? archKey(won) : null;
       return (
         <div key={r.g.comp} className="ux-pyr-row">
           <div className="ux-pyr-head">{rowHead(r)}</div>
@@ -18824,6 +18967,7 @@ export default function App() {
               <div><dt>Age</dt><dd>{age ?? "–"}{born && <small style={mono}>{uxDate(born)}</small>}</dd></div>
               {hidMan(rid) ? <div><dt>Year</dt><dd>{course ? YEARS[course - 1] : "–"}</dd></div>
                 : <div><dt>Value</dt><dd>{retired ? "Retired" : value != null ? moneyLabel(value) : "–"}</dd></div>}
+              {!retired && !hidMan(rid) && finWage(rid) != null && <div><dt>Wage</dt><dd>{finM(finWage(rid))}</dd></div>}
             </dl>
           </div>
         </section>
@@ -19314,8 +19458,11 @@ export default function App() {
     const lgs = nt ? [] : [...new Set(base.filter(r => !uxTmNat || r.natCode === uxTmNat).map(r => r.t.league))].sort((a, b) => a.localeCompare(b));
     const rows = base.filter(r => (!q || r.key.includes(q) || String(r.t.code || "").toLowerCase() === q)
       && (!uxTmNat || (nt ? r.conf === uxTmNat : r.natCode === uxTmNat)) && (nt || !uxTmLg || r.t.league === uxTmLg));
+    // The money view (clubs only, never in Arterra): each club's books, or none for a club without them.
+    const fin = uxTmFin && !nt && !ARTERRA, fc = fin ? new Map(rows.map(r => [r.t.id, r.t.rkey ? finClub(r.t.rkey) : null])) : null;
+    const fv = (r, f) => { const c = fc?.get(r.t.id); return c && c.last ? f(c) : null; };
     const { k, asc } = uxTmSort, dir = asc ? 1 : -1;
-    const val = (r) => k === "name" ? r.t.name : k === "nat" ? (nt ? r.conf : r.natT?.name || r.natCode) : k === "league" ? r.t.league
+    const val = (r) => fin && FIN_TM[k] ? fv(r, FIN_TM[k]) : k === "name" ? r.t.name : k === "nat" ? (nt ? r.conf : r.natT?.name || r.natCode) : k === "league" ? r.t.league
       : k === "ovr" ? r.t.skill : k === "city" ? r.t.city || null : k === "style" ? STYLE_LBL[r.t.style || "balanced"]
       : k === "shape" ? r.t.formation || "4-3-3" : k === "value" ? r.value : r.L[k.toUpperCase()];
     rows.sort((a, b) => { const va = val(a), vb = val(b), na = va == null || va === "", nb = vb == null || vb === "";
@@ -19326,16 +19473,25 @@ export default function App() {
     // Each column at the width its widest entry and its heading (with the sort arrow) measured in the browser (11 October
     // 2026); the side's name takes whatever is left, and below the sum the list scrolls inside itself rather than cutting
     // names short.
-    const COLS = nt ? [36, null, 80, 44, 44, 44, 44, 60, 154, 120, 86, 64] : [40, null, 66, 194, 44, 44, 44, 44, 60, 110, 120, 86, 64];
+    const COLS = nt ? [36, null, 80, 44, 44, 44, 44, 60, 154, 120, 86, 64] : fin ? [40, null, 66, 194, 106, 100, 150, 96, 100, 64]
+      : [40, null, 66, 194, 44, 44, 44, 44, 60, 110, 120, 86, 64];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + (nt ? 210 : 214);
     const setView = (v) => { if ((v === "nt") === nt) return; setUxTmView(v); setUxTmNat(""); setUxTmLg(""); setUxTmPick(null);
       uxTmTop.current = 0; if (uxTmBox.current) uxTmBox.current.scrollTop = 0; };
     const dash = <span className="ux-dim">&#8211;</span>;
+    // Switching to the money sorts by balance; back to the squad, a money sort goes back to OVR.
+    const setFin = (on) => { if (on === uxTmFin) return; setUxTmFin(on);
+      setUxTmSort(on ? { k: "bal", asc: false } : FIN_TM[uxTmSort.k] ? { k: "ovr", asc: false } : uxTmSort); };
+    const money = (v, sign, red) => <td className="ux-n" style={{ ...mono, color: v == null ? undefined : red && v < 0 ? "var(--ux-loss)" : sign && v > 0 ? "var(--ux-win)" : undefined }}>{v == null ? dash : finM(v, sign)}</td>;
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr) 340px" }}>
         <section className="ux-panel">
           <div className="ux-ph"><h2 className="ux-pt">Teams</h2>
             <div className="ux-ph-ctl">
+              {!nt && !ARTERRA && <div className="ux-seg" role="group" aria-label="Columns">
+                {[[false, "Squad"], [true, "Finances"]].map(([v, l]) => (
+                  <button key={l} type="button" className={"ux-btnreset" + (v === fin ? " ux-on" : "")} aria-pressed={v === fin} onClick={() => setFin(v)}>{l}</button>))}
+              </div>}
               <div className="ux-seg" role="group" aria-label="Teams">
                 {[["clubs", "Clubs"], ["nt", "National Teams"]].map(([v, l]) => (
                   <button key={v} type="button" className={"ux-btnreset" + ((v === "nt") === nt ? " ux-on" : "")} aria-pressed={(v === "nt") === nt} onClick={() => setView(v)}>{l}</button>))}
@@ -19355,8 +19511,10 @@ export default function App() {
               <colgroup>{COLS.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", nt ? "National Team" : "Club", null, true)}
                 {nt ? S("nat", "Conference", null, true) : <>{S("nat", "Nation", null, true)}{S("league", "League", null, true)}</>}
-                {S("ovr", "OVR", "ux-c")}{S("att", "ATT", "ux-c", false, "Attack")}{S("mid", "MID", "ux-c", false, "Midfield")}{S("def", "DEF", "ux-c", false, "Defence")}
-                {S("bench", "BENCH", "ux-c", false, "Bench")}{S("city", "City", null, true)}{S("style", "Style", null, true)}{S("shape", "Formation", null, true)}
+                {fin ? <>{S("bal", "Balance", "ux-n")}{S("inc", "Income", "ux-n")}{S("wage", "Wages", "ux-n")}{S("fans", "Fanbase", "ux-n")}
+                  {S("res", "Result", "ux-n")}</>
+                : <>{S("ovr", "OVR", "ux-c")}{S("att", "ATT", "ux-c", false, "Attack")}{S("mid", "MID", "ux-c", false, "Midfield")}{S("def", "DEF", "ux-c", false, "Defence")}
+                {S("bench", "BENCH", "ux-c", false, "Bench")}{S("city", "City", null, true)}{S("style", "Style", null, true)}{S("shape", "Formation", null, true)}</>}
                 {S("value", "Value", "ux-n", false, "Squad Value")}</tr></thead>
               <tbody>{rows.map((r, i) => (
                 <tr key={r.t.id} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxTmPick(r.t.id)} onDoubleClick={() => openTeam(r.t)}>
@@ -19366,23 +19524,104 @@ export default function App() {
                   {nt ? <td>{r.conf || dash}</td> : <>
                     <td title={r.natT?.name || r.natCode}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.natCode || "–"}</b></div></td>
                     <td title={r.t.league}><div className="ux-tc"><LeagueCrest league={r.t.league} size={16} /><span><SlideName text={r.t.league} /></span></div></td></>}
+                  {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
+                      <span style={{ color: fv(r, FIN_TM.wpct) > 0.75 ? "var(--ux-loss)" : "var(--ux-text-3)" }}> ({Math.round(100 * fv(r, FIN_TM.wpct))}%)</span></>}</td>
+                    <td className="ux-n" style={mono}>{fv(r, FIN_TM.fans) == null ? dash : fv(r, FIN_TM.fans).toLocaleString("en-US")}</td>
+                    {money(fv(r, FIN_TM.res), true, true)}</> : <>
                   <td className="ux-c">{r.t.skill != null ? uxBadge(r.t.skill) : dash}</td>
                   {UX_TM_STRENGTH.map(l => <td key={l} className="ux-c">{r.L[l] != null ? uxBadge(r.L[l]) : dash}</td>)}
                   <td title={r.t.city || undefined}>{r.t.city ? <SlideName text={r.t.city} /> : dash}</td>
                   <td>{uxStyleName(r.t.style)}</td>
-                  <td style={mono}>{r.t.formation || "4-3-3"}</td>
+                  <td style={mono}>{r.t.formation || "4-3-3"}</td></>}
                   <td className="ux-n" style={mono}>{r.value != null ? moneyLabel(r.value) : dash}</td>
                 </tr>))}
                 {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">{nt ? "No National Teams Found" : "No Clubs Found"}</td></tr>}</tbody>
             </table>
           </div>
         </section>
-        {pick ? uxTmCard(pick) : <div />}
+        {pick ? (fin ? uxTmFinCard(pick, fc.get(pick.t.id)) : uxTmCard(pick)) : <div />}
+      </div>);
+  };
+  // FINANCES MODE'S CARD: the club, its balance, where its money came from and went as two rings (a slice's figure in the
+  // middle while it is hovered), and the rest of its books in a list.
+  const uxTmFinCard = (r, c) => {
+    const { t, value } = r, go = () => { openTeam(t); setReg(x => ({ ...x, tab: "finances" })); };
+    if (!c || !c.last) return (
+      <div className="ux-col ux-psc"><section className="ux-panel ux-plc" aria-label={t.name}>{uxTmBanner(r, go)}
+        <div className="ux-empty-sm" style={{ padding: "12px", textAlign: "center" }}>No Books</div></section></div>);
+    const L = c.last, d = c.detail;
+    const ring = (side, keys, total) => {
+      const data = keys.map(x => ({ k: x, v: L.lines[x] || 0 }));
+      const hov = uxTmHov?.side === side ? data.find(x => x.k === uxTmHov.k) : null;
+      return (
+        <div className="ux-tmfin-ring">
+          <div className="ux-tmfin-rt">{side === "in" ? "Income" : "Costs"}</div>
+          <div className="ux-tmfin-pie">
+            <PieChart width={136} height={136}>
+              <Pie data={data.filter(x => x.v > 0)} dataKey="v" cx="50%" cy="50%" innerRadius={44} outerRadius={64} paddingAngle={1.5} stroke="var(--ux-panel)" strokeWidth={1}
+                isAnimationActive={false} onMouseEnter={(x) => setUxTmHov({ side, k: x?.payload?.k ?? x?.k })} onMouseLeave={() => setUxTmHov(null)}>
+                {data.filter(x => x.v > 0).map(x => <Cell key={x.k} fill={FIN_CLR[x.k]} fillOpacity={hov && hov.k !== x.k ? 0.35 : 1} />)}
+              </Pie>
+            </PieChart>
+            <div className="ux-tmfin-mid">{hov
+              ? <><span>{FIN_SHORT[hov.k]}</span><b style={mono}>{finM(hov.v)}</b><i style={mono}>{Math.round(100 * hov.v / (total || 1))}%</i></>
+              : <><span>Total</span><b style={mono}>{finM(total)}</b></>}</div>
+          </div>
+          <div className="ux-tmfin-key">{data.map(x => (
+            <div key={x.k} className={hov?.k === x.k ? "ux-on" : undefined} onMouseEnter={() => setUxTmHov({ side, k: x.k })} onMouseLeave={() => setUxTmHov(null)}>
+              <i className="ux-fin-sw" style={{ background: FIN_CLR[x.k] }} /><span>{FIN_SHORT[x.k]}</span><b style={mono}>{finM(x.v)}</b></div>))}</div>
+        </div>);
+    };
+    const kv = (label, val, cls) => <div className="ux-fin-kv"><dt>{label}</dt><dd style={mono} className={cls}>{val}</dd></div>;
+    return (
+      <div className="ux-col ux-psc">
+        <section className="ux-panel ux-plc" aria-label={t.name}>
+          {uxTmBanner(r, go)}
+          <dl className="ux-plc-facts ux-tmff">
+            <div><dt>Balance</dt><dd style={{ ...mono, color: c.balance < 0 ? "var(--ux-loss)" : undefined }}>{finM(c.balance)}</dd></div>
+            <div><dt>Result</dt><dd style={{ ...mono, color: L.result < 0 ? "var(--ux-loss)" : "var(--ux-win)" }}>{finM(L.result, true)}</dd></div>
+            <div><dt>Wage %</dt><dd style={{ ...mono, color: c.wages / (L.income || 1) > 0.75 ? "var(--ux-loss)" : undefined }}>{Math.round(100 * c.wages / (L.income || 1))}%</dd></div>
+            <div><dt>Value</dt><dd style={mono}>{value != null ? moneyLabel(value) : "–"}</dd></div>
+          </dl>
+        </section>
+        {uxPanel(L.season + " Books", null, <div className="ux-tmfin-rings">{ring("in", FIN_INCOME, L.income)}{ring("out", FIN_COSTS, L.costs)}</div>)}
+        {uxPanel("Club", null, (
+          <dl className="ux-fin-dl">
+            {kv("Fees Paid", finM(c.fees.paid))}{kv("Fees Received", finM(c.fees.got))}
+            {c.next && kv("Projected", finM(c.next.result, true), c.next.result < 0 ? "ux-fin-dn" : "ux-fin-up")}
+            {d && kv("Followers", d.following.toLocaleString("en-US"))}
+            {d && kv("Local", d.home.toLocaleString("en-US"))}
+            {d && kv("Crowd", d.crowd.toLocaleString("en-US") + " / " + d.capacity.toLocaleString("en-US"))}
+            {d && kv("Ticket", "$" + Math.round(d.ticket))}
+          </dl>), true)}
       </div>);
   };
   // The card, built as the player's and the manager's: its crest on its kit colours fading into its ground (the whole banner
   // opens the side; user, 11 October 2026), OVR, Style, Formation and Value, and its manager; then its strength by line,
   // its best players and its honours. No season standing, form, ground, city or capacity (user, the same day).
+  // The card's banner: the side's crest on its kit colours fading into its ground; the whole of it opens the side (go).
+  const uxTmBanner = (r, go) => {
+    const { t, nt, natT } = r;
+    const c1 = t.primaryColor || "var(--ux-panel-3)", c2 = t.secondaryColor || c1;
+    const ink = t.primaryColor && (lumOf(t.primaryColor) ?? 0) > 0.55 ? "#101418" : "#ffffff";
+    const st = stripVenue(t.stadium || ""), photo = hasStadiumImg(st);
+    return (
+        <div className={"ux-plc-ban ux-tmc-ban" + (photo ? " ux-tmc-shot" : "")} style={{ ["--c1"]: c1, ["--c2"]: c2, color: photo ? "#fff" : ink }} role="link" tabIndex={0} aria-label={t.name}
+          onClick={go} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }}>
+          {photo && <div className="ux-tmc-photo"><StadiumImg name={st} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 0, border: "none" }} /></div>}
+          <div className="ux-tmc-head">
+            <div className="ux-tmc-crest"><TeamCrest team={t} size={62} /></div>
+            <div className="ux-plc-id">
+              <span className="ux-plc-first">{nt ? "National Team" + (r.conf ? " · " + r.conf : "") : t.league}</span>
+              <span className="ux-plc-last">{t.name}</span>
+              {!nt && natT && <div className="ux-plc-crests">
+                <button type="button" className="ux-btnreset" aria-label={natT.name} title={natT.name} onClick={(e) => { e.stopPropagation(); openTeam(natT); }}><TeamCrest team={natT} size={30} /></button>
+                <LeagueCrest league={t.league} size={30} /></div>}
+            </div>
+          </div>
+        </div>
+    );
+  };
   const uxTmCard = (r) => {
     const { t, nt, L, natT, value } = r;
     const c1 = t.primaryColor || "var(--ux-panel-3)", c2 = t.secondaryColor || c1;
@@ -19400,20 +19639,7 @@ export default function App() {
     return (
       <div className="ux-col ux-psc">
         <section className="ux-panel ux-plc" aria-label={t.name}>
-          <div className={"ux-plc-ban ux-tmc-ban" + (photo ? " ux-tmc-shot" : "")} style={{ ["--c1"]: c1, ["--c2"]: c2, color: photo ? "#fff" : ink }} role="link" tabIndex={0} aria-label={t.name}
-            onClick={go} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }}>
-            {photo && <div className="ux-tmc-photo"><StadiumImg name={st} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 0, border: "none" }} /></div>}
-            <div className="ux-tmc-head">
-              <div className="ux-tmc-crest"><TeamCrest team={t} size={62} /></div>
-              <div className="ux-plc-id">
-                <span className="ux-plc-first">{nt ? "National Team" + (r.conf ? " · " + r.conf : "") : t.league}</span>
-                <span className="ux-plc-last">{t.name}</span>
-                {!nt && natT && <div className="ux-plc-crests">
-                  <button type="button" className="ux-btnreset" aria-label={natT.name} title={natT.name} onClick={(e) => { e.stopPropagation(); openTeam(natT); }}><TeamCrest team={natT} size={30} /></button>
-                  <LeagueCrest league={t.league} size={30} /></div>}
-              </div>
-            </div>
-          </div>
+          {uxTmBanner(r, go)}
           <dl className="ux-plc-facts ux-tmf">
             <div><dt>OVR</dt><dd>{t.skill != null ? uxBadge(t.skill) : "–"}</dd></div>
             <div><dt>Style</dt><dd>{uxStyleName(t.style)}</dd></div>
@@ -19581,6 +19807,212 @@ export default function App() {
   // deal a block: its date and kind, each man with his rating, age and value when he moved and the clubs he left and
   // joined, then each club's value in and out. Clubs answers who bought and who sold. ════
   const uxPlKey = useMemo(() => new Map([...playerByName.keys()].map(k => [pFold(k), k])), [playerByName]);
+  // ════ FINANCES (DESIGN.md, Finances and fees; Moukden and Kirin, 28 November 2026) ════
+  // A CLUB'S FINANCES, its third page: one sidebar (Balance, Following, Ground), the latest closed season's books as a
+  // waterfall over the accounts, and its wages man by man over the fees of its deals.
+  const finTick = { fill: "var(--ux-text-3)", fontSize: 11, fontFamily: "JetBrains Mono, AviumNumerals, Menlo, monospace" };
+  const finTicks = (max, n = 4) => { const raw = Math.max(max, 1) / n, p10 = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * p10).find(x => x >= raw);
+    return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step); };
+  const finAxis = (v) => (v ? "$" + (v >= 1e6 ? Math.round(v / 1e6) + "M" : Math.round(v / 1e3) + "K") : "0");
+  const renderUxClubFinances = (t) => {
+    const k = t.rkey, c = finClub(k);
+    if (!pstats) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-empty">Loading</div></section></div>;
+    if (!c || !c.last) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-empty">No Books</div></section></div>;
+    const d = c.detail, last = c.last, lg = finLeagueOf(k), next = c.next;
+    // The league's average of each line, the same season.
+    const mates = Object.keys(BOOKS.clubs).filter(x => BOOKS.clubs[x].league === lg).map(x => seasonsOf(finIdx.get(x) || [], x).find(s => s.season === last.season)).filter(Boolean);
+    const avg = (f) => (mates.length ? mates.reduce((a, s) => a + f(s), 0) / mates.length : 0);
+    let run = 0;
+    const fall = [...FIN_INCOME.map(x => { const v = last.lines[x] || 0, r = { k: x, name: FIN_SHORT[x], base: run, v, lab: finM(v) }; run += v; return r; }),
+      ...FIN_COSTS.map(x => { const v = last.lines[x] || 0; run -= v; return { k: x, name: FIN_SHORT[x], base: Math.max(run, 0), v, lab: finM(-v) }; }),
+      { k: "result", name: "Result", base: 0, v: Math.abs(last.result), lab: finM(last.result, true) }];
+    const yt = finTicks(last.income * 1.06);
+    const row = (x, cost) => { const v = last.lines[x] || 0, a = avg(s => s.lines[x] || 0), nx = next?.lines[x] || 0, dv = v - a; return (
+      <tr key={x}><td><i className="ux-fin-sw" style={{ background: FIN_CLR[x] }} />{FIN_LINE[x]}</td>
+        <td className="ux-n" style={mono}>{finM(cost ? -v : v)}</td><td className="ux-n ux-dim" style={mono}>{Math.round(100 * v / (last.income || 1))}%</td>
+        <td className="ux-n ux-dim" style={mono}>{finM(cost ? -a : a)}</td>
+        <td className="ux-n" style={{ ...mono, color: (cost ? dv <= 0 : dv >= 0) ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(cost ? -dv : dv, true)}</td>
+        <td className="ux-n ux-sep" style={mono}>{finM(cost ? -nx : nx)}</td></tr>); };
+    const aInc = avg(s => s.income), aCost = avg(s => s.costs);
+    const men = c.men.map(id => ({ id, r: recNow(id), wage: finWage(id, k) || 0 })).filter(m => m.r).sort((a, b) => b.wage - a.wage), wmax = Math.max(1, ...men.map(m => m.wage));
+    const mgr = idOf(c.team?.manager) ? mgrNow(idOf(c.team.manager)) : null;
+    const nameOf = (id) => { const r = recNow(id), nm = abbrevName(r?.name || id), pk = uxPlKey.get(pFold(r?.name || ""));
+      return pk ? <button type="button" className="ux-btnreset ux-a ux-nm" onClick={() => openPlayer(pk)}>{nm}</button> : <span className="ux-nm">{nm}</span>; };
+    const deals = c.rows.filter(r => r.line === "fee" || r.line === "cash").slice().reverse();
+    const refOf = (r) => (r.line === "cash" ? recTeam.get(r.ref)?.name.trim() || "Cash" : r.ref.startsWith("m:") ? fullDisplayName(mgrNow(r.ref.slice(2))?.name || "Manager") : fullDisplayName(recNow(r.ref)?.name || r.ref));
+    const kv = (label, val, cls) => <div className="ux-fin-kv"><dt>{label}</dt><dd style={mono} className={cls}>{val}</dd></div>;
+    const cityRow = (w) => <div key={w.city} className={"ux-fin-where" + (w.city === d?.city ? " ux-me" : "")}><span><CityLink name={w.city} /></span>
+      <span style={mono}>{w.n.toLocaleString("en-US")}</span><span style={mono}>{w.share < 0.005 ? "<1%" : Math.round(100 * w.share) + "%"}</span></div>;
+    return (<>
+      {uxFinCities && d && (<>
+        <div className="ux-dr-scrim" onClick={() => setUxFinCities(false)} />
+        <div className="ux-dr-dlg ux-fin-dlg" role="dialog" aria-modal="true" aria-label="Following" onKeyDown={e => { if (e.key === "Escape") setUxFinCities(false); }}>
+          <div className="ux-ph"><h2 className="ux-pt">Following</h2><span className="ux-ph-gap" /><span className="ux-tc"><TeamCrest team={t} size={16} /><SlideName text={t.name} /></span></div>
+          <div className="ux-fin-where ux-fin-wh"><span>City</span><span>Followers</span><span>Share</span></div>
+          <div className="ux-fin-dlg-b">{d.where.map(cityRow)}</div>
+          <div className="ux-dr-dlg-f"><button type="button" className="ux-btnreset ux-btn" autoFocus onClick={() => setUxFinCities(false)}>Close</button></div>
+        </div></>)}
+      <div className="ux-body ux-fin" style={{ gridTemplateColumns: "300px minmax(0, 1fr) 440px" }}>
+        <div className="ux-col"><section className="ux-panel ux-grow">
+          <div className="ux-pbody">
+            <div className="ux-fin-head"><TeamCrest team={t} size={68} /><h2>{t.name}</h2><span>{t.code}</span></div>
+            <div className="ux-fin-sec"><h3>Balance</h3>
+              <div className="ux-fin-hero" style={{ ...mono, color: c.balance < 0 ? "var(--ux-loss)" : undefined }}>{finM(c.balance)}</div>
+              <dl>{kv("Max Balance", finM(last.income))}{kv("Projected", finM(next.result, true), next.result < 0 ? "ux-fin-dn" : "ux-fin-up")}
+                {kv("Fees Paid", finM(c.fees.paid))}{kv("Fees Received", finM(c.fees.got))}{kv("Wage Ratio", Math.round(100 * c.wages / (last.income || 1)) + "%")}</dl></div>
+            {d && <div className="ux-fin-sec"><h3 className="ux-fin-h3">Following{(d.where || []).length > 3 && <button type="button" className="ux-btnreset ux-a ux-fin-more" onClick={() => setUxFinCities(true)}>All {d.where.length} Cities</button>}</h3>
+              <dl>{kv("Followers", d.following.toLocaleString("en-US"))}{kv("Local", d.home.toLocaleString("en-US"))}{kv("Regional", Math.max(0, d.following - d.home).toLocaleString("en-US"))}</dl>
+              <div className="ux-fin-where ux-fin-wh"><span>City</span><span>Followers</span><span>Share</span></div>
+              {(d.where || []).slice(0, 3).map(cityRow)}</div>}
+            {d && <div className="ux-fin-sec"><h3>Ground</h3>
+              <dl>{kv("Capacity", d.capacity.toLocaleString("en-US"))}{kv("Crowd", d.crowd.toLocaleString("en-US"))}{kv("Ticket", "$" + Math.round(d.ticket))}</dl></div>}
+          </div></section></div>
+        <div className="ux-col">
+          <section className="ux-panel">
+            <div className="ux-ph"><h2 className="ux-pt">{last.season} Books</h2></div>
+            <div className="ux-fin-chart"><ResponsiveContainer width="100%" height={280}>
+              <BarChart data={fall} margin={{ top: 24, right: 12, bottom: 0, left: 4 }} barCategoryGap={14}>
+                <CartesianGrid vertical={false} stroke="var(--ux-line)" strokeDasharray="2 4" />
+                <XAxis dataKey="name" tick={{ fill: "var(--ux-text-2)", fontSize: 11 }} tickLine={false} axisLine={{ stroke: "var(--ux-line-2)" }} interval={0} height={28} />
+                <YAxis tick={finTick} tickLine={false} axisLine={false} width={54} ticks={yt} domain={[0, yt[yt.length - 1]]} tickFormatter={finAxis} />
+                <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
+                <Bar dataKey="v" stackId="w" isAnimationActive={false} radius={2}>
+                  {fall.map(r => <Cell key={r.k} fill={r.k === "result" ? (last.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)") : FIN_CLR[r.k]} />)}
+                  <LabelList dataKey="lab" position="top" fill="var(--ux-text)" fontSize={12} fontWeight={600} fontFamily="JetBrains Mono, AviumNumerals, Menlo, monospace" />
+                </Bar>
+              </BarChart></ResponsiveContainer></div>
+          </section>
+          <section className="ux-panel ux-grow">
+            <div className="ux-ph"><h2 className="ux-pt">Accounts</h2></div>
+            <div className="ux-pbody"><table className="ux-tbl ux-fin-acc">
+              <colgroup><col /><col style={{ width: 104 }} /><col style={{ width: 60 }} /><col style={{ width: 112 }} /><col style={{ width: 104 }} /><col style={{ width: 114 }} /></colgroup>
+              <thead><tr><th /><th className="ux-n">{last.season}</th><th className="ux-n">%</th><th className="ux-n">League Avg</th><th className="ux-n">+/-</th><th className="ux-n">Projected</th></tr></thead>
+              <tbody>
+                <tr className="ux-fin-grp"><td colSpan={6}>Income</td></tr>
+                {FIN_INCOME.map(x => row(x, false))}
+                <tr className="ux-fin-tot"><td>Income</td><td className="ux-n" style={mono}>{finM(last.income)}</td><td /><td className="ux-n" style={mono}>{finM(aInc)}</td>
+                  <td className="ux-n" style={{ ...mono, color: last.income >= aInc ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.income - aInc, true)}</td><td className="ux-n" style={mono}>{finM(next.income)}</td></tr>
+                <tr className="ux-fin-grp"><td colSpan={6}>Costs</td></tr>
+                {FIN_COSTS.map(x => row(x, true))}
+                <tr className="ux-fin-tot"><td>Costs</td><td className="ux-n" style={mono}>{finM(-last.costs)}</td><td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.costs / (last.income || 1))}%</td>
+                  <td className="ux-n" style={mono}>{finM(-aCost)}</td><td className="ux-n" style={{ ...mono, color: last.costs <= aCost ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(aCost - last.costs, true)}</td>
+                  <td className="ux-n" style={mono}>{finM(-next.costs)}</td></tr>
+                <tr className="ux-fin-res"><td>Result</td><td className="ux-n" style={{ ...mono, color: last.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.result, true)}</td>
+                  <td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.result / (last.income || 1))}%</td><td className="ux-n" style={mono}>{finM(aInc - aCost, true)}</td>
+                  <td className="ux-n" style={mono}>{finM(last.result - (aInc - aCost), true)}</td>
+                  <td className="ux-n" style={{ ...mono, color: next.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(next.result, true)}</td></tr>
+              </tbody></table></div>
+          </section>
+        </div>
+        <div className="ux-col">
+          <section className="ux-panel ux-grow">
+            <div className="ux-ph"><h2 className="ux-pt">Wages</h2></div>
+            <div className="ux-pbody"><table className="ux-tbl">
+              <colgroup><col style={{ width: 46 }} /><col /><col style={{ width: 34 }} /><col style={{ width: 46 }} /><col style={{ width: 70 }} /><col style={{ width: 58 }} /><col style={{ width: 70 }} /></colgroup>
+              <thead><tr><th>Pos</th><th>Player</th><th className="ux-n">Age</th><th className="ux-c">Rtg</th><th className="ux-n">Wage</th><th className="ux-n">Share</th><th className="ux-n">Value</th></tr></thead>
+              <tbody>
+                {men.map(m => { const pos = posOfId(m.id), v = trValueOf("player", m.id); return (
+                  <tr key={m.id}><td><span className="ux-pos" style={{ color: POS_CLR[pos] }}>{pos}</span></td><td>{nameOf(m.id)}</td>
+                    <td className="ux-n" style={mono}>{ageOf(m.r.born) ?? "–"}</td><td className="ux-c">{manBadge(m.id, m.r.ovr)}</td>
+                    <td className="ux-n" style={mono}>{finM(m.wage)}</td>
+                    <td className="ux-n ux-dim ux-fin-wage" style={mono}>{(100 * m.wage / (c.wages || 1)).toFixed(1)}%<i><b style={{ width: Math.round(100 * m.wage / wmax) + "%" }} /></i></td>
+                    <td className="ux-n ux-dim" style={mono}>{v != null ? moneyLabel(v) : "–"}</td></tr>); })}
+                {mgr && <tr><td><span className="ux-pos" style={{ color: "var(--ux-text-2)" }}>MGR</span></td><td>{uxMgrLink(abbrevName(mgr.name))}</td><td /><td className="ux-c">{uxBadge(mgr.ovr)}</td>
+                  <td className="ux-n" style={mono}>{finM(c.staff)}</td><td /><td /></tr>}
+                <tr className="ux-fin-tot"><td /><td>{men.length} Players</td><td /><td /><td className="ux-n" style={mono}>{finM(c.wages)}</td><td /><td /></tr>
+              </tbody></table></div>
+          </section>
+          <section className="ux-panel" style={{ flex: "0 0 " + Math.min(220, 72 + 24 * Math.max(1, deals.length)) + "px" }}>
+            <div className="ux-ph"><h2 className="ux-pt">Fees</h2></div>
+            <div className="ux-pbody">{!deals.length ? <div className="ux-empty-sm" style={{ padding: "4px 12px" }}>None</div> : (
+              <table className="ux-tbl"><colgroup><col style={{ width: 60 }} /><col /><col style={{ width: 96 }} /></colgroup>
+                <tbody>{deals.map((r, i) => <tr key={i}><td className="ux-dim" style={mono}>{r.season}</td><td>{refOf(r)}</td>
+                  <td className="ux-n" style={{ ...mono, color: r.amount >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(r.amount, true)}</td></tr>)}</tbody></table>)}</div>
+          </section>
+        </div>
+      </div></>);
+  };
+  // REGISTRY, FINANCES: every league's money, the picked league's clubs as a ledger, and its wages against its income.
+  const renderUxFinances = () => {
+    if (!pstats) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-empty">Loading</div></section></div>;
+    const lgs = Object.entries(BOOKS.leagues).map(([name, l]) => ({ name, ...l, red: Object.keys(BOOKS.clubs).filter(x => BOOKS.clubs[x].league === name && (finBal.get(x) || 0) < 0).length }))
+      .sort((a, b) => b.income - a.income);
+    const mine = lgs.find(l => (scope.nations || []).includes(l.nation) && l.tier === 1);
+    const pick = lgs.find(l => l.name === uxFinLg) || mine || lgs[0], W = 388;
+    if (!pick) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-empty">No Books</div></section></div>;
+    const clubs = Object.keys(BOOKS.clubs).filter(x => BOOKS.clubs[x].league === pick.name).map(x => ({ k: x, d: BOOKS.clubs[x], tm: teamOfKey(x), c: finClub(x) })).filter(x => x.c?.last)
+      .sort((a, b) => a.d.place - b.d.place || b.c.last.income - a.c.last.income);
+    const imax = Math.max(1, ...clubs.map(x => x.c.last.income));
+    const raw = clubs.map(x => ({ x: x.c.last.income / 1e6, y: (x.c.last.lines.wages || 0) / 1e6, code: x.tm?.code || "", red: x.c.last.result < 0 }));
+    const xt = finTicks(Math.max(1, ...raw.map(p => p.x)) * 1.05), xmax = xt[xt.length - 1], yt = finTicks(Math.max(1, ...raw.map(p => p.y)) * 1.08), ymax = yt[yt.length - 1];
+    // Each code beside its dot, on the side with room; a dot whose code would sit on another's goes without.
+    const iw = W - 16 - 62 - 18, ih = 340 - 30 - 18 - 30, placed = [];
+    const pts = [...raw].sort((a, b) => b.x - a.x).map(p => { const px = p.x / xmax * iw, py = ih - p.y / ymax * ih;
+      const fits = (b) => !placed.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+      const right = [px + 6, py - 6, px + 32, py + 6], left = [px - 32, py - 6, px - 6, py + 6];
+      const side = fits(right) && px + 32 < iw ? "r" : fits(left) ? "l" : ""; placed.push([px - 5, py - 5, px + 5, py + 5]); if (side) placed.push(side === "r" ? right : left);
+      return { ...p, side }; });
+    const Dot = (p) => (<g><circle cx={p.cx} cy={p.cy} r={4} fill={p.payload.red ? "var(--ux-loss)" : "var(--ux-win)"} stroke="var(--ux-panel)" strokeWidth={1.5} />
+      {p.payload.side && <text x={p.cx + (p.payload.side === "r" ? 7 : -7)} y={p.cy + 3.5} textAnchor={p.payload.side === "r" ? "start" : "end"} fontSize={10} fill="var(--ux-text-2)">{p.payload.code}</text>}</g>);
+    const money = (v) => "$" + v + "M";
+    const kv = (label, val, cls) => <div className="ux-fin-kv"><dt>{label}</dt><dd style={mono} className={cls}>{val}</dd></div>;
+    return (
+      <div className="ux-body ux-fin" style={{ gridTemplateColumns: "350px minmax(0, 1fr) 390px" }}>
+        <section className="ux-panel">
+          <div className="ux-ph"><h2 className="ux-pt">Leagues</h2></div>
+          <div className="ux-pbody"><table className="ux-tbl">
+            <colgroup><col /><col style={{ width: 46 }} /><col style={{ width: 74 }} /><col style={{ width: 38 }} /></colgroup>
+            <thead><tr><th>League</th><th className="ux-n">Market</th><th className="ux-n">Income</th><th className="ux-n" title="Clubs Below Zero">&lt; $0</th></tr></thead>
+            <tbody>{lgs.map(l => (
+              <tr key={l.name} className={"ux-link" + (l.name === pick.name ? " ux-sel" : "")} aria-selected={l.name === pick.name} onClick={() => setUxFinLg(l.name)}>
+                <td title={l.name}><div className="ux-tc"><LeagueCrest league={l.name} size={16} /><span>{l.name}</span></div></td>
+                <td className="ux-n" style={mono}>{l.pull.toFixed(2)}</td><td className="ux-n" style={mono}>{finM(l.income)}</td>
+                <td className={"ux-n" + (l.red ? "" : " ux-dim")} style={{ ...mono, color: l.red ? "var(--ux-loss)" : undefined }}>{l.red}</td></tr>))}</tbody>
+          </table></div>
+        </section>
+        <section className="ux-panel">
+          <div className="ux-ph"><h2 className="ux-pt">{pick.name}</h2></div>
+          <div className="ux-pbody"><table className="ux-tbl ux-fin-led">
+            <colgroup><col style={{ width: 34 }} /><col style={{ width: 86 }} /><col style={{ width: 150 }} /><col /><col style={{ width: 82 }} /><col style={{ width: 64 }} /><col style={{ width: 90 }} /><col style={{ width: 90 }} /></colgroup>
+            <thead><tr><th className="ux-c">#</th><th>Club</th><th>Crowd</th><th>Income</th><th /><th className="ux-n">Wage %</th><th className="ux-n">Result</th><th className="ux-n">Balance</th></tr></thead>
+            <tbody>{clubs.map(x => { const L = x.c.last, wp = (L.lines.wages || 0) / (L.income || 1); return (
+              <tr key={x.k}>
+                <td className="ux-c ux-dim" style={mono}>{x.d.place}</td>
+                <td><div className="ux-tc">{x.tm ? <TeamCrest team={x.tm} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}
+                  {x.tm ? <button type="button" className="ux-btnreset ux-a ux-code" style={mono} title={x.tm.name} onClick={() => { openTeam(x.tm); setReg(r => ({ ...r, tab: "finances" })); }}>{x.tm.code}</button>
+                    : <b className="ux-code" style={mono} title={x.c.team?.name}>{x.c.team?.code}</b>}</div></td>
+                <td><div className="ux-fin-fill"><span style={mono}>{x.d.crowd.toLocaleString("en-US")}</span><div className="ux-fin-bar"><i style={{ width: Math.round(100 * x.d.crowd / (x.d.capacity || 1)) + "%" }} /></div></div></td>
+                <td><div className="ux-fin-stack" style={{ width: Math.max(2, Math.round(100 * L.income / imax)) + "%" }}>{FIN_INCOME.map(q => <i key={q} title={FIN_LINE[q]} style={{ background: FIN_CLR[q], flex: L.lines[q] || 0 }} />)}</div></td>
+                <td className="ux-n" style={mono}>{finM(L.income)}</td>
+                <td className="ux-n" style={{ ...mono, color: wp > 0.75 ? "var(--ux-loss)" : undefined }}>{Math.round(100 * wp)}%</td>
+                <td className="ux-n" style={{ ...mono, color: L.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(L.result, true)}</td>
+                <td className="ux-n" style={{ ...mono, color: x.c.balance < 0 ? "var(--ux-loss)" : undefined }}>{finM(x.c.balance)}</td></tr>); })}</tbody>
+          </table></div>
+          <div className="ux-fin-key">{FIN_INCOME.map(q => <span key={q}><i className="ux-fin-sw" style={{ background: FIN_CLR[q] }} />{FIN_LINE[q]}</span>)}</div>
+        </section>
+        <div className="ux-col">
+          <section className="ux-panel">
+            <div className="ux-ph"><h2 className="ux-pt">Wage Bills</h2></div>
+            <div className="ux-fin-chart">
+              <ScatterChart width={W - 16} height={340} margin={{ top: 30, right: 18, bottom: 18, left: 0 }}>
+                <CartesianGrid stroke="var(--ux-line)" strokeDasharray="2 4" />
+                <XAxis type="number" dataKey="x" domain={[0, xmax]} ticks={xt} tick={finTick} tickLine={false} axisLine={{ stroke: "var(--ux-line-2)" }} tickFormatter={money}
+                  label={{ value: "Income", position: "insideBottom", offset: -10, fill: "var(--ux-text-2)", fontSize: 11 }} />
+                <YAxis type="number" dataKey="y" domain={[0, ymax]} ticks={yt} tick={finTick} tickLine={false} axisLine={false} width={62} tickFormatter={money}
+                  label={{ value: "Wages", position: "top", offset: 12, fill: "var(--ux-text-2)", fontSize: 11 }} />
+                <ZAxis range={[40, 40]} />
+                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: Math.min(xmax, ymax / FIN.WAGE_SHARE), y: Math.min(ymax, xmax * FIN.WAGE_SHARE) }]} stroke="var(--ux-text-2)" strokeDasharray="4 4" />
+                <Scatter data={pts} shape={<Dot />} isAnimationActive={false} />
+              </ScatterChart></div>
+          </section>
+          <section className="ux-panel ux-grow">
+            <div className="ux-ph"><h2 className="ux-pt">League</h2></div>
+            <dl className="ux-fin-dl">{kv("Clubs", pick.clubs)}{kv("Market", pick.pull.toFixed(2))}{kv("Avg OVR", pick.quality.toFixed(1))}{kv("League Fund", finM(pick.pot))}
+              {kv("Income", finM(pick.income))}{kv("Wage Bill", finM(pick.income * FIN.WAGE_SHARE))}{kv("Below Zero", pick.red + " / " + pick.clubs, pick.red ? "ux-fin-dn" : undefined)}</dl>
+          </section>
+        </div>
+      </div>);
+  };
   const renderUxTrades = () => {
     const keyT = new Map(curRecs.teams.map(x => [teamKey(x), x]));
     const worldOfKey = (k) => (keyT.get(k)?.file === "ARTERRA" ? "arterra" : "avium");
@@ -19590,21 +20022,28 @@ export default function App() {
     const seasons = [...new Set([...rows.map(r => r.season), world === "avium" && wcNow ? wcNow : null].filter(Boolean))].sort((a, b) => b - a);
     const pick = reg.trSeason && seasons.includes(reg.trSeason) ? reg.trSeason : seasons[0] || null;
     const inS = rows.filter(r => r.season === pick);
-    const val = (r) => (r.kind === "player" ? seen(r.id, r.value) : null);
+    const val = (r) => (r.kind === "player" || r.kind === "loan" ? seen(r.id, r.value) : r.kind === "pick" ? r.value : null);
+    const isMan = (r) => r.kind === "player" || r.kind === "manager" || r.kind === "loan";
+    // Who paid a row's fee and who was paid: the club a man joined pays the one he left; cash goes from the first to the second.
+    const feeOf = (r) => (r.fee ? (r.kind === "cash" ? { payer: r.from, paid: r.to, v: r.fee } : { payer: r.to, paid: r.from, v: r.fee }) : null);
     const clubName = (k, at) => keyT.get(k)?.name.trim() || at || "–";
     const nationOf = (k) => keyT.get(k)?.nation || null;
     // A deal's kind: a Trade between nations' clubs, a Move between one nation's own, a Signing, a Release, a Manager.
     const kindOf = (d) => { if (d.every(r => r.kind === "manager")) return "Manager";
+      if (d.filter(isMan).length && d.filter(isMan).every(r => r.kind === "loan")) return "Loan";
       const both = d.filter(r => r.from && r.to);
       if (both.length) return both.some(r => nationOf(r.from) !== nationOf(r.to)) ? "Trade" : "Move";
       return d.some(r => r.to) ? "Signing" : "Release"; };
     // Each club's men in and out and their value, in the season.
     const clubs = new Map();
-    const clubAt = (k, nm) => clubs.get(k) || clubs.set(k, { k, name: clubName(k, nm), t: teamOfKey(k), inN: 0, outN: 0, inV: 0, outV: 0 }).get(k);
-    for (const r of inS) { const v = val(r) || 0;
-      if (r.to) { const c = clubAt(r.to, r.toClub); c.inN++; c.inV += v; }
-      if (r.from) { const c = clubAt(r.from, r.fromClub); c.outN++; c.outV += v; } }
-    const clubRows = [...clubs.values()].sort((a, b) => (b.inV - b.outV) - (a.inV - a.outV) || b.inN - a.inN || a.name.localeCompare(b.name));
+    const clubAt = (k, nm) => clubs.get(k) || clubs.set(k, { k, name: clubName(k, nm), t: teamOfKey(k), inN: 0, outN: 0, inV: 0, outV: 0, paid: 0, got: 0 }).get(k);
+    for (const r of inS) { const v = val(r) || 0, f = feeOf(r);
+      if (r.to && isMan(r)) { const c = clubAt(r.to, r.toClub); c.inN++; c.inV += v; }
+      if (r.from && isMan(r)) { const c = clubAt(r.from, r.fromClub); c.outN++; c.outV += v; }
+      if (f) { clubAt(f.payer, f.payer === r.to ? r.toClub : r.fromClub).paid += f.v; clubAt(f.paid, f.paid === r.to ? r.toClub : r.fromClub).got += f.v; } }
+    // Ranked by what each has spent, net of what it took in; where no money moved, by the value of its men in and out.
+    const anyFee = inS.some(r => r.fee);
+    const clubRows = [...clubs.values()].sort((a, b) => (anyFee ? (a.got - a.paid) - (b.got - b.paid) : 0) || (b.inV - b.outV) - (a.inV - a.outV) || b.inN - a.inN || a.name.localeCompare(b.name));
     const club = uxTrClub && clubs.has(uxTrClub) ? uxTrClub : null, q = pFold(uxTrQ.trim());
     const byDeal = new Map(); for (const r of inS) (byDeal.get(r.deal) || byDeal.set(r.deal, []).get(r.deal)).push(r);
     const deals = [...byDeal.entries()].sort((a, b) => b[0] - a[0]).map(([n, d]) => ({ n, d, kind: kindOf(d) }))
@@ -19621,26 +20060,29 @@ export default function App() {
       return (<div className="ux-tc">{tm ? <TeamCrest team={tm} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}
         <span>{tm ? <button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(tm)}>{name}</button> : name}</span></div>); };
     const who = (r) => { if (r.kind === "manager") return uxMgrLink(fullDisplayName(r.name));
+      if (r.kind === "pick" || r.kind === "cash") return <span className="ux-nm">{r.name}</span>;
       const k = uxPlKey.get(pFold(r.name)), nm = fullDisplayName(r.name);
       return k ? <button type="button" className="ux-btnreset ux-a ux-nm" onClick={() => openPlayer(k)}>{nm}</button> : <span className="ux-nm">{nm}</span>; };
     // Under a deal's men, each club's value in and out of it (players only: a manager has no value).
-    const totals = (d) => { const ks = [...new Set(d.filter(r => r.kind === "player").flatMap(r => [r.from, r.to]).filter(Boolean))];
+    const totals = (d) => { const ks = [...new Set(d.filter(r => r.kind !== "manager").flatMap(r => [r.from, r.to]).filter(Boolean))];
       return ks.map(k => { const inV = d.filter(r => r.to === k).reduce((a, r) => a + (val(r) || 0), 0), outV = d.filter(r => r.from === k).reduce((a, r) => a + (val(r) || 0), 0);
+        const fs = d.map(feeOf).filter(Boolean), paid = fs.filter(f => f.payer === k).reduce((a, f) => a + f.v, 0), got = fs.filter(f => f.paid === k).reduce((a, f) => a + f.v, 0);
         const tm = teamOfKey(k), r0 = d.find(r => r.from === k || r.to === k);
         return (<span key={k} className="ux-trd-cl">{tm ? <TeamCrest team={tm} size={14} /> : null}<b>{clubName(k, r0.from === k ? r0.fromClub : r0.toClub)}</b>
-          In <span style={mono}>{money(inV)}</span><span className="ux-trd-sep">&middot;</span>Out <span style={mono}>{money(outV)}</span></span>); }); };
+          In <span style={mono}>{money(inV)}</span><span className="ux-trd-sep">&middot;</span>Out <span style={mono}>{money(outV)}</span>
+          {fs.length > 0 && <><span className="ux-trd-sep">&middot;</span>Paid <span style={mono}>{money(paid)}</span><span className="ux-trd-sep">&middot;</span>Received <span style={mono}>{money(got)}</span></>}</span>); }); };
     const loading = !pstats ? <div className="ux-empty">Loading</div> : null;
     return (
-      <div className="ux-body" style={{ gridTemplateColumns: "220px minmax(0, 1fr) 340px" }}>
+      <div className="ux-body" style={{ gridTemplateColumns: "220px minmax(0, 1fr) 420px" }}>
         <section className="ux-panel">
           <div className="ux-ph"><h2 className="ux-pt">Seasons</h2></div>
           <div className="ux-pbody">
             {loading || (!seasons.length ? <div className="ux-empty">None</div> : seasons.map(y => {
-              const on = y === pick, rs = rows.filter(r => r.season === y), nd = new Set(rs.map(r => r.deal)).size;
+              const on = y === pick, rs = rows.filter(r => r.season === y), nd = new Set(rs.map(r => r.deal)).size, fees = rs.reduce((a, r) => a + (r.fee || 0), 0);
               return (
                 <button key={y} type="button" className={"ux-btnreset ux-rc-b ux-trs" + (on ? " ux-on" : "")} aria-pressed={on}
                   onClick={() => { setReg(r => ({ ...r, trSeason: y })); setUxTrClub(null); }}>
-                  <span className="ux-rc-t"><b style={mono}>{y}</b><span>{nd} {nd === 1 ? "Deal" : "Deals"}, {rs.length} {rs.length === 1 ? "Move" : "Moves"}</span></span>
+                  <span className="ux-rc-t"><b style={mono}>{y}</b><span>{nd} {nd === 1 ? "Deal" : "Deals"}, {rs.length} {rs.length === 1 ? "Move" : "Moves"}{fees ? <>, <span style={mono}>{finM(fees)}</span></> : null}</span></span>
                 </button>); }))}
           </div>
         </section>
@@ -19654,26 +20096,27 @@ export default function App() {
           <div className="ux-pbody">
             {loading || (!deals.length ? <div className="ux-empty">{inS.length ? "No Deals Found" : "No Trades Yet"}</div> : (
               <table className="ux-tbl ux-trd">
-                <colgroup><col style={{ width: 44 }} /><col /><col style={{ width: 46 }} /><col style={{ width: 40 }} /><col style={{ width: 66 }} />
-                  <col style={{ width: 196 }} /><col style={{ width: 22 }} /><col style={{ width: 196 }} /></colgroup>
-                <thead><tr><th>Pos</th><th>Player</th><th className="ux-c">Rtg</th><th className="ux-n">Age</th><th className="ux-n">Value</th><th>From</th><th aria-label="To" /><th>To</th></tr></thead>
+                <colgroup><col style={{ width: 44 }} /><col /><col style={{ width: 46 }} /><col style={{ width: 40 }} /><col style={{ width: 66 }} /><col style={{ width: 72 }} />
+                  <col style={{ width: 176 }} /><col style={{ width: 22 }} /><col style={{ width: 176 }} /></colgroup>
+                <thead><tr><th>Pos</th><th>Player</th><th className="ux-c">Rtg</th><th className="ux-n">Age</th><th className="ux-n">Value</th><th className="ux-n">Fee</th><th className="ux-sep">From</th><th aria-label="To" /><th>To</th></tr></thead>
                 {deals.map(x => (
                   <tbody key={x.n} className="ux-trd-deal">
-                    <tr className="ux-trd-h"><td colSpan={8}><span className="ux-trd-hd"><span style={mono}>{uxDay(x.d[0].date)}</span>
+                    <tr className="ux-trd-h"><td colSpan={9}><span className="ux-trd-hd"><span style={mono}>{uxDay(x.d[0].date)}</span>
                       <span className={"ux-trd-k ux-trd-" + x.kind.toLowerCase()}>{x.kind}</span></span></td></tr>
-                    {x.d.map(r => { const pos = r.kind === "manager" ? "MGR" : String(r.pos || "").split("/")[0] || "–", v = val(r);
+                    {x.d.map((r, ri) => { const pos = r.kind === "manager" ? "MGR" : r.kind === "pick" ? "PK" : r.kind === "cash" ? "$" : String(r.pos || "").split("/")[0] || "–", v = val(r);
                       return (
-                        <tr key={r.kind + r.id}>
-                          <td><span className="ux-pos" style={{ color: r.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] || "var(--ux-text-2)" }}>{pos}</span></td>
+                        <tr key={r.kind + r.id + ri}>
+                          <td><span className="ux-pos" style={{ color: isMan(r) && r.kind !== "manager" ? POS_CLR[pos] || "var(--ux-text-2)" : "var(--ux-text-2)" }}>{pos}</span></td>
                           <td>{who(r)}</td>
                           <td className="ux-c">{r.ovr == null ? <span className="ux-dim">&#8211;</span> : r.kind === "manager" ? uxBadge(r.ovr) : manBadge(r.id, r.ovr)}</td>
                           <td className={"ux-n" + (r.age == null ? " ux-dim" : "")} style={mono}>{r.age ?? "–"}</td>
                           <td className={"ux-n" + (v == null ? " ux-dim" : "")} style={mono}>{v != null ? moneyLabel(v) : "–"}</td>
-                          <td>{side(r.from, r.fromClub)}</td>
+                          <td className={"ux-n" + (r.fee ? "" : " ux-dim")} style={mono}>{r.fee ? finM(r.fee) : r.kind === "loan" ? "Loan" : "–"}</td>
+                          <td className="ux-sep">{side(r.from, r.fromClub)}</td>
                           <td className="ux-c ux-dim">{uxIcon("fwd", "ux-xs")}</td>
                           <td>{side(r.to, r.toClub)}</td>
                         </tr>); })}
-                    {x.d.some(r => r.kind === "player") && <tr className="ux-trd-f"><td colSpan={8}>{totals(x.d)}</td></tr>}
+                    {x.d.some(r => r.kind !== "manager") && <tr className="ux-trd-f"><td colSpan={9}>{totals(x.d)}</td></tr>}
                   </tbody>))}
               </table>))}
           </div>
@@ -19683,14 +20126,17 @@ export default function App() {
           <div className="ux-pbody">
             {loading || (!clubRows.length ? <div className="ux-empty">None</div> : (
               <table className="ux-tbl">
-                <colgroup><col /><col style={{ width: 36 }} /><col style={{ width: 36 }} /><col style={{ width: 76 }} /></colgroup>
-                <thead><tr><th>Club</th><th className="ux-n" title="Men In">In</th><th className="ux-n" title="Men Out">Out</th><th className="ux-n" title="Value In Less Value Out">Net</th></tr></thead>
+                <colgroup><col /><col style={{ width: 30 }} /><col style={{ width: 34 }} /><col style={{ width: 66 }} /><col style={{ width: 70 }} /><col style={{ width: 74 }} /></colgroup>
+                <thead><tr><th>Club</th><th className="ux-n" title="Men In">In</th><th className="ux-n" title="Men Out">Out</th><th className="ux-n">Paid</th><th className="ux-n">Received</th>
+                  <th className="ux-n" title={anyFee ? "Fees Received Less Fees Paid" : "Value In Less Value Out"}>Net</th></tr></thead>
                 <tbody>{clubRows.map(c => (
                   <tr key={c.k} className={"ux-link" + (c.k === club ? " ux-sel" : "")} aria-selected={c.k === club} onClick={() => setUxTrClub(c.k === club ? null : c.k)}>
                     <td title={c.name}><div className="ux-tc">{c.t ? <TeamCrest team={c.t} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}<span>{c.name}</span></div></td>
                     <td className={"ux-n" + (c.inN ? "" : " ux-dim")} style={mono}>{c.inN}</td>
                     <td className={"ux-n" + (c.outN ? "" : " ux-dim")} style={mono}>{c.outN}</td>
-                    <td className="ux-n">{net(c.inV - c.outV)}</td>
+                    <td className={"ux-n" + (c.paid ? "" : " ux-dim")} style={mono}>{c.paid ? finM(c.paid) : "–"}</td>
+                    <td className={"ux-n" + (c.got ? "" : " ux-dim")} style={mono}>{c.got ? finM(c.got) : "–"}</td>
+                    <td className="ux-n">{net(anyFee ? c.got - c.paid : c.inV - c.outV)}</td>
                   </tr>))}</tbody>
               </table>))}
           </div>
@@ -22697,6 +23143,8 @@ export default function App() {
           {uxScreen === "home" && renderUxHome()}
           {uxScreen === "club" && (ucEdit && regTeamObj && canEditTeam(regTeamObj) ? renderUxClubEdit(regTeamObj) : renderUxClub(regTeamObj))}
           {uxScreen === "clubhist" && renderUxClubHistory(regTeamObj)}
+          {uxScreen === "clubfin" && renderUxClubFinances(regTeamObj)}
+          {uxScreen === "finances" && renderUxFinances()}
           {uxScreen === "nation" && renderUxNation(regNationBy.get(reg.nation))}
           {uxScreen === "player" && uxPl && renderUxPlayer(uxPl)}
           {uxScreen === "playerhist" && uxPl && renderUxPlayerHistory(uxPl)}

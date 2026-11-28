@@ -6,7 +6,8 @@
 //   GET  /callback                 where GitHub sends the person back
 //   GET  /me                       { login, role, nations }
 //   GET  /requests                 the requests waiting
-//   POST /save                     { cart }  -> { sha, applied, apply, requests, waiting } or 422 { errors }
+//   POST /save                     { cart }  -> { sha, applied, apply, requests, waiting, money } or 422 { errors }
+//                                  (money: the ledger rows a deal's fees and cash added, src/data/finance.js)
 //   POST /requests/<id>            { action: "accept" | "decline" | "withdraw" | "counter", edits?, note?, moves?, sides? }
 //                                  -> { sha, done, apply, request, waiting }
 //   POST /requests                 { answers: [{ id, action: "accept" | "decline" | "withdraw", edits?, note? }] }, many
@@ -27,7 +28,9 @@
 // redeploys; `waiting` is every request still open afterwards.
 //
 // Secrets (wrangler secret put): CLIENT_SECRET, PRIVATE_KEY (the App's key, as GitHub gave it), SESSION_SECRET.
-import { applyDraft, draftChanges, dumpRecords, teamKey } from "../src/data/draft.js";
+import { applyDraft, draftChanges, dumpRecords, idOf, teamKey } from "../src/data/draft.js";
+import { FINANCE_FILE, LOANS_FILE, balancesOf, booksSet, dumpLedger, parseLedger, pickValue } from "../src/data/finance.js";
+import { valueContext, valueInputs, valueOf } from "../src/data/value.js";
 import { sheetsFromRecords } from "../src/data/sheets.js";
 import { owns, planSave, scopeOf, settleMany, settleRequest } from "../src/data/rules.js";
 import { DRAFT_FILE, currentDraft, dumpDrafts, pickDue, ratingBoard, runDraft, startDraft, steerDraft } from "../src/data/collegedraft.js";
@@ -113,18 +116,18 @@ async function readText(env, head, p, dflt) {
 // same commit; null when it moves nobody. The season is the latest World Cup on file.
 // Each universe's moves go in its own log, beside its own archive, dated by its own clock (src/data/worlds.js). Returns
 // the files to write, by path.
-async function tradeLog(env, head, rec, next, by) {
+async function tradeLog(env, head, rec, next, by, money = []) {
   const out = {};
-  if (!tradeMoves(rec, next).length) return out;
+  if (!tradeMoves(rec, next).length && !money.some(e => e?.picks?.length || e?.cash?.length)) return out;
   for (const world of WORLDS) {
     const dir = `public/${world}/pstats`, now = new Date();
-    if (!tradeRows(rec, next, { season: 0, now, world, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) }).length) continue;
+    if (!tradeRows(rec, next, { season: 0, now, world, money, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) }).length) continue;
     const [old, changelog, wc] = await Promise.all([readText(env, head, tradesFile(world), ""), readText(env, head, `${dir}/changelog.tsv`, ""),
       gh(env, `/repos/${env.REPO}/contents/${dir}/wc?ref=${head}`).catch(() => [])]);
     const rows = parseTrades(old);
     const season = latestWorldCup((Array.isArray(wc) ? wc : []).map(f => f.name)) ?? icNow(now, world).getUTCFullYear();
     const add = tradeRows(rec, next, { season, now, by, world, first: rows.reduce((n, r) => Math.max(n, r.deal || 0), 0) + 1, trends: trendsFrom(changelog),
-      slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) });
+      money, pickValue, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) });
     if (add.length) out[tradesFile(world)] = dumpTrades([...rows, ...add]);
   }
   return out;
@@ -132,10 +135,55 @@ async function tradeLog(env, head, rec, next, by) {
 async function readMain(env) {
   const head = await mainHead(env);
   const tree = (await gh(env, `/repos/${env.REPO}/git/commits/${head}`)).tree.sha;
-  const [players, managers, teams, sheets, editors, requests, leagues, drafts, activity] = await Promise.all(["players", "managers", "teams", "sheets", "editors"]
+  const [players, managers, teams, sheets, editors, requests, leagues, drafts, activity, loans] = await Promise.all(["players", "managers", "teams", "sheets", "editors"]
     .map(f => readJson(env, head, `src/data/${f}.json`)).concat(readJson(env, head, "src/data/requests.json", []), readJson(env, head, "src/data/leagues.json", []),
-      readJson(env, head, DRAFT_FILE, []), readJson(env, head, ACTIVITY_FILE, [])));
-  return { head, tree, rec: { players, managers, teams, sheets, leagues }, editors, requests, drafts, activity };
+      readJson(env, head, DRAFT_FILE, []), readJson(env, head, ACTIVITY_FILE, []), readJson(env, head, LOANS_FILE, [])));
+  return { head, tree, rec: { players, managers, teams, sheets, leagues }, editors, requests, drafts, activity, loans };
+}
+
+// ── the books (src/data/finance.js) ──────────────────────────────────────────────────────────────
+// How the books stand, for the rules to judge a deal's money against (src/data/deals.js dealMoney): every club's balance
+// off the ledger, each man's value as the app shows it, the draft whose picks can be dealt and the loans running.
+async function booksNow(env, head, rec, drafts, loans, over) {
+  const [ledger, changelog] = await Promise.all([readText(env, head, FINANCE_FILE, ""), readText(env, head, "public/avium/pstats/changelog.tsv", "")]);
+  const rows = parseLedger(ledger), ctx = valueContext(rec.teams, (f) => sposFor(String(f || "4-3-3").trim()), idOf), trends = trendsFrom(changelog);
+  const P = new Map(rec.players.map(p => [p.id, p])), d = currentDraft(drafts), now = new Date();
+  return { rows, fin: { books: booksSet(rec), balance: balancesOf(rows), value: (id) => { const p = P.get(id); return p ? valueOf(valueInputs(p, ctx, trends, now)) || 0 : 0; },
+    pickValue, draft: d && d.status !== "done" ? d : null, loans: loans || [], over } };
+}
+// What deals that went live did to the books (dealEffect, a list), as files: the ledger's new rows, dated now in the
+// trades season; the draft board with the picks moved; the loans begun and ended. A loan also ends when its man is no
+// longer at the club he was lent to, however he left. Returns { files, money } (money: the rows and moves made, kept in
+// the activity log so an undo can take them back).
+async function booksWrite(env, head, books, effects, rec, next, drafts, loans, by) {
+  const files = {}, list = (effects || []).filter(Boolean), names = new Map(next.teams.map(t => [teamKey(t), t.name.trim()]));
+  const at = new Map(); for (const t of next.teams) if (!NATIONAL_FILES.has(t.file)) for (const v of t.squad || []) { const id = idOf(v); if (id) at.set(id, teamKey(t)); }
+  const back = new Set(list.flatMap(e => e.back || [])), lent = list.flatMap(e => e.lent || []);
+  const kept = (loans || []).filter(l => !back.has(l.id) && at.get(l.id) === l.to), ended = (loans || []).filter(l => !kept.includes(l));
+  const now = new Date().toISOString(), nextLoans = [...kept, ...lent.map(l => ({ id: l.id, from: l.from, to: l.to, at: now, due: null }))];
+  if (JSON.stringify(nextLoans) !== JSON.stringify(loans || [])) files[LOANS_FILE] = JSON.stringify(nextLoans, null, 1) + "\n";
+  const ledger = list.flatMap(e => e.ledger || []), picks = list.flatMap(e => e.picks || []);
+  let rows = [];
+  if (ledger.length) {
+    const wc = await gh(env, `/repos/${env.REPO}/contents/public/avium/pstats/wc?ref=${head}`).catch(() => []);
+    const season = latestWorldCup((Array.isArray(wc) ? wc : []).map(f => f.name)) ?? icNow(new Date(), "avium").getUTCFullYear();
+    rows = ledger.map(r => ({ season, date: now, team: r.team, club: names.get(r.team) || "", line: r.line, amount: r.amount, ref: r.ref || "", by }));
+    files[FINANCE_FILE] = dumpLedger([...books.rows, ...rows]);
+  }
+  if (picks.length) { const d0 = currentDraft(drafts);
+    files[DRAFT_FILE] = dumpDrafts(drafts.map(d => (d.id !== d0?.id ? d : { ...d, picks: d.picks.map(p => { const k = picks.find(x => x.draft === d.id && x.n === p.n); return k ? { ...p, club: k.to } : p; }) }))); }
+  const money = rows.length || picks.length || lent.length || ended.length ? { rows, picks, lent, ended } : null;
+  return { files, money };
+}
+// A deal's money taken back with the save that made it (the activity log's Undo): each ledger row again with its sign
+// turned, each pick back with the club that gave it, each loan begun dropped and each ended running again.
+function booksUndo(books, money, drafts, loans, by) {
+  const files = {}, now = new Date().toISOString();
+  if (money.rows?.length) files[FINANCE_FILE] = dumpLedger([...books.rows, ...money.rows.map(r => ({ ...r, date: now, amount: -r.amount, by }))]);
+  if (money.picks?.length) files[DRAFT_FILE] = dumpDrafts(drafts.map(d => ({ ...d, picks: d.picks.map(p => { const k = money.picks.find(x => x.draft === d.id && x.n === p.n); return k && !p.player ? { ...p, club: k.from } : p; }) })));
+  const gone = new Set((money.lent || []).map(l => l.id)), nextLoans = [...(loans || []).filter(l => !gone.has(l.id)), ...(money.ended || [])];
+  if (JSON.stringify(nextLoans) !== JSON.stringify(loans || [])) files[LOANS_FILE] = JSON.stringify(nextLoans, null, 1) + "\n";
+  return files;
 }
 // One commit to main with these files, or a 422 if main moved meanwhile (the caller reads again and redoes).
 async function commit(env, head, tree, files, message) {
@@ -323,22 +371,26 @@ async function handle(req, env) {
   if (path === "/save" && req.method === "POST") {
     const { cart } = await body(req);
     let errors = null;
-    const result = await withMain(env, async ({ head, rec, editors, requests, activity }) => {
-      const plan = planSave(rec, editors, requests, login, cart, judge(rec));
+    const result = await withMain(env, async ({ head, rec, editors, requests, activity, drafts, loans }) => {
+      const books = await booksNow(env, head, rec, drafts, loans, scopeOf(editors, login).role === "overseer");
+      const plan = planSave(rec, editors, requests, login, cart, { ...judge(rec), money: books.fin });
       if (plan.errors.length) { errors = plan.errors; return { result: null }; }
       const nothing = { result: { sha: null, applied: 0, apply: null, requests: [], waiting: requests } };
-      if (!plan.apply && !plan.requests.length) return nothing;
+      if (!plan.apply && !plan.requests.length && !plan.money?.length) return nothing;
       const next = plan.apply ? applyDraft(rec, plan.apply) : rec, files = filesFor(rec, next), waiting = [...requests, ...plan.requests];
       if (plan.requests.length) files["src/data/requests.json"] = JSON.stringify(waiting, null, 1) + "\n";
-      if (plan.apply) Object.assign(files, await tradeLog(env, head, rec, next, login));
+      const wrote = await booksWrite(env, head, books, plan.money, rec, next, drafts, loans, login);
+      Object.assign(files, wrote.files);
+      if (plan.apply || plan.money?.length) Object.assign(files, await tradeLog(env, head, rec, next, login, plan.money || []));
       const entry = activityEntry(rec, plan.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "save" });
+      if (entry && wrote.money) entry.money = wrote.money;
       if (entry) files[ACTIVITY_FILE] = dumpActivity(logWith(activity, entry));
       const added = ["players", "managers", "teams", "leagues"].reduce((n, k) => n + (plan.apply?.add?.[k]?.length || 0), 0);
       const applied = plan.apply ? draftChanges(rec, plan.apply).filter(c => c.field !== "pos").length + added : 0;
       if (!Object.keys(files).length) return nothing;
       const parts = [applied && `${applied} change${applied > 1 ? "s" : ""}`, plan.requests.length && `${plan.requests.length} request${plan.requests.length > 1 ? "s" : ""}`].filter(Boolean);
-      return { files, message: `Registry: ${login}, ${parts.join(" and ")}`,
-               result: { applied, apply: applied ? plan.apply : null, requests: plan.requests, waiting } };
+      return { files, message: `Registry: ${login}, ${parts.join(" and ") || "a deal"}`,
+               result: { applied, apply: applied ? plan.apply : null, requests: plan.requests, waiting, money: wrote.money?.rows || [] } };
     });
     return errors ? json({ errors }, 422) : json(result);
   }
@@ -357,15 +409,20 @@ async function handle(req, env) {
   if (path === "/requests" && req.method === "POST") {
     const { answers } = await body(req);
     if (!Array.isArray(answers) || !answers.length || answers.length > 500) return json({ error: "Not a list of answers" }, 400);
-    const result = await withMain(env, async ({ head, rec, editors, requests, activity }) => {
-      const s = settleMany(rec, editors, requests, login, answers, judge);
+    const result = await withMain(env, async ({ head, rec, editors, requests, activity, drafts, loans }) => {
+      const books = await booksNow(env, head, rec, drafts, loans, scopeOf(editors, login).role === "overseer");
+      // Every answer is judged against the same books, each deal's money coming off them as it goes through.
+      const fin = { ...books.fin, balance: new Map(books.fin.balance), draft: books.fin.draft ? JSON.parse(JSON.stringify(books.fin.draft)) : null };
+      const s = settleMany(rec, editors, requests, login, answers, (cur) => ({ ...judge(cur), money: fin }));
+      const wrote = s.done.length ? await booksWrite(env, head, books, s.money, rec, s.rec, drafts, loans, login) : { files: {}, money: null };
       const result = { done: s.done, errors: s.errors, applies: s.applies, waiting: s.left };
       if (!s.done.length) return { result };
-      const files = { ...(s.applies.length ? filesFor(rec, s.rec) : null), "src/data/requests.json": JSON.stringify(s.left, null, 1) + "\n" };
-      if (s.applies.length) Object.assign(files, await tradeLog(env, head, rec, s.rec, login));
+      const files = { ...(s.applies.length ? filesFor(rec, s.rec) : null), "src/data/requests.json": JSON.stringify(s.left, null, 1) + "\n", ...wrote.files };
+      if (s.applies.length) Object.assign(files, await tradeLog(env, head, rec, s.rec, login, s.money));
       if (s.applies.length) { let cur = rec; const parts = s.applies.map(d => { const e = activityEntry(cur, d, {}); cur = applyDraft(cur, d); return e; });
         const asked = [...new Set(requests.filter(r => s.done.includes(r.id) && answers.find(a => a.id === r.id)?.action === "accept").map(r => r.by))];
         const entry = mergeEntries(parts, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "accept", for: asked });
+        if (entry && wrote.money) entry.money = wrote.money;
         if (entry) files[ACTIVITY_FILE] = dumpActivity(logWith(activity, entry)); }
       const acts = [...new Set(answers.filter(a => s.done.includes(a.id)).map(a => a.action + "s"))].join(" and ");
       return { files, message: `Registry: ${login} ${acts} ${s.done.length} request${s.done.length > 1 ? "s" : ""}`, result };
@@ -377,18 +434,22 @@ async function handle(req, env) {
     const { action, edits, note, moves, sides } = await body(req);
     if (!["accept", "decline", "withdraw", "counter"].includes(action)) return json({ error: "Unknown action" }, 400);
     let errors = null;
-    const result = await withMain(env, async ({ head, rec, editors, requests, activity }) => {
+    const result = await withMain(env, async ({ head, rec, editors, requests, activity, drafts, loans }) => {
       const r = requests.find(x => x.id === m[1]);
       if (!r) { errors = ["No such request"]; return { result: null }; }
-      const s = settleRequest(rec, editors, r, login, action, judge(rec), { edits, note, moves, sides, others: requests });
+      const books = r.kind === "deal" ? await booksNow(env, head, rec, drafts, loans, scopeOf(editors, login).role === "overseer") : null;
+      const s = settleRequest(rec, editors, r, login, action, { ...judge(rec), money: books?.fin || null }, { edits, note, moves, sides, others: requests });
       if (s.errors?.length) { errors = s.errors; return { result: null }; }
       const left = s.request ? requests.map(x => (x.id === r.id ? s.request : x)) : requests.filter(x => x.id !== r.id);
-      const files = { ...(s.apply ? filesFor(rec, applyDraft(rec, s.apply)) : null), "src/data/requests.json": JSON.stringify(left, null, 1) + "\n" };
-      if (s.apply) Object.assign(files, await tradeLog(env, head, rec, applyDraft(rec, s.apply), login));
+      const after = s.apply ? applyDraft(rec, s.apply) : rec;
+      const wrote = books && (s.apply || s.money) ? await booksWrite(env, head, books, [s.money], rec, after, drafts, loans, login) : { files: {}, money: null };
+      const files = { ...(s.apply ? filesFor(rec, after) : null), "src/data/requests.json": JSON.stringify(left, null, 1) + "\n", ...wrote.files };
+      if (s.apply || s.money) Object.assign(files, await tradeLog(env, head, rec, after, login, [s.money]));
       const entry = s.apply ? activityEntry(rec, s.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "accept", for: [r.by] }) : null;
+      if (entry && wrote.money) entry.money = wrote.money;
       if (entry) files[ACTIVITY_FILE] = dumpActivity(logWith(activity, entry));
       return { files, message: `Registry: ${login} ${action}s ${r.teamName}'s ${r.kind === "deal" ? "offer" : "request"}`,
-               result: { done: !!s.done, apply: s.apply || null, request: s.request, waiting: left } };
+               result: { done: !!s.done, apply: s.apply || null, request: s.request, waiting: left, money: wrote.money?.rows || [] } };
     });
     return errors ? json({ errors }, 422) : json(result);
   }
@@ -399,7 +460,7 @@ async function handle(req, env) {
     const { action } = await body(req);
     if (action !== "undo") return json({ error: "Unknown action" }, 400);
     let errors = null;
-    const result = await withMain(env, async ({ head, rec, editors, activity }) => {
+    const result = await withMain(env, async ({ head, rec, editors, activity, drafts, loans }) => {
       const e = (activity || []).find(x => x.id === u[1]), scope = scopeOf(editors, login);
       if (!e) { errors = ["No such entry"]; return { result: null }; }
       if (scope.role !== "overseer" && String(e.by).toLowerCase() !== login.toLowerCase()) { errors = ["Only the overseer or whoever made it can undo it"]; return { result: null }; }
@@ -410,7 +471,9 @@ async function handle(req, env) {
       const next = applyDraft(rec, p.apply), at = new Date().toISOString();
       const back = activityEntry(rec, p.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at, what: "undo", undoes: e.id });
       const log = logWith(markUndone(activity, e.id, login, at), back);
-      const files = { ...filesFor(rec, next), [ACTIVITY_FILE]: dumpActivity(log), ...(await tradeLog(env, head, rec, next, login)) };
+      // The money of the deals it made goes back with it.
+      const paid = e.money ? booksUndo(await booksNow(env, head, rec, drafts, loans, true), e.money, drafts, loans, login) : {};
+      const files = { ...filesFor(rec, next), [ACTIVITY_FILE]: dumpActivity(log), ...(await tradeLog(env, head, rec, next, login)), ...paid };
       return { files, message: `Registry: ${login} undoes ${e.by}'s ${e.what}`, result: { apply: p.apply, activity: scope.role === "overseer" ? log : publicLog(log, editors?.overseers) } };
     });
     return errors ? json({ errors }, 422) : json(result);

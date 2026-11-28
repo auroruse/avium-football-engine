@@ -15,9 +15,11 @@ export const LIVE_FILES = {
   players: "src/data/players.json", managers: "src/data/managers.json", teams: "src/data/teams.json", leagues: "src/data/leagues.json",
   sheets: "src/data/sheets.json", editors: "src/data/editors.json",
   "trades/avium": "public/avium/pstats/trades.tsv", "trades/arterra": "public/arterra/pstats/trades.tsv",
+  // The books' ledger and the loans running (src/data/finance.js): Avium's only.
+  "finance/avium": "public/avium/pstats/finance.tsv", loans: "src/data/loans.json",
 };
 const KEYED = { players: (r) => r.id, managers: (r) => r.id, teams: teamKey, leagues: (r) => r.id };
-const isText = (name) => name.startsWith("trades/");
+const isText = (name) => name.startsWith("trades/") || name.startsWith("finance/");
 
 const putDrop = (rows, d, key) => {
   const put = new Map((d.put || []).map(r => [key(r), r])), drop = new Set(d.drop || []), seen = new Set();

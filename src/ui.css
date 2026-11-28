@@ -3169,3 +3169,78 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-sel-q { border-bottom: 1px solid var(--ux-line, var(--chrome-border)); margin-bottom: 4px; }
 .ux-sel-find input:focus-visible { outline: none; }
 .ux-sel-find input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* ── Finances (DESIGN.md, Finances and fees): a club's books, the Registry's ledger of clubs, money in a deal ───────── */
+.ux-fin-sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; flex: none; }
+.ux-fin-up { color: var(--ux-win); } .ux-fin-dn { color: var(--ux-loss); }
+.ux-fin-head { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 12px 10px; }
+.ux-fin-head h2 { margin: 0; font: 700 22px/1.1 var(--ux-f-title); letter-spacing: .03em; text-transform: uppercase; text-align: center; }
+.ux-fin-head span { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--ux-text-2); }
+.ux-fin-sec { border-top: 1px solid var(--ux-line); padding: 10px 0 8px; }
+.ux-fin-sec h3 { margin: 0 12px 8px; font: 700 12px/1 var(--ux-f-title); letter-spacing: .04em; text-transform: uppercase; color: var(--ux-text-2); }
+.ux-fin-sec dl, .ux-fin-dl { margin: 0; }
+.ux-fin-hero { padding: 0 12px 8px; font: 700 34px/1 var(--ux-f-title); }
+.ux-fin-kv { display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 12px; font-size: 12px; }
+.ux-fin-kv:nth-child(even) { background: var(--ux-panel-2); }
+.ux-fin-kv dt { color: var(--ux-text-3); font-size: 11px; }
+.ux-fin-kv dd { margin: 0; }
+.ux-fin-where { display: grid; grid-template-columns: minmax(0, 1fr) 84px 62px; align-items: center; gap: 8px; height: 24px; padding: 0 12px; font-size: 12px; }
+.ux-fin-where:nth-child(odd) { background: var(--ux-panel-2); }
+.ux-fin-where span { white-space: nowrap; overflow: hidden; }
+.ux-fin-where span + span { text-align: right; }
+.ux-fin-where.ux-fin-wh { font-size: 11px; color: var(--ux-text-3); background: none; margin-top: 6px; }
+.ux-fin-where.ux-me span { color: var(--ux-accent-ink); font-weight: 600; }
+.ux-fin-sec h3.ux-fin-h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ux-fin-more { font: 500 12px/1 var(--ux-f-body, inherit); letter-spacing: 0; text-transform: none; }
+.ux-fin-dlg { width: min(400px, calc(100vw - 32px)); max-height: 80vh; display: flex; flex-direction: column; }
+.ux-fin-dlg > .ux-ph .ux-tc { min-width: 0; max-width: 60%; font-size: 12px; color: var(--ux-text-2); }
+.ux-tmfin-rings { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px 8px 12px; }
+.ux-tmfin-ring { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ux-tmfin-rt { font: 700 12px/1 var(--ux-f-title); letter-spacing: .04em; text-transform: uppercase; color: var(--ux-text-2); }
+.ux-tmfin-pie { position: relative; width: 136px; height: 136px; }
+.ux-tmfin-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; pointer-events: none; }
+.ux-tmfin-mid span { font-size: 11px; color: var(--ux-text-3); }
+.ux-tmfin-mid b { font-size: 13px; }
+.ux-tmfin-mid i { font-style: normal; font-size: 11px; color: var(--ux-text-2); }
+.ux-fin-head.ux-a { cursor: pointer; }
+.ux-plc-facts.ux-tmff { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ux-tmfin-key { align-self: stretch; display: flex; flex-direction: column; margin-top: 4px; }
+.ux-tmfin-key > div { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 6px; height: 20px; padding: 0 4px; font-size: 11px; border-radius: 3px; }
+.ux-tmfin-key > div.ux-on { background: var(--ux-panel-2); }
+.ux-tmfin-key span { color: var(--ux-text-2); white-space: nowrap; overflow: hidden; }
+.ux-tmfin-w { margin-left: auto; font-size: 12px; }
+.ux-fin-dlg-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 6px; }
+.ux-fin-chart { padding: 4px 8px 0 4px; flex: none; }
+.ux-fin-acc tr.ux-fin-grp td { height: 26px; font: 700 12px/1 var(--ux-f-title); letter-spacing: .04em; text-transform: uppercase; color: var(--ux-text-2);
+  background: var(--ux-panel) !important; border-top: 1px solid var(--ux-line); }
+.ux-tbl tr.ux-fin-tot td { font-weight: 700; background: var(--ux-panel-3) !important; }
+.ux-tbl tr.ux-fin-res td { height: 30px; font-weight: 700; font-size: 13px; background: var(--ux-panel-3) !important; border-top: 1px solid var(--ux-line-2); }
+.ux-fin-wage { position: relative; }
+.ux-fin-wage i { position: absolute; left: 10px; right: 6px; bottom: 3px; height: 2px; background: var(--ux-panel-3); display: flex; justify-content: flex-end; }
+.ux-fin-wage i b { display: block; height: 100%; background: var(--ux-down); }
+.ux-fin-led td { height: 30px; }
+.ux-fin-stack { display: flex; height: 10px; border-radius: 2px; overflow: hidden; gap: 1px; }
+.ux-fin-stack i { display: block; height: 100%; }
+.ux-fin-fill { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
+.ux-fin-fill span { text-align: right; }
+.ux-fin-bar { height: 6px; border-radius: 3px; background: var(--ux-panel-3); overflow: hidden; }
+.ux-fin-bar i { display: block; height: 100%; background: var(--ux-text-2); border-radius: 3px; }
+.ux-fin-key { display: flex; gap: 16px; align-items: center; height: 30px; padding: 0 12px; border-top: 1px solid var(--ux-line); font-size: 11px; color: var(--ux-text-2); flex: none; }
+.ux-fin-key span { display: inline-flex; align-items: center; }
+/* Money in a deal: a club's balance in its head, a man's fee under his line, each club's sums under its men. */
+.ux-tr-bal { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; margin-right: 12px; line-height: 1.1; flex: none; }
+.ux-tr-bal b { font-size: 13px; font-weight: 600; }
+.ux-tr-bal span { font-size: 10px; color: var(--ux-text-3); margin-top: 2px; }
+.ux-tr-fee { display: flex; align-items: center; gap: 12px; min-height: 30px; padding: 2px 12px 4px 50px; font-size: 11px; color: var(--ux-text-2); }
+.ux-tr-fee label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ux-tr-money { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 6px; border-radius: 4px; background: var(--ux-panel-3); border: 1px solid var(--ux-line-2); }
+.ux-tr-money:focus-within { border-color: var(--ux-accent-ink); }
+.ux-tr-money i { font-style: normal; color: var(--ux-text-3); }
+.ux-tr-money input { all: unset; width: 54px; text-align: right; color: var(--ux-text); font-size: 12px; }
+.ux-tr-money input::-webkit-outer-spin-button, .ux-tr-money input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ux-tr-chk { gap: 5px; }
+.ux-tr-money-dl { margin: 8px 0 0; border-top: 1px solid var(--ux-line); }
+.ux-tr-money-dl div { display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 12px; font-size: 12px; }
+.ux-tr-money-dl div:nth-child(even) { background: var(--ux-panel-2); }
+.ux-tr-money-dl dt { color: var(--ux-text-3); font-size: 11px; }
+.ux-tr-money-dl dd { margin: 0; }

@@ -12,7 +12,8 @@
 // positions. A league's name, tier and cup are its nation's editors' to change outright.
 import { applyDraft, draftChanges, draftWith, idOf, teamKey } from "./draft.js";
 import { arrangeBench, placeFor, without } from "./squads.js";
-import { dealLocks, dealPlan, dealSides } from "./deals.js";
+import { dealEffect, dealHasMoney, dealLocks, dealMoney, dealOut, dealPlan, dealSides, finCopy, spend } from "./deals.js";
+import { tradeMoves } from "./trades.js";
 import { STYLE_LBL } from "./styles.js";
 import { POS_ROLE, fitsPlace, posFitCost, posList } from "./positions.js";
 import { FORMATIONS } from "../engine/formations.ts";
@@ -398,18 +399,20 @@ export const liveNewMan = (t, m, h) => !!t && rating(m?.ovr) && posOk(m.pos) && 
 // ids answered; errors, { id: [why] } }.
 export function settleMany(rec, editors, requests, login, answers, judgeOf) {
   let cur = rec, left = requests;
-  const applies = [], done = [], errors = {};
+  const applies = [], done = [], errors = {}, money = [];
   for (const a of Array.isArray(answers) ? answers : []) {
     const r = left.find(x => x.id === a?.id);
     if (!r) { if (a?.id) errors[a.id] = ["No such request"]; continue; }
     if (!["accept", "decline", "withdraw"].includes(a.action)) { errors[r.id] = ["Unknown action"]; continue; }
-    const s = settleRequest(cur, editors, r, login, a.action, judgeOf(cur), { edits: a.edits, note: a.note, others: left });
+    const h = judgeOf(cur), s = settleRequest(cur, editors, r, login, a.action, h, { edits: a.edits, note: a.note, others: left });
     if (s.errors?.length) { errors[r.id] = s.errors; continue; }
+    // A deal's money comes off the books the next answer is judged against (the server hands every answer the same books).
+    if (s.money) { money.push(s.money); spend(h.money, s.money); }
     left = s.request ? left.map(x => (x.id === r.id ? s.request : x)) : left.filter(x => x.id !== r.id);
     if (s.apply) { cur = applyDraft(cur, s.apply); applies.push(s.apply); }
     done.push(r.id);
   }
-  return { rec: cur, applies, left, done, errors };
+  return { rec: cur, applies, left, done, errors, money };
 }
 // The next free ID of a kind (p0001, m0001, t0001, l0001), counting the records and any added in this draft.
 const nextId = (rows, letter) => { const top = rows.reduce((m, r) => Math.max(m, Number(String(r.id).slice(1)) || 0), 0);
@@ -555,12 +558,12 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
   const errors = [], teamBy = new Map(rec.teams.map(t => [teamKey(t), t])), leagueBy = new Map((rec.leagues || []).map(l => [l.id, l]));
   // What waits on an open request: the men it names, or, for a request filed before men were locked, whole sides.
   const open = (pending || []).filter(r => !r.declined);
-  const lockedSides = new Set(open.flatMap(r => (r.locks || []).filter(l => !/^[pm]:/.test(l))));
-  const lockedMen = new Set(open.flatMap(r => (r.locks || []).filter(l => /^[pm]:/.test(l))));
+  const lockedSides = new Set(open.flatMap(r => (r.locks || []).filter(l => !/^[pmk]:/.test(l))));
+  const lockedMen = new Set(open.flatMap(r => (r.locks || []).filter(l => /^[pmk]:/.test(l))));
   const { clubOf, mgrClubOf } = placesOf(rec);
   const nextAll = applyDraft(rec, draft);
   const playerBy = new Map(rec.players.map(r => [r.id, r])), mgrBy = new Map(rec.managers.map(r => [r.id, r]));
-  const who = (k) => (k.startsWith("m:") ? mgrBy.get(k.slice(2))?.name : playerBy.get(k.slice(2))?.name) || k.slice(2);
+  const who = (k) => (k.startsWith("k:") ? "Pick " + k.split(":")[2] : k.startsWith("m:") ? mgrBy.get(k.slice(2))?.name : playerBy.get(k.slice(2))?.name) || k.slice(2);
 
   // Every man and manager who changes club in the patches, and every man in a changed squad.
   const moves = [];
@@ -673,6 +676,7 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
     if (isNational(A) || isNational(B)) { errors.push(`${label}: trades are between clubs`); continue; }
     if (!owns(scope, A)) { errors.push(`${A.name.trim()}: not one of your teams`); continue; }
     if (!over && owns(scope, B)) { errors.push(`${label}: both are yours, so move him outright`); continue; }
+    if (!over && h.money?.books.has(tr.side) && h.money.books.has(tr.other)) { errors.push(`${label}: make it a deal on Trades`); continue; }
     if (!tr.ins.length && !tr.outs.length) { errors.push(`${label}: a trade moves somebody`); continue; }
     const men = menLocks(tr);
     for (const l of men) if (lockedMen.has(l)) errors.push(`${who(l)}: waiting on a request`);
@@ -689,7 +693,10 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
   // DEALS (src/data/deals.js), between any number of clubs: live at once when this person answers for every club in it
   // (free agency needs nobody); otherwise an offer, which each other club's editors accept, the same version for all. The
   // overseer's go live unless he sends one as an offer, which then waits on every club whose nation has another editor.
-  const dealt = new Set();
+  // THE MONEY (src/data/deals.js dealMoney; the user, 28 November 2026): a deal's fees, cash, loans and picks are judged
+  // against the books as the deals before it in this save left them (h.money, from the registry server; the app passes
+  // its own reading so the same refusals show before a save). What went live is handed back as `money`.
+  const dealt = new Set(), fin = finCopy(h.money), monies = [], dealMen = new Set();
   const answers = (k) => { const t = teamBy.get(k);
     return over ? scope.nations.includes(nationOf(t)) || !ownersOf(editors, t).some(u => lc(u) !== lc(scope.login)) : owns(scope, t); };
   for (const dl of deals) {
@@ -701,10 +708,16 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
     const fit = dealPlan(rec, live, { sides, moves: dl.moves }, h);
     if (fit.errors.length) { errors.push(...fit.errors); continue; }
     const parts = [sides[0], ...fit.parts.filter(k => k !== sides[0])];
-    const ask = over && !dl.offer ? [] : parts.filter(k => k !== sides[0] && !answers(k));
+    // A man due back from a loan goes home on either club's word: nobody else is asked.
+    const loose = dealMoney(rec, fit, fin), home = loose.back.length > 0 && loose.back.length === fit.moves.length;
+    const ask = home || (over && !dl.offer) ? [] : parts.filter(k => k !== sides[0] && !answers(k));
     if (over && dl.offer && !ask.length) { errors.push(`Nobody else answers for ${parts.slice(1).map(k => teamBy.get(k).name.trim()).join(" or ") || "it"}: apply it now`); continue; }
-    if (!ask.length) { live = fit.d; for (const k of fit.parts) dealt.add(k); continue; }
-    const moves = fit.moves.map(m => ({ kind: m.kind, id: m.id, to: m.to }));
+    // One person answering for every club in it sets both ends of a fee, so what each club gives is held to what it gets.
+    const pay = !over && !ask.length && !home ? dealMoney(rec, fit, fin, { banded: true }) : loose;
+    if (pay.errors.length) { errors.push(...pay.errors); continue; }
+    if (!ask.length) { live = fit.d; for (const k of fit.parts) dealt.add(k); for (const m of fit.moves) if (m.id) dealMen.add(m.id);
+      if (pay.any) { const e = dealEffect(fit, pay); monies.push(e); spend(fin, e); } continue; }
+    const moves = dealOut(fit.moves);
     requests.push({ ...base, id: newId(), kind: "deal", team: sides[0], teamName: A.name.trim(), sides: parts,
       names: Object.fromEntries(parts.map(k => [k, teamBy.get(k).name.trim()])), moves, rounds: 1,
       needs: Object.fromEntries(ask.map(k => [k, ownersOf(editors, teamBy.get(k))])), locks: dealLocks({ moves }) });
@@ -731,8 +744,15 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
     requests.push({ ...base, id: newId(), kind: "new", what: n.what, teamName: n.name, rec: fields, needs: { [OVERSEER]: editors?.overseers || [] }, locks: menLocks({ rec: fields }) });
   }
   if (over || dealt.size) errors.push(...squadProblems(rec, applyDraft(rec, live), over ? new Set([...touched, ...dealt]) : dealt, h));
+  // A MOVE BETWEEN CLUBS IS A DEAL (the same day): an editor moving a man from one club with books to another outside a
+  // deal would skip its fee, and a man away on loan is nobody's to move.
+  if (!over && fin && !errors.length) for (const m of tradeMoves(rec, applyDraft(rec, live))) {
+    if (m.kind !== "player" || dealMen.has(m.id)) continue;
+    if ((fin.loans || []).some(l => l.id === m.id)) errors.push(`${who("p:" + m.id)} is on loan`);
+    else if (m.from && m.to && fin.books.has(m.from) && fin.books.has(m.to)) errors.push(`${who("p:" + m.id)}: a move between clubs is a deal now, made on Trades`);
+  }
   if (errors.length) return { ...none, errors: [...new Set(errors)] };
-  return { scope, errors: [], apply: draftSizeOf(live) ? live : null, requests };
+  return { scope, errors: [], apply: draftSizeOf(live) ? live : null, requests, money: monies };
 }
 const draftSizeOf = (d) => ["players", "managers", "teams", "leagues"].reduce((n, k) => n + Object.keys(d[k] || {}).length + (d.add?.[k]?.length || 0), 0);
 
@@ -758,26 +778,31 @@ function settleRequest0(rec, editors, request, login, action, h, extra = {}) {
     const mine = answersFor.find(k => k !== request.team) || answersFor[0];
     const sides = [mine, ...dealSides({ sides: Array.isArray(extra.sides) && extra.sides.length ? extra.sides : request.sides }).filter(k => k !== mine)];
     if (sides.some(k => !teamBy.get(k))) return { errors: ["Not a deal"] };
-    const held = new Set((extra.others || []).filter(r => r.id !== request.id && !r.declined).flatMap(r => (r.locks || []).filter(l => /^[pm]:/.test(l))));
+    const held = new Set((extra.others || []).filter(r => r.id !== request.id && !r.declined).flatMap(r => (r.locks || []).filter(l => /^[pmk]:/.test(l))));
     const busy = dealLocks({ moves: extra.moves }).filter(l => held.has(l));
-    if (busy.length) return { errors: busy.map(l => `${(l.startsWith("m:") ? rec.managers : rec.players).find(x => x.id === l.slice(2))?.name || l.slice(2)}: waiting on a request`) };
+    if (busy.length) return { errors: busy.map(l => `${l.startsWith("k:") ? "Pick " + l.split(":")[2] : (l.startsWith("m:") ? rec.managers : rec.players).find(x => x.id === l.slice(2))?.name || l.slice(2)}: waiting on a request`) };
     const fit = dealPlan(rec, null, { sides, moves: extra.moves }, h);
     if (fit.errors.length) return { errors: fit.errors };
+    const pay = dealMoney(rec, fit, h.money || null);
+    if (pay.errors.length) return { errors: pay.errors };
     const parts = [mine, ...fit.parts.filter(k => k !== mine)];
     const answers = (k) => { const t = teamBy.get(k);
       return over ? scope.nations.includes(nationOf(t)) || !ownersOf(editors, t).some(u => lc(u) !== lc(scope.login)) : owns(scope, t); };
     const ask = parts.filter(k => k !== mine && !answers(k));
     if (!ask.length) return { errors: ["Nobody else answers for this deal: accept it instead"] };
-    const moves = fit.moves.map(m => ({ kind: m.kind, id: m.id, to: m.to }));
+    const moves = dealOut(fit.moves);
     return { errors: [], done: false, apply: null, request: { ...request, team: mine, teamName: teamBy.get(mine).name.trim(), sides: parts,
       names: Object.fromEntries(parts.map(k => [k, teamBy.get(k).name.trim()])), moves, by: scope.login, at: new Date().toISOString(),
       rounds: (request.rounds || 1) + 1, needs: Object.fromEntries(ask.map(k => [k, ownersOf(editors, teamBy.get(k))])), approved: [], locks: dealLocks({ moves }) } };
   }
   // A deal is checked at every accept, not just the last: one that no longer fits cannot be agreed to.
-  let dealFit = null;
+  let dealFit = null, dealPay = null;
   if (request.kind === "deal" && action === "accept") {
     dealFit = dealPlan(rec, null, { sides: request.sides, moves: request.moves }, h);
     if (dealFit.errors.length) return { errors: dealFit.errors };
+    // And so is its money: a club that can no longer pay cannot agree to.
+    dealPay = dealMoney(rec, dealFit, h.money || null);
+    if (dealPay.errors.length) return { errors: dealPay.errors };
   }
   if (action === "decline") {
     if (!request.kind) return { errors: [], done: true, apply: null, request: null };
@@ -803,7 +828,7 @@ function settleRequest0(rec, editors, request, login, action, h, extra = {}) {
   }
   if (request.kind === "deal") {
     const problems = squadProblems(rec, applyDraft(rec, dealFit.d), new Set(dealFit.parts), h);
-    return problems.length ? { errors: problems } : { errors: [], done: true, apply: dealFit.d, request: null };
+    return problems.length ? { errors: problems } : { errors: [], done: true, apply: dealFit.d, request: null, money: dealPay.any ? dealEffect(dealFit, dealPay) : null };
   }
   if (request.kind === "trade") {
     const r = tradeDraft(rec, null, { side: request.team, other: request.other, ins: request.ins, outs: request.outs }, h);

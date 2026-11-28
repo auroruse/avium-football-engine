@@ -1949,3 +1949,186 @@ or the rest of its season, whatever the others have reached) or the cup (Sim Cup
 its own place: a division's next round and the cup's next date are what can be simmed, scored or played live, so a
 division can be played through on its own and the cup after it. Export is in sections, a competition each under its
 name and badge: Season File and Player Stats, and the Bracket under the cup.
+
+## Finances and fees (28 November 2026; mocked, then built the same day)
+
+Moukden and Kirin, 28 November 2026, over four rounds of questions: "Let's rework the trade system, and add a financial
+system. 1. Clubs get a transfer budget 2. Trades: Should now be primarily fee-based, with swap deals as an option, and
+draft picks (for Nichirian clubs)." Then, asked how far the money should go: "Full club books, but simplified – maintained
+entirely by the engine and not by players or the overseer. Income can be based on stadium capacity and popularity of the
+league, wages worked out from player values, miscellaneous revenue & expenses, and then transfer budget." And: "this
+should be disabled entirely for Arterra."
+
+Nobody sets a figure in any of this. The books are worked out from the records, the archive and the map; the only money
+a person moves is a fee in a deal. Mocks: `design/mock/finance-*.png`, drawn from the real records by
+`design/mock/finance/` (its `model.mjs` is the first draft of `src/data/finance.js`, which is what runs).
+
+**Who has books.** Every Avium club in a league. Not national sides, not colleges, and nothing in Arterra: an Arterra
+club has no balance, no wages and no Finances page, and a deal between Arterra clubs stays men for men
+(`teamWorld`, `src/data/worlds.js`). Money is in the dollars a player's value is in (`src/data/value.js`).
+
+**A season's books** close once, when the league's season is filed in the archive, on the squad and the tables as they
+stand in that commit, and never change afterwards. A club's year is the league it played the season in. A league with no
+season on file that year closes a standard year when the trades season turns (a World Cup filed): every club at the place
+its rating gives it in its league, a double round robin, no cups. Nine lines:
+
+| Line | What it is |
+|---|---|
+| Gate Receipts | home games x crowd x ticket |
+| League Share | 60% of the league's pot, shared equally |
+| Prize Money | the other 40% by final place, and the cups |
+| Commercial | sponsors and shirts, off the following |
+| Player Wages | every man in the squad |
+| Manager | his wage |
+| Ground | 12% of what the ground would take sold out all season |
+| Overheads | 15% of everything the club took in |
+| Result | the four incomes less the four costs |
+
+**The league's pull** sets its money: its tier (1, 0.55, 0.3, 0.18 from the first down), the quality of its clubs
+(doubling for every 5 points of average club rating over 75) and the size and wealth of its nation (the sum of its
+cities' product on the map, against the median nation with clubs, to the power 0.3). The user picked quality and the
+nation; results abroad do not count. The pot is $420M a season for a league of pull 1 with twenty clubs. Nichirin League
+One stands at about 3.5, the Alemannische Oberliga 2.1, the Karjanian Premier League 0.9.
+
+**The following.** A club is followed in every city of its nation, by the part of each that follows football, less the
+further away the city is. The user, on the first mock: "the city's ENTIRE population is split, when, theoretically, it
+would only be a football-following portion"; then, of Viridia Shikisen and Toyama Thunderbolts, successful clubs in
+small cities: "Add the national following, but make it regional somehow? Like, probably a huge portion of Sangai region
+in Nichirin ... is following Toyama and are travelling in for games." The map has no regions on file, so a region is
+the cities near a club.
+Each club has a weight: its league's level now (1, 0.45, 0.2, 0.1), times the root of one plus its honours (a top-flight
+title 1, a domestic cup 0.5, a Club World Cup 2, a Shield 0.75, a season in the top flight 0.05), times its last three
+finishes (0.7 to 1.3, the newest counting most). Ground capacity is not in it (the user's answer), and colleges have no
+weight. The weight reaches a city as weight x e^(-km / 150), by the map's coordinates: whole at home, half a hundred
+kilometres off, a sixth at 270. The weights reaching a city, added up, say how much of it follows football ("Grows with
+the city's clubs"): 5% of its people, rising toward 35% as 1 - e^(-weights / 3). "Multiple clubs in one city can divide
+the population into fanbases": those followers are split between the clubs by the weight each reaches them with.
+Shinkeisei, 33 million: 35% follow football and Spartak Kanagawa has a third of them, 3.8 million, with 0.9 million more
+elsewhere. Toyama, 33,000: three quarters of the town's followers, 5,600, and 400,000 more across the towns around it
+(69% of Shinanose's, 63 km off; half of Kurazaki's and Hyakutawara's).
+
+**National following (user, 28 November, built the same day).** "I still find it a bit ridiculous that Shikisen isn't
+commanding a larger fanbase. They have 2 NL1 wins the past five years and have been very competitive internationally."
+Viridia had 1.79 million, ninth in League One. The user chose both changes: an honour counts in full the season it is won
+and halves every five years toward a quarter of itself, which history keeps; a Club World Cup or Shield run counts by the
+round reached (final half a win, semi-final 0.3, quarter-final 0.15, last sixteen 0.05). Glory, the same honours without
+history's quarter, reaches every city of the nation as weight x 0.1 x (1 - e^(-glory / 3)) on top of the regional reach.
+Viridia now has 5.4 million, third behind Spartak Kanagawa (9.1 million) and Dynamo Mizuhara (6.6 million); its income
+rose from $149M to $177M and it still loses $62M on its wages. World 51 of 311 clubs in the red. The opening books were
+closed again on this model.
+
+**Gate Receipts.** A league game draws 32 x following^0.6 people, less in a lower tier (1, 0.7, 0.5, 0.35), a little more
+in a league with pull, and up to a quarter more or less as the club finished above or below the place its rating gave
+it ("Crowds follow results"). The crowd never passes the ground's capacity. A ticket is $32 in a city of median income, more
+in a richer one (income a head to the power 0.6) and less in a lower tier. Cup ties at home count as games. A ground
+with no capacity on file is taken to hold its crowd.
+
+**Prize Money.** The league's by-place share runs straight from the champion's down to the last place's. A domestic cup pays
+by the round a club went out in, from a pot of $20M times the pull of its nation's top league: 0.4% for the Round of 64,
+doubling a round to 6% for a semi-final, 10% the final, 18% the winner, each round's pay kept. The Club World Cup pays
+$14M for the group stage and $22M, $32M, $46M, $64M and $90M for the rounds after, the winner last; the Shield 35% of that.
+
+**Commercial** is $14,000 x following^0.5, times the city's income a head (to the power 0.8) and the league's pull (0.9).
+
+**Wages** are what a league can pay, shared by what its men are worth. Each league pays out 55% of what its clubs took
+in. A man's weight is the value of a man of his rating and position at his peak (no age, no trend) to the power 0.82, so
+the best are paid most and the rest are not paid nothing; his wage is his weight's share of his league's wages. A man
+who moves to a richer league is paid more there. A manager is paid as 0.6 of a player of his rating. A man on loan is
+paid by the club he plays for.
+
+So a league as a whole always makes a quarter of its income, and a club makes or loses money by how its squad compares
+with its ground, its city and its table. On the records of 28 November 2026 the world's 311 clubs take in $16.4B (gate
+33%, broadcasting 21%, prize money 18%, commercial 28%) and 52 of them lose money. Kyōwa Naginomiya makes $172M a season
+on a squad paid 30% of its income; Viridia Shikisen loses $78M on the league's second dearest squad, and Toyama
+Thunderbolts make $9M.
+
+**The balance** is a club's transfer budget: one figure, its books' results and its fees added up. It opens on the
+club's 1936 books (its latest filed season, or a standard year). When a season closes, a balance above that season's
+income is cut to it first ("Carries over, capped", at "One season's income"), then the result is added. Fees move it the moment a
+deal goes live. A club below zero cannot pay a fee: it can still sell, swap, lend, borrow and sign free agents
+("Balance goes negative, buying locked"). Between closes the app shows the season to come as it would close today: last
+season's income, today's squad's wages.
+
+Every figure is a row in `public/avium/pstats/finance.tsv` (SEASON, DATE, TEAM, CLUB, LINE, AMOUNT, REF, BY), written
+once and never edited: a closed season's nine lines, a cut to the cap, each fee in and out with its deal's number. A
+club's balance is the sum of its rows. The registry server writes a deal's rows in the commit that makes the deal. A
+workflow on every push that files a league season closes that season's books (`node test/finance.mjs close`) and commits
+the rows, so nobody closes them by hand. City populations and incomes come from the Avium Map as it is deployed: the
+map publishes its `cities.json` beside `coordinates.tsv`, and the close reads both from the site, with no copy kept here
+(user, 28 November: "City stats and whatnot should be grabbed directly from Avium Maps live").
+
+**Deals carry money** (`src/data/deals.js`). A deal is still its clubs and what moves between them, and now holds four
+kinds of thing: a man (a player or a manager), a loan, a draft pick, and cash.
+- **A fee** rides on a man: what the club he joins pays the club he leaves. A manager's is his compensation.
+- **A swap** is men both ways; a fee on either, or a line of cash, evens it.
+- **Cash** is a sum from one club in the deal to another, tied to no man.
+- No club may end a deal below zero unless the deal leaves its balance higher than it found it.
+- Signing a free agent and releasing a man cost nothing (the user: "Free both ways"); a signing adds his wage.
+- Offers, counters and who answers are as before: every club accepts the same version, money included.
+
+**Between one person's own clubs** the fee is not free, since one person sets both ends of it. What each club gives in the deal
+(men at their value, picks at theirs, cash) must be worth between half and twice what it gets. A swap of two men of like
+value passes with no money; a man moved alone needs a fee of half to double his value. Deals between two people's clubs take
+any fee the buyer can pay, and the overseer's own deals are not bound ("Free between editors, banded inside").
+
+**Picks.** A deal can hold a pick in the coming ANCC draft and no later one. Any club in the deal can receive it. Before the
+tables are final it is the club's own pick, shown at the slot its place gives it today. A pick is worth $12M at the first slot down
+to $3M at the forty-fourth, in a straight line, for the own-clubs rule and the deal's totals. Accepting the deal moves it
+on the draft board (`src/data/drafts.json`); the overseer's You Move Them stays. A pick the tables have not given yet has
+no club on the board, so only the overseer can deal it; one a club holds on the board is that club's editor's to deal.
+
+**Loans.** A man lent goes to the other club's squad, which pays his wage and any loan fee agreed, and the loan is written
+down (`src/data/loans.json`). He cannot be recalled, sold, released or lent on while away, and cannot be lent between one
+person's own clubs for a fee. When the borrower's league season closes the loan is marked due, and from then either
+club sends him home with a deal that moves him back and nothing else, which needs nobody's answer; a full squad names who
+makes way, as in any deal. (Proposed as a return on its own; built as one click, so that no script ever moves a man or
+picks who makes way for him.)
+
+**The Trades log** (`public/avium/pstats/trades.tsv`) gains a FEE column on a man's row and three kinds of row: `loan`,
+`pick` and `cash`. Deals reads each man with his fee beside his value, a loan marked Loan, a pick as its slot and
+draft; under them each club's fees paid and received. Clubs ranks by net spend. Seasons totals the fees.
+
+**Screens.**
+- **A club's Finances page**, a third tab after Overview and History. Left, one sidebar: Balance (the figure, the cap,
+  the season to come), Following (its followers, at home and elsewhere, then the cities it is most followed in, each with
+  its followers and its share of that city's), Ground (capacity, crowd, ticket). Middle: the season's books as a waterfall from Gate Receipts to Result, over Accounts, the lines in a table
+  with each one's share of income and the league's average beside it, a column a season as seasons close. Right: Wages,
+  every man with his wage, his share of the bill and his value, the manager last, over Fees, the season's deals.
+- **Registry, Finances**, between Trades and Rating Changes. Three columns as Trades and Rating Changes: Leagues (pull,
+  income, clubs in the red), Clubs (the picked league's ledger: place, crowd of capacity, income by line as one bar, wages
+  as a share of income, result, balance), and the league's wages against income, a dot a club over the 55% line.
+- **Editor, Trades.** Each club in the deal shows its balance and wages. A man in the deal has a Fee box and a Loan
+  switch; the club's picks stand under its bench; Cash is a row in the deal. The deal reads, per club: in, out, fees paid
+  and received, balance before and after, wages before and after, places. An own-clubs deal shows what each club
+  gives against what it gets, and the half-to-double range.
+- A player's page gives his wage beside his value.
+
+Charts are drawn with Recharts (the user: "you can find react component libraries online for data display"), in the
+app's own colours and type: no library tooltip, legend or animation, the figures in JetBrains Mono, a line's colour the
+same on every screen.
+
+**Not in it** (asked, not picked): instalments, sell-on shares, result bonuses, a wage ceiling, signing-on fees, a budget
+anyone sets by hand.
+
+**Built** (28 November 2026, on "Build it. I'll use Opus to finetune UI later").
+- **The books**: `src/data/finance.js` (the figures in `F`, `seasonBooks`, the ledger, `closeRows`, wages by a league's
+  scale); `test/finance.mjs` (`close`, `club`, `check`), which reads the map's cities off the deployed map;
+  `src/data/books.json`, the app's copy of the latest books (each club's season as read, each league's pull,
+  pot and scale); `public/avium/pstats/finance.tsv`, opened with every club's latest season, 311 clubs.
+  `.github/workflows/books.yml` closes a season when its report is pushed, commits the rows and redeploys the site.
+- **Deals**: `src/data/deals.js` (a man's `fee` and `loan`, `pick` and `cash` moves, `dealMoney`, `dealEffect`);
+  `src/data/rules.js` judges every deal's money against the books the server hands it (`h.money`), at the save and at
+  every accept, and a second deal in one save against what the first left. A pick in an open offer is locked like a man.
+- **A move between clubs is a deal.** An editor moving a man between two clubs with books through a squad edit would
+  skip the fee, so the server refuses it and names Trades; a club's My Clubs list is the overseer's where the club has
+  books. The overseer's own squad edits move no money.
+- **The server** (`server/worker.js`) reads the ledger, the loans and the draft with each save and answer, and writes
+  the fee and cash rows, the picks moved and the loans begun and ended in the same commit as the records. The money a
+  save made is kept on its entry in the activity log, and Undo takes it back: each row again with its sign turned, each
+  pick to the club that gave it.
+- **The log** (`src/data/trades.js`): `FEE` after `BY`, and rows of kind `loan`, `pick` and `cash`.
+- **The app**: the ledger loads with the archive and follows main (`src/data/live.js`); a club's Finances page and the
+  Registry's Finances; fee, loan, cash and picks in the Trades builder with each club's sums; fees in the Trades log; a
+  wage on a player's page. Charts are Recharts 3.
+- **Checked**: `node test/rules.mjs` (27 checks of money in deals among them), `node test/finance.mjs check`,
+  `npx vite build`, `node test/tdz.mjs`. Not seen in a browser: the screens were built to the mock and wait for a look.

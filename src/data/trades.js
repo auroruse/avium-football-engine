@@ -12,7 +12,10 @@ import { trendsOf, valueContext, valueInputs, valueOf } from "./value.js";
 // Each universe keeps its own log (src/data/worlds.js), beside its own archive.
 export const TRADES_FILE = "public/avium/pstats/trades.tsv";
 export const tradesFile = (world) => `public/${world === "arterra" ? "arterra" : "avium"}/pstats/trades.tsv`;
-export const TRADE_HEAD = ["DEAL", "SEASON", "DATE", "KIND", "ID", "NAME", "POS", "OVR", "AGE", "VALUE", "FROM", "FROM CLUB", "TO", "TO CLUB", "BY"];
+// FEE (the user, 28 November 2026: trades are "primarily fee-based"): what the club a man joined paid the club he left, on
+// his row. Three more kinds of row beside a player's and a manager's: `loan` (a player lent, his fee the loan's),
+// `pick` (a draft pick, its ID the draft and slot, its value the slot's worth) and `cash` (a sum from one club to another).
+export const TRADE_HEAD = ["DEAL", "SEASON", "DATE", "KIND", "ID", "NAME", "POS", "OVR", "AGE", "VALUE", "FROM", "FROM CLUB", "TO", "TO CLUB", "BY", "FEE"];
 const isNat = (t) => t.file === "AVIUM" || t.file === "ARTERRA";
 
 // Where every man and manager stands: his club's key, or none.
@@ -54,11 +57,14 @@ export function tradeDeals(moves) {
 // and the clubs he left and joined by key and by the name each had. A move is dated by the real instant it was made
 // (`now`): the sport runs out of step with the world's clock, its matches simmed whenever and taken to fall later in the
 // year in character (the user, 13 October 2026), so the world's date would say nothing.
-export function tradeRows(rec, next, { season, now = new Date(), by = "", first = 1, trends = new Map(), slotsFor, world = null }) {
+// `money`: what the deals that made these moves did to the books (src/data/deals.js dealEffect, a list): each man's fee
+// goes on his row, a man lent reads `loan`, and each deal's picks and cash are rows of its own under its number.
+export function tradeRows(rec, next, { season, now = new Date(), by = "", first = 1, trends = new Map(), slotsFor, world = null, money = [], pickValue = null }) {
   // `world`: the moves of that universe's men alone, for its own log.
   const of = (m) => ((m.kind === "player" ? rec.players : rec.managers).find(r => r.id === m.id)?.world === "arterra" ? "arterra" : "avium");
   const deals = tradeDeals(tradeMoves(rec, next).filter(m => !world || of(m) === world));
-  if (!deals.length) return [];
+  const effects = world === "arterra" ? [] : (money || []).filter(Boolean);
+  if (!deals.length && !effects.some(e => e.picks?.length || e.cash?.length)) return [];
   const ctx = valueContext(rec.teams, slotsFor, idOf), P = new Map(rec.players.map(p => [p.id, p])), M = new Map(rec.managers.map(m => [m.id, m]));
   const before = new Map(rec.teams.map(t => [teamKey(t), t])), after = new Map(next.teams.map(t => [teamKey(t), t]));
   const date = now.toISOString(), rows = [];
@@ -66,13 +72,25 @@ export function tradeRows(rec, next, { season, now = new Date(), by = "", first 
     const r = (m.kind === "player" ? P : M).get(m.id), v = m.kind === "player" ? valueOf(valueInputs(r, ctx, trends, now)) : null;
     rows.push({ deal: first + i, season, date, kind: m.kind, id: m.id, name: r.name, pos: m.kind === "player" ? posList(r.pos).join("/") : "",
       ovr: r.ovr ?? "", age: ageOf(r.born, now, r.world) ?? "", value: v ?? "", from: m.from || "", fromClub: m.from ? before.get(m.from)?.name.trim() || "" : "",
-      to: m.to || "", toClub: m.to ? after.get(m.to)?.name.trim() || "" : "", by }); } });
-  return rows;
+      to: m.to || "", toClub: m.to ? after.get(m.to)?.name.trim() || "" : "", by, fee: null }); } });
+  // The money: fees and loans onto their men's rows, picks and cash as rows of the deal they came in.
+  let free = first + deals.length;
+  for (const e of effects) {
+    const mine = rows.filter(r => (e.men || []).includes(r.id)), n = mine.length ? mine[0].deal : free++;
+    for (const r of mine) { r.deal = n; if (r.kind === "player" && e.fees?.[r.id]) r.fee = e.fees[r.id];
+      if (r.kind === "player" && (e.lent || []).some(l => l.id === r.id)) r.kind = "loan"; }
+    for (const l of (e.ledger || [])) if (l.amount > 0 && l.line === "fee" && String(l.ref).startsWith("m:")) { const r = mine.find(x => x.kind === "manager" && x.id === l.ref.slice(2)); if (r) r.fee = l.amount; }
+    const club = (k) => after.get(k)?.name.trim() || before.get(k)?.name.trim() || "";
+    for (const k of e.picks || []) rows.push({ deal: n, season, date, kind: "pick", id: `${k.draft}:${k.n}`, name: `Pick ${k.n}`, pos: "", ovr: "", age: "", value: pickValue ? pickValue(k.n) : "",
+      from: k.from, fromClub: club(k.from), to: k.to, toClub: club(k.to), by, fee: null });
+    for (const c of e.cash || []) rows.push({ deal: n, season, date, kind: "cash", id: "", name: "Cash", pos: "", ovr: "", age: "", value: "", from: c.from, fromClub: club(c.from), to: c.to, toClub: club(c.to), by, fee: c.amount });
+  }
+  return rows.sort((a, b) => a.deal - b.deal);
 }
 
 // The log's text and back.
-const COLS = ["deal", "season", "date", "kind", "id", "name", "pos", "ovr", "age", "value", "from", "fromClub", "to", "toClub", "by"];
-const NUM = new Set(["deal", "season", "ovr", "age", "value"]);
+const COLS = ["deal", "season", "date", "kind", "id", "name", "pos", "ovr", "age", "value", "from", "fromClub", "to", "toClub", "by", "fee"];
+const NUM = new Set(["deal", "season", "ovr", "age", "value", "fee"]);
 export const dumpTrades = (rows) => [TRADE_HEAD, ...rows.map(r => COLS.map(c => String(r[c] ?? "").replace(/[\t\r\n]/g, " ")))].map(l => l.join("\t")).join("\n") + "\n";
 export const parseTrades = (text) => String(text || "").replace(/\r\n/g, "\n").split("\n").slice(1).filter(l => l.trim())
   .map(l => { const c = l.split("\t"); return Object.fromEntries(COLS.map((k, i) => [k, NUM.has(k) ? (c[i] === "" || c[i] == null ? null : +c[i]) : c[i] || ""])); });

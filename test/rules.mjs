@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIR = mkdtempSync(join(tmpdir(), "rules-")), ENTRY = join(DIR, "entry.js"), OUT = join(DIR, "rules.mjs");
-writeFileSync(ENTRY, ["data/rules.js", "data/draft.js", "data/squads.js", "data/positions.js", "data/sheets.js", "data/roll.js", "data/trades.js", "data/menlines.js", "data/activity.js"].map(f => `export * from ${JSON.stringify(join(ROOT, "src", f))};`).join("\n")
+writeFileSync(ENTRY, ["data/rules.js", "data/draft.js", "data/squads.js", "data/positions.js", "data/sheets.js", "data/roll.js", "data/trades.js", "data/menlines.js", "data/activity.js", "data/finance.js", "data/deals.js"].map(f => `export * from ${JSON.stringify(join(ROOT, "src", f))};`).join("\n")
   + `\nexport { sposFor } from ${JSON.stringify(join(ROOT, "src/engine/formations.ts"))};\n`);
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [ENTRY, "--bundle", "--format=esm", "--platform=node", `--outfile=${OUT}`, "--log-level=error"]);
 const R = await import(pathToFileURL(OUT).href);
@@ -505,6 +505,76 @@ console.log("\nthe activity log and undo (24 November 2026)");
   const m = mergeEntries([e, e2], { id: "m" });
   ok("an approval's entries read as one, a field changed and changed back dropping out", m.changes.every(c => c.field !== "location"), m.changes);
   ok("the log keeps the newest first and marks an undo", logWith(markUndone([e], "a1", OV, "t"), e2)[0].id === "a2" && logWith(markUndone([e], "a1", OV, "t"), e2)[1].undone?.by === OV); }
+
+// MONEY IN DEALS (src/data/deals.js dealMoney, src/data/finance.js; 28 November 2026): fees, cash, picks and loans judged
+// against the books the server hands the rules (h.money), and what a deal that went live did to them.
+console.log("\nmoney in deals (28 November 2026)");
+{ // The seller (kB) is Shizuku Athletic, a full squad; the buyer (kC) Spartak Kanagawa, with a place open.
+  const k = teamKey, kA = k(A), kA2 = k(A2), S = rec.teams.find(t => t.file === "NCH" && t.code === "SHZ"), kB = k(S), kC = k(B);
+  const a = ids(A), a2 = ids(A2), b = ids(S), man = a[old(A, 12)], man2 = a2[old(A2, 12)], bMan = b.filter(Boolean)[12];
+  const draft = { id: "ancc-test", status: "waiting", picks: [{ n: 1, club: null }, { n: 2, club: kA }, { n: 3, club: null, player: "p1" }] };
+  const books = (over, bal = {}, loans = []) => ({ books: R.booksSet(rec), balance: new Map(Object.entries({ [kA]: 50e6, [kA2]: 50e6, [kB]: 50e6, [kC]: 50e6, ...bal })),
+    value: () => 10e6, pickValue: R.pickValue, draft: JSON.parse(JSON.stringify(draft)), loans, over });
+  const save = (login, cart, fin, pending = []) => planSave(rec, editors, pending, login, { v: 1, players: {}, ...cart }, { ...h, money: fin }, "2026-11-28T00:00:00Z", (() => { let i = 0; return () => "m" + ++i; })());
+  const deal = (sides, moves, more) => ({ deals: [{ sides, moves, ...more }] });
+  ok("the books are Avium's clubs only: no college, no national side", R.booksSet(rec).has(kA) && !R.booksSet(rec).has("t0318") && !R.booksSet(rec).has(k(rec.teams.find(t => t.file === "AVIUM"))));
+
+  const paid = save(OV, deal([kB, kC], [{ kind: "player", id: bMan, to: kC, fee: 5e6 }]), books(true)), e = paid.money?.[0];
+  ok("the overseer's deal with a fee goes live and the fee crosses the ledger", !paid.errors.length && !!paid.apply && e && e.fees[bMan] === 5e6
+    && e.ledger.some(r => r.team === kC && r.amount === -5e6 && r.line === "fee" && r.ref === bMan) && e.ledger.some(r => r.team === kB && r.amount === 5e6), [paid.errors, e]);
+  const short = save(OV, deal([kB, kC], [{ kind: "player", id: bMan, to: kC, fee: 5e6 }]), books(true, { [kC]: 1e6 }));
+  ok("a club that cannot pay is refused, and told how short it is", short.errors.some(x => /cannot pay: \$4M short/.test(x)), short.errors);
+  const up = save(OV, deal([kB, kC], [{ kind: "player", id: bMan, to: kC, fee: 5e6 }]), books(true, { [kB]: -20e6 }));
+  ok("a club below zero can still sell", !up.errors.length && up.money.length === 1, up.errors);
+  const two = save(OV, { deals: [{ sides: [kB, kC], moves: [{ kind: "player", id: bMan, to: kC, fee: 30e6 }] }, { sides: [kC, kA], moves: [{ kind: "cash", from: kC, to: kA, amount: 30e6 }] }] }, books(true));
+  ok("a second deal in the same save is judged against what the first left", two.errors.some(x => /cannot pay/.test(x)), two.errors);
+
+  const free = save(ED, deal([kA, kA2], [{ kind: "player", id: man, to: kA2 }]), books(false));
+  ok("between an editor's own clubs a man moved for nothing is refused", free.errors.some(x => /half to double/.test(x)), free.errors);
+  const fair = save(ED, deal([kA, kA2], [{ kind: "player", id: man, to: kA2, fee: 8e6 }]), books(false));
+  ok("and goes live with a fee inside the range", !fair.errors.length && !!fair.apply && fair.money[0].fees[man] === 8e6, fair.errors);
+  const swap = save(ED, deal([kA, kA2], [{ kind: "player", id: man, to: kA2 }, { kind: "player", id: man2, to: kA }]), books(false));
+  ok("a swap of like value needs no money", !swap.errors.length && !!swap.apply, swap.errors);
+  const sA = [...a], sA2 = [...a2]; sA[old(A, 12)] = null; sA2[sA2.indexOf(null)] = man;
+  const direct = save(ED, { teams: { [kA]: { squad: sA }, [kA2]: { squad: sA2 } } }, books(false));
+  ok("an editor's move between two clubs outside a deal is refused", direct.errors.some(x => /a deal now/.test(x)), direct.errors);
+  ok("the overseer's is not", !save(OV, { teams: { [kA]: { squad: sA }, [kA2]: { squad: sA2 } } }, books(true)).errors.length);
+
+  const offer = save(ED, deal([kA, kC], [{ kind: "player", id: man, to: kC, fee: 20e6 }, { kind: "cash", from: kA, to: kC, amount: 1e6 }]), books(false)), req = offer.requests[0];
+  ok("an offer to another nation keeps its fee and cash, and takes any fee", !offer.errors.length && req?.kind === "deal" && req.moves.some(m => m.id === man && m.fee === 20e6) && req.moves.some(m => m.kind === "cash" && m.amount === 1e6), [offer.errors, req]);
+  const yes = settleRequest(rec, editors, req, OV, "accept", { ...h, money: books(true) });
+  ok("its accept hands back what it did to the books", !yes.errors.length && yes.done && yes.money?.fees[man] === 20e6 && yes.money.cash.length === 1 && yes.money.ledger.length === 4, [yes.errors, yes.money]);
+  const no = settleRequest(rec, editors, req, OV, "accept", { ...h, money: books(true, { [kC]: 2e6 }) });
+  ok("and is refused when the buyer can no longer pay", no.errors?.some(x => /cannot pay/.test(x)), no.errors);
+
+  const pk = save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 1, from: kB, to: kC }]), books(true));
+  ok("the overseer deals a pick the tables have not given yet", !pk.errors.length && pk.money[0].picks[0].to === kC && !pk.apply, [pk.errors, pk.money]);
+  ok("an editor cannot", save(ED, deal([kA, kA2], [{ kind: "pick", draft: "ancc-test", n: 1, from: kA, to: kA2 }, { kind: "cash", from: kA2, to: kA, amount: 12e6 }]), books(false)).errors.some(x => /no club on the board/.test(x)));
+  ok("a pick is its holder's to deal", save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 2, from: kB, to: kC }]), books(true)).errors.some(x => /Arminia Berelstein's/.test(x)));
+  ok("a pick already made is not dealt", save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 3, from: kB, to: kC }]), books(true)).errors.some(x => /has been made/.test(x)));
+  ok("a pick waiting on an offer is locked", save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 1, from: kB, to: kC }]), books(true), [{ id: "x", locks: ["k:ancc-test:1"] }]).errors.some(x => /Pick 1: waiting/.test(x)));
+
+  const lend = save(OV, deal([kB, kC], [{ kind: "player", id: bMan, to: kC, loan: true, fee: 1e6 }]), books(true));
+  ok("a loan moves the man, with its fee, and is written down", !lend.errors.length && lend.money[0].lent[0].id === bMan && lend.money[0].fees[bMan] === 1e6, [lend.errors, lend.money]);
+  const away = after(lend.apply), on = [{ id: bMan, from: kB, to: kC, due: null }];
+  const sell = planSave(away, editors, [], OV, { v: 1, players: {}, ...deal([kC, kA], [{ kind: "player", id: bMan, to: kA, fee: 1e6 }]) }, { ...h, money: books(true, {}, on) });
+  ok("a man on loan is not sold on", sell.errors.some(x => /on loan from Shizuku Athletic until the season closes/.test(x)), sell.errors);
+  const home = planSave(away, editors, [], OV, { v: 1, players: {}, ...deal([kB, kC], [{ kind: "player", id: bMan, to: kB }]) }, { ...h, money: books(true, {}, [{ ...on[0], due: 1936 }]) });
+  ok("he goes home once his season there has closed", !home.errors.length && home.money[0].back[0] === bMan, home.errors);
+  const coll = rec.teams.find(t => t.id === "t0318"), cMan = ids(coll).filter(Boolean)[12];
+  const noBooks = save(OV, deal([k(coll), kC], [{ kind: "player", id: cMan, to: kC, fee: 1e6 }]), books(true));
+  ok("no fee for a club without books", noBooks.errors.some(x => /has no books/.test(x)), noBooks.errors);
+  ok("a deal with money is refused when the books cannot be read", planSave(rec, editors, [], OV, { v: 1, players: {}, ...deal([kB, kC], [{ kind: "player", id: bMan, to: kC, fee: 1 }]) }, h).errors.some(x => /books cannot be read/.test(x)));
+
+  const sp = (f) => sposFor(String(f || "4-3-3").trim());
+  const rows = tradeRows(rec, after(paid.apply), { season: 1936, by: OV, first: 7, slotsFor: sp, money: [...paid.money, ...pk.money, { parts: [kB, kC], men: [], cash: [{ from: kC, to: kB, amount: 2e6 }] }], pickValue: (n) => R.pickValue(n, 44) });
+  ok("the log carries the fee on the man's row, and a pick and cash as rows", rows.find(r => r.id === bMan)?.fee === 5e6 && rows.some(r => r.kind === "pick" && r.id === "ancc-test:1" && r.value === 12e6)
+    && rows.some(r => r.kind === "cash" && r.fee === 2e6 && r.from === kC) && JSON.stringify(parseTrades(dumpTrades(rows)).map(r => r.fee)) === JSON.stringify(rows.map(r => r.fee ?? null)), rows);
+  ok("a man lent reads as a loan", tradeRows(rec, away, { season: 1936, slotsFor: sp, money: lend.money })[0].kind === "loan");
+  const led = [{ season: 1936, date: "d", team: kB, club: "x", line: "gate", amount: 10, ref: "", by: "" }, { season: 1936, date: "d", team: kB, club: "x", line: "wages", amount: -4, ref: "", by: "" }, { season: 1936, date: "d", team: kB, club: "x", line: "fee", amount: -3, ref: bMan, by: "" }];
+  ok("the ledger reads back as written, and a balance is the sum of a club's rows", JSON.stringify(R.parseLedger(R.dumpLedger(led))) === JSON.stringify(led) && R.balanceOf(led, kB) === 3 && R.seasonsOf(led, kB)[0].result === 6 && R.feesOf(led, kB, 1936).paid === 3);
+  const closed = R.closeRows({ clubs: [{ key: kB, name: "x", year: 1937, income: 2, lines: { gate: 2, tv: 0, prize: 0, commercial: 0, wages: 1, staff: 0, ground: 0, ops: 0 } }] }, led, {});
+  ok("closing a season cuts a balance over that season's income to it, then adds the lines", closed[0].line === "cap" && closed[0].amount === -1 && R.balanceOf([...led, ...closed], kB) === 3 && !R.closeRows({ clubs: [{ key: kB, name: "x", year: 1936, income: 2, lines: {} }] }, led, {}).length, closed); }
 
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);

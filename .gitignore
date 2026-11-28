@@ -21,3 +21,6 @@ test/engine-ratings.mjs
 
 # mock pictures: kept on disk, rebuilt by design/mock/build.mjs
 design/mock/*.png
+# the finances mock: its built bundle and the data cut for it (design/mock/finance/prep.mjs, vite.config.mjs)
+design/mock/finance/out/
+design/mock/finance/data.js

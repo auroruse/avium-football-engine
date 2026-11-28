@@ -645,3 +645,109 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 219	1936	2026-11-28T17:05:33.737Z	player	p1649	Zebulon HARTSHORN	ST	70	21	1400000			t0046	FC Barcino	vlxq2	
 220	1936	2026-11-28T17:05:33.737Z	player	p5787	Zsolt DOBÓ	LB	70	22	920000			t0418	Cavares Olimpic	vlxq2	
 220	1936	2026-11-28T17:05:33.737Z	player	p5352	Amaury TAILLARDAT	RM	72	22	1800000			t0418	Cavares Olimpic	vlxq2	
+221	1936	2026-11-28T18:09:37.187Z	player	p5381	Haydar KARABAĞ	CB	70	22	1200000	t0218	Nikaidō Izumiya			auroruse	
+222	1936	2026-11-28T18:09:37.187Z	player	p1494	Vũ Châu VĂN VÕ	ST	71	25	2100000	t0218	Nikaidō Izumiya			auroruse	
+223	1936	2026-11-28T18:09:37.187Z	player	p1394	Sadao GARABIN	CM	68	33	300000	t0221	Kannushi			auroruse	
+224	1936	2026-11-28T18:09:37.187Z	player	p1654	Jangir BARWARI	CB	71	24	1500000	t0221	Kannushi			auroruse	
+225	1936	2026-11-28T18:09:37.187Z	player	p5789	Teppei MORIMOTO	CB/RB	71	22	1600000	t0221	Kannushi			auroruse	
+226	1936	2026-11-28T18:09:37.187Z	player	p1741	Tsirú DIKÖL	CB	69	30	700000	t0214	Kamabuchi Carnifex			auroruse	
+227	1936	2026-11-28T18:09:37.187Z	player	p5469	Isao NAKATSUKA	LWB/LB	69	22	1100000	t0214	Kamabuchi Carnifex			auroruse	
+228	1936	2026-11-28T18:09:37.187Z	player	p3443	Yūhei SAMUKAWA	CM	69	26	1200000	t0225	Bankoku Genkai			auroruse	
+229	1936	2026-11-28T18:09:37.187Z	player	p5441	Alf RAPP	RWB	69	22	1100000	t0225	Bankoku Genkai			auroruse	
+230	1936	2026-11-28T18:09:37.187Z	player	p1496	Vân Đồng PHẠM	CB	69	35	200000	t0209	Shizuku Athletic			auroruse	
+231	1936	2026-11-28T18:09:37.187Z	player	p3282	Kazuma SHIBAHARA	LW	74	27	4000000	t0209	Shizuku Athletic			auroruse	
+232	1936	2026-11-28T18:09:37.187Z	player	p1312	Czesław DOMAGAŁA	CB	73	27	2400000	t0205	Dynamo Mizuhara			auroruse	
+233	1936	2026-11-28T18:09:37.187Z	player	p1476	Provat ADHIKARI	CB	68	29	600000	t0212	AFC Makinohara			auroruse	
+234	1936	2026-11-28T18:09:37.187Z	player	p3388	Jean-Luc MOREAU	CM	69	34	200000	t0219	Ashihara FC			auroruse	
+235	1936	2026-11-28T18:09:37.187Z	player	p5618	Kamron ARISMENDI	ST/LW	72	22	2900000	t0219	Ashihara FC			auroruse	
+236	1936	2026-11-28T18:09:37.187Z	player	p3203	Radim VOHÁNKA	CM	71	21	2000000	t0220	Kōshū Sentinels			auroruse	
+237	1936	2026-11-28T18:09:37.187Z	player	p1318	Radosław GOŁĘBIOWSKI	ST	74	30	2900000	t0220	Kōshū Sentinels			auroruse	
+238	1936	2026-11-28T18:09:37.187Z	player	p1616	Wenkai ZHAO	AM	75	29	4000000	t0220	Kōshū Sentinels			auroruse	
+239	1936	2026-11-28T18:09:37.187Z	player	p5480	Manasseh LAVUKA	CB	74	22	3300000	t0203	Spartak Kanagawa			auroruse	
+240	1936	2026-11-28T18:09:37.187Z	player	p1447	Wahyu WIBOWO	CM/LM	69	32	400000	t0224	Sumerajima SIPG			auroruse	
+241	1936	2026-11-28T18:09:37.187Z	player	p1506	Anoup PTAHMOSE	CM/DM	87	19	110000000	t0211	Locomotive Fūchumachi	t0203	Spartak Kanagawa	auroruse	95000000
+242	1936	2026-11-28T18:09:37.187Z	player	p1747	Durí KARÍ	LW/AM	86	23	72000000	t0216	Satsuno Nightingales	t0218	Nikaidō Izumiya	auroruse	76500000
+243	1936	2026-11-28T18:09:37.187Z	player	p1264	August RITTENHOUSE	CM/AM	87	25	57000000	t0204	Viridia Shikisen	t0214	Kamabuchi Carnifex	auroruse	52000000
+244	1936	2026-11-28T18:09:37.187Z	player	p5529	Itsuki MINAKATA	CM	82	22	27000000	t0243	Concordia Hakata	t0221	Kannushi	auroruse	32500000
+245	1936	2026-11-28T18:09:37.187Z	player	p1445	Linus KITINGAN	LB/CB	82	23	22000000	t0216	Satsuno Nightingales	t0208	Kyōwa Naginomiya	auroruse	24500000
+246	1936	2026-11-28T18:09:37.187Z	player	p3536	Sadao HIGUCHI	ST	78	20	16000000	t0232	Nishijin	t0220	Kōshū Sentinels	auroruse	24000000
+247	1936	2026-11-28T18:09:37.187Z	player	p3365	Rasmus KARLSSEN	ST	80	24	19000000	t0217	Shimonosaki Marina	t0208	Kyōwa Naginomiya	auroruse	23500000
+248	1936	2026-11-28T18:09:37.187Z	player	p1957	Basem SHENOUDA	GK	85	27	23000000	t0209	Shizuku Athletic	t0220	Kōshū Sentinels	auroruse	20500000
+249	1936	2026-11-28T18:09:37.187Z	player	p1225	Hayk KHITARYAN	CM	81	26	17000000	t0217	Shimonosaki Marina	t0221	Kannushi	auroruse	18500000
+250	1936	2026-11-28T18:09:37.187Z	player	p1631	Gunther HELLAMS	CB	81	24	16000000	t0217	Shimonosaki Marina	t0208	Kyōwa Naginomiya	auroruse	18500000
+251	1936	2026-11-28T18:09:37.187Z	player	p1144	Gunner CANNON	LW/DM	81	24	16000000	t0213	Takarazuka Kaigun	t0206	Imperial Sports Society	auroruse	17000000
+252	1936	2026-11-28T18:09:37.187Z	player	p3681	Vilgot SUNDKVIST	CM	81	29	15000000	t0242	Moriguchi Muraglia	t0225	Bankoku Genkai	auroruse	16000000
+253	1936	2026-11-28T18:09:37.187Z	player	p1368	Pedram NAZERI	ST/RW	81	26	20000000	t0205	Dynamo Mizuhara	t0209	Shizuku Athletic	auroruse	14500000
+254	1936	2026-11-28T18:09:37.187Z	player	p1246	Attila HEGEDŰS	CM	82	29	17000000	t0217	Shimonosaki Marina	t0214	Kamabuchi Carnifex	auroruse	14000000
+255	1936	2026-11-28T18:09:37.187Z	player	p3359	Siim KALLASMAA	RW/ST	79	24	12000000	t0216	Satsuno Nightingales	t0246	Chūkyō Kōbusho	auroruse	12500000
+256	1936	2026-11-28T18:09:37.187Z	player	p3356	Sélim BOUZIANE	RB	79	24	9400000	t0216	Satsuno Nightingales	t0221	Kannushi	auroruse	12000000
+257	1936	2026-11-28T18:09:37.187Z	player	p3405	Ander ZUBIKARAI	ST/RW	79	27	13000000	t0221	Kannushi	t0225	Bankoku Genkai	auroruse	12000000
+258	1936	2026-11-28T18:09:37.187Z	player	p5455	Ulysses NEPTŪNUS	CB	79	22	11000000	t0234	Shiome Matsuumi	t0219	Ashihara FC	auroruse	12000000
+259	1936	2026-11-28T18:09:37.187Z	player	p1051	Akihisa KUBO	GK	82	31	9900000	t0211	Locomotive Fūchumachi	t0209	Shizuku Athletic	auroruse	11000000
+260	1936	2026-11-28T18:09:37.187Z	player	p5587	Galvarino CALFUCURÁ	CM	79	22	12000000	t0223	AC Shirasagi	t0207	Tsukumo Shinkeisei	auroruse	11000000
+261	1936	2026-11-28T18:09:37.187Z	player	p0920	Joan XIRAU	CM/RWB	79	26	11000000	t0204	Viridia Shikisen	t0210	Ayanami Sei-Hachiman	auroruse	9000000
+262	1936	2026-11-28T18:09:37.187Z	player	p3506	Tomohiro ARIMATSU	ST	77	28	7700000	t0230	Club Valtheria	t0221	Kannushi	auroruse	9000000
+263	1936	2026-11-28T18:09:37.187Z	player	p3298	Ryōga IKARASHI	ST	78	27	11000000	t0211	Locomotive Fūchumachi	t0229	Zenit Heitanmachi	auroruse	8500000
+264	1936	2026-11-28T18:09:37.187Z	player	p1283	Yavuz KOÇ	ST/LW	80	31	8199999	t0217	Shimonosaki Marina	t0245	Tohanto Naginomiya	auroruse	8500000
+265	1936	2026-11-28T18:09:37.187Z	player	p6903	Slimane BENAÏSSA	GK	79	22	8600000	t0216	Satsuno Nightingales	t0229	Zenit Heitanmachi	auroruse	8400000
+266	1936	2026-11-28T18:09:37.187Z	player	p1432	Ambroz JONDERENKO	ST	77	23	9000000	t0216	Satsuno Nightingales	t0227	Dai-Ichi Sen'ninhara	auroruse	8100000
+267	1936	2026-11-28T18:09:37.187Z	player	p3585	Tomio SAKUMA	CM	79	30	8500000	t0236	Kochōrin Hyakuyonjū	t0205	Dynamo Mizuhara	auroruse	8000000
+268	1936	2026-11-28T18:09:37.187Z	player	p3295	Niklas WEIDMANN	CB	79	29	7500000	t0211	Locomotive Fūchumachi	t0244	Daikei Petrolero	auroruse	8000000
+269	1936	2026-11-28T18:09:37.187Z	player	p3259	Johan DE RIDDER	LWB/CB	79	29	7500000	t0207	Tsukumo Shinkeisei	t0209	Shizuku Athletic	auroruse	7500000
+270	1936	2026-11-28T18:09:37.187Z	player	p3296	Tatsunori NIJIGAHARA	RB	79	30	6400000	t0211	Locomotive Fūchumachi	t0210	Ayanami Sei-Hachiman	auroruse	7000000
+271	1936	2026-11-28T18:09:37.187Z	player	p3414	Katsumi ENOKIDA	CM	80	30	11000000	t0222	Toyama Thunderbolts	t0218	Nikaidō Izumiya	auroruse	7000000
+272	1936	2026-11-28T18:09:37.187Z	player	p1675	Eren PERETZ	CM/CB	78	29	6200000	t0228	Manshu Yusen Ryōgaku	t0205	Dynamo Mizuhara	auroruse	6500000
+273	1936	2026-11-28T18:09:37.187Z	player	p3246	Daichi KOMABA	DM	78	30	6000000	t0210	Ayanami Sei-Hachiman	t0226	Inter Chukyo	auroruse	6000000
+274	1936	2026-11-28T18:09:37.187Z	player	p1381	Warrik WIRANDARU	LB/CB	78	26	7500000	t0209	Shizuku Athletic	t0203	Spartak Kanagawa	auroruse	6000000
+275	1936	2026-11-28T18:09:37.187Z	player	p0776	Quim ESTANYOL	CM	78	28	7000000	t0227	Dai-Ichi Sen'ninhara	t0205	Dynamo Mizuhara	auroruse	6000000
+276	1936	2026-11-28T18:09:37.187Z	player	p6496	Kíli ALGÂNHUND	GK	78	27	5300000	t0225	Bankoku Genkai	t0237	Cercle Izuminone	auroruse	6000000
+277	1936	2026-11-28T18:09:37.187Z	player	p1481	Yoshio HANAZAWA	AM/LW	76	22	6000000	t0213	Takarazuka Kaigun	t0207	Tsukumo Shinkeisei	auroruse	5700000
+278	1936	2026-11-28T18:09:37.187Z	player	p1244	Gergő TÓTH	CB/LM	78	28	6100000	t0207	Tsukumo Shinkeisei	t0237	Cercle Izuminone	auroruse	5500000
+279	1936	2026-11-28T18:09:37.187Z	player	p3492	Aubrey PENDRAGON	AM	76	26	5500000	t0229	Zenit Heitanmachi	t0219	Ashihara FC	auroruse	5000000
+280	1936	2026-11-28T18:09:37.187Z	player	p3380	Oliveer POHJONEN	LB	77	26	5400000	t0219	Ashihara FC	t0226	Inter Chukyo	auroruse	5000000
+281	1936	2026-11-28T18:09:37.187Z	player	p1055	Takamasa HIDA	RB	77	27	4800000	t0209	Shizuku Athletic	t0220	Kōshū Sentinels	auroruse	5000000
+282	1936	2026-11-28T18:09:37.187Z	player	p1108	Walter THURMUND III	DM/AM	79	31	5500000	t0205	Dynamo Mizuhara	t0230	Club Valtheria	auroruse	4500000
+283	1936	2026-11-28T18:09:37.187Z	player	p4303	Loïc KERVADEC	DM	76	27	5700000	t0208	Kyōwa Naginomiya	t0206	Imperial Sports Society	auroruse	4500000
+284	1936	2026-11-28T18:09:37.187Z	player	p3374	Drake KESSLER	CM	78	31	4900000	t0218	Nikaidō Izumiya	t0225	Bankoku Genkai	auroruse	4500000
+285	1936	2026-11-28T18:09:37.187Z	player	p3291	Séverin BARTHÉLEMY	CM	76	27	5100000	t0210	Ayanami Sei-Hachiman	t0242	Moriguchi Muraglia	auroruse	4200000
+286	1936	2026-11-28T18:09:37.187Z	player	p5126	Kenshin SERIZAWA	ST	74	22	3700000	t0246	Chūkyō Kōbusho	t0243	Concordia Hakata	auroruse	4200000
+287	1936	2026-11-28T18:09:37.187Z	player	p3408	Kanata MURAKUMO	CM	74	24	3600000	t0224	Sumerajima SIPG	t0243	Concordia Hakata	auroruse	4200000
+288	1936	2026-11-28T18:09:37.187Z	player	p3303	Yūma SHINDŌ	LW	75	28	4500000	t0211	Locomotive Fūchumachi	t0241	SC Rapid Ōtase	auroruse	4000000
+289	1936	2026-11-28T18:09:37.187Z	player	p3254	Keigo MACHIDA	RB	76	27	4400000	t0206	Imperial Sports Society	t0226	Inter Chukyo	auroruse	3800000
+290	1936	2026-11-28T18:09:37.187Z	player	p3337	Thibault VERSCHUEREN	ST	76	30	4700000	t0214	Kamabuchi Carnifex	t0229	Zenit Heitanmachi	auroruse	3700000
+291	1936	2026-11-28T18:09:37.187Z	player	p5538	Tjaard SORG	CM	75	22	5000000	t0204	Viridia Shikisen	t0224	Sumerajima SIPG	auroruse	3500000
+292	1936	2026-11-28T18:09:37.187Z	player	p5388	Muramasa NAGASONE	DM	74	21	3300000	t0236	Kochōrin Hyakuyonjū	t0222	Toyama Thunderbolts	auroruse	3000000
+293	1936	2026-11-28T18:09:37.187Z	player	p1274	Johann PEUKERT	CM	76	31	2700000	t0234	Shiome Matsuumi	t0233	Manshu Tetsudō Harushige	auroruse	2900000
+294	1936	2026-11-28T18:09:37.187Z	player	p3256	Rhys WARWICK	CM	76	31	2700000	t0223	AC Shirasagi	t0233	Manshu Tetsudō Harushige	auroruse	2800000
+295	1936	2026-11-28T18:09:37.187Z	player	p1211	Jacinto VALENCIA	CB/LB	75	26	3500000	t0206	Imperial Sports Society	t0237	Cercle Izuminone	auroruse	2800000
+296	1936	2026-11-28T18:09:37.187Z	player	p3367	Ørjan SKJELBRED	CB	73	23	2500000	t0217	Shimonosaki Marina	t0234	Shiome Matsuumi	auroruse	2500000
+297	1936	2026-11-28T18:09:37.187Z	player	p3363	Teruki ŌNODA	CM	73	24	2600000	t0217	Shimonosaki Marina	t0235	Metallurg Motohora	auroruse	2400000
+298	1936	2026-11-28T18:09:37.187Z	player	p3320	Shōhei KABURAGI	RW	75	31	2400000	t0213	Takarazuka Kaigun	t0241	SC Rapid Ōtase	auroruse	2400000
+299	1936	2026-11-28T18:09:37.187Z	player	p3535	Michiya ŌKUBO	ST	71	27	1800000	t0232	Nishijin	t0210	Ayanami Sei-Hachiman	auroruse	2400000
+300	1936	2026-11-28T18:09:37.187Z	player	p1135	Antonio MARGHERITI	CM	75	31	2300000	t0207	Tsukumo Shinkeisei	t0232	Nishijin	auroruse	2300000
+301	1936	2026-11-28T18:09:37.187Z	player	p3416	Arkady VSEVOLOZHSKY	RW/AM	76	31	3500000	t0222	Toyama Thunderbolts	t0245	Tohanto Naginomiya	auroruse	1800000
+302	1936	2026-11-28T18:09:37.187Z	player	p1106	Kemar BROWNER	CM/DM	78	33	2300000	t0203	Spartak Kanagawa	t0246	Chūkyō Kōbusho	auroruse	1800000
+303	1936	2026-11-28T18:09:37.187Z	player	p1458	Sabin MADIUS	CM	72	25	2200000	t0211	Locomotive Fūchumachi	t0236	Kochōrin Hyakuyonjū	auroruse	1600000
+304	1936	2026-11-28T18:09:37.187Z	player	p3379	Sōta KURIBAYASHI	GK	77	33	2300000	t0219	Ashihara FC	t0239	IFK Korihama	auroruse	1500000
+305	1936	2026-11-28T18:09:37.187Z	player	p3300	Daisuke UNAGAMI	LB	72	29	1500000	t0211	Locomotive Fūchumachi	t0242	Moriguchi Muraglia	auroruse	1300000
+306	1936	2026-11-28T18:09:37.187Z	player	p3423	Junya NARAHARA	AM	73	28	2400000	t0223	AC Shirasagi	t0229	Zenit Heitanmachi	auroruse	1300000
+307	1936	2026-11-28T18:09:37.187Z	player	p3394	Tatsuhiko MINAGAWA	RB	72	27	1700000	t0220	Kōshū Sentinels	t0233	Manshu Tetsudō Harushige	auroruse	1200000
+308	1936	2026-11-28T18:09:37.187Z	player	p1658	Yaqub GHATTAS	CM	72	31	1100000	t0216	Satsuno Nightingales	t0235	Metallurg Motohora	auroruse	1100000
+309	1936	2026-11-28T18:09:37.187Z	player	p3313	Sōma KIRIZUKA	CM	74	31	1800000	t0205	Dynamo Mizuhara	t0239	IFK Korihama	auroruse	1000000
+310	1936	2026-11-28T18:09:37.187Z	player	p1344	Lakan DIMAYUGA	CB	74	34	700000	t0217	Shimonosaki Marina	t0228	Manshu Yusen Ryōgaku	auroruse	900000
+311	1936	2026-11-28T18:09:37.187Z	player	p1536	Zhiyuan FANG	DM	71	30	1000000	t0213	Takarazuka Kaigun	t0236	Kochōrin Hyakuyonjū	auroruse	900000
+312	1936	2026-11-28T18:09:37.187Z	player	p3519	Yūdai KANESAKA	ST	71	31	1000000	t0231	Union Takarazuka	t0228	Manshu Yusen Ryōgaku	auroruse	900000
+313	1936	2026-11-28T18:09:37.187Z	player	p3568	Vadym KOSTENKO	GK	70	27	700000	t0235	Metallurg Motohora	t0212	AFC Makinohara	auroruse	800000
+314	1936	2026-11-28T18:09:37.187Z	player	p1352	Sagip GATMAITAN	RB	74	32	1200000	t0221	Kannushi	t0235	Metallurg Motohora	auroruse	800000
+315	1936	2026-11-28T18:09:37.187Z	player	p3453	Kōtarō YANAGISAWA	ST	75	25	4800000	t0226	Inter Chukyo	t0231	Union Takarazuka	auroruse	600000
+316	1936	2026-11-28T18:09:37.187Z	player	p1489	Vũ Lương HUỲNH	RM	75	34	1300000	t0219	Ashihara FC	t0228	Manshu Yusen Ryōgaku	auroruse	600000
+317	1936	2026-11-28T18:09:37.187Z	player	p1161	Began ANDERSEN	LB	76	34	1000000	t0209	Shizuku Athletic	t0246	Chūkyō Kōbusho	auroruse	500000
+318	1936	2026-11-28T18:09:37.187Z	player	p3449	Diego MONTENEGRO	RB	73	31	900000	t0226	Inter Chukyo	t0212	AFC Makinohara	auroruse	500000
+319	1936	2026-11-28T18:09:37.187Z	player	p1280	Sarp SAYDA	LB/CB	73	32	800000	t0218	Nikaidō Izumiya	t0232	Nishijin	auroruse	500000
+320	1936	2026-11-28T18:09:37.187Z	player	p3381	Bjarke LINDQVIST	CB	73	33	700000	t0219	Ashihara FC	t0240	Tōhara Colliers	auroruse	500000
+321	1936	2026-11-28T18:09:37.187Z	player	p3422	Miro HEIKKINEN	AM/CM	73	34	600000	t0223	AC Shirasagi	t0233	Manshu Tetsudō Harushige	auroruse	500000
+322	1936	2026-11-28T18:09:37.187Z	player	p1063	Arthur KOHLBERG	RB	77	38	300000	t0212	AFC Makinohara	t0213	Takarazuka Kaigun	auroruse	400000
+323	1936	2026-11-28T18:09:37.187Z	player	p1279	Muzaffer DOĞAN	CB	78	39	500000	t0220	Kōshū Sentinels	t0241	SC Rapid Ōtase	auroruse	400000
+324	1936	2026-11-28T18:09:37.187Z	player	p1533	Kaiyuan SU	CB	70	24	1200000	t0222	Toyama Thunderbolts	t0226	Inter Chukyo	auroruse	300000
+325	1936	2026-11-28T18:09:37.187Z	player	p1616	Wenkai ZHAO	AM	75	29	4000000			t0211	Locomotive Fūchumachi	auroruse	
+326	1936	2026-11-28T18:09:37.187Z	player	p3282	Kazuma SHIBAHARA	LW	74	27	4000000			t0217	Shimonosaki Marina	auroruse	

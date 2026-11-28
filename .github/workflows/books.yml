@@ -1,0 +1,48 @@
+name: Close the books
+
+# A league season filed in the archive closes that season's books (DESIGN.md, Finances and fees): every club's eight lines
+# go into the ledger, the app's copy of the books is rewritten and the loans those seasons end are marked due. Nobody
+# closes a season by hand. The commit is made here, so the site is redeployed from here too.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/avium/pstats/**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: books
+  cancel-in-progress: false
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Close every season on file that is not closed yet
+        run: |
+          for try in 1 2 3; do
+            git pull --rebase --quiet origin main
+            node test/finance.mjs close
+            node test/finance.mjs check
+            if git diff --quiet -- public/avium/pstats/finance.tsv src/data/books.json src/data/loans.json; then echo "nothing to close"; exit 0; fi
+            git config user.name "avium-books"
+            git config user.email "avium-books@users.noreply.github.com"
+            git add public/avium/pstats/finance.tsv src/data/books.json src/data/loans.json
+            git commit --quiet -m "Books: season closed"
+            if git push --quiet origin HEAD:main; then echo "closed=1" >> "$GITHUB_ENV"; exit 0; fi
+            git reset --quiet --hard HEAD~1
+          done
+          echo "main kept moving: the books were not closed" && exit 1
+      - name: Redeploy the site with the new books
+        if: env.closed == '1'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
