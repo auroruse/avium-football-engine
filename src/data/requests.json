@@ -34,40 +34,6 @@
   ]
  },
  {
-  "by": "mrrv533-creator",
-  "at": "2026-11-28T23:16:10.738Z",
-  "approved": [],
-  "id": "ce6c837a",
-  "kind": "deal",
-  "team": "t0009",
-  "teamName": "SV Bairath Mürrental",
-  "sides": [
-   "t0009",
-   "t0213"
-  ],
-  "names": {
-   "t0009": "SV Bairath Mürrental",
-   "t0213": "Takarazuka Kaigun"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1063",
-    "to": "t0009",
-    "fee": 700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0213": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p1063"
-  ]
- },
- {
   "by": "auroruse",
   "at": "2026-11-28T23:16:48.866Z",
   "approved": [],
