@@ -2687,3 +2687,7 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-28T22:43:08.492Z	t0059	Deportivo Velazquita	fee	6600000	p0988	auroruse
 1936	2026-11-28T22:45:39.344Z	t0045	Stade Lutècienne	fee	-200000000	p0026	mrrv533-creator
 1936	2026-11-28T22:45:39.344Z	t0002	Alemannia Haneburg 1900	fee	200000000	p0026	mrrv533-creator
+1936	2026-11-28T22:46:47.822Z	t0144	Syväsjärvi JK	fee	-2900000	p2633	zezelandnationstates-hash
+1936	2026-11-28T22:46:47.822Z	t0154	Åulot FK	fee	2900000	p2633	zezelandnationstates-hash
+1936	2026-11-28T22:46:47.822Z	t0154	Åulot FK	fee	-7600000	p2512	zezelandnationstates-hash
+1936	2026-11-28T22:46:47.822Z	t0144	Syväsjärvi JK	fee	7600000	p2512	zezelandnationstates-hash
