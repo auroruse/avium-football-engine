@@ -1,1 +1,34 @@
-[]
+[
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-28T22:31:50.455Z",
+  "approved": [],
+  "id": "81042e7b",
+  "kind": "deal",
+  "team": "t0012",
+  "teamName": "VfB Veynach",
+  "sides": [
+   "t0012",
+   "t0129"
+  ],
+  "names": {
+   "t0012": "VfB Veynach",
+   "t0129": "Britelme FC"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1064",
+    "to": "t0012",
+    "fee": 38600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0129": []
+  },
+  "locks": [
+   "p:p1064"
+  ]
+ }
+]
