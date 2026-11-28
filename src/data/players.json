@@ -1502,7 +1502,7 @@
 {"id":"p1523","name":"Liang WU","nat":"FUR","ovr":74,"born":"1907-12-31","pos":["CB","LB"],"badges":["crosser"]},
 {"id":"p1524","name":"Xiang QIAN","nat":"FUR","ovr":74,"born":"1907-11-24","pos":["CB"],"badges":["vision:1"]},
 {"id":"p1525","name":"Mingzhe XIONG","nat":"FUR","ovr":72,"born":"1908-04-12","pos":["RB"],"badges":["lastditch:1"]},
-{"id":"p1526","name":"Sheng HUANG","nat":"FUR","ovr":82,"born":"1911-10-29","pos":["AM","LW"],"badges":["trickster:1","firsttouch:1","drawsfoul:1"]},
+{"id":"p1526","name":"Sheng HUANG","nat":"FUR","ovr":82,"born":"1911-10-29","pos":["AM","LM"],"badges":["trickster:1","firsttouch:1","drawsfoul:1"]},
 {"id":"p1527","name":"Fengqi LU","nat":"FUR","ovr":73,"born":"1911-01-04","pos":["CM"],"badges":["longshot:1"]},
 {"id":"p1528","name":"Qiang ZHU","nat":"FUR","ovr":73,"born":"1902-11-30","pos":["CM"],"badges":["tempo:2","givesaway:1"]},
 {"id":"p1529","name":"Tianyu GU","nat":"FUR","ovr":78,"born":"1905-10-06","pos":["RM","RW"],"badges":["composed:2"]},
