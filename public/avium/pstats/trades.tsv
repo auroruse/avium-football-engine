@@ -824,3 +824,9 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 345	1936	2026-11-28T18:53:57.871Z	player	p3535	Michiya ŌKUBO	ST	71	27	2100000	t0216	Satsuno Nightingales	t0220	Kōshū Sentinels	auroruse	
 345	1936	2026-11-28T18:53:57.871Z	player	p2367	Cael PRICE	ST	76	28	6200000	t0220	Kōshū Sentinels	t0216	Satsuno Nightingales	auroruse	
 345	1936	2026-11-28T18:53:57.871Z	cash		Cash					t0216	Satsuno Nightingales	t0220	Kōshū Sentinels	auroruse	6000000
+346	1936	2026-11-28T18:56:44.208Z	player	p1409	Miltiadis GALANIS	ST	92	29	180000000	t0204	Viridia Shikisen	t0208	Kyōwa Naginomiya	auroruse	
+346	1936	2026-11-28T18:56:44.208Z	player	p5838	Mojtaba NASRABADI	CM/AM	72	21	2500000	t0204	Viridia Shikisen	t0208	Kyōwa Naginomiya	auroruse	
+346	1936	2026-11-28T18:56:44.208Z	player	p3365	Rasmus KARLSSEN	ST	80	24	19000000	t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	
+346	1936	2026-11-28T18:56:44.208Z	player	p3273	Maxime VAILLANCOURT	CM	78	23	9400000	t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	
+346	1936	2026-11-28T18:56:44.208Z	player	p3469	Ákos TOLVAJ	ST	78	24	14000000	t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	
+346	1936	2026-11-28T18:56:44.208Z	cash		Cash					t0208	Kyōwa Naginomiya	t0204	Viridia Shikisen	auroruse	99400000
