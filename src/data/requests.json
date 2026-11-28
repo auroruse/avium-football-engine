@@ -32,5 +32,37 @@
   "locks": [
    "p:p3862"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-28T22:48:39.736Z",
+  "approved": [],
+  "id": "2e225d34",
+  "kind": "deal",
+  "team": "t0017",
+  "teamName": "TSV 1912 Sturnheim",
+  "sides": [
+   "t0017",
+   "t0056"
+  ],
+  "names": {
+   "t0017": "TSV 1912 Sturnheim",
+   "t0056": "Atletico Olisibona"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0939",
+    "to": "t0017",
+    "fee": 18400000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0056": []
+  },
+  "locks": [
+   "p:p0939"
+  ]
  }
 ]
