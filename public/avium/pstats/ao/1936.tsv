@@ -1,0 +1,272 @@
+#	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S		#	INJURED	POS	TEAM	INJURY	AT	ID
+1	Raphael Jung	FWD	ZUR	32	31	2556	26		1	Octave Desjardins	MID	HAN	34	32	2823	16		1	Gonzalo Valbuena	MID	E02	34	31	2660	8.1		1	Gonzalo Valbuena	MID	E02	34	31	2660	140		1	Filippo Castiglione	DEF	LEI	34	31	2820	192		1	Axel Schweiß	GK	EYN	34	34	3060	176		1	Ime Paulsen	MID	SPA	ank-lig	0.68	p0104
+2	Sieuwerd Beumers	FWD	BTV	28	27	2360	21		2	Kuzma Zvezdinsky	MID	ARM	34	32	2948	15		2	Octave Desjardins	MID	HAN	34	32	2823	7.9		2	Kuzma Zvezdinsky	MID	ARM	34	32	2948	117		2	Dan Bernhard	DEF	BTV	33	31	2824	190		2	Mateusz Hielder	GK	DSC	34	34	3060	171		2	Ole Toft	FWD	SPA	knee-acl	0.41	p0106
+3	Fabian Knef	FWD	VEY	34	33	2771	20		3	Kamron Chancellor	MID	HAN	34	31	2838	15		3	Kamron Chancellor	MID	HAN	34	31	2838	7.9		3	Kamron Chancellor	MID	HAN	34	31	2838	114		3	Niklaus Yancy	DEF	EIE	33	29	2691	188		3	Siegbert Müller	GK	NUR	34	34	3060	167		3	Sieuwerd Beumers	FWD	BTV	ank-lig	0.24	p0251
+4	Hubert Hašek	FWD	PRA	34	31	2904	20		4	Gonzalo Valbuena	MID	E02	34	31	2660	14		4	Kuzma Zvezdinsky	MID	ARM	34	32	2948	7.8		4	Octave Desjardins	MID	HAN	34	32	2823	101		4	Stephan Kiefer	MID	E02	32	30	2577	181		4	Boda Harns	GK	VEY	34	34	3060	159		4	Sebastian Überseher	FWD	SSC	knee-acl	0.65	p0315
+5	Kamron Chancellor	MID	HAN	34	31	2838	19		5	Vilmos Szilágyi	FWD	HAN	34	32	2118	12		5	Gijs Dreesens	MID	SPA	33	32	2628	7.7		5	Lothar Höfler	MID	STU	34	32	2766	101		5	Rafaël Altena	DEF	E02	33	30	2675	181		5	Denis Lewerenz	GK	STU	34	34	3060	151
+6	Gotthilf Brinkerhoff	FWD	STU	32	31	2805	18		6	Frans Cuijpers	FWD	E02	30	28	2514	11		6	Lothar Höfler	MID	STU	34	32	2766	7.6		6	Conrad Bauer	MID	LEI	34	31	2826	91		6	Gonzalo Valbuena	MID	E02	34	31	2660	174		6	Bruno Sommer	GK	VPR	34	34	3060	139
+7	Noah Weber	FWD	ZUR	34	33	2940	18		7	Johann Wildgrube	FWD	VEY	33	32	2830	11		7	Sieuwerd Beumers	FWD	BTV	28	27	2360	7.5		7	Raphael Jung	FWD	ZUR	32	31	2556	86		7	Chris Weimann	DEF	E02	34	32	2954	170		7	Levin Rosenburg	GK	BTV	34	34	3060	134
+8	Shō Itoshi	FWD	ARM	34	32	1961	17		8	Marco Schulthiess	MID	BTV	34	32	2779	11		8	Stijn Boelens	MID	ARM	31	30	2690	7.5		8	Dirk Spannagel	MID	BAI	34	32	2867	85		8	Kunibert Aldenberg	MID	EIE	31	29	2581	166		8	Johann Talon	GK	SSC	34	34	3060	132
+9	Otto Pander	FWD	BTV	34	29	2095	16		9	Oto Vacek	FWD	VSC	34	32	2948	11		9	Raphael Jung	FWD	ZUR	32	31	2556	7.5		9	Feliks Slezák	FWD	DSC	34	32	2954	78		9	Ane Ludvigsen	DEF	SPA	33	31	2708	160		9	Augustin Sorg	GK	ZUR	34	34	3060	131
+10	Johann Wildgrube	FWD	VEY	33	32	2830	15		10	Sieuwerd Beumers	FWD	BTV	28	27	2360	10		10	Heiner Appelhof	MID	SSC	34	32	2767	7.4		10	Stijn Boelens	MID	ARM	31	30	2690	76		10	Christoph Kasprzak	DEF	DSC	33	32	2918	160		10	Marek Kováč	GK	LEI	34	34	3060	130
+11	Jonatan Feld	FWD	DSC	33	32	2715	14		11	Raphael Jung	FWD	ZUR	32	31	2556	10		11	Filippo Castiglione	DEF	LEI	34	31	2820	7.4		11	Oto Vacek	FWD	VSC	34	32	2948	76		11	Narra Catacutan	DEF	HAN	34	32	2910	157		11	Radim Mueller	GK	VSC	34	34	3060	127
+12	Octave Desjardins	MID	HAN	34	32	2823	14		12	Reinhold Weimann	MID	ZUR	33	32	2731	10		12	Gernot Falkenrath	MID	VSC	31	30	2549	7.3		12	Heiner Appelhof	MID	SSC	34	32	2767	73		12	Hartmann Kiefer	DEF	ZUR	34	32	2916	153		12	Herwig Keil	GK	BAI	34	34	3060	125
+13	Leon Bierhals	MID	HAN	34	28	1893	13		13	Noah Weber	FWD	ZUR	34	33	2940	10		13	Wolf Ohme	MID	BTV	33	31	2750	7.3		13	Gernot Falkenrath	MID	VSC	31	30	2549	72		13	Steffen Schütze	DEF	BTV	34	32	2899	153		13	Marvin Oppenheimer	GK	E02	34	34	3060	123
+14	Vilmos Szilágyi	FWD	HAN	34	32	2118	13		14	Helmar Sauber	MID	VEY	34	32	2919	10		14	Meine Carlsen	DEF	SPA	34	32	2809	7.3		14	Arnošt Walther	FWD	DSC	33	32	2722	72		14	Otto Slusser	DEF	VPR	34	31	2903	151		14	Gabriel Tesařík	GK	PRA	34	34	3060	122
+15	Wilfried Sorge	MID	E02	33	31	2347	12		15	Hans-Joachim Enns	MID	STU	29	28	2430	9		15	Shō Itoshi	FWD	ARM	34	32	1961	7.3		15	Helmar Sauber	MID	VEY	34	32	2919	72		15	Meine Carlsen	DEF	SPA	34	32	2809	150		15	Roland Hoch	GK	EIE	33	33	2959	120
+16	Kay Wilms	MID	E02	33	28	2551	12		16	Noga Bumgardner	MID	STU	32	30	2701	9		16	Helmar Sauber	MID	VEY	34	32	2919	7.3		16	Július Bernard	MID	PRA	34	31	2863	72		16	Palle Alma	DEF	SPA	34	31	2898	149		16	Klaus Bernhard	GK	ARM	34	34	3060	108
+17	Wieland Hummel	FWD	VSC	34	32	2819	12		17	Lothar Höfler	MID	STU	34	32	2766	9		17	Vilmos Szilágyi	FWD	HAN	34	32	2118	7.3		17	Reinhold Weimann	MID	ZUR	33	32	2731	71		17	Kuzma Zvezdinsky	MID	ARM	34	32	2948	148		17	Olav Jensen	GK	SPA	34	34	3060	107
+18	Simón Arismendi	FWD	LEI	32	29	1893	11		18	Stijn Boelens	MID	ARM	31	30	2690	8		18	Július Bernard	MID	PRA	34	31	2863	7.3		18	Thor Andresen	FWD	SPA	34	33	3004	69		18	Lex Goebel	DEF	EIE	34	30	2848	148		18	Matthias Noack	GK	HAN	34	34	3060	107
+19	Till Berge	MID	EIE	33	30	2509	11		19	Gottlob Nurmburg	FWD	EIE	31	29	2436	8		19	Conrad Bauer	MID	LEI	34	31	2826	7.3		19	Marco Schulthiess	MID	BTV	34	32	2779	69		19	Heike Kaiser	DEF	E02	33	28	2662	145		19	Brecht Kasper	GK	EIE	2	1	101	4
+20	Oto Vacek	FWD	VSC	34	32	2948	11		20	Maria Adenauer	MID	VPR	33	31	2862	8		20	Ime Paulsen	MID	SPA	24	24	2097	7.2		20	Wieland Hummel	FWD	VSC	34	32	2819	66		20	Jupp Neumann	DEF	VEY	34	32	2952	143
+21	Gottlob Nurmburg	FWD	EIE	31	29	2436	9		21	Arnošt Walther	FWD	DSC	33	32	2722	8		21	Pirmin Falk	DEF	VEY	33	31	2706	7.2		21	Gottlob Nurmburg	FWD	EIE	31	29	2436	65		21	Gottfried Pahlke	DEF	SSC	32	31	2758	141
+22	Conrad Skála	FWD	VSC	33	32	2635	9		22	Dirk Spannagel	MID	BAI	34	32	2867	8		22	Rafaël Altena	DEF	E02	33	30	2675	7.2		22	Frans Cuijpers	FWD	E02	30	28	2514	61		22	Gijs Dreesens	MID	SPA	33	32	2628	141
+23	Ivo Schumacher	FWD	BTV	34	12	1665	9		23	Heiner Appelhof	MID	SSC	34	32	2767	8		23	Wilfried Sorge	MID	E02	33	31	2347	7.2		23	Raffael Beitel	FWD	NUR	32	32	2813	61		23	Mattieu Donnadieu	DEF	ARM	34	33	3000	140
+24	Stijn Boelens	MID	ARM	31	30	2690	8		24	Július Bernard	MID	PRA	34	31	2863	8		24	Niklaus Yancy	DEF	EIE	33	29	2691	7.2		24	Noah Weber	FWD	ZUR	34	33	2940	61		24	Erwin Braband	DEF	NUR	34	32	2950	138
+25	Norbert Diefenbach	FWD	SSC	33	30	2088	8		25	Conrad Bauer	MID	LEI	34	31	2826	8		25	Florian Gruber	DEF	ARM	34	33	3009	7.2		25	Humbert Baumann	MID	STU	34	32	2767	59		25	Florian Gruber	DEF	ARM	34	33	3009	138
+26	Emmerich Sauber	FWD	NUR	34	32	2918	8		26	Mirek Tesařík	FWD	PRA	30	29	2416	7		26	Mattieu Donnadieu	DEF	ARM	34	33	3000	7.2		26	Sieuwerd Beumers	FWD	BTV	28	27	2360	58		26	Diego Quintana	DEF	EIE	34	30	2576	138
+27	Thor Andresen	FWD	SPA	34	33	3004	8		27	Gernot Falkenrath	MID	VSC	31	30	2549	7		27	Boda Harns	GK	VEY	34	34	3060	7.2		27	Juvenal Vera	FWD	LEI	34	32	2750	58		27	Manfred Beckenbauer	DEF	BAI	34	32	2942	137
+28	Jupp Göbel	FWD	BAI	34	31	2701	8		28	Riny Maas	MID	EYN	32	28	2552	7		28	Dieter Schwinghammer	MID	VEY	34	32	2881	7.2		28	Mirek Tesařík	FWD	PRA	30	29	2416	56		28	Wolf Ohme	MID	BTV	33	31	2750	133
+29	Kuzma Zvezdinsky	MID	ARM	34	32	2948	8		29	Wolf Ohme	MID	BTV	33	31	2750	7		29	Matthias Noack	GK	HAN	34	34	3060	7.2		29	Hartwin Schwarz	DEF	ZUR	34	33	2963	55		29	Dietmar Ebner	DEF	VEY	34	32	2745	130
+30	Telmo Candeias	MID	ARM	34	33	2532	8		30	Jonatan Feld	FWD	DSC	33	32	2715	7		30	Narra Catacutan	DEF	HAN	34	32	2910	7.2		30	Jupp Göbel	FWD	BAI	34	31	2701	54		30	Octave Desjardins	MID	HAN	34	32	2823	130
+31	Gijsbert Troost	FWD	HAN	34	2	942	8		31	Jupp Göbel	FWD	BAI	34	31	2701	7		31	Leon Bierhals	MID	HAN	34	28	1893	7.2		31	Ueli Garb	FWD	SSC	31	31	2661	53		31	Wade Boone	DEF	LEI	34	28	2738	130
+32	Július Bernard	MID	PRA	34	31	2863	8		32	Shō Itoshi	FWD	ARM	34	32	1961	7		32	Chris Weimann	DEF	E02	34	32	2954	7.2		32	Jonatan Feld	FWD	DSC	33	32	2715	53		32	Mario Ahner	DEF	EYN	31	29	2605	127
+33	Lothar Höfler	MID	STU	34	32	2766	8		33	Fabian Knef	FWD	VEY	34	33	2771	7		33	Hubert Hašek	FWD	PRA	34	31	2904	7.2		33	Vilmos Szilágyi	FWD	HAN	34	32	2118	53		33	Emmett Harrison	DEF	HAN	34	31	2890	127
+34	Ole Toft	FWD	SPA	14	14	1082	7		34	Wieland Hummel	FWD	VSC	34	32	2819	7		34	Marek Kováč	GK	LEI	34	34	3060	7.2		34	Hubert Hašek	FWD	PRA	34	31	2904	53		34	Ctirad Ševčík	DEF	PRA	34	31	2898	127
+35	Frans Cuijpers	FWD	E02	30	28	2514	7		35	Feliks Slezák	FWD	DSC	34	32	2954	7		35	Mateusz Hielder	GK	DSC	34	34	3060	7.2		35	Fabian Knef	FWD	VEY	34	33	2771	52		35	Nathaniel Vitale	DEF	HAN	34	32	2942	126
+36	Made Djelantik	FWD	LEI	31	31	2190	7		36	Thor Andresen	FWD	SPA	34	33	3004	6		36	Reinhold Weimann	MID	ZUR	33	32	2731	7.1		36	Simón Arismendi	FWD	LEI	32	29	1893	51		36	Erni Bachmann	DEF	STU	33	31	2869	124
+37	Leo Erkens	FWD	EYN	32	31	2154	7		37	Florian Gruber	DEF	ARM	34	33	3009	6		37	Ane Ludvigsen	DEF	SPA	33	31	2708	7.1		37	Pascal Post	MID	EIE	32	29	2585	49		37	Pirmin Falk	DEF	VEY	33	31	2706	122
+38	Raffael Beitel	FWD	NUR	32	32	2813	7		38	Reinhard Walkenhorst	MID	SSC	34	30	1917	6		38	Dan Bernhard	DEF	BTV	33	31	2824	7.1		38	Gijs Dreesens	MID	SPA	33	32	2628	49		38	Augustin Langer	MID	BAI	34	32	2919	120
+39	Severin Weyermann	FWD	ARM	32	2	1110	7		39	Hubert Hašek	FWD	PRA	34	31	2904	6		39	Heike Kaiser	DEF	E02	33	28	2662	7.1		39	Maria Adenauer	MID	VPR	33	31	2862	47		39	Tomáš Svoboda	MID	ARM	34	32	2846	119
+40	Jakub Dvořák	MID	ARM	33	32	1831	7		40	Erik Krämer	MID	VPR	34	29	2003	6		40	Roland Hoch	GK	EIE	33	33	2959	7.1		40	Barnabas Henning	FWD	VPR	34	32	2869	47		40	Kamron Chancellor	MID	HAN	34	31	2838	117
+41	Ánselmo Fernandez	MID	LEI	33	28	2664	7		41	Konstanty Krall	MID	DSC	34	30	2723	6		41	Arnošt Walther	FWD	DSC	33	32	2722	7.1		41	Hans-Joachim Enns	MID	STU	29	28	2430	44		41	Gottlieb Aue	DEF	EIE	30	28	2489	114
+42	Barnabas Henning	FWD	VPR	34	32	2869	7		42	Ime Paulsen	MID	SPA	24	24	2097	5		42	Jonatan Feld	FWD	DSC	33	32	2715	7.1		42	Ime Paulsen	MID	SPA	24	24	2097	43		42	Stav Wegener	DEF	STU	30	28	2474	114
+43	Feliks Slezák	FWD	DSC	34	32	2954	7		43	Raffael Beitel	FWD	NUR	32	32	2813	5		43	Axel Schweiß	GK	EYN	34	34	3060	7.1		43	Rainer Habicht	MID	VPR	34	31	2847	43		43	Pascal Halle	DEF	BAI	34	28	2702	113
+44	Ueli Garb	FWD	SSC	31	31	2661	6		44	Frederick Peters	MID	HAN	32	5	1207	5		44	Augustin Sorg	GK	ZUR	34	34	3060	7.1		44	Riny Maas	MID	EYN	32	28	2552	42		44	Sascha Van Middlesworth	DEF	E02	34	29	2358	111
+45	Reinhold Weimann	MID	ZUR	33	32	2731	6		45	Geert Winklers	MID	E02	33	16	1688	5		45	Noah Weber	FWD	ZUR	34	33	2940	7.1		45	Gotthilf Brinkerhoff	FWD	STU	32	31	2805	42		45	Matthäus Polák	DEF	VSC	34	28	2650	111
+46	Wolf Ohme	MID	BTV	33	31	2750	6		46	Emmerich Sauber	FWD	NUR	34	32	2918	5		46	Siegbert Müller	GK	NUR	34	34	3060	7.1		46	Till Berge	MID	EIE	33	30	2509	42		46	Uwe Unkle	DEF	BAI	34	30	2844	110
+47	Gottfried Hüber	MID	BAI	34	29	1990	6		47	Telmo Candeias	MID	ARM	34	33	2532	5		47	Palle Alma	DEF	SPA	34	31	2898	7.1		47	Eckbert Guttenberg	MID	EIE	31	29	2400	41		47	Efraín Arenas	DEF	ARM	30	29	2542	109
+48	Reinhard Walkenhorst	MID	SSC	34	30	1917	6		48	Ivo Schumacher	FWD	BTV	34	12	1665	5		48	Dirk Spannagel	MID	BAI	34	32	2867	7.1		48	Noga Bumgardner	MID	STU	32	30	2701	41		48	Július Bernard	MID	PRA	34	31	2863	108
+49	Gonzalo Valbuena	MID	E02	34	31	2660	6		49	Otto Pander	FWD	BTV	34	29	2095	5		49	Klaus Bernhard	GK	ARM	34	34	3060	7.1		49	Johann Wildgrube	FWD	VEY	33	32	2830	41		49	Ignác Jelen	DEF	PRA	34	29	2758	108
+50	Eric Hass	MID	VPR	34	28	2547	6		50	Oliver Bárta	FWD	PRA	30	15	1356	4		50	Marco Schulthiess	MID	BTV	34	32	2779	7.1		50	Norbert Diefenbach	FWD	SSC	33	30	2088	41		50	Conrad Bauer	MID	LEI	34	31	2826	108
+51	Rainer Habicht	MID	VPR	34	31	2847	6		51	Oscar Carstensen	FWD	SPA	32	30	2651	4		51	Fabian Knef	FWD	VEY	34	33	2771	7.1		51	Ronald Haanraats	MID	EYN	30	26	2242	38		51	Jaro Reis	DEF	VSC	30	27	2413	106
+52	Hanne Van Breda	FWD	EIE	30	9	1126	5		52	Severin Weyermann	FWD	ARM	32	2	1110	4		52	Reinhard Walkenhorst	MID	SSC	34	30	1917	7.1		52	Emmerich Sauber	FWD	NUR	34	32	2918	37		52	Dieter Schwinghammer	MID	VEY	34	32	2881	106
+53	Filip Kartensen	FWD	SPA	32	18	1950	5		53	Pascal Post	MID	EIE	32	29	2585	4		53	Nathaniel Vitale	DEF	HAN	34	32	2942	7.1		53	Hauke Olesen	MID	SPA	34	31	2361	37		53	Leif Abel	DEF	SPA	34	32	2895	104
+54	Izaäk Coenen	FWD	EYN	33	13	1635	5		54	Pirmin Falk	DEF	VEY	33	31	2706	4		54	Marvin Oppenheimer	GK	E02	34	34	3060	7.1		54	Shō Itoshi	FWD	ARM	34	32	1961	37		54	Eckbert Guttenberg	MID	EIE	31	29	2400	103
+55	Arnošt Walther	FWD	DSC	33	32	2722	5		55	Alfons Haas	MID	VEY	33	27	1834	4		55	Wade Boone	DEF	LEI	34	28	2738	7.1		55	Konstanty Krall	MID	DSC	34	30	2723	37		55	Jaron Horn	DEF	STU	34	30	2845	103
+56	Heiner Appelhof	MID	SSC	34	32	2767	5		56	Wilfried Sorge	MID	E02	33	31	2347	4		56	Bruno Sommer	GK	VPR	34	34	3060	7.1		56	Tadeáš Šimon	MID	PRA	30	24	1994	36		56	Kord Gross	DEF	VPR	34	30	2838	102
+57	Ephraim Snyder	DEF	HAN	34	28	2738	5		57	Till Berge	MID	EIE	33	30	2509	4		57	Denis Lewerenz	GK	STU	34	34	3060	7.1		57	Wolf Ohme	MID	BTV	33	31	2750	36		57	Uwe Böhmer	DEF	SSC	34	28	2764	101
+58	Jaron Horn	DEF	STU	34	30	2845	5		58	Drahoslav Pešek	MID	PRA	33	13	1395	4		58	Feliks Slezák	FWD	DSC	34	32	2954	7.1		58	Kay Wilms	MID	E02	33	28	2551	36		58	Tadeáš Fischer	DEF	VPR	34	29	2764	101
+59	Denis Walkenhorst	FWD	VEY	21	3	519	4		59	Anton Hersch	MID	ZUR	34	32	2808	4		59	Ole Toft	FWD	SPA	14	14	1082	7.0		59	Otto Pander	FWD	BTV	34	29	2095	36		59	Jockel Königsmann	DEF	NUR	32	31	2665	100
+60	Ime Paulsen	MID	SPA	24	24	2097	4		60	Hartwin Schwarz	DEF	ZUR	34	33	2963	4		60	Efraín Arenas	DEF	ARM	30	29	2542	7.0		60	Reinhard Walkenhorst	MID	SSC	34	30	1917	35		60	Lothar Höfler	MID	STU	34	32	2766	100
+61	Ronald Haanraats	MID	EYN	30	26	2242	4		61	Alex Ebbe	MID	NUR	34	28	2679	4		61	Johan Weinertitz	DEF	E02	30	17	1570	7.0		61	Conrad Skála	FWD	VSC	33	32	2635	34		61	John Marquering	DEF	EYN	33	32	2752	99
+62	Oliver Bárta	FWD	PRA	30	15	1356	4		62	Meine Carlsen	DEF	SPA	34	32	2809	4		62	Gottfried Pahlke	DEF	SSC	32	31	2758	7.0		62	Adolf Grimm	FWD	E02	34	29	2270	34		62	Kuno Unruh	DEF	NUR	33	32	2779	98
+63	Tadeáš Šimon	MID	PRA	30	24	1994	4		63	Nathaniel Vitale	DEF	HAN	34	32	2942	4		63	Stephan Kiefer	MID	E02	32	30	2577	7.0		63	Kunibert Aldenberg	MID	EIE	31	29	2581	33		63	Gero Wehunt	DEF	VEY	34	32	2927	98
+64	Gisbert Jahns	MID	NUR	33	29	2722	4		64	Sven Reier	MID	HAN	34	28	2440	4		64	Simón Arismendi	FWD	LEI	32	29	1893	7.0		64	Made Djelantik	FWD	LEI	31	31	2190	33		64	Dick Heymans	DEF	EYN	33	28	2473	97
+65	Geert Winklers	MID	E02	33	16	1688	4		65	Adolf Grimm	FWD	E02	34	29	2270	4		65	Johann Wildgrube	FWD	VEY	33	32	2830	7.0		65	Wenzeslaus Pfeiffer	MID	ZUR	34	32	2904	33		65	Lubor Hlaváček	MID	PRA	33	30	2763	97
+66	Drahoslav Pešek	MID	PRA	33	13	1395	4		66	Juvenal Vera	FWD	LEI	34	32	2750	4		66	Christoph Kasprzak	DEF	DSC	33	32	2918	7.0		66	Oliver Bárta	FWD	PRA	30	15	1356	32		66	Thomas Waldhaus	DEF	LEI	34	27	2108	97
+67	Cosimo Colombo	FWD	LEI	33	9	1479	4		67	Humbert Baumann	MID	STU	34	32	2767	4		67	Thor Andresen	FWD	SPA	34	33	3004	7.0		67	Ewoud Roerdink	MID	LEI	33	27	2481	32		67	Humbert Baumann	MID	STU	34	32	2767	97
+68	Maria Adenauer	MID	VPR	33	31	2862	4		68	Ronald Haanraats	MID	EYN	30	26	2242	3		68	Tomáš Svoboda	MID	ARM	34	32	2846	7.0		68	Cosimo Colombo	FWD	LEI	33	9	1479	32		68	Stijn Boelens	MID	ARM	31	30	2690	95
+69	Meine Carlsen	DEF	SPA	34	32	2809	4		69	Abe Bosman	MID	ARM	30	3	1114	3		69	Dietmar Ebner	DEF	VEY	34	32	2745	7.0		69	Oscar Carstensen	FWD	SPA	32	30	2651	31		69	Joop Lauwens	MID	BTV	32	32	2869	94
+70	Helmar Sauber	MID	VEY	34	32	2919	4		70	Tadeáš Šimon	MID	PRA	30	24	1994	3		70	Jupp Neumann	DEF	VEY	34	32	2952	7.0		70	Christof Becke	MID	NUR	33	33	2833	31		70	Ephraim Snyder	DEF	HAN	34	28	2738	94
+71	Bart Carl	FWD	SSC	34	9	1343	4		71	Joost Yonker	FWD	EYN	31	30	2620	3		71	Joord Koeman	MID	SSC	34	33	2880	7.0		71	Meine Carlsen	DEF	SPA	34	32	2809	31		71	Jindra Chalupník	DEF	PRA	34	28	2473	94
+72	Marwin Kadlec	DEF	VSC	34	19	1650	4		72	Lorens Christensen	MID	SPA	31	15	1602	3		72	Emmett Harrison	DEF	HAN	34	31	2890	7.0		72	Florian Gruber	DEF	ARM	34	33	3009	31		72	Heiner Appelhof	MID	SSC	34	32	2767	93
+73	Ctirad Ševčík	DEF	PRA	34	31	2898	4		73	Simón Arismendi	FWD	LEI	32	29	1893	3		73	Ephraim Snyder	DEF	HAN	34	28	2738	7.0		73	Gottfried Hüber	MID	BAI	34	29	1990	30		73	Christof Becke	MID	NUR	33	33	2833	92
+74	Kerneels Jansink	FWD	EYN	31	27	2373	3		74	Christof Becke	MID	NUR	33	33	2833	3		74	Radim Mueller	GK	VSC	34	34	3060	7.0		74	Severin Weyermann	FWD	ARM	32	2	1110	29		74	Anton Hersch	MID	ZUR	34	32	2808	92
+75	Joost Yonker	FWD	EYN	31	30	2620	3		75	Kay Wilms	MID	E02	33	28	2551	3		75	Wieland Hummel	FWD	VSC	34	32	2819	7.0		75	Rolf Gärtner	MID	VSC	33	31	2752	29		75	Dirk Spannagel	MID	BAI	34	32	2867	92
+76	Gernot Falkenrath	MID	VSC	31	30	2549	3		76	Rolf Gärtner	MID	VSC	33	31	2752	3		76	Oto Vacek	FWD	VSC	34	32	2948	7.0		76	Erik Krämer	MID	VPR	34	29	2003	28		76	Joord Koeman	MID	SSC	34	33	2880	92
+77	Eckbert Guttenberg	MID	EIE	31	29	2400	3		77	Conrad Skála	FWD	VSC	33	32	2635	3		77	Lex Goebel	DEF	EIE	34	30	2848	7.0		77	Joost Yonker	FWD	EYN	31	30	2620	27		77	Bernd Müller	MID	STU	33	30	2809	91
+78	Alfred Beckert	MID	NUR	32	22	1693	3		78	Dominik Spellmeyer	MID	DSC	33	28	2048	3		78	Diego Quintana	DEF	EIE	34	30	2576	7.0		78	Steffen Diefenbach	MID	NUR	32	28	2239	27		78	Florian Černík	DEF	VSC	34	28	2398	90
+79	Frederick Peters	MID	HAN	32	5	1207	3		79	Jupp Hofmeister	MID	NUR	34	33	3009	3		79	Ctirad Ševčík	DEF	PRA	34	31	2898	7.0		79	Wilfried Sorge	MID	E02	33	31	2347	27		79	Clayton Caldwell	DEF	ARM	34	33	2343	87
+80	Benjamin Jöllenbeck	MID	SSC	32	2	885	3		80	Ulf Gotti	MID	VEY	34	13	1665	3		80	Thomas Waldhaus	DEF	LEI	34	27	2108	7.0		80	Alex Ebbe	MID	NUR	34	28	2679	27		80	Edvard Janíček	DEF	PRA	34	29	2502	87
+81	Dirk Spannagel	MID	BAI	34	32	2867	3		81	Gijsbert Troost	FWD	HAN	34	2	942	3		81	Rainer Habicht	MID	VPR	34	31	2847	7.0		81	Edvard Janíček	DEF	PRA	34	29	2502	27		81	Rolf Gärtner	MID	VSC	33	31	2752	86
+82	Konstanty Krall	MID	DSC	34	30	2723	3		82	Rainer Habicht	MID	VPR	34	31	2847	3		82	Frans Cuijpers	FWD	E02	30	28	2514	6.9		82	Kasimir Krantz	MID	EIE	28	26	2251	26		82	Meine Meissner	DEF	EIE	34	25	2004	86
+83	Liam Slovák	FWD	VPR	15	2	398	2		83	Erik Bothe	MID	BTV	14	1	374	2		83	Gottlieb Aue	DEF	EIE	30	28	2489	6.9		83	Filip Kartensen	FWD	SPA	32	18	1950	26		83	Conrad Von Gimmelshausen	MID	VPR	34	31	2902	86
+84	Marzell Becke	MID	BAI	18	5	631	2		84	Guntram Löwe	FWD	VSC	17	6	637	2		84	Stav Wegener	DEF	STU	30	28	2474	6.9		84	Gisbert Jahns	MID	NUR	33	29	2722	26		84	Arnošt Walther	FWD	DSC	33	32	2722	85
+85	Marius Plechter	FWD	ZUR	18	3	478	2		85	Miloš Doležal	MID	PRA	21	4	664	2		85	Kunibert Aldenberg	MID	EIE	31	29	2581	6.9		85	Ánselmo Fernandez	MID	LEI	33	28	2664	25		85	Cayetano Montoya	DEF	LEI	34	17	1808	84
+86	Wit Szweda	FWD	DSC	23	2	654	2		86	Milan Paul	FWD	BAI	26	3	581	2		86	Eckbert Guttenberg	MID	EIE	31	29	2400	6.9		86	Jupp Hofmeister	MID	NUR	34	33	3009	25		86	Pascal Post	MID	EIE	32	29	2585	83
+87	Bernardo Figueira	FWD	LEI	27	1	791	2		87	Kasimir Krantz	MID	EIE	28	26	2251	2		87	Gottlob Nurmburg	FWD	EIE	31	29	2436	6.9		87	Telmo Candeias	MID	ARM	34	33	2532	25		87	Gernot Falkenrath	MID	VSC	31	30	2549	82
+88	Hans-Joachim Enns	MID	STU	29	28	2430	2		88	Kerneels Jansink	FWD	EYN	31	27	2373	2		88	Severin Weyermann	FWD	ARM	32	2	1110	6.9		88	Zikmund Pavlík	FWD	PRA	30	27	1966	24		88	Wilfried Sorge	MID	E02	33	31	2347	82
+89	Abe Bosman	MID	ARM	30	3	1114	2		89	Ueli Garb	FWD	SSC	31	31	2661	2		89	Gotthilf Brinkerhoff	FWD	STU	32	31	2805	6.9		89	Joord Koeman	MID	SSC	34	33	2880	24		89	Senne Teunissen	DEF	ZUR	34	29	2146	82
+90	Johan Weinertitz	DEF	E02	30	17	1570	2		90	Eckbert Guttenberg	MID	EIE	31	29	2400	2		90	Jakub Dvořák	MID	ARM	33	32	1831	6.9		90	Reinhold Grünewald	MID	VSC	34	31	2798	24		90	Markus Abraham	MID	BAI	31	29	2652	79
+91	Zikmund Pavlík	FWD	PRA	30	27	1966	2		91	Made Djelantik	FWD	LEI	31	31	2190	2		91	Kay Wilms	MID	E02	33	28	2551	6.9		91	Markus Abraham	MID	BAI	31	29	2652	23		91	Reinhold Weimann	MID	ZUR	33	32	2731	79
+92	Lorens Christensen	MID	SPA	31	15	1602	2		92	Leo Erkens	FWD	EYN	32	31	2154	2		92	Ánselmo Fernandez	MID	LEI	33	28	2664	6.9		92	Tomáš Svoboda	MID	ARM	34	32	2846	23		92	Otto Kühn	DEF	BTV	34	30	2690	79
+93	Markus Abraham	MID	BAI	31	29	2652	2		93	Filip Kartensen	FWD	SPA	32	18	1950	2		93	Erni Bachmann	DEF	STU	33	31	2869	6.9		93	Kerneels Jansink	FWD	EYN	31	27	2373	22		93	Marco Schulthiess	MID	BTV	34	32	2779	79
+94	Kunibert Aldenberg	MID	EIE	31	29	2581	2		94	Rodion Prokhorov	MID	ARM	32	8	1234	2		94	Hartmann Kiefer	DEF	ZUR	34	32	2916	6.9		94	Lorens Christensen	MID	SPA	31	15	1602	22		94	Filip Jundt	DEF	DSC	34	28	2596	79
+95	Riny Maas	MID	EYN	32	28	2552	2		95	Gotthilf Brinkerhoff	FWD	STU	32	31	2805	2		95	Hartwin Schwarz	DEF	ZUR	34	33	2963	6.9		95	Joop Lauwens	MID	BTV	32	32	2869	22		95	Hartwig Holland	DEF	SSC	33	29	2318	78
+96	Oscar Carstensen	FWD	SPA	32	30	2651	2		96	Gijs Dreesens	MID	SPA	33	32	2628	2		96	Olav Jensen	GK	SPA	34	34	3060	6.9		96	Pascal Mendel	DEF	ZUR	34	32	2780	22		96	Friedemann Nuremburg	DEF	ZUR	31	27	2457	76
+97	Rodion Prokhorov	MID	ARM	32	8	1234	2		97	Dan Bernhard	DEF	BTV	33	31	2824	2		97	Leif Abel	DEF	SPA	34	32	2895	6.9		97	Veit Laurenz	MID	SSC	34	19	2049	22		97	Gerd Hoover	DEF	SSC	31	26	2406	75
+98	Stephan Kiefer	MID	E02	32	30	2577	2		98	Ove Beck	MID	BTV	33	29	2711	2		98	Manfred Beckenbauer	DEF	BAI	34	32	2942	6.9		98	Izaäk Coenen	FWD	EYN	33	13	1635	21		98	Akiva Schumacher	DEF	STU	34	29	2365	74
+99	Pascal Post	MID	EIE	32	29	2585	2		99	Gerhardt Tangemann	MID	EIE	33	12	1295	2		99	Clayton Caldwell	DEF	ARM	34	33	2343	6.9		99	Geert Winklers	MID	E02	33	16	1688	21		99	Johan Weinertitz	DEF	E02	30	17	1570	73
+100	Christof Becke	MID	NUR	33	33	2833	2		100	Lubor Hlaváček	MID	PRA	33	30	2763	2		100	Telmo Candeias	MID	ARM	34	33	2532	6.9		100	Ivo Schumacher	FWD	BTV	34	12	1665	21		100	Wenzeslaus Pfeiffer	MID	ZUR	34	32	2904	73
+101	Radim Unruh	MID	VSC	33	8	1203	2		101	Ewoud Roerdink	MID	LEI	33	27	2481	2		101	Levin Rosenburg	GK	BTV	34	34	3060	6.9		101	Gijsbert Troost	FWD	HAN	34	2	942	21		101	Kiyoshi Murandin	MID	HAN	34	28	2493	73
+102	Ewoud Roerdink	MID	LEI	33	27	2481	2		102	Pascal Mendel	DEF	ZUR	34	32	2780	2		102	Steffen Schütze	DEF	BTV	34	32	2899	6.9		102	Ignác Jelen	DEF	PRA	34	29	2758	21		102	Cor Brutz	DEF	BTV	31	27	2465	72
+103	Alex Ebbe	MID	NUR	34	28	2679	2		103	Wenzeslaus Pfeiffer	MID	ZUR	34	32	2904	2		103	Otto Pander	FWD	BTV	34	29	2095	6.9		103	Stav Wegener	DEF	STU	30	28	2474	20		103	Helmar Sauber	MID	VEY	34	32	2919	72
+104	Hauke Olesen	MID	SPA	34	31	2361	2		104	Hauke Olesen	MID	SPA	34	31	2361	2		104	Johann Talon	GK	SSC	34	34	3060	6.9		104	Stephan Kiefer	MID	E02	32	30	2577	20		104	Sven Reier	MID	HAN	34	28	2440	72
+105	Uwe Unkle	DEF	BAI	34	30	2844	2		105	Mattieu Donnadieu	DEF	ARM	34	33	3000	2		105	Sascha Van Middlesworth	DEF	E02	34	29	2358	6.9		105	Alfons Haas	MID	VEY	33	27	1834	20		105	Eckhart Schnyder	DEF	DSC	34	28	2459	72
+106	Gero Wehunt	DEF	VEY	34	32	2927	2		106	Adi Hahn	MID	VEY	34	28	1937	2		106	Matthäus Polák	DEF	VSC	34	28	2650	6.9		106	Ulf Gotti	MID	VEY	34	13	1665	20		106	Alfons Haan	DEF	EYN	31	26	2312	71
+107	Ulf Gotti	MID	VEY	34	13	1665	2		107	Joord Koeman	MID	SSC	34	33	2880	2		107	Gabriel Tesařík	GK	PRA	34	34	3060	6.9		107	Chris Weimann	DEF	E02	34	32	2954	20		107	Knut Schrum	DEF	EYN	32	22	2129	70
+108	Narra Catacutan	DEF	HAN	34	32	2910	2		108	Kiyoshi Murandin	MID	HAN	34	28	2493	2		108	Cayetano Montoya	DEF	LEI	34	17	1808	6.9		108	John Marquering	DEF	EYN	33	32	2752	19		108	Thor Andresen	FWD	SPA	34	33	3004	70
+109	Lisandro Rivas	MID	HAN	34	18	1606	2		109	Leon Bierhals	MID	HAN	34	28	1893	2		109	Otto Slusser	DEF	VPR	34	31	2903	6.9		109	Ove Beck	MID	BTV	33	29	2711	19		109	Ánselmo Fernandez	MID	LEI	33	28	2664	68
+110	Reinhold Grünewald	MID	VSC	34	31	2798	2		110	Chris Weimann	DEF	E02	34	32	2954	2		110	Humbert Baumann	MID	STU	34	32	2767	6.9		110	Lubor Hlaváček	MID	PRA	33	30	2763	19		110	Silvan Rosenfeld	MID	BAI	32	28	2359	67
+111	Tadeáš Fischer	DEF	VPR	34	29	2764	2		111	Uwe Daube	MID	VSC	34	28	2225	2		111	Salvatore Romano	MID	LEI	23	20	1356	6.8		111	Dieter Schwinghammer	MID	VEY	34	32	2881	19		111	Maria Adenauer	MID	VPR	33	31	2862	65
+112	Erik Krämer	MID	VPR	34	29	2003	2		112	Edvard Janíček	DEF	PRA	34	29	2502	2		112	Hans-Joachim Enns	MID	STU	29	28	2430	6.8		112	Adi Hahn	MID	VEY	34	28	1937	19		112	Hartwin Schwarz	DEF	ZUR	34	33	2963	65
+113	Kai Vonnegut	DEF	STU	34	21	1857	2		113	Tadeáš Fischer	DEF	VPR	34	29	2764	2		113	Ronald Haanraats	MID	EYN	30	26	2242	6.8		113	Nathaniel Vitale	DEF	HAN	34	32	2942	19		113	Ime Paulsen	MID	SPA	24	24	2097	62
+114	Humbert Baumann	MID	STU	34	32	2767	2		114	Heinrich Krausser	DEF	VPR	34	22	1771	2		114	Oliver Bárta	FWD	PRA	30	15	1356	6.8		114	Ole Toft	FWD	SPA	14	14	1082	18		114	Otokar Kunz	DEF	DSC	31	26	2382	62
+115	Akiva Schumacher	DEF	STU	34	29	2365	2		115	Barnabas Henning	FWD	VPR	34	32	2869	2		115	Tadeáš Šimon	MID	PRA	30	24	1994	6.8		115	Pirmin Falk	DEF	VEY	33	31	2706	18		115	Telmo Candeias	MID	ARM	34	33	2532	62
+116	Eckhart Schnyder	DEF	DSC	34	28	2459	2		116	Zbyšek Löwe	MID	DSC	10	3	369	1		116	Friedemann Nuremburg	DEF	ZUR	31	27	2457	6.8		116	Leon Bierhals	MID	HAN	34	28	1893	18		116	Timotej Sedlák	DEF	PRA	34	19	1567	62
+117	Jonasz Rybář	MID	DSC	34	17	1570	2		117	Eckbert Wendel	FWD	NUR	11	4	384	1		117	Made Djelantik	FWD	LEI	31	31	2190	6.8		117	Tadeáš Fischer	DEF	VPR	34	29	2764	18		117	Hauke Olesen	MID	SPA	34	31	2361	61
+118	Zbyšek Löwe	MID	DSC	10	3	369	1		118	Deror Friedrich	MID	STU	14	4	474	1		118	Jockel Königsmann	DEF	NUR	32	31	2665	6.8		118	Eckhart Schnyder	DEF	DSC	34	28	2459	17		118	Lodewijk Swango	DEF	SSC	34	22	1911	60
+119	Eckbert Wendel	FWD	NUR	11	4	384	1		119	Eskil Petersen	MID	BTV	17	11	665	1		119	Raffael Beitel	FWD	NUR	32	32	2813	6.8		119	Gerd Hoover	DEF	SSC	31	26	2406	16		119	Reinhold Grünewald	MID	VSC	34	31	2798	60
+120	Mirek Wirner	MID	VPR	14	5	521	1		120	Marzell Becke	MID	BAI	18	5	631	1		120	Pascal Post	MID	EIE	32	29	2585	6.8		120	Leo Erkens	FWD	EYN	32	31	2154	16		120	Jakub Dvořák	MID	ARM	33	32	1831	59
+121	Eskil Petersen	MID	BTV	17	11	665	1		121	Till Höffler	MID	STU	19	11	856	1		121	Christof Becke	MID	NUR	33	33	2833	6.8		121	Anton Hersch	MID	ZUR	34	32	2808	16		121	Adalbert Bleier	DEF	ZUR	34	14	1787	58
+122	Guntram Löwe	FWD	VSC	17	6	637	1		122	Sebastian Überseher	FWD	SSC	22	18	1654	1		122	Norbert Diefenbach	FWD	SSC	33	30	2088	6.8		122	Jonatan Peters	MID	BAI	34	15	1620	16		122	Feliks Slezák	FWD	DSC	34	32	2954	58
+123	Otmar Jundt	MID	EIE	17	5	656	1		123	Salvatore Romano	MID	LEI	23	20	1356	1		123	Hartwig Holland	DEF	SSC	33	29	2318	6.8		123	Bart Carl	FWD	SSC	34	9	1343	16		123	Kasimir Krantz	MID	EIE	28	26	2251	57
+124	Till Höffler	MID	STU	19	11	856	1		124	Theun Seelen	MID	EYN	24	5	806	1		124	Rolf Gärtner	MID	VSC	33	31	2752	6.8		124	Jonasz Rybář	MID	DSC	34	17	1570	16		124	Uwe Daube	MID	VSC	34	28	2225	57
+125	Sebastian Überseher	FWD	SSC	22	18	1654	1		125	Goonbert House	DEF	VEY	24	9	904	1		125	Conrad Skála	FWD	VSC	33	32	2635	6.8		125	Guntram Löwe	FWD	VSC	17	6	637	15		125	Humbert Herzog	DEF	VPR	34	24	1964	56
+126	Salvatore Romano	MID	LEI	23	20	1356	1		126	Stig Van Wieren	DEF	SPA	25	9	840	1		126	Till Berge	MID	EIE	33	30	2509	6.8		126	Salvatore Romano	MID	LEI	23	20	1356	15		126	Šimon Wirt	DEF	DSC	34	22	1855	56
+127	Milan Paul	FWD	BAI	26	3	581	1		127	Magnus Beltz	MID	VEY	26	4	1004	1		127	Lubor Hlaváček	MID	PRA	33	30	2763	6.8		127	Dominik Spellmeyer	MID	DSC	33	28	2048	15		127	Kobus Van Rompaey	MID	EYN	32	27	1889	55
+128	Magnus Beltz	MID	VEY	26	4	1004	1		128	Johan Weinertitz	DEF	E02	30	17	1570	1		128	Maria Adenauer	MID	VPR	33	31	2862	6.8		128	Frederick Peters	MID	HAN	32	5	1207	14		128	Jupp Hofmeister	MID	NUR	34	33	3009	55
+129	Frej Alserda	MID	SPA	27	8	1000	1		129	Gottlieb Aue	DEF	EIE	30	28	2489	1		129	Senne Teunissen	DEF	ZUR	34	29	2146	6.8		129	Jakub Dvořák	MID	ARM	33	32	1831	14		129	Rainer Habicht	MID	VPR	34	31	2847	55
+130	Mirek Tesařík	FWD	PRA	30	29	2416	1		130	Zikmund Pavlík	FWD	PRA	30	27	1966	1		130	Erwin Braband	DEF	NUR	34	32	2950	6.8		130	Sven Reier	MID	HAN	34	28	2440	14		130	Riny Maas	MID	EYN	32	28	2552	54
+131	Alfons Haan	DEF	EYN	31	26	2312	1		131	Hanne Van Breda	FWD	EIE	30	9	1126	1		131	Hauke Olesen	MID	SPA	34	31	2361	6.8		131	Lex Goebel	DEF	EIE	34	30	2848	14		131	Ewoud Roerdink	MID	LEI	33	27	2481	54
+132	Friedemann Nuremburg	DEF	ZUR	31	27	2457	1		132	Alfons Haan	DEF	EYN	31	26	2312	1		132	Herwig Keil	GK	BAI	34	34	3060	6.8		132	Sebastian Überseher	FWD	SSC	22	18	1654	13		132	Wieland Hummel	FWD	VSC	34	32	2819	53
+133	Steffen Diefenbach	MID	NUR	32	28	2239	1		133	Friedemann Nuremburg	DEF	ZUR	31	27	2457	1		133	Uwe Unkle	DEF	BAI	34	30	2844	6.8		133	Abe Bosman	MID	ARM	30	3	1114	13		133	Konstanty Michael	MID	DSC	34	28	2546	52
+134	Silvan Rosenfeld	MID	BAI	32	28	2359	1		134	Cor Brutz	DEF	BTV	31	27	2465	1		134	Jupp Göbel	FWD	BAI	34	31	2701	6.8		134	Clayton Caldwell	DEF	ARM	34	33	2343	13		134	Ronald Haanraats	MID	EYN	30	26	2242	51
+135	Kryštof Wolf	MID	VPR	32	15	1404	1		135	Gerd Hoover	DEF	SSC	31	26	2406	1		135	Matěj Křížek	DEF	ARM	34	8	1301	6.8		135	Augustin Langer	MID	BAI	34	32	2919	12		135	Jupp Göbel	FWD	BAI	34	31	2701	51
+136	Noga Bumgardner	MID	STU	32	30	2701	1		136	Kunibert Aldenberg	MID	EIE	31	29	2581	1		136	Ivo Schumacher	FWD	BTV	34	12	1665	6.8		136	Jaron Horn	DEF	STU	34	30	2845	12		136	Hans-Joachim Enns	MID	STU	29	28	2430	50
+137	Dick Heymans	DEF	EYN	33	28	2473	1		137	Otokar Kunz	DEF	DSC	31	26	2382	1		137	Gero Wehunt	DEF	VEY	34	32	2927	6.8		137	Marius Plechter	FWD	ZUR	18	3	478	11		137	Frans Cuijpers	FWD	E02	30	28	2514	50
+138	Gijs Dreesens	MID	SPA	33	32	2628	1		138	Knut Schrum	DEF	EYN	32	22	2129	1		138	Uwe Böhmer	DEF	SSC	34	28	2764	6.8		138	Gottlieb Aue	DEF	EIE	30	28	2489	11		138	Oto Vacek	FWD	VSC	34	32	2948	50
+139	Ane Ludvigsen	DEF	SPA	33	31	2708	1		139	Steffen Diefenbach	MID	NUR	32	28	2239	1		139	Gijsbert Troost	FWD	HAN	34	2	942	6.8		139	Hanne Van Breda	FWD	EIE	30	9	1126	11		139	Eric Hass	MID	VPR	34	28	2547	50
+140	Ove Beck	MID	BTV	33	29	2711	1		140	Joop Lauwens	MID	BTV	32	32	2869	1		140	Marwin Kadlec	DEF	VSC	34	19	1650	6.8		140	Radim Unruh	MID	VSC	33	8	1203	11		140	Mirek Tesařík	FWD	PRA	30	29	2416	49
+141	Pirmin Falk	DEF	VEY	33	31	2706	1		141	Dick Heymans	DEF	EYN	33	28	2473	1		141	Timotej Sedlák	DEF	PRA	34	19	1567	6.8		141	Guntram Jung	MID	STU	15	3	538	10		141	Kay Wilms	MID	E02	33	28	2551	49
+142	Alfons Haas	MID	VEY	33	27	1834	1		142	Izaäk Coenen	FWD	EYN	33	13	1635	1		142	Jindra Chalupník	DEF	PRA	34	28	2473	6.8		142	Kobus Van Rompaey	MID	EYN	32	27	1889	10		142	Kai Vonnegut	DEF	STU	34	21	1857	49
+143	Rafaël Altena	DEF	E02	33	30	2675	1		143	Gisbert Jahns	MID	NUR	33	29	2722	1		143	Tadeáš Fischer	DEF	VPR	34	29	2764	6.8		143	Alfred Beckert	MID	NUR	32	22	1693	10		143	Raphael Jung	FWD	ZUR	32	31	2556	48
+144	Rolf Gärtner	MID	VSC	33	31	2752	1		144	Jakub Dvořák	MID	ARM	33	32	1831	1		144	Kord Gross	DEF	VPR	34	30	2838	6.8		144	Kryštof Wolf	MID	VPR	32	15	1404	10		144	Pascal Mendel	DEF	ZUR	34	32	2780	48
+145	Niklaus Yancy	DEF	EIE	33	29	2691	1		145	Norbert Diefenbach	FWD	SSC	33	30	2088	1		145	Conrad Von Gimmelshausen	MID	VPR	34	31	2902	6.8		145	Drahoslav Pešek	MID	PRA	33	13	1395	10		145	Tadeáš Šimon	MID	PRA	30	24	1994	47
+146	Gerhardt Tangemann	MID	EIE	33	12	1295	1		146	Hartwig Holland	DEF	SSC	33	29	2318	1		146	Barnabas Henning	FWD	VPR	34	32	2869	6.8		146	Bernd Müller	MID	STU	33	30	2809	10		146	Made Djelantik	FWD	LEI	31	31	2190	47
+147	Erni Bachmann	DEF	STU	33	31	2869	1		147	Radim Unruh	MID	VSC	33	8	1203	1		147	Kai Vonnegut	DEF	STU	34	21	1857	6.8		147	Leif Abel	DEF	SPA	34	32	2895	10		147	Gisbert Jahns	MID	NUR	33	29	2722	47
+148	Christoph Kasprzak	DEF	DSC	33	32	2918	1		148	Cosimo Colombo	FWD	LEI	33	9	1479	1		148	Jaron Horn	DEF	STU	34	30	2845	6.8		148	Sascha Van Middlesworth	DEF	E02	34	29	2358	10		148	Matěj Křížek	DEF	ARM	34	8	1301	46
+149	Dominik Spellmeyer	MID	DSC	33	28	2048	1		149	Bernd Müller	MID	STU	33	30	2809	1		149	Evgeny Makarov	DEF	HAN	13	13	760	6.7		149	Uwe Daube	MID	VSC	34	28	2225	10		149	Desmond Benally	MID	LEI	34	29	2648	46
+150	Faas Wouters	MID	EYN	34	16	1771	1		150	Faas Wouters	MID	EYN	34	16	1771	1		150	Marzell Becke	MID	BAI	18	5	631	6.7		150	Timotej Sedlák	DEF	PRA	34	19	1567	10		150	Jonatan Feld	FWD	DSC	33	32	2715	45
+151	Senne Teunissen	DEF	ZUR	34	29	2146	1		151	Pascal Halle	DEF	BAI	34	28	2702	1		151	Jaro Reis	DEF	VSC	30	27	2413	6.7		151	Liam Slovák	FWD	VPR	15	2	398	9		151	Hubert Hašek	FWD	PRA	34	31	2904	45
+152	Erwin Braband	DEF	NUR	34	32	2950	1		152	Jonatan Peters	MID	BAI	34	15	1620	1		152	Mirek Tesařík	FWD	PRA	30	29	2416	6.7		152	Wit Szweda	FWD	DSC	23	2	654	9		152	Barnabas Henning	FWD	VPR	34	32	2869	45
+153	Jupp Hofmeister	MID	NUR	34	33	3009	1		153	Valentin Kästner	DEF	BAI	34	29	2215	1		153	Hanne Van Breda	FWD	EIE	30	9	1126	6.7		153	Magnus Beltz	MID	VEY	26	4	1004	9		153	Ueli Garb	FWD	SSC	31	31	2661	44
+154	Palle Alma	DEF	SPA	34	31	2898	1		154	Gottfried Hüber	MID	BAI	34	29	1990	1		154	Mario Ahner	DEF	EYN	31	29	2605	6.7		154	Otokar Kunz	DEF	DSC	31	26	2382	9		154	Valentin Kästner	DEF	BAI	34	29	2215	44
+155	Clayton Caldwell	DEF	ARM	34	33	2343	1		155	Clayton Caldwell	DEF	ARM	34	33	2343	1		155	Lorens Christensen	MID	SPA	31	15	1602	6.7		155	Knut Schrum	DEF	EYN	32	22	2129	9		155	Leon Bierhals	MID	HAN	34	28	1893	44
+156	Mattieu Donnadieu	DEF	ARM	34	33	3000	1		156	Otto Kühn	DEF	BTV	34	30	2690	1		156	Gerd Hoover	DEF	SSC	31	26	2406	6.7		156	Silvan Rosenfeld	MID	BAI	32	28	2359	9		156	Marwin Kadlec	DEF	VSC	34	19	1650	44
+157	Marco Schulthiess	MID	BTV	34	32	2779	1		157	Dieter Schwinghammer	MID	VEY	34	32	2881	1		157	Ueli Garb	FWD	SSC	31	31	2661	6.7		157	Faas Wouters	MID	EYN	34	16	1771	9		157	Erik Krämer	MID	VPR	34	29	2003	44
+158	Adi Hahn	MID	VEY	34	28	1937	1		158	Uwe Böhmer	DEF	SSC	34	28	2764	1		158	Riny Maas	MID	EYN	32	28	2552	6.7		158	Lisandro Rivas	MID	HAN	34	18	1606	9		158	Shō Itoshi	FWD	ARM	34	32	1961	43
+159	Joord Koeman	MID	SSC	34	33	2880	1		159	Veit Laurenz	MID	SSC	34	19	2049	1		159	Frederick Peters	MID	HAN	32	5	1207	6.7		159	Wiebe Simons	MID	E02	34	8	1074	9		159	Reinhard Walkenhorst	MID	SSC	34	30	1917	43
+160	Veit Laurenz	MID	SSC	34	19	2049	1		160	Narra Catacutan	DEF	HAN	34	32	2910	1		160	Benjamin Jöllenbeck	MID	SSC	32	2	885	6.7		160	Eric Hass	MID	VPR	34	28	2547	9		160	Vilmos Szilágyi	FWD	HAN	34	32	2118	43
+161	Wiebe Simons	MID	E02	34	8	1074	1		161	Ephraim Snyder	DEF	HAN	34	28	2738	1		161	Dick Heymans	DEF	EYN	33	28	2473	6.7		161	Conrad Von Gimmelshausen	MID	VPR	34	31	2902	9		161	Ove Beck	MID	BTV	33	29	2711	41
+162	Adolf Grimm	FWD	E02	34	29	2270	1		162	Lisandro Rivas	MID	HAN	34	18	1606	1		162	Gisbert Jahns	MID	NUR	33	29	2722	6.7		162	Eckbert Wendel	FWD	NUR	11	4	384	8		162	Conrad Skála	FWD	VSC	33	32	2635	41
+163	Jindra Chalupník	DEF	PRA	34	28	2473	1		163	Sascha Van Middlesworth	DEF	E02	34	29	2358	1		163	Alfons Haas	MID	VEY	33	27	1834	6.7		163	Milan Paul	FWD	BAI	26	3	581	8		163	Lisandro Rivas	MID	HAN	34	18	1606	41
+164	Thomas Waldhaus	DEF	LEI	34	27	2108	1		164	Florian Černík	DEF	VSC	34	28	2398	1		164	Drahoslav Pešek	MID	PRA	33	13	1395	6.7		164	Bernardo Figueira	FWD	LEI	27	1	791	8		164	Juvenal Vera	FWD	LEI	34	32	2750	41
+165	Cayetano Montoya	DEF	LEI	34	17	1808	1		165	Lex Goebel	DEF	EIE	34	30	2848	1		165	Ewoud Roerdink	MID	LEI	33	27	2481	6.7		165	Cor Brutz	DEF	BTV	31	27	2465	8		165	Raffael Beitel	FWD	NUR	32	32	2813	39
+166	Wade Boone	DEF	LEI	34	28	2738	1		166	Meine Meissner	DEF	EIE	34	25	2004	1		166	Cosimo Colombo	FWD	LEI	33	9	1479	6.7		166	Benjamin Jöllenbeck	MID	SSC	32	2	885	8		166	Lorens Christensen	MID	SPA	31	15	1602	37
+167	Juvenal Vera	FWD	LEI	34	32	2750	1		167	Diego Quintana	DEF	EIE	34	30	2576	1		167	Adalbert Bleier	DEF	ZUR	34	14	1787	6.7		167	Dick Heymans	DEF	EYN	33	28	2473	8		167	Fabian Knef	FWD	VEY	34	33	2771	37
+									168	Timotej Sedlák	DEF	PRA	34	19	1567	1		168	Anton Hersch	MID	ZUR	34	32	2808	6.7		168	Hartmann Kiefer	DEF	ZUR	34	32	2916	8		168	Heinrich Krausser	DEF	VPR	34	22	1771	37
+									169	Thomas Waldhaus	DEF	LEI	34	27	2108	1		169	Wenzeslaus Pfeiffer	MID	ZUR	34	32	2904	6.7		169	Pascal Halle	DEF	BAI	34	28	2702	8		169	Konstanty Krall	MID	DSC	34	30	2723	37
+									170	Wade Boone	DEF	LEI	34	28	2738	1		170	Emmerich Sauber	FWD	NUR	34	32	2918	6.7		170	Ephraim Snyder	DEF	HAN	34	28	2738	8		170	Simón Arismendi	FWD	LEI	32	29	1893	36
+									171	Desmond Benally	MID	LEI	34	29	2648	1		171	Augustin Langer	MID	BAI	34	32	2919	6.7		171	Konstanty Michael	MID	DSC	34	28	2546	8		171	Till Berge	MID	EIE	33	30	2509	36
+									172	Filippo Castiglione	DEF	LEI	34	31	2820	1		172	Gottfried Hüber	MID	BAI	34	29	1990	6.7		172	Theun Seelen	MID	EYN	24	5	806	7		172	Steffen Diefenbach	MID	NUR	32	28	2239	35
+									173	Kai Vonnegut	DEF	STU	34	21	1857	1		173	Lodewijk Swango	DEF	SSC	34	22	1911	6.7		173	Rodion Prokhorov	MID	ARM	32	8	1234	7		173	Adolf Grimm	FWD	E02	34	29	2270	35
+									174	Jaron Horn	DEF	STU	34	30	2845	1		174	Sven Reier	MID	HAN	34	28	2440	6.7		174	Uwe Böhmer	DEF	SSC	34	28	2764	7		174	Noga Bumgardner	MID	STU	32	30	2701	34
+									175	Konstanty Michael	MID	DSC	34	28	2546	1		175	Lisandro Rivas	MID	HAN	34	18	1606	6.7		175	Desmond Benally	MID	LEI	34	29	2648	7		175	Linus Krauss	DEF	BAI	34	17	1537	34
+																		176	Florian Černík	DEF	VSC	34	28	2398	6.7		176	Deror Friedrich	MID	STU	14	4	474	6		176	Johann Wildgrube	FWD	VEY	33	32	2830	33
+																		177	Reinhold Grünewald	MID	VSC	34	31	2798	6.7		177	Otmar Jundt	MID	EIE	17	5	656	6		177	Dominik Spellmeyer	MID	DSC	33	28	2048	32
+																		178	Meine Meissner	DEF	EIE	34	25	2004	6.7		178	Miloš Doležal	MID	PRA	21	4	664	6		178	Adi Hahn	MID	VEY	34	28	1937	31
+																		179	Edvard Janíček	DEF	PRA	34	29	2502	6.7		179	Uwe Unkle	DEF	BAI	34	30	2844	6		179	Sieuwerd Beumers	FWD	BTV	28	27	2360	30
+																		180	Ignác Jelen	DEF	PRA	34	29	2758	6.7		180	Mattieu Donnadieu	DEF	ARM	34	33	3000	6		180	Alex Ebbe	MID	NUR	34	28	2679	30
+																		181	Juvenal Vera	FWD	LEI	34	32	2750	6.7		181	Kiyoshi Murandin	MID	HAN	34	28	2493	6		181	Salvatore Romano	MID	LEI	23	20	1356	29
+																		182	Humbert Herzog	DEF	VPR	34	24	1964	6.7		182	Florian Černík	DEF	VSC	34	28	2398	6		182	Alfred Beckert	MID	NUR	32	22	1693	29
+																		183	Eric Hass	MID	VPR	34	28	2547	6.7		183	Ctirad Ševčík	DEF	PRA	34	31	2898	6		183	Gotthilf Brinkerhoff	FWD	STU	32	31	2805	29
+																		184	Akiva Schumacher	DEF	STU	34	29	2365	6.7		184	Šimon Wirt	DEF	DSC	34	22	1855	6		184	Zikmund Pavlík	FWD	PRA	30	27	1966	27
+																		185	Eckhart Schnyder	DEF	DSC	34	28	2459	6.7		185	Mirek Wirner	MID	VPR	14	5	521	5		185	Geert Winklers	MID	E02	33	16	1688	27
+																		186	Mirek Wirner	MID	VPR	14	5	521	6.6		186	Marzell Becke	MID	BAI	18	5	631	5		186	Wiebe Simons	MID	E02	34	8	1074	27
+																		187	Guntram Löwe	FWD	VSC	17	6	637	6.6		187	Till Höffler	MID	STU	19	11	856	5		187	Alf Alberink	DEF	BTV	26	16	1362	26
+																		188	Otmar Jundt	MID	EIE	17	5	656	6.6		188	Denis Walkenhorst	FWD	VEY	21	3	519	5		188	Faas Wouters	MID	EYN	34	16	1771	26
+																		189	Denis Walkenhorst	FWD	VEY	21	3	519	6.6		189	Johan Weinertitz	DEF	E02	30	17	1570	5		189	Ulf Gotti	MID	VEY	34	13	1665	26
+																		190	Miloš Doležal	MID	PRA	21	4	664	6.6		190	Alfons Haan	DEF	EYN	31	26	2312	5		190	Frederick Peters	MID	HAN	32	5	1207	25
+																		191	Wit Szweda	FWD	DSC	23	2	654	6.6		191	Gottfried Pahlke	DEF	SSC	32	31	2758	5		191	Alfons Haas	MID	VEY	33	27	1834	25
+																		192	Goonbert House	DEF	VEY	24	9	904	6.6		192	Gerhardt Tangemann	MID	EIE	33	12	1295	5		192	Oliver Bárta	FWD	PRA	30	15	1356	24
+																		193	Milan Paul	FWD	BAI	26	3	581	6.6		193	Senne Teunissen	DEF	ZUR	34	29	2146	5		193	Oscar Carstensen	FWD	SPA	32	30	2651	23
+																		194	Magnus Beltz	MID	VEY	26	4	1004	6.6		194	Narra Catacutan	DEF	HAN	34	32	2910	5		194	Gottfried Hüber	MID	BAI	34	29	1990	23
+																		195	Bernardo Figueira	FWD	LEI	27	1	791	6.6		195	Diego Quintana	DEF	EIE	34	30	2576	5		195	Veit Laurenz	MID	SSC	34	19	2049	23
+																		196	Abe Bosman	MID	ARM	30	3	1114	6.6		196	Humbert Herzog	DEF	VPR	34	24	1964	5		196	Leo Erkens	FWD	EYN	32	31	2154	22
+																		197	Markus Abraham	MID	BAI	31	29	2652	6.6		197	Kai Vonnegut	DEF	STU	34	21	1857	5		197	Noah Weber	FWD	ZUR	34	33	2940	22
+																		198	Cor Brutz	DEF	BTV	31	27	2465	6.6		198	Zbyšek Löwe	MID	DSC	10	3	369	4		198	Evgeny Makarov	DEF	HAN	13	13	760	20
+																		199	Otokar Kunz	DEF	DSC	31	26	2382	6.6		199	Dan Bernhard	DEF	BTV	33	31	2824	4		199	Gottlob Nurmburg	FWD	EIE	31	29	2436	20
+																		200	Leo Erkens	FWD	EYN	32	31	2154	6.6		200	Niklaus Yancy	DEF	EIE	33	29	2691	4		200	Drahoslav Pešek	MID	PRA	33	13	1395	20
+																		201	Alfred Beckert	MID	NUR	32	22	1693	6.6		201	Erwin Braband	DEF	NUR	34	32	2950	4		201	Ole Toft	FWD	SPA	14	14	1082	19
+																		202	Steffen Diefenbach	MID	NUR	32	28	2239	6.6		202	Levin Rosenburg	GK	BTV	34	34	3060	4		202	Abe Bosman	MID	ARM	30	3	1114	19
+																		203	Filip Kartensen	FWD	SPA	32	18	1950	6.6		203	Emmett Harrison	DEF	HAN	34	31	2890	4		203	Kryštof Wolf	MID	VPR	32	15	1404	19
+																		204	Rodion Prokhorov	MID	ARM	32	8	1234	6.6		204	Meine Meissner	DEF	EIE	34	25	2004	4		204	Benjamin Jöllenbeck	MID	SSC	32	2	885	19
+																		205	Joop Lauwens	MID	BTV	32	32	2869	6.6		205	Jindra Chalupník	DEF	PRA	34	28	2473	4		205	Jonatan Peters	MID	BAI	34	15	1620	19
+																		206	Noga Bumgardner	MID	STU	32	30	2701	6.6		206	Thomas Waldhaus	DEF	LEI	34	27	2108	4		206	Elias Kaumann	DEF	NUR	13	4	460	18
+																		207	Izaäk Coenen	FWD	EYN	33	13	1635	6.6		207	Wade Boone	DEF	LEI	34	28	2738	4		207	Hans Wauters	MID	E02	21	3	644	18
+																		208	Kuno Unruh	DEF	NUR	33	32	2779	6.6		208	Erik Bothe	MID	BTV	14	1	374	3		208	Norbert Diefenbach	FWD	SSC	33	30	2088	18
+																		209	Geert Winklers	MID	E02	33	16	1688	6.6		209	Eskil Petersen	MID	BTV	17	11	665	3		209	Emmerich Sauber	FWD	NUR	34	32	2918	17
+																		210	Radim Unruh	MID	VSC	33	8	1203	6.6		210	Havel Landau	MID	VSC	25	8	858	3		210	Rodion Prokhorov	MID	ARM	32	8	1234	15
+																		211	Bernd Müller	MID	STU	33	30	2809	6.6		211	Mario Ahner	DEF	EYN	31	29	2605	3		211	Radim Unruh	MID	VSC	33	8	1203	15
+																		212	Dominik Spellmeyer	MID	DSC	33	28	2048	6.6		212	Hartwig Holland	DEF	SSC	33	29	2318	3		212	Otmar Jundt	MID	EIE	17	5	656	14
+																		213	Pascal Mendel	DEF	ZUR	34	32	2780	6.6		213	Rafaël Altena	DEF	E02	33	30	2675	3		213	Sebastian Überseher	FWD	SSC	22	18	1654	14
+																		214	Alex Ebbe	MID	NUR	34	28	2679	6.6		214	Erni Bachmann	DEF	STU	33	31	2869	3		214	Severin Weyermann	FWD	ARM	32	2	1110	13
+																		215	Pascal Halle	DEF	BAI	34	28	2702	6.6		215	Adalbert Bleier	DEF	ZUR	34	14	1787	3		215	Jonasz Rybář	MID	DSC	34	17	1570	13
+																		216	Ulf Gotti	MID	VEY	34	13	1665	6.6		216	Herwig Keil	GK	BAI	34	34	3060	3		216	Joost Yonker	FWD	EYN	31	30	2620	12
+																		217	Bart Carl	FWD	SSC	34	9	1343	6.6		217	Manfred Beckenbauer	DEF	BAI	34	32	2942	3		217	Adalbert Süss	MID	ZUR	19	9	770	11
+																		218	Wiebe Simons	MID	E02	34	8	1074	6.6		218	Matěj Křížek	DEF	ARM	34	8	1301	3		218	Kerneels Jansink	FWD	EYN	31	27	2373	11
+																		219	Heinrich Krausser	DEF	VPR	34	22	1771	6.6		219	Lodewijk Swango	DEF	SSC	34	22	1911	3		219	Cosimo Colombo	FWD	LEI	33	9	1479	11
+																		220	Erik Krämer	MID	VPR	34	29	2003	6.6		220	Matthäus Polák	DEF	VSC	34	28	2650	3		220	Stig Van Wieren	DEF	SPA	25	9	840	10
+																		221	Šimon Wirt	DEF	DSC	34	22	1855	6.6		221	Gabriel Tesařík	GK	PRA	34	34	3060	3		221	Havel Landau	MID	VSC	25	8	858	9
+																		222	Filip Jundt	DEF	DSC	34	28	2596	6.6		222	Filippo Castiglione	DEF	LEI	34	31	2820	3		222	Izaäk Coenen	FWD	EYN	33	13	1635	9
+																		223	Konstanty Krall	MID	DSC	34	30	2723	6.6		223	Heinrich Krausser	DEF	VPR	34	22	1771	3		223	Gijsbert Troost	FWD	HAN	34	2	942	9
+																		224	Guntram Jung	MID	STU	15	3	538	6.5		224	Filip Jundt	DEF	DSC	34	28	2596	3		224	Milan Paul	FWD	BAI	26	3	581	8
+																		225	Eskil Petersen	MID	BTV	17	11	665	6.5		225	Evgeny Makarov	DEF	HAN	13	13	760	2		225	Magnus Beltz	MID	VEY	26	4	1004	8
+																		226	Adalbert Süss	MID	ZUR	19	9	770	6.5		226	Adalbert Süss	MID	ZUR	19	9	770	2		226	Gerhardt Tangemann	MID	EIE	33	12	1295	8
+																		227	Hans Wauters	MID	E02	21	3	644	6.5		227	Stig Van Wieren	DEF	SPA	25	9	840	2		227	Otto Pander	FWD	BTV	34	29	2095	8
+																		228	Stig Van Wieren	DEF	SPA	25	9	840	6.5		228	Alf Alberink	DEF	BTV	26	16	1362	2		228	Marzell Becke	MID	BAI	18	5	631	7
+																		229	Havel Landau	MID	VSC	25	8	858	6.5		229	Jockel Königsmann	DEF	NUR	32	31	2665	2		229	Theun Seelen	MID	EYN	24	5	806	7
+																		230	Alf Alberink	DEF	BTV	26	16	1362	6.5		230	Heike Kaiser	DEF	E02	33	28	2662	2		230	Goonbert House	DEF	VEY	24	9	904	7
+																		231	Frej Alserda	MID	SPA	27	8	1000	6.5		231	Axel Schweiß	GK	EYN	34	34	3060	2		231	Ivo Schumacher	FWD	BTV	34	12	1665	7
+																		232	Kasimir Krantz	MID	EIE	28	26	2251	6.5		232	Linus Krauss	DEF	BAI	34	17	1537	2		232	Bart Carl	FWD	SSC	34	9	1343	7
+																		233	Zikmund Pavlík	FWD	PRA	30	27	1966	6.5		233	Steffen Schütze	DEF	BTV	34	32	2899	2		233	Till Höffler	MID	STU	19	11	856	6
+																		234	Knut Schrum	DEF	EYN	32	22	2129	6.5		234	Otto Kühn	DEF	BTV	34	30	2690	2		234	Miloš Doležal	MID	PRA	21	4	664	6
+																		235	Oscar Carstensen	FWD	SPA	32	30	2651	6.5		235	Dietmar Ebner	DEF	VEY	34	32	2745	2		235	Wit Szweda	FWD	DSC	23	2	654	6
+																		236	Kryštof Wolf	MID	VPR	32	15	1404	6.5		236	Gero Wehunt	DEF	VEY	34	32	2927	2		236	Frej Alserda	MID	SPA	27	8	1000	6
+																		237	John Marquering	DEF	EYN	33	32	2752	6.5		237	Marwin Kadlec	DEF	VSC	34	19	1650	2		237	Bernardo Figueira	FWD	LEI	27	1	791	6
+																		238	Gerhardt Tangemann	MID	EIE	33	12	1295	6.5		238	Hans Wauters	MID	E02	21	3	644	1		238	Filip Kartensen	FWD	SPA	32	18	1950	6
+																		239	Jupp Hofmeister	MID	NUR	34	33	3009	6.5		239	Goonbert House	DEF	VEY	24	9	904	1		239	Olav Jensen	GK	SPA	34	34	3060	5
+																		240	Linus Krauss	DEF	BAI	34	17	1537	6.5		240	Frej Alserda	MID	SPA	27	8	1000	1		240	Gabriel Tesařík	GK	PRA	34	34	3060	5
+																		241	Jonatan Peters	MID	BAI	34	15	1620	6.5		241	Efraín Arenas	DEF	ARM	30	29	2542	1		241	Mirek Wirner	MID	VPR	14	5	521	4
+																		242	Valentin Kästner	DEF	BAI	34	29	2215	6.5		242	Jaro Reis	DEF	VSC	30	27	2413	1		242	Deror Friedrich	MID	STU	14	4	474	4
+																		243	Otto Kühn	DEF	BTV	34	30	2690	6.5		243	Friedemann Nuremburg	DEF	ZUR	31	27	2457	1		243	Eskil Petersen	MID	BTV	17	11	665	4
+																		244	Adi Hahn	MID	VEY	34	28	1937	6.5		244	Kuno Unruh	DEF	NUR	33	32	2779	1		244	Boda Harns	GK	VEY	34	34	3060	4
+																		245	Veit Laurenz	MID	SSC	34	19	2049	6.5		245	Ane Ludvigsen	DEF	SPA	33	31	2708	1		245	Zbyšek Löwe	MID	DSC	10	3	369	3
+																		246	Kiyoshi Murandin	MID	HAN	34	28	2493	6.5		246	Roland Hoch	GK	EIE	33	33	2959	1		246	Liam Slovák	FWD	VPR	15	2	398	3
+																		247	Adolf Grimm	FWD	E02	34	29	2270	6.5		247	Palle Alma	DEF	SPA	34	31	2898	1		247	Hanne Van Breda	FWD	EIE	30	9	1126	3
+																		248	Jonasz Rybář	MID	DSC	34	17	1570	6.5		248	Valentin Kästner	DEF	BAI	34	29	2215	1		248	Roland Hoch	GK	EIE	33	33	2959	3
+																		249	Till Höffler	MID	STU	19	11	856	6.4		249	Klaus Bernhard	GK	ARM	34	34	3060	1		249	Johann Talon	GK	SSC	34	34	3060	3
+																		250	Theun Seelen	MID	EYN	24	5	806	6.4		250	Boda Harns	GK	VEY	34	34	3060	1		250	Marvin Oppenheimer	GK	E02	34	34	3060	3
+																		251	Joost Yonker	FWD	EYN	31	30	2620	6.4		251	Jupp Neumann	DEF	VEY	34	32	2952	1		251	Bruno Sommer	GK	VPR	34	34	3060	3
+																		252	Alfons Haan	DEF	EYN	31	26	2312	6.4		252	Johann Talon	GK	SSC	34	34	3060	1		252	Tilo Burgstaller	MID	NUR	8	0	120	2
+																		253	Kobus Van Rompaey	MID	EYN	32	27	1889	6.4		253	Matthias Noack	GK	HAN	34	34	3060	1		253	Severin Adenau	MID	ZUR	11	1	225	2
+																		254	Silvan Rosenfeld	MID	BAI	32	28	2359	6.4		254	Radim Mueller	GK	VSC	34	34	3060	1		254	Eckbert Wendel	FWD	NUR	11	4	384	2
+																		255	Ove Beck	MID	BTV	33	29	2711	6.4		255	Otto Slusser	DEF	VPR	34	31	2903	1		255	Guntram Löwe	FWD	VSC	17	6	637	2
+																		256	Faas Wouters	MID	EYN	34	16	1771	6.4		256	Kord Gross	DEF	VPR	34	30	2838	1		256	Herwig Keil	GK	BAI	34	34	3060	2
+																		257	Uwe Daube	MID	VSC	34	28	2225	6.4		257	Mateusz Hielder	GK	DSC	34	34	3060	1		257	Klaus Bernhard	GK	ARM	34	34	3060	2
+																		258	Desmond Benally	MID	LEI	34	29	2648	6.4											258	Levin Rosenburg	GK	BTV	34	34	3060	2
+																		259	Konstanty Michael	MID	DSC	34	28	2546	6.4											259	Denis Lewerenz	GK	STU	34	34	3060	2
+																		260	Sebastian Überseher	FWD	SSC	22	18	1654	6.3											260	Erik Bothe	MID	BTV	14	1	374	1
+																		261	Kerneels Jansink	FWD	EYN	31	27	2373	6.3											261	Guntram Jung	MID	STU	15	3	538	1
+																		262	Liam Slovák	FWD	VPR	15	2	398	6.6											262	Marius Plechter	FWD	ZUR	18	3	478	1
+																		263	Erik Bothe	MID	BTV	14	1	374	6.6											263	Denis Walkenhorst	FWD	VEY	21	3	519	1
+																		264	Marius Plechter	FWD	ZUR	18	3	478	6.6											264	Axel Schweiß	GK	EYN	34	34	3060	1
+																		265	Elias Kaumann	DEF	NUR	13	4	460	6.6											265	Augustin Sorg	GK	ZUR	34	34	3060	1
+																		266	Zbyšek Löwe	MID	DSC	10	3	369	6.6											266	Mateusz Hielder	GK	DSC	34	34	3060	1
+																		267	Brecht Kasper	GK	EIE	2	1	101	6.6
+																		268	Severin Adenau	MID	ZUR	11	1	225	6.5
+																		269	Eckbert Wendel	FWD	NUR	11	4	384	6.5
+																		270	Tilo Burgstaller	MID	NUR	8	0	120	6.5
+																		271	Deror Friedrich	MID	STU	14	4	474	6.5

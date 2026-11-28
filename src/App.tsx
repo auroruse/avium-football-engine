@@ -2957,7 +2957,7 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       lyb: "Liga-ye Bālande", jym: "Jām-e Mellī",
                       // Winners-only stubs and generated historical seasons carry no boards for
                       // detection to read, so the historical league folders are named outright.
-                      ao: "Alemannische Oberliga", "2ao": "2. Alemannische Oberliga", ca: "Championnat Arvernois",
+                      ao: "Alemannische Oberliga", "2ao": "2. Alemannische Oberliga", "3l": "3. Liga", "1aa": "1. Alemannische Amateursliga", ca: "Championnat Arvernois",
                       epl: "Elvesterian Premier League",
                       natl: "Nations League", eufa: "EUFA Championship", pfa: "PFA Championship",
                       vafc: "VAFC Championship", conseaf: "CONSEAF Championship",
@@ -19839,7 +19839,12 @@ export default function App() {
     const nameOf = (id) => { const r = recNow(id), nm = abbrevName(r?.name || id), pk = uxPlKey.get(pFold(r?.name || ""));
       return pk ? <button type="button" className="ux-btnreset ux-a ux-nm" onClick={() => openPlayer(pk)}>{nm}</button> : <span className="ux-nm">{nm}</span>; };
     const deals = c.rows.filter(r => r.line === "fee" || r.line === "cash").slice().reverse();
-    const refOf = (r) => (r.line === "cash" ? recTeam.get(r.ref)?.name.trim() || "Cash" : r.ref.startsWith("m:") ? fullDisplayName(mgrNow(r.ref.slice(2))?.name || "Manager") : fullDisplayName(recNow(r.ref)?.name || r.ref));
+    // Cash in a deal is named for the man it bought: the dearest one moving the other way in the same deal.
+    const cashMan = (r) => { const t = Date.parse(r.date), [a, b] = r.amount >= 0 ? [c.k, r.ref] : [r.ref, c.k];
+      const hit = (pstats?.trades || []).filter(x => x.kind === "player" && x.from === a && x.to === b && Math.abs(Date.parse(x.date) - t) < 10000)
+        .sort((x, y) => (y.value || 0) - (x.value || 0))[0];
+      return hit ? fullDisplayName(recNow(hit.id)?.name || hit.name) : null; };
+    const refOf = (r) => (r.line === "cash" ? cashMan(r) || recTeam.get(r.ref)?.name.trim() || "Cash" :r.ref.startsWith("m:") ? fullDisplayName(mgrNow(r.ref.slice(2))?.name || "Manager") : fullDisplayName(recNow(r.ref)?.name || r.ref));
     const kv = (label, val, cls) => <div className="ux-fin-kv"><dt>{label}</dt><dd style={mono} className={cls}>{val}</dd></div>;
     const cityRow = (w) => <div key={w.city} className={"ux-fin-where" + (w.city === d?.city ? " ux-me" : "")}><span><CityLink name={w.city} /></span>
       <span style={mono}>{w.n.toLocaleString("en-US")}</span><span style={mono}>{w.share < 0.005 ? "<1%" : Math.round(100 * w.share) + "%"}</span></div>;

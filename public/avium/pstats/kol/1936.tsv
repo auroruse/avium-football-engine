@@ -1,0 +1,241 @@
+#	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S
+1	Tuure Saarela	FWD	VJK	27	24	1738	20		1	Immanuel Kivinen	FWD	OJK	30	30	2633	13		1	Joel Asikainen	MID	OJK	30	29	2481	7.5		1	Joel Asikainen	MID	OJK	30	29	2481	100		1	Iivana Koski	DEF	VLV	29	25	2334	86		1	Tapani Kujala	GK	KNO	30	30	2700	118
+2	Immanuel Kivinen	FWD	OJK	30	30	2633	15		2	Kusti Aalto	FWD	VJK	30	26	2407	9		2	Tuure Saarela	FWD	VJK	27	24	1738	7.4		2	Immanuel Kivinen	FWD	OJK	30	30	2633	98		2	Joel Asikainen	MID	OJK	30	29	2481	84		2	Aato Määttä	GK	TVS	30	30	2700	106
+3	Elias Tuange	MID	OJK	29	26	2067	14		3	Samu Eerola	MID	POU	29	28	2513	8		3	Immanuel Kivinen	FWD	OJK	30	30	2633	7.4		3	Usko Nenonen	FWD	TVS	30	27	2511	80		3	Vili Häkämies	DEF	KMY	28	24	2020	78		3	Kullervo Immonen	GK	AUL	30	30	2700	106
+4	Samuel Uosukainen	FWD	PTI	29	28	2424	14		4	Samuel Uosukainen	FWD	PTI	29	28	2424	8		4	Yuri Garzinov	MID	KNO	28	26	2276	7.3		4	Kusti Aalto	FWD	VJK	30	26	2407	79		4	Petteri Paananen	DEF	KMY	28	25	2256	73		4	Jukka Mäkitalo	GK	VJS	30	30	2700	97
+5	Navid Lashkari	FWD	NJK	30	28	2467	13		5	Nauli Rangkuti	FWD	POU	24	24	2138	7		5	Elias Tuange	MID	OJK	29	26	2067	7.3		5	Vilppu Nieminen	MID	OJK	29	27	2402	67		5	Matias Heikinnen	DEF	INK	29	25	2286	72		5	Albinas Bikulcius	GK	OIL	30	30	2700	97
+6	Kusti Aalto	FWD	VJK	30	26	2407	12		6	Vilppu Nieminen	MID	OJK	29	27	2402	7		6	Vilppu Nieminen	MID	OJK	29	27	2402	7.2		6	Ralf Siimäs	FWD	VJS	30	28	2512	65		6	Yuri Garzinov	MID	KNO	28	26	2276	69		6	Tommi Koivula	GK	JKP	30	30	2700	92
+7	Nauli Rangkuti	FWD	POU	24	24	2138	11		7	Joel Asikainen	MID	OJK	30	29	2481	7		7	Tamashiya Akahiro	GK	KMY	30	30	2700	7.2		7	Birkan Durmaz	FWD	KMY	30	29	2639	65		7	Samu Heikinnen	MID	OJK	28	25	2201	64		7	Raino Suominen	GK	POU	30	30	2700	92
+8	Vilppu Nieminen	MID	OJK	29	27	2402	11		8	Birkan Durmaz	FWD	KMY	30	29	2639	7		8	Tapani Kujala	GK	KNO	30	30	2700	7.2		8	Yuri Garzinov	MID	KNO	28	26	2276	59		8	Juhani Väyrynen	DEF	VJK	29	25	2352	64		8	Sulo Pekkala	GK	NSK	30	30	2700	91
+9	Ralf Siimäs	FWD	VJS	30	28	2512	11		9	Manu Siltala	FWD	KNO	30	25	2324	7		9	Henri Hirvonen	GK	PTI	30	30	2700	7.1		9	Navid Lashkari	FWD	NJK	30	28	2467	58		9	Mateusz Kowalski	DEF	NJK	30	25	2333	64		9	Henri Hirvonen	GK	PTI	30	30	2700	84
+10	Åsmund Ostenson	FWD	JKP	30	29	2604	10		10	Maanus Alver	FWD	KMY	26	23	2088	6		10	Antero Isometsä	DEF	PTI	30	29	2578	7.1		10	Åsmund Ostenson	FWD	JKP	30	29	2604	55		10	Valtteri Tuomilainen	DEF	NJK	30	25	2375	61		10	Tamashiya Akahiro	GK	KMY	30	30	2700	82
+11	Maunu Kanerva	FWD	PTI	30	27	2021	10		11	Tatu Kumpulainen	MID	PTI	29	26	2228	6		11	Petteri Paananen	DEF	KMY	28	25	2256	7.0		11	Pirkka Mannerheim	MID	JKP	30	25	2441	54		11	Boris Grigoroffic	DEF	OJK	29	25	2368	58		11	Jori Nykälainen	GK	PYR	30	30	2700	80
+12	Arnold Radnitzer	MID	INK	30	28	2537	10		12	Örjan Linderoth	FWD	VJK	30	10	1244	6		12	Vili Häkämies	DEF	KMY	28	24	2020	7.0		12	Maanus Alver	FWD	KMY	26	23	2088	53		12	Tomi Aho	DEF	NSK	29	26	2383	58		12	Ilkka Viitala	GK	INK	30	30	2700	77
+13	Joel Asikainen	MID	OJK	30	29	2481	9		13	Pirkka Mannerheim	MID	JKP	30	25	2441	6		13	Samu Eerola	MID	POU	29	28	2513	7.0		13	Elias Tuange	MID	OJK	29	26	2067	53		13	Leevi Paanalainen	DEF	JKP	28	24	2243	57		13	Lennart Joensuu	GK	VLV	30	30	2700	74
+14	Otso Koivu	FWD	AUL	30	26	2450	9		14	Maunu Kanerva	FWD	PTI	30	27	2021	6		14	Samuel Uosukainen	FWD	PTI	29	28	2424	7.0		14	Matias Kankkunen	MID	NSK	30	27	2440	51		14	Antero Isometsä	DEF	PTI	30	29	2578	57		14	Kimmo Toivonen	GK	VJK	30	30	2700	72
+15	Yuri Garzinov	MID	KNO	28	26	2276	8		15	Kuldar Kuusik	FWD	KMY	30	26	1984	6		15	Jukka Mäkitalo	GK	VJS	30	30	2700	7.0		15	Gabriel Pearson	MID	TVS	27	26	2355	48		15	Tenho Lahtisaari	DEF	VLV	28	24	2234	56		15	Andres Silva	GK	NJK	30	30	2700	71
+16	Anooshirvan Sayadi	FWD	AUL	29	27	2372	8		16	Tuure Saarela	FWD	VJK	27	24	1738	5		16	Ralf Siimäs	FWD	VJS	30	28	2512	7.0		16	Samu Eerola	MID	POU	29	28	2513	48		16	Vilpu Junttila	MID	INK	29	27	2389	56		16	Xi Zhou	GK	OJK	30	30	2700	54
+17	Usko Nenonen	FWD	TVS	30	27	2511	8		17	Rauli Kukkonen	MID	JKP	27	25	2135	5		17	Kusti Aalto	FWD	VJK	30	26	2407	7.0		17	Tuure Saarela	FWD	VJK	27	24	1738	47		17	Alpo Niemelä	DEF	VJK	30	25	2189	56									
+18	Iita Lahtinen	FWD	TVS	30	26	1958	8		18	Bazhenov Vyacheslavovic	MID	OIL	29	25	2279	5		18	Aato Määttä	GK	TVS	30	30	2700	7.0		18	Nauli Rangkuti	FWD	POU	24	24	2138	46		18	Aleksi Hakkarinen	DEF	KMY	30	25	2394	55									
+19	Kuldar Kuusik	FWD	KMY	30	26	1984	8		19	Ralf Siimäs	FWD	VJS	30	28	2512	5		19	Tommi Koivula	GK	JKP	30	30	2700	7.0		19	Manu Siltala	FWD	KNO	30	25	2324	46		19	Toivo Pitkänen	DEF	NSK	30	26	2453	55									
+20	Veikka Nikkula	FWD	VLV	30	26	2455	8		20	Iita Lahtinen	FWD	TVS	30	26	1958	5		20	Raino Suominen	GK	POU	30	30	2700	7.0		20	Veikka Nikkula	FWD	VLV	30	26	2455	45		20	Eevertti Toivalainen	MID	VLV	27	23	2069	54									
+21	Altti Sommerkoski	FWD	JKP	26	22	1691	7		21	Åsmund Ostenson	FWD	JKP	30	29	2604	5		21	Sulo Pekkala	GK	NSK	30	30	2700	7.0		21	Seppo Nikkilä	MID	NJK	28	25	2251	43		21	Papnoute Kenamun	DEF	PYR	30	27	2489	54									
+22	Kaapo Kaupi	FWD	PYR	26	25	2265	7		22	Noaa Makkunen	MID	POU	30	28	2514	5		22	Navid Lashkari	FWD	NJK	30	28	2467	7.0		22	Samuel Uosukainen	FWD	PTI	29	28	2424	42		22	Clément Bechard	MID	KMY	28	24	2007	52									
+23	Jarno Olli	FWD	VJS	30	25	1880	7		23	Antero Isometsä	DEF	PTI	30	29	2578	5		23	Nauli Rangkuti	FWD	POU	24	24	2138	6.9		23	Jaakima Meri	FWD	NSK	30	26	2448	41		23	Seet Kivimäki	MID	TVS	27	25	2233	51									
+24	Örjan Linderoth	FWD	VJK	30	10	1244	7		24	Quan Jianhong	FWD	KMY	30	29	2632	5		24	Salari Uljas	MID	OJK	28	13	1327	6.9		24	Arnold Radnitzer	MID	INK	30	28	2537	41		24	Vilppu Nieminen	MID	OJK	29	27	2402	51									
+25	Trifonas Moratoulos	FWD	KMY	30	13	1389	7		25	Trifonas Moratoulos	FWD	KMY	30	13	1389	5		25	Seppo Nikkilä	MID	NJK	28	25	2251	6.9		25	Tatu Kumpulainen	MID	PTI	29	26	2228	40		25	Benjam Jussila	DEF	VJK	30	26	2387	51									
+26	Birkan Durmaz	FWD	KMY	30	29	2639	7		26	Matias Kankkunen	MID	NSK	30	27	2440	5		26	Boris Grigoroffic	DEF	OJK	29	25	2368	6.9		26	Pasi Venäläinen	MID	NSK	29	27	2455	39		26	Salomo Palander	DEF	JKP	30	25	2344	51									
+27	Matias Kankkunen	MID	NSK	30	27	2440	7		27	Siimo Rautio	MID	INK	30	25	2358	5		27	Jryi Soro	DEF	PTI	29	25	2321	6.9		27	Iita Lahtinen	FWD	TVS	30	26	1958	39		27	Viljam Heiskanen	MID	VJK	29	25	2222	50									
+28	Zsolt Kerekesz	FWD	OIL	30	24	2317	7		28	Aku Mäenpää	MID	NJK	30	26	2167	5		28	Tatu Kumpulainen	MID	PTI	29	26	2228	6.9		28	Pellervo Pietilä	MID	PTI	30	29	2528	39		28	Elia Aalto	MID	OJK	29	25	2198	50									
+29	Aku Mäenpää	MID	NJK	30	26	2167	7		29	Rhamschosi Ouzahor	FWD	PYR	24	22	1942	4		29	Iivana Koski	DEF	VLV	29	25	2334	6.9		29	Quan Jianhong	FWD	KMY	30	29	2632	39		29	Sampo Korpela	DEF	KMY	30	29	2638	50									
+30	Rhamschosi Ouzahor	FWD	PYR	24	22	1942	6		30	Kaapo Kaupi	FWD	PYR	26	25	2265	4		30	Kyösti Lipponen	DEF	VJS	30	25	2078	6.9		30	Eevertti Toivalainen	MID	VLV	27	23	2069	38		30	Gabriel Pearson	MID	TVS	27	26	2355	49									
+31	Samu Eerola	MID	POU	29	28	2513	6		31	Gabriel Pearson	MID	TVS	27	26	2355	4		31	Kimmo Toivonen	GK	VJK	30	30	2700	6.9		31	Papnoute Kenamun	DEF	PYR	30	27	2489	38		31	Esko Leppälä	DEF	VJK	29	27	2439	48									
+32	Kalmar Hietala	FWD	TVS	30	8	1021	6		32	Pasi Niskanen	MID	JKP	28	24	2081	4		32	Maunu Kanerva	FWD	PTI	30	27	2021	6.9		32	Ralf Ketola	MID	NJK	30	24	2166	38		32	Jryi Soro	DEF	PTI	29	25	2321	48									
+33	Jalmari Sorolainen	FWD	PTI	30	5	899	6		33	Boris Grigoroffic	DEF	OJK	29	25	2368	4		33	Sampo Korpela	DEF	KMY	30	29	2638	6.9		33	Rauli Kukkonen	MID	JKP	27	25	2135	37		33	Roope Seppänen	DEF	AUL	29	24	2234	48									
+34	Matias Keskitalo	FWD	VLV	28	24	2209	5		34	Pasi Venäläinen	MID	NSK	29	27	2455	4		34	Birkan Durmaz	FWD	KMY	30	29	2639	6.9		34	Salari Uljas	MID	OJK	28	13	1327	37		34	Håvard Bratvold	MID	OIL	29	27	2460	48									
+35	Kai Salonen	MID	AUL	29	26	2331	5		35	Jori Karjanainen	MID	VJS	30	25	2351	4		35	Ilkka Viitala	GK	INK	30	30	2700	6.9		35	Maunu Kanerva	FWD	PTI	30	27	2021	35		35	Samu Knuutila	DEF	PTI	30	25	2377	48									
+36	Pellervo Pietilä	MID	PTI	30	29	2528	5		36	Usko Nenonen	FWD	TVS	30	27	2511	4		36	Andres Silva	GK	NJK	30	30	2700	6.9		36	Kuldar Kuusik	FWD	KMY	30	26	1984	35		36	Ulpo Oiva	DEF	VLV	30	21	1656	48									
+37	Aake Lipponen	FWD	KNO	30	25	1928	5		37	Papnoute Kenamun	DEF	PYR	30	27	2489	4		37	Valtteri Tuomilainen	DEF	NJK	30	25	2375	6.9		37	Anooshirvan Sayadi	FWD	AUL	29	27	2372	34		37	Seppo Nikkilä	MID	NJK	28	25	2251	47									
+38	Maanus Alver	FWD	KMY	26	23	2088	4		38	Ayuzawa Tetsuyuki	FWD	OIL	30	28	2519	4		38	Aku Mäenpää	MID	NJK	30	26	2167	6.9		38	Aake Lipponen	FWD	KNO	30	25	1928	34		38	Benjam Tammi	DEF	TVS	29	27	2448	47									
+39	Clément Bechard	MID	KMY	28	24	2007	4		39	Navid Lashkari	FWD	NJK	30	28	2467	4		39	Lennart Joensuu	GK	VLV	30	30	2700	6.9		39	Rhamschosi Ouzahor	FWD	PYR	24	22	1942	33		39	Taisto Kauppi	DEF	JKP	29	24	2295	47									
+40	Gustá Rávgos	FWD	PYR	28	26	2324	4		40	Veikka Nikkula	FWD	VLV	30	26	2455	4		40	Rauni Bottas	MID	OJK	19	5	601	6.8		40	Altti Sommerkoski	FWD	JKP	26	22	1691	33		40	Albert Tikkanen	DEF	VJS	30	25	2394	47									
+41	Jeremias Lehtinen	MID	POU	29	26	2406	4		41	Ville Partanen	MID	NJK	27	19	1614	3		41	Gabriel Pearson	MID	TVS	27	26	2355	6.8		41	Pasi Niskanen	MID	JKP	28	24	2081	33		41	Immanuel Kivinen	FWD	OJK	30	30	2633	47									
+42	Tatu Kumpulainen	MID	PTI	29	26	2228	4		42	Pirkku Viitanen	MID	KMY	28	21	1592	3		42	Rauli Kukkonen	MID	JKP	27	25	2135	6.8		42	Vilhelm Roudajärven	FWD	INK	29	28	2529	32		42	Vili Lindhölm	DEF	POU	28	26	2326	46									
+43	Pasi Venäläinen	MID	NSK	29	27	2455	4		43	Lipót Tóth	MID	PYR	28	27	2436	3		43	Eevertti Toivalainen	MID	VLV	27	23	2069	6.8		43	Anton Seppä	MID	TVS	29	24	2300	31		43	Taavetti Talonen	DEF	VJS	29	24	2303	46									
+44	Vilhelm Roudajärven	FWD	INK	29	28	2529	4		44	Anton Seppä	MID	TVS	29	24	2300	3		44	Leevi Paanalainen	DEF	JKP	28	24	2243	6.8		44	Noaa Makkunen	MID	POU	30	28	2514	31		44	Anton Rytkönen	DEF	KNO	30	27	2516	45									
+45	Elmo Aholainen	FWD	VJS	30	7	1028	4		45	Elias Tuange	MID	OJK	29	26	2067	3		45	Taavetti Talonen	DEF	VJS	29	24	2303	6.8		45	Ayuzawa Tetsuyuki	FWD	OIL	30	28	2519	31		45	Pirkku Viitanen	MID	KMY	28	21	1592	44									
+46	Rávdnár Filpa	FWD	JKP	30	9	1090	4		46	Isakko Hartala	DEF	PTI	29	16	1423	3		46	Juhani Väyrynen	DEF	VJK	29	25	2352	6.8		46	Aku Mäenpää	MID	NJK	30	26	2167	31		46	Aulis Lehto	MID	VLV	28	23	1776	44									
+47	Jaakima Marttila	MID	POU	30	27	2507	4		47	Kai Salonen	MID	AUL	29	26	2331	3		47	Esko Leppälä	DEF	VJK	29	27	2439	6.8		47	Kaapo Kaupi	FWD	PYR	26	25	2265	30		47	Kyösti Lipponen	DEF	VJS	30	25	2078	44									
+48	Janne Väyrynen	MID	KMY	30	15	1347	4		48	Isto Kinnunen	MID	AUL	29	14	1360	3		48	Taisto Kauppi	DEF	JKP	29	24	2295	6.8		48	Bazhenov Vyacheslavovic	MID	OIL	29	25	2279	30		48	Alfred Uosukainen	DEF	OJK	30	25	2374	44									
+49	Quan Jianhong	FWD	KMY	30	29	2632	4		49	Vilhelm Roudajärven	FWD	INK	29	28	2529	3		49	Marko Isotalo	DEF	PTI	29	25	2025	6.8		49	Ville Partanen	MID	NJK	27	19	1614	28		49	Kristo Ojala	MID	VJK	29	25	2023	43									
+50	Jaakima Meri	FWD	NSK	30	26	2448	4		50	Lebedintsev Kirillovic	DEF	INK	29	25	2061	3		50	Matias Heikinnen	DEF	INK	29	25	2286	6.8		50	Matias Keskitalo	FWD	VLV	28	24	2209	28		50	Luka Anderovic	DEF	OJK	29	24	2170	43									
+51	Lawrence Hurst	FWD	OIL	30	27	2511	4		51	Aato Haapala	MID	NJK	29	10	1082	3		51	Örjan Linderoth	FWD	VJK	30	10	1244	6.8		51	Jeremias Lehtinen	MID	POU	29	26	2406	28		51	Huugo Soini	DEF	AUL	27	23	2059	42									
+52	Ayuzawa Tetsuyuki	FWD	OIL	30	28	2519	4		52	Benjam Jussila	DEF	VJK	30	26	2387	3		52	Usko Nenonen	FWD	TVS	30	27	2511	6.8		52	Markku Laaksonen	MID	VJS	30	26	2368	28		52	Ártos Murlainen	DEF	PYR	29	26	2368	42									
+53	Valto Kuopola	MID	NJK	30	23	1871	4		53	Tatu Kettola	MID	VJK	30	26	1953	3		53	Iita Lahtinen	FWD	TVS	30	26	1958	6.8		53	Siimo Rautio	MID	INK	30	25	2358	28		53	Lebedintsev Kirillovic	DEF	INK	29	25	2061	42									
+54	Veeti Niinistö	FWD	VLV	30	19	1689	4		54	Kalmar Hietala	FWD	TVS	30	8	1021	3		54	Åsmund Ostenson	FWD	JKP	30	29	2604	6.8		54	Yrjänä Pekkanen	MID	PYR	28	24	1932	27		54	Roberto Tornelli	DEF	OJK	30	25	2011	42									
+55	Teijo Virta	FWD	VLV	26	21	1721	3		55	Samu Knuutila	DEF	PTI	30	25	2377	3		55	Kauno Hynkönen	DEF	POU	30	25	2389	6.8		55	Zsolt Kerekesz	FWD	OIL	30	24	2317	27		55	Yrjö Laukksalainen	DEF	NJK	30	25	2311	42									
+56	Pasi Niskanen	MID	JKP	28	24	2081	3		56	Miika Pulkkinen	MID	PTI	30	13	1276	3		56	Xi Zhou	GK	OJK	30	30	2700	6.8		56	Örjan Linderoth	FWD	VJK	30	10	1244	26		56	Aurélien Beaux	DEF	OIL	29	24	2164	41									
+57	Bazhenov Vyacheslavovic	MID	OIL	29	25	2279	3		57	Joona Haapalainen	MID	NSK	30	24	1778	3		57	Samu Knuutila	DEF	PTI	30	25	2377	6.8		57	Otso Koivu	FWD	AUL	30	26	2450	26		57	Eetu Ujalainen	DEF	TVS	30	25	2134	41									
+58	Markku Laaksonen	MID	VJS	30	26	2368	3		58	Otso Koivu	FWD	AUL	30	26	2450	3		58	Pellervo Pietilä	MID	PTI	30	29	2528	6.8		58	Kristo Ojala	MID	VJK	29	25	2023	25		58	Janne Väyrynen	MID	KMY	30	15	1347	41									
+59	Kauno Hynkönen	DEF	POU	30	25	2389	3		59	Usko Nevalainen	FWD	INK	30	25	2093	3		59	Aleksi Hakkarinen	DEF	KMY	30	25	2394	6.8		59	Antero Isometsä	DEF	PTI	30	29	2578	25		59	Birkan Durmaz	FWD	KMY	30	29	2639	41									
+60	Noaa Makkunen	MID	POU	30	28	2514	3		60	Ralf Ketola	MID	NJK	30	24	2166	3		60	Janne Väyrynen	MID	KMY	30	15	1347	6.8		60	Gustá Rávgos	FWD	PYR	28	26	2324	24		60	Leevi Hautala	DEF	INK	30	20	1782	41									
+61	Usko Nevalainen	FWD	INK	30	25	2093	3		61	Asseri Sibelius	DEF	VLV	30	25	2353	3		61	Trifonas Moratoulos	FWD	KMY	30	13	1389	6.8		61	Tatu Kettola	MID	VJK	30	26	1953	24		61	Leo Likkanen	DEF	VLV	30	25	2223	41									
+62	Barnabás Tokaji	MID	VLV	30	25	1941	3		62	Heikki Tuomija	MID	VLV	30	11	1166	3		62	Kuldar Kuusik	FWD	KMY	30	26	1984	6.8		62	Yrjä Helkanen	MID	VJS	29	27	2329	23		62	Eetu Räsänen	MID	PTI	28	24	2111	40									
+63	Jasper Ikonen	FWD	KNO	30	10	1134	3		63	Veeti Niinistö	FWD	VLV	30	19	1689	3		63	Matias Kankkunen	MID	NSK	30	27	2440	6.8		63	Väino Suomi	MID	AUL	30	24	2317	23		63	Pellervo Pietilä	MID	PTI	30	29	2528	40									
+64	Janusz Wieczorek	FWD	OIL	12	6	450	2		64	Barnabás Tokaji	MID	VLV	30	25	1941	3		64	Papnoute Kenamun	DEF	PYR	30	27	2489	6.8		64	Barnabás Tokaji	MID	VLV	30	25	1941	23		64	Clarenzio Mazziotta	DEF	OIL	30	28	2546	40									
+65	Waltteri Heino	FWD	NSK	13	11	750	2		65	Leo Likkanen	DEF	VLV	30	25	2223	3		65	Kullervo Immonen	GK	AUL	30	30	2700	6.8		65	Aatu Pukki	MID	PTI	30	25	2224	22		65	Ernesti Nykänen	DEF	INK	26	24	2201	39									
+66	Amon Rabinowicz	MID	OIL	13	11	798	2		66	Aake Lipponen	FWD	KNO	30	25	1928	3		66	Arnold Radnitzer	MID	INK	30	28	2537	6.8		66	Trifonas Moratoulos	FWD	KMY	30	13	1389	22		66	Sakari Kauppila	DEF	TVS	28	26	2377	39									
+67	Joel Viitala	MID	PTI	16	3	382	2		67	Ernesti Nykänen	DEF	INK	26	24	2201	2		67	Albinas Bikulcius	GK	OIL	30	30	2700	6.8		67	Viljam Heiskanen	MID	VJK	29	25	2222	21		67	Lipót Tóth	MID	PYR	28	27	2436	39									
+68	Ylmeri Jaakola	FWD	POU	16	12	963	2		68	Usko Rekola	MID	VJS	27	25	2232	2		68	Mateusz Kowalski	DEF	NJK	30	25	2333	6.8		68	Samu Knuutila	DEF	PTI	30	25	2377	21		68	Aatu Pukki	MID	PTI	30	25	2224	39									
+69	Rauni Bottas	MID	OJK	19	5	601	2		69	Salari Uljas	MID	OJK	28	13	1327	2		69	Kimmo Arola	DEF	NJK	30	19	1522	6.8		69	Teijo Virta	FWD	VLV	26	21	1721	20		69	Villiam Niinistö	DEF	INK	28	25	2268	38									
+70	Onni Jaakolainen	DEF	PYR	23	19	1633	2		70	Eetu Räsänen	MID	PTI	28	24	2111	2		70	Ralf Ketola	MID	NJK	30	24	2166	6.8		70	Clément Bechard	MID	KMY	28	24	2007	20		70	Yrjö Turpeinen	DEF	KNO	30	25	2354	38									
+71	Gabriel Pearson	MID	TVS	27	26	2355	2		71	Vili Häkämies	DEF	KMY	28	24	2020	2		71	Veikka Nikkula	FWD	VLV	30	26	2455	6.8		71	Kai Salonen	MID	AUL	29	26	2331	20		71	Ohto Virtanen	MID	NSK	29	24	2161	37									
+72	Rauli Kukkonen	MID	JKP	27	25	2135	2		72	Gustá Rávgos	FWD	PYR	28	26	2324	2		72	Ylmeri Jaakola	FWD	POU	16	12	963	6.7		72	Valto Kuopola	MID	NJK	30	23	1871	20		72	Stephan Schönbein	DEF	OIL	29	27	2441	37									
+73	Ville Partanen	MID	NJK	27	19	1614	2		73	Kapro Kuismaa	MID	AUL	28	25	2195	2		73	Rhamschosi Ouzahor	FWD	PYR	24	22	1942	6.7		73	Lipót Tóth	MID	PYR	28	27	2436	19		73	Asseri Sibelius	DEF	VLV	30	25	2353	37									
+74	Eevertti Toivalainen	MID	VLV	27	23	2069	2		74	Deraman Andika	MID	OIL	28	8	1093	2		74	Altti Sommerkoski	FWD	JKP	26	22	1691	6.7		74	Jori Karjanainen	MID	VJS	30	25	2351	19		74	Severi Partanen	MID	KNO	28	25	2289	36									
+75	Salari Uljas	MID	OJK	28	13	1327	2		75	Seppo Nikkilä	MID	NJK	28	25	2251	2		75	Maanus Alver	FWD	KMY	26	23	2088	6.7		75	Jaakima Marttila	MID	POU	30	27	2507	19		75	Kauno Hynkönen	DEF	POU	30	25	2389	36									
+76	Yrjänä Pekkanen	MID	PYR	28	24	1932	2		76	Kristo Ojala	MID	VJK	29	25	2023	2		76	Ville Partanen	MID	NJK	27	19	1614	6.7		76	Lawrence Hurst	FWD	OIL	30	27	2511	19		76	Jaakima Marttila	MID	POU	30	27	2507	36									
+77	Seppo Nikkilä	MID	NJK	28	25	2251	2		77	Veeti Valtonen	MID	JKP	29	24	1757	2		77	Vili Lindhölm	DEF	POU	28	26	2326	6.7		77	Yrjö Laukksalainen	DEF	NJK	30	25	2311	19		77	Niklas Venaläinen	DEF	POU	30	25	2141	36									
+78	Aatos Helminen	MID	TVS	29	21	1751	2		78	Jeremias Lehtinen	MID	POU	29	26	2406	2		78	Elhemi Ilhalainen	DEF	POU	28	17	1378	6.7		78	Veeti Valtonen	MID	JKP	29	24	1757	18		78	Usko Rekola	MID	VJS	27	25	2232	35									
+79	Veeti Valtonen	MID	JKP	29	24	1757	2		79	Anooshirvan Sayadi	FWD	AUL	29	27	2372	2		79	Samu Heikinnen	MID	OJK	28	25	2201	6.7		79	Alpo Niemelä	DEF	VJK	30	25	2189	18		79	Simeoni Uotila	DEF	TVS	30	25	2334	35									
+80	Jryi Soro	DEF	PTI	29	25	2321	2		80	Håvard Bratvold	MID	OIL	29	27	2460	2		80	Clément Bechard	MID	KMY	28	24	2007	6.7		80	Aarno Kekkonen	MID	NSK	30	28	2527	18		80	Quan Jianhong	FWD	KMY	30	29	2632	35									
+81	Tomi Aho	DEF	NSK	29	26	2383	2		81	Sampo Mannerheim	DEF	NJK	29	26	2249	2		81	Kristo Ojala	MID	VJK	29	25	2023	6.7		81	Veeti Niinistö	FWD	VLV	30	19	1689	18		81	Tatu Kumpulainen	MID	PTI	29	26	2228	34									
+82	Ártos Murlainen	DEF	PYR	29	26	2368	2		82	Kyösti Lipponen	DEF	VJS	30	25	2078	2		82	Isakko Hartala	DEF	PTI	29	16	1423	6.7		82	Aato Haapala	MID	NJK	29	10	1082	17		82	Marko Isotalo	DEF	PTI	29	25	2025	34									
+83	Luukas Inha	MID	INK	29	24	1624	2		83	Alpo Niemelä	DEF	VJK	30	25	2189	2		83	Bierrelaš Iđga	DEF	KMY	29	17	1454	6.7		83	Jarno Olli	FWD	VJS	30	25	1880	17		83	Sampo Mannerheim	DEF	NJK	29	26	2249	34									
+84	Aato Haapala	MID	NJK	29	10	1082	2		84	Valtter Peltonen	MID	JKP	30	17	1555	2		84	Tomi Aho	DEF	NSK	29	26	2383	6.7		84	Sampo Korpela	DEF	KMY	30	29	2638	17		84	Lari Ahola	DEF	VJK	30	25	2364	34									
+85	Benjam Jussila	DEF	VJK	30	26	2387	2		85	Kari Aalto	DEF	POU	30	27	2494	2		85	Karri Ylatola	DEF	NSK	29	25	2327	6.7		85	Asseri Sibelius	DEF	VLV	30	25	2353	17		85	Allan Paavola	MID	POU	30	25	1970	33									
+86	Ralf Salo	DEF	JKP	30	26	2225	2		86	Jaakima Marttila	MID	POU	30	27	2507	2		86	Ártos Murlainen	DEF	PYR	29	26	2368	6.7		86	Ernesti Nykänen	DEF	INK	26	24	2201	16		86	Manu Honkala	DEF	AUL	30	24	2134	33									
+87	Samu Knuutila	DEF	PTI	30	25	2377	2		87	Allan Paavola	MID	POU	30	25	1970	2		87	Kai Salonen	MID	AUL	29	26	2331	6.7		87	Severi Partanen	MID	KNO	28	25	2289	16		87	Siimo Rautio	MID	INK	30	25	2358	33									
+88	Antero Isometsä	DEF	PTI	30	29	2578	2		88	Pellervo Pietilä	MID	PTI	30	29	2528	2		88	Anooshirvan Sayadi	FWD	AUL	29	27	2372	6.7		88	Benjam Jussila	DEF	VJK	30	26	2387	16		88	Harri Salmi	MID	VJS	29	25	2114	32									
+89	Jasper Mauno	DEF	NSK	30	19	1638	2		89	Aatu Pukki	MID	PTI	30	25	2224	2		89	Aato Haapala	MID	NJK	29	10	1082	6.7		89	Miika Pulkkinen	MID	PTI	30	13	1276	16		89	Arnold Radnitzer	MID	INK	30	28	2537	32									
+90	Kaleva Soininen	MID	INK	30	13	1342	2		90	Toivo Pitkänen	DEF	NSK	30	26	2453	2		90	Sampo Mannerheim	DEF	NJK	29	26	2249	6.7		90	Usko Nevalainen	FWD	INK	30	25	2093	16		90	Rauli Kukkonen	MID	JKP	27	25	2135	31									
+91	Ralf Ketola	MID	NJK	30	24	2166	2		91	Väino Suomi	MID	AUL	30	24	2317	2		91	Albert Tikkanen	DEF	VJS	30	25	2394	6.7		91	Leo Likkanen	DEF	VLV	30	25	2223	16		91	Isakko Hartala	DEF	PTI	29	16	1423	31									
+92	Heikki Tuomija	MID	VLV	30	11	1166	2		92	Veetti Oksanen	MID	AUL	30	25	1839	2		92	Benjam Jussila	DEF	VJK	30	26	2387	6.7		92	Onni Jaakolainen	DEF	PYR	23	19	1633	15		92	Karri Ylatola	DEF	NSK	29	25	2327	31									
+93	Timothé Vigouroux	FWD	NJK	13	2	348	1		93	Lawrence Hurst	FWD	OIL	30	27	2511	2		93	Markku Kinnunen	MID	VJK	30	3	717	6.7		93	Ohto Virtanen	MID	NSK	29	24	2161	15		93	Kai Salonen	MID	AUL	29	26	2331	31									
+94	Jarmo Hirvonen	MID	INK	18	3	477	1		94	Valto Kuopola	MID	NJK	30	23	1871	2		94	Alpo Niemelä	DEF	VJK	30	25	2189	6.7		94	Vilpu Junttila	MID	INK	29	27	2389	15		94	Taneli Kauko	MID	TVS	30	18	1671	31									
+95	Ažuolas Vilkis	MID	KMY	22	0	383	1		95	Alfred Räsänen	DEF	KNO	30	25	2366	2		95	Simeoni Uotila	DEF	TVS	30	25	2334	6.7		95	Markku Kinnunen	MID	VJK	30	3	717	15		95	Kalle Mäkeläinen	DEF	JKP	30	20	1597	31									
+96	Ernesti Nykänen	DEF	INK	26	24	2201	1		96	Janusz Wieczorek	FWD	OIL	12	6	450	1		96	Kalmar Hietala	FWD	TVS	30	8	1021	6.7		96	Joona Haapalainen	MID	NSK	30	24	1778	15		96	Pirkka Mannerheim	MID	JKP	30	25	2441	31									
+97	Aron Joutsen	MID	PYR	27	16	1425	1		97	Amon Rabinowicz	MID	OIL	13	11	798	1		97	Eetu Ujalainen	DEF	TVS	30	25	2134	6.7		97	Veetti Oksanen	MID	AUL	30	25	1839	15		97	Aku Mäenpää	MID	NJK	30	26	2167	31									
+98	Leevi Paanalainen	DEF	JKP	28	24	2243	1		98	Ylmeri Jaakola	FWD	POU	16	12	963	1		98	Pirkka Mannerheim	MID	JKP	30	25	2441	6.7		98	Heikki Tuomija	MID	VLV	30	11	1166	15		98	Tapani Kujala	GK	KNO	30	30	2700	31									
+99	Petteri Paananen	DEF	KMY	28	25	2256	1		99	Kullervo Pukkinen	MID	OJK	16	0	223	1		99	Rávdnár Filpa	FWD	JKP	30	9	1090	6.7		99	Pirkku Viitanen	MID	KMY	28	21	1592	14		99	Jeremias Lehtinen	MID	POU	29	26	2406	30									
+100	Pirkku Viitanen	MID	KMY	28	21	1592	1		100	Rauni Bottas	MID	OJK	19	5	601	1		100	Kari Aalto	DEF	POU	30	27	2494	6.7		100	Jalmari Sorolainen	FWD	PTI	30	5	899	14		100	Luukas Inha	MID	INK	29	24	1624	30									
+101	Kapro Kuismaa	MID	AUL	28	25	2195	1		101	Miika Koivu	MID	AUL	22	6	704	1		101	Jaakima Marttila	MID	POU	30	27	2507	6.7		101	Usko Rekola	MID	VJS	27	25	2232	13		101	Ralf Salo	DEF	JKP	30	26	2225	30									
+102	Gabriel Vaaris	MID	NJK	28	23	2132	1		102	Ažuolas Vilkis	MID	KMY	22	0	383	1		102	Samuli Ilhalainen	DEF	OJK	30	21	1833	6.7		102	Kapro Kuismaa	MID	AUL	28	25	2195	13		102	Aleksi Viitanen	MID	VLV	30	8	967	30									
+103	Viljam Heiskanen	MID	VJK	29	25	2222	1		103	Teijo Virta	FWD	VLV	26	21	1721	1		103	Alfred Uosukainen	DEF	OJK	30	25	2374	6.7		103	Lebedintsev Kirillovic	DEF	INK	29	25	2061	13		103	Elias Tuange	MID	OJK	29	26	2067	29									
+104	Boris Grigoroffic	DEF	OJK	29	25	2368	1		104	Arsi Arola	MID	JKP	27	6	814	1		104	Roberto Tornelli	DEF	OJK	30	25	2011	6.7		104	Sampo Mannerheim	DEF	NJK	29	26	2249	13		104	Ayuzawa Tetsuyuki	FWD	OIL	30	28	2519	29									
+105	Marko Isotalo	DEF	PTI	29	25	2025	1		105	Huugo Soini	DEF	AUL	27	23	2059	1		105	Jalmari Sorolainen	FWD	PTI	30	5	899	6.7		105	Kalmar Hietala	FWD	TVS	30	8	1021	13		105	Heikki Tuomija	MID	VLV	30	11	1166	29									
+106	Bierrelaš Iđga	DEF	KMY	29	17	1454	1		106	Eevertti Toivalainen	MID	VLV	27	23	2069	1		106	Jasper Mauno	DEF	NSK	30	19	1638	6.7		106	Valtter Peltonen	MID	JKP	30	17	1555	13		106	Veeti Valtonen	MID	JKP	29	24	1757	28									
+107	Ohto Virtanen	MID	NSK	29	24	2161	1		107	Villiam Leino	DEF	KNO	27	21	1472	1		107	Leevi Hautala	DEF	INK	30	20	1782	6.7		107	Aatos Helminen	MID	TVS	29	21	1751	12		107	Vilhelm Roudajärven	FWD	INK	29	28	2529	28									
+108	Roope Seppänen	DEF	AUL	29	24	2234	1		108	Elhemi Ilhalainen	DEF	POU	28	17	1378	1		108	Yrjö Laukksalainen	DEF	NJK	30	25	2311	6.7		108	Boris Grigoroffic	DEF	OJK	29	25	2368	12		108	Kari Aalto	DEF	POU	30	27	2494	28									
+109	Taneli Kauko	MID	TVS	30	18	1671	1		109	Samu Heikinnen	MID	OJK	28	25	2201	1		109	Valto Kuopola	MID	NJK	30	23	1871	6.7		109	Elia Aalto	MID	OJK	29	25	2198	12		109	Samuli Ilhalainen	DEF	OJK	30	21	1833	28									
+110	Eetu Ujalainen	DEF	TVS	30	25	2134	1		110	Clément Bechard	MID	KMY	28	24	2007	1		110	Ulpo Oiva	DEF	VLV	30	21	1656	6.7		110	Kimmo Toivonen	GK	VJK	30	30	2700	12		110	Veikka Nikkula	FWD	VLV	30	26	2455	28									
+111	Pirkka Mannerheim	MID	JKP	30	25	2441	1		111	Miska Nikula	DEF	PYR	28	23	2124	1		111	Leo Likkanen	DEF	VLV	30	25	2223	6.7		111	Sulo Pekkala	GK	NSK	30	30	2700	12		111	Viljo Laurila	DEF	KNO	30	25	2303	28									
+112	Valtter Peltonen	MID	JKP	30	17	1555	1		112	Yrjänä Pekkanen	MID	PYR	28	24	1932	1		112	Aake Lipponen	FWD	KNO	30	25	1928	6.7		112	Asser Luoma	DEF	AUL	30	26	2346	12		112	Toppi Kekkonen	DEF	NSK	30	24	2028	27									
+113	Kari Aalto	DEF	POU	30	27	2494	1		113	Yuri Garzinov	MID	KNO	28	26	2276	1		113	Janusz Wieczorek	FWD	OIL	12	6	450	6.6		113	Jasper Ikonen	FWD	KNO	30	10	1134	12		113	Taito Koskela	DEF	AUL	28	23	1880	26									
+114	Aatu Pukki	MID	PTI	30	25	2224	1		114	Taavetti Talonen	DEF	VJS	29	24	2303	1		114	Kaapo Kaupi	FWD	PYR	26	25	2265	6.6		114	Ylmeri Jaakola	FWD	POU	16	12	963	11		114	Matias Keskitalo	FWD	VLV	28	24	2209	26									
+115	Sampo Korpela	DEF	KMY	30	29	2638	1		115	Touko Salmela	MID	VJS	29	14	1297	1		115	Ernesti Nykänen	DEF	INK	26	24	2201	6.6		115	Miska Nikula	DEF	PYR	28	23	2124	11		115	Bierrelaš Iđga	DEF	KMY	29	17	1454	26									
+116	Joona Haapalainen	MID	NSK	30	24	1778	1		116	Yrjä Helkanen	MID	VJS	29	27	2329	1		116	Teijo Virta	FWD	VLV	26	21	1721	6.6		116	Touko Salmela	MID	VJS	29	14	1297	11		116	Mika Hyvärinen	DEF	KNO	29	27	2489	26									
+117	Väino Suomi	MID	AUL	30	24	2317	1		117	Harri Salmi	MID	VJS	29	25	2114	1		117	Usko Rekola	MID	VJS	27	25	2232	6.6		117	Isto Kinnunen	MID	AUL	29	14	1360	11		117	Ralf Ketola	MID	NJK	30	24	2166	26									
+118	Veetti Oksanen	MID	AUL	30	25	1839	1		118	Juhani Väyrynen	DEF	VJK	29	25	2352	1		118	Seet Kivimäki	MID	TVS	27	25	2233	6.6		118	Luukas Inha	MID	INK	29	24	1624	11		118	Kapro Kuismaa	MID	AUL	28	25	2195	25									
+119	Leevi Hautala	DEF	INK	30	20	1782	1		119	Viljam Heiskanen	MID	VJK	29	25	2222	1		119	Villiam Leino	DEF	KNO	27	21	1472	6.6		119	Taneli Kauko	MID	TVS	30	18	1671	11		119	Tatu Kettola	MID	VJK	30	26	1953	25									
+120	Siimo Rautio	MID	INK	30	25	2358	1		120	Benjam Tammi	DEF	TVS	29	27	2448	1		120	Pasi Niskanen	MID	JKP	28	24	2081	6.6		120	Kaleva Soininen	MID	INK	30	13	1342	11		120	Behzad Hajar	DEF	OIL	30	27	2512	25									
+121	Clarenzio Mazziotta	DEF	OIL	30	28	2546	1		121	Luka Anderovic	DEF	OJK	29	24	2170	1		121	Pirkku Viitanen	MID	KMY	28	21	1592	6.6		121	Waltteri Heino	FWD	NSK	13	11	750	10		121	Alfred Räsänen	DEF	KNO	30	25	2366	25									
+122	Valtteri Tuomilainen	DEF	NJK	30	25	2375	1		122	Elia Aalto	MID	OJK	29	25	2198	1		122	Taito Koskela	DEF	AUL	28	23	1880	6.6		122	Seet Kivimäki	MID	TVS	27	25	2233	10		122	Ville Partanen	MID	NJK	27	19	1614	24									
+123	Asseri Sibelius	DEF	VLV	30	25	2353	1		123	Jryi Soro	DEF	PTI	29	25	2321	1		123	Villiam Niinistö	DEF	INK	28	25	2268	6.6		123	Aron Joutsen	MID	PYR	27	16	1425	10		123	Miska Nikula	DEF	PYR	28	23	2124	24									
+124	Anton Rytkönen	DEF	KNO	30	27	2516	1		124	Marko Isotalo	DEF	PTI	29	25	2025	1		124	Deraman Andika	MID	OIL	28	8	1093	6.6		124	Isakko Hartala	DEF	PTI	29	16	1423	10		124	Gabriel Vaaris	MID	NJK	28	23	2132	24									
+125	Yrjö Turpeinen	DEF	KNO	30	25	2354	1		125	Bierrelaš Iđga	DEF	KMY	29	17	1454	1		125	Tenho Lahtisaari	DEF	VLV	28	24	2234	6.6		125	Elmo Aholainen	FWD	VJS	30	7	1028	10		125	Joona Haapalainen	MID	NSK	30	24	1778	24									
+									126	Ohto Virtanen	MID	NSK	29	24	2161	1		126	Touko Salmela	MID	VJS	29	14	1297	6.6		126	Ralf Salo	DEF	JKP	30	26	2225	10		126	Barnabás Tokaji	MID	VLV	30	25	1941	24									
+									127	Ártos Murlainen	DEF	PYR	29	26	2368	1		127	Benjam Tammi	DEF	TVS	29	27	2448	6.6		127	Rávdnár Filpa	FWD	JKP	30	9	1090	10		127	Salari Uljas	MID	OJK	28	13	1327	23									
+									128	Matias Heikinnen	DEF	INK	29	25	2286	1		128	Jeremias Lehtinen	MID	POU	29	26	2406	6.6		128	Kauno Hynkönen	DEF	POU	30	25	2389	10		128	Veeti Pekkanen	DEF	VJK	30	22	1757	23									
+									129	Vilpu Junttila	MID	INK	29	27	2389	1		129	Luka Anderovic	DEF	OJK	29	24	2170	6.6		129	Alfred Räsänen	DEF	KNO	30	25	2366	10		129	Jasper Mauno	DEF	NSK	30	19	1638	23									
+									130	Iivana Koski	DEF	VLV	29	25	2334	1		130	Roope Seppänen	DEF	AUL	29	24	2234	6.6		130	Deraman Andika	MID	OIL	28	8	1093	9		130	Kimmo Arola	DEF	NJK	30	19	1522	23									
+									131	Väino Malinen	MID	KNO	29	9	1007	1		131	Vilpu Junttila	MID	INK	29	27	2389	6.6		131	Wilbur Peters	MID	OIL	28	24	1698	9		131	Navid Lashkari	FWD	NJK	30	28	2467	23									
+									132	Markku Laaksonen	MID	VJS	30	26	2368	1		132	Vilhelm Roudajärven	FWD	INK	29	28	2529	6.6		132	Harri Salmi	MID	VJS	29	25	2114	9		132	Villiam Leino	DEF	KNO	27	21	1472	22									
+									133	Markku Kinnunen	MID	VJK	30	3	717	1		133	Luukas Inha	MID	INK	29	24	1624	6.6		133	Eliel Heino	MID	VJK	30	11	1196	9		133	Yrjä Helkanen	MID	VJS	29	27	2329	22									
+									134	Eliel Heino	MID	VJK	30	11	1196	1		134	Bazhenov Vyacheslavovic	MID	OIL	29	25	2279	6.6		134	Kari Aalto	DEF	POU	30	27	2494	9		134	Anton Seppä	MID	TVS	29	24	2300	22									
+									135	Aato Määttä	GK	TVS	30	30	2700	1		135	Markku Laaksonen	MID	VJS	30	26	2368	6.6		135	Allan Paavola	MID	POU	30	25	1970	9		135	Yuguchi Subaru	DEF	TVS	30	17	1477	22									
+									136	Yuguchi Subaru	DEF	TVS	30	17	1477	1		136	Jarno Olli	FWD	VJS	30	25	1880	6.6		136	Arsi Arola	MID	JKP	27	6	814	8		136	Lawrence Hurst	FWD	OIL	30	27	2511	22									
+									137	Taneli Kauko	MID	TVS	30	18	1671	1		137	Veeti Pekkanen	DEF	VJK	30	22	1757	6.6		137	Matias Heikinnen	DEF	INK	29	25	2286	8		137	Samu Eerola	MID	POU	29	28	2513	21									
+									138	Ralf Salo	DEF	JKP	30	26	2225	1		138	Eliel Heino	MID	VJK	30	11	1196	6.6		138	Håvard Bratvold	MID	OIL	29	27	2460	8		138	Markku Laaksonen	MID	VJS	30	26	2368	21									
+									139	Kauno Hynkönen	DEF	POU	30	25	2389	1		139	Ralf Salo	DEF	JKP	30	26	2225	6.6		139	Kyösti Lipponen	DEF	VJS	30	25	2078	8		139	Kaleva Soininen	MID	INK	30	13	1342	21									
+									140	Alfred Uosukainen	DEF	OJK	30	25	2374	1		140	Valtter Peltonen	MID	JKP	30	17	1555	6.6		140	Aleksi Viitanen	MID	VLV	30	8	967	8		140	Sulevi Oivio	MID	KNO	30	25	2068	21									
+									141	Roberto Tornelli	DEF	OJK	30	25	2011	1		141	Salomo Palander	DEF	JKP	30	25	2344	6.6		141	Sulevi Oivio	MID	KNO	30	25	2068	8		141	Yrjänä Pekkanen	MID	PYR	28	24	1932	20									
+									142	Henri Hirvonen	GK	PTI	30	30	2700	1		142	Noaa Makkunen	MID	POU	30	28	2514	6.6		142	Timothé Vigouroux	FWD	NJK	13	2	348	7		142	Wilbur Peters	MID	OIL	28	24	1698	20									
+									143	Janne Väyrynen	MID	KMY	30	15	1347	1		143	Aatu Pukki	MID	PTI	30	25	2224	6.6		143	Samu Heikinnen	MID	OJK	28	25	2201	7		143	Ralf Siimäs	FWD	VJS	30	28	2512	20									
+									144	Sulo Pekkala	GK	NSK	30	30	2700	1		144	Miika Pulkkinen	MID	PTI	30	13	1276	6.6		144	Gabriel Vaaris	MID	NJK	28	23	2132	7		144	Noaa Makkunen	MID	POU	30	28	2514	20									
+									145	Jaakima Meri	FWD	NSK	30	26	2448	1		145	Quan Jianhong	FWD	KMY	30	29	2632	6.6		145	Aulis Lehto	MID	VLV	28	23	1776	7		145	Aimo Olilla	MID	NSK	30	10	1210	20									
+									146	Toppi Kekkonen	DEF	NSK	30	24	2028	1		146	Toivo Pitkänen	DEF	NSK	30	26	2453	6.6		146	Benjam Tammi	DEF	TVS	29	27	2448	7		146	Asser Luoma	DEF	AUL	30	26	2346	20									
+									147	Aarno Kekkonen	MID	NSK	30	28	2527	1		147	Jaakima Meri	FWD	NSK	30	26	2448	6.6		147	Tomi Aho	DEF	NSK	29	26	2383	7		147	Väino Suomi	MID	AUL	30	24	2317	20									
+									148	Asser Luoma	DEF	AUL	30	26	2346	1		148	Joona Haapalainen	MID	NSK	30	24	1778	6.6		148	Iivana Koski	DEF	VLV	29	25	2334	7		148	Usko Nevalainen	FWD	INK	30	25	2093	20									
+									149	Arnold Radnitzer	MID	INK	30	28	2537	1		149	Jori Nykälainen	GK	PYR	30	30	2700	6.6		149	Veeti Pekkanen	DEF	VJK	30	22	1757	7		149	Maanus Alver	FWD	KMY	26	23	2088	19									
+									150	Clarenzio Mazziotta	DEF	OIL	30	28	2546	1		150	Otso Koivu	FWD	AUL	30	26	2450	6.6		150	Alfred Uosukainen	DEF	OJK	30	25	2374	7		150	Sulevi Honkanen	DEF	PYR	28	11	1305	19									
+									151	Behzad Hajar	DEF	OIL	30	27	2512	1		151	Kaleva Soininen	MID	INK	30	13	1342	6.6		151	Janne Väyrynen	MID	KMY	30	15	1347	7		151	Samuel Uosukainen	FWD	PTI	29	28	2424	19									
+									152	Zsolt Kerekesz	FWD	OIL	30	24	2317	1		152	Clarenzio Mazziotta	DEF	OIL	30	28	2546	6.6		152	Jasper Mauno	DEF	NSK	30	19	1638	7		152	Jori Karjanainen	MID	VJS	30	25	2351	19									
+									153	Yrjö Laukksalainen	DEF	NJK	30	25	2311	1		153	Lawrence Hurst	FWD	OIL	30	27	2511	6.6		153	Anton Rytkönen	DEF	KNO	30	27	2516	7		153	Markku Kinnunen	MID	VJK	30	3	717	19									
+									154	Valtteri Tuomilainen	DEF	NJK	30	25	2375	1		154	Zsolt Kerekesz	FWD	OIL	30	24	2317	6.6		154	Janusz Wieczorek	FWD	OIL	12	6	450	6		154	Valto Kuopola	MID	NJK	30	23	1871	19									
+									155	Jasper Ikonen	FWD	KNO	30	10	1134	1		155	Asseri Sibelius	DEF	VLV	30	25	2353	6.6		155	Huugo Soini	DEF	AUL	27	23	2059	6		155	Teijo Virta	FWD	VLV	26	21	1721	18									
+																		156	Aleksi Viitanen	MID	VLV	30	8	967	6.6		156	Sakari Kauppila	DEF	TVS	28	26	2377	6		156	Touko Salmela	MID	VJS	29	14	1297	18									
+																		157	Heikki Tuomija	MID	VLV	30	11	1166	6.6		157	Eetu Räsänen	MID	PTI	28	24	2111	6		157	Juhani Eerola	MID	PYR	29	25	2356	18									
+																		158	Veeti Niinistö	FWD	VLV	30	19	1689	6.6		158	Petteri Paananen	DEF	KMY	28	25	2256	6		158	Pasi Niskanen	MID	JKP	28	24	2081	17									
+																		159	Barnabás Tokaji	MID	VLV	30	25	1941	6.6		159	Vili Häkämies	DEF	KMY	28	24	2020	6		159	Aatos Helminen	MID	TVS	29	21	1751	17									
+																		160	Anton Rytkönen	DEF	KNO	30	27	2516	6.6		160	Juhani Väyrynen	DEF	VJK	29	25	2352	6		160	Aato Haapala	MID	NJK	29	10	1082	17									
+																		161	Viljo Laurila	DEF	KNO	30	25	2303	6.6		161	Luka Anderovic	DEF	OJK	29	24	2170	6		161	Eliel Heino	MID	VJK	30	11	1196	17									
+																		162	Jasper Ikonen	FWD	KNO	30	10	1134	6.6		162	Torsti Kailonen	DEF	PYR	29	23	1674	6		162	Sulo Pekkala	GK	NSK	30	30	2700	17									
+																		163	Manu Siltala	FWD	KNO	30	25	2324	6.6		163	Stephan Schönbein	DEF	OIL	29	27	2441	6		163	Manu Siltala	FWD	KNO	30	25	2324	17									
+																		164	Markus Virta	MID	VJS	12	7	513	6.5		164	Aato Määttä	GK	TVS	30	30	2700	6		164	Aake Lipponen	FWD	KNO	30	25	1928	17									
+																		165	Waltteri Heino	FWD	NSK	13	11	750	6.5		165	Roberto Tornelli	DEF	OJK	30	25	2011	6		165	Taiwin Pacaka	DEF	OIL	23	14	1137	16									
+																		166	Amon Rabinowicz	MID	OIL	13	11	798	6.5		166	Toivo Pitkänen	DEF	NSK	30	26	2453	6		166	Pasi Venäläinen	MID	NSK	29	27	2455	16									
+																		167	Usko Virtanen	DEF	PYR	15	6	585	6.5		167	Aimo Olilla	MID	NSK	30	10	1210	6		167	Anooshirvan Sayadi	FWD	AUL	29	27	2372	16									
+																		168	Jarmo Hirvonen	MID	INK	18	3	477	6.5		168	Leevi Hautala	DEF	INK	30	20	1782	6		168	Jaakima Meri	FWD	NSK	30	26	2448	16									
+																		169	Miika Koivu	MID	AUL	22	6	704	6.5		169	Albinas Bikulcius	GK	OIL	30	30	2700	6		169	Deraman Andika	MID	OIL	28	8	1093	15									
+																		170	Taiwin Pacaka	DEF	OIL	23	14	1137	6.5		170	Amon Rabinowicz	MID	OIL	13	11	798	5		170	Kusti Mäkinen	DEF	VJS	29	17	1480	15									
+																		171	Onni Jaakolainen	DEF	PYR	23	19	1633	6.5		171	Rauni Bottas	MID	OJK	19	5	601	5		171	Valtter Peltonen	MID	JKP	30	17	1555	15									
+																		172	Arsi Arola	MID	JKP	27	6	814	6.5		172	Ažuolas Vilkis	MID	KMY	22	0	383	5		172	Miika Pulkkinen	MID	PTI	30	13	1276	15									
+																		173	Aron Joutsen	MID	PYR	27	16	1425	6.5		173	Eljas Sundqvist	MID	INK	26	8	844	5		173	Maunu Kanerva	FWD	PTI	30	27	2021	15									
+																		174	Huugo Soini	DEF	AUL	27	23	2059	6.5		174	Vili Lindhölm	DEF	POU	28	26	2326	5		174	Veeti Niinistö	FWD	VLV	30	19	1689	15									
+																		175	Sakari Kauppila	DEF	TVS	28	26	2377	6.5		175	Ártos Murlainen	DEF	PYR	29	26	2368	5		175	Nauli Rangkuti	FWD	POU	24	24	2138	13									
+																		176	Sulevi Honkanen	DEF	PYR	28	11	1305	6.5		176	Juhani Eerola	MID	PYR	29	25	2356	5		176	Kaapo Kaupi	FWD	PYR	26	25	2265	13									
+																		177	Gustá Rávgos	FWD	PYR	28	26	2324	6.5		177	Mika Hyvärinen	DEF	KNO	29	27	2489	5		177	Aron Joutsen	MID	PYR	27	16	1425	13									
+																		178	Yrjänä Pekkanen	MID	PYR	28	24	1932	6.5		178	Väino Malinen	MID	KNO	29	9	1007	5		178	Elhemi Ilhalainen	DEF	POU	28	17	1378	13									
+																		179	Matias Keskitalo	FWD	VLV	28	24	2209	6.5		179	Albert Tikkanen	DEF	VJS	30	25	2394	5		179	Torsti Kailonen	DEF	PYR	29	23	1674	13									
+																		180	Aulis Lehto	MID	VLV	28	23	1776	6.5		180	Lari Ahola	DEF	VJK	30	25	2364	5		180	Kuldar Kuusik	FWD	KMY	30	26	1984	13									
+																		181	Kusti Mäkinen	DEF	VJS	29	17	1480	6.5		181	Yuguchi Subaru	DEF	TVS	30	17	1477	5		181	Rauni Bottas	MID	OJK	19	5	601	12									
+																		182	Harri Salmi	MID	VJS	29	25	2114	6.5		182	Salomo Palander	DEF	JKP	30	25	2344	5		182	Ažuolas Vilkis	MID	KMY	22	0	383	12									
+																		183	Viljam Heiskanen	MID	VJK	29	25	2222	6.5		183	Aleksi Hakkarinen	DEF	KMY	30	25	2394	5		183	Onni Jaakolainen	DEF	PYR	23	19	1633	12									
+																		184	Anton Seppä	MID	TVS	29	24	2300	6.5		184	Manu Honkala	DEF	AUL	30	24	2134	5		184	Gustá Rávgos	FWD	PYR	28	26	2324	12									
+																		185	Veeti Valtonen	MID	JKP	29	24	1757	6.5		185	Behzad Hajar	DEF	OIL	30	27	2512	5		185	Kusti Aalto	FWD	VJK	30	26	2407	12									
+																		186	Elia Aalto	MID	OJK	29	25	2198	6.5		186	Ulpo Oiva	DEF	VLV	30	21	1656	5		186	Aarno Kekkonen	MID	NSK	30	28	2527	12									
+																		187	Pasi Venäläinen	MID	NSK	29	27	2455	6.5		187	Kullervo Pukkinen	MID	OJK	16	0	223	4		187	Veetti Oksanen	MID	AUL	30	25	1839	12									
+																		188	Isto Kinnunen	MID	AUL	29	14	1360	6.5		188	Leevi Paanalainen	DEF	JKP	28	24	2243	4		188	Rhamschosi Ouzahor	FWD	PYR	24	22	1942	11									
+																		189	Lebedintsev Kirillovic	DEF	INK	29	25	2061	6.5		189	Taavetti Talonen	DEF	VJS	29	24	2303	4		189	Otso Koivu	FWD	AUL	30	26	2450	11									
+																		190	Aurélien Beaux	DEF	OIL	29	24	2164	6.5		190	Esko Leppälä	DEF	VJK	29	27	2439	4		190	Albinas Bikulcius	GK	OIL	30	30	2700	11									
+																		191	Håvard Bratvold	MID	OIL	29	27	2460	6.5		191	Jryi Soro	DEF	PTI	29	25	2321	4		191	Kimmo Toivonen	GK	VJK	30	30	2700	10									
+																		192	Elmo Aholainen	FWD	VJS	30	7	1028	6.5		192	Roope Seppänen	DEF	AUL	29	24	2234	4		192	Åsmund Ostenson	FWD	JKP	30	29	2604	10									
+																		193	Lari Ahola	DEF	VJK	30	25	2364	6.5		193	Simeoni Uotila	DEF	TVS	30	25	2334	4		193	Trifonas Moratoulos	FWD	KMY	30	13	1389	10									
+																		194	Tatu Kettola	MID	VJK	30	26	1953	6.5		194	Tamashiya Akahiro	GK	KMY	30	30	2700	4		194	Lennart Joensuu	GK	VLV	30	30	2700	9									
+																		195	Yuguchi Subaru	DEF	TVS	30	17	1477	6.5		195	Kullervo Immonen	GK	AUL	30	30	2700	4		195	Sampsa Haavisto	FWD	AUL	14	7	578	8									
+																		196	Taneli Kauko	MID	TVS	30	18	1671	6.5		196	Clarenzio Mazziotta	DEF	OIL	30	28	2546	4		196	Ylmeri Jaakola	FWD	POU	16	12	963	8									
+																		197	Kalle Mäkeläinen	DEF	JKP	30	20	1597	6.5		197	Lennart Joensuu	GK	VLV	30	30	2700	4		197	Jarmo Hirvonen	MID	INK	18	3	477	8									
+																		198	Eemil Salmi	MID	POU	30	8	952	6.5		198	Tapani Kujala	GK	KNO	30	30	2700	4		198	Isto Kinnunen	MID	AUL	29	14	1360	8									
+																		199	Niklas Venaläinen	DEF	POU	30	25	2141	6.5		199	Yrjö Turpeinen	DEF	KNO	30	25	2354	4		199	Jalmari Sorolainen	FWD	PTI	30	5	899	8									
+																		200	Allan Paavola	MID	POU	30	25	1970	6.5		200	Isak Nanlong	MID	POU	9	2	234	3		200	Usko Virtanen	DEF	PYR	15	6	585	7									
+																		201	Aimo Olilla	MID	NSK	30	10	1210	6.5		201	Markus Virta	MID	VJS	12	7	513	3		201	Kullervo Pukkinen	MID	OJK	16	0	223	7									
+																		202	Toppi Kekkonen	DEF	NSK	30	24	2028	6.5		202	Joel Viitala	MID	PTI	16	3	382	3		202	Arsi Arola	MID	JKP	27	6	814	7									
+																		203	Siimo Rautio	MID	INK	30	25	2358	6.5		203	Miika Koivu	MID	AUL	22	6	704	3		203	Väino Malinen	MID	KNO	29	9	1007	7									
+																		204	Usko Nevalainen	FWD	INK	30	25	2093	6.5		204	Villiam Niinistö	DEF	INK	28	25	2268	3		204	Kullervo Immonen	GK	AUL	30	30	2700	7									
+																		205	Behzad Hajar	DEF	OIL	30	27	2512	6.5		205	Bierrelaš Iđga	DEF	KMY	29	17	1454	3		205	Miika Koivu	MID	AUL	22	6	704	6									
+																		206	Ayuzawa Tetsuyuki	FWD	OIL	30	28	2519	6.5		206	Aurélien Beaux	DEF	OIL	29	24	2164	3		206	Altti Sommerkoski	FWD	JKP	26	22	1691	6									
+																		207	Yrjö Turpeinen	DEF	KNO	30	25	2354	6.5		207	Tommi Koivula	GK	JKP	30	30	2700	3		207	Eljas Sundqvist	MID	INK	26	8	844	6									
+																		208	Sampsa Haavisto	FWD	AUL	14	7	578	6.4		208	Kalle Mäkeläinen	DEF	JKP	30	20	1597	3		208	Tuure Saarela	FWD	VJK	27	24	1738	6									
+																		209	Eljas Sundqvist	MID	INK	26	8	844	6.4		209	Samuli Ilhalainen	DEF	OJK	30	21	1833	3		209	Rávdnár Filpa	FWD	JKP	30	9	1090	6									
+																		210	Eetu Räsänen	MID	PTI	28	24	2111	6.4		210	Andres Silva	GK	NJK	30	30	2700	3		210	Jasper Ikonen	FWD	KNO	30	10	1134	6									
+																		211	Lipót Tóth	MID	PYR	28	27	2436	6.4		211	Sampsa Haavisto	FWD	AUL	14	7	578	2		211	Into Parvianinen	MID	KNO	10	5	408	5									
+																		212	Miska Nikula	DEF	PYR	28	23	2124	6.4		212	Villiam Leino	DEF	KNO	27	21	1472	2		212	Joel Viitala	MID	PTI	16	3	382	5									
+																		213	Wilbur Peters	MID	OIL	28	24	1698	6.4		213	Taito Koskela	DEF	AUL	28	23	1880	2		213	Bazhenov Vyacheslavovic	MID	OIL	29	25	2279	5									
+																		214	Gabriel Vaaris	MID	NJK	28	23	2132	6.4		214	Kusti Mäkinen	DEF	VJS	29	17	1480	2		214	Eemil Salmi	MID	POU	30	8	952	5									
+																		215	Severi Partanen	MID	KNO	28	25	2289	6.4		215	Marko Isotalo	DEF	PTI	29	25	2025	2		215	Henri Hirvonen	GK	PTI	30	30	2700	5									
+																		216	Yrjä Helkanen	MID	VJS	29	27	2329	6.4		216	Karri Ylatola	DEF	NSK	29	25	2327	2		216	Esa Leskinen	MID	NSK	17	3	402	4									
+																		217	Aatos Helminen	MID	TVS	29	21	1751	6.4		217	Jukka Mäkitalo	GK	VJS	30	30	2700	2		217	Jukka Mäkitalo	GK	VJS	30	30	2700	4									
+																		218	Ohto Virtanen	MID	NSK	29	24	2161	6.4		218	Eetu Ujalainen	DEF	TVS	30	25	2134	2		218	Iita Lahtinen	FWD	TVS	30	26	1958	4									
+																		219	Stephan Schönbein	DEF	OIL	29	27	2441	6.4		219	Raino Suominen	GK	POU	30	30	2700	2		219	Matias Kankkunen	MID	NSK	30	27	2440	4									
+																		220	Mika Hyvärinen	DEF	KNO	29	27	2489	6.4		220	Eemil Salmi	MID	POU	30	8	952	2		220	Isak Nanlong	MID	POU	9	2	234	3									
+																		221	Väino Malinen	MID	KNO	29	9	1007	6.4		221	Niklas Venaläinen	DEF	POU	30	25	2141	2		221	Markus Virta	MID	VJS	12	7	513	3									
+																		222	Jori Karjanainen	MID	VJS	30	25	2351	6.4		222	Xi Zhou	GK	OJK	30	30	2700	2		222	Urmas Koskela	MID	TVS	13	5	383	3									
+																		223	Asser Luoma	DEF	AUL	30	26	2346	6.4		223	Henri Hirvonen	GK	PTI	30	30	2700	2		223	Amon Rabinowicz	MID	OIL	13	11	798	3									
+																		224	Väino Suomi	MID	AUL	30	24	2317	6.4		224	Toppi Kekkonen	DEF	NSK	30	24	2028	2		224	Elmo Aholainen	FWD	VJS	30	7	1028	3									
+																		225	Manu Honkala	DEF	AUL	30	24	2134	6.4		225	Ilkka Viitala	GK	INK	30	30	2700	2		225	Jarno Olli	FWD	VJS	30	25	1880	3									
+																		226	Alfred Räsänen	DEF	KNO	30	25	2366	6.4		226	Mateusz Kowalski	DEF	NJK	30	25	2333	2		226	Usko Nenonen	FWD	TVS	30	27	2511	3									
+																		227	Kapro Kuismaa	MID	AUL	28	25	2195	6.3		227	Valtteri Tuomilainen	DEF	NJK	30	25	2375	2		227	Tamashiya Akahiro	GK	KMY	30	30	2700	3									
+																		228	Juhani Eerola	MID	PYR	29	25	2356	6.3		228	Into Parvianinen	MID	KNO	10	5	408	1		228	Jori Nykälainen	GK	PYR	30	30	2700	3									
+																		229	Torsti Kailonen	DEF	PYR	29	23	1674	6.3		229	Usko Virtanen	DEF	PYR	15	6	585	1		229	Ilkka Viitala	GK	INK	30	30	2700	3									
+																		230	Veetti Oksanen	MID	AUL	30	25	1839	6.3		230	Esa Leskinen	MID	NSK	17	3	402	1		230	Waltteri Heino	FWD	NSK	13	11	750	2									
+																		231	Sulevi Oivio	MID	KNO	30	25	2068	6.3		231	Jarmo Hirvonen	MID	INK	18	3	477	1		231	Örjan Linderoth	FWD	VJK	30	10	1244	2									
+																		232	Aarno Kekkonen	MID	NSK	30	28	2527	6.2		232	Elhemi Ilhalainen	DEF	POU	28	17	1378	1		232	Aato Määttä	GK	TVS	30	30	2700	2									
+																		233	Joel Viitala	MID	PTI	16	3	382	6.7		233	Tenho Lahtisaari	DEF	VLV	28	24	2234	1		233	Kalmar Hietala	FWD	TVS	30	8	1021	2									
+																		234	Ažuolas Vilkis	MID	KMY	22	0	383	6.6		234	Taisto Kauppi	DEF	JKP	29	24	2295	1		234	Janusz Wieczorek	FWD	OIL	12	6	450	1									
+																		235	Kullervo Pukkinen	MID	OJK	16	0	223	6.6		235	Kimmo Arola	DEF	NJK	30	19	1522	1		235	Tommi Koivula	GK	JKP	30	30	2700	1									
+																		236	Esa Leskinen	MID	NSK	17	3	402	6.5		236	Viljo Laurila	DEF	KNO	30	25	2303	1		236	Raino Suominen	GK	POU	30	30	2700	1									
+																		237	Isak Nanlong	MID	POU	9	2	234	6.5											237	Xi Zhou	GK	OJK	30	30	2700	1									
+																		238	Timothé Vigouroux	FWD	NJK	13	2	348	6.5											238	Andres Silva	GK	NJK	30	30	2700	1									
+																		239	Urmas Koskela	MID	TVS	13	5	383	6.4																											
+																		240	Into Parvianinen	MID	KNO	10	5	408	6.3																											
