@@ -66,5 +66,39 @@
   "locks": [
    "p:p0023"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-28T23:09:13.778Z",
+  "approved": [],
+  "id": "e337817d",
+  "kind": "deal",
+  "team": "t0061",
+  "teamName": "Real Castavera",
+  "sides": [
+   "t0061",
+   "t0003"
+  ],
+  "names": {
+   "t0061": "Real Castavera",
+   "t0003": "SpVgg Leinenfeld"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0036",
+    "to": "t0061",
+    "fee": 25600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0003": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0036"
+  ]
  }
 ]
