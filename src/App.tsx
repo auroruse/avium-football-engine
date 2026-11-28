@@ -14,7 +14,7 @@ import leaguesRec from "./data/leagues.json";
 import draftsRec from "./data/drafts.json";
 import { sheetsFromRecords } from "./data/sheets.js";
 import { leagueMaps } from "./data/leagues.js";
-import { seasonDivisions, seasonCupName, seasonZones, cupDates, seasonCalendar, matchdayDone, matchdayNow, matchdayLabel, leagueDayOf, leagueDays, seasonHorizon, cupEntry, compPlayerStats, koMatches, groupMatches } from "./data/season.js";
+import { seasonDivisions, seasonCupName, seasonZones, cupDates, seasonCalendar, matchdayDone, matchdayNow, matchdayLabel, leagueDayOf, leagueDays, seasonHorizon, cupEntry, compPlayerStats, koMatches, groupMatches, postSpecs, postBuild } from "./data/season.js";
 import { parseTrades } from "./data/trades.js";
 import { applyLive, liveText } from "./data/live.js";
 import { COLLEGE_SEASON, YEARS, collegeLeagues, collegeMen, gradFor, yearOf } from "./data/colleges.js";
@@ -157,6 +157,11 @@ const LG = leagueMaps(RECORDS.leagues);
 // THE COLLEGE LEAGUES (DESIGN.md, The ANCC) by every name they have gone by. A season of one is conference tables and a
 // playoff: the archive reads it as a tournament where that is the right reading, and nobody goes up or down from it.
 const COLLEGE_COMPS = new Set(RECORDS.leagues.filter(l => l.college).flatMap(l => [l.name, ...(l.formerly || [])]));
+// A league played as conferences, the college's or not (the Antiqan Premier League, 28 November 2026: "structure it like
+// the ANCC league wise"): its season file is the ANCC's shape and the pyramid shows its conferences.
+const CONF_COMPS = new Set(RECORDS.leagues.filter(l => l.conferences?.length).flatMap(l => [l.name, ...(l.formerly || [])]));
+// A conference's own cup (the Northern and Southern Cups), by name, to the league its conference is in.
+const CONF_CUPS = new Map(RECORDS.leagues.flatMap(l => (l.conferences || []).filter(c => c.cup).map(c => [c.cup, l.name])));
 // THE REGISTRY SERVER (server/worker.js) signs editors in with GitHub, checks each save against the rules and commits it.
 // Coming back from GitHub, the address carries the session (#avium_session=...): it is taken out here, before the app's
 // own address handling reads the hash, and the page the person left is put back. The session says who they are and
@@ -1966,7 +1971,7 @@ const T_SEASON_STAKES = { pre: [], koFollows: false, useZones: false, advPerGrou
 // A long list draws a hundred rows and a Load More under them (the user, 28 November 2026: "Most people don't look past the
 // top 100 anyway, so maybe a load more button?").
 const LIST_STEP = 100;
-const T_SEASON_ZONE_COLORS = { cwc: "#5e9c6b", cws: "#4a7ab5", up: "#5e9c6b", playoff: "#4a7ab5", down: "#bf616a" };
+const T_SEASON_ZONE_COLORS = { cwc: "#5e9c6b", cws: "#4a7ab5", up: "#5e9c6b", playoff: "#4a7ab5", down: "#bf616a", relPlayoff: "#d08770" };
 function bracketSeeds(n) {
   let s = [1]; while (s.length < n) { const m = s.length * 2 + 1; const e = []; for (const v of s) { e.push(v); e.push(m - v); } s = e; } return s;
 }
@@ -2984,6 +2989,8 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       // detection to read, so the historical league folders are named outright.
                       ao: "Alemannische Oberliga", "2ao": "2. Alemannische Oberliga", "3l": "3. Liga", "1aa": "1. Alemannische Amateursliga", ca: "Championnat Arvernois",
                       epl: "Elvesterian Premier League",
+                      // Antiqa: the league of two conferences, and its three cups (the national one and each conference's).
+                      apl: "Antiqan Premier League", anc: "Antiqan National Cup", ncup: "Northern Cup", scup: "Southern Cup",
                       natl: "Nations League", eufa: "EUFA Championship", pfa: "PFA Championship",
                       vafc: "VAFC Championship", conseaf: "CONSEAF Championship",
                       // Played through 1934 and filed as 1935, because a qualifying campaign belongs
@@ -3499,9 +3506,9 @@ const UX_HOME_PAGES = [["home", "Overview"], ["teams", "Teams"], ["players", "Pl
 // THE ARCHIVE'S COMPETITIONS (Competitions, 9 October 2026): what kind each is, the nation a domestic one belongs to, and
 // every name one goes by, for an address read before the archive's index has arrived.
 const UX_KINDS = [["league", "Leagues"], ["cup", "Cups"], ["intl", "International"], ["retired", "Retired"]];
-const uxKindOf = (c) => (ARCHIVED_COMPS.includes(c) ? "retired" : COMP_SCOPE[c] ? "intl" : Object.values(LEAGUE_CUPS).includes(c) ? "cup" : "league");
-const uxNatOf = (c) => LEAGUE_NAT[c] || LEAGUE_NAT[Object.keys(LEAGUE_CUPS).find(l => LEAGUE_CUPS[l] === c)] || null;
-const UX_COMP_NAMES = [...new Set([...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS, ...Object.keys(LEAGUE_NAT), ...Object.values(LEAGUE_CUPS), ...Object.values(PSTATS_COMP)])];
+const uxKindOf = (c) => (ARCHIVED_COMPS.includes(c) ? "retired" : COMP_SCOPE[c] ? "intl" : Object.values(LEAGUE_CUPS).includes(c) || CONF_CUPS.has(c) ? "cup" : "league");
+const uxNatOf = (c) => LEAGUE_NAT[c] || LEAGUE_NAT[Object.keys(LEAGUE_CUPS).find(l => LEAGUE_CUPS[l] === c)] || LEAGUE_NAT[CONF_CUPS.get(c)] || null;
+const UX_COMP_NAMES = [...new Set([...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS, ...Object.keys(LEAGUE_NAT), ...Object.values(LEAGUE_CUPS), ...CONF_CUPS.keys(), ...Object.values(PSTATS_COMP)])];
 // Head To Head pairs national sides in the international calendar and the retired championships, and clubs everywhere else.
 const uxH2hKindOf = (c) => ((COMP_SCOPE[c] && COMP_SCOPE[c] !== "clubs") || ARCHIVED_COMPS.includes(c) ? "nt" : "clubs");
 // A stage reached as a rank, the further the lower: a winner 1, a runner-up 2, a round of sixteen 16, a group 100.
@@ -11077,10 +11084,23 @@ export default function App() {
   // A SEASON'S FILES, A COMPETITION EACH: the archive keeps a league and a cup apart, so each division and the cup has its
   // own season file and its own stats sheet, the figures those of its own matches (compPlayerStats). `which` is a
   // division's index or "cup".
+  // A division's playoffs go into its file after its table, the way the archive holds NL2's (`## Promotion Playoff`): its
+  // own, and a relegation playoff it sent a side to. A league of conferences is one file, the ANCC's shape (Conferences,
+  // then its final as the Playoff), whichever of its conferences is exported.
+  const tPostMd = (gi) => tGroups.map((x, xi) => [x, xi]).filter(([x, xi]) => x.post?.rounds && x.post.spec.kind !== "final" && (xi === gi || x.post.spec.lower === gi))
+    .map(([x]) => [`## ${x.post.spec.name}`, "", ...x.post.rounds.filter(rd => rd.matches.some(m => m.result))
+      .flatMap(rd => [`### ${rd.name}`, "", seasonKoRows(rd.matches, x.post.spec.legs === 2), ""])].join("\n")).join("\n");
   const tExportComp = (which, kind) => {
-    const cup = which === "cup", g = cup ? null : tGroups[which], name = cup ? tCupName : g.name;
-    if (kind === "md") dlText(`${name}.md`, buildSeasonMd({ title: name, groups: cup ? [] : [g], ko: cup ? tKO : null, tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: null }), "text/markdown;charset=utf-8");
-    else tExportStatsTsv(compPlayerStats(tPlayerStats, cup ? koMatches(tKO) : groupMatches(g), !cup), `${name} Player Stats.tsv`);
+    const cup = which === "cup", g = cup ? null : tGroups[which], name = cup ? tCupName : g.league || g.name;
+    const conf = !cup && g.league ? tGroups.filter(x => x.league === g.league) : null, fin = conf ? conf.find(x => x.post?.rounds && x.post.spec.kind === "final") : null;
+    const fko = fin ? { rounds: fin.post.rounds } : null;
+    if (kind === "md") {
+      const md = conf ? buildSeasonMd({ title: name, groups: conf, ko: fko, tiebreakers: tConfig.tiebreakers, koLegs: 1, stages: ["Conferences", "Playoff"] })
+        : buildSeasonMd({ title: name, groups: cup ? [] : [g], ko: cup ? tKO : null, tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: null });
+      const extra = cup || conf ? "" : tPostMd(+which);
+      dlText(`${name}.md`, extra ? md.replace(/\n*$/, "\n\n---\n\n") + extra.trim() + "\n" : md, "text/markdown;charset=utf-8");
+    }
+    else tExportStatsTsv(compPlayerStats(tPlayerStats, cup ? koMatches(tKO) : conf ? [...conf.flatMap(groupMatches), ...koMatches(fko)] : groupMatches(g), !cup), `${name} Player Stats.tsv`);
   };
   const slotExport = (id) => {
     const payload = id === tActiveSlot ? buildSlotPayload() : readSlot(id);
@@ -11197,7 +11217,7 @@ export default function App() {
   // A SEASON IS MADE FROM A NATION, ITS FORMAT OFF ITS LEAGUES' RECORDS (the user, 26 November 2026), set on each league's
   // page (src/data/leagues.js): a division's legs and how many go up and down, and the cup's from the highest division
   // that enters it.
-  const tDivCfg = (d) => ({ legs: Math.max(1, Math.min(4, +d.rec?.legs || 2)), up: +d.rec?.up || 0, down: +d.rec?.down || 0, playoff: +d.rec?.playoff || 0, cwc: +d.rec?.cwc || 0, cws: +d.rec?.cws || 0 });
+  const tDivCfg = (d) => ({ legs: Math.max(1, Math.min(4, +d.rec?.legs || 2)), up: +d.rec?.up || 0, down: +d.rec?.down || 0, playoff: +d.rec?.playoff || 0, cwc: +d.rec?.cwc || 0, cws: +d.rec?.cws || 0, relPlayoff: +d.rec?.relPlayoff || 0 });
   const seasonFmtOf = (divs) => { const head = (divs || []).find(d => d.rec?.cup), cup = head?.rec?.cup || "";
     return { cupOn: !!cup, cupName: cup || undefined, koLegs: head?.rec?.cupLegs === 2 ? 2 : 1, cupDraw: !head?.rec?.cupFixed, thirdPlace: false, koFinalOneLeg: false, koAwayGoals: true }; };
   const tCupName = tSeason ? (tConfig.cupName ?? seasonCupName(tSeasonDivs)) || "Cup" : "";
@@ -11246,8 +11266,11 @@ export default function App() {
       const divs = seasonDivisions(genTeams, railLeague, curRecs.leagues), sf = seasonFmtOf(divs);
       setTConfig(c => ({ ...c, ...sf }));
       const grps = divs.map((d, i) => { const c = tDivCfg(d);
-        const g = { label: GL[i] || String(i + 1), name: d.name, teams: d.teams, schedule: [], standings: [], legs: c.legs, zones: seasonZones(i === 0 ? { ...c, up: 0, playoff: 0 } : c, T_SEASON_ZONE_COLORS) };
+        const g = { label: GL[i] || String(i + 1), name: d.name, teams: d.teams, schedule: [], standings: [], legs: c.legs, zones: seasonZones(i === 0 || d.league ? { ...c, up: 0, playoff: 0 } : c, T_SEASON_ZONE_COLORS),
+          ...(d.league ? { league: d.league } : null) };
         initGroup(g, "roundRobin", c.legs); return g; });
+      // Its postseason, off the records (src/data/season.js postSpecs): drawn once the tables it draws on are final.
+      const pss = postSpecs(divs); grps.forEach((g, i) => { if (pss[i]) g.post = { spec: pss[i], rounds: null }; });
       // Best first for the cup: the higher division, then the rating. The best sit the first round out.
       const order = divs.flatMap(d => [...d.teams].sort((a, b) => (b.skill || 0) - (a.skill || 0)));
       const ko = sf.cupOn && order.length >= 2 ? seasonCupBuild(order, false, sf.cupDraw, new RNG(Date.now())) : null;
@@ -12097,17 +12120,65 @@ export default function App() {
   // on the final's date, and the next round is drawn as the last tie comes in. All of it against one ledger, so who is
   // banned, hurt or tired on a matchday is what the matchday before left.
   // `scope` is tSimScope's: "" the calendar, a division's index, or "cup". A division's day plays its round alone.
+  // THE POSTSEASON (src/data/season.js postSpecs): each division's playoff, drawn off the final tables once they are, its
+  // rounds played in order against the season's one ledger, a tie the way a cup tie is (extra time and penalties, the
+  // two legs of a relegation playoff in one job, no away goals). Its yellows go on the league's count.
+  const tPostOwners = (ng, div) => ng.map((g, gi) => [g, gi]).filter(([g, gi]) => g.post?.spec && (div < 0 || gi === div || g.post.spec.lower === div || (g.post.spec.groups || []).includes(div)));
+  const tPostLeft = (ng, div) => tPostOwners(ng, div).reduce((a, [g]) => a + (g.post.rounds ? g.post.rounds.reduce((b, r) => b + r.matches.filter(m => !m.result).length, 0) : g.post.spec.kind === "promo" ? Math.max(1, (g.post.spec.n || 2) - 1) : g.post.spec.k || 1), 0);
+  const tPostJob = (m, legs, unavailSet, stamData, G, K, seed, isFinal) => {
+    const two = legs === 2;
+    const ctx = (us, them) => ({ stakes: computeKOStakes({ isFinal, isThirdPlace: false, isTwoLeg: two, leg: null }), ourSkill: us.skill, oppSkill: them.skill, nextOppSkill: null,
+      isKnockout: true, isFinal, isThirdPlace: false, isLastGroupGame: false, remainingGames: 0 });
+    const hSq = filterSquad(m.home.squad, m.home.name, unavailSet, stamData, ctx(m.home, m.away)), aSq = filterSquad(m.away.squad, m.away.name, unavailSet, stamData, ctx(m.away, m.home));
+    const urg = { home: hSq?._matchIntensity ?? 0, away: aSq?._matchIntensity ?? 0, ...lastMeeting(G, K, m.home.name, m.away.name) }, mg = { home: m.home.mgmt ?? null, away: m.away.mgmt ?? null };
+    if (!two) return { kind: "single", seed, a: [m.home.skill, m.away.skill, true, m.home.style, m.away.style, m.home.formation, m.away.formation, "home", m.home.strategy, m.away.strategy, hSq, aSq, urg, null, tConfig.injuries !== false, mg] };
+    return { kind: "twoLeg", seed, a: [m.home.skill, m.away.skill, m.home.style, m.away.style, m.home.formation, m.away.formation, "home", "away", m.home.strategy, m.away.strategy, false, hSq, aSq, urg, tConfig.injuries !== false, mg] };
+  };
+  const tPostAccum = (m, unavailSet) => {
+    const r = m.result; if (!r || r.partial) return;
+    const acc = (t, gf, ga, w, d, cards, pd) => accumulateMatchStats(t, gf, ga, w, d, cards, unavailSet, pd, false)?.diffs;
+    if (r.twoLeg) {
+      const a = r.leg1?.home || 0, b = r.leg1?.away || 0, c = r.leg2?.home || 0, e = r.leg2?.away || 0;
+      r.statDiffs = { leg1: { home: acc(m.home, a, b, a > b, a === b, r.cards?.leg1?.home, r.playerData?.leg1?.home), away: acc(m.away, b, a, b > a, a === b, r.cards?.leg1?.away, r.playerData?.leg1?.away) },
+        leg2: { home: acc(m.home, e, c, e > c, c === e, r.cards?.leg2?.away, r.playerData?.leg2?.away), away: acc(m.away, c, e, c > e, c === e, r.cards?.leg2?.home, r.playerData?.leg2?.home) } };
+    } else {
+      const w = koWinner(m), hg = r.ftHome + (r.et?.home || 0), ag = r.ftAway + (r.et?.away || 0);
+      r.statDiffs = { home: acc(m.home, hg, ag, w === m.home, hg === ag && !r.pen, r.cards?.home, r.playerData?.home), away: acc(m.away, ag, hg, w === m.away, hg === ag && !r.pen, r.cards?.away, r.playerData?.away) };
+    }
+  };
+  const tPostPlay = async (ng, ko, div, baseSeed, prog) => {
+    for (const [g, gi] of tPostOwners(ng, div)) {
+      const P = g.post;
+      if (!P.rounds) { ng.forEach(x => { x.standings = recalcStandings(x, tConfig.tiebreakers); }); P.rounds = postBuild(P.spec, ng); if (!P.rounds) continue; }
+      for (let ri = 0; ri < P.rounds.length; ri++) {
+        const rd = P.rounds[ri], todo = rd.matches.map((m, mi) => [m, mi]).filter(([m]) => m.home && m.away && !m.result);
+        if (todo.length) {
+          tSimEnv.current = { ng, ko, md: null };
+          const out = tOutNow(ng, ko);
+          decrementBans(new Set(todo.flatMap(([m]) => [m.home.name, m.away.name])));
+          const stam = tConfig.staminaCarry ? psRead() : null;
+          const jobs = todo.map(([m, mi]) => tPostJob(m, P.spec.legs, out, stam, ng, ko, jobSeed(baseSeed, `p_${gi}_${ri}_${mi}`), ri === P.rounds.length - 1));
+          const res = await simPool.run(jobs, prog.tick); prog.add(jobs.length);
+          todo.forEach(([m], i) => { m.result = res[i]; tPostAccum(m, out); });
+        }
+        const nx = P.rounds[ri + 1]; if (!nx) continue;
+        rd.matches.forEach((m, mi) => { const w = m.result ? koWinner(m) : null, t = nx.matches[Math.floor(mi / 2)]; if (!t || !w) return; if (mi % 2 === 0) t.home = w; else t.away = w; });
+      }
+    }
+  };
   const tSeasonSim = (all, scope = "") => tRunSim(true, "tSeasonSim", async () => {
     const ng = structuredClone(tGroups), ko = tKO ? structuredClone(tKO) : null, cal = seasonCalOf(ng, ko), baseSeed = Date.now() >>> 0;
     const div = scope !== "" && scope !== "cup" ? +scope : -1;
     const idx = seasonPending(scope, cal, ng, ko).slice(0, all ? undefined : 1);
-    if (!idx.length) return;
+    // Sim Season plays the postseason after the last league round; once the league is done it is all that is left.
+    const post = scope !== "cup" && (all || !idx.length) ? tPostLeft(ng, div) : 0;
+    if (!idx.length && !post) return;
     const roundsOf = (md) => md.r.map((ri, gi) => [gi, ri]).filter(([gi, ri]) => ri >= 0 && (div < 0 || gi === div));
     let total = 0;
     for (const i of idx) { const md = cal[i];
       if (md.k === "l") roundsOf(md).forEach(([gi, ri]) => { total += (ng[gi].schedule[ri] || []).filter(m => m && !m.result && m.home?.name && m.away?.name).length; });
       else total += ko.rounds[md.ri].matches.filter(m => !m.bye && !(m.result && !m.result.partial)).length + (md.tp ? 1 : 0); }
-    const prog = tProg(total);
+    const prog = tProg(total + post);
     for (const i of idx) {
       const md = cal[i];
       tSimEnv.current = { ng, ko, md: i };
@@ -12121,6 +12192,7 @@ export default function App() {
       }
     }
     ng.forEach(g => { g.standings = recalcStandings(g, tConfig.tiebreakers); });
+    if (post) await tPostPlay(ng, ko, div, baseSeed, prog);
     setTGroups(ng); if (ko) setTKO(ko);
   });
   // The cup's next round is drawn whichever way the last tie of a round came in: simmed, typed or played live.
@@ -12355,6 +12427,7 @@ export default function App() {
   const [ledgerAdd, setLedgerAdd] = useState([]);
   const ledger = useMemo(() => (ARTERRA ? [] : [...(pstats?.finance || []), ...ledgerAdd]), [pstats, ledgerAdd]);
   const finBal = useMemo(() => balancesOf(ledger), [ledger]);
+  const finBalTop = useMemo(() => Math.max(1, ...finBal.values()), [finBal]);   // the richest club's balance, a balance bar's full width
   const finIdx = useMemo(() => { const by = new Map(); for (const r of ledger) (by.get(r.team) || by.set(r.team, []).get(r.team)).push(r); return by; }, [ledger]);
   const finBooks = useMemo(() => (ARTERRA ? new Set() : booksSet(recBase)), [recBase]);
   const finLeagueOf = (k) => BOOKS.clubs[k]?.league || recTeam.get(k)?.group || "";
@@ -12573,6 +12646,7 @@ export default function App() {
   const [trOpen, setTrOpen] = useState(null);        // Trades: the offer open (a request's id), or null for a deal being made
   const [trDeal, setTrDeal] = useState(null);        // the deal on show: { sides (this person's club first), fa (Free Agents open), tab, moves, counter }
   const [trPick, setTrPick] = useState(null);        // the man whose destination is being asked (kind + id)
+  const [trOffersOpen, setTrOffersOpen] = useState(false);   // the Deal header's Offers list, open
   const [trQ, setTrQ] = useState("");                // the search over free agents
   const [trBusy, setTrBusy] = useState(false);
   const [trMsg, setTrMsg] = useState(null);          // { ok | bad, text }: what the last send or answer did
@@ -13039,7 +13113,7 @@ export default function App() {
     for (const c of by.keys()) { const n = uxNatOf(c); if (n && uxKindOf(c) === "league") natRank.set(n, Math.min(natRank.get(n) ?? 999, lgOrd.get(c) ?? 999)); }
     const rank = (c) => { const k = uxKindOf(c), n = uxNatOf(c);
       return k === "intl" ? [0, intlOrd.get(c) ?? 99, 0] : k === "retired" ? [3, ARCHIVED_COMPS.indexOf(c), 0] : [n ? 1 : 2, natRank.get(n) ?? 999, k === "cup" ? 9 : leagueTier(c) || 1]; };
-    return [...by.entries()].map(([name, ss]) => ({ name, kind: uxKindOf(name), nat: uxNatOf(name), college: COLLEGE_COMPS.has(name), seasons: ss.slice().sort((a, b) => a.ord - b.ord) }))
+    return [...by.entries()].map(([name, ss]) => ({ name, kind: uxKindOf(name), nat: uxNatOf(name), college: COLLEGE_COMPS.has(name) || CONF_COMPS.has(name), seasons: ss.slice().sort((a, b) => a.ord - b.ord) }))
       .sort((a, b) => { const x = rank(a.name), y = rank(b.name); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.name.localeCompare(b.name); });
   }, [pstats]);
   const uxArcBy = useMemo(() => new Map(uxArc.map(c => [c.name, c])), [uxArc]);
@@ -15338,6 +15412,12 @@ export default function App() {
   // This person's clubs, by league (every club for the overseer).
   const trOwnClubs = () => edSides.map(([h, l]) => [h, l.filter(t => !isNational(t)).map(trTeamItem)]).filter(([, l]) => l.length);
   // What can join a deal: free agency (when it is not in it yet), then every club not in it, by nation.
+  // TWO CLUBS TO A DEAL (Moukden and Kirin, 29 November 2026: "Only allow 2-club trades"): club 1 and one other party,
+  // another club or free agency. `trOther` is that party ("FA" for free agency), `trStrip` takes it out with its moves.
+  const trOther = (d) => (d.fa ? "FA" : d.sides[1] || null);
+  const trStrip = (d, k) => (k === "FA" ? { fa: false, moves: d.moves.filter(m => !trIsMan(m) || trFrom(m)) }
+    : { sides: d.sides.filter(x => x !== k), moves: d.moves.filter(m => m.to !== k && (trIsMan(m) ? trFrom(m) : m.from) !== k) });
+  const trTouches = (d, k) => (k === "FA" ? d.moves.some(m => trIsMan(m) && !trFrom(m)) : d.moves.some(m => m.to === k || (trIsMan(m) ? trFrom(m) : m.from) === k));
   const trAddable = (dl) => {
     const by = new Map();
     for (const t of curRecs.teams) {
@@ -15431,7 +15511,7 @@ export default function App() {
     // One place to go: there and back with a click. None (a club alone with free agency): released. More: ask.
     const click = () => { if (dests.length > 1) { setTrPick(p => (p === key ? null : key)); return; }
       const to = dests.length ? dests[0] : null; put(m && (m.to || null) === to ? undefined : to); };
-    const tag = m ? (!m.to ? "Released" : "To " + trCode(m.to)) : kind === "player" && trLoan(id) ? "On Loan" : null;
+    const tag = m ? (!m.to ? "Released" : <>{uxIcon("fwd", "ux-xs")}{trCode(m.to)}</>) : kind === "player" && trLoan(id) ? "On Loan" : null;
     return (
       <Fragment key={key}>
         <div className={"ux-tr-row" + st + (lk ? " ux-held" : "") + (pick ? " ux-pk" : "")} title={lk ? "Waiting On Another Offer" : undefined}>
@@ -15439,7 +15519,7 @@ export default function App() {
             <b className="ux-tr-pos" style={{ ...mono, color: kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</b>
             <PlayerShot name={r?.name || ""} size={26} />
             <span className="ux-tr-nm"><SlideName text={name} /></span>
-            {tag && <span className={"ux-tr-tag" + st}>{tag}</span>}
+            {tag && <span className={"ux-tr-tag" + st} title={m?.to ? "To " + trName(m.to) : undefined}>{tag}</span>}
             {trValue(kind, id)}
             {r && (kind === "manager" ? uxBadge(r.ovr) : manBadge(id, r.ovr))}
           </button>
@@ -15456,6 +15536,17 @@ export default function App() {
           </div>)}
       </Fragment>);
   };
+  // ITS BALANCE under a club's name (the user, 29 November 2026: "Show the club's balance below their name, with a bar"):
+  // now, and where the deal leaves it; the bar against the richest club in the game, what the deal spends cut out of it in
+  // red, what it brings in added in green.
+  const trBalBar = (key, after) => {
+    const now = finBal.get(key) || 0, aft = after ?? now, w = (v) => `${Math.max(0, Math.min(1, v / finBalTop)) * 100}%`, lo = Math.max(0, Math.min(now, aft));
+    return (
+      <span className="ux-tr-bal" title={`Balance ${finM(now)}${aft !== now ? `, ${finM(aft)} After The Deal` : ""}`}>
+        <span className="ux-tr-balt"><b style={{ ...mono, color: now < 0 ? "var(--ux-loss)" : undefined }}>{finM(now)}</b>
+          {aft !== now && <>{uxIcon("fwd", "ux-xs")}<b style={{ ...mono, color: aft < now ? "var(--ux-loss)" : "var(--ux-win)" }}>{finM(aft)}</b></>}</span>
+        <span className="ux-tr-bar"><i style={{ width: w(lo) }} />{aft !== now && <i className={aft < now ? "ux-out" : "ux-in"} style={{ width: `calc(${w(Math.max(now, aft))} - ${w(lo)})` }} />}</span>
+      </span>); };
   // A club in the deal as it stands: its manager, its eleven and its bench, counted against its places, asking who makes
   // way when it would hold too many; its picks in the coming draft under the bench. `head` is its name or the picker that
   // changes it.
@@ -15477,7 +15568,7 @@ export default function App() {
           <button type="button" className="ux-btnreset ux-tr-man" disabled={!live || held || !dests.length} aria-pressed={!!m} onClick={click}>
             <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>PK</b>
             <span className="ux-tr-nm">Pick <span style={mono}>{p.n}</span>, {draftNow.year} Draft</span>
-            {m && <span className="ux-tr-tag ux-st-out">To {trCode(m.to)}</span>}
+            {m && <span className="ux-tr-tag ux-st-out" title={"To " + trName(m.to)}>{uxIcon("fwd", "ux-xs")}{trCode(m.to)}</span>}
             <span className="ux-tr-val" style={mono}>{finM(worth)}</span>
           </button>
         </div>); };
@@ -15485,7 +15576,8 @@ export default function App() {
       <div className="ux-tr-h">
         {tm && <TeamCrest team={tm} size={34} />}
         <span className="ux-tr-hn">{head || <b><SlideName text={t.name.trim()} /></b>}
-          <span>{edDots(tm?.league || t.group, natOptions.name.get(edNatOf(key)) || edNatOf(key))}</span></span>
+          <span>{edDots(tm?.league || t.group, natOptions.name.get(edNatOf(key)) || edNatOf(key))}</span>
+          {finBooks.has(key) && !!pstats && trBalBar(key, trPayOf(plan)?.sides?.[key]?.after)}</span>
         {r && (r.approved || []).includes(key) && <span className="ux-tr-ok">{uxIcon("check", "ux-xs")}Accepted</span>}
         <span className={"ux-tr-cnt" + (count > sq.length ? " ux-over" : "")} title="Men For Places"><b style={mono}>{count}</b>/<span style={mono}>{sq.length}</span></span>
       </div>
@@ -15528,11 +15620,9 @@ export default function App() {
   // Free Agents).
   const trOthers = (dl, plan, edit, r) => {
     const others = dl.sides.slice(1), changing = edit && !dl.counter;
-    const tabs = [...others, ...(dl.fa ? ["FA"] : [])], tab = tabs.includes(dl.tab) ? dl.tab : tabs[0] || null;
-    const strip = (d, k) => (k === "FA" ? { fa: false, moves: d.moves.filter(m => !trIsMan(m) || trFrom(m)) }
-      : { sides: d.sides.filter(x => x !== k), moves: d.moves.filter(m => m.to !== k && (trIsMan(m) ? trFrom(m) : m.from) !== k) });
+    const tabs = [...others, ...(dl.fa ? ["FA"] : [])], tab = tabs.includes(dl.tab) ? dl.tab : tabs[0] || null, strip = trStrip;
     const drop = (k) => trSet(d => ({ ...d, ...strip(d, k), tab: null }));
-    // Picking club 2 puts it in place of the one on show; Add brings another beside it.
+    // Picking club 2 puts it in place of the one on show (two clubs to a deal: there is no adding a third).
     const swap = (it) => trSet(d => { const base = tab ? { ...d, ...strip(d, tab) } : d;
       return it.k === "FA" ? { ...base, fa: true, tab: "FA" } : { ...base, sides: [...base.sides, it.k], tab: it.k }; });
     const add = (it) => trSet(d => (it.k === "FA" ? { ...d, fa: true, tab: "FA" } : { ...d, sides: [...d.sides, it.k], tab: it.k }));
@@ -15541,7 +15631,7 @@ export default function App() {
     const head = changing && tab ? <UxSidePick label="Club 2" value={tab === "FA" ? "FA" : tab} groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-sp" bare onPick={swap} /> : null;
     return (
       <section className="ux-panel ux-grow ux-tr-col" aria-label="Club 2">
-        {(tabs.length > 1 || (changing && tabs.length > 0)) && (
+        {tabs.length > 1 && (
           <div className="ux-tr-tabs" role="tablist" aria-label="Other Clubs">
             {tabs.length > 1 && tabs.map(k => { const on = k === tab, tm = k === "FA" ? null : teamOfKey(k);
               return (
@@ -15550,7 +15640,6 @@ export default function App() {
                   {tm ? <TeamCrest team={tm} size={16} /> : <span className="ux-tr-fai ux-sm" style={mono}>FA</span>}<SlideName text={label(k)} /></button>
                 {changing && <button type="button" className="ux-btnreset ux-cb-x" aria-label={"Take Out " + label(k)} onClick={() => drop(k)}>{uxIcon("close", "ux-xs")}</button>}
               </span>); })}
-            {changing && <UxSidePick label="Add Club" value="" groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-add" bare onPick={add} />}
           </div>)}
         {!tab ? (changing
           ? <div className="ux-tr-h"><span className="ux-tr-hn"><UxSidePick label="Pick Club 2" value="" groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-sp" bare onPick={add} /></span></div>
@@ -15561,7 +15650,7 @@ export default function App() {
   // THE LEDGER between the squads: a row for each man and pick in the deal, from where to where, his value and his price;
   // under it each club's money, balance and wages before and after; then who pays whom, whether it fits, and what can be
   // done with it: Confirm, Send Offer, Apply Now, or an offer's Accept, Counter and Decline.
-  const trLedger = (dl, plan, pay, r, edit) => {
+  const trLedger = (dl, plan, pay, r, edit, offers) => {
     const all = dl.moves.map(m => (trIsMan(m) ? { ...m, from: trFrom(m) } : m)).filter(m => m.kind !== "cash");
     const fits = !!plan && !plan.errors.length && !(pay && pay.errors.length);
     const keys = dl.sides.filter(k => k === dl.sides[0] || all.some(m => m.from === k || m.to === k)), parts = keys.slice(1);
@@ -15576,10 +15665,11 @@ export default function App() {
       const priced = trPriced(m.from, m.to);
       return (
         <tr key={m.kind + (pk ? m.draft + m.n : m.id)}>
-          <td><span className="ux-pos" style={{ color: pk || m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</span></td>
-          <td><div className="ux-tc">{!pk && <PlayerShot name={p?.name || ""} size={20} />}<span className="ux-nm"><SlideName text={name} /></span></div></td>
-          <td className="ux-c">{pk ? null : p && (m.kind === "manager" ? uxBadge(p.ovr) : manBadge(m.id, p.ovr))}</td>
-          <td><span className="ux-tr-route">{crest(m.from)}{uxIcon("fwd", "ux-xs")}{m.to ? crest(m.to) : <span className="ux-dim">Released</span>}</span></td>
+          <td><div className="ux-tr-mv">{pk ? <span className="ux-tr-pkc" style={mono}>PK</span> : <PlayerShot name={p?.name || ""} size={28} />}
+            <span className="ux-tr-mvt"><span className="ux-tr-mvn"><SlideName text={name} /></span>
+              <span className="ux-tr-route"><b className="ux-tr-mvp" style={{ ...mono, color: pk || m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</b>
+                {crest(m.from)}{uxIcon("fwd", "ux-xs")}{m.to ? crest(m.to) : <span className="ux-dim">Released</span>}</span></span>
+            {!pk && p && (m.kind === "manager" ? uxBadge(p.ovr) : manBadge(m.id, p.ovr))}</div></td>
           <td className={"ux-n" + (v ? "" : " ux-dim")} style={mono}>{v ? finM(v) : "–"}</td>
           <td className="ux-n">{!priced ? <span className="ux-dim">{m.from ? "–" : "Free"}</span> : edit
             ? <span className="ux-tr-price">
@@ -15598,7 +15688,7 @@ export default function App() {
       const ft = (a, b, bad) => <span style={mono}>{finM(a)}{b != null && b !== a && <>{uxIcon("fwd", "ux-xs")}<b style={bad ? { color: "var(--ux-loss)" } : undefined}>{finM(b)}</b></>}</span>;
       return (
         <tr key={k}>
-          <td><div className="ux-tc">{teamOfKey(k) && <TeamCrest team={teamOfKey(k)} size={16} />}<span><SlideName text={trName(k)} /></span></div></td>
+          <td title={trName(k)}><span className="ux-tr-lc">{teamOfKey(k) && <TeamCrest team={teamOfKey(k)} size={16} />}<b style={mono}>{trCode(k)}</b></span></td>
           <td className="ux-n" style={{ ...mono, color: !$?.net ? undefined : $.net > 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{$?.net ? finM($.net, true) : <span className="ux-dim">&#8211;</span>}</td>
           <td className="ux-n">{book ? ft(bal, $ ? $.after : null, $ && $.after < 0) : <span className="ux-dim">&#8211;</span>}</td>
           <td className="ux-n">{book ? ft(wNow, wAft) : <span className="ux-dim">&#8211;</span>}</td>
@@ -15634,16 +15724,18 @@ export default function App() {
       <section className="ux-panel ux-grow ux-tr-led" aria-label="Deal">
         <div className="ux-ph"><h2 className="ux-pt">{r ? ((r.rounds || 1) > 1 ? "Counter" : "Offer") : "Deal"}</h2>
           {r && <span className="ux-rq-by"><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>}
-          {edit && !dl.counter && <button type="button" className="ux-btnreset ux-btn ux-ph-btn" onClick={() => setTrTg(g => ({ ...(g || {}), open: true }))}>{uxIcon("search", "ux-xs")}Find Players</button>}</div>
+          <span className="ux-tr-hb">{offers}
+            <button type="button" className="ux-btnreset ux-btn" onClick={() => { setTrOffersOpen(false); trNew(); }}>{uxIcon("plus", "ux-xs")}New Deal</button>
+            {edit && !dl.counter && <button type="button" className="ux-btnreset ux-btn" onClick={() => setTrTg(g => ({ ...(g || {}), open: true }))}>{uxIcon("search", "ux-xs")}Find Players</button>}</span></div>
         <div className="ux-pbody">
           {!all.length ? <div className="ux-empty">None</div> : (<>
             <table className="ux-tbl ux-tr-lt">
-              <colgroup><col style={{ width: 44 }} /><col /><col style={{ width: 40 }} /><col style={{ width: 132 }} /><col style={{ width: 62 }} /><col style={{ width: 138 }} /><col style={{ width: 30 }} /></colgroup>
-              <thead><tr><th>Pos</th><th>Moving</th><th className="ux-c">Rtg</th><th>From / To</th><th className="ux-n">Value</th><th className="ux-n">Price</th><th aria-label="Take Out" /></tr></thead>
+              <colgroup><col /><col style={{ width: 70 }} /><col style={{ width: 160 }} /><col style={{ width: 28 }} /></colgroup>
+              <thead><tr><th>Moving</th><th className="ux-n">Value</th><th className="ux-n">Price</th><th aria-label="Take Out" /></tr></thead>
               <tbody>{all.map(row)}</tbody>
             </table>
             <table className="ux-tbl ux-tr-lt">
-              <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 128 }} /><col style={{ width: 112 }} /><col style={{ width: 56 }} /></colgroup>
+              <colgroup><col style={{ width: 76 }} /><col style={{ width: 76 }} /><col /><col /><col style={{ width: 56 }} /></colgroup>
               <thead><tr><th>Club</th><th className="ux-n">Net</th><th className="ux-n">Balance</th><th className="ux-n">Wages</th><th className="ux-n">{trBanded(plan) ? "Out / In" : "Places"}</th></tr></thead>
               <tbody>{keys.map(club)}</tbody>
             </table></>)}
@@ -15717,9 +15809,13 @@ export default function App() {
       value: (a, b) => b.gain / Math.max(a.v, 1e6) - a.gain / Math.max(b.v, 1e6) || b.gain - a.gain, age: (a, b) => (a.age ?? 99) - (b.age ?? 99) || b.gain - a.gain }[sort];
     const all = !cur ? [] : trTargets(lead, cur.pl, cur.rt).filter(x => !trLocked("player", x.id) && !trLoan(x.id));
     const rows = all.filter(x => fits(x) && (trTg.anyone || x.sellable)).sort(by).slice(0, 80);
-    const add = (x) => trSet(d => { const has = d.moves.some(m => m.kind === "player" && m.id === x.id), rest = d.moves.filter(m => !(m.kind === "player" && m.id === x.id));
+    // Two clubs to a deal: a man of another club than club 2 comes in only while club 2 has nothing in it, and takes its place.
+    const party = (x) => x.at || "FA", shut = (x) => { const o = trOther(dl); return !!o && o !== party(x) && trTouches(dl, o) && !inDeal(x.id); };
+    const add = (x) => trSet(d0 => { const has = d0.moves.some(m => m.kind === "player" && m.id === x.id), o = trOther(d0);
+      if (!has && o && o !== party(x) && trTouches(d0, o)) return d0;
+      const d = !has && o && o !== party(x) ? { ...d0, ...trStrip(d0, o) } : d0, rest = d.moves.filter(m => !(m.kind === "player" && m.id === x.id));
       if (has) return { ...d, moves: rest };
-      return { ...d, ...(x.at ? { sides: d.sides.includes(x.at) ? d.sides : [...d.sides, x.at], tab: d.sides.length < 2 ? x.at : d.tab } : { fa: true }),
+      return { ...d, ...(x.at ? { sides: d.sides.includes(x.at) ? d.sides : [...d.sides, x.at], tab: x.at } : { fa: true, tab: "FA" }),
         moves: [...rest, { kind: "player", id: x.id, to: lead, ...(x.at && x.v && trPriced(x.at, lead) ? { fee: trRound(x.v) } : null) }] }; });
     const money = (label, key, v, ph) => (
       <label className="ux-fp-in"><span>{label}</span><span className="ux-tr-money"><i>$</i><input type="number" min="0" step="0.5" inputMode="decimal" style={mono} aria-label={label + " Price"}
@@ -15778,7 +15874,8 @@ export default function App() {
                         <td className="ux-sep">{!x.at ? <span className="ux-dim">&#8211;</span> : c.bench ? <span className="ux-dim">Bench Player</span>
                           : c.by ? <span className="ux-fp-cov"><span><SlideName text={nm(c.by.id)} /></span><b style={{ ...mono, color: c.drop > TR_COVER ? "var(--ux-loss)" : undefined }}>{c.by.rt}</b></span>
                           : <span style={{ color: "var(--ux-loss)" }}>None</span>}</td>
-                        <td className="ux-n"><button type="button" className={"ux-btnreset ux-btn ux-fp-add" + (on ? " ux-on" : "")} aria-pressed={on} onClick={() => add(x)}>
+                        <td className="ux-n"><button type="button" className={"ux-btnreset ux-btn ux-fp-add" + (on ? " ux-on" : "")} aria-pressed={on} disabled={shut(x)}
+                          title={shut(x) ? "Two Clubs To A Deal" : undefined} onClick={() => add(x)}>
                           {uxIcon(on ? "check" : "plus", "ux-xs")}{on ? "Added" : "Add"}</button></td>
                       </tr>); })}</tbody>
                 </table>)}
@@ -15788,25 +15885,32 @@ export default function App() {
       </div></>);
   };
   // THE OFFERS down the left: New Deal, then Your Move, Waiting, Declined and (the overseer) those between others.
-  const trRail = (groups, open) => (
-    <section className="ux-panel ux-grow ux-ed-rail">
-      <div className="ux-ph"><button type="button" className="ux-btnreset ux-btn ux-btn-pri ux-ed-new" onClick={() => trNew()}>{uxIcon("plus", "ux-s")}New Deal</button></div>
-      <div className="ux-ed-list" role="listbox" aria-label="Offers">
-        {groups.map(([h, list]) => list.length > 0 && (
-          <Fragment key={h}>
-            <div className="ux-ed-lh">{h}<b style={mono}>{list.length}</b></div>
-            {list.map(r => { const ss = r.sides || [r.team, r.other].filter(Boolean), mine = trMineIn(r), them = ss.filter(k => k !== mine), tm = teamOfKey(them[0]), n = (r.moves || []).filter(trIsMan).length;
-              const nm = (k) => (r.names || {})[k] || trName(k);
-              return (
-              <button key={r.id} type="button" role="option" aria-selected={open?.id === r.id} className={"ux-btnreset ux-ed-row ux-tr-rr" + (open?.id === r.id ? " ux-on" : "")} onClick={() => trView(r)}>
-                {tm ? <TeamCrest team={tm} size={22} /> : <span className="ux-crest-gap" style={{ width: 22 }} />}
-                <span className="ux-tr-rt"><b><SlideName text={nm(them[0]) + (them.length > 1 ? ` And ${them.length - 1} More` : "")} /></b>
-                  <span>{(r.rounds || 1) > 1 ? "Counter" : "Offer"}<span className="ux-ed-dot">&middot;</span><span style={mono}>{n}</span> {n === 1 ? "Man" : "Men"}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span></span>
-              </button>); })}
-          </Fragment>))}
-        {!groups.some(([, l]) => l.length) && <div className="ux-empty-sm ux-ed-none">No Offers</div>}
-      </div>
-    </section>);
+  // THE OFFERS, under a button in the Deal header (the user, 29 November 2026, of the column they had: "does the deal sidebar
+  // need its own fucking space at all???"): your move, waiting, declined, and the overseer's between others.
+  const trOffers = (groups, open) => { const n = groups.reduce((a, [, l]) => a + l.length, 0), mine = groups[0]?.[1].length || 0;
+    return (
+      <span className="ux-tr-ofs">
+        <button type="button" className={"ux-btnreset ux-btn" + (trOffersOpen ? " ux-on" : "")} aria-expanded={trOffersOpen} onClick={() => setTrOffersOpen(o => !o)}>
+          Offers{n > 0 && <b className={"ux-tr-ofn" + (mine ? " ux-hot" : "")} style={mono}>{n}</b>}{uxIcon("caret", "ux-xs")}</button>
+        {trOffersOpen && (<>
+          <div className="ux-tr-ofx" onClick={() => setTrOffersOpen(false)} />
+          <div className="ux-tr-ofl ux-ed-list" role="listbox" aria-label="Offers">
+            {groups.map(([h, list]) => list.length > 0 && (
+              <Fragment key={h}>
+                <div className="ux-ed-lh">{h}<b style={mono}>{list.length}</b></div>
+                {list.map(r => { const ss = r.sides || [r.team, r.other].filter(Boolean), me = trMineIn(r), them = ss.filter(k => k !== me), tm = teamOfKey(them[0]), k = (r.moves || []).filter(trIsMan).length;
+                  const nm = (x) => (r.names || {})[x] || trName(x);
+                  return (
+                  <button key={r.id} type="button" role="option" aria-selected={open?.id === r.id} className={"ux-btnreset ux-ed-row ux-tr-rr" + (open?.id === r.id ? " ux-on" : "")}
+                    onClick={() => { setTrOffersOpen(false); trView(r); }}>
+                    {tm ? <TeamCrest team={tm} size={22} /> : <span className="ux-crest-gap" style={{ width: 22 }} />}
+                    <span className="ux-tr-rt"><b><SlideName text={nm(them[0]) + (them.length > 1 ? ` And ${them.length - 1} More` : "")} /></b>
+                      <span>{(r.rounds || 1) > 1 ? "Counter" : "Offer"}<span className="ux-ed-dot">&middot;</span><span style={mono}>{k}</span> {k === 1 ? "Man" : "Men"}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span></span>
+                  </button>); })}
+              </Fragment>))}
+            {!n && <div className="ux-empty-sm ux-ed-none">No Offers</div>}
+          </div></>)}
+      </span>); };
   // The cart's items that touch these clubs go with a deal (user, 11 October 2026), so nothing arranged is lost.
   const trItemsFor = (keys) => cartList.filter(it => it.groups.some(g => g.kind === "teams" && keys.includes(g.id)));
   const trMini = (items) => { let c = { v: 1, players: {} };
@@ -15864,17 +15968,16 @@ export default function App() {
     const others = overseer ? deals.filter(r => !r.declined && !yourMove.includes(r) && !waiting.includes(r)) : [];
     const r = trOpen ? deals.find(x => x.id === trOpen) || null : null;
     const dl = trDeal && (r || !trOpen) ? trDeal : trFresh(), edit = !r || !!dl.counter, plan = trPlanOf(dl), pay = trPayOf(plan);
-    const rail = trRail([["Your Move", yourMove], ["Waiting", waiting], ["Declined", declined], ...(overseer ? [["Between Others", others]] : [])], r);
+    const offers = trOffers([["Your Move", yourMove], ["Waiting", waiting], ["Declined", declined], ...(overseer ? [["Between Others", others]] : [])], r);
     if (!dl.sides.length) return (
-      <div className="ux-body ux-ed ux-tr">{rail}<section className="ux-panel ux-grow"><div className="ux-empty">No Clubs Of Yours</div></section></div>);
+      <div className="ux-body ux-ed ux-tr ux-tr-none"><section className="ux-panel ux-grow"><div className="ux-ph"><span className="ux-tr-hb">{offers}</span></div><div className="ux-empty">No Clubs Of Yours</div></section></div>);
     const head = edit && !dl.counter
       ? <UxSidePick label="Club 1" value={dl.sides[0]} groups={trOwnClubs()} placeholder="Search Your Clubs" cls="ux-tr-sp" bare
           onPick={it => trSet(d => ({ ...d, sides: [it.k], fa: d.fa, tab: null, moves: [] }))} /> : null;
     return (
       <div className="ux-body ux-ed ux-tr">
-        {rail}
         <section className="ux-panel ux-grow ux-tr-col" aria-label={trName(dl.sides[0])}>{trCol(dl.sides[0], dl, plan, edit, head, r)}</section>
-        {trLedger(dl, plan, pay, r, edit)}
+        {trLedger(dl, plan, pay, r, edit, offers)}
         {trOthers(dl, plan, edit, r)}
         {trFind(dl, pay)}
       </div>);
@@ -18768,7 +18871,7 @@ export default function App() {
   };
   // A college league's conferences, each in its last season's finishing order.
   const uxNatConfs = (r, lasts) => {
-    const lg = (curRecs.leagues || []).find(l => l.college && (l.name === r.g.comp || (l.formerly || []).includes(r.g.comp)));
+    const lg = (curRecs.leagues || []).find(l => l.conferences?.length && (l.name === r.g.comp || (l.formerly || []).includes(r.g.comp)));
     if (!lg?.conferences?.length) return null;
     const L = lasts.get(r.g.comp), text = L ? lgMd[L.s.id.replace(/\.tsv$/i, ".md")] : null, ok = typeof text === "string";
     // A conference lists its clubs' records; the clubs here are the app's sides, matched by name as the preset is.
@@ -18782,7 +18885,7 @@ export default function App() {
   };
   // Every club the nation page shows, top division first, each row left to right, then the pools.
   const uxNatClubs = (n) => { const { rows, pools, lasts } = uxNatLayout(n);
-    return [...rows.flatMap(r => (COLLEGE_COMPS.has(r.g.comp) && uxNatConfs(r, lasts)?.confs.flatMap(c => c.clubs.map(x => x.t))) || r.clubs.map(x => x.t)),
+    return [...rows.flatMap(r => (CONF_COMPS.has(r.g.comp) && uxNatConfs(r, lasts)?.confs.flatMap(c => c.clubs.map(x => x.t))) || r.clubs.map(x => x.t)),
       ...pools.flatMap(p => p.clubs)]; };
 
   // ════ A NATION: its national side as a banner, then its football as a pyramid ════
@@ -18880,7 +18983,7 @@ export default function App() {
                 </div>
               </div>
               <div className="ux-pyr" onMouseLeave={() => setPyrHover(null)}>
-                {rows.map(r => (COLLEGE_COMPS.has(r.g.comp) && confRail(r)) || rail(r.g.comp, rowHead(r), r.clubs.map(x => club(x.t, x, r.tier === 1 && x.pos === 1))))}
+                {rows.map(r => (CONF_COMPS.has(r.g.comp) && confRail(r)) || rail(r.g.comp, rowHead(r), r.clubs.map(x => club(x.t, x, r.tier === 1 && x.pos === 1))))}
                 {pools.map(p => rail("p:" + p.name, <span className="ux-pyr-name">{p.name}</span>, p.clubs.map(t => club(t, undefined, false))))}
                 {!n.clubs.length && <div className="ux-empty" style={{ textAlign: "center", marginTop: 18 }}>No Clubs</div>}
                 {pyrHover && <UxPop at={pyrHover}>{regTeamCard(pyrHover.t, pyrHover.px)}</UxPop>}
@@ -21412,7 +21515,9 @@ export default function App() {
       const cup = sc === "cup", gi = sc !== "" && !cup ? +sc : -1, i = (seasonPending(sc, tCal, tGroups, tKO))[0], md = i != null ? tCal[i] : null;
       const cupNow = md && md.k === "c" ? <span key="md" className="ux-uce-run ux-tc"><CupMark cup={tCupName} size={16} />{uxTitle(tKO.rounds[md.ri].name)}{md.leg ? ", Leg " + md.leg : ""}</span> : null;
       out.push(<span key="sc" className="ux-tsimsc">{uxPick("Sim", sc, comps, setTSimScope)}</span>);
-      if (!md) out.push(<span key="md" className="ux-uce-run">Finished</span>);
+      if (!md && !cup && tPostLeft(tGroups, gi) && tPostOwners(tGroups, gi).some(([g]) => g.post.rounds || postBuild(g.post.spec, tGroups)))
+        out.push(<span key="md" className="ux-uce-run">Postseason</span>, btn("a", "Sim Playoffs", () => tSeasonSim(true, sc)));
+      else if (!md) out.push(<span key="md" className="ux-uce-run">Finished</span>);
       else if (gi >= 0) out.push(<span key="md" className="ux-uce-run">Matchday <b style={mono}>{md.r[gi] + 1}</b> Of <b style={mono}>{tGroups[gi].schedule.length}</b></span>,
         btn("r", "Sim Matchday", () => tSeasonSim(false, sc)), btn("a", "Sim Season", () => tSeasonSim(true, sc)));
       else if (cup) out.push(cupNow, btn("r", "Sim Cup Round", () => tSeasonSim(false, sc)), btn("a", "Sim Cup", () => tSeasonSim(true, sc)));
@@ -22259,14 +22364,30 @@ export default function App() {
   // A season's competitions, for its pickers: a division each by its index, and the cup.
   const uxTSeasonComps = () => [...tGroups.map((g, gi) => [String(gi), g.name]), ...(tKO ? [["cup", tCupName]] : [])];
   // When a season is over: each division's champions and the cup's winners.
+  const uxTPost = () => tGroups.filter(g => g.post?.rounds).map(g => {
+    const fin = g.post.rounds[g.post.rounds.length - 1]?.matches[0], w = fin?.result ? koWinner(fin) : null;
+    return { g, name: g.post.spec.kind === "rel" ? g.post.spec.name : g.post.spec.kind === "final" ? g.post.spec.name : `${g.name} ${g.post.spec.name}`, w, fin }; });
   const uxTSeasonSummary = () => uxPanel("Summary", null, (
     <div className="ux-pbody ux-fit">{[...tGroups.map(g => { const r = g.standings[0]; return [g.name, r ? (g.teams || []).find(t => t.name === r.name) || r : null, r ? r.pts + " Pts" : null]; }),
-      ...(tKO?.champion ? [[tCupName, tKO.champion, uxTKoScore(tKO.rounds[tKO.rounds.length - 1].matches[0])]] : [])].filter(([, t]) => t).map(([label, t, v]) => (
+      ...(tKO?.champion ? [[tCupName, tKO.champion, uxTKoScore(tKO.rounds[tKO.rounds.length - 1].matches[0])]] : []),
+      ...uxTPost().filter(x => x.w).map(x => [x.name, x.w, uxTKoScore(x.fin)])].filter(([, t]) => t).map(([label, t, v]) => (
       <div key={label} className="ux-ldr ux-sm" role="link" tabIndex={0} onClick={() => openTeam(t)} onKeyDown={e => { if (e.key === "Enter") openTeam(t); }}>
         <span className="ux-ldr-cat" title={label}>{label}</span>
         <span className="ux-ldr-who"><TeamCrest team={t} size={18} /><span className="ux-ldr-nm ux-gold">{t.name}</span></span>
         <span className="ux-ldr-v" style={mono}>{v ?? ""}</span>
-      </div>))}</div>));
+      </div>))}
+      {uxTPost().map(({ g, name }) => (
+        <div key={"po" + g.name} className="ux-tpost">
+          <div className="ux-tpost-h">{name}</div>
+          {g.post.rounds.map(rd => rd.matches.filter(m => m.home && m.away).map((m, mi) => { const w = m.result ? koWinner(m) : null;
+            return (
+              <div key={rd.name + mi} className="ux-tpost-r">
+                <span className="ux-tpost-rd ux-dim">{uxTitle(rd.name)}</span>
+                <span className={"ux-tpost-t" + (w === m.home ? " ux-strong" : "")}><TeamCrest team={m.home} size={16} /><SlideName text={m.home.name} /></span>
+                <span className="ux-tpost-s" style={mono}>{m.result ? uxTKoScore(m) : "–"}</span>
+                <span className={"ux-tpost-t ux-r" + (w === m.away ? " ux-strong" : "")}><SlideName text={m.away.name} /><TeamCrest team={m.away} size={16} /></span>
+              </div>); }))}
+        </div>))}</div>));
   // A season's Overview: the division picked as its table, or the cup as its bracket, beside the matchday being played.
   const renderUxTSeason = () => {
     const comps = uxTSeasonComps(), pick = comps.some(([k]) => k === tCompPick) ? tCompPick : comps[0][0], cup = pick === "cup", gi = cup ? -1 : +pick, g = cup ? null : tGroups[gi];

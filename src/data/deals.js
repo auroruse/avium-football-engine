@@ -40,6 +40,8 @@ export function dealPlan(rec, draft, deal, h) {
   const keys = dealSides(deal), sides = keys.map(k => byKey.get(k)), nm = (t) => t.name.trim();
   if (!keys.length || sides.some(t => !t)) return { errors: ["A side in the deal is gone"], need: [] };
   if (sides.some(isNat)) return { errors: ["National sides are not traded"], need: [] };
+  // Two clubs to a deal (Moukden and Kirin, 29 November 2026: "Only allow 2-club trades").
+  if (keys.length > 2) return { errors: ["A deal is between two clubs"], need: [] };
   const clubOf = new Map(), mgrOf = new Map();
   for (const t of next.teams) if (!isNat(t)) {
     for (const id of ids(t)) if (id) clubOf.set(id, teamKey(t));

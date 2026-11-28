@@ -299,14 +299,8 @@ console.log("deals (Trades, 11 October 2026)");
   const B2 = rec.teams.find(t => t.file === "NCH" && t.id !== B.id);
   const ovn = plan(OV, { deals: [{ sides: [k(B), k(B2)], offer: true, moves: [{ kind: "player", id: b[old(B, 12)], to: k(B2) }, { kind: "player", id: ids(B2)[old(B2, 12)], to: k(B) }] }] });
   ok("an offer between his own nation's clubs is refused", ovn.errors.some(e => /Nobody else answers/.test(e)), ovn.errors);
-  const tri = plan(ED, { deals: [{ sides: [k(A), k(B), k(C)], moves: [{ kind: "player", id: a[old(A, 12)], to: k(B) }, { kind: "player", id: b[old(B, 12)], to: k(C) }, { kind: "player", id: c[old(C, 12)], to: k(A) }] }] }), r3 = tri.requests[0];
-  ok("a three-club swap waits on both other nations", !tri.errors.length && Object.keys(r3?.needs || {}).sort().join() === [k(B), k(C)].sort().join() && r3.sides.length === 3, tri);
-  const n3 = settle(SKJ_ED, r3, "accept");
-  ok("one club's accept leaves it waiting on the other", !n3.done && JSON.stringify(n3.request?.approved) === JSON.stringify([k(C)]), n3);
-  const y3 = settleRequest(rec, { ...editors, overseers: [] }, n3.request, NCH_ED, "accept", h);
-  ok("the last club's accept puts it live", y3.done && clubOf(y3.apply, a[old(A, 12)]) === B.id && clubOf(y3.apply, b[old(B, 12)]) === C.id && clubOf(y3.apply, c[old(C, 12)]) === A.id, y3);
-  const c3 = settle(SKJ_ED, r3, "counter", { moves: [{ kind: "player", id: a[old(A, 12)], to: k(B) }, { kind: "player", id: b[old(B, 12)], to: k(C) }, { kind: "player", id: c[old(C, 13)], to: k(A) }], others: [r3] });
-  ok("a counter from one club waits on every other again", !c3.errors.length && c3.request.team === k(C) && Object.keys(c3.request.needs).sort().join() === [k(A), k(B)].sort().join() && !c3.request.approved.length, c3); }
+  const tri = plan(ED, { deals: [{ sides: [k(A), k(B), k(C)], moves: [{ kind: "player", id: a[old(A, 12)], to: k(B) }, { kind: "player", id: b[old(B, 12)], to: k(C) }, { kind: "player", id: c[old(C, 12)], to: k(A) }] }] });
+  ok("a three-club deal is refused: two clubs to a deal", tri.errors.some(e => /between two clubs/.test(e)) && !tri.apply && !tri.requests.length, tri); }
 
 console.log("a nation's clubs without its national side (the user, 11 October 2026)");
 { const KAR_ED = "zezelandnationstates-hash", TC = rec.teams.find(t => t.file === "TUR" && t.nation === "TUR"), TN = rec.teams.find(t => t.file === "AVIUM" && t.code === "TUR");

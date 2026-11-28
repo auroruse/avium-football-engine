@@ -2331,7 +2331,25 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 
 /* TRADES (DESIGN.md "Editor", 11 October 2026; rebuilt 28 November 2026): the offers down the left, club 1, the deal as
    a ledger, club 2. Find Players opens over the page. */
-.ux-tr { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+.ux-tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+.ux-tr.ux-tr-none { grid-template-columns: minmax(0, 1fr); }
+/* The Deal header: Offers, New Deal, Find Players, at the right. */
+.ux-tr-hb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.ux-tr-hb .ux-btn { gap: 6px; }
+.ux-tr-ofs { position: relative; }
+.ux-tr-ofn { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; display: inline-grid; place-items: center; font-size: 11px; background: var(--ux-panel-3); color: var(--ux-text); }
+.ux-tr-ofn.ux-hot { background: var(--ux-accent); color: var(--ui-on-accent); }
+.ux-tr-ofx { position: fixed; inset: 0; z-index: 60; }
+.ux-tr-ofl { position: absolute; z-index: 61; top: calc(100% + 6px); right: 0; width: 320px; max-height: 420px; overflow-y: auto; padding: 6px;
+  border-radius: 8px; border: 1px solid var(--ux-line-2); background: var(--ux-panel); box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
+/* A man in the ledger: his face, his name, and under it his place and where he goes. */
+.ux-tr-mv { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ux-tr-mvt { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.ux-tr-mvn { font-size: 13px; font-weight: 600; color: var(--ux-text); min-width: 0; }
+.ux-tr-mvp { width: 30px; font-size: 11px; font-weight: 700; }
+.ux-tr-mv .ux-tr-route { font-size: 11px; }
+.ux-tr-pkc { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; background: var(--ux-panel-3); color: var(--ux-text-2); }
+.ux-tr-lt tbody tr:has(.ux-tr-mv) td { height: 46px; }
 .ux-tr-led { min-width: 0; }
 .ux-tr-led .ux-ph-btn { gap: 6px; }
 .ux-tr-lt + .ux-tr-lt { margin-top: 14px; }
@@ -2402,7 +2420,7 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-tr-row.ux-held { opacity: .45; }
 .ux-tr-row.ux-tr-open { padding-left: 6px; gap: 8px; }
 .ux-tr-row.ux-tr-open:hover { background: none; }
-.ux-tr-tag { flex: none; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ux-text-2); background: var(--ux-panel-3); }
+.ux-tr-tag { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ux-text-2); background: var(--ux-panel-3); }
 .ux-tr-tag.ux-st-out { color: var(--ux-draw); background: color-mix(in srgb, var(--ux-draw) 18%, transparent); }
 .ux-tr-tag.ux-st-in { color: var(--ux-win); background: color-mix(in srgb, var(--ux-win) 18%, transparent); }
 .ux-tr-tag.ux-st-rel { color: var(--ux-loss); background: color-mix(in srgb, var(--ux-loss) 18%, transparent); }
@@ -3355,3 +3373,21 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 /* Load More under a long list (LIST_STEP in App.tsx). */
 .ux-tbl tr.ux-more td { text-align: center; padding: 10px 0; border-bottom: 0; }
 .ux-tbl tr.ux-more:hover td { background: none; }
+
+/* A season's playoffs under its summary (uxTPost in App.tsx). */
+.ux-tpost { margin-top: 12px; }
+.ux-tpost-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ux-text-2); padding: 0 0 6px; }
+.ux-tpost-r { display: grid; grid-template-columns: 96px minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center; gap: 8px; height: 28px; font-size: 12px; }
+.ux-tpost-rd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ux-tpost-t { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ux-tpost-t.ux-r { justify-content: flex-end; text-align: right; }
+.ux-tpost-s { text-align: center; }
+
+/* A club's balance under its name in a deal (trBalBar): the figure now and after, a bar against the richest club. */
+.ux-tr-hn > .ux-tr-bal { display: flex; align-items: center; gap: 8px; margin-top: 2px; overflow: visible; }
+.ux-tr-balt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ux-text-3); }
+.ux-tr-balt b { font-weight: 600; color: var(--ux-text); }
+.ux-tr-bar { flex: 1 1 auto; min-width: 60px; max-width: 220px; height: 6px; border-radius: 3px; background: var(--ux-panel-3); display: flex; overflow: hidden; }
+.ux-tr-bar > i { height: 100%; background: var(--ux-text-2); }
+.ux-tr-bar > i.ux-out { background: var(--ux-loss); }
+.ux-tr-bar > i.ux-in { background: var(--ux-win); }

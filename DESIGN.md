@@ -1847,7 +1847,26 @@ the saves, export and import) works on a season as it stands.
 
 - **Any nation.** The divisions are the leagues the sides picked play in, off the league records (tier, cup, up, down).
   The Preset menu's Seasons lists one a nation, its clubs picked and its cup named; where a nation's leagues enter
-  different cups (Hanan and Uray Tantanakuy) each is a season of its own. A nation with no cup plays its leagues alone.
+  different cups each is a season of its own. A nation with no cup plays its leagues alone.
+- **A league of conferences** (the Antiqan Premier League, 28 November 2026: "two conferences -> conference
+  championship with a separate cup per conference, so structure it like the ANCC league wise") is one league record
+  with `conferences` ({ name, clubs, and its own cup, cwc, cws }) and `final`, the name of its conference final. A season
+  plays it as its conferences, a division each (`seasonDivisions`; `g.league` names the league), and the season's cup is
+  the league's (the Antiqan National Cup); a conference's own cup is not played in a season. Its file is the ANCC's shape,
+  one for the league: `## Conferences` (each table, the finalists in bold, then every round), `## Playoff` (the final).
+  The pyramid shows it as its conferences; a conference's cup is a cup of the nation (CONF_CUPS).
+- **The postseason** (the user, 28 November 2026: "for Nichirian and Varahmehri postseasons: 1. Add relegation playoff
+  between second last in Melli and 2nd in Balande 2. Add promotion playoffs for 3-10th NL2 teams"; played by the sim,
+  the relegation playoff over two legs). Off the records (`postSpecs`), owned by one division (`g.post`, saved with it),
+  drawn off the final tables once they are (`postBuild`) and played after the last league round by Sim Season, or by
+  Sim Playoffs once the league is done. A promotion playoff is a division's `playoff` places after its `up`, best against
+  worst (3v10, 4v9, 5v8, 6v7), one leg at the higher place; a relegation playoff is a division's `relPlayoff` places above
+  the drop against the next division's playoff places, over `relPlayoffLegs` legs, the lower side at home first (the
+  division below then plays no promotion playoff of its own); a conference final is the conference winners, once, the
+  better record at home. Extra time and penalties, no away goals, yellows on the league's count. The summary shows each
+  playoff's winner and its ties; a division's export carries its playoffs after its table as the archive holds NL2's
+  (`## Promotion Playoff`), a relegation playoff in both divisions' files. Records: NL2 `playoff: 8`; Mellī
+  `relPlayoff: 1, relPlayoffLegs: 2`, Bālande `playoff: 1`; the zones mark a Relegation Playoff place.
 - **The calendar** is worked out from the divisions' rounds and the cup's rounds, never kept (`seasonCalendar`). League
   days number the longest division's rounds; a shorter division's rounds are spread over them evenly, first and last on
   the first and last; the cup's dates before the final follow league days spread evenly, and the final (with the
