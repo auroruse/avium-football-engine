@@ -34,40 +34,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-28T23:18:47.083Z",
-  "approved": [],
-  "id": "1addcf7d",
-  "kind": "deal",
-  "team": "t0145",
-  "teamName": "Pietari FK",
-  "sides": [
-   "t0145",
-   "t0011"
-  ],
-  "names": {
-   "t0145": "Pietari FK",
-   "t0011": "Velesi Prauvenburg"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p2524",
-    "to": "t0011",
-    "fee": 12000000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0011": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p2524"
-  ]
- },
- {
   "by": "mrrv533-creator",
   "at": "2026-11-28T23:19:01.308Z",
   "approved": [],
