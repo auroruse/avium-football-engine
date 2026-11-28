@@ -148,5 +148,39 @@
   "locks": [
    "p:p2524"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-28T23:18:07.417Z",
+  "approved": [],
+  "id": "b94e66bd",
+  "kind": "deal",
+  "team": "t0243",
+  "teamName": "Concordia Hakata",
+  "sides": [
+   "t0243",
+   "t0287"
+  ],
+  "names": {
+   "t0243": "Concordia Hakata",
+   "t0287": "Daryā Shushabad"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1374",
+    "to": "t0243",
+    "fee": 22000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0287": [
+    "GeneralVarah"
+   ]
+  },
+  "locks": [
+   "p:p1374"
+  ]
  }
 ]
