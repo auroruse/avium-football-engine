@@ -757,3 +757,51 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 327	1936	2026-11-28T18:17:10.093Z	player	p5618	Kamron ARISMENDI	ST/LW	72	22	2100000			t0046	FC Barcino	vlxq2	
 328	1936	2026-11-28T18:22:20.033Z	player	p1312	Czesław DOMAGAŁA	CB	73	27	1800000			t0048	Olympique de Massilia	vlxq2	
 328	1936	2026-11-28T18:22:20.033Z	player	p6504	Dezeb NILAKHÎN	AM	72	23	1900000			t0048	Olympique de Massilia	vlxq2	
+329	1936	2026-11-28T18:42:09.694Z	player	p5480	Manasseh LAVUKA	CB	74	22	3200000	t0046	FC Barcino	t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p5618	Kamron ARISMENDI	ST/LW	72	22	2700000	t0046	FC Barcino			auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p5574	Dōgen KIRIGAKURE	RW	73	22	3400000	t0209	Shizuku Athletic	t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p5840	Khodadad BAHRAMI	ST	72	22	2900000	t0211	Locomotive Fūchumachi	t0213	Takarazuka Kaigun	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1488	Tử Khoa HOÀNG	RB	69	34	200000	t0213	Takarazuka Kaigun			auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p5745	Yūya HIGUCHI	CM	72	21	2500000	t0214	Kamabuchi Carnifex	t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1415	Dionysios VLAHOS	RB	70	24	870000			t0046	FC Barcino	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1649	Zebulon HARTSHORN	ST	70	21	1400000			t0046	FC Barcino	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1663	Ghaith MUSAWI	LB	69	24	740000			t0209	Shizuku Athletic	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p5789	Teppei MORIMOTO	CB/RB	71	22	1200000			t0209	Shizuku Athletic	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1318	Radosław GOŁĘBIOWSKI	ST	74	30	2200000			t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p5641	Shunsuke KIYOMIZU	GK	71	22	920000			t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1535	Zhenhua LUO	RB	70	25	870000			t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p6607	Antay RUMI CHASKA	LB	69	18	910000			t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p1461	Cyprian KULLEH	LW	71	26	1400000			t0211	Locomotive Fūchumachi	auroruse	
+329	1936	2026-11-28T18:42:09.694Z	player	p6512	Gimli VANADZOR	DM/CM	71	24	1300000			t0213	Takarazuka Kaigun	auroruse	
+330	1936	2026-11-28T18:42:09.694Z	player	p3274	Fumito KATAGIRI	ST	74	26	4300000	t0208	Kyōwa Naginomiya	t0232	Nishijin	auroruse	
+331	1936	2026-11-28T18:42:09.694Z	player	p3535	Michiya ŌKUBO	ST	71	27	2100000	t0210	Ayanami Sei-Hachiman	t0216	Satsuno Nightingales	auroruse	
+331	1936	2026-11-28T18:42:09.694Z	player	p6759	Wilaq KILLA	GK	71	24	830000			t0216	Satsuno Nightingales	auroruse	
+331	1936	2026-11-28T18:42:09.694Z	player	p6511	Borin DANAKH-KHIZDÎN	RB	69	23	760000			t0216	Satsuno Nightingales	auroruse	
+331	1936	2026-11-28T18:42:09.694Z	player	p5469	Isao NAKATSUKA	LWB/LB	69	22	780000			t0216	Satsuno Nightingales	auroruse	
+331	1936	2026-11-28T18:42:09.694Z	player	p1518	Menas WENNEFER	AM	70	31	620000			t0216	Satsuno Nightingales	auroruse	
+331	1936	2026-11-28T18:42:09.694Z	player	p6850	Sairi KUWAM	ST	71	27	1600000			t0216	Satsuno Nightingales	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p3568	Vadym KOSTENKO	GK	70	27	720000	t0212	AFC Makinohara			auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p1477	Bhupen JYOTIRMOY	CB	68	28	670000	t0212	AFC Makinohara			auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p5505	László HARMATHY	CM	71	22	1600000	t0212	AFC Makinohara	t0217	Shimonosaki Marina	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p1340	Harahær HEELS	AM	73	31	1700000	t0221	Kannushi	t0212	AFC Makinohara	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p5381	Haydar KARABAĞ	CB	70	22	920000			t0212	AFC Makinohara	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p6574	Illari QURI	CB	70	24	870000			t0212	AFC Makinohara	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p1654	Jangir BARWARI	CB	71	24	1100000			t0217	Shimonosaki Marina	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p6674	T'ika MAYU	CB	69	23	760000			t0217	Shimonosaki Marina	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p1023	Cándido MALAGÓN	CM	70	27	1000000			t0217	Shimonosaki Marina	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p6827	Qhilla QHAWAK	CM	71	25	1300000			t0217	Shimonosaki Marina	auroruse	
+332	1936	2026-11-28T18:42:09.694Z	player	p1357	Dakila YABUT	ST	70	27	1200000			t0217	Shimonosaki Marina	auroruse	
+333	1936	2026-11-28T18:42:09.694Z	player	p3378	Kylian LEFRANC	RM	72	29	1800000	t0218	Nikaidō Izumiya			auroruse	
+333	1936	2026-11-28T18:42:09.694Z	player	p1652	Azad DOSKI	LB	69	32	320000			t0218	Nikaidō Izumiya	auroruse	
+334	1936	2026-11-28T18:42:09.694Z	player	p3360	Shūichi KAMIKAWA	GK	73	33	840000	t0220	Kōshū Sentinels			auroruse	
+334	1936	2026-11-28T18:42:09.694Z	player	p1741	Tsirú DIKÖL	CB	69	30	500000			t0220	Kōshū Sentinels	auroruse	
+335	1936	2026-11-28T18:42:09.694Z	player	p1561	Reinhold VON UNGERN	CM	71	25	1800000	t0225	Bankoku Genkai	t0227	Dai-Ichi Sen'ninhara	auroruse	
+335	1936	2026-11-28T18:42:09.694Z	player	p3445	Sōta MITSUYA	ST	72	22	2900000	t0225	Bankoku Genkai	t0226	Inter Chukyo	auroruse	
+335	1936	2026-11-28T18:42:09.694Z	player	p5786	Alarico MONTENEGRO	GK	72	22	1200000			t0225	Bankoku Genkai	auroruse	
+335	1936	2026-11-28T18:42:09.694Z	player	p1319	Witold OSTROWSKI	RW	71	27	1400000			t0226	Inter Chukyo	auroruse	
+335	1936	2026-11-28T18:42:09.694Z	player	p1494	Vũ Châu VĂN VÕ	ST	71	25	1600000			t0226	Inter Chukyo	auroruse	
+336	1936	2026-11-28T18:42:09.694Z	player	p1457	Natanael PANGGABEAN	LM	70	21	1100000			t0204	Viridia Shikisen	auroruse	
+336	1936	2026-11-28T18:42:09.694Z	player	p3203	Radim VOHÁNKA	CM	71	21	1500000			t0204	Viridia Shikisen	auroruse	
+337	1936	2026-11-28T18:42:09.694Z	player	p5434	Yasuo TESHIGAWARA	GK	72	22	1200000			t0219	Ashihara FC	auroruse	
+338	1936	2026-11-28T18:42:09.694Z	player	p1519	Mina KHUFUANKH	AM	70	25	1100000			t0223	AC Shirasagi	auroruse	
+339	1936	2026-11-28T18:42:09.694Z	player	p5684	Toshio MIZUCHI	AM/CM	71	22	1500000			t0224	Sumerajima SIPG	auroruse	
