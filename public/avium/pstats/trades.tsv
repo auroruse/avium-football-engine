@@ -805,3 +805,13 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 337	1936	2026-11-28T18:42:09.694Z	player	p5434	Yasuo TESHIGAWARA	GK	72	22	1200000			t0219	Ashihara FC	auroruse	
 338	1936	2026-11-28T18:42:09.694Z	player	p1519	Mina KHUFUANKH	AM	70	25	1100000			t0223	AC Shirasagi	auroruse	
 339	1936	2026-11-28T18:42:09.694Z	player	p5684	Toshio MIZUCHI	AM/CM	71	22	1500000			t0224	Sumerajima SIPG	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p3262	Ryland NASH	CM/ST	76	26	5100000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p1046	Makoto KISHIMA	CM/DM	85	30	30000000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p3260	Rainer PIETACH	CB	78	25	7500000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p1481	Yoshio HANAZAWA	AM/LW	76	22	6900000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p3266	Noriyuki KIRIYAMA	ST	80	21	23000000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p3412	Kalle VUORIJÄRVI	RB	73	27	2200000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p3413	Issei KUNIEDA	LW	75	31	2800000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p1635	William LEVICE	CM	86	22	71000000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	player	p3417	Sōma KIRISHIMA	ST/RW	79	31	7300000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+340	1936	2026-11-28T18:44:56.004Z	cash		Cash					t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	20000000
