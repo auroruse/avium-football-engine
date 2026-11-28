@@ -829,3 +829,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 681	1936	2026-11-28T19:01:36.527Z	player	p5568	Yuto TOYAMA	CB	75	21	4600000	t0204	Viridia Shikisen	t0206	Imperial Sports Society	auroruse	
 681	1936	2026-11-28T19:01:36.527Z	player	p3243	Ryūnosuke TŌDŌ	ST	78	25	11000000	t0204	Viridia Shikisen	t0206	Imperial Sports Society	auroruse	
 681	1936	2026-11-28T19:01:36.527Z	player	p1526	Sheng HUANG	AM/LW	82	24	23000000	t0206	Imperial Sports Society	t0204	Viridia Shikisen	auroruse	
+682	1936	2026-11-28T22:19:24.849Z	player	p0764	Kaoru ISHIZUMI	GK	80	33	4400000	t0045	Stade Lutècienne	t0211	Locomotive Fūchumachi	auroruse	11100000
+682	1936	2026-11-28T22:19:24.849Z	player	p1129	Danilo DELLA ROCCA	LB/LWB	78	24	6600000	t0045	Stade Lutècienne	t0211	Locomotive Fūchumachi	auroruse	18700000
+682	1936	2026-11-28T22:19:24.849Z	player	p5641	Shunsuke KIYOMIZU	GK	71	22	1200000	t0211	Locomotive Fūchumachi			auroruse	
+682	1936	2026-11-28T22:19:24.849Z	player	p6607	Antay RUMI CHASKA	LB	69	18	1200000	t0211	Locomotive Fūchumachi			auroruse	
