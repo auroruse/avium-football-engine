@@ -34,54 +34,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-28T23:16:54.911Z",
-  "approved": [],
-  "id": "b4f01265",
-  "kind": "deal",
-  "team": "t0149",
-  "teamName": "Red Star Roudanjärvi",
-  "sides": [
-   "t0149",
-   "t0287"
-  ],
-  "names": {
-   "t0149": "Red Star Roudanjärvi",
-   "t0287": "Daryā Shushabad"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1370",
-    "to": "t0149",
-    "fee": 16300000
-   },
-   {
-    "kind": "player",
-    "id": "p1147",
-    "to": "t0287",
-    "fee": 3500000
-   },
-   {
-    "kind": "player",
-    "id": "p4343",
-    "to": "t0149",
-    "fee": 6600000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0287": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p1370",
-   "p:p1147",
-   "p:p4343"
-  ]
- },
- {
   "by": "mrrv533-creator",
   "at": "2026-11-28T23:17:41.448Z",
   "approved": [],
