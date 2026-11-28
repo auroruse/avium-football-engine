@@ -116,18 +116,20 @@ async function readText(env, head, p, dflt) {
 // same commit; null when it moves nobody. The season is the latest World Cup on file.
 // Each universe's moves go in its own log, beside its own archive, dated by its own clock (src/data/worlds.js). Returns
 // the files to write, by path.
+// Each man's recent form and long injury, for his value (test/form.mjs).
+const FORM_FILE = "src/data/form.json";
 async function tradeLog(env, head, rec, next, by, money = []) {
   const out = {};
-  if (!tradeMoves(rec, next).length && !money.some(e => e?.picks?.length || e?.cash?.length)) return out;
+  if (!tradeMoves(rec, next).length && !money.some(e => e?.picks?.length)) return out;
   for (const world of WORLDS) {
     const dir = `public/${world}/pstats`, now = new Date();
     if (!tradeRows(rec, next, { season: 0, now, world, money, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) }).length) continue;
-    const [old, changelog, wc] = await Promise.all([readText(env, head, tradesFile(world), ""), readText(env, head, `${dir}/changelog.tsv`, ""),
-      gh(env, `/repos/${env.REPO}/contents/${dir}/wc?ref=${head}`).catch(() => [])]);
+    const [old, changelog, wc, form] = await Promise.all([readText(env, head, tradesFile(world), ""), readText(env, head, `${dir}/changelog.tsv`, ""),
+      gh(env, `/repos/${env.REPO}/contents/${dir}/wc?ref=${head}`).catch(() => []), world === "avium" ? readJson(env, head, FORM_FILE, null) : null]);
     const rows = parseTrades(old);
     const season = latestWorldCup((Array.isArray(wc) ? wc : []).map(f => f.name)) ?? icNow(now, world).getUTCFullYear();
     const add = tradeRows(rec, next, { season, now, by, world, first: rows.reduce((n, r) => Math.max(n, r.deal || 0), 0) + 1, trends: trendsFrom(changelog),
-      money, pickValue, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) });
+      money, pickValue, form, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) });
     if (add.length) out[tradesFile(world)] = dumpTrades([...rows, ...add]);
   }
   return out;
@@ -145,8 +147,8 @@ async function readMain(env) {
 // How the books stand, for the rules to judge a deal's money against (src/data/deals.js dealMoney): every club's balance
 // off the ledger, each man's value as the app shows it, the draft whose picks can be dealt and the loans running.
 async function booksNow(env, head, rec, drafts, loans, over) {
-  const [ledger, changelog] = await Promise.all([readText(env, head, FINANCE_FILE, ""), readText(env, head, "public/avium/pstats/changelog.tsv", "")]);
-  const rows = parseLedger(ledger), ctx = valueContext(rec.teams, (f) => sposFor(String(f || "4-3-3").trim()), idOf), trends = trendsFrom(changelog);
+  const [ledger, changelog, form] = await Promise.all([readText(env, head, FINANCE_FILE, ""), readText(env, head, "public/avium/pstats/changelog.tsv", ""), readJson(env, head, FORM_FILE, null)]);
+  const rows = parseLedger(ledger), ctx = valueContext(rec.teams, (f) => sposFor(String(f || "4-3-3").trim()), idOf, form), trends = trendsFrom(changelog);
   const P = new Map(rec.players.map(p => [p.id, p])), d = currentDraft(drafts), now = new Date();
   return { rows, fin: { books: booksSet(rec), balance: balancesOf(rows), value: (id) => { const p = P.get(id); return p ? valueOf(valueInputs(p, ctx, trends, now)) || 0 : 0; },
     pickValue, draft: d && d.status !== "done" ? d : null, loans: loans || [], over } };

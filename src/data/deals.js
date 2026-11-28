@@ -25,12 +25,11 @@ export const dealLocks = (deal) => (deal?.moves || []).filter(m => m?.kind !== "
   .map(m => (m.kind === "pick" ? `k:${m.draft}:${m.n}` : (m.kind === "manager" ? "m:" : "p:") + m.id));
 // A sum of money as a deal carries it: whole dollars, nought or more, or null when it is not one.
 const sum = (v) => (v == null || v === "" ? 0 : Number.isFinite(+v) && +v >= 0 && +v <= 5e9 ? Math.round(+v) : null);
-// A deal's moves as a request keeps them: a man with his fee and whether he is lent, a pick, a line of cash.
-export const dealOut = (moves) => (moves || []).map(m => (m.kind === "pick" ? { kind: "pick", draft: m.draft, n: m.n, from: m.from, to: m.to }
-  : m.kind === "cash" ? { kind: "cash", from: m.from, to: m.to, amount: m.amount }
+// A deal's moves as a request keeps them: a man with his fee and whether he is lent, a pick with its fee.
+export const dealOut = (moves) => (moves || []).map(m => (m.kind === "pick" ? { kind: "pick", draft: m.draft, n: m.n, from: m.from, to: m.to, ...(m.fee ? { fee: m.fee } : null) }
   : { kind: m.kind, id: m.id, to: m.to, ...(m.fee ? { fee: m.fee } : null), ...(m.loan ? { loan: true } : null) }));
-// Whether a deal carries anything the books must see: a fee, cash, a loan or a pick.
-export const dealHasMoney = (deal) => (deal?.moves || []).some(m => m?.kind === "pick" || m?.kind === "cash" || m?.fee || m?.loan);
+// Whether a deal carries anything the books must see: a fee, a loan or a pick.
+export const dealHasMoney = (deal) => (deal?.moves || []).some(m => m?.kind === "pick" || m?.fee || m?.loan);
 
 // { errors, need, moves, parts, sides, d }: `moves` the deal's men with where each comes from; `parts` the clubs a man
 // leaves or joins; `sides` by team key, each with
@@ -49,16 +48,20 @@ export function dealPlan(rec, draft, deal, h) {
   const pBy = new Map(next.players.map(p => [p.id, p])), mBy = new Map(next.managers.map(m => [m.id, m]));
   const errors = [], moves = [], seen = new Set(), extra = [];
   for (const raw of Array.isArray(deal.moves) ? deal.moves : []) {
-    // A draft pick or a line of cash: between two of the deal's clubs. Who holds a pick, and who can pay, is the books' to
-    // say (dealMoney).
-    if (raw?.kind === "pick" || raw?.kind === "cash") {
-      const what = raw.kind === "pick" ? `Pick ${raw.n}` : "Cash", k = raw.kind === "pick" ? `k${raw.draft}:${raw.n}` : `c${raw.from}>${raw.to}`;
+    // Money on its own is not dealt: a sum rides on the man or the pick it buys (Moukden and Kirin, 28 November 2026, after
+    // a deal's money went in as cash and no man carried it: "Fees must be attached to players, not deals in general").
+    if (raw?.kind === "cash") { errors.push("Money goes on a man or a pick: set his price"); continue; }
+    // A draft pick: between two of the deal's clubs, at the price paid for it. Who holds it, and who can pay, is the books'
+    // to say (dealMoney).
+    if (raw?.kind === "pick") {
+      const what = `Pick ${raw.n}`, k = `k${raw.draft}:${raw.n}`;
       if (!keys.includes(raw.from) || !keys.includes(raw.to) || raw.from === raw.to) { errors.push(`${what} goes between two clubs in the deal`); continue; }
       if (seen.has(k)) { errors.push(`${what} is in the deal twice`); continue; }
       seen.add(k);
-      if (raw.kind === "pick") { if (typeof raw.draft !== "string" || !Number.isInteger(raw.n) || raw.n < 1) { errors.push("No such pick"); continue; }
-        extra.push({ kind: "pick", draft: raw.draft, n: raw.n, from: raw.from, to: raw.to }); }
-      else { const a = sum(raw.amount); if (!a) { errors.push("Cash is a sum of money"); continue; } extra.push({ kind: "cash", from: raw.from, to: raw.to, amount: a }); }
+      if (typeof raw.draft !== "string" || !Number.isInteger(raw.n) || raw.n < 1) { errors.push("No such pick"); continue; }
+      const fee = sum(raw.fee);
+      if (fee == null) { errors.push(`${what}: a fee is a sum of money`); continue; }
+      extra.push({ kind: "pick", draft: raw.draft, n: raw.n, from: raw.from, to: raw.to, ...(fee ? { fee } : null) });
       continue;
     }
     const kind = raw?.kind === "manager" ? "manager" : "player", r = (kind === "manager" ? mBy : pBy).get(raw?.id);
@@ -176,11 +179,10 @@ export function dealMoney(rec, plan, fin, { banded = false, band = [0.5, 2] } = 
   const dollars = (v) => "$" + (v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e3 ? Math.round(v / 1e3) + "K" : Math.round(v));
   const sides = {}, of = (k) => sides[k] || (sides[k] = { paid: 0, got: 0, gives: 0, gets: 0 });
   const ledger = [], fees = {}, lent = [], back = [], picks = [], loanOf = new Map((fin?.loans || []).map(l => [l.id, l]));
-  const pay = (from, to, amount, line, ref, refTo) => { of(from).paid += amount; of(to).got += amount; of(from).gives += amount; of(to).gets += amount;
-    ledger.push({ team: from, line, amount: -amount, ref }, { team: to, line, amount, ref: refTo ?? ref }); };
+  const pay = (from, to, amount, line, ref) => { of(from).paid += amount; of(to).got += amount; of(from).gives += amount; of(to).gets += amount;
+    ledger.push({ team: from, line, amount: -amount, ref }, { team: to, line, amount, ref }); };
   let any = false;
   for (const m of plan.moves || []) {
-    if (m.kind === "cash") { any = true; pay(m.from, m.to, m.amount, "cash", m.to, m.from); continue; }
     if (m.kind === "pick") {
       any = true;
       const d = fin?.draft, p = d && d.id === m.draft ? (d.picks || []).find(x => x.n === m.n) : null;
@@ -188,7 +190,8 @@ export function dealMoney(rec, plan, fin, { banded = false, band = [0.5, 2] } = 
       if (p.player) { errors.push(`Pick ${m.n} has been made`); continue; }
       if (p.club ? p.club !== m.from : !fin.over) { errors.push(p.club ? `Pick ${m.n} is ${nm(p.club)}'s` : `Pick ${m.n} has no club on the board yet`); continue; }
       const v = fin.pickValue ? fin.pickValue(m.n, d.picks.length) : 0;
-      of(m.from).gives += v; of(m.to).gets += v; picks.push({ draft: m.draft, n: m.n, from: m.from, to: m.to });
+      of(m.from).gives += v; of(m.to).gets += v; picks.push({ draft: m.draft, n: m.n, from: m.from, to: m.to, ...(m.fee ? { fee: m.fee } : null) });
+      if (m.fee) pay(m.to, m.from, m.fee, "fee", `k:${m.draft}:${m.n}`);
       continue;
     }
     if (m.kind !== "player") { if (m.fee) { any = true; pay(m.to, m.from, m.fee, "fee", "m:" + m.id); } continue; }
@@ -205,7 +208,7 @@ export function dealMoney(rec, plan, fin, { banded = false, band = [0.5, 2] } = 
   if (!fin) return { errors: any ? ["The books cannot be read"] : [], sides, ledger, fees, lent, back, picks, any };
   // Money moves only between clubs that have books: none for a college, a national side or anything in Arterra.
   if (any) for (const k of plan.parts || []) if (!fin.books.has(k) && (sides[k]?.paid || sides[k]?.got || lent.some(l => l.from === k || l.to === k) || picks.some(x => x.to === k)))
-    errors.push(`${nm(k)} has no books: no fee, cash, loan or pick`);
+    errors.push(`${nm(k)} has no books: no fee, loan or pick`);
   for (const k of Object.keys(sides)) {
     const s = sides[k]; s.net = s.got - s.paid; s.before = fin.balance.get(k) || 0; s.after = s.before + s.net;
     // No club ends a deal below zero unless the deal leaves it better off than it found it.
@@ -222,7 +225,7 @@ export function dealMoney(rec, plan, fin, { banded = false, band = [0.5, 2] } = 
 // What a deal that went live did to the books, for the registry server to write down (the ledger's rows, the picks moved
 // on the draft board, the loans begun and ended) and for the trades log (each man's fee, who was lent).
 export const dealEffect = (plan, pay) => ({ parts: plan.parts, men: (plan.moves || []).filter(m => m.kind === "player" || m.kind === "manager").map(m => m.id),
-  ledger: pay.ledger, fees: pay.fees, lent: pay.lent, back: pay.back, picks: pay.picks, cash: (plan.moves || []).filter(m => m.kind === "cash").map(m => ({ from: m.from, to: m.to, amount: m.amount })) });
+  ledger: pay.ledger, fees: pay.fees, lent: pay.lent, back: pay.back, picks: pay.picks });
 // The books moved on by a deal's effect, so the next deal in the same save is judged against what this one left.
 export function spend(fin, e) {
   if (!fin || !e) return fin;

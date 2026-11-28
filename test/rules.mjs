@@ -526,7 +526,7 @@ console.log("\nmoney in deals (28 November 2026)");
   ok("a club that cannot pay is refused, and told how short it is", short.errors.some(x => /cannot pay: \$4M short/.test(x)), short.errors);
   const up = save(OV, deal([kB, kC], [{ kind: "player", id: bMan, to: kC, fee: 5e6 }]), books(true, { [kB]: -20e6 }));
   ok("a club below zero can still sell", !up.errors.length && up.money.length === 1, up.errors);
-  const two = save(OV, { deals: [{ sides: [kB, kC], moves: [{ kind: "player", id: bMan, to: kC, fee: 30e6 }] }, { sides: [kC, kA], moves: [{ kind: "cash", from: kC, to: kA, amount: 30e6 }] }] }, books(true));
+  const two = save(OV, { deals: [{ sides: [kB, kC], moves: [{ kind: "player", id: bMan, to: kC, fee: 30e6 }] }, { sides: [kC, kA], moves: [{ kind: "pick", draft: "ancc-test", n: 2, from: kA, to: kC, fee: 30e6 }] }] }, books(true));
   ok("a second deal in the same save is judged against what the first left", two.errors.some(x => /cannot pay/.test(x)), two.errors);
 
   const free = save(ED, deal([kA, kA2], [{ kind: "player", id: man, to: kA2 }]), books(false));
@@ -540,19 +540,24 @@ console.log("\nmoney in deals (28 November 2026)");
   ok("an editor's move between two clubs outside a deal is refused", direct.errors.some(x => /a deal now/.test(x)), direct.errors);
   ok("the overseer's is not", !save(OV, { teams: { [kA]: { squad: sA }, [kA2]: { squad: sA2 } } }, books(true)).errors.length);
 
-  const offer = save(ED, deal([kA, kC], [{ kind: "player", id: man, to: kC, fee: 20e6 }, { kind: "cash", from: kA, to: kC, amount: 1e6 }]), books(false)), req = offer.requests[0];
-  ok("an offer to another nation keeps its fee and cash, and takes any fee", !offer.errors.length && req?.kind === "deal" && req.moves.some(m => m.id === man && m.fee === 20e6) && req.moves.some(m => m.kind === "cash" && m.amount === 1e6), [offer.errors, req]);
+  const offer = save(ED, deal([kA, kC], [{ kind: "player", id: man, to: kC, fee: 20e6 }, { kind: "pick", draft: "ancc-test", n: 2, from: kA, to: kC, fee: 1e6 }]), books(false)), req = offer.requests[0];
+  ok("an offer to another nation keeps each price, the man's and the pick's, and takes any fee", !offer.errors.length && req?.kind === "deal" && req.moves.some(m => m.id === man && m.fee === 20e6) && req.moves.some(m => m.kind === "pick" && m.fee === 1e6), [offer.errors, req]);
   const yes = settleRequest(rec, editors, req, OV, "accept", { ...h, money: books(true) });
-  ok("its accept hands back what it did to the books", !yes.errors.length && yes.done && yes.money?.fees[man] === 20e6 && yes.money.cash.length === 1 && yes.money.ledger.length === 4, [yes.errors, yes.money]);
+  ok("its accept hands back what it did to the books", !yes.errors.length && yes.done && yes.money?.fees[man] === 20e6 && yes.money.picks[0].fee === 1e6 && yes.money.ledger.length === 4, [yes.errors, yes.money]);
   const no = settleRequest(rec, editors, req, OV, "accept", { ...h, money: books(true, { [kC]: 2e6 }) });
   ok("and is refused when the buyer can no longer pay", no.errors?.some(x => /cannot pay/.test(x)), no.errors);
 
   const pk = save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 1, from: kB, to: kC }]), books(true));
   ok("the overseer deals a pick the tables have not given yet", !pk.errors.length && pk.money[0].picks[0].to === kC && !pk.apply, [pk.errors, pk.money]);
-  ok("an editor cannot", save(ED, deal([kA, kA2], [{ kind: "pick", draft: "ancc-test", n: 1, from: kA, to: kA2 }, { kind: "cash", from: kA2, to: kA, amount: 12e6 }]), books(false)).errors.some(x => /no club on the board/.test(x)));
+  ok("an editor cannot", save(ED, deal([kA, kA2], [{ kind: "pick", draft: "ancc-test", n: 1, from: kA, to: kA2, fee: 12e6 }]), books(false)).errors.some(x => /no club on the board/.test(x)));
   ok("a pick is its holder's to deal", save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 2, from: kB, to: kC }]), books(true)).errors.some(x => /Arminia Berelstein's/.test(x)));
   ok("a pick already made is not dealt", save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 3, from: kB, to: kC }]), books(true)).errors.some(x => /has been made/.test(x)));
   ok("a pick waiting on an offer is locked", save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 1, from: kB, to: kC }]), books(true), [{ id: "x", locks: ["k:ancc-test:1"] }]).errors.some(x => /Pick 1: waiting/.test(x)));
+
+  const pkFee = save(OV, deal([kB, kC], [{ kind: "pick", draft: "ancc-test", n: 1, from: kB, to: kC, fee: 3e6 }]), books(true));
+  ok("a pick carries its price across the ledger", !pkFee.errors.length && pkFee.money[0].picks[0].fee === 3e6
+    && pkFee.money[0].ledger.some(r => r.team === kC && r.amount === -3e6 && r.line === "fee" && r.ref === "k:ancc-test:1") && pkFee.money[0].ledger.some(r => r.team === kB && r.amount === 3e6), [pkFee.errors, pkFee.money]);
+  ok("money on its own is refused: it goes on a man or a pick", save(OV, deal([kB, kC], [{ kind: "cash", from: kC, to: kB, amount: 1e6 }]), books(true)).errors.some(x => /Money goes on a man or a pick/.test(x)));
 
   const lend = save(OV, deal([kB, kC], [{ kind: "player", id: bMan, to: kC, loan: true, fee: 1e6 }]), books(true));
   ok("a loan moves the man, with its fee, and is written down", !lend.errors.length && lend.money[0].lent[0].id === bMan && lend.money[0].fees[bMan] === 1e6, [lend.errors, lend.money]);
@@ -567,9 +572,9 @@ console.log("\nmoney in deals (28 November 2026)");
   ok("a deal with money is refused when the books cannot be read", planSave(rec, editors, [], OV, { v: 1, players: {}, ...deal([kB, kC], [{ kind: "player", id: bMan, to: kC, fee: 1 }]) }, h).errors.some(x => /books cannot be read/.test(x)));
 
   const sp = (f) => sposFor(String(f || "4-3-3").trim());
-  const rows = tradeRows(rec, after(paid.apply), { season: 1936, by: OV, first: 7, slotsFor: sp, money: [...paid.money, ...pk.money, { parts: [kB, kC], men: [], cash: [{ from: kC, to: kB, amount: 2e6 }] }], pickValue: (n) => R.pickValue(n, 44) });
-  ok("the log carries the fee on the man's row, and a pick and cash as rows", rows.find(r => r.id === bMan)?.fee === 5e6 && rows.some(r => r.kind === "pick" && r.id === "ancc-test:1" && r.value === 12e6)
-    && rows.some(r => r.kind === "cash" && r.fee === 2e6 && r.from === kC) && JSON.stringify(parseTrades(dumpTrades(rows)).map(r => r.fee)) === JSON.stringify(rows.map(r => r.fee ?? null)), rows);
+  const rows = tradeRows(rec, after(paid.apply), { season: 1936, by: OV, first: 7, slotsFor: sp, money: [...paid.money, ...pk.money, { parts: [kB, kC], men: [], picks: [{ draft: "ancc-test", n: 9, from: kC, to: kB, fee: 2e6 }] }], pickValue: (n) => R.pickValue(n, 44) });
+  ok("the log carries the fee on the man's row, and a pick as a row with its own", rows.find(r => r.id === bMan)?.fee === 5e6 && rows.some(r => r.kind === "pick" && r.id === "ancc-test:1" && r.value === 12e6)
+    && rows.some(r => r.kind === "pick" && r.fee === 2e6 && r.from === kC) && JSON.stringify(parseTrades(dumpTrades(rows)).map(r => r.fee)) === JSON.stringify(rows.map(r => r.fee ?? null)), rows);
   ok("a man lent reads as a loan", tradeRows(rec, away, { season: 1936, slotsFor: sp, money: lend.money })[0].kind === "loan");
   const led = [{ season: 1936, date: "d", team: kB, club: "x", line: "gate", amount: 10, ref: "", by: "" }, { season: 1936, date: "d", team: kB, club: "x", line: "wages", amount: -4, ref: "", by: "" }, { season: 1936, date: "d", team: kB, club: "x", line: "fee", amount: -3, ref: bMan, by: "" }];
   ok("the ledger reads back as written, and a balance is the sum of a club's rows", JSON.stringify(R.parseLedger(R.dumpLedger(led))) === JSON.stringify(led) && R.balanceOf(led, kB) === 3 && R.seasonsOf(led, kB)[0].result === 6 && R.feesOf(led, kB, 1936).paid === 3);

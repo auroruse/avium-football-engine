@@ -594,20 +594,8 @@
 /* Trades (DESIGN.md, Trades): a season a row; each deal a block of rows, its date and kind over its men, its clubs' value
    in and out under them. */
 .ux-rc-b.ux-trs { grid-template-columns: minmax(0, 1fr); }
-.ux-trd tbody.ux-trd-deal + tbody.ux-trd-deal tr.ux-trd-h td { border-top: 1px solid var(--ux-line); }
 /* Room around each deal (the user, 13 October 2026: "make the spacing better for each trade"): its date and kind clear of
    the deal before and of its own men, the men a little taller than a list row, the totals clear of the last man. */
-.ux-trd tbody tr.ux-trd-h td { height: auto; padding-top: 22px; padding-bottom: 10px; background: transparent; }
-.ux-trd tbody.ux-trd-deal:first-of-type tr.ux-trd-h td { padding-top: 14px; }
-.ux-trd tbody.ux-trd-deal tr:not(.ux-trd-h):not(.ux-trd-f) td { height: 32px; }
-.ux-trd-hd { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ux-text-2); }
-.ux-trd-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; border-radius: 3px;
-  background: var(--ux-panel-3); color: var(--ux-text); }
-.ux-trd tbody tr.ux-trd-f td { height: auto; padding-top: 10px; padding-bottom: 20px; font-size: 11px; color: var(--ux-text-3); background: transparent; }
-.ux-trd-cl { display: inline-flex; align-items: center; gap: 5px; margin-right: 28px; white-space: nowrap; }
-.ux-trd-cl b { color: var(--ux-text-2); font-weight: 600; margin-right: 2px; }
-.ux-trd-sep { margin: 0 2px; color: var(--ux-text-3); }
-.ux-trd-flt { margin-left: 0; gap: 4px; cursor: pointer; }
 /* Rises and falls: an arrow up or down in its colour, before the count. */
 .ux-rc-mvs { display: inline-flex; gap: 8px; margin-left: 8px; }
 .ux-rc-mv { display: inline-flex; align-items: center; gap: 3px; }
@@ -2217,6 +2205,8 @@ button.ux-rg-name:focus-visible { outline: 2px solid var(--ux-accent-ink); outli
 .ux-rq-cols > div { min-width: 0; padding: 6px 8px 4px; border-radius: 6px; background: color-mix(in srgb, var(--ux-panel-3) 55%, transparent); }
 .ux-rq-lh { font-size: 11px; font-weight: 500; color: var(--ux-text-3); padding-bottom: 2px; }
 .ux-rq-man { display: flex; align-items: center; gap: 8px; height: 40px; }
+.ux-rq-pk { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ux-panel-3); font-size: 10px; font-weight: 700; color: var(--ux-text-2); }
+.ux-rq-mn > span > b { font-weight: 600; color: var(--ux-text); }
 .ux-rq-mn { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
 .ux-rq-mn > b { font-size: 12px; font-weight: 500; color: var(--ux-text); white-space: nowrap; overflow: hidden; }
 .ux-rq-mn > span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ux-text-3); white-space: nowrap; overflow: hidden; }
@@ -2339,8 +2329,50 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-ed-blist .ux-ed-ovrin { margin: 0 auto; }
 .ux-ed-impbad { margin: 0; }
 
-/* TRADES (DESIGN.md "Editor", 11 October 2026): the offers down the left, the deal's two sides side by side, and the deal. */
-.ux-tr { grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1fr) clamp(280px, 22vw, 340px); }
+/* TRADES (DESIGN.md "Editor", 11 October 2026; rebuilt 28 November 2026): the offers down the left, club 1, the deal as
+   a ledger, club 2. Find Players opens over the page. */
+.ux-tr { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+.ux-tr-led { min-width: 0; }
+.ux-tr-led .ux-ph-btn { gap: 6px; }
+.ux-tr-lt + .ux-tr-lt { margin-top: 14px; }
+.ux-tr-lt td { height: 32px; }
+.ux-tr-route { display: inline-flex; align-items: center; gap: 6px; color: var(--ux-text-3); }
+.ux-tr-lc { display: inline-flex; align-items: center; gap: 4px; color: var(--ux-text); }
+.ux-tr-lc b { font-size: 11px; font-weight: 600; }
+.ux-tr-lt td.ux-n > span { display: inline-flex; align-items: center; gap: 3px; }
+.ux-tr-lt td.ux-n > span > svg { color: var(--ux-text-3); }
+.ux-tr-lt td.ux-n > span > b { font-weight: 600; }
+.ux-tr-lt .ux-bad { color: var(--ux-loss); }
+.ux-tr-pay { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ux-text-3); }
+.ux-tr-pc { display: inline-flex; align-items: center; gap: 6px; color: var(--ux-text); }
+.ux-tr-pc > b { font-size: 13px; font-weight: 600; }
+.ux-tr-net { margin-left: auto; font-size: 18px; font-weight: 700; color: var(--ux-text); }
+.ux-tr-foot { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--ux-line); flex-shrink: 0; }
+.ux-tr-dlg { position: fixed; z-index: 72; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 32px)); height: min(680px, calc(100vh - 64px));
+  display: flex; flex-direction: column; background: var(--ux-panel); border: 1px solid var(--ux-line-2); border-radius: 8px; box-shadow: 0 18px 48px rgba(0, 0, 0, .45); }
+.ux-tr-dlg .ux-ph .ux-dim { font-size: 12px; }
+/* A club's figures in its head: the balance and the wages, each with what the deal leaves it. */
+/* On a man's row: his price where he moves, and how far a starter stands under the league (a button where it opens targets). */
+.ux-tr-price { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ux-text-2); }
+.ux-tr-price > b { min-width: 48px; text-align: right; font-size: 12px; font-weight: 600; color: var(--ux-text); }
+.ux-tr-price > b.ux-dim { color: var(--ux-text-3); }
+.ux-tr-chk { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+/* Targets: the eleven's places with each one's distance from the league, the two filters, and the men. */
+.ux-tr-tgh { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 8px; border-bottom: 1px solid var(--ux-line); }
+.ux-tr-place:focus-visible { outline: 2px solid var(--ux-accent-ink); outline-offset: 2px; }
+.ux-tr-places { display: flex; flex-wrap: wrap; gap: 6px; }
+.ux-tr-place { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--ux-line);
+  font-size: 11px; color: var(--ux-text-2); cursor: pointer; transition: background var(--ux-fast), border-color var(--ux-fast); }
+.ux-tr-place:hover { background: var(--ux-panel-2); }
+.ux-tr-place.ux-on { background: var(--ux-panel-3); border-color: var(--ux-line-2); box-shadow: inset 0 -2px 0 var(--ux-accent); color: var(--ux-text); }
+.ux-tr-tgf { display: flex; align-items: center; gap: 8px; }
+.ux-tr-tgf .ux-btn { height: 24px; font-size: 11px; }
+.ux-tr-room { margin-left: 6px; font-size: 11px; color: var(--ux-text-3); }
+.ux-tr-room b { margin-left: 4px; font-size: 12px; font-weight: 600; color: var(--ux-text); }
+.ux-tr-tg td { height: 30px; }
+.ux-tr-tg tbody tr:focus-visible { outline: 2px solid var(--ux-accent-ink); outline-offset: -2px; }
+.ux-tr-tg .ux-tc > svg { flex: none; color: var(--ux-up); }
+.ux-tr-gain { font-weight: 600; color: var(--ux-win); }
 .ux-tr-col { min-width: 0; }
 .ux-tr-h { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px 8px; flex-shrink: 0; border-bottom: 1px solid var(--ux-line); }
 .ux-tr-hn { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; font-size: 11px; color: var(--ux-text-3); }
@@ -2370,7 +2402,7 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-tr-row.ux-held { opacity: .45; }
 .ux-tr-row.ux-tr-open { padding-left: 6px; gap: 8px; }
 .ux-tr-row.ux-tr-open:hover { background: none; }
-.ux-tr-tag { flex: none; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.ux-tr-tag { flex: none; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ux-text-2); background: var(--ux-panel-3); }
 .ux-tr-tag.ux-st-out { color: var(--ux-draw); background: color-mix(in srgb, var(--ux-draw) 18%, transparent); }
 .ux-tr-tag.ux-st-in { color: var(--ux-win); background: color-mix(in srgb, var(--ux-win) 18%, transparent); }
 .ux-tr-tag.ux-st-rel { color: var(--ux-loss); background: color-mix(in srgb, var(--ux-loss) 18%, transparent); }
@@ -2380,19 +2412,6 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-tr-rt { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
 .ux-tr-rt > b { font-size: 13px; font-weight: 500; overflow: hidden; }
 .ux-tr-rt > span { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 400; color: var(--ux-text-3); white-space: nowrap; }
-.ux-tr-sum { min-width: 0; }
-.ux-tr-sbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 12px 8px; }
-.ux-tr-blk { padding: 6px 0 10px; border-bottom: 1px solid color-mix(in srgb, var(--ux-line) 60%, transparent); }
-.ux-tr-blk:last-of-type { border-bottom: 0; }
-.ux-tr-bh { display: flex; align-items: center; gap: 8px; height: 30px; font-size: 13px; }
-.ux-tr-bh > b { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow: hidden; }
-.ux-tr-lh { padding: 6px 0 2px; font-size: 11px; color: var(--ux-text-3); }
-.ux-tr-line { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 12px; }
-.ux-tr-ln { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
-.ux-tr-ln > b { font-size: 13px; font-weight: 500; overflow: hidden; }
-.ux-tr-ln > span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ux-text-3); white-space: nowrap; overflow: hidden; }
-.ux-tr-up { padding: 4px 0 0; font-size: 11px; color: var(--ux-text-3); }
-.ux-tr-foot { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--ux-line); flex-shrink: 0; }
 .ux-tr-msg { display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.4; }
 .ux-tr-msg.ux-good { flex-direction: row; align-items: center; gap: 6px; color: var(--ux-up); }
 .ux-tr-msg.ux-bad { color: var(--ux-loss); }
@@ -2421,13 +2440,9 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-tr-dest .ux-btn { height: 26px; gap: 6px; }
 .ux-tr-dest .ux-btn.ux-on { border-color: var(--ux-accent-ink); color: var(--ux-text); }
 .ux-tr-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ux-up); white-space: nowrap; }
-.ux-tr-bh .ux-tr-ok { margin-left: auto; }
-.ux-tr-bh .ux-tr-ok + .ux-tr-cnt { margin-left: 8px; }
 .ux-tr-wait .ux-rq-wait { flex-wrap: wrap; }
 /* Transfer values (user, 11 October 2026): each man's before his rating, and a club's value in and out of the deal. */
 .ux-tr-val { flex: none; width: 58px; text-align: right; font-size: 12px; color: var(--ux-text-2); }
-.ux-tr-vals { display: flex; gap: 14px; padding: 0 0 2px 28px; font-size: 11px; color: var(--ux-text-3); }
-.ux-tr-vals b { font-size: 12px; font-weight: 600; color: var(--ux-text); }
 
 /* ── The Sheet (DESIGN.md "Editor") ──────────────────────────────────────────────────────────── */
 /* The registry as a spreadsheet: the bar with the picked cell's value, the grid (column letters, row numbers, the nation's
@@ -3228,19 +3243,111 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-fin-key { display: flex; gap: 16px; align-items: center; height: 30px; padding: 0 12px; border-top: 1px solid var(--ux-line); font-size: 11px; color: var(--ux-text-2); flex: none; }
 .ux-fin-key span { display: inline-flex; align-items: center; }
 /* Money in a deal: a club's balance in its head, a man's fee under his line, each club's sums under its men. */
-.ux-tr-bal { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; margin-right: 12px; line-height: 1.1; flex: none; }
-.ux-tr-bal b { font-size: 13px; font-weight: 600; }
-.ux-tr-bal span { font-size: 10px; color: var(--ux-text-3); margin-top: 2px; }
-.ux-tr-fee { display: flex; align-items: center; gap: 12px; min-height: 30px; padding: 2px 12px 4px 50px; font-size: 11px; color: var(--ux-text-2); }
-.ux-tr-fee label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .ux-tr-money { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 6px; border-radius: 4px; background: var(--ux-panel-3); border: 1px solid var(--ux-line-2); }
 .ux-tr-money:focus-within { border-color: var(--ux-accent-ink); }
 .ux-tr-money i { font-style: normal; color: var(--ux-text-3); }
 .ux-tr-money input { all: unset; width: 54px; text-align: right; color: var(--ux-text); font-size: 12px; }
 .ux-tr-money input::-webkit-outer-spin-button, .ux-tr-money input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .ux-tr-chk { gap: 5px; }
-.ux-tr-money-dl { margin: 8px 0 0; border-top: 1px solid var(--ux-line); }
-.ux-tr-money-dl div { display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 12px; font-size: 12px; }
-.ux-tr-money-dl div:nth-child(even) { background: var(--ux-panel-2); }
-.ux-tr-money-dl dt { color: var(--ux-text-3); font-size: 11px; }
-.ux-tr-money-dl dd { margin: 0; }
+
+/* THE TRADES LOG (28 November 2026, after a Transfermarkt transfers table): a row a man or a pick, two lines in the player
+   and club cells, a swap's rows held together by a bar down their first cell. */
+.ux-trl td { height: 48px; }
+.ux-trl-p, .ux-trl-c { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ux-trl-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ux-trl-t > b, .ux-trl-t > button, .ux-trl-t > .ux-a { font-size: 13px; font-weight: 600; overflow: hidden; white-space: nowrap; text-align: left; }
+.ux-trl-t > span { font-size: 11px; color: var(--ux-text-3); overflow: hidden; white-space: nowrap; }
+.ux-trl-f { align-items: flex-end; }
+.ux-trl-pk { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ux-panel-3); font-size: 10px; font-weight: 700; color: var(--ux-text-2); }
+
+/* FIND PLAYERS (28 November 2026): the budget across the top, the eleven down the left, the targets for the place picked. */
+.ux-tr-dlg.ux-fp { width: min(1120px, calc(100vw - 32px)); height: min(740px, calc(100vh - 48px)); }
+.ux-fp-club { font-size: 13px; font-weight: 600; color: var(--ux-text-2); }
+.ux-fp-bud { flex-shrink: 0; display: flex; align-items: center; gap: 28px; padding: 10px 16px; border-top: 1px solid var(--ux-line); border-bottom: 1px solid var(--ux-line); background: var(--ux-panel-2); }
+.ux-fp-fig { display: flex; flex-direction: column; gap: 2px; }
+.ux-fp-fig > span { font-size: 11px; color: var(--ux-text-3); }
+.ux-fp-fig > b { font-size: 16px; font-weight: 600; }
+.ux-fp-left > b { font-size: 20px; font-weight: 700; color: var(--ux-text); }
+.ux-fp-range { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.ux-fp-in { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ux-text-3); }
+.ux-fp-in .ux-tr-money { height: 28px; }
+.ux-fp-in .ux-tr-money input { width: 60px; font-size: 13px; }
+.ux-fp-range .ux-btn { height: 28px; }
+.ux-fp-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.ux-fp-xi { min-height: 0; overflow-y: auto; padding: 0 8px 8px; border-right: 1px solid var(--ux-line); }
+.ux-fp-slot { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 8px; border-radius: 6px; text-align: left; cursor: pointer; transition: background var(--ux-fast); }
+.ux-fp-slot:hover { background: var(--ux-panel-2); }
+.ux-fp-slot.ux-on { background: var(--ux-panel-3); box-shadow: inset 3px 0 0 var(--ux-accent); }
+.ux-fp-slot:focus-visible, .ux-fp-add:focus-visible { outline: 2px solid var(--ux-accent-ink); outline-offset: 1px; }
+.ux-fp-pl { flex: none; width: 34px; font-size: 11px; }
+.ux-fp-nm { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 500; color: var(--ux-text); overflow: hidden; }
+.ux-fp-rt { flex: none; width: 22px; text-align: right; font-size: 12px; color: var(--ux-text-2); }
+.ux-fp-gap { flex: none; width: 28px; text-align: right; font-size: 11px; font-weight: 700; color: var(--ux-text-3); }
+.ux-fp-res { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.ux-fp-bar { flex-shrink: 0; display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 12px; border-bottom: 1px solid var(--ux-line); }
+.ux-fp-bar .ux-seg { margin-left: 0; }
+.ux-fp-for { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ux-text-2); }
+.ux-fp-for b { font-size: 13px; font-weight: 700; color: var(--ux-text); }
+.ux-fp-tbl td { height: 46px; }
+.ux-fp-p { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ux-fp-up { display: inline-flex; align-items: center; gap: 4px; }
+.ux-fp-up > b { font-size: 11px; font-weight: 700; color: var(--ux-win); }
+.ux-fp-cov { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ux-fp-cov > span { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--ux-text-2); }
+.ux-fp-add { height: 26px; gap: 4px; }
+.ux-fp-add.ux-on { color: var(--ux-win); border-color: color-mix(in srgb, var(--ux-win) 55%, var(--ux-line-2)); }
+.ux-trl-fa .ux-trl-t > b { color: var(--ux-text-3); font-weight: 500; }
+.ux-trl-fa > svg { opacity: .7; }
+.ux-trl-tip { position: fixed; z-index: 80; width: 340px; padding: 8px 10px 10px; border-radius: 8px; background: var(--ux-panel); border: 1px solid var(--ux-line-2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45); pointer-events: none; }
+.ux-trl-tiph { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ux-text-3); padding-bottom: 4px; }
+.ux-trl-tipc { display: flex; align-items: center; gap: 6px; height: 30px; font-size: 11px; color: var(--ux-text-3); }
+.ux-trl-tipc b { font-size: 12px; font-weight: 600; color: var(--ux-text); }
+.ux-trl-tipr { display: flex; align-items: center; gap: 8px; height: 30px; padding-left: 4px; font-size: 12px; color: var(--ux-text); }
+.ux-trl-tipr > span:first-of-type { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ux-trl-tipr > span.ux-dim { font-size: 11px; }
+.ux-trl-tipr > b:last-child { width: 58px; text-align: right; font-weight: 600; }
+/* The log's sidebar: every filter, a label over each. */
+.ux-trl-side { min-width: 0; }
+.ux-trl-n { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ux-accent); color: var(--ui-on-accent); font-size: 10px; font-weight: 700; }
+.ux-trl-fbody { padding: 2px 12px 14px; }
+.ux-trl-fs { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--ux-line) 60%, transparent); }
+.ux-trl-fs:first-child { border-top: 0; padding-top: 4px; }
+.ux-trl-fl { margin-bottom: 6px; font-size: 11px; font-weight: 500; color: var(--ux-text-3); }
+.ux-trl-fs .ux-step, .ux-trl-fs .ux-pick { width: 100%; margin-left: 0; }
+.ux-search.ux-trl-q { width: 100%; }
+.ux-trl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ux-trl-chip { height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--ux-line-2); font-size: 11px; font-weight: 600; color: var(--ux-text-2);
+  cursor: pointer; transition: background var(--ux-fast), color var(--ux-fast), border-color var(--ux-fast); }
+.ux-trl-chip:hover { background: var(--ux-panel-2); color: var(--ux-text); }
+.ux-trl-chip.ux-on { background: color-mix(in srgb, var(--ux-accent) 22%, transparent); border-color: var(--ux-accent); color: var(--ux-text); }
+.ux-trl-chip:focus-visible, .ux-trl-tag[tabindex]:focus-visible { outline: 2px solid var(--ux-accent-ink); outline-offset: 2px; }
+.ux-trl-rng { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+.ux-trl-rng .ux-tr-money { height: 28px; flex: 1 1 0; min-width: 0; }
+.ux-trl-rng .ux-tr-money input { width: 100%; min-width: 0; }
+/* The totals of what is shown: one strip of figures. */
+.ux-trl-figs { flex-shrink: 0; display: flex; align-items: stretch; margin: 0 12px 8px; border: 1px solid var(--ux-line); border-radius: 6px; background: var(--ux-panel-2); }
+.ux-trl-fig { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; }
+.ux-trl-fig + .ux-trl-fig { border-left: 1px solid var(--ux-line); }
+.ux-trl-fig > span { font-size: 11px; color: var(--ux-text-3); white-space: nowrap; }
+.ux-trl-fig > b { font-size: 17px; font-weight: 700; color: var(--ux-text); white-space: nowrap; }
+.ux-trl-fig > small { font-size: 11px; color: var(--ux-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Rows: a deal a group, a multi-row deal tinted under its slim head. */
+.ux-trl tbody.ux-trl-g + tbody.ux-trl-g tr:first-child td { border-top: 1px solid var(--ux-line-2); }
+.ux-trl tbody.ux-trl-multi td { background: color-mix(in srgb, var(--ux-panel-2) 70%, transparent); }
+.ux-trl tbody.ux-trl-multi td:first-child { box-shadow: inset 3px 0 0 var(--ux-accent); }
+.ux-trl tbody.ux-trl-multi tr + tr td { border-top-color: transparent; }
+.ux-trl tr.ux-trl-dh td { height: 30px; padding-top: 6px; }
+.ux-trl-dhi { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--ux-text-2); }
+.ux-trl-dhi > b { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ux-text); }
+.ux-trl-hcs { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ux-trl-hc { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ux-text-2); white-space: nowrap; }
+.ux-trl-arr { color: var(--ux-text-3); }
+.ux-trl-pos { font-size: 10px; font-weight: 700; margin-right: 6px; }
+.ux-trl-t > span { display: flex; align-items: center; }
+/* The fee's kinds, each a word in its own colour, never the colour alone. */
+.ux-trl-tag { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.ux-trl-free { color: var(--ux-win); background: color-mix(in srgb, var(--ux-win) 14%, transparent); }
+.ux-trl-loan { color: var(--ux-accent-ink); background: color-mix(in srgb, var(--ux-accent) 16%, transparent); }
+.ux-trl-swap { color: var(--ux-draw); background: color-mix(in srgb, var(--ux-draw) 15%, transparent); cursor: help; }
+.ux-trl-release { color: var(--ux-text-3); background: var(--ux-panel-3); }

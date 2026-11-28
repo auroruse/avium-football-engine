@@ -47,6 +47,7 @@ import { arrangeBench, placeFor, vacate, without } from "./data/squads.js";
 import { dealMoney, dealPlan } from "./data/deals.js";
 import { COSTS as FIN_COSTS, F as FIN, INCOME as FIN_INCOME, LINE_NAME as FIN_LINE, LINE_SHORT as FIN_SHORT, balancesOf, booksSet, feesOf, managerWage, parseLedger, pickValue, projection, seasonsOf, wageOf } from "./data/finance.js";
 import booksRec from "./data/books.json";
+import formRec from "./data/form.json";
 import loansRec from "./data/loans.json";
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from "recharts";
 // The position grid and the fit cost (src/data/positions.js), shared with the registry server.
@@ -2586,6 +2587,27 @@ const SCOREBOARD_SHADOW = "0 1px 3px rgba(0,0,0,0.75)";
 // shield in the team's home color, outlined in its away color, if none exists.
 // Whether a badge PNG is on file, by universe and code: asked once a session (the Editor's No Badge check).
 const BADGE_SEEN = new Map();
+// FREE AGENCY's crest (Moukden and Kirin, 28 November 2026, from a badge they sent): a maroon shield edged white over a grey
+// ribbon, a man in a suit beneath an arrow pointing on.
+// The Trades log's filters, all off.
+const TRL_F0 = { league: "", nat: "", types: [], groups: [], ageLo: null, ageHi: null, feeLo: null, feeHi: null };
+function FreeAgencyCrest({ size = 24 }) {
+  return (
+    <svg width={size} height={size * 44 / 40} viewBox="0 0 40 44" role="img" aria-label="Free Agency" style={{ flex: "none" }}>
+      <defs>
+        <linearGradient id="fa-shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#80303c" /><stop offset="1" stopColor="#2a0c12" /></linearGradient>
+        <linearGradient id="fa-ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6e6e6" /><stop offset="1" stopColor="#8e8e8e" /></linearGradient>
+      </defs>
+      <path d="M1 25 L9 27 L9 37 L2.5 35 L5 31 Z" fill="url(#fa-ribbon)" />
+      <path d="M39 25 L31 27 L31 37 L37.5 35 L35 31 Z" fill="url(#fa-ribbon)" />
+      <path d="M6 5 Q20 2 34 5 L34 20 C34 30 28 37 20 41 C12 37 6 30 6 20 Z" fill="url(#fa-shield)" stroke="#f4f4f4" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.5 9.6 H25.5 V7.2 L31 11 L25.5 14.8 V12.4 H9.5 Z" fill="#ffffff" fillOpacity=".5" />
+      <circle cx="18.5" cy="12.6" r="2.5" fill="#ffffff" />
+      <path d="M14.3 17.6 Q14.6 15.6 16.6 15.5 H20.4 Q22.4 15.6 22.7 17.6 L23.4 26 L21.9 26.3 L21.4 21.5 L21.2 27.5 L21.4 36 L19.3 36 L18.5 28.5 L17.7 36 L15.6 36 L15.8 27.5 L15.6 21.5 L15.1 26.3 L13.6 26 Z" fill="#ffffff" />
+      <path d="M18.5 15.6 L17.9 16.7 L18.5 22.5 L19.1 16.7 Z" fill="#2a0c12" />
+    </svg>);
+}
+
 function TeamCrest({ team, size = 22, style }) {
   const code = abbr(team?.name, team?.code);
   const [imgFailed, setImgFailed] = useState(false);
@@ -12322,7 +12344,7 @@ export default function App() {
   };
   // A player's transfer value (src/data/value.js): his position, club and league strength off the records with the cart
   // laid over them, and his rating's trend off the changelog, read the same way test/values.mjs reads them.
-  const uxValueCtx = useMemo(() => valueContext(applyDraft(recBase, draft).teams, (f) => sposFor(FORM_SPOS[f] ? f : "4-3-3"), idOf), [recBase, draft]);
+  const uxValueCtx = useMemo(() => valueContext(applyDraft(recBase, draft).teams, (f) => sposFor(FORM_SPOS[f] ? f : "4-3-3"), idOf, ARTERRA ? null : formRec), [recBase, draft]);
   const uxTrends = useMemo(() => trendsOf(pstats?.changelog || []), [pstats]);
   // THE BOOKS, AS THIS PAGE HAS THEM (src/data/finance.js; DESIGN.md, Finances and fees): the ledger off the archive, with
   // the rows this page's own deals have just added until main's ledger comes round again; every club's balance; and
@@ -12553,6 +12575,7 @@ export default function App() {
   const [trMsg, setTrMsg] = useState(null);          // { ok | bad, text }: what the last send or answer did
   const [trNote, setTrNote] = useState("");          // a decline's note
   const [trArm, setTrArm] = useState(null);          // "decline" | "withdraw": the second step
+  const [trTg, setTrTg] = useState(null);            // Find Players: { open, slot (the place in the eleven), min, max (null: the budget left), anyone (past Sellable), sort }
   const [edCall, setEdCall] = useState(null);        // a national call-up waiting for the man he replaces: { key, id }
   const [edNatQ, setEdNatQ] = useState("");          // the search over a national side's eligible nationals
   // THE NEW FORMS, KEPT (Moukden and Kirin, 11 October 2026). A New form being filled in (a team, player, manager or
@@ -13604,6 +13627,9 @@ export default function App() {
   const [uxRcSide, setUxRcSide] = useState(null);
   const [uxTrQ, setUxTrQ] = useState("");                         // Trades: the search, and the club picked in Clubs
   const [uxTrClub, setUxTrClub] = useState(null);
+  const [uxTrSort, setUxTrSort] = useState({ k: "date", asc: false });   // Trades: the table's order
+  const [uxTrF, setUxTrF] = useState(TRL_F0);                             // Trades: league, nation, types, positions, age and fee ranges
+  const [uxSwapTip, setUxSwapTip] = useState(null);                       // Trades: the swap deal hovered, { deal, x, y, top }
   const [uxRcDir, setUxRcDir] = useState("");
   const [uxRcSort, setUxRcSort] = useState({ k: "d", asc: false });
   const [uxRcTop, setUxRcTop] = useState(0);
@@ -15298,8 +15324,7 @@ export default function App() {
   };
 
   // ── TRADES (DESIGN.md "Editor"; user, 11 October 2026): every move of a man between clubs, between any number of clubs.
-  // Down the left the offers; beside them the deal: this person's club, a tab for each other club in it and for Free Agents,
-  // and what each club gets and gives (src/data/deals.js). A deal between one's own clubs, or with free agency, goes live
+  // Down the left the offers; beside them club 1 (this person's), the deal as a ledger, and club 2 (src/data/deals.js). A deal between one's own clubs, or with free agency, goes live
   // at once; one with other nations' clubs is an offer each of them accepts, Accept, Decline or Counter, the same version
   // for all (src/data/rules.js). The cart's changes to the clubs in a deal go with it. ──
   const trMe = () => String(scope.login || "").toLowerCase();
@@ -15349,7 +15374,7 @@ export default function App() {
   const trPicksOf = (key) => (!draftNow || draftNow.status === "done" || !finBooks.has(key) ? []
     : draftNow.picks.filter(p => !p.player && (p.club === key || (p.club == null && overseer && drTables?.[p.n - 1] === key))));
   const trLoan = (id) => (RAW.loans || []).find(l => l.id === id) || null;
-  const trNew = (side) => { setTrOpen(null); setTrArm(null); setTrMsg(null); setTrNote(""); setTrQ(""); setTrPick(null); setTrDeal(trFresh(side)); };
+  const trNew = (side) => { setTrOpen(null); setTrArm(null); setTrMsg(null); setTrNote(""); setTrQ(""); setTrPick(null); setTrTg(null); setTrDeal(trFresh(side)); };
   // An offer opened: this person's club on the left (the one they sent it for, or the one it waits on them for).
   const trMineIn = (r) => { const ss = r.sides || [r.team, r.other].filter(Boolean);
     if (trSentByMe(r)) return ss[0];
@@ -15360,28 +15385,57 @@ export default function App() {
     setTrOpen(r.id); setTrArm(null); setTrMsg(null); setTrNote(""); setTrQ(""); setTrPick(null);
     setTrDeal({ sides, fa, tab: sides[1] || (fa ? "FA" : null), moves: r.moves || [] }); };
 
-  // A man's row in a club or in free agency: his place, his face and name, his rating, and what the deal does with him.
-  // Clicking him puts him in the deal: straight to the one place he can go, or, with more than one, it asks where; Release
+  // ── THE BUILDER (Moukden and Kirin, 28 November 2026: "Pick club 1 and club 2. Ledger in the middle. Transfer suggester
+  // as a separate button you open"; "Fees must be attached to players, not deals in general"). Club 1 on the left, the
+  // other clubs on the right, each squad as it stands; between them the deal as a ledger, a row for each man and pick with
+  // where he goes and his price, then each club's money, then who pays whom. There is no cash: a deal's money is the
+  // prices of its men and picks, set against each other. Find Players opens the suggester over the page. ──
+  const trAmount = (e) => { const v = parseFloat(e.target.value); return Number.isFinite(v) && v > 0 ? Math.round(v * 1e6) : 0; };
+  const trRound = (v) => Math.round(v / 1e5) * 1e5;
+  const trCode = (k) => edTeamRec(k)?.code || trName(k);
+  // A move carries a price when it is from one club with books to another.
+  const trPriced = (from, to) => !!(from && to && finBooks.has(from) && finBooks.has(to));
+  // A man goes into a deal at what he is worth (a hidden man, a manager and a free agent at nothing), so no move is left
+  // without its price by oversight.
+  const trAsk = (kind, id, to) => { const v = kind === "player" && trPriced(trFrom({ kind, id }), to) ? trValueOf(kind, id) : null; return v ? { fee: trRound(v) } : null; };
+  // WHAT A PLACE SHOULD HOLD: the rating the league's clubs start there, on average (the place itself where four or more of
+  // them play it, else its line). The suggester's places are read against it.
+  const TR_WEAK = -2;
+  const trBar = useMemo(() => {
+    const by = new Map(), add = (m, k, v) => { const e = m.get(k) || m.set(k, [0, 0]).get(k); e[0] += v; e[1]++; };
+    for (const t of curRecs.teams) { if (isNational(t)) continue;
+      const lab = teamLabels(t), L = by.get(t.group) || by.set(t.group, { pos: new Map(), grp: new Map() }).get(t.group);
+      for (let i = 0; i < 11; i++) { const r = recById.get(idOf(t.squad[i])); if (!r) continue;
+        const v = ovrAt(r.ovr, posList(r.pos), lab[i]); add(L.pos, lab[i], v); add(L.grp, GROUP_OF[lab[i]], v); } }
+    return by;
+  }, [curRecs, recById]);
+  const trBarOf = (key, place) => { const L = trBar.get(edTeamRec(key)?.group), p = L?.pos.get(place), g = L?.grp.get(GROUP_OF[place]), e = p && p[1] >= 4 ? p : g;
+    return e && e[1] ? e[0] / e[1] : null; };
+  const trAt = (id, place) => { const r = recNow(id); return r ? ovrAt(r.ovr, ownOfId(id), place) : 0; };
+  const trGap = (key, id, place) => { const bar = trBarOf(key, place); return bar == null || !id || veiled(id) ? null : Math.round(trAt(id, place) - bar); };
+  const trGapText = (g) => (g > 0 ? "+" + g : g < 0 ? "−" + -g : "0");
+
+  // A man's row in a squad or in free agency: his place, his face and name, where the deal sends him, his value and his
+  // rating. A click puts him in the deal (straight to the one place he can go, or asking where) or takes him out; Release
   // lets him go to free agency, offered where a club must make way.
   const trRow = (dl, kind, id, pos, at, edit, ask) => {
     const r = kind === "manager" ? mgrNow(id) : recNow(id), m = dl.moves.find(x => x.kind === kind && x.id === id) || null, lk = trLocked(kind, id);
-    const dests = at ? dl.sides.filter(k => k !== at) : dl.sides, key = kind + id, pick = trPick === key;
+    const dests = at ? dl.sides.filter(k => k !== at) : dl.sides, key = kind + id, pick = trPick === key, name = fullDisplayName(r?.name || id);
     const st = m ? (!m.to ? " ux-st-rel" : !at ? " ux-st-in" : " ux-st-out") : "";
     const put = (dest) => trSet(d => { const rest = d.moves.filter(x => !(x.kind === kind && x.id === id));
-      return { ...d, moves: dest === undefined ? rest : [...rest, { kind, id, to: dest }] }; });
+      return { ...d, moves: dest === undefined ? rest : [...rest, { kind, id, to: dest, ...(dest ? trAsk(kind, id, dest) : null) }] }; });
     // One place to go: there and back with a click. None (a club alone with free agency): released. More: ask.
     const click = () => { if (dests.length > 1) { setTrPick(p => (p === key ? null : key)); return; }
       const to = dests.length ? dests[0] : null; put(m && (m.to || null) === to ? undefined : to); };
-    const tagOf = () => (!m.to ? "Released" : "To " + (edTeamRec(m.to)?.code || trName(m.to)));
+    const tag = m ? (!m.to ? "Released" : "To " + trCode(m.to)) : kind === "player" && trLoan(id) ? "On Loan" : null;
     return (
       <Fragment key={key}>
         <div className={"ux-tr-row" + st + (lk ? " ux-held" : "") + (pick ? " ux-pk" : "")} title={lk ? "Waiting On Another Offer" : undefined}>
           <button type="button" className="ux-btnreset ux-tr-man" disabled={!edit || lk} aria-pressed={!!m} aria-expanded={dests.length > 1 ? pick : undefined} onClick={click}>
             <b className="ux-tr-pos" style={{ ...mono, color: kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</b>
             <PlayerShot name={r?.name || ""} size={26} />
-            <span className="ux-tr-nm"><SlideName text={fullDisplayName(r?.name || id)} /></span>
-            {m && <span className={"ux-tr-tag" + st}>{tagOf()}</span>}
-            {!m && kind === "player" && trLoan(id) && <span className="ux-tr-tag">On Loan</span>}
+            <span className="ux-tr-nm"><SlideName text={name} /></span>
+            {tag && <span className={"ux-tr-tag" + st}>{tag}</span>}
             {trValue(kind, id)}
             {r && (kind === "manager" ? uxBadge(r.ovr) : manBadge(id, r.ovr))}
           </button>
@@ -15389,7 +15443,7 @@ export default function App() {
             onClick={() => put(m && !m.to ? undefined : null)}>Release</button>}
         </div>
         {pick && edit && (
-          <div className="ux-tr-dest" role="group" aria-label={"Where " + fullDisplayName(r?.name || id) + " Goes"}>
+          <div className="ux-tr-dest" role="group" aria-label={"Where " + name + " Goes"}>
             <span>Send To</span>
             {dests.map(k => <button key={k} type="button" className={"ux-btnreset ux-btn" + (m?.to === k ? " ux-on" : "")} onClick={() => put(k)}>
               {teamOfKey(k) && <TeamCrest team={teamOfKey(k)} size={14} />}{trName(k)}</button>)}
@@ -15398,9 +15452,10 @@ export default function App() {
           </div>)}
       </Fragment>);
   };
-  // A club in the deal: its manager, its eleven and its bench, counted against its places, asking who makes way when it
-  // would hold too many. `head` is its name or the picker that changes it.
-  const trCol = (key, dl, plan, edit, head) => {
+  // A club in the deal as it stands: its manager, its eleven and its bench, counted against its places, asking who makes
+  // way when it would hold too many; its picks in the coming draft under the bench. `head` is its name or the picker that
+  // changes it.
+  const trCol = (key, dl, plan, edit, head, r) => {
     const t = edTeamRec(key); if (!t) return <div className="ux-empty">No Side</div>;
     const tm = teamOfKey(key), sq = edSq(t), lab = edLab(t), s = plan?.sides?.[key];
     const count = s ? s.after : sq.filter(Boolean).length, need = (plan?.need || []).filter(n => n.side === key);
@@ -15408,15 +15463,29 @@ export default function App() {
     const live = edit && (dl.sides.length > 1 || dl.fa);
     const benchPos = (id, i) => ownOfId(id).find(x => fitsPlace([x], lab[i])) || ownOfId(id)[0] || lab[i];
     const open = (i) => <div key={"o" + i} className="ux-tr-row ux-tr-open"><b className="ux-tr-pos" style={mono}>{lab[i]}</b><span className="ux-ed-open">Open</span></div>;
+    const pickRow = (p) => { const same = (x) => x.kind === "pick" && x.draft === draftNow.id && x.n === p.n, m = dl.moves.find(same) || null, dests = dl.sides.filter(x => x !== key && finBooks.has(x));
+      const held = requests.some(q => !q.declined && q.id !== trOpen && (q.locks || []).includes(`k:${draftNow.id}:${p.n}`)), worth = pickValue(p.n, draftNow.picks.length);
+      // A click sends it to the next club it can go to, and past the last takes it out; it goes at its slot's worth.
+      const click = () => trSet(d => { const rest = d.moves.filter(x => !same(x)), to = dests[(m ? dests.indexOf(m.to) : -1) + 1];
+        return { ...d, moves: to ? [...rest, { kind: "pick", draft: draftNow.id, n: p.n, from: key, to, fee: m ? m.fee : trRound(worth) }] : rest }; });
+      return (
+        <div key={"pk" + p.n} className={"ux-tr-row" + (m ? " ux-st-out" : "") + (held ? " ux-held" : "")}>
+          <button type="button" className="ux-btnreset ux-tr-man" disabled={!live || held || !dests.length} aria-pressed={!!m} onClick={click}>
+            <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>PK</b>
+            <span className="ux-tr-nm">Pick <span style={mono}>{p.n}</span>, {draftNow.year} Draft</span>
+            {m && <span className="ux-tr-tag ux-st-out">To {trCode(m.to)}</span>}
+            <span className="ux-tr-val" style={mono}>{finM(worth)}</span>
+          </button>
+        </div>); };
     return (<>
       <div className="ux-tr-h">
         {tm && <TeamCrest team={tm} size={34} />}
         <span className="ux-tr-hn">{head || <b><SlideName text={t.name.trim()} /></b>}
           <span>{edDots(tm?.league || t.group, natOptions.name.get(edNatOf(key)) || edNatOf(key))}</span></span>
-        {finBooks.has(key) && pstats && <span className="ux-tr-bal" title="Balance"><b style={{ ...mono, color: (finBal.get(key) || 0) < 0 ? "var(--ux-loss)" : undefined }}>{finM(finBal.get(key) || 0)}</b><span>Balance</span></span>}
+        {r && (r.approved || []).includes(key) && <span className="ux-tr-ok">{uxIcon("check", "ux-xs")}Accepted</span>}
         <span className={"ux-tr-cnt" + (count > sq.length ? " ux-over" : "")} title="Men For Places"><b style={mono}>{count}</b>/<span style={mono}>{sq.length}</span></span>
       </div>
-      {need.length > 0 && <div className="ux-tr-need" role="status">{askM ? `Pick Where ${trManName("manager", mgr)} Goes` : `${count - sq.length} Too Many: Pick Who Makes Way`}</div>}
+      {need.length > 0 && <div className="ux-tr-need" role="status">{askM ? "Two Managers" : <><span style={mono}>{count - sq.length}</span> Too Many</>}</div>}
       <div className="ux-tr-list">
         <div className="ux-tr-sub">Manager</div>
         {mgr ? trRow(dl, "manager", mgr, "MGR", key, live, askM)
@@ -15426,25 +15495,12 @@ export default function App() {
         <div className="ux-tr-sub">Bench</div>
         {sq.slice(11).map((id, j) => (id ? trRow(dl, "player", id, benchPos(id, 11 + j), key, live, askP) : open(11 + j)))}
         {trPicksOf(key).length > 0 && <div className="ux-tr-sub">Picks</div>}
-        {trPicksOf(key).map(p => { const m = dl.moves.find(x => x.kind === "pick" && x.draft === draftNow.id && x.n === p.n) || null, dests = dl.sides.filter(x => x !== key && finBooks.has(x));
-          const held = requests.some(r => !r.declined && r.id !== trOpen && (r.locks || []).includes(`k:${draftNow.id}:${p.n}`));
-          // A click sends it to the next club it can go to, and past the last takes it out.
-          const click = () => trSet(d => { const rest = d.moves.filter(x => !(x.kind === "pick" && x.draft === draftNow.id && x.n === p.n)), at = m ? dests.indexOf(m.to) : -1, to = dests[at + 1];
-            return { ...d, moves: to ? [...rest, { kind: "pick", draft: draftNow.id, n: p.n, from: key, to }] : rest }; });
-          return (
-            <div key={"pk" + p.n} className={"ux-tr-row" + (m ? " ux-st-out" : "") + (held ? " ux-held" : "")}>
-              <button type="button" className="ux-btnreset ux-tr-man" disabled={!live || held || !dests.length} aria-pressed={!!m} onClick={click}>
-                <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>PK</b>
-                <span className="ux-tr-nm">Pick <span style={mono}>{p.n}</span>, {draftNow.year} Draft</span>
-                {m && <span className="ux-tr-tag ux-st-out">To {edTeamRec(m.to)?.code || trName(m.to)}</span>}
-                <span className="ux-tr-val" style={mono}>{finM(pickValue(p.n, draftNow.picks.length))}</span>
-              </button>
-            </div>); })}
+        {trPicksOf(key).map(pickRow)}
       </div></>);
   };
   // Free agency in the deal: every free player and manager, best first, searched; a click signs him.
   const trFaCol = (dl, edit) => {
-    const q = trQ.trim(), signed = new Set(dl.moves.filter(m => !trFrom(m)).map(m => m.kind + m.id));
+    const q = trQ.trim(), signed = new Set(dl.moves.filter(m => trIsMan(m) && !trFrom(m)).map(m => m.kind + m.id));
     const clubMgr = new Set(curRecs.teams.filter(t => !isNational(t)).map(t => idOf(t.manager)).filter(Boolean));
     const ps = curRecs.players.filter(p => !p.retired && !whereIs.get(p.id)?.club && !artNats.has(p.nat) && (signed.has("player" + p.id) || !q || edHit(q, p.name)))
       .sort((a, b) => (signed.has("player" + b.id) - signed.has("player" + a.id)) || b.ovr - a.ovr).slice(0, 80);
@@ -15453,7 +15509,7 @@ export default function App() {
     return (<>
       <div className="ux-tr-h">
         <span className="ux-tr-fai" style={mono}>FA</span>
-        <span className="ux-tr-hn"><b>Free Agents</b><span>Players And Managers Without A Club</span></span>
+        <span className="ux-tr-hn"><b>Free Agents</b></span>
       </div>
       <div className="ux-tr-q"><span className="ux-search ux-ed-q">{uxIcon("search", "ux-s")}
         <input type="search" placeholder="Search Free Agents" aria-label="Search Free Agents" value={trQ} onChange={e => setTrQ(e.target.value)} /></span></div>
@@ -15461,117 +15517,91 @@ export default function App() {
         {ms.length > 0 && <><div className="ux-tr-sub">Managers</div>{ms.map(m => trRow(dl, "manager", m.id, "MGR", null, edit, false))}</>}
         <div className="ux-tr-sub">Players</div>
         {ps.map(p => trRow(dl, "player", p.id, posOfId(p.id), null, edit, false))}
-        {!ps.length && <div className="ux-empty-sm ux-ed-none">No Free Agents</div>}
+        {!ps.length && <div className="ux-empty-sm ux-ed-none">None</div>}
       </div></>);
   };
-  // The other parties: a tab each (a club, or Free Agents), with Add for another, and the one picked beneath.
-  const trOthers = (dl, plan, edit) => {
-    const others = dl.sides.slice(1), tabs = [...others, ...(dl.fa ? ["FA"] : [])], tab = tabs.includes(dl.tab) ? dl.tab : tabs[0] || null;
-    const changing = edit && !dl.counter;
-    const drop = (k) => trSet(d => ({ ...d, ...(k === "FA" ? { fa: false, moves: d.moves.filter(m => !trIsMan(m) || trFrom(m)) }
-      : { sides: d.sides.filter(x => x !== k), moves: d.moves.filter(m => m.to !== k && (trIsMan(m) ? trFrom(m) : m.from) !== k) }), tab: null }));
+  // Club 2: the picker that names it, and a tab each where the deal holds more than one other party (another club, or
+  // Free Agents).
+  const trOthers = (dl, plan, edit, r) => {
+    const others = dl.sides.slice(1), changing = edit && !dl.counter;
+    const tabs = [...others, ...(dl.fa ? ["FA"] : [])], tab = tabs.includes(dl.tab) ? dl.tab : tabs[0] || null;
+    const strip = (d, k) => (k === "FA" ? { fa: false, moves: d.moves.filter(m => !trIsMan(m) || trFrom(m)) }
+      : { sides: d.sides.filter(x => x !== k), moves: d.moves.filter(m => m.to !== k && (trIsMan(m) ? trFrom(m) : m.from) !== k) });
+    const drop = (k) => trSet(d => ({ ...d, ...strip(d, k), tab: null }));
+    // Picking club 2 puts it in place of the one on show; Add brings another beside it.
+    const swap = (it) => trSet(d => { const base = tab ? { ...d, ...strip(d, tab) } : d;
+      return it.k === "FA" ? { ...base, fa: true, tab: "FA" } : { ...base, sides: [...base.sides, it.k], tab: it.k }; });
     const add = (it) => trSet(d => (it.k === "FA" ? { ...d, fa: true, tab: "FA" } : { ...d, sides: [...d.sides, it.k], tab: it.k }));
     const need = (k) => (plan?.need || []).some(n => n.side === k);
+    const label = (k) => (k === "FA" ? "Free Agents" : trName(k));
+    const head = changing && tab ? <UxSidePick label="Club 2" value={tab === "FA" ? "FA" : tab} groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-sp" bare onPick={swap} /> : null;
     return (
-      <section className="ux-panel ux-grow ux-tr-col" aria-label="Other Clubs">
-        <div className="ux-tr-tabs" role="tablist" aria-label="Other Clubs">
-          {tabs.map(k => { const on = k === tab, tm = k === "FA" ? null : teamOfKey(k);
-            return (
-            <span key={k} className={"ux-tr-tab" + (on ? " ux-on" : "") + (need(k) ? " ux-over" : "")}>
-              <button type="button" role="tab" aria-selected={on} className="ux-btnreset ux-tr-tabb" onClick={() => trSet(d => ({ ...d, tab: k }))}>
-                {tm ? <TeamCrest team={tm} size={16} /> : <span className="ux-tr-fai ux-sm" style={mono}>FA</span>}<SlideName text={k === "FA" ? "Free Agents" : trName(k)} /></button>
-              {changing && <button type="button" className="ux-btnreset ux-cb-x" aria-label={"Take Out " + (k === "FA" ? "Free Agents" : trName(k))} onClick={() => drop(k)}>{uxIcon("close", "ux-xs")}</button>}
-            </span>); })}
-          {changing && <UxSidePick label={tabs.length ? "Add" : "Add A Club Or Free Agents"} value="" groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-add" bare onPick={add} />}
-        </div>
-        {!tab ? <div className="ux-empty">No Other Side</div> : tab === "FA" ? trFaCol(dl, edit) : trCol(tab, dl, plan, edit, null)}
+      <section className="ux-panel ux-grow ux-tr-col" aria-label="Club 2">
+        {(tabs.length > 1 || (changing && tabs.length > 0)) && (
+          <div className="ux-tr-tabs" role="tablist" aria-label="Other Clubs">
+            {tabs.length > 1 && tabs.map(k => { const on = k === tab, tm = k === "FA" ? null : teamOfKey(k);
+              return (
+              <span key={k} className={"ux-tr-tab" + (on ? " ux-on" : "") + (need(k) ? " ux-over" : "")}>
+                <button type="button" role="tab" aria-selected={on} className="ux-btnreset ux-tr-tabb" onClick={() => trSet(d => ({ ...d, tab: k }))}>
+                  {tm ? <TeamCrest team={tm} size={16} /> : <span className="ux-tr-fai ux-sm" style={mono}>FA</span>}<SlideName text={label(k)} /></button>
+                {changing && <button type="button" className="ux-btnreset ux-cb-x" aria-label={"Take Out " + label(k)} onClick={() => drop(k)}>{uxIcon("close", "ux-xs")}</button>}
+              </span>); })}
+            {changing && <UxSidePick label="Add Club" value="" groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-add" bare onPick={add} />}
+          </div>)}
+        {!tab ? (changing
+          ? <div className="ux-tr-h"><span className="ux-tr-hn"><UxSidePick label="Pick Club 2" value="" groups={trAddable(dl)} placeholder="Search Clubs" cls="ux-tr-sp" bare onPick={add} /></span></div>
+          : <div className="ux-empty">None</div>)
+          : tab === "FA" ? trFaCol(dl, edit) : trCol(tab, dl, plan, edit, head && tab !== "FA" ? head : null, r)}
       </section>);
   };
-  // THE DEAL: each club's comings and goings (the place each man coming in takes, and whose it was), whether it fits, and
-  // what can be done with it: Confirm, Send Offer, Apply Now (the overseer), or an offer's Accept, Counter and Decline.
-  const trSum = (dl, plan, r, edit) => {
-    const all = dl.moves.map(m => (trIsMan(m) ? { ...m, from: trFrom(m) } : m)), moves = all.filter(trIsMan), extra = all.filter(m => !trIsMan(m));
-    const pay = trPayOf(plan), fits = !!plan && !plan.errors.length && !(pay && pay.errors.length);
-    const keys = dl.sides.filter(k => k === dl.sides[0] || all.some(m => m.from === k || m.to === k));
-    const setMan = (m, patch) => trSet(d => ({ ...d, moves: d.moves.map(x => (x.kind === m.kind && x.id === m.id ? { ...x, ...patch } : x)) }));
-    const amount = (e) => { const v = parseFloat(e.target.value); return Number.isFinite(v) && v > 0 ? Math.round(v * 1e6) : 0; };
-    // A fee rides on a man who goes from one club with books to another: what the club he joins pays the one he leaves.
-    const feeRow = (m) => { if (!(m.from && m.to && finBooks.has(m.from) && finBooks.has(m.to))) return null;
-      if (!edit) return m.fee || m.loan ? <div className="ux-tr-fee">{m.loan && <span className="ux-tr-tag">Loan</span>}{m.fee ? <span>Fee <b style={mono}>{finM(m.fee)}</b></span> : null}</div> : null;
+  // THE LEDGER between the squads: a row for each man and pick in the deal, from where to where, his value and his price;
+  // under it each club's money, balance and wages before and after; then who pays whom, whether it fits, and what can be
+  // done with it: Confirm, Send Offer, Apply Now, or an offer's Accept, Counter and Decline.
+  const trLedger = (dl, plan, pay, r, edit) => {
+    const all = dl.moves.map(m => (trIsMan(m) ? { ...m, from: trFrom(m) } : m)).filter(m => m.kind !== "cash");
+    const fits = !!plan && !plan.errors.length && !(pay && pay.errors.length);
+    const keys = dl.sides.filter(k => k === dl.sides[0] || all.some(m => m.from === k || m.to === k)), parts = keys.slice(1);
+    const same = (x, m) => x.kind === m.kind && (m.kind === "pick" ? x.draft === m.draft && x.n === m.n : x.id === m.id);
+    const set = (m, patch) => trSet(d => ({ ...d, moves: d.moves.map(x => (same(x, m) ? { ...x, ...patch } : x)) }));
+    const out = (m) => trSet(d => ({ ...d, moves: d.moves.filter(x => !same(x, m)) }));
+    const crest = (k) => (k ? <span className="ux-tr-lc" title={trName(k)}>{teamOfKey(k) && <TeamCrest team={teamOfKey(k)} size={16} />}<b style={mono}>{trCode(k)}</b></span>
+      : <span className="ux-dim">Free</span>);
+    const row = (m) => {
+      const pk = m.kind === "pick", p = pk ? null : m.kind === "manager" ? mgrNow(m.id) : recNow(m.id), pos = pk ? "PK" : m.kind === "manager" ? "MGR" : posOfId(m.id);
+      const name = pk ? `Pick ${m.n}` : fullDisplayName(p?.name || m.id), v = pk ? pickValue(m.n, draftNow?.picks.length || 44) : trValueOf(m.kind, m.id);
+      const priced = trPriced(m.from, m.to);
       return (
-        <div className="ux-tr-fee">
-          <label>Fee<span className="ux-tr-money"><i>$</i><input type="number" min="0" step="0.1" inputMode="decimal" style={mono} aria-label={"Fee For " + trManName(m.kind, m.id)}
-            value={m.fee ? m.fee / 1e6 : ""} placeholder="0" onChange={e => setMan(m, { fee: amount(e) || undefined })} /><i>M</i></span></label>
-          {m.kind === "player" && <label className="ux-tr-chk"><input type="checkbox" checked={!!m.loan} onChange={e => setMan(m, { loan: e.target.checked || undefined })} />Loan</label>}
-          {m.kind === "player" && <span className="ux-dim">Wage <b style={mono}>{finM(finWage(m.id, m.to) || 0)}</b></span>}
-        </div>); };
-    const line = (m, side) => {
-      const p = m.kind === "manager" ? mgrNow(m.id) : recNow(m.id), s = plan?.sides?.[side], at = s?.ins.find(x => x.id === m.id), lab = edLab(edTeamRec(side));
-      const pos = m.kind === "manager" ? "MGR" : posOfId(m.id);
-      const where = m.kind === "manager" ? "Manager" : at ? <>{at.was ? <>For {fullDisplayName(recNow(at.was)?.name || "")}</> : at.i < 11 ? "Starts" : "Bench"}<span className="ux-ed-dot">&middot;</span>
-        <b style={{ ...mono, color: POS_CLR[lab[at.i]] }}>{lab[at.i]}</b></> : m.from ? <>From <SlideName text={trName(m.from)} /></> : "Free Agent";
+        <tr key={m.kind + (pk ? m.draft + m.n : m.id)}>
+          <td><span className="ux-pos" style={{ color: pk || m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</span></td>
+          <td><div className="ux-tc">{!pk && <PlayerShot name={p?.name || ""} size={20} />}<span className="ux-nm"><SlideName text={name} /></span></div></td>
+          <td className="ux-c">{pk ? null : p && (m.kind === "manager" ? uxBadge(p.ovr) : manBadge(m.id, p.ovr))}</td>
+          <td><span className="ux-tr-route">{crest(m.from)}{uxIcon("fwd", "ux-xs")}{m.to ? crest(m.to) : <span className="ux-dim">Released</span>}</span></td>
+          <td className={"ux-n" + (v ? "" : " ux-dim")} style={mono}>{v ? finM(v) : "–"}</td>
+          <td className="ux-n">{!priced ? <span className="ux-dim">{m.from ? "–" : "Free"}</span> : edit
+            ? <span className="ux-tr-price">
+                {m.kind === "player" && <label className="ux-tr-chk" title="Loan"><input type="checkbox" checked={!!m.loan} onChange={e => set(m, { loan: e.target.checked || undefined })} />Loan</label>}
+                <span className="ux-tr-money"><i>$</i><input type="number" min="0" step="0.1" inputMode="decimal" style={mono} aria-label={"Price Of " + name}
+                  value={m.fee ? m.fee / 1e6 : ""} placeholder="0" onChange={e => set(m, { fee: trAmount(e) || undefined })} /><i>M</i></span></span>
+            : <span className="ux-tr-price">{m.loan && <span className="ux-tr-tag">Loan</span>}<b style={mono}>{m.fee ? finM(m.fee) : "0"}</b></span>}</td>
+          <td className="ux-c">{edit && <button type="button" className="ux-btnreset ux-cb-x" aria-label={"Take Out " + name} onClick={() => out(m)}>{uxIcon("close", "ux-xs")}</button>}</td>
+        </tr>); };
+    // Each club's money: what it pays or receives, its balance and its wages, each from now to after the deal.
+    const wOf = (k, list) => list.reduce((a, m) => a + (finWage(m.id, k) || 0), 0);
+    const club = (k) => { const $ = pay?.sides?.[k], bal = finBal.get(k) || 0, t = edTeamRec(k), sq = t ? edSq(t).filter(Boolean) : [], s = plan?.sides?.[k];
+      const ps = all.filter(m => m.kind === "player"), wNow = sq.reduce((a, id) => a + (finWage(id, k) || 0), 0);
+      const wAft = wNow - wOf(k, ps.filter(m => m.from === k)) + wOf(k, ps.filter(m => m.to === k && m.from !== k));
+      const band = trBanded(plan) && $ && ($.gives > 0 || $.gets > 0) ? ($.gets ? $.gives / $.gets : 0) : null, book = finBooks.has(k) && !!pstats;
+      const ft = (a, b, bad) => <span style={mono}>{finM(a)}{b != null && b !== a && <>{uxIcon("fwd", "ux-xs")}<b style={bad ? { color: "var(--ux-loss)" } : undefined}>{finM(b)}</b></>}</span>;
       return (
-        <Fragment key={"i" + m.kind + m.id}>
-        <div className="ux-tr-line">
-          <b className="ux-tr-pos" style={{ ...mono, color: m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</b>
-          <span className="ux-tr-ln"><b><SlideName text={fullDisplayName(p?.name || m.id)} /></b><span>{where}</span></span>
-          {trValue(m.kind, m.id)}
-          {p && (m.kind === "manager" ? uxBadge(p.ovr) : manBadge(m.id, p.ovr))}
-        </div>
-        {feeRow(m)}
-        </Fragment>);
-    };
-    // A pick or a line of cash in the deal, as the club getting it or giving it reads it.
-    const extraLine = (m, k) => (
-      <div key={m.kind + (m.kind === "pick" ? m.n : m.from + m.to) + k} className="ux-tr-line">
-        <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>{m.kind === "pick" ? "PK" : "$"}</b>
-        <span className="ux-tr-ln"><b>{m.kind === "pick" ? <>Pick <span style={mono}>{m.n}</span></> : "Cash"}</b>
-          <span>{m.to === k ? <>From <SlideName text={trName(m.from)} /></> : <>To <SlideName text={trName(m.to)} /></>}</span></span>
-        <span className="ux-tr-val" style={mono}>{m.kind === "pick" ? finM(pickValue(m.n, draftNow?.picks.length || 44)) : finM(m.amount)}</span>
-      </div>);
-    const wageNow = (k) => finClub(k)?.wages || 0;
-    const wageAfter = (k) => wageNow(k) - moves.filter(m => m.kind === "player" && m.from === k).reduce((a, m) => a + (finWage(m.id, k) || 0), 0)
-      + moves.filter(m => m.kind === "player" && m.to === k).reduce((a, m) => a + (finWage(m.id, k) || 0), 0);
-    // The value of the men a club gets and of those it gives, each man at his value where he stands now.
-    const worth = (list) => { const vs = list.map(m => trValueOf(m.kind, m.id)).filter(v => v != null); return vs.length ? moneyLabel(vs.reduce((a, b) => a + b, 0)) : "–"; };
-    const block = (k) => {
-      const ins = moves.filter(m => m.to === k), outs = moves.filter(m => m.from === k), s = plan?.sides?.[k], tm = teamOfKey(k);
-      const xIn = extra.filter(m => m.to === k), xOut = extra.filter(m => m.from === k), $ = pay?.sides?.[k], book = finBooks.has(k) && !!pstats;
-      const others = keys.filter(o => o !== k && finBooks.has(o));
-      const setCash = (to, v) => trSet(d => { const rest = d.moves.filter(x => !(x.kind === "cash" && x.from === k && x.to === to));
-        return { ...d, moves: v > 0 ? [...rest, { kind: "cash", from: k, to, amount: v }] : rest }; });
-      return (
-        <div key={k} className="ux-tr-blk">
-          <div className="ux-tr-bh">{tm && <TeamCrest team={tm} size={20} />}<b><SlideName text={trName(k)} /></b>
-            {r && (r.approved || []).includes(k) && <span className="ux-tr-ok">{uxIcon("check", "ux-xs")}Accepted</span>}
-            {s && <span className={"ux-tr-cnt" + (s.after > s.len ? " ux-over" : "")}><b style={mono}>{s.after}</b>/<span style={mono}>{s.len}</span></span>}</div>
-          <div className="ux-tr-vals"><span>Incoming <b style={mono}>{worth(ins.filter(m => m.kind === "player"))}</b></span>
-            <span>Outgoing <b style={mono}>{worth(outs.filter(m => m.kind === "player"))}</b></span></div>
-          <div className="ux-tr-lh">Gets</div>
-          {ins.length || xIn.length ? <>{ins.map(m => line(m, k))}{xIn.map(m => extraLine(m, k))}</> : <div className="ux-empty-sm">Nobody</div>}
-          <div className="ux-tr-lh">Gives</div>
-          {xOut.map(m => extraLine(m, k))}
-          {outs.length ? outs.map(m => (
-            <div key={"o" + m.kind + m.id} className="ux-tr-line">
-              <b className="ux-tr-pos" style={{ ...mono, color: m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[posOfId(m.id)] }}>{m.kind === "manager" ? "MGR" : posOfId(m.id)}</b>
-              <span className="ux-tr-ln"><b><SlideName text={trManName(m.kind, m.id)} /></b><span>{m.to ? <>To <SlideName text={trName(m.to)} /></> : "Released"}</span></span>
-              {trValue(m.kind, m.id)}
-              {m.kind === "manager" ? uxBadge(mgrNow(m.id)?.ovr) : manBadge(m.id, recNow(m.id)?.ovr)}
-            </div>)) : xOut.length ? null : <div className="ux-empty-sm">Nobody</div>}
-          {(s?.up || []).map(u => <div key={"u" + u.id} className="ux-tr-up">{fullDisplayName(recNow(u.id)?.name || "")} Moves Up To <b style={mono}>{edLab(edTeamRec(k))[u.i]}</b></div>)}
-          {edit && book && others.map(o => { const cur = extra.find(m => m.kind === "cash" && m.from === k && m.to === o); return (
-            <div key={"c" + o} className="ux-tr-fee"><label>Cash To {edTeamRec(o)?.code || trName(o)}<span className="ux-tr-money"><i>$</i>
-              <input type="number" min="0" step="0.1" inputMode="decimal" style={mono} aria-label={"Cash To " + trName(o)} value={cur ? cur.amount / 1e6 : ""} placeholder="0" onChange={e => setCash(o, amount(e))} /><i>M</i></span></label></div>); })}
-          {book && (moves.length > 0 || extra.length > 0) && <dl className="ux-tr-money-dl">
-            {$ && ($.paid > 0 || $.got > 0) && <><div><dt>Pays</dt><dd style={mono}>{finM($.paid)}</dd></div><div><dt>Receives</dt><dd style={mono}>{finM($.got)}</dd></div></>}
-            <div><dt>Balance</dt><dd style={mono}>{finM(finBal.get(k) || 0)}{$ && $.net ? <> <span className="ux-dim">To</span> <b style={{ color: $.after < 0 ? "var(--ux-loss)" : undefined }}>{finM($.after)}</b></> : null}</dd></div>
-            <div><dt>Wages</dt><dd style={mono}>{finM(wageNow(k))}{wageAfter(k) !== wageNow(k) ? <> <span className="ux-dim">To</span> <b>{finM(wageAfter(k))}</b></> : null}</dd></div>
-            {trBanded(plan) && $ && ($.gives > 0 || $.gets > 0) && <div><dt>Value Out / In</dt><dd style={mono}>{finM($.gives)} <span className="ux-dim">/</span> {finM($.gets)}
-              <b style={{ marginLeft: 6, color: $.gets && $.gives / $.gets >= FIN.BAND[0] && $.gives / $.gets <= FIN.BAND[1] ? "var(--ux-win)" : "var(--ux-loss)" }}>{$.gets ? ($.gives / $.gets).toFixed(2) : "\u2013"}</b></dd></div>}
-          </dl>}
-        </div>);
-    };
-    const parts = keys.slice(1);
+        <tr key={k}>
+          <td><div className="ux-tc">{teamOfKey(k) && <TeamCrest team={teamOfKey(k)} size={16} />}<span><SlideName text={trName(k)} /></span></div></td>
+          <td className="ux-n" style={{ ...mono, color: !$?.net ? undefined : $.net > 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{$?.net ? finM($.net, true) : <span className="ux-dim">&#8211;</span>}</td>
+          <td className="ux-n">{book ? ft(bal, $ ? $.after : null, $ && $.after < 0) : <span className="ux-dim">&#8211;</span>}</td>
+          <td className="ux-n">{book ? ft(wNow, wAft) : <span className="ux-dim">&#8211;</span>}</td>
+          <td className="ux-n" style={mono}>{band != null ? <b style={{ color: band >= FIN.BAND[0] && band <= FIN.BAND[1] ? "var(--ux-win)" : "var(--ux-loss)" }}>{band.toFixed(2)}</b>
+            : s ? <span className={s.after > s.len ? "ux-bad" : undefined}>{s.after}/{s.len}</span> : <span className="ux-dim">&#8211;</span>}</td>
+        </tr>); };
+    const nets = keys.map(k => [k, pay?.sides?.[k]?.net || 0]).filter(x => x[1]), two = nets.length === 2 ? (nets[0][1] < 0 ? nets : [nets[1], nets[0]]) : null;
     // Who it would wait on: each other club this person does not answer for (rules.js, the overseer's offer the same way).
     const answersFor = (k) => (overseer ? (scope.nations || []).includes(edNatOf(k)) || !ownersOfKey(k).some(u => u.toLowerCase() !== trMe()) : edMine(k));
     const askOf = parts.filter(k => !edMine(k)), offerTo = parts.filter(k => !answersFor(k));
@@ -15594,25 +15624,164 @@ export default function App() {
       {arm("decline", "Decline", "Confirm Decline", () => trAnswer(r, "decline", { note: trNote.trim() }))}
       <button type="button" className="ux-btnreset ux-btn" disabled={busy} onClick={() => { setTrArm(null); trSet(d => ({ ...d, counter: r.id })); }}>Counter</button>
       <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !fits} onClick={() => trAnswer(r, "accept")}>{busy ? "Saving" : "Accept"}</button></>);
-    const waitsNew = !r && edit && (overseer ? null : askOf.length ? <span className="ux-cb-when">Waits For {askOf.map(k => ownersOfKey(k).join(", ") || "The Overseer").join(", ")}</span> : null);
+    const waitsNew = !r && edit && !overseer && askOf.length ? <span className="ux-cb-when">Waits For {askOf.map(k => ownersOfKey(k).join(", ") || "Review").join(", ")}</span> : null;
+    const errs = all.length > 0 && plan ? [...plan.errors, ...(plan.errors.length ? [] : pay?.errors || [])] : [];
     return (
-      <section className="ux-panel ux-grow ux-tr-sum" aria-label="Deal">
+      <section className="ux-panel ux-grow ux-tr-led" aria-label="Deal">
         <div className="ux-ph"><h2 className="ux-pt">{r ? ((r.rounds || 1) > 1 ? "Counter" : "Offer") : "Deal"}</h2>
-          {r && <span className="ux-rq-by" style={{ marginLeft: "auto" }}><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>}</div>
-        <div className="ux-tr-sbody">
-          {all.length > 0 ? keys.map(block) : <div className="ux-empty">No One In The Deal</div>}
-          {r?.declined && <div className="ux-tr-msg ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</div>}
+          {r && <span className="ux-rq-by"><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>}
+          {edit && !dl.counter && <button type="button" className="ux-btnreset ux-btn ux-ph-btn" onClick={() => setTrTg(g => ({ ...(g || {}), open: true }))}>{uxIcon("search", "ux-xs")}Find Players</button>}</div>
+        <div className="ux-pbody">
+          {!all.length ? <div className="ux-empty">None</div> : (<>
+            <table className="ux-tbl ux-tr-lt">
+              <colgroup><col style={{ width: 44 }} /><col /><col style={{ width: 40 }} /><col style={{ width: 132 }} /><col style={{ width: 62 }} /><col style={{ width: 138 }} /><col style={{ width: 30 }} /></colgroup>
+              <thead><tr><th>Pos</th><th>Moving</th><th className="ux-c">Rtg</th><th>From / To</th><th className="ux-n">Value</th><th className="ux-n">Price</th><th aria-label="Take Out" /></tr></thead>
+              <tbody>{all.map(row)}</tbody>
+            </table>
+            <table className="ux-tbl ux-tr-lt">
+              <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 128 }} /><col style={{ width: 112 }} /><col style={{ width: 56 }} /></colgroup>
+              <thead><tr><th>Club</th><th className="ux-n">Net</th><th className="ux-n">Balance</th><th className="ux-n">Wages</th><th className="ux-n">{trBanded(plan) ? "Out / In" : "Places"}</th></tr></thead>
+              <tbody>{keys.map(club)}</tbody>
+            </table></>)}
         </div>
         <div className="ux-tr-foot">
-          {all.length > 0 && plan && (plan.errors.length || pay?.errors.length
-            ? <div className="ux-tr-msg ux-bad" role="alert">{[...plan.errors, ...(plan.errors.length ? [] : pay.errors)].map((e, i) => <div key={i}>{e}</div>)}</div>
-            : <div className="ux-tr-msg ux-good">{uxIcon("check", "ux-xs")}{keys.length > 1 ? "Fits Every Squad" : "Fits The Squad"}</div>)}
+          {two ? <div className="ux-tr-pay"><span className="ux-tr-pc">{teamOfKey(two[0][0]) && <TeamCrest team={teamOfKey(two[0][0])} size={18} />}<b>{trName(two[0][0])}</b></span>Pays
+            <span className="ux-tr-pc">{teamOfKey(two[1][0]) && <TeamCrest team={teamOfKey(two[1][0])} size={18} />}<b>{trName(two[1][0])}</b></span><b className="ux-tr-net" style={mono}>{finM(-two[0][1])}</b></div>
+            : all.length > 0 && !nets.length ? <div className="ux-tr-pay">No Money Moves</div> : null}
+          {errs.length > 0 ? <div className="ux-tr-msg ux-bad" role="alert">{errs.map((e, i) => <div key={i}>{e}</div>)}</div>
+            : all.length > 0 && plan ? <div className="ux-tr-msg ux-good">{uxIcon("check", "ux-xs")}{keys.length > 1 ? "Fits Every Squad" : "Fits The Squad"}</div> : null}
           {msg && <div className={"ux-tr-msg" + (msg.bad ? " ux-bad" : " ux-good")} role={msg.bad ? "alert" : "status"}>{msg.text}</div>}
+          {r?.declined && <div className="ux-tr-msg ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</div>}
           {r && !r.declined && (trSentByMe(r) || (r.approved || []).length > 0) && <div className="ux-tr-wait">{uxReqWait(r)}</div>}
-          {trArm === "decline" && <input className="ux-ed-in" placeholder="Note, Sent Back With It" aria-label="Note" value={trNote} onChange={e => setTrNote(e.target.value)} />}
+          {trArm === "decline" && <input className="ux-ed-in" placeholder="Note" aria-label="Note" value={trNote} onChange={e => setTrNote(e.target.value)} />}
           <div className="ux-tr-acts">{waitsNew || <span />}<span className="ux-ed-acts">{acts}</span></div>
         </div>
       </section>);
+  };
+  // FIND PLAYERS (Moukden and Kirin, 28 November 2026: a "transfer suggester ... accomodating for positional shortcomings and
+  // budget", "a separate button you open"; then "automatic adjusts to your budget DYNAMICALLY as you add players, lets you
+  // edit your budget range, picks players that the other team CAN actually afford to sell (option to disable for swap
+  // deals)"). Over the page: club 1's eleven down the left, each starter with how far he stands from the league's average
+  // starter at his place; the targets for the place picked beside it. The budget reads the balance less what this deal
+  // already spends, and moves as men go in; the price range tops out at it until another top is typed. Sellable keeps the
+  // men their club can let go: a man off its bench, or a starter with a bench man within three points to take his place.
+  const TR_COVER = 3;
+  const trTgMemo = useRef({ k: "", recs: null, ps: null, list: [] });
+  const trTargets = (lead, place, beat) => {
+    const M = trTgMemo.current, k = lead + "|" + place + "|" + beat;
+    if (M.k === k && M.recs === curRecs && M.ps === pstats) return M.list;
+    const tBy = new Map(curRecs.teams.map(t => [teamKey(t), t])), labs = new Map(), okAt = new Map();
+    const clubOk = (at) => { if (!okAt.has(at)) { const tm = teamOfKey(at); okAt.set(at, !!tm && sideShown(tm) && (ARTERRA || finBooks.has(at))); } return okAt.get(at); };
+    const labOf = (t) => labs.get(t) || labs.set(t, teamLabels(t)).get(t);
+    // Who would take his place at the club he leaves: its best bench man there, and how far short of him.
+    const coverOf = (p, at) => { const t = tBy.get(at), sq = t.squad.map(v => idOf(v) ?? null), i = sq.indexOf(p.id);
+      if (i < 0 || i >= 11) return { bench: true };
+      const pl = labOf(t)[i], his = ovrAt(p.ovr, posList(p.pos), pl);
+      let best = null;
+      for (let j = 11; j < sq.length; j++) { const r = sq[j] && recById.get(sq[j]); if (!r) continue;
+        const v = ovrAt(r.ovr, posList(r.pos), pl); if (!best || v > best.rt) best = { id: r.id, rt: v }; }
+      return { pl, his, by: best, drop: best ? his - best.rt : his }; };
+    const list = [];
+    for (const p of curRecs.players) {
+      if (p.retired || veiled(p.id)) continue;
+      const own = posList(p.pos); if (!own.length || !fitsPlace(own, place)) continue;
+      const at = whereIs.get(p.id)?.club?.key || null, rt = ovrAt(p.ovr, own, place);
+      if (rt <= beat || at === lead || (at ? !clubOk(at) : (p.world === "arterra") !== ARTERRA)) continue;
+      const cover = at ? coverOf(p, at) : { bench: true };
+      list.push({ id: p.id, at, rt, gain: rt - beat, age: p.born ? ageOf(p.born) : null, cover, sellable: !!cover.bench || cover.drop <= TR_COVER,
+        v: at ? trValueAll("player", p.id) || 0 : 0, wage: finWage(p.id, lead) || 0 });
+    }
+    trTgMemo.current = { k, recs: curRecs, ps: pstats, list };
+    return list;
+  };
+  const TR_SORTS = [["gain", "Upgrade"], ["price", "Price"], ["value", "Value For Money"], ["age", "Age"]];
+  const trFind = (dl, pay) => {
+    if (!trTg?.open) return null;
+    const close = () => setTrTg(g => ({ ...(g || {}), open: false })), tg = (patch) => setTrTg(g => ({ ...(g || {}), ...patch }));
+    const lead = dl.sides[0], t = edTeamRec(lead); if (!t) return null;
+    const lab = edLab(t), sq = edSq(t);
+    // The eleven, a place each: its starter, his rating there, and his distance from the league.
+    const xi = lab.slice(0, 11).map((pl, i) => ({ i, pl, id: sq[i], rt: sq[i] ? trAt(sq[i], pl) : 0, gap: sq[i] ? trGap(lead, sq[i], pl) : null, hid: !!sq[i] && veiled(sq[i]) }));
+    const cur = xi.find(x => x.i === trTg.slot) || xi.slice().sort((a, b) => (a.gap ?? 99) - (b.gap ?? 99))[0];
+    // The budget: the balance, what this deal spends or brings in, and what is left; the range tops out at what is left.
+    const book = finBooks.has(lead) && !!pstats, bal = finBal.get(lead) || 0, net = pay?.sides?.[lead]?.net || 0, left = Math.max(0, bal + net);
+    const lo = trTg.min || 0, hi = trTg.max ?? (book ? left : Infinity);
+    const inDeal = (id) => dl.moves.find(m => m.kind === "player" && m.id === id) || null;
+    const fits = (x) => !x.at || (x.v >= lo && x.v <= hi + (inDeal(x.id)?.fee || 0));
+    const sort = TR_SORTS.some(([k]) => k === trTg.sort) ? trTg.sort : "gain";
+    const by = { gain: (a, b) => b.gain - a.gain || a.v - b.v, price: (a, b) => a.v - b.v || b.gain - a.gain,
+      value: (a, b) => b.gain / Math.max(a.v, 1e6) - a.gain / Math.max(b.v, 1e6) || b.gain - a.gain, age: (a, b) => (a.age ?? 99) - (b.age ?? 99) || b.gain - a.gain }[sort];
+    const all = !cur ? [] : trTargets(lead, cur.pl, cur.rt).filter(x => !trLocked("player", x.id) && !trLoan(x.id));
+    const rows = all.filter(x => fits(x) && (trTg.anyone || x.sellable)).sort(by).slice(0, 80);
+    const add = (x) => trSet(d => { const has = d.moves.some(m => m.kind === "player" && m.id === x.id), rest = d.moves.filter(m => !(m.kind === "player" && m.id === x.id));
+      if (has) return { ...d, moves: rest };
+      return { ...d, ...(x.at ? { sides: d.sides.includes(x.at) ? d.sides : [...d.sides, x.at], tab: d.sides.length < 2 ? x.at : d.tab } : { fa: true }),
+        moves: [...rest, { kind: "player", id: x.id, to: lead, ...(x.at && x.v && trPriced(x.at, lead) ? { fee: trRound(x.v) } : null) }] }; });
+    const money = (label, key, v, ph) => (
+      <label className="ux-fp-in"><span>{label}</span><span className="ux-tr-money"><i>$</i><input type="number" min="0" step="0.5" inputMode="decimal" style={mono} aria-label={label + " Price"}
+        value={v == null ? "" : v / 1e6} placeholder={ph} onChange={e => { const n = parseFloat(e.target.value); tg({ [key]: Number.isFinite(n) && n >= 0 ? Math.round(n * 1e6) : null }); }} /><i>M</i></span></label>);
+    const gapClr = (g) => (g == null ? undefined : g <= TR_WEAK ? "var(--ux-loss)" : g >= 2 ? "var(--ux-win)" : undefined);
+    const nm = (id) => abbrevName(recNow(id)?.name || "");
+    return (<>
+      <div className="ux-scrim" onClick={close} />
+      <div className="ux-tr-dlg ux-fp" role="dialog" aria-label="Find Players" onKeyDown={e => { if (e.key === "Escape") close(); }}>
+        <div className="ux-ph"><h2 className="ux-pt">Find Players</h2>{teamOfKey(lead) && <TeamCrest team={teamOfKey(lead)} size={18} />}<span className="ux-fp-club">{t.name.trim()}</span>
+          <span className="ux-ph-gap" /><button type="button" className="ux-btnreset ux-cb-x" aria-label="Close" onClick={close}>{uxIcon("close", "ux-s")}</button></div>
+        {book && <div className="ux-fp-bud">
+          <div className="ux-fp-fig"><span>Balance</span><b style={mono}>{finM(bal)}</b></div>
+          <div className="ux-fp-fig"><span>This Deal</span><b style={{ ...mono, color: net < 0 ? "var(--ux-loss)" : net > 0 ? "var(--ux-win)" : undefined }}>{net ? finM(net, true) : "–"}</b></div>
+          <div className="ux-fp-fig ux-fp-left"><span>Left</span><b style={mono}>{finM(left)}</b></div>
+          <div className="ux-fp-range">
+            {money("From", "min", trTg.min ?? null, "0")}{money("To", "max", trTg.max ?? null, (left / 1e6).toFixed(1))}
+            {trTg.max != null && <button type="button" className="ux-btnreset ux-btn" onClick={() => tg({ max: null })}>Match Budget</button>}
+          </div>
+        </div>}
+        <div className="ux-fp-body">
+          <div className="ux-fp-xi" role="listbox" aria-label="Your Eleven">
+            <div className="ux-tr-sub">Your Eleven</div>
+            {xi.map(x => { const on = x === cur;
+              return (
+                <button key={x.i} type="button" role="option" aria-selected={on} className={"ux-btnreset ux-fp-slot" + (on ? " ux-on" : "")} onClick={() => tg({ slot: x.i })}>
+                  <b className="ux-fp-pl" style={{ ...mono, color: POS_CLR[x.pl] }}>{x.pl}</b>
+                  <span className="ux-fp-nm">{x.id ? <SlideName text={nm(x.id)} /> : <span className="ux-dim">Open</span>}</span>
+                  {x.id && !x.hid && <span className="ux-fp-rt" style={mono}>{x.rt}</span>}
+                  <span className="ux-fp-gap" style={{ ...mono, color: gapClr(x.gap) }}>{x.gap == null ? "" : trGapText(x.gap)}</span>
+                </button>); })}
+          </div>
+          <div className="ux-fp-res">
+            <div className="ux-fp-bar">
+              <span className="ux-fp-for">{cur && <><b style={{ ...mono, color: POS_CLR[cur.pl] }}>{cur.pl}</b>Better Than {cur.id ? nm(cur.id) : "Nobody"}{cur.id && !cur.hid && <b style={mono}>{cur.rt}</b>}</>}</span>
+              <label className="ux-tr-chk"><input type="checkbox" checked={!trTg.anyone} onChange={e => tg({ anyone: !e.target.checked })} />Sellable</label>
+              <div className="ux-seg" role="group" aria-label="Sort">{TR_SORTS.map(([k, l]) => (
+                <button key={k} type="button" className={"ux-btnreset" + (sort === k ? " ux-on" : "")} aria-pressed={sort === k} onClick={() => tg({ sort: k })}>{l}</button>))}</div>
+              <span className="ux-fcount"><span style={mono}>{rows.length}</span> Of <span style={mono}>{all.length}</span></span>
+            </div>
+            <div className="ux-pbody">
+              {!rows.length ? <div className="ux-empty">None</div> : (
+                <table className="ux-tbl ux-fp-tbl">
+                  <colgroup><col /><col style={{ width: 168 }} /><col style={{ width: 40 }} /><col style={{ width: 54 }} /><col style={{ width: 70 }} /><col style={{ width: 58 }} /><col style={{ width: 150 }} /><col style={{ width: 76 }} /></colgroup>
+                  <thead><tr><th>Player</th><th>Club</th><th className="ux-n">Age</th><th className="ux-c">Rtg</th><th className="ux-n">Price</th><th className="ux-n">Wage</th><th className="ux-sep">Their Cover</th><th aria-label="Add" /></tr></thead>
+                  <tbody>{rows.map(x => { const p = recNow(x.id), on = !!inDeal(x.id), tm = x.at ? teamOfKey(x.at) : null, c = x.cover;
+                    return (
+                      <tr key={x.id} className={on ? "ux-sel" : undefined}>
+                        <td><div className="ux-fp-p"><PlayerShot name={p?.name || ""} size={30} />
+                          <span className="ux-trl-t"><b><SlideName text={fullDisplayName(p?.name || x.id)} /></b><span>{posText(p?.pos)}</span></span></div></td>
+                        <td>{tm ? <div className="ux-tc" title={tm.name}><TeamCrest team={tm} size={16} /><span><SlideName text={tm.name} /></span></div> : <span className="ux-dim">Free Agent</span>}</td>
+                        <td className={"ux-n" + (x.age == null ? " ux-dim" : "")} style={mono}>{x.age ?? "–"}</td>
+                        <td className="ux-c"><span className="ux-fp-up">{manBadge(x.id, x.rt)}{!cur.hid && <b style={mono}>+{x.gain}</b>}</span></td>
+                        <td className="ux-n ux-strong" style={mono}>{x.at ? finM(x.v) : "Free"}</td>
+                        <td className={"ux-n" + (x.wage ? "" : " ux-dim")} style={mono}>{x.wage ? finM(x.wage) : "–"}</td>
+                        <td className="ux-sep">{!x.at ? <span className="ux-dim">&#8211;</span> : c.bench ? <span className="ux-dim">Bench Player</span>
+                          : c.by ? <span className="ux-fp-cov"><span><SlideName text={nm(c.by.id)} /></span><b style={{ ...mono, color: c.drop > TR_COVER ? "var(--ux-loss)" : undefined }}>{c.by.rt}</b></span>
+                          : <span style={{ color: "var(--ux-loss)" }}>None</span>}</td>
+                        <td className="ux-n"><button type="button" className={"ux-btnreset ux-btn ux-fp-add" + (on ? " ux-on" : "")} aria-pressed={on} onClick={() => add(x)}>
+                          {uxIcon(on ? "check" : "plus", "ux-xs")}{on ? "Added" : "Add"}</button></td>
+                      </tr>); })}</tbody>
+                </table>)}
+            </div>
+          </div>
+        </div>
+      </div></>);
   };
   // THE OFFERS down the left: New Deal, then Your Move, Waiting, Declined and (the overseer) those between others.
   const trRail = (groups, open) => (
@@ -15690,28 +15859,37 @@ export default function App() {
     const declined = deals.filter(r => r.declined && trSentByMe(r));
     const others = overseer ? deals.filter(r => !r.declined && !yourMove.includes(r) && !waiting.includes(r)) : [];
     const r = trOpen ? deals.find(x => x.id === trOpen) || null : null;
-    const dl = trDeal && (r || !trOpen) ? trDeal : trFresh(), edit = !r || !!dl.counter, plan = trPlanOf(dl);
+    const dl = trDeal && (r || !trOpen) ? trDeal : trFresh(), edit = !r || !!dl.counter, plan = trPlanOf(dl), pay = trPayOf(plan);
     const rail = trRail([["Your Move", yourMove], ["Waiting", waiting], ["Declined", declined], ...(overseer ? [["Between Others", others]] : [])], r);
     if (!dl.sides.length) return (
       <div className="ux-body ux-ed ux-tr">{rail}<section className="ux-panel ux-grow"><div className="ux-empty">No Clubs Of Yours</div></section></div>);
     const head = edit && !dl.counter
-      ? <UxSidePick label="Your Club" value={dl.sides[0]} groups={trOwnClubs()} placeholder="Search Your Clubs" cls="ux-tr-sp" bare
+      ? <UxSidePick label="Club 1" value={dl.sides[0]} groups={trOwnClubs()} placeholder="Search Your Clubs" cls="ux-tr-sp" bare
           onPick={it => trSet(d => ({ ...d, sides: [it.k], fa: d.fa, tab: null, moves: [] }))} /> : null;
     return (
       <div className="ux-body ux-ed ux-tr">
         {rail}
-        <section className="ux-panel ux-grow ux-tr-col" aria-label={trName(dl.sides[0])}>{trCol(dl.sides[0], dl, plan, edit, head)}</section>
-        {trOthers(dl, plan, edit)}
-        {trSum(dl, plan, r, edit)}
+        <section className="ux-panel ux-grow ux-tr-col" aria-label={trName(dl.sides[0])}>{trCol(dl.sides[0], dl, plan, edit, head, r)}</section>
+        {trLedger(dl, plan, pay, r, edit)}
+        {trOthers(dl, plan, edit, r)}
+        {trFind(dl, pay)}
       </div>);
   };
-  // AN OFFER in the top bar's Requests: who, to which clubs, the men each club gets, and Open (on Trades).
+  // AN OFFER in the top bar's Requests, read as Trades reads it: each club with the men and picks it gets, each at his
+  // price, then who pays whom once the prices are set against each other, and Open (on Trades).
   const uxDealBlock = (r) => {
     const ss = r.sides || [r.team, r.other].filter(Boolean), A = teamOfKey(ss[0]), nm = (k) => (r.names || {})[k] || trName(k);
-    const man = (m) => { const p = m.kind === "manager" ? recMgr.get(m.id) : recById.get(m.id), from = trFrom(m);
-      return uxReqMan(m.kind + m.id, p?.name || m.id, p?.ovr, m.kind === "manager" ? "MGR" : posOfId(m.id), from ? teamOfKey(from) : null,
-        from ? <>From <SlideName text={nm(from)} /></> : "Free Agent"); };
-    const rel = (r.moves || []).filter(m => trIsMan(m) && !m.to), xs = (r.moves || []).filter(m => !trIsMan(m)), fees = (r.moves || []).filter(m => trIsMan(m) && (m.fee || m.loan));
+    const mv = (r.moves || []).filter(m => m.kind !== "cash").map(m => (trIsMan(m) ? { ...m, from: trFrom(m) } : m));
+    const price = (m) => (m.loan || m.fee ? <>{m.loan ? "Loan" : null}{m.fee ? <b style={mono}>{finM(m.fee)}</b> : null}<span className="ux-ed-dot">&middot;</span></> : null);
+    const man = (m) => { const p = m.kind === "manager" ? recMgr.get(m.id) : recById.get(m.id);
+      return uxReqMan(m.kind + m.id, p?.name || m.id, p?.ovr, m.kind === "manager" ? "MGR" : posOfId(m.id), m.from ? teamOfKey(m.from) : null,
+        <>{price(m)}{m.from ? <>From <SlideName text={nm(m.from)} /></> : "Free Agent"}</>); };
+    const pk = (m) => (
+      <div key={"k" + m.n} className="ux-rq-man"><span className="ux-rq-pk" style={mono}>PK</span>
+        <span className="ux-rq-mn"><b>Pick <span style={mono}>{m.n}</span></b><span>{price(m)}From <SlideName text={nm(m.from)} /></span></span></div>);
+    const net = new Map();
+    for (const m of mv) if (m.fee && m.from && m.to) { net.set(m.to, (net.get(m.to) || 0) - m.fee); net.set(m.from, (net.get(m.from) || 0) + m.fee); }
+    const nets = [...net].filter(x => x[1]), two = nets.length === 2 ? (nets[0][1] < 0 ? nets : [nets[1], nets[0]]) : null, rel = mv.filter(m => trIsMan(m) && !m.to);
     return (
       <div key={r.id} className="ux-rq">
         <div className="ux-rq-h">
@@ -15720,14 +15898,13 @@ export default function App() {
           <span className="ux-rq-by"><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>
         </div>
         <div className="ux-rq-cols" style={{ gridTemplateColumns: `repeat(${Math.min(ss.length, 3)}, minmax(0, 1fr))` }}>
-          {ss.map(k => { const gets = (r.moves || []).filter(m => trIsMan(m) && m.to === k);
-            return <div key={k}><div className="ux-rq-lh">To <SlideName text={nm(k)} /></div>{gets.length ? gets.map(man) : <div className="ux-empty-sm">Nobody</div>}</div>; })}
+          {ss.map(k => { const gets = mv.filter(m => m.to === k);
+            return <div key={k}><div className="ux-rq-lh">To <SlideName text={nm(k)} /></div>{gets.length ? gets.map(m => (m.kind === "pick" ? pk(m) : man(m))) : <div className="ux-empty-sm">None</div>}</div>; })}
         </div>
-        {rel.length > 0 && <div className="ux-rq-also">{uxCbRow("rel", "Released", rel.map(m => trManName(m.kind, m.id)).join(", "))}</div>}
-        {(fees.length > 0 || xs.length > 0) && <div className="ux-rq-also">
-          {fees.length > 0 && uxCbRow("fee", "Fees", fees.map(m => `${trManName(m.kind, m.id)} ${m.loan ? "Loan" : ""}${m.loan && m.fee ? " " : ""}${m.fee ? finM(m.fee) : ""}`).join(", "))}
-          {xs.filter(m => m.kind === "pick").length > 0 && uxCbRow("pk", "Picks", xs.filter(m => m.kind === "pick").map(m => `Pick ${m.n} To ${nm(m.to)}`).join(", "))}
-          {xs.filter(m => m.kind === "cash").length > 0 && uxCbRow("cash", "Cash", xs.filter(m => m.kind === "cash").map(m => `${finM(m.amount)} ${nm(m.from)} To ${nm(m.to)}`).join(", "))}</div>}
+        {(rel.length > 0 || nets.length > 0) && <div className="ux-rq-also">
+          {rel.length > 0 && uxCbRow("rel", "Released", rel.map(m => trManName(m.kind, m.id)).join(", "))}
+          {two ? uxCbRow("pay", "Pays", <>{nm(two[0][0])} To {nm(two[1][0])} <b style={mono}>{finM(-two[0][1])}</b></>)
+            : nets.length > 0 && uxCbRow("pay", "Net", nets.map(([k, v]) => `${nm(k)} ${finM(v, true)}`).join(", "))}</div>}
         <div className="ux-rq-f">{r.declined ? <span className="ux-rq-wait"><span className="ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span></span> : uxReqWait(r)}
           <button type="button" className="ux-btnreset ux-btn ux-btn-pri" onClick={() => { closeInbox(); edOpen("trades"); trView(r); }}>Open</button></div>
       </div>);
@@ -19802,10 +19979,8 @@ export default function App() {
       </div>);
   };
 
-  // ════ TRADES (DESIGN.md, Trades; Moukden and Kirin, 13 October 2026): every move of a man the registry made, as the
-  // registry server logged it (src/data/trades.js), season by season, a season running from one World Cup to the next. A
-  // deal a block: its date and kind, each man with his rating, age and value when he moved and the clubs he left and
-  // joined, then each club's value in and out. Clubs answers who bought and who sold. ════
+  // ════ TRADES (DESIGN.md, Trades; Moukden and Kirin, 13 October 2026, rebuilt 28 November 2026): every move of a man the
+  // registry made, as the registry server logged it (src/data/trades.js), a season running from one World Cup to the next. ════
   const uxPlKey = useMemo(() => new Map([...playerByName.keys()].map(k => [pFold(k), k])), [playerByName]);
   // ════ FINANCES (DESIGN.md, Finances and fees; Moukden and Kirin, 28 November 2026) ════
   // A CLUB'S FINANCES, its third page: one sidebar (Balance, Following, Ground), the latest closed season's books as a
@@ -19838,13 +20013,10 @@ export default function App() {
     const mgr = idOf(c.team?.manager) ? mgrNow(idOf(c.team.manager)) : null;
     const nameOf = (id) => { const r = recNow(id), nm = abbrevName(r?.name || id), pk = uxPlKey.get(pFold(r?.name || ""));
       return pk ? <button type="button" className="ux-btnreset ux-a ux-nm" onClick={() => openPlayer(pk)}>{nm}</button> : <span className="ux-nm">{nm}</span>; };
-    const deals = c.rows.filter(r => r.line === "fee" || r.line === "cash").slice().reverse();
-    // Cash in a deal is named for the man it bought: the dearest one moving the other way in the same deal.
-    const cashMan = (r) => { const t = Date.parse(r.date), [a, b] = r.amount >= 0 ? [c.k, r.ref] : [r.ref, c.k];
-      const hit = (pstats?.trades || []).filter(x => x.kind === "player" && x.from === a && x.to === b && Math.abs(Date.parse(x.date) - t) < 10000)
-        .sort((x, y) => (y.value || 0) - (x.value || 0))[0];
-      return hit ? fullDisplayName(recNow(hit.id)?.name || hit.name) : null; };
-    const refOf = (r) => (r.line === "cash" ? cashMan(r) || recTeam.get(r.ref)?.name.trim() || "Cash" :r.ref.startsWith("m:") ? fullDisplayName(mgrNow(r.ref.slice(2))?.name || "Manager") : fullDisplayName(recNow(r.ref)?.name || r.ref));
+    const deals = c.rows.filter(r => r.line === "fee").slice().reverse();
+    // The club on the other end of a fee: the ledger's other row for the same man at the same instant.
+    const feeClub = (r) => { const o = ledger.find(x => x.ref === r.ref && x.date === r.date && x.team !== r.team && x.line === "fee"); return o ? teamOfKey(o.team) : null; };
+    const refOf = (r) => (r.ref.startsWith("m:") ? uxMgrLink(abbrevName(mgrNow(r.ref.slice(2))?.name || "Manager")) : r.ref.startsWith("k:") ? "Pick " + r.ref.split(":").pop() : nameOf(r.ref));
     const kv = (label, val, cls) => <div className="ux-fin-kv"><dt>{label}</dt><dd style={mono} className={cls}>{val}</dd></div>;
     const cityRow = (w) => <div key={w.city} className={"ux-fin-where" + (w.city === d?.city ? " ux-me" : "")}><span><CityLink name={w.city} /></span>
       <span style={mono}>{w.n.toLocaleString("en-US")}</span><span style={mono}>{w.share < 0.005 ? "<1%" : Math.round(100 * w.share) + "%"}</span></div>;
@@ -19930,9 +20102,11 @@ export default function App() {
           <section className="ux-panel" style={{ flex: "0 0 " + Math.min(220, 72 + 24 * Math.max(1, deals.length)) + "px" }}>
             <div className="ux-ph"><h2 className="ux-pt">Fees</h2></div>
             <div className="ux-pbody">{!deals.length ? <div className="ux-empty-sm" style={{ padding: "4px 12px" }}>None</div> : (
-              <table className="ux-tbl"><colgroup><col style={{ width: 60 }} /><col /><col style={{ width: 96 }} /></colgroup>
-                <tbody>{deals.map((r, i) => <tr key={i}><td className="ux-dim" style={mono}>{r.season}</td><td>{refOf(r)}</td>
-                  <td className="ux-n" style={{ ...mono, color: r.amount >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(r.amount, true)}</td></tr>)}</tbody></table>)}</div>
+              <table className="ux-tbl"><colgroup><col style={{ width: 50 }} /><col style={{ width: 54 }} /><col /><col style={{ width: 70 }} /><col style={{ width: 80 }} /></colgroup>
+                <tbody>{deals.map((r, i) => { const o = feeClub(r); return (
+                  <tr key={i}><td className="ux-dim" style={mono}>{r.season}</td><td className="ux-dim">{r.amount < 0 ? "Bought" : "Sold"}</td><td>{refOf(r)}</td>
+                    <td>{o ? <div className="ux-tc" title={o.name}><TeamCrest team={o} size={16} /><span style={mono}>{o.code}</span></div> : <span className="ux-dim">&#8211;</span>}</td>
+                    <td className="ux-n" style={{ ...mono, color: r.amount >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(r.amount, true)}</td></tr>); })}</tbody></table>)}</div>
           </section>
         </div>
       </div></>);
@@ -20018,134 +20192,182 @@ export default function App() {
         </div>
       </div>);
   };
+  // THE TRADES LOG (Moukden and Kirin, 28 November 2026, with a Transfermarkt transfers table as the model; then "it's
+  // still one big visual blob. Touch it up and organize it better, keeping filters (needs ALL the filters) and sorting
+  // functional"). Down the left every filter: season, search, club, league, nation, the kind of move, position, age and
+  // fee. Beside it the totals of what is shown, then one row a man or a pick: his nation, age, the club he left and the
+  // club he joined (each over its league), the OOC date and time in the reader's own zone, and the fee. In date order a
+  // deal's rows stand together under a slim head (its kind and its clubs); a free agent comes from and a
+  // release goes to Free Agency; a man moved for nothing in a two-way deal reads Swap Deal, whose hover lists the deal.
+  const TRL_TYPES = [["transfer", "Transfer"], ["swap", "Swap Deal"], ["free", "Free Transfer"], ["loan", "Loan"], ["release", "Release"], ["manager", "Manager"], ["pick", "Pick"]];
+  const TRL_GROUPS = [["GK", "GK"], ["DEF", "DEF"], ["MID", "MID"], ["FWD", "FWD"]];
   const renderUxTrades = () => {
     const keyT = new Map(curRecs.teams.map(x => [teamKey(x), x]));
     const worldOfKey = (k) => (keyT.get(k)?.file === "ARTERRA" ? "arterra" : "avium");
-    const rows = (pstats?.trades || []).filter(r => worldOfKey(r.to || r.from) === world);
+    const rows = (pstats?.trades || []).filter(r => r.kind !== "cash" && worldOfKey(r.to || r.from) === world);
     // The seasons: each with a move on file, and the one under way (the latest World Cup's), newest first.
     const wcNow = Math.max(0, ...(pstats?.seasons || []).filter(s => s.comp === "World Cup").map(s => parseInt(s.season, 10) || 0));
     const seasons = [...new Set([...rows.map(r => r.season), world === "avium" && wcNow ? wcNow : null].filter(Boolean))].sort((a, b) => b - a);
     const pick = reg.trSeason && seasons.includes(reg.trSeason) ? reg.trSeason : seasons[0] || null;
     const inS = rows.filter(r => r.season === pick);
-    const val = (r) => (r.kind === "player" || r.kind === "loan" ? seen(r.id, r.value) : r.kind === "pick" ? r.value : null);
-    const isMan = (r) => r.kind === "player" || r.kind === "manager" || r.kind === "loan";
-    // Who paid a row's fee and who was paid: the club a man joined pays the one he left; cash goes from the first to the second.
-    const feeOf = (r) => (r.fee ? (r.kind === "cash" ? { payer: r.from, paid: r.to, v: r.fee } : { payer: r.to, paid: r.from, v: r.fee }) : null);
     const clubName = (k, at) => keyT.get(k)?.name.trim() || at || "–";
-    const nationOf = (k) => keyT.get(k)?.nation || null;
-    // A deal's kind: a Trade between nations' clubs, a Move between one nation's own, a Signing, a Release, a Manager.
-    const kindOf = (d) => { if (d.every(r => r.kind === "manager")) return "Manager";
-      if (d.filter(isMan).length && d.filter(isMan).every(r => r.kind === "loan")) return "Loan";
-      const both = d.filter(r => r.from && r.to);
-      if (both.length) return both.some(r => nationOf(r.from) !== nationOf(r.to)) ? "Trade" : "Move";
-      return d.some(r => r.to) ? "Signing" : "Release"; };
-    // Each club's men in and out and their value, in the season.
-    const clubs = new Map();
-    const clubAt = (k, nm) => clubs.get(k) || clubs.set(k, { k, name: clubName(k, nm), t: teamOfKey(k), inN: 0, outN: 0, inV: 0, outV: 0, paid: 0, got: 0 }).get(k);
-    for (const r of inS) { const v = val(r) || 0, f = feeOf(r);
-      if (r.to && isMan(r)) { const c = clubAt(r.to, r.toClub); c.inN++; c.inV += v; }
-      if (r.from && isMan(r)) { const c = clubAt(r.from, r.fromClub); c.outN++; c.outV += v; }
-      if (f) { clubAt(f.payer, f.payer === r.to ? r.toClub : r.fromClub).paid += f.v; clubAt(f.paid, f.paid === r.to ? r.toClub : r.fromClub).got += f.v; } }
-    // Ranked by what each has spent, net of what it took in; where no money moved, by the value of its men in and out.
-    const anyFee = inS.some(r => r.fee);
-    const clubRows = [...clubs.values()].sort((a, b) => (anyFee ? (a.got - a.paid) - (b.got - b.paid) : 0) || (b.inV - b.outV) - (a.inV - a.outV) || b.inN - a.inN || a.name.localeCompare(b.name));
-    const club = uxTrClub && clubs.has(uxTrClub) ? uxTrClub : null, q = pFold(uxTrQ.trim());
+    const leagueOf = (k) => (k ? teamOfKey(k)?.league || keyT.get(k)?.group || "" : "");
     const byDeal = new Map(); for (const r of inS) (byDeal.get(r.deal) || byDeal.set(r.deal, []).get(r.deal)).push(r);
-    const deals = [...byDeal.entries()].sort((a, b) => b[0] - a[0]).map(([n, d]) => ({ n, d, kind: kindOf(d) }))
-      .filter(x => (!club || x.d.some(r => r.from === club || r.to === club))
-        && (!q || x.d.some(r => pFold(r.name).includes(q) || pFold(clubName(r.from, r.fromClub)).includes(q) || pFold(clubName(r.to, r.toClub)).includes(q))));
-    const money = (v) => (v ? moneyLabel(v) : "–");
-    // The real day a deal was made, in the reader's own time (the log keeps the instant).
-    const uxDay = (iso) => { const d = new Date(iso); if (Number.isNaN(d.getTime())) return "–";
-      return uxDate(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`); };
-    const net = (v) => <span className="ux-strong" style={{ ...mono, color: v > 0 ? "var(--ux-win)" : v < 0 ? "var(--ux-loss)" : "var(--ux-text-3)" }}>
-      {v > 0 ? "+" + moneyLabel(v) : v < 0 ? "\u2212" + moneyLabel(-v) : "–"}</span>;
-    const side = (k, nm) => { if (!k) return <span className="ux-dim">Free Agency</span>;
-      const tm = teamOfKey(k), name = clubName(k, nm);
-      return (<div className="ux-tc">{tm ? <TeamCrest team={tm} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}
-        <span>{tm ? <button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(tm)}>{name}</button> : name}</span></div>); };
-    const who = (r) => { if (r.kind === "manager") return uxMgrLink(fullDisplayName(r.name));
-      if (r.kind === "pick" || r.kind === "cash") return <span className="ux-nm">{r.name}</span>;
-      const k = uxPlKey.get(pFold(r.name)), nm = fullDisplayName(r.name);
-      return k ? <button type="button" className="ux-btnreset ux-a ux-nm" onClick={() => openPlayer(k)}>{nm}</button> : <span className="ux-nm">{nm}</span>; };
-    // Under a deal's men, each club's value in and out of it (players only: a manager has no value).
-    const totals = (d) => { const ks = [...new Set(d.filter(r => r.kind !== "manager").flatMap(r => [r.from, r.to]).filter(Boolean))];
-      return ks.map(k => { const inV = d.filter(r => r.to === k).reduce((a, r) => a + (val(r) || 0), 0), outV = d.filter(r => r.from === k).reduce((a, r) => a + (val(r) || 0), 0);
-        const fs = d.map(feeOf).filter(Boolean), paid = fs.filter(f => f.payer === k).reduce((a, f) => a + f.v, 0), got = fs.filter(f => f.paid === k).reduce((a, f) => a + f.v, 0);
-        const tm = teamOfKey(k), r0 = d.find(r => r.from === k || r.to === k);
-        return (<span key={k} className="ux-trd-cl">{tm ? <TeamCrest team={tm} size={14} /> : null}<b>{clubName(k, r0.from === k ? r0.fromClub : r0.toClub)}</b>
-          In <span style={mono}>{money(inV)}</span><span className="ux-trd-sep">&middot;</span>Out <span style={mono}>{money(outV)}</span>
-          {fs.length > 0 && <><span className="ux-trd-sep">&middot;</span>Paid <span style={mono}>{money(paid)}</span><span className="ux-trd-sep">&middot;</span>Received <span style={mono}>{money(got)}</span></>}</span>); }); };
-    const loading = !pstats ? <div className="ux-empty">Loading</div> : null;
+    // What came back the other way in the same deal, for a swap.
+    const back = (r) => (r.from && r.to ? (byDeal.get(r.deal) || []).filter(x => x !== r && x.from === r.to && x.to === r.from) : []);
+    const typeOf = (r) => (r.kind === "pick" ? "pick" : r.kind === "manager" ? "manager" : r.kind === "loan" ? "loan" : !r.from ? "free" : !r.to ? "release"
+      : !r.fee && back(r).length ? "swap" : "transfer");
+    const natOf = (r) => (r.kind === "pick" ? null : (r.kind === "manager" ? mgrNow(r.id) : recNow(r.id))?.nat || null);
+    const grpOf = (r) => { const p = String(r.pos || "").split("/")[0]; return p ? (p === "GK" ? "GK" : GROUP_OF[p] || null) : null; };
+    // The filters' choices: what this season's moves hold.
+    const clubKeys = [...new Set(inS.flatMap(r => [r.from, r.to]).filter(Boolean))].map(k => [k, clubName(k, inS.find(r => r.from === k)?.fromClub || inS.find(r => r.to === k)?.toClub)])
+      .sort((a, b) => a[1].localeCompare(b[1]));
+    const leagues = [...new Set(inS.flatMap(r => [leagueOf(r.from), leagueOf(r.to)]).filter(Boolean))].sort().map(l => [l, l]);
+    const nats = [...new Set(inS.map(natOf).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || c]).sort((a, b) => a[1].localeCompare(b[1]));
+    const F = uxTrF, setF = (patch) => setUxTrF(f => ({ ...f, ...patch }));
+    const club = uxTrClub && clubKeys.some(([k]) => k === uxTrClub) ? uxTrClub : null, q = pFold(uxTrQ.trim());
+    const lg = leagues.some(([l]) => l === F.league) ? F.league : "", nat = nats.some(([c]) => c === F.nat) ? F.nat : "";
+    const shown = inS.filter(r => (!club || r.from === club || r.to === club)
+      && (!q || pFold(r.name).includes(q) || pFold(clubName(r.from, r.fromClub)).includes(q) || pFold(clubName(r.to, r.toClub)).includes(q))
+      && (!lg || leagueOf(r.from) === lg || leagueOf(r.to) === lg) && (!nat || natOf(r) === nat)
+      && (!F.types.length || F.types.includes(typeOf(r))) && (!F.groups.length || F.groups.includes(grpOf(r)))
+      && (F.ageLo == null || (r.age != null && r.age >= F.ageLo)) && (F.ageHi == null || (r.age != null && r.age <= F.ageHi))
+      && (F.feeLo == null || (r.fee || 0) >= F.feeLo) && (F.feeHi == null || (r.fee || 0) <= F.feeHi));
+    const active = [club, q, lg, nat, F.types.length, F.groups.length, F.ageLo != null || F.ageHi != null, F.feeLo != null || F.feeHi != null].filter(Boolean).length;
+    const reset = () => { setUxTrClub(null); setUxTrQ(""); setUxTrF(TRL_F0); };
+    const feeV = (r) => (r.fee || (r.kind === "loan" ? 0.5 : r.from ? 0 : -1));
+    // His rating and value when he moved, as the log wrote them (a hidden man's value stays hidden).
+    const valOf = (r) => (r.kind === "pick" ? r.value : r.kind === "manager" ? null : seen(r.id, r.value));
+    const k = uxTrSort.k, dir = uxTrSort.asc ? 1 : -1, grouped = k === "date";
+    const list = shown.map((r, i) => ({ r, i })).sort((a, b) => (k === "age" ? dir * (((a.r.age ?? -1) - (b.r.age ?? -1))) || b.r.deal - a.r.deal
+      : k === "fee" ? dir * (feeV(a.r) - feeV(b.r)) || b.r.deal - a.r.deal : k === "ovr" ? dir * ((a.r.ovr ?? -1) - (b.r.ovr ?? -1)) || b.r.deal - a.r.deal
+      : k === "value" ? dir * ((valOf(a.r) ?? -1) - (valOf(b.r) ?? -1)) || b.r.deal - a.r.deal : k === "name" ? dir * fullDisplayName(a.r.name).localeCompare(fullDisplayName(b.r.name))
+      : dir * (a.r.deal - b.r.deal)) || a.i - b.i).map(x => x.r);
+    // In date order, the rows in runs of one deal each.
+    const runs = []; for (const r of list) { const last = runs[runs.length - 1]; if (grouped && last && last[0].deal === r.deal && r.from && r.to && last[0].from && last[0].to) last.push(r); else runs.push([r]); }
+    // The totals of what is shown.
+    const fees = shown.reduce((a, r) => a + (r.fee || 0), 0), top = shown.filter(r => r.fee).sort((a, b) => b.fee - a.fee)[0] || null;
+    const nOf = (t) => shown.filter(r => typeOf(r) === t).length;
+    const two = (top0, sub, cls) => <span className={"ux-trl-t" + (cls ? " " + cls : "")}>{top0}{sub != null && <span>{sub}</span>}</span>;
+    const side = (k0, nm) => { if (!k0) return <div className="ux-trl-c ux-trl-fa"><FreeAgencyCrest size={24} />{two(<b>Free Agency</b>, null)}</div>;
+      const tm = teamOfKey(k0), name = clubName(k0, nm);
+      return (<div className="ux-trl-c">{tm ? <TeamCrest team={tm} size={24} /> : <span className="ux-crest-gap" style={{ width: 24 }} />}
+        {two(tm ? <button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(tm)}><SlideName text={name} /></button> : <b><SlideName text={name} /></b>, leagueOf(k0))}</div>); };
+    const who = (r) => {
+      if (r.kind === "pick") return <div className="ux-trl-p"><span className="ux-trl-pk" style={mono}>PK</span>{two(<b>{r.name}</b>, `${(String(r.id).match(/(\d{4})/) || [])[1] || ""} Draft`.trim())}</div>;
+      const nm = fullDisplayName(r.name), pos = String(r.pos || "").split("/")[0];
+      const link = r.kind === "manager" ? uxMgrLink(nm) : (() => { const pk = uxPlKey.get(pFold(r.name));
+        return pk ? <button type="button" className="ux-btnreset ux-a" onClick={() => openPlayer(pk)}><SlideName text={nm} /></button> : <b><SlideName text={nm} /></b>; })();
+      return <div className="ux-trl-p"><PlayerShot name={r.name} size={34} />{two(link, r.kind === "manager" ? "Manager"
+        : pos ? <><b className="ux-trl-pos" style={{ ...mono, color: POS_CLR[pos] }}>{pos}</b>{POS_NAME[pos] || ""}</> : null)}</div>; };
+    const natCell = (r) => { const c = natOf(r), t = c ? natTeamByCode.get(c) : null;
+      return t ? <span title={t.name}><TeamCrest team={t} size={18} /></span> : <span className="ux-dim">&#8211;</span>; };
+    const tip = (e, r) => { const b = e.currentTarget.getBoundingClientRect(); setUxSwapTip({ deal: r.deal, x: b.right, y: b.bottom, top: b.top }); };
+    const tag = (t, label, extra) => <span className={"ux-trl-tag ux-trl-" + t} {...extra}>{label}</span>;
+    const fee = (r) => { const t = typeOf(r);
+      if (r.fee) return two(<b style={mono}>{finM(r.fee)}</b>, t === "loan" ? "Loan" : null, "ux-trl-f");
+      if (t === "swap") return tag("swap", "Swap Deal", { tabIndex: 0, onMouseEnter: e => tip(e, r), onMouseLeave: () => setUxSwapTip(null), onFocus: e => tip(e, r), onBlur: () => setUxSwapTip(null) });
+      if (t === "free") return tag("free", "Free Transfer");
+      if (t === "loan") return tag("loan", "Loan");
+      if (t === "release") return tag("release", "Released");
+      return <span className="ux-dim">&#8211;</span>; };
+    // The real instant a deal was made, in the reader's own time zone (the log keeps the instant): the full date over the time.
+    const ooc = (iso) => { const d = new Date(iso); if (Number.isNaN(d.getTime())) return <span className="ux-dim">&#8211;</span>;
+      return two(<b>{d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</b>,
+        d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short" }), "ux-trl-f"); };
+    // A deal of more than one move between clubs: its kind, how many moves of it are shown, and its clubs.
+    const dealHead = (d) => { const all = d, ks = [...new Set(all.flatMap(r => [r.from, r.to]).filter(Boolean))];
+      const kind = all.some(r => back(r).length) ? "Swap Deal" : "Deal";
+      const cl = (x) => { const tm = teamOfKey(x); return <span key={x} className="ux-trl-hc">{tm && <TeamCrest team={tm} size={14} />}{clubName(x)}</span>; };
+      return (
+        <tr className="ux-trl-dh"><td colSpan={10}><div className="ux-trl-dhi">
+          <b>{kind}</b><span className="ux-dim"><span style={mono}>{all.length}</span> Moves</span>
+          <span className="ux-trl-hcs">{ks.map((x, i) => <Fragment key={x}>{i > 0 && <span className="ux-dim">{ks.length === 2 ? "⇄" : "·"}</span>}{cl(x)}</Fragment>)}</span>
+        </div></td></tr>); };
+    const row = (r, cont) => (
+      <tr key={r.deal + r.kind + r.id}>
+        <td>{who(r)}</td>
+        <td className="ux-c">{natCell(r)}</td>
+        <td className={"ux-n" + (r.age == null ? " ux-dim" : "")} style={mono}>{r.age ?? "–"}</td>
+        <td className="ux-c">{r.ovr == null ? <span className="ux-dim">&#8211;</span> : r.kind === "manager" ? uxBadge(r.ovr) : manBadge(r.id, r.ovr)}</td>
+        <td className={"ux-n" + (valOf(r) ? "" : " ux-dim")} style={mono}>{valOf(r) ? finM(valOf(r)) : "–"}</td>
+        <td className="ux-sep">{side(r.from, r.fromClub)}</td>
+        <td className="ux-c ux-trl-arr">{uxIcon("fwd", "ux-xs")}</td>
+        <td>{side(r.to, r.toClub)}</td>
+        <td className="ux-n">{cont ? null : ooc(r.date)}</td>
+        <td className="ux-n">{fee(r)}</td>
+      </tr>);
+    const chips = (label, opts, on, set) => (
+      <div className="ux-trl-fs"><div className="ux-trl-fl">{label}</div><div className="ux-trl-chips">
+        {opts.map(([v, l]) => { const o = on.includes(v);
+          return <button key={v} type="button" className={"ux-btnreset ux-trl-chip" + (o ? " ux-on" : "")} aria-pressed={o} onClick={() => set(o ? on.filter(x => x !== v) : [...on, v])}>{l}</button>; })}
+      </div></div>);
+    const num = (label, lo, hi, scale, unit, setLo, setHi) => {
+      const box = (v, set, ph) => <span className="ux-tr-money">{unit === "M" && <i>$</i>}<input type="number" min="0" step={scale > 1 ? "0.5" : "1"} inputMode="decimal" style={mono}
+        aria-label={label + " " + ph} placeholder={ph} value={v == null ? "" : v / scale} onChange={e => { const n = parseFloat(e.target.value); set(Number.isFinite(n) && n >= 0 ? Math.round(n * scale) : null); }} />{unit === "M" && <i>M</i>}</span>;
+      return <div className="ux-trl-fs"><div className="ux-trl-fl">{label}</div><div className="ux-trl-rng">{box(lo, setLo, "From")}<span className="ux-dim">to</span>{box(hi, setHi, "To")}</div></div>; };
+    const fig = (label, v, sub) => <div className="ux-trl-fig"><span>{label}</span><b style={mono}>{v}</b>{sub != null && <small>{sub}</small>}</div>;
     return (
-      <div className="ux-body" style={{ gridTemplateColumns: "220px minmax(0, 1fr) 420px" }}>
-        <section className="ux-panel">
-          <div className="ux-ph"><h2 className="ux-pt">Seasons</h2></div>
-          <div className="ux-pbody">
-            {loading || (!seasons.length ? <div className="ux-empty">None</div> : seasons.map(y => {
-              const on = y === pick, rs = rows.filter(r => r.season === y), nd = new Set(rs.map(r => r.deal)).size, fees = rs.reduce((a, r) => a + (r.fee || 0), 0);
-              return (
-                <button key={y} type="button" className={"ux-btnreset ux-rc-b ux-trs" + (on ? " ux-on" : "")} aria-pressed={on}
-                  onClick={() => { setReg(r => ({ ...r, trSeason: y })); setUxTrClub(null); }}>
-                  <span className="ux-rc-t"><b style={mono}>{y}</b><span>{nd} {nd === 1 ? "Deal" : "Deals"}, {rs.length} {rs.length === 1 ? "Move" : "Moves"}{fees ? <>, <span style={mono}>{finM(fees)}</span></> : null}</span></span>
-                </button>); }))}
+      <div className="ux-body" style={{ gridTemplateColumns: "264px minmax(0, 1fr)" }}>
+        <section className="ux-panel ux-trl-side">
+          <div className="ux-ph"><h2 className="ux-pt">Filters</h2>{active > 0 && <span className="ux-trl-n" style={mono}>{active}</span>}<span className="ux-ph-gap" />
+            <button type="button" className="ux-btnreset ux-btn ux-ph-btn" disabled={!active} onClick={reset}>Reset</button></div>
+          <div className="ux-pbody ux-trl-fbody">
+            <div className="ux-trl-fs"><div className="ux-trl-fl">Season</div>
+              {seasons.length ? uxStepper("Season", seasons.map(y => [y, String(y)]), pick, y => { setReg(r => ({ ...r, trSeason: y })); setUxTrClub(null); }) : <span className="ux-dim">None</span>}</div>
+            <div className="ux-trl-fs"><div className="ux-trl-fl">Search</div>
+              <label className="ux-search ux-trl-q">{uxIcon("search", "ux-s")}<input value={uxTrQ} onChange={e => setUxTrQ(e.target.value)} placeholder="Players Or Clubs" aria-label="Search Players Or Clubs" /></label></div>
+            <div className="ux-trl-fs"><div className="ux-trl-fl">Club</div>{uxPickG("Club", club || "", [[null, [["", "All Clubs"], ...clubKeys]]], v => setUxTrClub(v || null))}</div>
+            <div className="ux-trl-fs"><div className="ux-trl-fl">League</div>{uxPickG("League", lg, [[null, [["", "All Leagues"], ...leagues]]], v => setF({ league: v || "" }))}</div>
+            <div className="ux-trl-fs"><div className="ux-trl-fl">Nation</div>{uxPickG("Nation", nat, [[null, [["", "All Nations"], ...nats]]], v => setF({ nat: v || "" }))}</div>
+            {chips("Type", TRL_TYPES, F.types, v => setF({ types: v }))}
+            {chips("Position", TRL_GROUPS, F.groups, v => setF({ groups: v }))}
+            {num("Age", F.ageLo, F.ageHi, 1, "", v => setF({ ageLo: v }), v => setF({ ageHi: v }))}
+            {num("Fee", F.feeLo, F.feeHi, 1e6, "M", v => setF({ feeLo: v }), v => setF({ feeHi: v }))}
           </div>
         </section>
-        <section className="ux-panel">
-          <div className="ux-ph"><h2 className="ux-pt">{pick ? `Deals, ${pick}` : "Deals"}</h2></div>
-          <div className="ux-filters">
-            <label className="ux-search">{uxIcon("search", "ux-s")}<input value={uxTrQ} onChange={e => setUxTrQ(e.target.value)} placeholder="Search Players Or Clubs" aria-label="Search Players Or Clubs" /></label>
-            {club && <button type="button" className="ux-btnreset ux-chip ux-trd-flt" onClick={() => setUxTrClub(null)} aria-label="Show Every Club">{clubName(club)} {uxIcon("close", "ux-xs")}</button>}
-            <span className="ux-fcount"><span style={mono}>{deals.length}</span> {deals.length === 1 ? "Deal" : "Deals"}</span>
+        <section className="ux-panel ux-grow">
+          <div className="ux-ph"><h2 className="ux-pt">Transfers{pick ? `, ${pick}` : ""}</h2></div>
+          <div className="ux-trl-figs">
+            {fig("Moves", shown.length)}{fig("Deals", new Set(shown.map(r => r.deal)).size)}{fig("Fees", fees ? finM(fees) : "–")}
+            {fig("Biggest Fee", top ? finM(top.fee) : "–", top ? fullDisplayName(top.name) : null)}
+            {fig("Free Transfers", nOf("free"))}{fig("Loans", nOf("loan"))}{fig("Releases", nOf("release"))}
           </div>
           <div className="ux-pbody">
-            {loading || (!deals.length ? <div className="ux-empty">{inS.length ? "No Deals Found" : "No Trades Yet"}</div> : (
-              <table className="ux-tbl ux-trd">
-                <colgroup><col style={{ width: 44 }} /><col /><col style={{ width: 46 }} /><col style={{ width: 40 }} /><col style={{ width: 66 }} /><col style={{ width: 72 }} />
-                  <col style={{ width: 176 }} /><col style={{ width: 22 }} /><col style={{ width: 176 }} /></colgroup>
-                <thead><tr><th>Pos</th><th>Player</th><th className="ux-c">Rtg</th><th className="ux-n">Age</th><th className="ux-n">Value</th><th className="ux-n">Fee</th><th className="ux-sep">From</th><th aria-label="To" /><th>To</th></tr></thead>
-                {deals.map(x => (
-                  <tbody key={x.n} className="ux-trd-deal">
-                    <tr className="ux-trd-h"><td colSpan={9}><span className="ux-trd-hd"><span style={mono}>{uxDay(x.d[0].date)}</span>
-                      <span className={"ux-trd-k ux-trd-" + x.kind.toLowerCase()}>{x.kind}</span></span></td></tr>
-                    {x.d.map((r, ri) => { const pos = r.kind === "manager" ? "MGR" : r.kind === "pick" ? "PK" : r.kind === "cash" ? "$" : String(r.pos || "").split("/")[0] || "–", v = val(r);
-                      return (
-                        <tr key={r.kind + r.id + ri}>
-                          <td><span className="ux-pos" style={{ color: isMan(r) && r.kind !== "manager" ? POS_CLR[pos] || "var(--ux-text-2)" : "var(--ux-text-2)" }}>{pos}</span></td>
-                          <td>{who(r)}</td>
-                          <td className="ux-c">{r.ovr == null ? <span className="ux-dim">&#8211;</span> : r.kind === "manager" ? uxBadge(r.ovr) : manBadge(r.id, r.ovr)}</td>
-                          <td className={"ux-n" + (r.age == null ? " ux-dim" : "")} style={mono}>{r.age ?? "–"}</td>
-                          <td className={"ux-n" + (v == null ? " ux-dim" : "")} style={mono}>{v != null ? moneyLabel(v) : "–"}</td>
-                          <td className={"ux-n" + (r.fee ? "" : " ux-dim")} style={mono}>{r.fee ? finM(r.fee) : r.kind === "loan" ? "Loan" : "–"}</td>
-                          <td className="ux-sep">{side(r.from, r.fromClub)}</td>
-                          <td className="ux-c ux-dim">{uxIcon("fwd", "ux-xs")}</td>
-                          <td>{side(r.to, r.toClub)}</td>
-                        </tr>); })}
-                    {x.d.some(r => r.kind !== "manager") && <tr className="ux-trd-f"><td colSpan={9}>{totals(x.d)}</td></tr>}
+            {!pstats ? <div className="ux-empty">Loading</div> : !list.length ? <div className="ux-empty">None</div> : (
+              <table className="ux-tbl ux-trl">
+                <colgroup><col style={{ minWidth: 220 }} /><col style={{ width: 60 }} /><col style={{ width: 50 }} /><col style={{ width: 52 }} /><col style={{ width: 70 }} /><col style={{ width: 220 }} /><col style={{ width: 28 }} /><col style={{ width: 220 }} /><col style={{ width: 168 }} /><col style={{ width: 120 }} /></colgroup>
+                <thead><tr>{uxSortTh(uxTrSort, setUxTrSort, "name", "Player", null, true)}<th className="ux-c">Nation</th>{uxSortTh(uxTrSort, setUxTrSort, "age", "Age", "ux-n")}
+                  {uxSortTh(uxTrSort, setUxTrSort, "ovr", "Rtg", "ux-c")}{uxSortTh(uxTrSort, setUxTrSort, "value", "Value", "ux-n")}
+                  <th className="ux-sep">From</th><th aria-label="To" /><th>To</th>
+                  {uxSortTh(uxTrSort, setUxTrSort, "date", "OOC Date", "ux-n")}{uxSortTh(uxTrSort, setUxTrSort, "fee", "Fee", "ux-n")}</tr></thead>
+                {runs.map(d => (
+                  <tbody key={d[0].deal + "-" + d[0].id} className={"ux-trl-g" + (d.length > 1 ? " ux-trl-multi" : "")}>
+                    {d.length > 1 && dealHead(d)}
+                    {d.map((r, i) => row(r, i > 0))}
                   </tbody>))}
-              </table>))}
+              </table>)}
           </div>
         </section>
-        <section className="ux-panel">
-          <div className="ux-ph"><h2 className="ux-pt">Clubs</h2></div>
-          <div className="ux-pbody">
-            {loading || (!clubRows.length ? <div className="ux-empty">None</div> : (
-              <table className="ux-tbl">
-                <colgroup><col /><col style={{ width: 30 }} /><col style={{ width: 34 }} /><col style={{ width: 66 }} /><col style={{ width: 70 }} /><col style={{ width: 74 }} /></colgroup>
-                <thead><tr><th>Club</th><th className="ux-n" title="Men In">In</th><th className="ux-n" title="Men Out">Out</th><th className="ux-n">Paid</th><th className="ux-n">Received</th>
-                  <th className="ux-n" title={anyFee ? "Fees Received Less Fees Paid" : "Value In Less Value Out"}>Net</th></tr></thead>
-                <tbody>{clubRows.map(c => (
-                  <tr key={c.k} className={"ux-link" + (c.k === club ? " ux-sel" : "")} aria-selected={c.k === club} onClick={() => setUxTrClub(c.k === club ? null : c.k)}>
-                    <td title={c.name}><div className="ux-tc">{c.t ? <TeamCrest team={c.t} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}<span>{c.name}</span></div></td>
-                    <td className={"ux-n" + (c.inN ? "" : " ux-dim")} style={mono}>{c.inN}</td>
-                    <td className={"ux-n" + (c.outN ? "" : " ux-dim")} style={mono}>{c.outN}</td>
-                    <td className={"ux-n" + (c.paid ? "" : " ux-dim")} style={mono}>{c.paid ? finM(c.paid) : "–"}</td>
-                    <td className={"ux-n" + (c.got ? "" : " ux-dim")} style={mono}>{c.got ? finM(c.got) : "–"}</td>
-                    <td className="ux-n">{net(anyFee ? c.got - c.paid : c.inV - c.outV)}</td>
-                  </tr>))}</tbody>
-              </table>))}
-          </div>
-        </section>
+        {uxSwapTip && byDeal.has(uxSwapTip.deal) && (() => { const d = byDeal.get(uxSwapTip.deal), to = [...new Set(d.map(r => r.to).filter(Boolean))];
+          const h = 44 + to.length * 30 + d.length * 30, below = uxSwapTip.y + 6 + h < window.innerHeight;
+          return (
+            <div className="ux-trl-tip" role="tooltip" style={{ left: Math.max(8, uxSwapTip.x - 340), top: below ? uxSwapTip.y + 6 : Math.max(8, uxSwapTip.top - 6 - h) }}>
+              <div className="ux-trl-tiph">Swap Deal</div>
+              {to.map(k0 => { const tm = teamOfKey(k0);
+                return (<Fragment key={k0}>
+                  <div className="ux-trl-tipc">{tm && <TeamCrest team={tm} size={16} />}<b>{clubName(k0, d.find(r => r.to === k0)?.toClub)}</b>Gets</div>
+                  {d.filter(r => r.to === k0).map(r => { const v = r.kind === "pick" ? r.value : r.kind === "manager" ? null : seen(r.id, r.value), pos = String(r.pos || "").split("/")[0];
+                    return (
+                      <div key={r.kind + r.id} className="ux-trl-tipr">
+                        <b className="ux-tr-pos" style={{ ...mono, color: r.kind === "pick" || r.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>
+                          {r.kind === "pick" ? "PK" : r.kind === "manager" ? "MGR" : pos}</b>
+                        <span>{r.kind === "pick" ? r.name : fullDisplayName(r.name)}</span>
+                        {r.fee ? <span className="ux-dim" style={mono}>Fee {finM(r.fee)}</span> : null}
+                        <b style={mono}>{v ? finM(v) : "–"}</b>
+                      </div>); })}
+                </Fragment>); })}
+            </div>); })()}
       </div>);
   };
 

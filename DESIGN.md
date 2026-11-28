@@ -2132,3 +2132,51 @@ anyone sets by hand.
   wage on a player's page. Charts are Recharts 3.
 - **Checked**: `node test/rules.mjs` (27 checks of money in deals among them), `node test/finance.mjs check`,
   `npx vite build`, `node test/tdz.mjs`. Not seen in a browser: the screens were built to the mock and wait for a look.
+
+## Trades rebuilt: the squads are the deal (28 November 2026)
+
+Moukden and Kirin, 28 November 2026, after a deal's money was typed as club-to-club cash and no man carried it:
+"Implement new and more intuitive trade interface ... Current one is so cluttered", "Fees must be attached to players,
+not deals in general", and a "Transfer suggester (think of how this will be useful, accomodating for positional
+shortcomings and budget)". One round of questions settled four things. This section replaces what "Finances and fees"
+says of cash and of the Editor's Trades screen.
+
+- **Money: a price on every man.** Every man and pick moving between two clubs with books carries his own fee, and the
+  deal pays the difference. Cash is gone: `dealPlan` refuses a `cash` move ("Money goes on a man or a pick"), a pick takes
+  a `fee` (its ledger rows are `fee` with REF `k:<draft>:<n>`, its Trades-log row carries it), and the log has no `cash`
+  rows. The five cash deals on file (340, 342, 343, 345, 346) were rewritten in `trades.tsv` and `finance.tsv`: each sum
+  became the fee of the dearest man moving the other way. A man goes into a deal at his value and a pick at its slot's.
+- **First build rejected the same day** ("strongly dislike the UI for the trades, and the public trades log. So
+  unintuitive and hard to use"): no single place showed the deal, squads drawn as they would stand after it confused,
+  and Targets as a tab was buried. Rebuilt to the user's own layout: "Pick club 1 and club 2. Ledger in the middle.
+  Transfer suggester as a separate button you open."
+- **The builder.** Four columns: offers, Club 1 (its picker heads the squad), the ledger, Club 2 (the same, or Free
+  Agents; Add Club makes tabs for a third). Squads stand as they are, each moving man tagged To X. The ledger: a row a
+  man or pick (Pos, Moving, Rtg, From / To, Value, Price with Loan, take out), then a row a club (Net, Balance and Wages
+  before and after, Places or Out / In), then who pays whom, the state and the actions.
+- **Find Players** is a button in the ledger's head opening a dialog. Reworked the same night on "automatic adjusts to
+  your budget DYNAMICALLY as you add players, lets you edit your budget range, picks players that the other team CAN
+  actually afford to sell (option to disable for swap deals). Also, improve the UI there. it sucks too." Across the top:
+  Balance, This Deal (club 1's net in the deal as it stands), Left (the two together), and a price range From / To whose
+  top is Left until one is typed (Match Budget puts it back). Down the left: the eleven, a slot each, starter, rating at
+  the place, distance from the league's average starter there (the line's where fewer than four clubs play it), opening
+  on the weakest. Beside it: men elsewhere who play the place and outrate the starter, sorted Upgrade, Price, Value For
+  Money (gain per $M) or Age, each with Their Cover (the selling club's best bench man at his place) and an Add button.
+  Sellable (on at first) keeps bench men and starters whose cover is within 3 (`TR_COVER`); off for a swap.
+- **The public log** follows a Transfermarkt transfers table the user sent: one full-width table, a row a man or pick,
+  Player (face, name, position) / Nation / Age / From (crest, club, league) / To / OOC Date (the full date over the time,
+  seconds and zone, in the reader's own zone) / Fee; Season, Club and a search over it; Age, OOC Date and Fee sort. A free
+  agent comes from and a release goes to Free Agency, greyed, under its own crest (`FreeAgencyCrest`, redrawn from a badge
+  the user sent: maroon shield edged white, grey ribbon, a man in a suit under an arrow). Fee reads the sum, Free
+  Transfer, Loan, or Swap Deal for a man moved for nothing in a two-way deal; hovering Swap Deal opens a card listing every
+  man and pick in the deal by the club that got him, each with his value when he moved and any fee. A swap's rows sit
+  together with a bar down the left; a pick is a row with its fee. The Seasons, Clubs and Biggest Fees panels are gone.
+  Reorganised the same night ("still one big visual blob ... needs ALL the filters"): a Filters sidebar (Season, Search,
+  Club, League, Nation, Type chips, Position chips, Age and Fee ranges, Reset with a count of those on); a strip of totals
+  over the table (Moves, Deals, Fees, Biggest Fee, Free Transfers, Loans, Releases); in date order a deal a tbody, a
+  multi-row deal tinted with an accent bar under a slim head (kind, clubs); an arrow column between From
+  and To; the fee's kinds as coloured words (Free Transfer, Loan, Swap Deal, Released); Player sorts too.
+- **The offer card** in Requests lists each club's men and picks with their prices and a Pays line. A club's Fees panel
+  lists Bought and Sold, the man, the other club and the fee.
+- **Checked**: `node test/rules.mjs`, `node test/tdz.mjs`, `npx vite build`. Not seen in a browser. The worker needs a
+  deploy for the server to take a pick's fee and refuse cash.

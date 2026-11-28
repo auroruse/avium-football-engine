@@ -7,7 +7,7 @@
 // and the fees of its deals (src/data/deals.js). Avium's clubs only: no national side, no college, nothing in Arterra.
 import { idOf, teamKey } from "./draft.js";
 import { posList } from "./positions.js";
-import { nameKey, valueBase, valueOf } from "./value.js";
+import { nameKey, wageBase, wageValue } from "./value.js";
 import { nationWorlds, teamWorld } from "./worlds.js";
 import { MAP_SITE } from "./atlas.js";
 
@@ -98,8 +98,8 @@ export const booksSet = (rec) => new Set(bookClubs(rec).map(teamKey));
 // A man's weight in his league's wages, and a manager's. A wage is the weight times what the league pays a weight of 1
 // (`scale`, in the latest closed books).
 export const wageWeight = (peak) => Math.pow(Math.max(peak || 0, 1) / 1e6, F.WAGE_POW);
-export const playerWeight = (p) => (p?.ovr == null ? 0 : wageWeight(valueOf({ ovr: p.ovr, pos: posList(p.pos)[0] || "CM", age: null, trend: 0, leagueMean: 80 })));
-export const managerWeight = (m) => (m?.ovr == null ? 0 : F.MANAGER * wageWeight(valueBase(m.ovr)));
+export const playerWeight = (p) => (p?.ovr == null ? 0 : wageWeight(wageValue(p.ovr, posList(p.pos)[0] || "CM")));
+export const managerWeight = (m) => (m?.ovr == null ? 0 : F.MANAGER * wageWeight(wageBase(m.ovr)));
 export const wageOf = (p, scale) => round(playerWeight(p) * (scale || 0));
 export const managerWage = (m, scale) => round(managerWeight(m) * (scale || 0));
 

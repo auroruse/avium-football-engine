@@ -32,10 +32,11 @@ jobs:
             git pull --rebase --quiet origin main
             node test/finance.mjs close
             node test/finance.mjs check
-            if git diff --quiet -- public/avium/pstats/finance.tsv src/data/books.json src/data/loans.json; then echo "nothing to close"; exit 0; fi
+            node test/form.mjs
+            if git diff --quiet -- public/avium/pstats/finance.tsv src/data/books.json src/data/loans.json src/data/form.json; then echo "nothing to close"; exit 0; fi
             git config user.name "avium-books"
             git config user.email "avium-books@users.noreply.github.com"
-            git add public/avium/pstats/finance.tsv src/data/books.json src/data/loans.json
+            git add public/avium/pstats/finance.tsv src/data/books.json src/data/loans.json src/data/form.json
             git commit --quiet -m "Books: season closed"
             if git push --quiet origin HEAD:main; then echo "closed=1" >> "$GITHUB_ENV"; exit 0; fi
             git reset --quiet --hard HEAD~1
