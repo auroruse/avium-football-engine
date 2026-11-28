@@ -1,5 +1,21 @@
 [
  {
+  "id": "5f861634",
+  "by": "vlxq2",
+  "at": "2026-11-28T17:27:01.801Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0419",
+    "name": "AS Canas",
+    "field": "stadium",
+    "from": "Estadi de Las Esperidas (11,000)",
+    "to": "Estadi de Las Esperidas (21,000)"
+   }
+  ]
+ },
+ {
   "id": "d49eb502",
   "by": "vlxq2",
   "at": "2026-11-28T17:07:16.414Z",
