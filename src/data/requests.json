@@ -66,5 +66,39 @@
   "locks": [
    "p:p0023"
   ]
+ },
+ {
+  "by": "GeneralVarah",
+  "at": "2026-11-28T23:07:49.335Z",
+  "approved": [],
+  "id": "99d9e5a2",
+  "kind": "deal",
+  "team": "t0285",
+  "teamName": "Pas Nourabad",
+  "sides": [
+   "t0285",
+   "t0004"
+  ],
+  "names": {
+   "t0285": "Pas Nourabad",
+   "t0004": "Fortuna Hammersburg 01"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0060",
+    "to": "t0285",
+    "fee": 17900000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0004": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0060"
+  ]
  }
 ]
