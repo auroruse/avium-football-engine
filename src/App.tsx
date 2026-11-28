@@ -16635,13 +16635,25 @@ export default function App() {
     <span className="ux-ph-gap" />
     <div className="ux-seg" role="group" aria-label="Which Position">{[[0, "Primary"], [1, "Second"]].map(([v, l]) => (
       <button key={l} type="button" className={"ux-btnreset" + (slot === v ? " ux-on" : "")} aria-pressed={slot === v} onClick={() => setSlot(v)}>{l}</button>))}</div></>), (
-    <div className="ux-pitch-wrap"><div className="ux-pitch ux-pitch-ed" role="group" aria-label="Positions">
-      {UX_PITCH_LINES}
+    // EDITED ON A PITCH LAID ACROSS THE PANEL (the user, 29 November 2026: "Positions is TINY? Make the pitch there
+    // horizontal and stuff clickable at least"): his own goal on the left, every place a labelled button, his first
+    // filled, his second dashed, the rest waiting in their colour.
+    <div className="ux-hp-wrap"><div className="ux-hp" role="group" aria-label="Positions">
+      <svg className="ux-hp-mk" viewBox="0 0 105 68" preserveAspectRatio="none" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => <rect key={i} x={i * 7.5} y="0" width="7.5" height="68" fill={i % 2 ? "#2f7444" : "#2a6a3d"} />)}
+        <g fill="none" stroke="rgba(255,255,255,.55)" strokeWidth=".35">
+          <rect x="1.5" y="1.5" width="102" height="65" /><line x1="52.5" y1="1.5" x2="52.5" y2="66.5" /><circle cx="52.5" cy="34" r="9.15" />
+          <rect x="1.5" y="13.85" width="16.5" height="40.3" /><rect x="1.5" y="24.85" width="5.5" height="18.3" />
+          <rect x="87" y="13.85" width="16.5" height="40.3" /><rect x="98" y="24.85" width="5.5" height="18.3" />
+          <path d="M18 26.7 A9.15 9.15 0 0 1 18 41.3" /><path d="M87 26.7 A9.15 9.15 0 0 0 87 41.3" /></g>
+        <g fill="rgba(255,255,255,.55)"><circle cx="52.5" cy="34" r=".5" /><circle cx="12.5" cy="34" r=".5" /><circle cx="92.5" cy="34" r=".5" /></g>
+      </svg>
       {Object.entries(UX_POS_XY).map(([ps, [x, y]]) => { const i = own.indexOf(ps);
         return (
-          <button key={ps} type="button" className={"ux-btnreset ux-spot" + (i === 0 ? " ux-on" : i === 1 ? " ux-on ux-spot2" : "")} title={ps}
-            style={{ left: x + "%", top: y + "%", ["--pos"]: POS_CLR[ps] }} onClick={() => onSet(posOnPitch(own, ps, slot))}>
-            {i >= 0 && <span style={mono}>{ps}</span>}</button>); })}
+          <button key={ps} type="button" className={"ux-btnreset ux-hp-spot" + (i === 0 ? " ux-on" : i === 1 ? " ux-on ux-two" : "")}
+            title={i === 0 ? ps + ", First" : i === 1 ? ps + ", Second" : ps} aria-pressed={i >= 0}
+            style={{ left: (100 - y) + "%", top: x + "%", ["--pos"]: POS_CLR[ps] }} onClick={() => onSet(posOnPitch(own, ps, slot))}>
+            <span style={mono}>{ps}</span></button>); })}
     </div></div>), true);
   // A portrait asked for: one in the cart for this man, or one already waiting.
   const portraitAsked = (id) => (draft.portraits || []).some(x => x.player === id) || requests.some(r => r.kind === "portrait" && r.player === id && !r.declined);
@@ -19229,7 +19241,7 @@ export default function App() {
     const right = rows.length > 0 || ed, under = (traits.length ? 12 + 38 + 44 * Math.min(traits.length, UX_TRAIT_ROWS) : 0) + (roles.length ? 1 + 44 * roles.length : 0)
       + (oops.length ? 1 + 44 * oops.length : 0);
     return (
-      <div className="ux-body" style={{ gridTemplateColumns: `minmax(300px, calc((100vh - ${370 + under}px) * 0.75 + 26px)) minmax(0, 1fr)${right ? " 340px" : ""}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
+      <div className="ux-body" style={{ gridTemplateColumns: `${ed ? "minmax(400px, 460px)" : `minmax(300px, calc((100vh - ${370 + under}px) * 0.75 + 26px))`} minmax(0, 1fr)${right ? " 340px" : ""}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
         <section className="ux-panel ux-plb-panel" aria-label={disp}>
           <div className="ux-banner ux-plb" style={{ ["--c1"]: c1, ["--c2"]: c2, ["--word"]: wordClr, color: ink }}>
             <UxSurname key={word} word={word} />
@@ -19256,6 +19268,21 @@ export default function App() {
           </div>
         </section>
         <div className="ux-col">
+          {/* EDITING (the user, 29 November 2026: "Why do we need season stats in EDITING mode? Reorganize efficiently for
+              record, positions, and traits"): the record over the positions here, the traits the whole column beside them. */}
+          {ed && uxPanel("Record", null, (
+            <div className="ux-np-rec">
+              <label className="ux-uce-f ux-np-wide"><span>Name</span><input className="ux-ed-in" disabled={!overseer} key={"pn" + rid + R.name} defaultValue={R.name}
+                onBlur={e => { const v = e.target.value.trim(); if (v && v !== R.name) putP({ name: v }); }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
+              <div className="ux-uce-f"><span>Nationality</span>{overseer ? <UxSidePick label="Nationality" value={R.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k && it.k !== R.nat && putP({ nat: it.k })} />
+                : <span className="ux-uce-ro">{natOptions.name.get(R.nat) || R.nat}{edLock}</span>}</div>
+              <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />
+                : <span className="ux-uce-ro">{R.born ? uxDate(R.born) : "–"}{edLock}</span>}</div>
+              {hidMan(rid) && overseer && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(R.grad) || ""), [...(yearOf(R.grad) ? [] : [["", "None"]]), ...YEARS.map((y, i) => [String(i + 1), y])], v => v && putP({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
+              {!overseer && <div className="ux-uce-f"><span>Portrait</span>{portraitAsked(rid) ? <span className="ux-uce-ro"><span className="ux-uce-st ux-rev">Portrait Asked For</span></span>
+                : <button type="button" className="ux-btnreset ux-btn ux-np-pq" onClick={() => askPortrait(rid)}>{uxIcon("image", "ux-s")}Request New Portrait</button>}</div>}
+              {overseer && <div className="ux-uce-f"><span>Retire</span>{uxArmBtn("retire:" + rid, "Retire Player", "Confirm Retire", () => edRetire(rid))}</div>}
+            </div>), false)}
           {ed ? uxPosPitch(ownPos, (ps) => putP({ pos: ps }), plSlot, setPlSlot) : uxPanel("Positions", null, (<>
             <div className="ux-pitch-wrap"><div className="ux-pitch" role="img" aria-label={[...spots.keys()].join(", ")}>
               {UX_PITCH_LINES}
@@ -19272,25 +19299,17 @@ export default function App() {
             {oops.length > 0 && uxOopList(oops, ownPos)}
             {roles.length > 0 && uxRolesList(roles)}
           </>), true)}
-          {ed && overseer ? uxPanel("Traits", null, <div className="ux-pbody ux-np-tr"><TraitPicker keys={R?.badges || []} onSet={(ids) => putP({ badges: ids })} ovr={ovr || 0} limit /></div>, false)
-            : traits.length > 0 && uxPanel("Traits", traits.length > 4 ? <span className="ux-dim" style={{ ...mono, fontSize: 11 }}>{traits.length}</span> : null, (
+          {!ed && traits.length > 0 && uxPanel("Traits", traits.length > 4 ? <span className="ux-dim" style={{ ...mono, fontSize: 11 }}>{traits.length}</span> : null, (
             <div className="ux-pbody ux-fit ux-traitlist" style={{ maxHeight: 44 * UX_TRAIT_ROWS }}>{traits.map(k => { const b = badgeOf(k); return (
               <div key={b.id} className="ux-trait" data-trait={k}><BadgeIcon id={k} size={28} /><b>{b.name}</b><span>{b.flaw ? "Flaw" : LEVEL_NAME[traitLv(k)]}</span></div>); })}</div>))}
         </div>
         <div className="ux-col">
-          {ed && uxPanel("Record", null, (
-            <div className="ux-np-rec">
-              <label className="ux-uce-f ux-np-wide"><span>Name</span><input className="ux-ed-in" disabled={!overseer} key={"pn" + rid + R.name} defaultValue={R.name}
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== R.name) putP({ name: v }); }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
-              <div className="ux-uce-f"><span>Nationality</span>{overseer ? <UxSidePick label="Nationality" value={R.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k && it.k !== R.nat && putP({ nat: it.k })} />
-                : <span className="ux-uce-ro">{natOptions.name.get(R.nat) || R.nat}{edLock}</span>}</div>
-              <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />
-                : <span className="ux-uce-ro">{R.born ? uxDate(R.born) : "–"}{edLock}</span>}</div>
-              {hidMan(rid) && overseer && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(R.grad) || ""), [...(yearOf(R.grad) ? [] : [["", "None"]]), ...YEARS.map((y, i) => [String(i + 1), y])], v => v && putP({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
-              {!overseer && <div className="ux-uce-f"><span>Portrait</span>{portraitAsked(rid) ? <span className="ux-uce-ro"><span className="ux-uce-st ux-rev">Portrait Asked For</span></span>
-                : <button type="button" className="ux-btnreset ux-btn ux-np-pq" onClick={() => askPortrait(rid)}>{uxIcon("image", "ux-s")}Request New Portrait</button>}</div>}
-              {overseer && <div className="ux-uce-f"><span>Retire</span>{uxArmBtn("retire:" + rid, "Retire Player", "Confirm Retire", () => edRetire(rid))}</div>}
-            </div>), false)}
+          {ed && (overseer ? uxPanel("Traits", <span className="ux-dim" style={{ ...mono, fontSize: 11 }}>{(R?.badges || []).length}</span>,
+              <div className="ux-pbody ux-np-tr ux-np-trf"><TraitPicker keys={R?.badges || []} onSet={(ids) => putP({ badges: ids })} ovr={ovr || 0} limit /></div>, true)
+            : uxPanel("Traits", null, traits.length ? <div className="ux-pbody ux-fit ux-traitlist">{traits.map(k => { const b = badgeOf(k); return (
+              <div key={b.id} className="ux-trait" data-trait={k}><BadgeIcon id={k} size={28} /><b>{b.name}</b><span>{b.flaw ? "Flaw" : LEVEL_NAME[traitLv(k)]}</span></div>); })}</div>
+              : <div className="ux-empty">None</div>, true))}
+          {!ed && <>
           {/* A LONG INJURY on file that the archive has not yet got past (longIdx): a warning row over his season, what it is
               and how long he is out (user, 24 November 2026: "cannot be on the header strip. Put it as a warning row in
               season stats"). */}
@@ -19314,7 +19333,7 @@ export default function App() {
                   <tr className="ux-tot"><td>Total</td><td />{num(tot.gp)}{num(tot.G)}{num(tot.A)}{num(tot.CC)}{num(tot.DC)}{num(tot.SV)}{rtgTd(tot.rg ? tot.rs / tot.rg : null)}</tr>)}
               </tbody>
             </table></div>)}</>, !perf)}
-          {perf && uxPanel("Performance", null, uxRadar(perf, clr, disp, "Average " + (UX_BAND[perf.band] || "Player")), true)}
+          {perf && uxPanel("Performance", null, uxRadar(perf, clr, disp, "Average " + (UX_BAND[perf.band] || "Player")), true)}</>}
         </div>
         {right && ed && <div className="ux-col">{uxChangesPanel(cartList.filter(it => it.groups.some(g => g.kind === "players" && g.id === rid) || it.portrait?.player === rid))}</div>}
         {right && !ed && (
