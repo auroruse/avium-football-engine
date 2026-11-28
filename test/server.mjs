@@ -4,7 +4,7 @@
 //
 //   node test/server.mjs        (bundles server/worker.js with esbuild first)
 import { execFileSync } from "node:child_process";
-import { generateKeyPairSync, verify as rsaVerify } from "node:crypto";
+import { createHash, generateKeyPairSync, verify as rsaVerify } from "node:crypto";
 import { readFileSync, readdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -32,6 +32,7 @@ const start = {};
 for (const f of ["players", "managers", "teams", "sheets", "editors", "leagues", "drafts"]) start[`src/data/${f}.json`] = readFileSync(join(ROOT, `src/data/${f}.json`), "utf8");
 for (const f of readdirSync(join(ROOT, "src/presets"))) if (f.endsWith(".tsv")) start[`src/presets/${f}`] = readFileSync(join(ROOT, "src/presets", f), "utf8");
 const gh = { commits: new Map([["c0", start]]), trees: new Map(), head: "c0", n: 0, refuse: 0, log: [] };
+const blobs = new Map(), blobSha = (t) => { const b = Buffer.from(t, "utf8"); return createHash("sha1").update(Buffer.concat([Buffer.from(`blob ${b.length}\0`), b])).digest("hex"); };
 const reply = (o, status = 200) => new Response(o === null ? null : JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 globalThis.fetch = async (url, opts = {}) => {
   const u = new URL(url), m = opts.method || "GET", auth = opts.headers?.Authorization || "";
@@ -54,10 +55,16 @@ globalThis.fetch = async (url, opts = {}) => {
   if (p.startsWith("/git/commits/") && m === "GET") return reply({ tree: { sha: "tree:" + p.split("/").pop() } });
   if (p.startsWith("/contents/")) {
     const files = gh.commits.get(u.searchParams.get("ref")), f = decodeURIComponent(p.slice("/contents/".length));
-    return f in files ? new Response(files[f], { status: 200 }) : reply({ message: "Not Found" }, 404);
+    if (f in files) return new Response(files[f], { status: 200 });
+    // A directory: its files with git's blob sha of each, and its subdirectories (the worker reads files by listing, then blob).
+    const kids = new Map();
+    for (const [path, text] of Object.entries(files)) if (path.startsWith(f + "/")) { const rest = path.slice(f.length + 1), i = rest.indexOf("/");
+      if (i < 0) { const sha = blobSha(text); blobs.set(sha, text); kids.set(rest, { name: rest, type: "file", sha }); } else kids.set(rest.slice(0, i), { name: rest.slice(0, i), type: "dir", sha: "d:" + rest.slice(0, i) }); }
+    return kids.size ? reply([...kids.values()]) : reply({ message: "Not Found" }, 404);
   }
+  if (p.startsWith("/git/blobs/")) { const t = blobs.get(p.split("/").pop()); gh.blobReads = (gh.blobReads || 0) + 1; return t == null ? reply({ message: "Not Found" }, 404) : new Response(t, { status: 200 }); }
   if (p === "/git/trees" && m === "POST") {
-    const b = JSON.parse(opts.body), files = { ...gh.commits.get(b.base_tree.slice(5)) };
+    const b = JSON.parse(opts.body), files = { ...(b.base_tree.startsWith("tree:") ? gh.commits.get(b.base_tree.slice(5)) : gh.trees.get(b.base_tree).files) };
     for (const e of b.tree) files[e.path] = e.content;
     const sha = "t" + ++gh.n; gh.trees.set(sha, { files, paths: b.tree.map(e => e.path) }); return reply({ sha });
   }

@@ -82,14 +82,27 @@ async function appJwt(env) {
 
 // ── GitHub, as the App ────────────────────────────────────────────────────────────────────────────
 let install = null;                                    // { token, until } for the App's install on the repo
+// The app's installation gets 5,000 calls an hour from GitHub, and a transfer window day of saves and open pages used
+// them up (29 November 2026, "GitHub 403: API rate limit exceeded"). So: anything read at a commit is kept by its sha
+// (it never changes), main's head is asked with its ETag (a 304 is not counted), and the worker's own commits put what
+// they wrote straight into what it keeps.
+const etags = new Map();                               // url -> { etag, value }, for opts.etag reads
 async function ghRaw(url, token, opts = {}) {
+  const kept = opts.etag ? etags.get(url) : null;
   const r = await fetch(url, { ...opts, headers: { "User-Agent": UA, Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28", ...(token ? { Authorization: `Bearer ${token}` } : null), ...(opts.headers || {}) } });
+    "X-GitHub-Api-Version": "2022-11-28", ...(token ? { Authorization: `Bearer ${token}` } : null), ...(kept ? { "If-None-Match": kept.etag } : null), ...(opts.headers || {}) } });
+  if (r.status === 304 && kept) return kept.value;
   if (!r.ok) {
     let msg = ""; try { msg = (await r.json()).message || ""; } catch {}
+    if ((r.status === 403 || r.status === 429) && r.headers.get("x-ratelimit-remaining") === "0") {
+      const at = new Date(1000 * (+r.headers.get("x-ratelimit-reset") || Date.now() / 1000 + 3600));
+      msg = `the registry has used its GitHub calls for this hour; nothing was saved, try again after ${at.toISOString().slice(11, 16)} UTC`;
+    }
     throw Object.assign(new Error(`GitHub ${r.status}${msg ? ": " + msg : ""}`), { status: r.status });
   }
-  return opts.raw ? r.text() : r.status === 204 ? null : r.json();
+  const value = opts.raw ? await r.text() : r.status === 204 ? null : await r.json(), et = r.headers.get("ETag");
+  if (opts.etag && et) { etags.set(url, { etag: et, value }); if (etags.size > 32) etags.delete(etags.keys().next().value); }
+  return value;
 }
 async function appToken(env) {
   if (install && install.until > Date.now() + 60_000) return install.token;
@@ -102,16 +115,26 @@ async function appToken(env) {
 const gh = async (env, path, opts) => ghRaw(API + path, await appToken(env), opts);
 
 // Main as it stands: its head, its tree, the records, the editors and the requests. One file is a lighter read.
-const mainHead = async (env) => (await gh(env, `/repos/${env.REPO}/git/ref/heads/main`)).object.sha;
+const mainHead = async (env) => (await gh(env, `/repos/${env.REPO}/git/ref/heads/main`, { etag: true })).object.sha;
+// A file at a commit: its directory's listing at that commit, then its blob, both kept (liveDir, liveBlob), so a file
+// that did not change since the last commit read costs nothing.
+async function fileAt(env, head, p) {
+  const i = p.lastIndexOf("/"), sha = (await liveDir(env, head, p.slice(0, i))).get(p.slice(i + 1));
+  if (!sha) throw Object.assign(new Error("GitHub 404: Not Found"), { status: 404 });
+  return liveBlob(env, sha);
+}
 async function readJson(env, head, p, dflt) {
-  try { return JSON.parse(await gh(env, `/repos/${env.REPO}/contents/${p}?ref=${head}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } })); }
+  try { return JSON.parse(await fileAt(env, head, p)); }
   catch (e) { if (e.status === 404 && dflt !== undefined) return dflt; throw e; }
 }
-const readOne = async (env, p, dflt) => readJson(env, await mainHead(env), p, dflt);
+// Read-only answers (the requests, the draft board, the log, who you are) go by the head the live poll keeps, at most
+// fifteen seconds old, and known at once after this worker's own commits.
+const readOne = async (env, p, dflt) => readJson(env, await liveHead(env), p, dflt);
 async function readText(env, head, p, dflt) {
-  try { return await gh(env, `/repos/${env.REPO}/contents/${encodeURI(p)}?ref=${head}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } }); }
+  try { return await fileAt(env, head, p); }
   catch (e) { if (e.status === 404) return dflt; throw e; }
 }
+const namesIn = async (env, head, dir) => [...(await liveDir(env, head, dir)).keys()];
 // THE TRADES LOG (src/data/trades.js): the moves a change makes, each man as he stood before it, added to the log in the
 // same commit; null when it moves nobody. The season is the latest World Cup on file.
 // Each universe's moves go in its own log, beside its own archive, dated by its own clock (src/data/worlds.js). Returns
@@ -125,9 +148,9 @@ async function tradeLog(env, head, rec, next, by, money = []) {
     const dir = `public/${world}/pstats`, now = new Date();
     if (!tradeRows(rec, next, { season: 0, now, world, money, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) }).length) continue;
     const [old, changelog, wc, form] = await Promise.all([readText(env, head, tradesFile(world), ""), readText(env, head, `${dir}/changelog.tsv`, ""),
-      gh(env, `/repos/${env.REPO}/contents/${dir}/wc?ref=${head}`).catch(() => []), world === "avium" ? readJson(env, head, FORM_FILE, null) : null]);
+      namesIn(env, head, `${dir}/wc`).catch(() => []), world === "avium" ? readJson(env, head, FORM_FILE, null) : null]);
     const rows = parseTrades(old);
-    const season = latestWorldCup((Array.isArray(wc) ? wc : []).map(f => f.name)) ?? icNow(now, world).getUTCFullYear();
+    const season = latestWorldCup(wc) ?? icNow(now, world).getUTCFullYear();
     const add = tradeRows(rec, next, { season, now, by, world, first: rows.reduce((n, r) => Math.max(n, r.deal || 0), 0) + 1, trends: trendsFrom(changelog),
       money, pickValue, form, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) });
     if (add.length) out[tradesFile(world)] = dumpTrades([...rows, ...add]);
@@ -136,7 +159,7 @@ async function tradeLog(env, head, rec, next, by, money = []) {
 }
 async function readMain(env) {
   const head = await mainHead(env);
-  const tree = (await gh(env, `/repos/${env.REPO}/git/commits/${head}`)).tree.sha;
+  const tree = treeOf.get(head) || remember(treeOf, head, (await gh(env, `/repos/${env.REPO}/git/commits/${head}`)).tree.sha, 64);
   const [players, managers, teams, sheets, editors, requests, leagues, drafts, activity, loans] = await Promise.all(["players", "managers", "teams", "sheets", "editors"]
     .map(f => readJson(env, head, `src/data/${f}.json`)).concat(readJson(env, head, "src/data/requests.json", []), readJson(env, head, "src/data/leagues.json", []),
       readJson(env, head, DRAFT_FILE, []), readJson(env, head, ACTIVITY_FILE, []), readJson(env, head, LOANS_FILE, [])));
@@ -167,8 +190,8 @@ async function booksWrite(env, head, books, effects, rec, next, drafts, loans, b
   const ledger = list.flatMap(e => e.ledger || []), picks = list.flatMap(e => e.picks || []);
   let rows = [];
   if (ledger.length) {
-    const wc = await gh(env, `/repos/${env.REPO}/contents/public/avium/pstats/wc?ref=${head}`).catch(() => []);
-    const season = latestWorldCup((Array.isArray(wc) ? wc : []).map(f => f.name)) ?? icNow(new Date(), "avium").getUTCFullYear();
+    const wc = await namesIn(env, head, "public/avium/pstats/wc").catch(() => []);
+    const season = latestWorldCup(wc) ?? icNow(new Date(), "avium").getUTCFullYear();
     rows = ledger.map(r => ({ season, date: now, team: r.team, club: names.get(r.team) || "", line: r.line, amount: r.amount, ref: r.ref || "", by }));
     files[FINANCE_FILE] = dumpLedger([...books.rows, ...rows]);
   }
@@ -194,14 +217,34 @@ async function commit(env, head, tree, files, message) {
   const c = await gh(env, `/repos/${env.REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
   await gh(env, `/repos/${env.REPO}/git/refs/heads/main`, { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) });
   liveHeadAt = { sha: c.sha, at: Date.now() };
+  remember(treeOf, c.sha, t.sha, 64);
+  // The new commit's listings, for every directory this worker had read at the old one: the same, with each file written
+  // at its new blob (git's own sha of what was written), and the blob kept. The next read at the new head asks nothing.
+  try {
+    const byDir = new Map();
+    for (const [path, content] of Object.entries(files)) { const i = path.lastIndexOf("/"); (byDir.get(path.slice(0, i)) || byDir.set(path.slice(0, i), []).get(path.slice(0, i))).push([path.slice(i + 1), content]); }
+    const dirs = new Set([...liveDirs.keys()].filter(k => k.startsWith(head + ":")).map(k => k.slice(head.length + 1)));
+    for (const dir of dirs) {
+      const m = new Map(await liveDirs.get(head + ":" + dir));
+      for (const [name, content] of byDir.get(dir) || []) { const sha = await blobSha(content); m.set(name, sha); remember(liveBlobs, sha, Promise.resolve(content), 48); }
+      remember(liveDirs, c.sha + ":" + dir, Promise.resolve(m), 128);
+    }
+  } catch {}
   return c.sha;
+}
+
+// git's sha of a blob: SHA-1 over "blob <bytes>\0" and the bytes.
+async function blobSha(text) {
+  const b = new TextEncoder().encode(text), h = new TextEncoder().encode(`blob ${b.length}\0`), all = new Uint8Array(h.length + b.length);
+  all.set(h); all.set(b, h.length);
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-1", all))].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
 // ── main as it is now, for the app (src/data/live.js) ──────────────────────────────────────────────
 // Main's head, asked of GitHub at most every fifteen seconds, and known at once after this server's own commits. A
 // commit's directory listings and a blob's text never change, so both are kept by their sha while the worker stays up.
 let liveHeadAt = null;
-const LIVE_EVERY = 15e3, liveDirs = new Map(), liveBlobs = new Map(), liveDiffs = new Map();
+const LIVE_EVERY = 15e3, liveDirs = new Map(), liveBlobs = new Map(), liveDiffs = new Map(), treeOf = new Map();
 const remember = (m, k, v, cap) => { m.set(k, v); if (m.size > cap) m.delete(m.keys().next().value); return v; };
 async function liveHead(env) {
   if (liveHeadAt && Date.now() - liveHeadAt.at < LIVE_EVERY) return liveHeadAt.sha;
@@ -209,15 +252,17 @@ async function liveHead(env) {
   liveHeadAt = { sha, at: Date.now() };
   return sha;
 }
+// Both keep the promise, so reads of the same thing at once share one call; a failed one is dropped and asked again.
+const keepTry = (m, k, p, cap) => { remember(m, k, p, cap); p.catch(() => { if (m.get(k) === p) m.delete(k); }); return p; };
 async function liveDir(env, sha, dir) {
   const k = sha + ":" + dir;
   if (liveDirs.has(k)) return liveDirs.get(k);
-  const l = await gh(env, `/repos/${env.REPO}/contents/${encodeURI(dir)}?ref=${sha}`).catch(e => { if (e.status === 404) return []; throw e; });
-  return remember(liveDirs, k, new Map((Array.isArray(l) ? l : []).map(f => [f.name, f.sha])), 64);
+  return keepTry(liveDirs, k, gh(env, `/repos/${env.REPO}/contents/${encodeURI(dir)}?ref=${sha}`).catch(e => { if (e.status === 404) return []; throw e; })
+    .then(l => new Map((Array.isArray(l) ? l : []).map(f => [f.name, f.sha]))), 128);
 }
 async function liveBlob(env, sha) {
   if (liveBlobs.has(sha)) return liveBlobs.get(sha);
-  return remember(liveBlobs, sha, await gh(env, `/repos/${env.REPO}/git/blobs/${sha}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } }), 24);
+  return keepTry(liveBlobs, sha, gh(env, `/repos/${env.REPO}/git/blobs/${sha}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } }), 48);
 }
 // What changed in the app's files between the commit a build was made from and main: only files whose blob differs are read.
 async function liveFor(env, built, head) {
