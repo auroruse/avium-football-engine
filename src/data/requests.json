@@ -32,5 +32,39 @@
   "locks": [
    "p:p3862"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-28T22:43:33.919Z",
+  "approved": [],
+  "id": "0a79d082",
+  "kind": "deal",
+  "team": "t0045",
+  "teamName": "Stade Lutècienne",
+  "sides": [
+   "t0045",
+   "t0002"
+  ],
+  "names": {
+   "t0045": "Stade Lutècienne",
+   "t0002": "Alemannia Haneburg 1900"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0026",
+    "to": "t0045",
+    "fee": 200000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0002": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0026"
+  ]
  }
 ]
