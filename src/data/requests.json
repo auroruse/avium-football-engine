@@ -34,40 +34,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-28T23:16:48.866Z",
-  "approved": [],
-  "id": "50a5b1b2",
-  "kind": "deal",
-  "team": "t0045",
-  "teamName": "Stade Lutècienne",
-  "sides": [
-   "t0045",
-   "t0001"
-  ],
-  "names": {
-   "t0045": "Stade Lutècienne",
-   "t0001": "Arminia Berelstein"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0010",
-    "to": "t0045",
-    "fee": 6000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0001": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0010"
-  ]
- },
- {
   "by": "zezelandnationstates-hash",
   "at": "2026-11-28T23:16:54.911Z",
   "approved": [],
