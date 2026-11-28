@@ -2727,3 +2727,7 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-28T23:05:22.920Z	t0153	XIV. District JK	fee	2300000	p1369	zezelandnationstates-hash
 1936	2026-11-28T23:05:22.920Z	t0153	XIV. District JK	fee	-24100000	p2528	zezelandnationstates-hash
 1936	2026-11-28T23:05:22.920Z	t0146	VKS	fee	24100000	p2528	zezelandnationstates-hash
+1936	2026-11-28T23:06:15.562Z	t0146	VKS	fee	-31100000	p2723	zezelandnationstates-hash
+1936	2026-11-28T23:06:15.562Z	t0161	Laatokka JK	fee	31100000	p2723	zezelandnationstates-hash
+1936	2026-11-28T23:06:15.562Z	t0161	Laatokka JK	fee	-4500000	p5633	zezelandnationstates-hash
+1936	2026-11-28T23:06:15.562Z	t0146	VKS	fee	4500000	p5633	zezelandnationstates-hash
