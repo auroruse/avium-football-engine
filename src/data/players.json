@@ -3293,7 +3293,7 @@
 {"id":"p3336","name":"Ryūtarō WASHIO","nat":"NCH","ovr":76,"born":"1905-09-05","pos":["RM","RWB"],"badges":["tempo:2"]},
 {"id":"p3337","name":"Thibault VERSCHUEREN","nat":"ALE","ovr":76,"born":"1905-05-02","pos":["ST"],"badges":["composed","squares:1"]},
 {"id":"p3338","name":"Od-Erdene TSAKHIA","nat":"NCH","ovr":80,"born":"1902-11-12","pos":["GK"],"badges":["shotstopper:2"]},
-{"id":"p3339","name":"Amgalanbaatar SÜKH","nat":"NCH","ovr":83,"born":"1908-04-22","pos":["LWB"],"badges":["interceptor:2","longball:1"]},
+{"id":"p3339","name":"Amgalanbaatar SÜKH","nat":"NCH","ovr":83,"born":"1908-04-22","pos":["LWB","LB"],"badges":["interceptor:2","longball:1"]},
 {"id":"p3340","name":"Chinbat OYUUNBILEG","nat":"NCH","ovr":77,"born":"1904-05-13","pos":["CB"],"badges":["composed","longball"]},
 {"id":"p3341","name":"Tömörbaatar GANZORIG","nat":"NCH","ovr":82,"born":"1905-09-09","pos":["CB"],"badges":["interceptor:1","aerial:1","composed:1"]},
 {"id":"p3342","name":"Zolbayar BYAMBADORJ","nat":"NCH","ovr":75,"born":"1907-12-04","pos":["CB"],"badges":["disciplined:1","longball"]},
