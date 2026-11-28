@@ -25,5 +25,5 @@
 {"id":"l0024","name":"1. Alemannische Amateursliga","nation":"ALE","tier":4,"cup":null,"up":3,"listed":true},
 {"id":"l0025","name":"Hanan Tantanakuy","nation":"ANT","tier":1,"cup":"Northern Cup","cws":1,"listed":true},
 {"id":"l0026","name":"Uray Tantanakuy","nation":"ANT","tier":1,"cup":"Southern Cup","cwc":2,"cws":1,"listed":true},
-{"id":"l0027","name":"Division d'Onor","nation":"CRS","tier":1,"cup":null,"listed":true}
+{"id":"l0027","name":"Division d'Onor","nation":"CRS","tier":1,"cup":null,"legs":4,"listed":true}
 ]
