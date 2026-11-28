@@ -2721,3 +2721,9 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-28T23:01:48.223Z	t0203	Spartak Kanagawa	fee	3700000	p1044	auroruse
 1936	2026-11-28T23:03:06.582Z	t0213	Takarazuka Kaigun	fee	-12000000	p0929	auroruse
 1936	2026-11-28T23:03:06.582Z	t0056	Atletico Olisibona	fee	12000000	p0929	auroruse
+1936	2026-11-28T23:05:22.920Z	t0153	XIV. District JK	fee	-9500000	p2527	zezelandnationstates-hash
+1936	2026-11-28T23:05:22.920Z	t0146	VKS	fee	9500000	p2527	zezelandnationstates-hash
+1936	2026-11-28T23:05:22.920Z	t0146	VKS	fee	-2300000	p1369	zezelandnationstates-hash
+1936	2026-11-28T23:05:22.920Z	t0153	XIV. District JK	fee	2300000	p1369	zezelandnationstates-hash
+1936	2026-11-28T23:05:22.920Z	t0153	XIV. District JK	fee	-24100000	p2528	zezelandnationstates-hash
+1936	2026-11-28T23:05:22.920Z	t0146	VKS	fee	24100000	p2528	zezelandnationstates-hash
