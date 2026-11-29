@@ -2983,3 +2983,15 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-29T14:54:54.950Z	t0154	Åulot FK	fee	2300000	p2632	zezelandnationstates-hash
 1936	2026-11-29T14:55:22.278Z	t0207	Tsukumo Shinkeisei	fee	-34000000	k:ancc-1936:2	auroruse
 1936	2026-11-29T14:55:22.278Z	t0242	Moriguchi Muraglia	fee	34000000	k:ancc-1936:2	auroruse
+1936	2026-11-29T14:56:42.562Z	t0245	Tohanto Naginomiya	fee	-14200000	p5393	auroruse
+1936	2026-11-29T14:56:42.562Z	t0203	Spartak Kanagawa	fee	14200000	p5393	auroruse
+1936	2026-11-29T14:56:42.562Z	t0203	Spartak Kanagawa	fee	-24000000	k:ancc-1936:6	auroruse
+1936	2026-11-29T14:56:42.562Z	t0245	Tohanto Naginomiya	fee	24000000	k:ancc-1936:6	auroruse
+1936	2026-11-29T14:57:04.260Z	t0152	Union Nowgorod	fee	-100000	p4333	zezelandnationstates-hash
+1936	2026-11-29T14:57:04.260Z	t0286	Āzādī Rāhgozar	fee	100000	p4333	zezelandnationstates-hash
+1936	2026-11-29T14:57:04.260Z	t0152	Union Nowgorod	fee	-200000	p4336	zezelandnationstates-hash
+1936	2026-11-29T14:57:04.260Z	t0286	Āzādī Rāhgozar	fee	200000	p4336	zezelandnationstates-hash
+1936	2026-11-29T14:57:04.260Z	t0286	Āzādī Rāhgozar	fee	-15100000	p1180	zezelandnationstates-hash
+1936	2026-11-29T14:57:04.260Z	t0152	Union Nowgorod	fee	15100000	p1180	zezelandnationstates-hash
+1936	2026-11-29T14:57:23.408Z	t0272	Dunavárosi TK	fee	-4100000	k:ancc-1936:85	auroruse
+1936	2026-11-29T14:57:23.408Z	t0205	Dynamo Mizuhara	fee	4100000	k:ancc-1936:85	auroruse
