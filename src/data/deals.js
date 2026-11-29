@@ -47,10 +47,13 @@ export function dealPlan(rec, draft, deal, h) {
   // `filed`, the last season it filed, and a club of a league that has played the season deals with no club of one that has
   // not, so nobody plays the same season twice.
   const filedOf = (t) => next.leagues?.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0;
-  if (next.leagues?.length) {
-    const f = sides.map(filedOf);
+  // A Miscellaneous Aviumite club (the MISC sheet: Viciliana, Rudania and the rest) plays no league season, so it keeps no
+  // calendar and deals with anyone.
+  const cal = sides.filter(t => t.file !== "MISC");
+  if (next.leagues?.length && cal.length > 1) {
+    const f = cal.map(filedOf);
     if (f.some(x => x !== f[0])) { const i = f.indexOf(Math.min(...f));
-      return { errors: [`${nm(sides[i])}'s league has not filed ${Math.max(...f)} yet: no deals with clubs that have`], need: [] }; }
+      return { errors: [`${nm(cal[i])}'s league has not filed ${Math.max(...f)} yet: no deals with clubs that have`], need: [] }; }
   }
   const clubOf = new Map(), mgrOf = new Map();
   for (const t of next.teams) if (!isNat(t)) {
@@ -91,7 +94,7 @@ export function dealPlan(rec, draft, deal, h) {
     if (raw.loan && kind !== "player") { errors.push(`${r.name}: only a player is lent`); continue; }
     // A man who has played a season, a free agent included, goes to no club whose league has not filed it (`played` on his
     // record, the same day).
-    if (kind === "player" && to && next.leagues?.length && r.played > filedOf(byKey.get(to))) { errors.push(`${r.name} has played ${r.played}: ${nm(byKey.get(to))}'s league has not filed it`); continue; }
+    if (kind === "player" && to && next.leagues?.length && byKey.get(to).file !== "MISC" && r.played > filedOf(byKey.get(to))) { errors.push(`${r.name} has played ${r.played}: ${nm(byKey.get(to))}'s league has not filed it`); continue; }
     moves.push({ kind, id: raw.id, from, to, name: r.name, ...(fee ? { fee } : null), ...(raw.loan ? { loan: true } : null) });
   }
   if (!moves.length && !extra.length && !errors.length) errors.push("A deal moves somebody");

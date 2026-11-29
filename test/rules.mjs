@@ -324,12 +324,15 @@ console.log("sheet cells a save keeps (11 October 2026)");
 // Saving the Dynamo Mizuhara and CSKA Radagorsk trade stripped the nation tags off CSKA men who were not in it: a cell the
 // sheet wrote its own way stays as it was while its man stays at the side, and goes when he leaves it.
 // A club of a league that has filed the season deals with no club of one that has not (29 November 2026).
-{ const DYM = rec.teams.find(t => t.id === "t0205"), CSR = rec.teams.find(t => t.id === "t0200"), cal = { ...rec, leagues: LEAGUES_FILED };
+{ const DYM = rec.teams.find(t => t.id === "t0205"), CSR = rec.teams.find(t => t.group === "Giathkik Premier League"), cal = { ...rec, leagues: LEAGUES_FILED };
   const same = (a, b) => (LEAGUES_FILED.find(l => l.name === a.group)?.filed || 0) === (LEAGUES_FILED.find(l => l.name === b.group)?.filed || 0);
   const r = plan(OV, { deals: [{ sides: [teamKey(DYM), teamKey(CSR)], moves: [{ kind: "player", id: ids(DYM).find(Boolean), to: teamKey(CSR) }] }] }, [], cal);
   ok("a deal between a league that has filed the season and one that has not is refused", same(DYM, CSR) || r.errors.some(e => /has not filed/.test(e)), r.errors);   // A free agent who has played the season signs for no club of a league that has not filed it.
   const cal2 = { ...cal, players: PLAYERS_PLAYED }, inClub = new Set(rec.teams.flatMap(t => ids(t)));
-  const fa = PLAYERS_PLAYED.find(p => p.played && !p.retired && !inClub.has(p.id)), unf = rec.teams.find(t => t.id === "t0200");
+  const fa = PLAYERS_PLAYED.find(p => p.played && !p.retired && !inClub.has(p.id)), unf = CSR;
+  // A Miscellaneous Aviumite club keeps no calendar: Rudania's CSKA Radagorsk deals with anyone.
+  const RUD = rec.teams.find(t => t.id === "t0200"), r3 = plan(OV, { deals: [{ sides: [teamKey(DYM), teamKey(RUD)], moves: [{ kind: "player", id: ids(DYM).find(Boolean), to: teamKey(RUD) }] }] }, [], cal);
+  ok("a Miscellaneous Aviumite club deals with a club of any league", !r3.errors.some(e => /filed/.test(e)), r3.errors);
   const r2 = fa && plan(OV, { deals: [{ sides: [teamKey(unf)], moves: [{ kind: "player", id: fa.id, to: teamKey(unf) }] }] }, [], cal2);
   ok("a free agent who has played the season signs for no club of a league that has not filed it", !fa || r2.errors.some(e => /has played/.test(e)), [fa?.id, r2?.errors]); }
 { const k = teamKey, DYM = rec.teams.find(t => t.id === "t0205"), CSR = rec.teams.find(t => t.id === "t0200");

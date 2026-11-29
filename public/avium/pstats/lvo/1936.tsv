@@ -1,0 +1,244 @@
+#	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S		#	INJURED	POS	TEAM	INJURY	AT	ID
+1	Ilmar Saar	MID	RIE	21	21	1619	17		1	Lembit Kask	MID	RFS	22	19	1663	12		1	Ilmar Saar	MID	RIE	21	21	1619	7.9		1	Valdemārs Liepiņš	MID	ECH	20	19	1566	77		1	Justus Hauer	DEF	HAG	21	18	1498	81		1	Lorenz Grahmann	GK	WOL	22	22	1980	111		1	Justīns Riekstiņš	FWD	MIT	knee-cart	0.86	p6991
+2	Visvaldis Zariņš	FWD	RIE	14	4	606	13		2	Fricis Avotiņš	FWD	RIE	21	19	1586	10		2	Visvaldis Zariņš	FWD	RIE	14	4	606	7.7		2	Donatas Paliulis	FWD	PNW	22	21	1803	59		2	Vykintas Lideikis	DEF	SAU	21	20	1788	79		2	Donāts Seiksts	GK	MIT	22	22	1980	106
+3	Wilhelm Ehrenberg	FWD	ECH	21	20	1479	13		3	Valdemārs Liepiņš	MID	ECH	20	19	1566	9		3	Valdemārs Liepiņš	MID	ECH	20	19	1566	7.7		3	Ilmar Saar	MID	RIE	21	21	1619	58		3	Justinas Kunevičius	DEF	SAU	20	19	1621	72		3	Naglis Duda	GK	TAU	22	22	1980	106
+4	Erdvilas Strelčiūnas	FWD	SAU	22	21	1429	12		4	Paulus Schmidt	FWD	ECH	13	1	433	8		4	Wilhelm Ehrenberg	FWD	ECH	21	20	1479	7.6		4	Kurt Wagner	MID	HAG	22	18	1677	58		4	Remberts Ūdris	DEF	RIE	22	18	1606	67		4	Magnus Heyking	GK	WND	22	22	1980	102
+5	Fricis Avotiņš	FWD	RIE	21	19	1586	11		5	Ilmar Saar	MID	RIE	21	21	1619	8		5	Erdvilas Strelčiūnas	FWD	SAU	22	21	1429	7.6		5	Mecys Bankas	FWD	PNW	20	20	1701	54		5	Ewert Drachenfels	DEF	WND	21	18	1598	66		5	Benediktas Pocius	GK	SAU	22	22	1980	102
+6	Gunnar Tveit	FWD	NEP	22	21	1645	9		6	Mecys Bankas	FWD	PNW	20	20	1701	7		6	Harijs Pūce	DEF	WND	22	21	1832	7.5		6	Fricis Avotiņš	FWD	RIE	21	19	1586	52		6	Bishoy Khaemwaset	DEF	RFS	22	20	1701	66		6	Viesturs Kreicbergs	GK	LIB	22	22	1980	94
+7	Pashang Dastouri	FWD	HAG	22	3	809	9		7	Aleksas Liaudanskas	FWD	SAU	21	8	1146	7		7	Heinrich Stackelberg	MID	ECH	18	16	1327	7.4		7	Heinrich Stackelberg	MID	ECH	18	16	1327	51		7	Ernst Tiesenhausen	DEF	ECH	22	18	1550	65		7	Horst Szameitat	GK	NEP	22	22	1980	91
+8	Donatas Paliulis	FWD	PNW	22	21	1803	8		8	Alexander Prager	MID	RIE	21	19	1565	7		8	Lembit Kask	MID	RFS	22	19	1663	7.4		8	Stepan Gusev	FWD	MIT	19	18	1541	51		8	Leopold Sundermann	DEF	HAG	21	19	1734	63		8	Laurynas Vaičiulis	GK	PNW	22	22	1980	81
+9	Heinrich Stackelberg	MID	ECH	18	16	1327	7		9	Tilman Fried	FWD	LIB	21	19	1746	6		9	Arnold Kessler	MID	HAG	22	19	1289	7.4		9	Mike Ketterer	FWD	RFS	21	19	1726	46		9	Valdemārs Liepiņš	MID	ECH	20	19	1566	62		9	Jānis Vītols	GK	RIE	22	22	1980	75
+10	Stepan Gusev	FWD	MIT	19	18	1541	7		10	Valentin Ruckdeschel	MID	HAG	21	19	1570	6		10	Ernst Tiesenhausen	DEF	ECH	22	18	1550	7.4		10	Wilhelm Ehrenberg	FWD	ECH	21	20	1479	46		10	Ignas Bindokas	DEF	TAU	22	18	1692	61		10	Werner Kahlert	GK	HAG	22	22	1980	73
+11	Valdemārs Liepiņš	MID	ECH	20	19	1566	7		11	Wilhelm Ehrenberg	FWD	ECH	21	20	1479	6		11	Leopold Sundermann	DEF	HAG	21	19	1734	7.3		11	Valentin Ruckdeschel	MID	HAG	21	19	1570	43		11	Stasys Navickas	DEF	TAU	22	18	1493	61		11	Karl Bulmerincq	GK	RFS	22	22	1980	69
+12	Mike Ketterer	FWD	RFS	21	19	1726	7		12	Erdvilas Strelčiūnas	FWD	SAU	22	21	1429	6		12	Fricis Avotiņš	FWD	RIE	21	19	1586	7.3		12	Rokas Mažeika	FWD	SAU	22	21	1835	43		12	Harijs Pūce	DEF	WND	22	21	1832	58		12	Kerem Janabi	GK	ECH	22	22	1980	43
+13	Rūdolfs Zeltiņš	FWD	RFS	19	18	1558	6		13	Ansas Gerullis	MID	NEP	19	18	1525	5		13	Zigmas Pakalnis	DEF	PNW	22	21	1895	7.3		13	Lembit Kask	MID	RFS	22	19	1663	41		13	Ivis Landmanis	DEF	RFS	22	18	1677	58
+14	Mecys Bankas	FWD	PNW	20	20	1701	6		14	Donatas Paliulis	FWD	PNW	22	21	1803	5		14	Toms Vīksna	DEF	LIB	22	20	1738	7.3		14	Florian Schaumann	MID	RIE	22	19	1591	40		14	Sverre Brekke	DEF	NEP	17	17	1215	56
+15	Jeckus Danila	MID	NEP	20	19	1655	6		15	Miķelis Mednis	MID	RFS	22	19	1337	5		15	Pēteris Kalniņš	DEF	RFS	22	18	1332	7.3		15	Orestas Lapenas	MID	PNW	22	15	1494	39		15	Hubertus Trampedach	DEF	WOL	21	18	1637	56
+16	Gediminas Stankevičius	FWD	TAU	20	17	1347	6		16	Viktoras Norkus	MID	SAU	22	21	1878	5		16	Florian Schaumann	MID	RIE	22	19	1591	7.3		16	Erdvilas Strelčiūnas	FWD	SAU	22	21	1429	39		16	Jezups Trūps	DEF	MIT	22	20	1776	56
+17	Aleksas Liaudanskas	FWD	SAU	21	8	1146	6		17	Kurt Wagner	MID	HAG	22	18	1677	5		17	Domas Urbonas	DEF	TAU	22	18	1582	7.3		17	Gediminas Stankevičius	FWD	TAU	20	17	1347	38		17	Volkmar Schachtleitner	MID	ECH	21	18	1700	55
+18	Ants Rebane	FWD	WOL	21	13	1138	6		18	Vladas Šimkus	MID	TAU	22	19	1687	5		18	Hartwig Von Buxhoeveden	DEF	ECH	22	19	1661	7.3		18	Erdmann Jurgeit	MID	NEP	21	21	1343	38		18	Leo Faulstich	DEF	NEP	22	17	1706	55
+19	Zigmas Pakalnis	DEF	PNW	22	21	1895	6		19	Delbert Langhorne	MID	ECH	22	12	1094	5		19	Valentin Ruckdeschel	MID	HAG	21	19	1570	7.2		19	Kuno Gudat	MID	NEP	19	19	1157	37		19	Zigmantas Kasparavičius	DEF	TAU	22	18	1688	54
+20	Garfiel Tinzel	FWD	WND	22	21	1710	6		20	Jeronimas Ralys	MID	PNW	19	16	1072	4		20	Volkmar Schachtleitner	MID	ECH	21	18	1700	7.2		20	Jeckus Danila	MID	NEP	20	19	1655	37		20	Johann Hagemann	DEF	HAG	22	20	1754	53
+21	Vitus Pretkalniņš	FWD	RFS	22	12	1134	6		21	Andrīvs Kaupužs	FWD	MIT	19	18	1225	4		21	Hugo Wöhrmann	DEF	RFS	22	19	1638	7.2		21	Alexander Prager	MID	RIE	21	19	1565	37		21	Povilas Sabaliauskas	MID	HAG	22	18	1722	53
+22	Rokas Mažeika	FWD	SAU	22	21	1835	6		22	Erdmann Jurgeit	MID	NEP	21	21	1343	4		22	Miķelis Mednis	MID	RFS	22	19	1337	7.2		22	Miķelis Mednis	MID	RFS	22	19	1337	35		22	Ansas Gerullis	MID	NEP	19	18	1525	50
+23	Kurt Wagner	MID	HAG	22	18	1677	6		23	Leopold Sundermann	DEF	HAG	21	19	1734	4		23	Remberts Ūdris	DEF	RIE	22	18	1606	7.2		23	Rūdolfs Zeltiņš	FWD	RFS	19	18	1558	34		23	Mindaugas Paulauskas	MID	ECH	20	17	1438	50
+24	Arnold Kessler	MID	HAG	22	19	1289	6		24	Leonardo Vītiņš	MID	RIE	21	19	1245	4		24	Reiner Muller	MID	ECH	22	19	1336	7.2		24	Volkmar Schachtleitner	MID	ECH	21	18	1700	34		24	Bruno Dreyer	DEF	HAG	20	18	1404	49
+25	Delbert Langhorne	MID	ECH	22	12	1094	6		25	Orestas Lapenas	MID	PNW	22	15	1494	4		25	Klaus Erhardt	DEF	ECH	22	18	1302	7.2		25	Vladas Šimkus	MID	TAU	22	19	1687	34		25	Domas Urbonas	DEF	TAU	22	18	1582	49
+26	Jeronimas Ralys	MID	PNW	19	16	1072	5		26	Max Schlüter	FWD	HAG	22	19	1268	4		26	Albertas Kreickamas	DEF	ECH	22	18	1449	7.2		26	Reiner Muller	MID	ECH	22	19	1336	34		26	Elmārs Dravnieks	DEF	LIB	21	14	1319	48
+27	Ralf Steinhäusl	MID	NEP	19	3	709	5		27	Gunārs Briedis	MID	RIE	22	10	1032	4		27	Edmund Wiemer	DEF	NEP	6	6	350	7.1		27	Otto Suwen	MID	WND	21	20	1651	33		27	Zigmārs Kraulis	DEF	LIB	21	13	1366	47
+28	Volkmar Schachtleitner	MID	ECH	21	18	1700	5		28	Simas Juška	MID	TAU	22	15	1274	4		28	Mecys Bankas	FWD	PNW	20	20	1701	7.1		28	Andrea Ober	MID	WND	20	12	1249	32		28	Zigmas Pakalnis	DEF	PNW	22	21	1895	47
+29	Gatis Vilks	FWD	LIB	22	22	1550	5		29	Algirdas Morkūnas	MID	TAU	22	19	1605	4		29	Dennis Seck	DEF	RIE	21	18	1364	7.1		29	Garfiel Tinzel	FWD	WND	22	21	1710	31		29	Toms Vīksna	DEF	LIB	22	20	1738	47
+30	Max Schlüter	FWD	HAG	22	19	1268	5		30	Reiner Muller	MID	ECH	22	19	1336	4		30	Bishoy Khaemwaset	DEF	RFS	22	20	1701	7.1		30	Arnold Kessler	MID	HAG	22	19	1289	29		30	Erdmann Jurgeit	MID	NEP	21	21	1343	46
+31	Žygimantas Bakaitis	FWD	SAU	20	0	556	4		31	Leif Sandvik	MID	WND	13	9	627	3		31	Johann Hagemann	DEF	HAG	22	20	1754	7.1		31	Algirdas Morkūnas	MID	TAU	22	19	1605	29		31	Valdis Strazds	DEF	RIE	21	17	1201	46
+32	Arkady Vorobyov	MID	WND	21	16	1277	4		32	Visvaldis Zariņš	FWD	RIE	14	4	606	3		32	Kurt Wagner	MID	HAG	22	18	1677	7.1		32	Gunnar Tveit	FWD	NEP	22	21	1645	28		32	Dennis Seck	DEF	RIE	21	18	1364	45
+33	Valentin Ruckdeschel	MID	HAG	21	19	1570	4		33	Gytis Oreska	MID	ECH	17	5	714	3		33	Zbigniew Wróblewski	MID	HAG	22	10	998	7.1		33	Max Schlüter	FWD	HAG	22	19	1268	28		33	Ģirts Ābele	DEF	WOL	22	19	1703	45
+34	Faustas Rusteika	MID	TAU	21	12	1006	4		34	Heinrich Stackelberg	MID	ECH	18	16	1327	3		34	Max Schlüter	FWD	HAG	22	19	1268	7.1		34	Jonas Valaitis	FWD	TAU	22	13	1116	28		34	Hugo Wöhrmann	DEF	RFS	22	19	1638	42
+35	Miķelis Mednis	MID	RFS	22	19	1337	4		35	Stepan Gusev	FWD	MIT	19	18	1541	3		35	Jezups Trūps	DEF	MIT	22	20	1776	7.1		35	Viktoras Norkus	MID	SAU	22	21	1878	27		35	Miķelis Lācis	MID	RIE	21	18	1665	41
+36	Gunnar Schulz	FWD	WOL	22	13	1276	4		36	Ants Rebane	FWD	WOL	21	13	1138	3		36	Ignas Bindokas	DEF	TAU	22	18	1692	7.1		36	Gunnar Schulz	FWD	WOL	22	13	1276	27		36	Klaus Erhardt	DEF	ECH	22	18	1302	41
+37	Jonas Valaitis	FWD	TAU	22	13	1116	4		37	Volkmar Schachtleitner	MID	ECH	21	18	1700	3		37	Delbert Langhorne	MID	ECH	22	12	1094	7.1		37	Jeronimas Ralys	MID	PNW	19	16	1072	26		37	Albertas Kreickamas	DEF	ECH	22	18	1449	41
+38	Leif Sandvik	MID	WND	13	9	627	3		38	Gunnar Tveit	FWD	NEP	22	21	1645	3		38	Veit Schoneveld	FWD	WOL	9	6	370	7.0		38	Tilman Fried	FWD	LIB	21	19	1746	26		38	Pēteris Kalniņš	DEF	RFS	22	18	1332	40
+39	Wacław Malinowski	FWD	TAU	13	12	898	3		39	Garfiel Tinzel	FWD	WND	22	21	1710	3		39	Leif Sandvik	MID	WND	13	9	627	7.0		39	Gatis Vilks	FWD	LIB	22	22	1550	26		39	Hartwig Von Buxhoeveden	DEF	ECH	22	19	1661	40
+40	Reinis Pētersons	MID	LIB	18	17	1105	3		40	Vinzent Wolfensohn	MID	WND	22	7	1107	3		40	Jeronimas Ralys	MID	PNW	19	16	1072	7.0		40	Simas Juška	MID	TAU	22	15	1274	26		40	Juris Lagzdiņš	DEF	LIB	21	18	1521	39
+41	Ansas Gerullis	MID	NEP	19	18	1525	3		41	Zbigniew Wróblewski	MID	HAG	22	10	998	3		41	Rūdolfs Zeltiņš	FWD	RFS	19	18	1558	7.0		41	Paulus Schmidt	FWD	ECH	13	1	433	25		41	Helmut Grigoleit	DEF	NEP	19	17	1302	38
+42	Gebhard Kroeger	MID	WOL	19	19	1487	3		42	Domas Urbonas	DEF	TAU	22	18	1582	3		42	Jeckus Danila	MID	NEP	20	19	1655	7.0		42	Aurelio Benítez	MID	PNW	16	15	1096	25		42	Bernardas Rudzinskas	DEF	PNW	21	16	1176	38
+43	Andrīvs Kaupužs	FWD	MIT	19	18	1225	3		43	Jonas Valaitis	FWD	TAU	22	13	1116	3		43	Theodor Kerkovius	MID	RFS	20	8	844	7.0		43	Ansas Gerullis	MID	NEP	19	18	1525	23		43	Rinolds Sietnieks	DEF	MIT	21	12	1253	38
+44	Andrea Ober	MID	WND	20	12	1249	3		44	Wacław Malinowski	FWD	TAU	13	12	898	2		44	Bruno Dreyer	DEF	HAG	20	18	1404	7.0		44	Andrīvs Kaupužs	FWD	MIT	19	18	1225	23		44	Ewald Lassmann	MID	HAG	21	18	1160	37
+45	Theodor Kerkovius	MID	RFS	20	8	844	3		45	Ansis Dzenis	MID	RIE	13	2	432	2		45	Gediminas Stankevičius	FWD	TAU	20	17	1347	7.0		45	Harijs Pūce	DEF	WND	22	21	1832	22		45	Jeckus Danila	MID	NEP	20	19	1655	36
+46	Otto Suwen	MID	WND	21	20	1651	3		46	Aurelio Benítez	MID	PNW	16	15	1096	2		46	Otto Suwen	MID	WND	21	20	1651	7.0		46	Boļeslavs Strods	MID	MIT	22	21	1841	22		46	Mārtiņš Grīnvalds	MID	RFS	21	19	1630	36
+47	Alexander Prager	MID	RIE	21	19	1565	3		47	Daumantas Lankauskas	FWD	SAU	17	16	883	2		47	Mike Ketterer	FWD	RFS	21	19	1726	7.0		47	Delbert Langhorne	MID	ECH	22	12	1094	22		47	Siegfried Fuhrmann	DEF	HAG	21	8	884	36
+48	Albinas Lukoševičius	MID	TAU	21	5	800	3		48	Gerhard Brandt	MID	HAG	17	6	634	2		48	Aleksas Liaudanskas	FWD	SAU	21	8	1146	7.0		48	Ants Rebane	FWD	WOL	21	13	1138	21		48	Endel Pärn	DEF	WOL	22	17	1414	36
+49	Paulus Turnau	MID	NEP	22	3	889	3		49	Franz Brederlo	MID	RFS	17	0	481	2		49	Alexander Prager	MID	RIE	21	19	1565	7.0		49	Gebhard Kroeger	MID	WOL	19	19	1487	20		49	Kurt Wagner	MID	HAG	22	18	1677	36
+50	Lembit Kask	MID	RFS	22	19	1663	3		50	Kuno Gudat	MID	NEP	19	19	1157	2		50	Valdis Strazds	DEF	RIE	21	17	1201	7.0		50	Justīns Riekstiņš	FWD	MIT	19	6	1007	20		50	Heinrich Stackelberg	MID	ECH	18	16	1327	35
+51	Valters Melderis	FWD	WOL	22	12	1168	3		51	Oskars Ziemelis	FWD	RFS	19	15	1034	2		51	Leonardo Vītiņš	MID	RIE	21	19	1245	7.0		51	Jakob Ullmann	FWD	WND	20	8	1085	19		51	Tomas Pajeda	DEF	PNW	16	15	1236	34
+52	Algirdas Morkūnas	MID	TAU	22	19	1605	3		52	Gebhard Kroeger	MID	WOL	19	19	1487	2		52	Donatas Paliulis	FWD	PNW	22	21	1803	7.0		52	Mindaugas Paulauskas	MID	ECH	20	17	1438	19		52	Dietrich Hoffmann	DEF	NEP	21	17	1127	34
+53	Reiner Muller	MID	ECH	22	19	1336	3		53	Jeckus Danila	MID	NEP	20	19	1655	2		53	Rokas Mažeika	FWD	SAU	22	21	1835	7.0		53	Aleksas Liaudanskas	FWD	SAU	21	8	1146	19		53	Valentin Ruckdeschel	MID	HAG	21	19	1570	34
+54	Vytenis Seibutis	FWD	PNW	2	1	72	2		54	Jakob Ullmann	FWD	WND	20	8	1085	2		54	Pashang Dastouri	FWD	HAG	22	3	809	7.0		54	Leonardo Vītiņš	MID	RIE	21	19	1245	19		54	Florian Schaumann	MID	RIE	22	19	1591	34
+55	Lambert Offenberg	MID	WND	3	3	162	2		55	Andrea Ober	MID	WND	20	12	1249	2		55	Vladas Šimkus	MID	TAU	22	19	1687	7.0		55	Toms Vīksna	DEF	LIB	22	20	1738	19		55	Andrejs Celms	MID	RIE	22	19	1658	34
+56	Veit Schoneveld	FWD	WOL	9	6	370	2		56	Theodor Kerkovius	MID	RFS	20	8	844	2		56	Algirdas Morkūnas	MID	TAU	22	19	1605	7.0		56	Zbigniew Wróblewski	MID	HAG	22	10	998	19		56	Pīters Kūkojs	DEF	MIT	18	17	1104	33
+57	Wilhelm Pychlau	FWD	RFS	10	3	398	2		57	Gediminas Stankevičius	FWD	TAU	20	17	1347	2		57	Moritz Müller	DEF	HAG	9	5	376	6.9		57	Leopold Sundermann	DEF	HAG	21	19	1734	18		57	Kazimirs Vaivods	DEF	MIT	18	17	1079	33
+58	Hermann Ganz	MID	HAG	10	2	373	2		58	Otto Suwen	MID	WND	21	20	1651	2		58	Egbert Löwis	MID	ECH	13	4	552	6.9		58	Vitus Pretkalniņš	FWD	RFS	22	12	1134	18		58	Alberts Kronbergs	DEF	RIE	21	9	956	33
+59	Egbert Löwis	MID	ECH	13	4	552	2		59	Mike Ketterer	FWD	RFS	21	19	1726	2		59	Jūtvaldis Cālītis	DEF	WOL	14	10	653	6.9		59	Valters Melderis	FWD	WOL	22	12	1168	18		59	Viktoras Norkus	MID	SAU	22	21	1878	33
+60	Daumantas Lankauskas	FWD	SAU	17	16	883	2		60	Vykintas Lideikis	DEF	SAU	21	20	1788	2		60	Mieczysław Sadowski	DEF	PNW	15	12	746	6.9		60	Johann Hagemann	DEF	HAG	22	20	1754	18		60	Teofilis Bagdonas	DEF	PNW	16	10	694	32
+61	Gytis Oreska	MID	ECH	17	5	714	2		61	Zigmas Pakalnis	DEF	PNW	22	21	1895	2		61	Teofilis Bagdonas	DEF	PNW	16	10	694	6.9		61	Wacław Malinowski	FWD	TAU	13	12	898	17		61	Lembit Kask	MID	RFS	22	19	1663	32
+62	Franz Brederlo	MID	RFS	17	0	481	2		62	Konrad Heyde	MID	LIB	22	19	1350	2		62	Roman Beer	DEF	WND	16	5	623	6.9		62	Telesfors Bērziņš	MID	WOL	21	19	1714	17		62	Sven Fichte	MID	WOL	22	20	1786	32
+63	Justīns Riekstiņš	FWD	MIT	19	6	1007	2		63	Gatis Vilks	FWD	LIB	22	22	1550	2		63	Gytis Oreska	MID	ECH	17	5	714	6.9		63	Sven Fichte	MID	WOL	22	20	1786	17		63	Zbigniew Wróblewski	MID	HAG	22	10	998	32
+64	Telesfors Bērziņš	MID	WOL	21	19	1714	2		64	Paulus Turnau	MID	NEP	22	3	889	2		64	Ansas Gerullis	MID	NEP	19	18	1525	6.9		64	Leonards Bondars	MID	MIT	21	20	1571	16		64	Arnold Kessler	MID	HAG	22	19	1289	32
+65	Miķelis Lācis	MID	RIE	21	18	1665	2		65	Hugo Wöhrmann	DEF	RFS	22	19	1638	2		65	Oskars Ziemelis	FWD	RFS	19	15	1034	6.9		65	Zigmas Pakalnis	DEF	PNW	22	21	1895	16		65	Delbert Langhorne	MID	ECH	22	12	1094	32
+66	Justus Hermann	DEF	ECH	21	3	731	2		66	Vitus Pretkalniņš	FWD	RFS	22	12	1134	2		66	Andrīvs Kaupužs	FWD	MIT	19	18	1225	6.9		66	Jezups Trūps	DEF	MIT	22	20	1776	16		66	Reiner Muller	MID	ECH	22	19	1336	32
+67	Orestas Lapenas	MID	PNW	22	15	1494	2		67	Sven Fichte	MID	WOL	22	20	1786	2		67	Bernardas Rudzinskas	DEF	PNW	21	16	1176	6.9		67	Oskars Ziemelis	FWD	RFS	19	15	1034	15		67	Juras Gedvilas	MID	SAU	21	20	1412	31
+68	Toms Vīksna	DEF	LIB	22	20	1738	2		68	Gunnar Schulz	FWD	WOL	22	13	1276	2		68	Arkady Vorobyov	MID	WND	21	16	1277	6.9		68	Renolds Vasils	FWD	LIB	22	16	1610	15		68	Tomas Kesminas	DEF	SAU	19	15	1066	30
+69	Pēteris Kalniņš	DEF	RFS	22	18	1332	2		69	Arnold Kessler	MID	HAG	22	19	1289	2		69	Julius Hauer	DEF	RFS	21	10	899	6.9		69	Paulus Turnau	MID	NEP	22	3	889	15		69	Algirdas Morkūnas	MID	TAU	22	19	1605	30
+70	Viktoras Norkus	MID	SAU	22	21	1878	2		70	Jezups Trūps	DEF	MIT	22	20	1776	2		70	Mārtiņš Grīnvalds	MID	RFS	21	19	1630	6.9		70	Hugo Wöhrmann	DEF	RFS	22	19	1638	15		70	Bolesław Jabłoński	DEF	TAU	22	10	940	29
+71	Zbigniew Wróblewski	MID	HAG	22	10	998	2		71	Florian Schaumann	MID	RIE	22	19	1591	2		71	Vykintas Lideikis	DEF	SAU	21	20	1788	6.9		71	Pashang Dastouri	FWD	HAG	22	3	809	15		71	Tingus Pingus	MID	WOL	22	19	1731	28
+72	Florian Schaumann	MID	RIE	22	19	1591	2		72	Albertas Kreickamas	DEF	ECH	22	18	1449	2		72	Alberts Kronbergs	DEF	RIE	21	9	956	6.9		72	Visvaldis Zariņš	FWD	RIE	14	4	606	14		72	Salvis Viļums	MID	MIT	20	19	1603	27
+73	Simas Juška	MID	TAU	22	15	1274	2		73	Kęstutis Butkus	DEF	TAU	3	0	76	1		73	Albinas Lukoševičius	MID	TAU	21	5	800	6.9		73	Reinis Pētersons	MID	LIB	18	17	1105	14		73	Wedig Lambsdorff	MID	WND	21	20	1659	27
+74	Fabi Boll	MID	HAG	1	0	20	1		74	Jāzeps Dumpis	DEF	WND	4	1	168	1		74	Orestas Lapenas	MID	PNW	22	15	1494	6.9		74	Albinas Lukoševičius	MID	TAU	21	5	800	14		74	Alexander Prager	MID	RIE	21	19	1565	27
+75	Krišjānis Dauge	FWD	RFS	3	0	75	1		75	Nojus Zurauskas	MID	TAU	5	1	126	1		75	Gatis Vilks	FWD	LIB	22	22	1550	6.9		75	Rapolas Balčiūnas	MID	PNW	22	22	1730	14		75	Matas Balaika	DEF	PNW	22	7	1050	27
+76	Nojus Zurauskas	MID	TAU	5	1	126	1		76	Edmund Wiemer	DEF	NEP	6	6	350	1		76	Leo Faulstich	DEF	NEP	22	17	1706	6.9		76	Vinzent Wolfensohn	MID	WND	22	7	1107	14		76	Ostins Priedītis	DEF	WND	22	10	1045	27
+77	Kostas Rimša	FWD	PNW	9	2	341	1		77	Kostas Rimša	FWD	PNW	9	2	341	1		77	Gunnar Tveit	FWD	NEP	22	21	1645	6.9		77	Pēteris Kalniņš	DEF	RFS	22	18	1332	14		77	Miķelis Mednis	MID	RFS	22	19	1337	27
+78	Friedrich Mentzendorff	DEF	RFS	10	3	321	1		78	Hermann Ganz	MID	HAG	10	2	373	1		78	Magnus Heyking	GK	WND	22	22	1980	6.9		78	Mantas Vilbutas	MID	SAU	22	18	1657	14		78	Nikolai Orlov	DEF	RIE	19	4	675	26
+79	Halvor Moen	FWD	LIB	13	8	698	1		79	Danielius Jonušas	MID	SAU	11	11	565	1		79	Garfiel Tinzel	FWD	WND	22	21	1710	6.9		79	Egbert Löwis	MID	ECH	13	4	552	13		79	Marius Korsch	DEF	WND	21	8	941	26
+80	Jasper Rönne	FWD	WND	13	1	386	1		80	Vytautas Dirgėla	MID	PNW	12	2	325	1		80	Ivis Landmanis	DEF	RFS	22	18	1677	6.9		80	Ewald Lassmann	MID	HAG	21	18	1160	13		80	Bronius Zutelis	DEF	ECH	22	11	1022	26
+81	Paulus Schmidt	FWD	ECH	13	1	433	1		81	Otto Kippenberger	MID	RIE	12	1	370	1		81	Vitus Pretkalniņš	FWD	RFS	22	12	1134	6.9		81	Gunārs Briedis	MID	RIE	22	10	1032	13		81	Klāvs Strautiņš	DEF	LIB	21	16	1282	25
+82	Mieczysław Sadowski	DEF	PNW	15	12	746	1		82	Jasper Rönne	FWD	WND	13	1	386	1		82	Viktoras Norkus	MID	SAU	22	21	1878	6.9		82	Treviss Līdaks	MID	LIB	22	7	978	12		82	Leonardo Vītiņš	MID	RIE	21	19	1245	25
+83	Isaak Kocher	FWD	LIB	18	0	630	1		83	Egbert Löwis	MID	ECH	13	4	552	1		83	Jānis Vītols	GK	RIE	22	22	1980	6.9		83	Benno Krauleidis	FWD	NEP	10	1	335	11		83	Fabian Buttlar	DEF	WND	22	17	1261	25
+84	Džonijs Līdaks	MID	LIB	19	1	623	1		84	Aress Riekstiņš	DEF	RFS	13	0	352	1		84	Gunārs Briedis	MID	RIE	22	10	1032	6.9		84	Arturs Gailis	FWD	LIB	20	20	1125	11		84	Simas Juška	MID	TAU	22	15	1274	25
+85	Kuno Gudat	MID	NEP	19	19	1157	1		85	Jūtvaldis Cālītis	DEF	WOL	14	10	653	1		85	Naglis Duda	GK	TAU	22	22	1980	6.9		85	Eduars Zariņš	MID	WOL	20	3	748	11		85	Ferdinand Dahmen	DEF	NEP	17	2	593	24
+86	Oskars Ziemelis	FWD	RFS	19	15	1034	1		86	Mieczysław Sadowski	DEF	PNW	15	12	746	1		86	Jonas Valaitis	FWD	TAU	22	13	1116	6.9		86	Arkady Vorobyov	MID	WND	21	16	1277	11		86	Reinis Pētersons	MID	LIB	18	17	1105	24
+87	Arturs Gailis	FWD	LIB	20	20	1125	1		87	Reinis Pētersons	MID	LIB	18	17	1105	1		87	Bronius Zutelis	DEF	ECH	22	11	1022	6.9		87	Hubertus Trampedach	DEF	WOL	21	18	1637	11		87	Savely Prokofyev	DEF	MIT	18	14	999	24
+88	Jakob Ullmann	FWD	WND	20	8	1085	1		88	Ralf Steinhäusl	MID	NEP	19	3	709	1		88	Kostas Rimša	FWD	PNW	9	2	341	6.8		88	Tingus Pingus	MID	WOL	22	19	1731	11		88	Walter Plickat	MID	NEP	20	10	1194	24
+89	Salvis Viļums	MID	MIT	20	19	1603	1		89	Rūdolfs Zeltiņš	FWD	RFS	19	18	1558	1		89	Adomas Kuliešius	DEF	PNW	10	7	442	6.8		89	Leif Sandvik	MID	WND	13	9	627	10		89	Motiejus Grigas	MID	PNW	21	16	1199	24
+90	Bernardas Rudzinskas	DEF	PNW	21	16	1176	1		90	Arturs Gailis	FWD	LIB	20	20	1125	1		90	Halvor Moen	FWD	LIB	13	8	698	6.8		90	Daumantas Lankauskas	FWD	SAU	17	16	883	10		90	Antanas Smočkus	MID	SAU	22	5	1088	24
+91	Tilman Fried	FWD	LIB	21	19	1746	1		91	Žygimantas Bakaitis	FWD	SAU	20	0	556	1		91	Jasper Rönne	FWD	WND	13	1	386	6.8		91	Gerhard Brandt	MID	HAG	17	6	634	10		91	Boļeslavs Strods	MID	MIT	22	21	1841	24
+92	Erdmann Jurgeit	MID	NEP	21	21	1343	1		92	Ferdinands Bite	MID	WOL	20	19	1103	1		92	Wacław Malinowski	FWD	TAU	13	12	898	6.8		92	Ralf Steinhäusl	MID	NEP	19	3	709	10		92	Vincents Zeps	DEF	MIT	17	9	776	23
+93	Julius Hauer	DEF	RFS	21	10	899	1		93	Bruno Dreyer	DEF	HAG	20	18	1404	1		93	Ansis Dzenis	MID	RIE	13	2	432	6.8		93	Ignas Gudelis	MID	TAU	20	17	1349	10		93	Gebhard Kroeger	MID	WOL	19	19	1487	23
+94	Mārtiņš Grīnvalds	MID	RFS	21	19	1630	1		94	Mindaugas Paulauskas	MID	ECH	20	17	1438	1		94	Kristians Rozītis	MID	WOL	13	3	473	6.8		94	Juras Gedvilas	MID	SAU	21	20	1412	10		94	Niklas Detmold	DEF	MIT	22	5	928	23
+95	Justus Hauer	DEF	HAG	21	18	1498	1		95	Motiejus Grigas	MID	PNW	21	16	1199	1		95	Paulus Schmidt	FWD	ECH	13	1	433	6.8		95	Konrad Heyde	MID	LIB	22	19	1350	10		95	Mieczysław Sadowski	DEF	PNW	15	12	746	22
+96	Ewald Lassmann	MID	HAG	21	18	1160	1		96	Dietrich Hoffmann	DEF	NEP	21	17	1127	1		96	Uldis Ģērmanis	MID	WND	14	14	772	6.8		96	Jasper Rönne	FWD	WND	13	1	386	9		96	Klemensas Budrys	DEF	SAU	19	5	789	22
+97	Alberts Kronbergs	DEF	RIE	21	9	956	1		97	Telesfors Bērziņš	MID	WOL	21	19	1714	1		97	Daumantas Lankauskas	FWD	SAU	17	16	883	6.8		97	Gytis Oreska	MID	ECH	17	5	714	9		97	Kuno Gudat	MID	NEP	19	19	1157	21
+98	Treviss Līdaks	MID	LIB	22	7	978	1		98	Siegfried Fuhrmann	DEF	HAG	21	8	884	1		98	Franz Brederlo	MID	RFS	17	0	481	6.8		98	Julius Hauer	DEF	RFS	21	10	899	9		98	Orestas Lapenas	MID	PNW	22	15	1494	21
+99	Konrad Heyde	MID	LIB	22	19	1350	1		99	Rinolds Sietnieks	DEF	MIT	21	12	1253	1		99	Vincents Zeps	DEF	MIT	17	9	776	6.8		99	Mārtiņš Grīnvalds	MID	RFS	21	19	1630	9		99	Rapolas Balčiūnas	MID	PNW	22	22	1730	21
+100	Leo Faulstich	DEF	NEP	22	17	1706	1		100	Alberts Kronbergs	DEF	RIE	21	9	956	1		100	Reinis Pētersons	MID	LIB	18	17	1105	6.8		100	Miķelis Lācis	MID	RIE	21	18	1665	9		100	Mats Woerfel	DEF	MIT	22	6	960	21
+101	Harijs Pūce	DEF	WND	22	21	1832	1		101	Miķelis Lācis	MID	RIE	21	18	1665	1		101	Kazimirs Vaivods	DEF	MIT	18	17	1079	6.8		101	Vytautas Dirgėla	MID	PNW	12	2	325	8		101	Klaus Naujoks	DEF	NEP	13	10	817	20
+102	Ostins Priedītis	DEF	WND	22	10	1045	1		102	Faustas Rusteika	MID	TAU	21	12	1006	1		102	Ralf Steinhäusl	MID	NEP	19	3	709	6.8		102	Ansis Dzenis	MID	RIE	13	2	432	8		102	Marko Cullmann	DEF	NEP	15	2	573	20
+103	Vinzent Wolfensohn	MID	WND	22	7	1107	1		103	Albinas Lukoševičius	MID	TAU	21	5	800	1		103	Tomas Kesminas	DEF	SAU	19	15	1066	6.8		103	Arne Schimpf	FWD	TAU	14	2	468	8		103	Ignas Gudelis	MID	TAU	20	17	1349	20
+104	Inmārs Skudra	MID	SAU	22	1	757	1		104	Rapolas Balčiūnas	MID	PNW	22	22	1730	1		104	Stepan Gusev	FWD	MIT	19	18	1541	6.8		104	Franz Brederlo	MID	RFS	17	0	481	8		104	Leonards Bondars	MID	MIT	21	20	1571	20
+105	Tingus Pingus	MID	WOL	22	19	1731	1		105	Toms Vīksna	DEF	LIB	22	20	1738	1		105	Nikolai Orlov	DEF	RIE	19	4	675	6.8		105	Isaak Kocher	FWD	LIB	18	0	630	8		105	Mantas Vilbutas	MID	SAU	22	18	1657	20
+106	Johann Hagemann	DEF	HAG	22	20	1754	1		106	Treviss Līdaks	MID	LIB	22	7	978	1		106	Jakob Ullmann	FWD	WND	20	8	1085	6.8		106	Walter Plickat	MID	NEP	20	10	1194	8		106	Vladas Šimkus	MID	TAU	22	19	1687	20
+107	Jezups Trūps	DEF	MIT	22	20	1776	1		107	Renolds Vasils	FWD	LIB	22	16	1610	1		107	Andrea Ober	MID	WND	20	12	1249	6.8		107	Žygimantas Bakaitis	FWD	SAU	20	0	556	8		107	Otto Suwen	MID	WND	21	20	1651	19
+108	Boļeslavs Strods	MID	MIT	22	21	1841	1		108	Leo Faulstich	DEF	NEP	22	17	1706	1		108	Justinas Kunevičius	DEF	SAU	20	19	1621	6.8		108	Vykintas Lideikis	DEF	SAU	21	20	1788	8		108	Telesfors Bērziņš	MID	WOL	21	19	1714	19
+109	Stasys Navickas	DEF	TAU	22	18	1493	1		109	Harijs Pūce	DEF	WND	22	21	1832	1		109	Žygimantas Bakaitis	FWD	SAU	20	0	556	6.8		109	Faustas Rusteika	MID	TAU	21	12	1006	8		109	Justus Hermann	DEF	ECH	21	3	731	19
+110	Domas Urbonas	DEF	TAU	22	18	1582	1		110	Fabian Buttlar	DEF	WND	22	17	1261	1		110	Žygimantas Pakštaitis	MID	PNW	21	1	802	6.8		110	Leo Faulstich	DEF	NEP	22	17	1706	8		110	Treviss Līdaks	MID	LIB	22	7	978	19
+111	Vladas Šimkus	MID	TAU	22	19	1687	1		111	Ivis Landmanis	DEF	RFS	22	18	1677	1		111	Telesfors Bērziņš	MID	WOL	21	19	1714	6.8		111	Veit Schoneveld	FWD	WOL	9	6	370	7		111	Jūtvaldis Cālītis	DEF	WOL	14	10	653	18
+112	Hartwig Von Buxhoeveden	DEF	ECH	22	19	1661	1		112	Mantas Vilbutas	MID	SAU	22	18	1657	1		112	Rinolds Sietnieks	DEF	MIT	21	12	1253	6.8		112	Kostas Rimša	FWD	PNW	9	2	341	7		112	Hermanis Baltiņš	DEF	WOL	18	5	690	18
+113	Ernst Tiesenhausen	DEF	ECH	22	18	1550	1		113	Antanas Smočkus	MID	SAU	22	5	1088	1		113	Miķelis Lācis	MID	RIE	21	18	1665	6.8		113	Herbert Pietsch	MID	NEP	10	5	529	7		113	Christoph Szillis	MID	NEP	15	10	656	17
+114	Bronius Zutelis	DEF	ECH	22	11	1022	1		114	Rokas Mažeika	FWD	SAU	22	21	1835	1		114	Faustas Rusteika	MID	TAU	21	12	1006	6.8		114	Jūtvaldis Cālītis	DEF	WOL	14	10	653	7		114	Gytis Oreska	MID	ECH	17	5	714	17
+									115	Valters Melderis	FWD	WOL	22	12	1168	1		115	Justus Hermann	DEF	ECH	21	3	731	6.8		115	Theodor Kerkovius	MID	RFS	20	8	844	7		115	Wilhelm Ehrenberg	FWD	ECH	21	20	1479	17
+									116	Endel Pärn	DEF	WOL	22	17	1414	1		116	Laurynas Vaičiulis	GK	PNW	22	22	1980	6.8		116	Wedig Lambsdorff	MID	WND	21	20	1659	7		116	Paulus Turnau	MID	NEP	22	3	889	17
+									117	Boļeslavs Strods	MID	MIT	22	21	1841	1		117	Horst Szameitat	GK	NEP	22	22	1980	6.8		117	Antanas Smočkus	MID	SAU	22	5	1088	7		117	Gerhard Brandt	MID	HAG	17	6	634	16
+									118	Jānis Vītols	GK	RIE	22	22	1980	1		118	Fabian Buttlar	DEF	WND	22	17	1261	6.8		118	Povilas Sabaliauskas	MID	HAG	22	18	1722	7		118	Ralf Steinhäusl	MID	NEP	19	3	709	16
+									119	Ernst Tiesenhausen	DEF	ECH	22	18	1550	1		119	Antanas Smočkus	MID	SAU	22	5	1088	6.8		119	Domas Urbonas	DEF	TAU	22	18	1582	7		119	Vincas Kudirka	DEF	PNW	21	1	734	16
+									120	Klaus Erhardt	DEF	ECH	22	18	1302	1		120	Gunnar Schulz	FWD	WOL	22	13	1276	6.8		120	Hermann Ganz	MID	HAG	10	2	373	6		120	Faustas Rusteika	MID	TAU	21	12	1006	16
+																		121	Donāts Seiksts	GK	MIT	22	22	1980	6.8		121	Halvor Moen	FWD	LIB	13	8	698	6		121	Moritz Müller	DEF	HAG	9	5	376	15
+																		122	Bolesław Jabłoński	DEF	TAU	22	10	940	6.8		122	Uldis Ģērmanis	MID	WND	14	14	772	6		122	Edgars Mežaraups	MID	SAU	12	12	612	15
+																		123	Simas Juška	MID	TAU	22	15	1274	6.8		123	Marko Cullmann	DEF	NEP	15	2	573	6		123	Džonijs Līdaks	MID	LIB	19	1	623	15
+																		124	Kerem Janabi	GK	ECH	22	22	1980	6.8		124	Ferdinands Bite	MID	WOL	20	19	1103	6		124	Konrad Heyde	MID	LIB	22	19	1350	15
+																		125	Wilhelm Pychlau	FWD	RFS	10	3	398	6.7		125	Siegfried Fuhrmann	DEF	HAG	21	8	884	6		125	Friedrich Mentzendorff	DEF	RFS	10	3	321	14
+																		126	Hermann Ganz	MID	HAG	10	2	373	6.7		126	Alberts Kronbergs	DEF	RIE	21	9	956	6		126	Arkady Vorobyov	MID	WND	21	16	1277	14
+																		127	Wincenty Jasiński	DEF	MIT	10	10	516	6.7		127	Andrejs Celms	MID	RIE	22	19	1658	6		127	Julius Hauer	DEF	RFS	21	10	899	14
+																		128	Edgars Mežaraups	MID	SAU	12	12	612	6.7		128	Ignas Bindokas	DEF	TAU	22	18	1692	6		128	Gunārs Briedis	MID	RIE	22	10	1032	14
+																		129	Aress Riekstiņš	DEF	RFS	13	0	352	6.7		129	Ryszard Zawadzki	MID	MIT	15	4	623	5		129	Jakob Ullmann	FWD	WND	20	8	1085	13
+																		130	Thilo Brockhusen	MID	WOL	13	5	462	6.7		130	Salvis Viļums	MID	MIT	20	19	1603	5		130	Andrea Ober	MID	WND	20	12	1249	13
+																		131	Tomas Pajeda	DEF	PNW	16	15	1236	6.7		131	Žygimantas Pakštaitis	MID	PNW	21	1	802	5		131	Theodor Kerkovius	MID	RFS	20	8	844	13
+																		132	Ferdinand Dahmen	DEF	NEP	17	2	593	6.7		132	Rinolds Sietnieks	DEF	MIT	21	12	1253	5		132	Max Schlüter	FWD	HAG	22	19	1268	13
+																		133	Džonijs Līdaks	MID	LIB	19	1	623	6.7		133	Benediktas Pocius	GK	SAU	22	22	1980	5		133	Edmund Wiemer	DEF	NEP	6	6	350	12
+																		134	Gebhard Kroeger	MID	WOL	19	19	1487	6.7		134	Endel Pärn	DEF	WOL	22	17	1414	5		134	Adomas Kuliešius	DEF	PNW	10	7	442	12
+																		135	Eduars Zariņš	MID	WOL	20	3	748	6.7		135	Albertas Kreickamas	DEF	ECH	22	18	1449	5		135	Uldis Ģērmanis	MID	WND	14	14	772	12
+																		136	Ferdinands Bite	MID	WOL	20	19	1103	6.7		136	Otto Kippenberger	MID	RIE	12	1	370	4		136	Roman Beer	DEF	WND	16	5	623	12
+																		137	Mindaugas Paulauskas	MID	ECH	20	17	1438	6.7		137	Aress Riekstiņš	DEF	RFS	13	0	352	4		137	Rafaēls Līcis	DEF	MIT	17	0	509	12
+																		138	Vincas Kudirka	DEF	PNW	21	1	734	6.7		138	Kristians Rozītis	MID	WOL	13	3	473	4		138	Franz Brederlo	MID	RFS	17	0	481	12
+																		139	Elmārs Dravnieks	DEF	LIB	21	14	1319	6.7		139	Christoph Szillis	MID	NEP	15	10	656	4		139	Jeronimas Ralys	MID	PNW	19	16	1072	12
+																		140	Klāvs Strautiņš	DEF	LIB	21	16	1282	6.7		140	Bruno Dreyer	DEF	HAG	20	18	1404	4		140	Rūdolfs Zeltiņš	FWD	RFS	19	18	1558	12
+																		141	Dietrich Hoffmann	DEF	NEP	21	17	1127	6.7		141	Motiejus Grigas	MID	PNW	21	16	1199	4		141	Viesturs Kreicbergs	GK	LIB	22	22	1980	12
+																		142	Erdmann Jurgeit	MID	NEP	21	21	1343	6.7		142	Klāvs Strautiņš	DEF	LIB	21	16	1282	4		142	Inmārs Skudra	MID	SAU	22	1	757	12
+																		143	Wedig Lambsdorff	MID	WND	21	20	1659	6.7		143	Dietrich Hoffmann	DEF	NEP	21	17	1127	4		143	Egbert Löwis	MID	ECH	13	4	552	11
+																		144	Hubertus Trampedach	DEF	WOL	21	18	1637	6.7		144	Fabian Buttlar	DEF	WND	22	17	1261	4		144	Ferdinands Bite	MID	WOL	20	19	1103	11
+																		145	Ants Rebane	FWD	WOL	21	13	1138	6.7		145	Ostins Priedītis	DEF	WND	22	10	1045	4		145	Tilman Fried	FWD	LIB	21	19	1746	11
+																		146	Justus Hauer	DEF	HAG	21	18	1498	6.7		146	Lorenz Grahmann	GK	WOL	22	22	1980	4		146	Vinzent Wolfensohn	MID	WND	22	7	1107	11
+																		147	Leonards Bondars	MID	MIT	21	20	1571	6.7		147	Ģirts Ābele	DEF	WOL	22	19	1703	4		147	Vitus Pretkalniņš	FWD	RFS	22	12	1134	11
+																		148	Rapolas Balčiūnas	MID	PNW	22	22	1730	6.7		148	Naglis Duda	GK	TAU	22	22	1980	4		148	Danielius Jonušas	MID	SAU	11	11	565	10
+																		149	Matas Balaika	DEF	PNW	22	7	1050	6.7		149	Bolesław Jabłoński	DEF	TAU	22	10	940	4		149	Aurelio Benítez	MID	PNW	16	15	1096	10
+																		150	Treviss Līdaks	MID	LIB	22	7	978	6.7		150	Krišjānis Dauge	FWD	RFS	3	0	75	3		150	Ilmar Saar	MID	RIE	21	21	1619	10
+																		151	Paulus Turnau	MID	NEP	22	3	889	6.7		151	Jēkabs Vanags	MID	RIE	4	0	110	3		151	Albinas Lukoševičius	MID	TAU	21	5	800	10
+																		152	Karl Bulmerincq	GK	RFS	22	22	1980	6.7		152	Nojus Zurauskas	MID	TAU	5	1	126	3		152	Philipp Nolde	DEF	WND	8	8	452	9
+																		153	Benediktas Pocius	GK	SAU	22	22	1980	6.7		153	Jochen Grau	MID	HAG	7	0	200	3		153	Hermann Ganz	MID	HAG	10	2	373	9
+																		154	Inmārs Skudra	MID	SAU	22	1	757	6.7		154	Rihards Skuja	MID	RIE	7	3	287	3		154	Žygimantas Pakštaitis	MID	PNW	21	1	802	9
+																		155	Werner Kahlert	GK	HAG	22	22	1980	6.7		155	Wilhelm Pychlau	FWD	RFS	10	3	398	3		155	Mike Ketterer	FWD	RFS	21	19	1726	9
+																		156	Povilas Sabaliauskas	MID	HAG	22	18	1722	6.7		156	Danielius Jonušas	MID	SAU	11	11	565	3		156	Renolds Vasils	FWD	LIB	22	16	1610	9
+																		157	Niklas Detmold	DEF	MIT	22	5	928	6.7		157	Vincents Zeps	DEF	MIT	17	9	776	3		157	Marijonas Mikutavičius	DEF	SAU	10	6	478	8
+																		158	Stasys Navickas	DEF	TAU	22	18	1493	6.7		158	Džonijs Līdaks	MID	LIB	19	1	623	3		158	Wacław Malinowski	FWD	TAU	13	12	898	8
+																		159	Zigmantas Kasparavičius	DEF	TAU	22	18	1688	6.7		159	Bernardas Rudzinskas	DEF	PNW	21	16	1176	3		159	Ansis Dzenis	MID	RIE	13	2	432	8
+																		160	Philipp Nolde	DEF	WND	8	8	452	6.6		160	Zigmārs Kraulis	DEF	LIB	21	13	1366	3		160	Oskars Ziemelis	FWD	RFS	19	15	1034	8
+																		161	Herbert Pietsch	MID	NEP	10	5	529	6.6		161	Marius Korsch	DEF	WND	21	8	941	3		161	Mecys Bankas	FWD	PNW	20	20	1701	8
+																		162	Benno Krauleidis	FWD	NEP	10	1	335	6.6		162	Dennis Seck	DEF	RIE	21	18	1364	3		162	Eduars Zariņš	MID	WOL	20	3	748	8
+																		163	Danielius Jonušas	MID	SAU	11	11	565	6.6		163	Matas Balaika	DEF	PNW	22	7	1050	3		163	Fricis Avotiņš	FWD	RIE	21	19	1586	8
+																		164	Otto Kippenberger	MID	RIE	12	1	370	6.6		164	Horst Szameitat	GK	NEP	22	22	1980	3		164	Benediktas Pocius	GK	SAU	22	22	1980	8
+																		165	Klaus Naujoks	DEF	NEP	13	10	817	6.6		165	Inmārs Skudra	MID	SAU	22	1	757	3		165	Jāzeps Dumpis	DEF	WND	4	1	168	7
+																		166	Arne Schimpf	FWD	TAU	14	2	468	6.6		166	Donāts Seiksts	GK	MIT	22	22	1980	3		166	Jochen Grau	MID	HAG	7	0	200	7
+																		167	Ryszard Zawadzki	MID	MIT	15	4	623	6.6		167	Niklas Detmold	DEF	MIT	22	5	928	3		167	Herbert Pietsch	MID	NEP	10	5	529	7
+																		168	Marko Cullmann	DEF	NEP	15	2	573	6.6		168	Remberts Ūdris	DEF	RIE	22	18	1606	3		168	Pranas Žukauskas	DEF	TAU	10	6	449	7
+																		169	Isaak Kocher	FWD	LIB	18	0	630	6.6		169	Hartwig Von Buxhoeveden	DEF	ECH	22	19	1661	3		169	Kristians Rozītis	MID	WOL	13	3	473	7
+																		170	Pīters Kūkojs	DEF	MIT	18	17	1104	6.6		170	Ernst Tiesenhausen	DEF	ECH	22	18	1550	3		170	Daumantas Lankauskas	FWD	SAU	17	16	883	7
+																		171	Justīns Riekstiņš	FWD	MIT	19	6	1007	6.6		171	Woldemar Wrangell	FWD	ECH	2	1	92	2		171	Gediminas Stankevičius	FWD	TAU	20	17	1347	7
+																		172	Ewert Drachenfels	DEF	WND	21	18	1598	6.6		172	Gintauts Jukums	FWD	RIE	5	0	126	2		172	Gatis Vilks	FWD	LIB	22	22	1550	7
+																		173	Siegfried Fuhrmann	DEF	HAG	21	8	884	6.6		173	Edmund Wiemer	DEF	NEP	6	6	350	2		173	Rokas Mažeika	FWD	SAU	22	21	1835	7
+																		174	Viesturs Kreicbergs	GK	LIB	22	22	1980	6.6		174	Edgars Mežaraups	MID	SAU	12	12	612	2		174	Pashang Dastouri	FWD	HAG	22	3	809	7
+																		175	Vinzent Wolfensohn	MID	WND	22	7	1107	6.6		175	Mieczysław Sadowski	DEF	PNW	15	12	746	2		175	Jonas Valaitis	FWD	TAU	22	13	1116	7
+																		176	Mantas Vilbutas	MID	SAU	22	18	1657	6.6		176	Sverre Brekke	DEF	NEP	17	17	1215	2		176	Rihards Skuja	MID	RIE	7	3	287	6
+																		177	Lorenz Grahmann	GK	WOL	22	22	1980	6.6		177	Hermanis Baltiņš	DEF	WOL	18	5	690	2		177	Ziedonis Puriņš	DEF	LIB	9	1	283	6
+																		178	Tingus Pingus	MID	WOL	22	19	1731	6.6		178	Savely Prokofyev	DEF	MIT	18	14	999	2		178	Wincenty Jasiński	DEF	MIT	10	10	516	6
+																		179	Sven Fichte	MID	WOL	22	20	1786	6.6		179	Helmut Grigoleit	DEF	NEP	19	17	1302	2		179	Paulus Schmidt	FWD	ECH	13	1	433	6
+																		180	Valters Melderis	FWD	WOL	22	12	1168	6.6		180	Nikolai Orlov	DEF	RIE	19	4	675	2		180	Ryszard Zawadzki	MID	MIT	15	4	623	6
+																		181	Endel Pärn	DEF	WOL	22	17	1414	6.6		181	Ewert Drachenfels	DEF	WND	21	18	1598	2		181	Donāts Seiksts	GK	MIT	22	22	1980	6
+																		182	Mats Woerfel	DEF	MIT	22	6	960	6.6		182	Valdis Strazds	DEF	RIE	21	17	1201	2		182	Alfred Siebert	DEF	HAG	6	0	184	5
+																		183	Boļeslavs Strods	MID	MIT	22	21	1841	6.6		183	Stasys Navickas	DEF	TAU	22	18	1493	2		183	Aress Riekstiņš	DEF	RFS	13	0	352	5
+																		184	Pranas Žukauskas	DEF	TAU	10	6	449	6.5		184	Zigmantas Kasparavičius	DEF	TAU	22	18	1688	2		184	Thilo Brockhusen	MID	WOL	13	5	462	5
+																		185	Marijonas Mikutavičius	DEF	SAU	10	6	478	6.5		185	Fabi Boll	MID	HAG	1	0	20	1		185	Arturs Gailis	FWD	LIB	20	20	1125	5
+																		186	Christoph Szillis	MID	NEP	15	10	656	6.5		186	Steponas Daugirdas	MID	TAU	2	0	52	1		186	Aleksas Liaudanskas	FWD	SAU	21	8	1146	5
+																		187	Aurelio Benítez	MID	PNW	16	15	1096	6.5		187	Hirsch Kagan	FWD	MIT	2	2	142	1		187	Donatas Paliulis	FWD	PNW	22	21	1803	5
+																		188	Gerhard Brandt	MID	HAG	17	6	634	6.5		188	Vytenis Seibutis	FWD	PNW	2	1	72	1		188	Gunnar Tveit	FWD	NEP	22	21	1645	5
+																		189	Rafaēls Līcis	DEF	MIT	17	0	509	6.5		189	Kęstutis Butkus	DEF	TAU	3	0	76	1		189	Garfiel Tinzel	FWD	WND	22	21	1710	5
+																		190	Savely Prokofyev	DEF	MIT	18	14	999	6.5		190	Jāzeps Dumpis	DEF	WND	4	1	168	1		190	Erdvilas Strelčiūnas	FWD	SAU	22	21	1429	5
+																		191	Kuno Gudat	MID	NEP	19	19	1157	6.5		191	Vitolds Balodis	MID	LIB	5	2	220	1		191	Lambert Offenberg	MID	WND	3	3	162	4
+																		192	Arturs Gailis	FWD	LIB	20	20	1125	6.5		192	Austris Zvejnieks	DEF	LIB	5	5	284	1		192	Terenty Osipov	MID	MIT	6	2	212	4
+																		193	Salvis Viļums	MID	MIT	20	19	1603	6.5		193	Leons Kārkliņš	MID	LIB	7	1	245	1		193	Ants Rebane	FWD	WOL	21	13	1138	4
+																		194	Motiejus Grigas	MID	PNW	21	16	1199	6.5		194	Friedrich Mentzendorff	DEF	RFS	10	3	321	1		194	Valters Melderis	FWD	WOL	22	12	1168	4
+																		195	Zigmārs Kraulis	DEF	LIB	21	13	1366	6.5		195	Marijonas Mikutavičius	DEF	SAU	10	6	478	1		195	Vitolds Balodis	MID	LIB	5	2	220	3
+																		196	Tilman Fried	FWD	LIB	21	19	1746	6.5		196	Klaus Naujoks	DEF	NEP	13	10	817	1		196	Gintauts Jukums	FWD	RIE	5	0	126	3
+																		197	Marius Korsch	DEF	WND	21	8	941	6.5		197	Teofilis Bagdonas	DEF	PNW	16	10	694	1		197	Leons Kārkliņš	MID	LIB	7	1	245	3
+																		198	Juras Gedvilas	MID	SAU	21	20	1412	6.5		198	Ferdinand Dahmen	DEF	NEP	17	2	593	1		198	Kaspars Vaitkus	DEF	ECH	8	1	205	3
+																		199	Ewald Lassmann	MID	HAG	21	18	1160	6.5		199	Rafaēls Līcis	DEF	MIT	17	0	509	1		199	Vytautas Dirgėla	MID	PNW	12	2	325	3
+																		200	Renolds Vasils	FWD	LIB	22	16	1610	6.5		200	Pīters Kūkojs	DEF	MIT	18	17	1104	1		200	Visvaldis Zariņš	FWD	RIE	14	4	606	3
+																		201	Konrad Heyde	MID	LIB	22	19	1350	6.5		201	Justinas Kunevičius	DEF	SAU	20	19	1621	1		201	Lorenz Grahmann	GK	WOL	22	22	1980	3
+																		202	Ostins Priedītis	DEF	WND	22	10	1045	6.5		202	Vincas Kudirka	DEF	PNW	21	1	734	1		202	Gunnar Schulz	FWD	WOL	22	13	1276	3
+																		203	Ģirts Ābele	DEF	WOL	22	19	1703	6.5		203	Juris Lagzdiņš	DEF	LIB	21	18	1521	1		203	Fabi Boll	MID	HAG	1	0	20	2
+																		204	Andrejs Celms	MID	RIE	22	19	1658	6.5		204	Elmārs Dravnieks	DEF	LIB	21	14	1319	1		204	Wolfgang Krauser Von Stroheim	MID	ECH	2	0	36	2
+																		205	Helmut Grigoleit	DEF	NEP	19	17	1302	6.4		205	Justus Hauer	DEF	HAG	21	18	1498	1		205	Gotthard Medem	MID	WND	4	1	195	2
+																		206	Klemensas Budrys	DEF	SAU	19	5	789	6.4		206	Justus Hermann	DEF	ECH	21	3	731	1		206	Austris Zvejnieks	DEF	LIB	5	5	284	2
+																		207	Ignas Gudelis	MID	TAU	20	17	1349	6.4		207	Laurynas Vaičiulis	GK	PNW	22	22	1980	1		207	Kostas Rimša	FWD	PNW	9	2	341	2
+																		208	Juris Lagzdiņš	DEF	LIB	21	18	1521	6.4		208	Viesturs Kreicbergs	GK	LIB	22	22	1980	1		208	Benno Krauleidis	FWD	NEP	10	1	335	2
+																		209	Hermanis Baltiņš	DEF	WOL	18	5	690	6.3		209	Magnus Heyking	GK	WND	22	22	1980	1		209	Otto Kippenberger	MID	RIE	12	1	370	2
+																		210	Sverre Brekke	DEF	NEP	17	17	1215	6.2		210	Ivis Landmanis	DEF	RFS	22	18	1677	1		210	Leif Sandvik	MID	WND	13	9	627	2
+																		211	Walter Plickat	MID	NEP	20	10	1194	5.9		211	Werner Kahlert	GK	HAG	22	22	1980	1		211	Justīns Riekstiņš	FWD	MIT	19	6	1007	2
+																		212	Lambert Offenberg	MID	WND	3	3	162	7.6		212	Jānis Vītols	GK	RIE	22	22	1980	1		212	Andrīvs Kaupužs	FWD	MIT	19	18	1225	2
+																		213	Vytenis Seibutis	FWD	PNW	2	1	72	7.4		213	Bronius Zutelis	DEF	ECH	22	11	1022	1		213	Horst Szameitat	GK	NEP	22	22	1980	2
+																		214	Fabi Boll	MID	HAG	1	0	20	7.0		214	Klaus Erhardt	DEF	ECH	22	18	1302	1		214	Magnus Heyking	GK	WND	22	22	1980	2
+																		215	Friedrich Mentzendorff	DEF	RFS	10	3	321	6.9											215	Egils Zvejnieks	DEF	LIB	1	1	53	1
+																		216	Krišjānis Dauge	FWD	RFS	3	0	75	6.9											216	Steponas Daugirdas	MID	TAU	2	0	52	1
+																		217	Vytautas Dirgėla	MID	PNW	12	2	325	6.8											217	Hirsch Kagan	FWD	MIT	2	2	142	1
+																		218	Nojus Zurauskas	MID	TAU	5	1	126	6.8											218	Vytenis Seibutis	FWD	PNW	2	1	72	1
+																		219	Jochen Grau	MID	HAG	7	0	200	6.8											219	Kęstutis Butkus	DEF	TAU	3	0	76	1
+																		220	Austris Zvejnieks	DEF	LIB	5	5	284	6.8											220	Joachim Bendig	MID	NEP	3	2	136	1
+																		221	Kęstutis Butkus	DEF	TAU	3	0	76	6.8											221	Jēkabs Vanags	MID	RIE	4	0	110	1
+																		222	Jāzeps Dumpis	DEF	WND	4	1	168	6.8											222	Wilhelm Pychlau	FWD	RFS	10	3	398	1
+																		223	Kaspars Vaitkus	DEF	ECH	8	1	205	6.7											223	Halvor Moen	FWD	LIB	13	8	698	1
+																		224	Alfred Siebert	DEF	HAG	6	0	184	6.7											224	Jasper Rönne	FWD	WND	13	1	386	1
+																		225	Ziedonis Puriņš	DEF	LIB	9	1	283	6.7											225	Arne Schimpf	FWD	TAU	14	2	468	1
+																		226	Terenty Osipov	MID	MIT	6	2	212	6.7											226	Isaak Kocher	FWD	LIB	18	0	630	1
+																		227	Jēkabs Vanags	MID	RIE	4	0	110	6.7											227	Stepan Gusev	FWD	MIT	19	18	1541	1
+																		228	Kipras Dargis	MID	SAU	1	0	21	6.7											228	Žygimantas Bakaitis	FWD	SAU	20	0	556	1
+																		229	Benas Lekšas	FWD	SAU	1	0	21	6.7											229	Naglis Duda	GK	TAU	22	22	1980	1
+																		230	Gintauts Jukums	FWD	RIE	5	0	126	6.7											230	Kerem Janabi	GK	ECH	22	22	1980	1
+																		231	Bodo Wiegandt	MID	WOL	2	0	35	6.7
+																		232	Gotthard Medem	MID	WND	4	1	195	6.6
+																		233	Benedikts Leikums	MID	MIT	2	0	48	6.6
+																		234	Leons Kārkliņš	MID	LIB	7	1	245	6.6
+																		235	Joachim Bendig	MID	NEP	3	2	136	6.6
+																		236	Wolfgang Krauser Von Stroheim	MID	ECH	2	0	36	6.6
+																		237	Woldemar Wrangell	FWD	ECH	2	1	92	6.6
+																		238	Rihards Skuja	MID	RIE	7	3	287	6.5
+																		239	Steponas Daugirdas	MID	TAU	2	0	52	6.4
+																		240	Hirsch Kagan	FWD	MIT	2	2	142	6.4
+																		241	Vitolds Balodis	MID	LIB	5	2	220	6.3
+																		242	Eugenijus Jakštas	DEF	SAU	1	1	50	6.3
+																		243	Egils Zvejnieks	DEF	LIB	1	1	53	6.2

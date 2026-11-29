@@ -2991,6 +2991,8 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       epl: "Elvesterian Premier League",
                       // Antiqa: the league of two conferences, and its three cups (the national one and each conference's).
                       apl: "Antiqan Premier League", anc: "Antiqan National Cup", ncup: "Northern Cup", scup: "Southern Cup",
+                      // Alemannia: the cup all four divisions enter.
+                      afv: "AFV-Pokal",
                       natl: "Nations League", eufa: "EUFA Championship", pfa: "PFA Championship",
                       vafc: "VAFC Championship", conseaf: "CONSEAF Championship",
                       // Played through 1934 and filed as 1935, because a qualifying campaign belongs
