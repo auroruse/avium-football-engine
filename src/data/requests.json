@@ -170,47 +170,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T15:45:28.841Z",
-  "approved": [],
-  "id": "619b0a54",
-  "kind": "deal",
-  "team": "t0162",
-  "teamName": "Surtuja JK",
-  "sides": [
-   "t0162",
-   "t0410"
-  ],
-  "names": {
-   "t0162": "Surtuja JK",
-   "t0410": "FK Yuchayurqu"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p2748",
-    "to": "t0410",
-    "fee": 9000000
-   },
-   {
-    "kind": "player",
-    "id": "p6874",
-    "to": "t0162",
-    "fee": 5300000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0410": [
-    "cornafiable"
-   ]
-  },
-  "locks": [
-   "p:p2748",
-   "p:p6874"
-  ]
- },
- {
   "by": "mrrv533-creator",
   "at": "2026-11-29T15:47:09.734Z",
   "approved": [],
