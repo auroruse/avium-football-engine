@@ -11,7 +11,7 @@
 // for one the tables will give; the rest is there once it is made (`from` the college he came from, `by` who picked him,
 // "auto" or "clock" for the automatic picks, `out` the man who made way for him, if anyone did).
 import { idOf, teamKey } from "./draft.js";
-import { arrangeBench, placeFor, without } from "./squads.js";
+import { arrangeBench, bestSquad, placeFor, without } from "./squads.js";
 import { fitsPlace, posList } from "./positions.js";
 
 export const DRAFT_FILE = "src/data/drafts.json";
@@ -115,7 +115,10 @@ function makePick(rec, S, pool, d, p, man, out, h, auto) {
   const i = placeFor(sq, lab, h.fit, pos.length ? pos : "CM");
   if (i < 0) return [`${t.name.trim()} has no open place`];
   sq = [...sq]; sq[i] = man;
-  S.set(k, tidy(sq, lab, h));
+  // Then the club reorganises for its best eleven and bench with him in it, as after a deal (Moukden and Kirin, 29 November
+  // 2026: "Squads need to reorganize after draft picks").
+  sq = tidy(sq, lab, h);
+  S.set(k, h.pos ? bestSquad(sq, lab, (id) => h.ovr(id), (id) => posList(h.pos(id)), true) : sq);
   pool.delete(man);
   Object.assign(p, { player: man, from: college, out: out ?? null });
   return [];
