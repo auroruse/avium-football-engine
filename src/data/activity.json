@@ -1,5 +1,75 @@
 [
  {
+  "id": "df37468d",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T09:26:37.590Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0146",
+    "name": "VKS",
+    "field": "squad",
+    "from": [
+     "p2723",
+     "p1172",
+     "p2535",
+     "p2529",
+     "p1178",
+     "p1166",
+     "p2531",
+     "p2532",
+     "p2536",
+     "p2537",
+     "p2533",
+     "p2534",
+     "p1476",
+     null,
+     null,
+     null,
+     "p1479",
+     null,
+     null,
+     null,
+     null,
+     "p2538"
+    ],
+    "to": [
+     "p2723",
+     "p1172",
+     "p2535",
+     "p2529",
+     "p1178",
+     "p1166",
+     "p2531",
+     "p2532",
+     "p2536",
+     "p2537",
+     "p2533",
+     "p2534",
+     "p1476",
+     null,
+     null,
+     null,
+     "p1479",
+     "p7285",
+     null,
+     null,
+     null,
+     "p2538"
+    ]
+   }
+  ],
+  "added": {
+   "players": [
+    {
+     "id": "p7285",
+     "name": "Ond MOLNÁR"
+    }
+   ]
+  }
+ },
+ {
   "id": "67385563",
   "by": "SwiftorArrow",
   "at": "2026-11-29T09:18:10.049Z",
