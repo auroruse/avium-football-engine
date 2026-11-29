@@ -1084,40 +1084,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T11:43:01.109Z",
-  "approved": [],
-  "id": "e55669d9",
-  "kind": "deal",
-  "team": "t0153",
-  "teamName": "XIV. District JK",
-  "sides": [
-   "t0153",
-   "t0264"
-  ],
-  "names": {
-   "t0153": "XIV. District JK",
-   "t0264": "IF Österhamn"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3992",
-    "to": "t0153",
-    "fee": 12750000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0264": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p3992"
-  ]
- },
- {
   "by": "SwiftorArrow",
   "at": "2026-11-29T11:43:23.787Z",
   "approved": [],
