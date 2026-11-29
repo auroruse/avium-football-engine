@@ -903,3 +903,4 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 732	1936	2026-11-29T07:32:16.941Z	player	p2869	Tuure SAARELA	ST	64	25	1500000	t0170	Vostamo JK	t0183	Karhuja Nowgorod	zezelandnationstates-hash	2400000
 733	1936	2026-11-29T07:33:11.986Z	player	p1764	Réda MAAMERI	CB	67	30	1200000			t0170	Vostamo JK	zezelandnationstates-hash	
 734	1936	2026-11-29T07:33:47.849Z	manager	m0126	Szilágy ERDŐS		70	49		t0158	Kalaraava JK			zezelandnationstates-hash	
+735	1936	2026-11-29T07:34:16.527Z	manager	m0068	Christoph VON SCHÖNING		76	50				t0158	Kalaraava JK	zezelandnationstates-hash	

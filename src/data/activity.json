@@ -1,5 +1,21 @@
 [
  {
+  "id": "33a77291",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:34:16.527Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0158",
+    "name": "Kalaraava JK",
+    "field": "manager",
+    "from": null,
+    "to": "m0068"
+   }
+  ]
+ },
+ {
   "id": "68bf0d11",
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:33:48.299Z",
