@@ -28,6 +28,11 @@
 // redeploys; `waiting` is every request still open afterwards.
 //
 // Secrets (wrangler secret put): CLIENT_SECRET, PRIVATE_KEY (the App's key, as GitHub gave it), SESSION_SECRET.
+//
+// THE DATABASE (server/store.js; 29 November 2026). With wrangler.toml's D1 binding DB, the records live in D1: every
+// read and save goes there, a save is one transaction, and `sha` in an answer is the database's version ("d1:<n>").
+// Main is its mirror, synced every five minutes (sync below): what main changed from outside is merged in first, then
+// what the database changed is committed, its sheets with it. Without the binding, everything goes to GitHub as before.
 import { applyDraft, draftChanges, dumpRecords, idOf, teamKey } from "../src/data/draft.js";
 import { FINANCE_FILE, LOANS_FILE, balancesOf, booksSet, dumpLedger, parseLedger, pickValue } from "../src/data/finance.js";
 import { valueContext, valueInputs, valueOf } from "../src/data/value.js";
@@ -40,6 +45,8 @@ import { WORLDS, sealDraft } from "../src/data/worlds.js";
 import { ACTIVITY_DIR, ACTIVITY_FILE, ACTIVITY_KEEP, activityEntry, archiveFile, archiveWith, dumpActivity, logWith, markUndone, mergeEntries, publicLog, rollLog, undoPlan } from "../src/data/activity.js";
 import { icNow } from "../src/data/icclock.js";
 import { LIVE_FILES, liveFileDiff } from "../src/data/live.js";
+import { teamOvr } from "../src/data/schema.js";
+import { Store, derived, merge3 } from "./store.js";
 const NATIONAL_FILES = new Set(["AVIUM", "ARTERRA"]);
 import { sposFor } from "../src/engine/formations.ts";
 
@@ -123,7 +130,12 @@ async function fileAt(env, head, p) {
   if (!sha) throw Object.assign(new Error("GitHub 404: Not Found"), { status: 404 });
   return liveBlob(env, sha);
 }
+let store = null;
+const storeOf = (env) => (env?.DB ? (store?.db === env.DB ? store : (store = new Store(env.DB))) : null);
+const notFound = () => Object.assign(new Error("GitHub 404: Not Found"), { status: 404 });
 async function readJson(env, head, p, dflt) {
+  const S = storeOf(env);
+  if (S) { const v = (await S.current()).json(p); if (v !== undefined) return v; if (dflt !== undefined) return dflt; throw notFound(); }
   try { return JSON.parse(await fileAt(env, head, p)); }
   catch (e) { if (e.status === 404 && dflt !== undefined) return dflt; throw e; }
 }
@@ -131,10 +143,12 @@ async function readJson(env, head, p, dflt) {
 // fifteen seconds old, and known at once after this worker's own commits.
 const readOne = async (env, p, dflt) => readJson(env, await liveHead(env), p, dflt);
 async function readText(env, head, p, dflt) {
+  const S = storeOf(env);
+  if (S) return (await S.current()).text(p) ?? dflt;
   try { return await fileAt(env, head, p); }
   catch (e) { if (e.status === 404) return dflt; throw e; }
 }
-const namesIn = async (env, head, dir) => [...(await liveDir(env, head, dir)).keys()];
+const namesIn = async (env, head, dir) => (storeOf(env) ? (await storeOf(env).current()).list(dir) : [...(await liveDir(env, head, dir)).keys()]);
 // THE TRADES LOG (src/data/trades.js): the moves a change makes, each man as he stood before it, added to the log in the
 // same commit; null when it moves nobody. The season is the latest World Cup on file.
 // Each universe's moves go in its own log, beside its own archive, dated by its own clock (src/data/worlds.js). Returns
@@ -158,8 +172,9 @@ async function tradeLog(env, head, rec, next, by, money = []) {
   return out;
 }
 async function readMain(env) {
-  const head = await mainHead(env);
-  const tree = treeOf.get(head) || remember(treeOf, head, (await gh(env, `/repos/${env.REPO}/git/commits/${head}`)).tree.sha, 64);
+  const S = storeOf(env);
+  const head = S ? "d1:" + (await S.current()).ver : await mainHead(env);
+  const tree = S ? null : treeOf.get(head) || remember(treeOf, head, (await gh(env, `/repos/${env.REPO}/git/commits/${head}`)).tree.sha, 64);
   const [players, managers, teams, sheets, editors, requests, leagues, drafts, activity, loans] = await Promise.all(["players", "managers", "teams", "sheets", "editors"]
     .map(f => readJson(env, head, `src/data/${f}.json`)).concat(readJson(env, head, "src/data/requests.json", []), readJson(env, head, "src/data/leagues.json", []),
       readJson(env, head, DRAFT_FILE, []), readJson(env, head, ACTIVITY_FILE, []), readJson(env, head, LOANS_FILE, [])));
@@ -261,6 +276,7 @@ let liveHeadAt = null;
 const LIVE_EVERY = 15e3, liveDirs = new Map(), liveBlobs = new Map(), liveDiffs = new Map(), treeOf = new Map();
 const remember = (m, k, v, cap) => { m.set(k, v); if (m.size > cap) m.delete(m.keys().next().value); return v; };
 async function liveHead(env) {
+  if (storeOf(env)) return "d1:" + (await storeOf(env).current()).ver;
   if (liveHeadAt && Date.now() - liveHeadAt.at < LIVE_EVERY) return liveHeadAt.sha;
   const sha = await mainHead(env);
   liveHeadAt = { sha, at: Date.now() };
@@ -348,6 +364,114 @@ async function draftClock(env) {
     return r.errors ? { result: null } : r; });
 }
 
+// ── the mirror (server/store.js) ──────────────────────────────────────────────────────────────────
+// What the database holds of main: the records and lists the worker reads and writes, the books and the trades logs, and
+// the inputs only main changes (the editors, the form, the changelog, the archive's World Cups). The sheets are written
+// from the records each time.
+const TRACKED = /^src\/data\/(players|managers|teams|leagues|sheets|editors|requests|drafts|loans|form|activity)\.json$|^src\/data\/activity\/[\w-]+\.json$|^public\/(avium|arterra)\/pstats\/(changelog|finance|trades)\.tsv$/;
+const MAIN_ONLY = (p) => p.startsWith("list:") || /^src\/data\/(editors|form)\.json$|\/changelog\.tsv$/.test(p);
+const SYNC_DIRS = ["src/data", "src/data/activity", "src/presets", "public/avium/pstats", "public/arterra/pstats"], LISTS = ["public/avium/pstats/wc", "public/arterra/pstats/wc"];
+// Main at a commit, as { path: blob sha } for what the database tracks and the sheets, and each listing's names.
+async function mainAt(env, head) {
+  const at = new Map(), lists = new Map();
+  for (const d of SYNC_DIRS) for (const [name, sha] of await liveDir(env, head, d)) { const p = d + "/" + name; if (TRACKED.test(p) || derived(p)) at.set(p, sha); }
+  for (const d of LISTS) { const names = [...(await liveDir(env, head, d)).keys()].sort(); if (!names.length) continue;
+    const body = JSON.stringify(names); lists.set("list:" + d, body); at.set("list:" + d, "names:" + await blobSha(body)); }
+  return { at, lists };
+}
+// Every side rated from its eleven again, over records a merge left.
+function rerated(players, teams) {
+  const ovr = new Map(players.map(p => [p.id, p.ovr])); let n = 0;
+  const out = teams.map(t => { const o = teamOvr(t, (id) => ovr.get(id)); if (o === t.ovr) return t; n++; return { ...t, ovr: o }; });
+  return n ? out : null;
+}
+// THE FIRST RUN: the database filled from main.
+async function bootstrap(env, S, head) {
+  const { at, lists } = await mainAt(env, head), files = {};
+  for (const [p, sha] of at) if (!derived(p)) files[p] = p.startsWith("list:") ? lists.get(p) : await liveBlob(env, sha);
+  const v = await S.commit(0, files, null);
+  await S.marked({ shas: Object.fromEntries(at), seen: head, commits: [{ sha: head, ver: v }] });
+}
+// MAIN CHANGED FROM OUTSIDE: each file it changed since the last sync merged into the database (server/store.js merge3).
+// A bundle built from any of those commits is the database as it was at the last sync with main's changes on top, so
+// each is known as that version, and the live patch since it carries the merge and everything after.
+async function importFrom(env, S, head, seen) {
+  const { at, lists } = await mainAt(env, head), had = await S.synced(), shas = {};
+  const since = (await S.verOf(seen)) ?? 0;
+  for (let i = 0; i < 3; i++) {
+    const s = await S.current(), files = {};
+    for (const [p, sha] of at) {
+      if (had.get(p) === sha) continue;
+      shas[p] = sha;
+      if (derived(p)) continue;
+      const theirs = p.startsWith("list:") ? lists.get(p) : await liveBlob(env, sha);
+      const base = had.has(p) && !p.startsWith("list:") ? await liveBlob(env, had.get(p)).catch(() => null) : null, ours = s.text(p);
+      const merged = MAIN_ONLY(p) ? theirs : merge3(p, base, theirs, ours);
+      if (merged != null && merged !== ours) files[p] = merged;
+    }
+    const P = "src/data/players.json", T = "src/data/teams.json";
+    if (files[P] || files[T]) { const r = rerated(JSON.parse(files[P] ?? s.text(P)), JSON.parse(files[T] ?? s.text(T))); if (r) files[T] = dumpRecords(r); }
+    try { if (Object.keys(files).length) await S.commit(s.ver, files, null); break; }
+    catch (e) { if (e.status !== 422 || i === 2) throw e; }
+  }
+  let between = [];
+  try { between = ((await gh(env, `/repos/${env.REPO}/compare/${seen}...${head}`)).commits || []).map(c => c.sha); } catch {}
+  await S.marked({ shas, seen: head, commits: [...new Set([...between, head])].map(sha => ({ sha, ver: since })) });
+}
+// THE DATABASE TO MAIN: every file that reads otherwise than main has it, and the sheets, in one commit that says what
+// each save since the last said.
+async function exportTo(env, S, head) {
+  const s = await S.current();
+  if ((await S.verOf(head)) === s.ver) return null;
+  const had = await S.synced(), files = {}, shas = {};
+  const put = async (p, t) => { const sha = await blobSha(t); if (had.get(p) !== sha) { files[p] = t; shas[p] = sha; } };
+  for (const p of s.files()) if (!MAIN_ONLY(p)) await put(p, s.text(p));
+  const rec = Object.fromEntries(["players", "managers", "teams", "sheets", "leagues"].map(k => [k, s.json(`src/data/${k}.json`) || []]));
+  for (const [f, t] of Object.entries(sheetsFromRecords(rec))) await put(`src/presets/${f}.tsv`, t);
+  if (!Object.keys(files).length) { await S.marked({ commits: [{ sha: head, ver: s.ver }], done: s.ver }); return null; }
+  const said = (await S.pending(s.ver)).map(x => x.message), who = [...new Set(said.map(m => (m.match(/^Registry: ([^,\s]+)/) || [])[1]).filter(Boolean))];
+  const message = said.length === 1 ? said[0] : said.length ? `Registry: ${said.length} saves (${who.join(", ")})\n\n${said.join("\n")}` : "Registry: the database and main merged";
+  const tree = treeOf.get(head) || remember(treeOf, head, (await gh(env, `/repos/${env.REPO}/git/commits/${head}`)).tree.sha, 64);
+  const sha = await commit(env, head, tree, files, message);
+  await S.marked({ shas, seen: sha, commits: [{ sha, ver: s.ver }], done: s.ver });
+  return sha;
+}
+// ONE SYNC, one at a time across every worker: the database filled on its first run, main's outside changes merged in,
+// then the database committed to main. A main that moves meanwhile is left for the next.
+async function sync(env) {
+  const S = storeOf(env);
+  if (!S || !(await S.lease())) return null;
+  try {
+    const head = await mainHead(env), seen = await S.meta("seen");
+    if ((await S.ver()) === 0) { await bootstrap(env, S, head); return null; }
+    if (head !== seen) await importFrom(env, S, head, seen);
+    return await exportTo(env, S, head).catch(e => { if (e.status === 422) return null; throw e; });
+  } finally { await S.unlease(); }
+}
+// Nothing is served from an empty database: the first request fills it.
+let filled = false;
+async function ready(env, ctx) {
+  if (filled) return;
+  const S = storeOf(env);
+  if ((await S.ver()) > 0) { filled = true; return; }
+  await sync(env);
+  if ((await S.ver()) === 0) throw Object.assign(new Error("the registry is starting: try again in a minute"), { status: 503 });
+  filled = true;
+}
+// THE LIVE PATCH from the database: since the version the bundle's commit holds; a commit it does not know (built before
+// the database, or since main's last sync) gets every file whole, and a sync is started so the next answer knows it.
+const LIVE_KEYED = { players: true, managers: true, teams: true, leagues: true };
+let liveWhole = null;
+async function liveFromStore(env, S, built, ctx) {
+  const s = await S.current(), since = built.startsWith("d1:") ? +built.slice(3) : await S.verOf(built);
+  if (since == null) {
+    ctx?.waitUntil?.(sync(env).catch(() => null));
+    if (liveWhole?.ver !== s.ver) liveWhole = { ver: s.ver, files: S.liveSince(s, LIVE_FILES, LIVE_KEYED, null) };
+    return { v: 1, built, head: "d1:" + s.ver, files: liveWhole.files };
+  }
+  return { v: 1, built, head: "d1:" + s.ver, files: since >= s.ver ? {} : S.liveSince(s, LIVE_FILES, LIVE_KEYED, since) };
+}
+
 // ── the web ───────────────────────────────────────────────────────────────────────────────────────
 const origins = (env) => String(env.APP_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
 function cors(req, env, res) {
@@ -378,12 +502,13 @@ async function withMain(env, work) {
   for (let i = 0; i < 3; i++) {
     const m = await readMain(env), out = await work(m);
     if (!out.files) return out.result;
-    try { const sha = await commit(env, m.head, m.tree, out.files, out.message); return { ...out.result, sha }; }
+    try { const S = storeOf(env), sha = S ? "d1:" + await S.commit(+m.head.slice(3), out.files, out.message) : await commit(env, m.head, m.tree, out.files, out.message);
+      return { ...out.result, sha }; }
     catch (e) { if (e.status !== 422 || i === 2) throw e; }
   }
 }
 
-async function handle(req, env) {
+async function handle(req, env, ctx) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, "") || "/";
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
 
@@ -414,8 +539,9 @@ async function handle(req, env) {
   }
   if (path === "/live" && req.method === "GET") {
     const built = String(url.searchParams.get("built") || "");
-    if (!/^[0-9a-f]{40}$/.test(built)) return json({ error: "built must be a commit" }, 400);
-    const res = json(await liveFor(env, built, await liveHead(env)));
+    if (!/^[0-9a-f]{40}$/.test(built) && !/^d1:\d+$/.test(built)) return json({ error: "built must be a commit" }, 400);
+    const S = storeOf(env);
+    const res = json(S ? await liveFromStore(env, S, built, ctx) : await liveFor(env, built, await liveHead(env)));
     res.headers.set("Cache-Control", "no-store");
     return res;
   }
@@ -550,9 +676,12 @@ async function handle(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
-    try { return cors(req, env, await handle(req, env)); }
+  async fetch(req, env, ctx) {
+    try { if (storeOf(env)) await ready(env, ctx); return cors(req, env, await handle(req, env, ctx)); }
     catch (e) { return cors(req, env, json({ error: String(e?.message || e) }, e?.status && e.status < 600 ? e.status : 500)); }
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(draftClock(env).catch((e) => console.error("draft clock:", e?.message || e))); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(draftClock(env).catch((e) => console.error("draft clock:", e?.message || e)));
+    if (storeOf(env)) ctx.waitUntil(sync(env).catch((e) => console.error("sync:", e?.message || e)));
+  },
 };

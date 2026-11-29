@@ -14165,7 +14165,8 @@ export default function App() {
             {problems.length > 0 ? problems.map((p, i) => <div key={i}>{p}</div>)
               : saveState?.busy ? <>Saving&hellip;</>
               : saveState?.ok ? (saveState.sha
-                ? <>Saved <a href={`https://github.com/auroruse/avium-football-engine/commit/${saveState.sha}`} target="_blank" rel="noreferrer" style={mono}>{saveState.sha.slice(0, 7)}</a>
+                ? <>Saved {/^d1:/.test(saveState.sha) ? <span style={mono}>{saveState.sha.slice(3)}</span>
+                    : <a href={`https://github.com/auroruse/avium-football-engine/commit/${saveState.sha}`} target="_blank" rel="noreferrer" style={mono}>{saveState.sha.slice(0, 7)}</a>}
                     {saveState.applied > 0 && <>. Live for everyone within a minute</>}
                     {saveState.asked > 0 && <>. {saveState.asked} {saveState.asked === 1 ? "request" : "requests"} sent</>}.</>
                 : <>Nothing to save: the registry already has it.</>)
