@@ -978,3 +978,6 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 789	1936	2026-11-29T12:10:11.159Z	player	p3238	Karl HAUSCHKA	RB	79	28	23400000	t0206	Imperial Sports Society	t0125	Toteham Lilywhite	auroruse	25000000
 790	1936	2026-11-29T12:13:43.428Z	player	p1070	Alton BEGAY	LWB/CB	85	34	15000000	t0192	Olimpia Trinacria	t0125	Toteham Lilywhite	auroruse	17500000
 791	1936	2026-11-29T12:15:07.868Z	player	p2360	Ayato HACHIKAWA	CM	80	26	24500000	t0131	Gallican FC	t0125	Toteham Lilywhite	auroruse	26000000
+792	1936	2026-11-29T12:15:14.648Z	player	p2249	Risto ĀTLAKÖNEINEN	CM	43	25	20000	t0186	Frederikka Islands Wildflowers	t0187	Shompolahti PS	zezelandnationstates-hash	100000
+792	1936	2026-11-29T12:15:14.648Z	player	p2262	Poota PALMUSAAREN	AM	37	20	10000	t0186	Frederikka Islands Wildflowers	t0187	Shompolahti PS	zezelandnationstates-hash	
+792	1936	2026-11-29T12:15:14.648Z	player	p2253	Daiwo ÂHÄNŌNYTE	ST	41	20	20000	t0187	Shompolahti PS	t0186	Frederikka Islands Wildflowers	zezelandnationstates-hash	100000

@@ -2921,3 +2921,7 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-29T12:13:43.028Z	t0192	Olimpia Trinacria	fee	17500000	p1070	auroruse
 1936	2026-11-29T12:15:07.493Z	t0125	Toteham Lilywhite	fee	-26000000	p2360	auroruse
 1936	2026-11-29T12:15:07.493Z	t0131	Gallican FC	fee	26000000	p2360	auroruse
+1936	2026-11-29T12:15:14.374Z	t0187	Shompolahti PS	fee	-100000	p2249	zezelandnationstates-hash
+1936	2026-11-29T12:15:14.374Z	t0186	Frederikka Islands Wildflowers	fee	100000	p2249	zezelandnationstates-hash
+1936	2026-11-29T12:15:14.374Z	t0186	Frederikka Islands Wildflowers	fee	-100000	p2253	zezelandnationstates-hash
+1936	2026-11-29T12:15:14.374Z	t0187	Shompolahti PS	fee	100000	p2253	zezelandnationstates-hash
