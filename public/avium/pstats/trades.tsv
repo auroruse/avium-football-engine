@@ -904,3 +904,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 733	1936	2026-11-29T07:33:11.986Z	player	p1764	Réda MAAMERI	CB	67	30	1200000			t0170	Vostamo JK	zezelandnationstates-hash	
 734	1936	2026-11-29T07:33:47.849Z	manager	m0126	Szilágy ERDŐS		70	49		t0158	Kalaraava JK			zezelandnationstates-hash	
 735	1936	2026-11-29T07:34:16.527Z	manager	m0068	Christoph VON SCHÖNING		76	50				t0158	Kalaraava JK	zezelandnationstates-hash	
+736	1936	2026-11-29T07:48:32.548Z	player	p1496	Vân Đồng PHẠM	CB	69	35	400000			t0173	KHY Palloseura	zezelandnationstates-hash	
+736	1936	2026-11-29T07:48:32.548Z	player	p1488	Tử Khoa HOÀNG	RB	69	34	500000			t0173	KHY Palloseura	zezelandnationstates-hash	
+736	1936	2026-11-29T07:48:32.548Z	player	p1459	Anta GINTING	CM	70	35	540000			t0173	KHY Palloseura	zezelandnationstates-hash	
+736	1936	2026-11-29T07:48:32.548Z	player	p1726	Rhulani KHOUZA	ST	70	31	2000000			t0173	KHY Palloseura	zezelandnationstates-hash	
