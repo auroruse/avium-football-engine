@@ -1243,5 +1243,39 @@
   "locks": [
    "p:p1044"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T11:34:38.556Z",
+  "approved": [],
+  "id": "4a813e8e",
+  "kind": "deal",
+  "team": "t0268",
+  "teamName": "Kirfjord FK",
+  "sides": [
+   "t0268",
+   "t0006"
+  ],
+  "names": {
+   "t0268": "Kirfjord FK",
+   "t0006": "Veynacher SC"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0085",
+    "to": "t0268",
+    "fee": 1100000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0006": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0085"
+  ]
  }
 ]
