@@ -56,40 +56,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T08:27:21.136Z",
-  "approved": [],
-  "id": "633d82ee",
-  "kind": "deal",
-  "team": "t0167",
-  "teamName": "Romsa JK",
-  "sides": [
-   "t0167",
-   "t0285"
-  ],
-  "names": {
-   "t0167": "Romsa JK",
-   "t0285": "Pas Nourabad"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p4311",
-    "to": "t0167",
-    "fee": 1700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0285": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p4311"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T09:12:41.297Z",
   "approved": [],
   "id": "63817ed7",
