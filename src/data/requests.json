@@ -32,37 +32,5 @@
   "locks": [
    "p:p3862"
   ]
- },
- {
-  "by": "mrrv533-creator",
-  "at": "2026-11-28T23:19:01.308Z",
-  "approved": [],
-  "id": "e97db914",
-  "kind": "deal",
-  "team": "t0012",
-  "teamName": "VfB Veynach",
-  "sides": [
-   "t0012",
-   "t0135"
-  ],
-  "names": {
-   "t0012": "VfB Veynach",
-   "t0135": "Bixby Wanderers"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p2406",
-    "to": "t0012",
-    "fee": 22500000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0135": []
-  },
-  "locks": [
-   "p:p2406"
-  ]
  }
 ]
