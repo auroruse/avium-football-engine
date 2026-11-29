@@ -114,40 +114,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T07:27:47.740Z",
-  "approved": [],
-  "id": "a0410e5b",
-  "kind": "deal",
-  "team": "t0183",
-  "teamName": "Karhuja Nowgorod",
-  "sides": [
-   "t0183",
-   "t0309"
-  ],
-  "names": {
-   "t0183": "Karhuja Nowgorod",
-   "t0309": "FK Riege"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p4691",
-    "to": "t0183",
-    "fee": 2540000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0309": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p4691"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:35:18.594Z",
   "approved": [],
   "id": "eb2f0288",
