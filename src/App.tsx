@@ -10394,6 +10394,7 @@ export default function App() {
   const setRequests = (rs) => setRequestsAll(rs.filter(reqHere));
   const [inboxOpen, setInboxOpen] = useState(false);
   const [inbOthers, setInbOthers] = useState(false); // the overseer's requests between other players, folded
+  const [noteOpen, setNoteOpen] = useState(null);       // the notification opened to its request
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesSeen, setNotesSeen] = useState(() => { try { return localStorage.getItem("aviumNotesSeen") || ""; } catch (e) { return ""; } });
   const [reqBusy, setReqBusy] = useState(null);                 // the request whose answer is on its way
@@ -16072,6 +16073,7 @@ export default function App() {
   const [drBusy, setDrBusy] = useState(false);
   const [drMsg, setDrMsg] = useState("");
   const [drArm, setDrArm] = useState(false);             // Start Draft's second step
+  const [drRound, setDrRound] = useState(1);             // the board's round shown, the first unless picked
   const [drQ, setDrQ] = useState(""), [drPos, setDrPos] = useState("ALL"), [drTaken, setDrTaken] = useState(false);
   const [drNow, setDrNow] = useState(() => Date.now());
   const drOpen = tab === "editor" && edSec === "draft" && draftSees;
@@ -16178,7 +16180,10 @@ export default function App() {
           aria-label={`Pick ${p.n}, ${club?.name || "no club yet"}: give it to another club`} onClick={() => setDrGive(g => (g === p.n ? null : p.n))}>{body}</button>
       : <div key={p.n} className={cls} style={st}>{body}</div>;
   };
-  const uxDraftBoard = (d, live) => <div className="ux-dr-board">{d.picks.map(p => uxDraftCell(d, p, live))}</div>;
+  // A draft's rounds: two from 1936 (src/data/collegedraft.js), each the same number of picks.
+  const drRoundsOf = (d) => (d.year >= 1936 ? 2 : 1);
+  const uxDraftBoard = (d, live, round = null) => { const per = Math.ceil(d.picks.length / drRoundsOf(d));
+    return <div className="ux-dr-board">{(round ? d.picks.slice((round - 1) * per, round * per) : d.picks).map(p => uxDraftCell(d, p, live))}</div>; };
   const DR_STATS = [["gp", "GP", "Games Played"], ["st", "ST", "Starts"], ["min", "MIN", "Minutes"], ["G", "G", "Goals"], ["A", "A", "Assists"],
                     ["RTG", "Avg", "Average Rating"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]];
   const renderEdDraft = () => {
@@ -16211,6 +16216,8 @@ export default function App() {
             <span className="ux-chip ux-dr-state">{state}</span>
             {d.status === "waiting" && <span className="ux-dr-note">{d.picks.length} Picks, Two Hours Each; The Order As The Tables Stand</span>}
             <span className="ux-ph-gap" />
+            {drRoundsOf(d) > 1 && <div className="ux-seg" role="group" aria-label="Round">{Array.from({ length: drRoundsOf(d) }, (_, i) => i + 1).map(n => (
+              <button key={n} type="button" className={"ux-btnreset" + (drRound === n ? " ux-on" : "")} aria-pressed={drRound === n} onClick={() => setDrRound(n)}>Round {n}</button>))}</div>}
             {live && dueClub && (
               <span className="ux-dr-clock">On The Clock<TeamCrest team={dueClub} size={16} /><b><SlideName text={dueClub.name} /></b>
                 <b className={"ux-dr-left" + (left != null && left <= 0 ? " ux-late" : "")} style={mono}>{d.status === "paused" ? "Paused" : drLeft(left) || ""}</b></span>)}
@@ -16232,7 +16239,7 @@ export default function App() {
               <button type="button" className="ux-btnreset ux-btn" onClick={() => setDrGive(null)}>Cancel</button>
             </div>)}
           {drMsg && <div className="ux-dr-msg ux-bad" role="alert">{drMsg}</div>}
-          {uxDraftBoard(d, true)}
+          {uxDraftBoard(d, true, drRoundsOf(d) > 1 ? Math.min(drRound, drRoundsOf(d)) : null)}
         </section>
         <section className="ux-panel ux-grow" aria-label="Draftable Players">
           <div className="ux-ph"><h2 className="ux-pt">{d.status === "done" ? "Drafted" : "Draftable"}</h2>
@@ -17559,14 +17566,36 @@ export default function App() {
       <span className="ux-act-when" style={mono}>{ago(e.at)}</span>
       {!compact && !e.undone && (overseer || mine) && uxArmBtn("undo:" + e.id, actBusy === e.id ? "Undoing" : <>{uxIcon("undo", "ux-xs")}Undo</>, "Confirm Undo", () => undoEntry(e))}
     </div>); };
-  const noteRow = (n) => { const sides = n.ok ? edActLine(n.e).sides : [];
-    const what = n.ok ? sides.slice(0, 3).join(", ") + (sides.length > 3 ? ` And ${sides.length - 3} More` : "") : (n.r.teamName || "Offer") + (n.r.declined.note ? `: ${n.r.declined.note}` : "");
+  // WHAT A NOTIFICATION IS ABOUT (Moukden and Kirin, 29 November 2026: "doesn't even show you what was declined"): a
+  // request's men and picks, each to the club it was going to and at its price, or what else it asked; an accepted save's
+  // men, each to the side he joined. A click opens the request whole.
+  const mgrNm = (id) => (recBase.managers || []).find(m => m.id === id)?.name;
+  const reqWhat = (r) => {
+    const code = (k) => (k ? teamOfKey(k)?.code || (r.names?.[k] || "").trim() : "Free Agency");
+    if (r.moves?.length) return r.moves.map(m => `${m.kind === "pick" ? `Pick ${m.n}` : fullDisplayName((m.kind === "manager" ? mgrNm(m.id) : recById.get(m.id)?.name) || m.name || m.id)} To ${code(m.to)}${m.fee ? ` For ${finM(m.fee)}` : ""}${m.loan ? " On Loan" : ""}`).join(", ");
+    if (r.ins || r.outs) return [...(r.outs || []).map(m => `${fullDisplayName(recById.get(m.id || m)?.name || "")} Out`), ...(r.ins || []).map(m => `${fullDisplayName((m.kind === "manager" ? mgrNm(m.id) : recById.get(m.id || m)?.name) || "")} In`)].join(", ");
+    if (r.kind === "pos") return `${fullDisplayName(r.teamName || "")}: ${posText(r.patch?.pos)}`;
+    if (r.kind === "new") return `New ${r.what === "batch" ? "Players" : edKindName(r.what)}: ${fullDisplayName(r.rec?.name || r.teamName || "")}`;
+    if (r.kind === "details") return `${r.teamName}: ${Object.keys(r.patch || {}).map(f => FIELD_LBL?.[f] || uxTitle(f)).join(", ")}`;
+    return r.teamName || "Request";
+  };
+  const actWhat = (e) => { const out = [];
+    for (const c of e.changes || []) if (c.kind === "teams" && c.field === "squad") { const was = new Set((c.from || []).filter(Boolean));
+      for (const id of (c.to || []).filter(x => x && !was.has(x))) out.push(`${fullDisplayName(recById.get(id)?.name || id)} To ${teamOfKey(c.id)?.code || c.name}`); }
+    for (const x of e.money?.picks || []) out.push(`Pick ${x.n} To ${teamOfKey(x.to)?.code || x.to}`);
+    if (!out.length) { const sides = edActLine(e).sides; return sides.slice(0, 3).join(", ") + (sides.length > 3 ? ` And ${sides.length - 3} More` : ""); }
+    return out.join(", "); };
+  const noteRow = (n) => { const open = noteOpen === n.id, what = n.ok ? actWhat(n.e) : reqWhat(n.r), note = !n.ok && n.r.declined.note;
     return (
-    <div key={n.id} className={"ux-act-r" + (String(n.at) > notesSeen ? " ux-note-new" : "")}>
-      <img className="ux-act-av" src={uxGh(n.by)} alt="" />
-      <span className="ux-act-t"><span><b className={n.ok ? "ux-note-ok" : "ux-bad"}>{n.ok ? "Accepted" : "Declined"}</b> By {n.by}</span>
-        {what && <span className="ux-dim"><SlideName text={what} /></span>}</span>
-      <span className="ux-act-when" style={mono}>{ago(n.at)}</span>
+    <div key={n.id} className="ux-note">
+      <button type="button" className={"ux-btnreset ux-act-r" + (String(n.at) > notesSeen ? " ux-note-new" : "")} aria-expanded={open} onClick={() => setNoteOpen(open ? null : n.id)}>
+        <img className="ux-act-av" src={uxGh(n.by)} alt="" />
+        <span className="ux-act-t"><span><b className={n.ok ? "ux-note-ok" : "ux-bad"}>{n.ok ? "Accepted" : "Declined"}</b> By {n.by}{!n.ok && n.r.teamName ? <span className="ux-dim"> · {n.r.teamName}</span> : null}</span>
+          {what && <span className="ux-note-what">{what}</span>}
+          {note && <span className="ux-dim">&ldquo;{note}&rdquo;</span>}</span>
+        <span className="ux-act-when" style={mono}>{ago(n.at)}</span>
+      </button>
+      {open && !n.ok && <div className="ux-note-open">{uxReqBlock(n.r, true)}</div>}
     </div>); };
   const renderEdHome = () => {
     const sides = edHomeSides, nat = natTeamByCode.get((scope.nations || [])[0]) || null;

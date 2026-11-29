@@ -3425,3 +3425,11 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-pname > input.ux-need { border-color: var(--ux-accent-ink); }
 .ux-pname-why { flex-basis: 100%; font-size: 11px; color: var(--ux-accent-ink); }
 .ux-ed-in.ux-need, .ux-many-in.ux-need { border-color: var(--ux-accent-ink); }
+
+/* A notification (App.tsx noteRow): what it was about under who answered, opening to the request whole. */
+.ux-note > .ux-act-r { width: 100%; text-align: left; cursor: pointer; align-items: start; padding-top: 6px; padding-bottom: 6px; }
+.ux-note > .ux-act-r:hover { background: var(--ux-hover, rgba(255,255,255,0.03)); }
+.ux-note .ux-act-t > span { white-space: normal; }
+.ux-note-what { color: var(--ux-text); line-height: 1.35; }
+.ux-note-open { padding: 0 4px 8px 28px; }
+.ux-note + .ux-note { border-top: 1px solid var(--ux-line); }
