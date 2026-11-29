@@ -324,52 +324,6 @@
  },
  {
   "by": "SwiftorArrow",
-  "at": "2026-11-29T09:57:11.335Z",
-  "approved": [],
-  "id": "2388f46b",
-  "kind": "deal",
-  "team": "t0258",
-  "teamName": "Vätterna FF",
-  "sides": [
-   "t0258",
-   "t0057"
-  ],
-  "names": {
-   "t0258": "Vätterna FF",
-   "t0057": "Club Gimnastico"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0947",
-    "to": "t0258",
-    "fee": 17000000
-   },
-   {
-    "kind": "player",
-    "id": "p1116",
-    "to": "t0057",
-    "fee": 33900000
-   },
-   {
-    "kind": "player",
-    "id": "p0951",
-    "to": "t0258",
-    "fee": 15400000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0057": []
-  },
-  "locks": [
-   "p:p0947",
-   "p:p1116",
-   "p:p0951"
-  ]
- },
- {
-  "by": "SwiftorArrow",
   "at": "2026-11-29T10:25:20.174Z",
   "approved": [],
   "id": "1553a670",
