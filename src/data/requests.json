@@ -142,38 +142,6 @@
  },
  {
   "by": "mrrv533-creator",
-  "at": "2026-11-29T15:57:14.931Z",
-  "approved": [],
-  "id": "980e3d7f",
-  "kind": "deal",
-  "team": "t0018",
-  "teamName": "1. SC Nürbrecht 1888",
-  "sides": [
-   "t0018",
-   "t0125"
-  ],
-  "names": {
-   "t0018": "1. SC Nürbrecht 1888",
-   "t0125": "Toteham Lilywhite"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p5198",
-    "to": "t0018",
-    "fee": 14000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0125": []
-  },
-  "locks": [
-   "p:p5198"
-  ]
- },
- {
-  "by": "mrrv533-creator",
   "at": "2026-11-29T15:58:10.835Z",
   "approved": [],
   "id": "0e6af33a",
