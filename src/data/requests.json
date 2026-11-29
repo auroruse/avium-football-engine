@@ -352,7 +352,12 @@
   },
   "locks": [
    "p:p2371"
-  ]
+  ],
+  "declined": {
+   "by": "auroruse",
+   "at": "2026-11-29T11:55:02.321Z",
+   "note": ""
+  }
  },
  {
   "by": "SwiftorArrow",
