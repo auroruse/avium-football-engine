@@ -941,8 +941,8 @@ function splitAvailSquad(squad, teamName, unavail, staminaData, rotationCtx) {
   const starters = squad.filter(p => !p.bench);
   const bench = squad.filter(p => p.bench);
   const keyOf = (name) => playerKey(teamName, name);
-  const unavailStarters = starters.filter(p => unavail.has(keyOf(p.name)));
-  const availBench = bench.filter(p => !unavail.has(keyOf(p.name)));
+  const unavailStarters = starters.filter(p => p.held || unavail.has(keyOf(p.name)));
+  const availBench = bench.filter(p => !p.held && !unavail.has(keyOf(p.name)));
   const used = new Set();
   const repMap = new Map();
   for (const out of unavailStarters) {
@@ -963,7 +963,7 @@ function splitAvailSquad(squad, teamName, unavail, staminaData, rotationCtx) {
   let startResult = [];
   for (const p of starters) {
     // He takes the place he covers, its slot and line, and plays it on his own positions (src/engine/attributes.ts).
-    if (unavail.has(keyOf(p.name))) { const rep = repMap.get(p.name); if (rep) startResult.push(rep.own?.length ? { ...rep, spos: p.spos, pos: p.pos, atkW: p.atkW } : rep); }
+    if (p.held || unavail.has(keyOf(p.name))) { const rep = repMap.get(p.name); if (rep) startResult.push(rep.own?.length ? { ...rep, spos: p.spos, pos: p.pos, atkW: p.atkW } : rep); }
     else startResult.push(p);
   }
   let benchResult = availBench.filter(p => !used.has(p.name));
@@ -971,7 +971,7 @@ function splitAvailSquad(squad, teamName, unavail, staminaData, rotationCtx) {
   // players as a last resort, when the squad genuinely doesn't have seven fit bodies.
   if (startResult.length < 7) {
     const already = new Set(startResult.map(p => p.name));
-    const reserve = squad.filter(p => !already.has(p.name));
+    const reserve = squad.filter(p => !p.held && !already.has(p.name));
     reserve.sort((a, b) => (b.pos === "GK") - (a.pos === "GK"));
     for (const p of reserve) {
       if (startResult.length >= 7) break;
@@ -3195,7 +3195,7 @@ function refitAs(squad, formation) {
   const nsq = buildSquad(formation, old.length ? old.map(p => p.name) : null, old.find(p => p.bench)?.benchSize, old.some(p => p.clubBench));
   // ...and who he is: his record, traits and own positions come with him (a rebuilt man used to lose his traits).
   nsq.forEach((p, i) => { const o = old[i]; if (!o) return; if (o.ovr != null) p.ovr = o.ovr; if (o.fullName) p.fullName = o.fullName; if (o.nat) p.nat = o.nat; p.natPos = o.natPos || o.spos || p.spos;
-    if (o.rid) p.rid = o.rid; if (o.badges) p.badges = o.badges; if (o.own) p.own = o.own; if (o.age != null) p.age = o.age; });
+    if (o.rid) p.rid = o.rid; if (o.badges) p.badges = o.badges; if (o.own) p.own = o.own; if (o.age != null) p.age = o.age; if (o.held) p.held = o.held; });
   return nsq;
 }
 
@@ -4007,6 +4007,9 @@ function attachRecords(catalog, records) {
       // His own positions (src/data/positions.js): he plays either at his full rating, and anywhere else on their skills.
       const own = posList(P.get(id)?.pos);
       if (own.length) e.own = own;
+      // Held (Moukden and Kirin, 29 November 2026): a man traded into a league that has not filed 1936 after playing a 1936
+      // season elsewhere sits out every match until that league is filed. The record carries `held`, the nation it waits on.
+      if (P.get(id)?.held) e.held = P.get(id).held;
     });
   }
   return catalog;
