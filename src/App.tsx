@@ -14091,6 +14091,14 @@ export default function App() {
       out.push({ p, nm, disp, key, f, se, c, clubT, natT: p.natCode ? natTeamByCode.get(p.natCode) || null : null,
                  yrs: c ? new Set(c.seasons.map(x => uxYearOf(x.s))).size : 0 });
     }
+    // A MAN HIDDEN AT A COLLEGE TAKES NO PART IN THE SORT (Moukden and Kirin, 29 November 2026: "Make sort not work at all
+    // on ANCC players in the player list to avoid leaking OVR. Make it watertight."). The index comes in rating order and
+    // the sort is stable, so any tie, and every blank his rating and value leave, would hand his place back in that order.
+    // So those who cannot see them get them after everyone else, by name and record alone, whatever the column or
+    // direction. A man with no record at a college club counts as hidden. The overseer sorts them like anyone.
+    const hidRow = (r) => !overseer && !r.p.hof && (r.f?.rid ? veiled(r.f.rid) : r.p.clubs.some(c => collegeNames.has(c.league)));
+    const hidden = out.filter(r => (r.hid = hidRow(r))).sort((a, b) => a.disp.localeCompare(b.disp) || String(a.f?.rid || "").localeCompare(String(b.f?.rid || "")));
+    if (hidden.length) { const hs = new Set(hidden); out.splice(0, out.length, ...out.filter(r => !hs.has(r))); }
     const { k, asc } = uxPsSort, dir = asc ? 1 : -1;
     const fig = (r) => (view === "season" ? r.se : r.c);
     const ok = (r) => (view === "season" ? (r.se?.rg || 0) >= uxPsMinGp : (r.c?.rg || 0) >= careerRtg.minGp) ? 1 : 0;
@@ -14106,9 +14114,9 @@ export default function App() {
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb;
       return d ? d * dir : ro(b) - ro(a) || a.disp.localeCompare(b.disp);
     });
-    return out;
+    return hidden.length ? out.concat(hidden) : out;
   }, [uxScreen, pstats, playerIndex, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsView, uxPsSort,
-      uxPsFacts, uxPsSeason, uxPsMinGp, uxCareers, careerRtg, teams, teamByName, natTeamByCode]);
+      uxPsFacts, uxPsSeason, uxPsMinGp, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
   // A new list starts at its top; coming back to the page (Back from a player) finds it where it was left.
   useEffect(() => { if (uxPsBox.current) uxPsBox.current.scrollTop = 0; setUxPsTop(0); },
     [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsView, uxPsY, uxPsSort, world]);
@@ -19556,7 +19564,7 @@ export default function App() {
             {uxNum(r.f?.age, "ux-c")}
             <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.p.natCode || "–"}</b></div></td>
             {side(r.clubT, r.p.hof ? "Retired" : "Free Agent")}
-            <td className="ux-c">{seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
+            <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
             <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
             {uxAvgTd(r.c?.RTG ?? null, (r.c?.rg || 0) >= careerRtg.minGp)}
           </>) : (<>
@@ -19645,7 +19653,7 @@ export default function App() {
             </div>
           </div>
           <dl className="ux-plc-facts">
-            <div><dt>OVR</dt><dd>{seen(r.f?.rid, p.ovr) != null ? manBadge(r.f?.rid, p.ovr) : "–"}</dd></div>
+            <div><dt>OVR</dt><dd>{!r.hid && seen(r.f?.rid, p.ovr) != null ? manBadge(r.f?.rid, p.ovr) : "–"}</dd></div>
             <div><dt>{pos.length > 1 ? "Positions" : "Position"}</dt><dd style={mono}>{pos.length ? pos.map(x => <span key={x} style={{ color: POS_CLR[x] || "inherit" }}>{x}</span>) : "–"}</dd></div>
             <div><dt>Age</dt><dd style={mono}>{r.f?.age ?? "–"}</dd></div>
             <div><dt>Value</dt><dd style={mono}>{hof ? "Retired" : r.f?.value != null ? moneyLabel(r.f.value) : "–"}</dd></div>
