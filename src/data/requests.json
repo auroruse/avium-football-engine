@@ -629,34 +629,33 @@
   ]
  },
  {
-  "by": "mrrv533-creator",
-  "at": "2026-11-29T11:47:39.504Z",
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T11:54:56.913Z",
   "approved": [],
   "id": "a5c62159",
   "kind": "deal",
-  "team": "t0017",
-  "teamName": "TSV 1912 Sturnheim",
+  "team": "t0266",
+  "teamName": "IK Rosengården",
   "sides": [
-   "t0017",
-   "t0266"
+   "t0266",
+   "t0017"
   ],
   "names": {
-   "t0017": "TSV 1912 Sturnheim",
-   "t0266": "IK Rosengården"
+   "t0266": "IK Rosengården",
+   "t0017": "TSV 1912 Sturnheim"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p0261",
     "to": "t0266",
-    "fee": 5000000,
-    "loan": true
+    "fee": 6300000
    }
   ],
-  "rounds": 2,
+  "rounds": 3,
   "needs": {
-   "t0266": [
-    "SwiftorArrow"
+   "t0017": [
+    "mrrv533-creator"
    ]
   },
   "locks": [
