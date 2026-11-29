@@ -519,47 +519,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T12:07:39.692Z",
-  "approved": [],
-  "id": "4d3e131b",
-  "kind": "deal",
-  "team": "t0365",
-  "teamName": "Tűztorony SE",
-  "sides": [
-   "t0365",
-   "t0410"
-  ],
-  "names": {
-   "t0365": "Tűztorony SE",
-   "t0410": "FK Yuchayurqu"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p6689",
-    "to": "t0365",
-    "fee": 1800000
-   },
-   {
-    "kind": "player",
-    "id": "p5985",
-    "to": "t0410",
-    "fee": 800000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0410": [
-    "cornafiable"
-   ]
-  },
-  "locks": [
-   "p:p6689",
-   "p:p5985"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T12:10:57.575Z",
   "approved": [],
   "id": "bc82699e",
