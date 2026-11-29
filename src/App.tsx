@@ -17691,9 +17691,9 @@ export default function App() {
                 <img className="ux-act-av" src={uxGh(g[0].by)} alt="" />
                 <span><b><SlideName text={gTitle(g)} /></b><span className="ux-dim">{nat && <TeamCrest team={nat} size={12} />}{edDots(nat?.name, s.size ? `${s.size} Club${s.size > 1 ? "s" : ""}` : g[0].by)}</span></span>
                 <span className="ux-act-when" style={mono}>{ago(g[0].at)}</span></button>); })}
-              {!all.length && <div className="ux-empty-sm">None</div>}</div>), false)}
+              {!all.length && <div className="ux-empty-sm">None</div>}</div>), false, null, "ux-inb-main")}
           {uxPanel("Live", null, (
-            <div className="ux-inb-list">{live.map(e => edActRow(e, false))}{!live.length && <div className="ux-empty-sm">None</div>}</div>), true)}
+            <div className="ux-inb-list">{live.map(e => edActRow(e, false))}{!live.length && <div className="ux-empty-sm">None</div>}</div>), false, null, "ux-inb-live")}
         </div>
         <div className="ux-col">
           {cur ? uxPanel(gTitle(cur), (<>

@@ -3410,3 +3410,8 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-np-tr.ux-np-trf { flex: 1 1 auto; min-height: 0; max-height: none; }
 .ux-drop-fold { width: 100%; cursor: pointer; }
 .ux-drop-fold:hover { color: var(--ux-text-2); }
+/* The Inbox and Live share the column's height, each scrolling inside itself, so Live ends where the other columns end. */
+.ux-body.ux-inb > .ux-col { height: 100%; overflow: hidden; }
+.ux-panel.ux-inb-main { flex: 3 1 0; min-height: 0; overflow: hidden; }
+.ux-panel.ux-inb-live { flex: 2 1 0; min-height: 0; overflow: hidden; }
+.ux-inb-main > .ux-inb-list, .ux-inb-live > .ux-inb-list { flex: 1 1 0; min-height: 0; overflow-y: auto; }
