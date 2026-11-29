@@ -458,7 +458,12 @@
   },
   "locks": [
    "p:p0248"
-  ]
+  ],
+  "declined": {
+   "by": "mrrv533-creator",
+   "at": "2026-11-29T12:48:03.531Z",
+   "note": ""
+  }
  },
  {
   "by": "zezelandnationstates-hash",
