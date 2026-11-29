@@ -35,40 +35,6 @@
  },
  {
   "by": "mrrv533-creator",
-  "at": "2026-11-29T15:40:10.866Z",
-  "approved": [],
-  "id": "b5140502",
-  "kind": "deal",
-  "team": "t0001",
-  "teamName": "Arminia Berelstein",
-  "sides": [
-   "t0001",
-   "t0205"
-  ],
-  "names": {
-   "t0001": "Arminia Berelstein",
-   "t0205": "Dynamo Mizuhara"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3249",
-    "to": "t0001",
-    "fee": 16500000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0205": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p3249"
-  ]
- },
- {
-  "by": "mrrv533-creator",
   "at": "2026-11-29T15:44:14.538Z",
   "approved": [],
   "id": "65cf7055",
