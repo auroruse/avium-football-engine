@@ -1181,3 +1181,4 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 895	1936	2026-11-29T17:54:18.500Z	pick	ancc-1936:57	Pick 57, 1936 ANCC Draft				5400000	t0237	Cercle Izuminone	t0217	Shimonosaki Marina	auroruse	8000000
 896	1936	2026-11-29T17:54:52.298Z	pick	ancc-1936:36	Pick 36, 1936 ANCC Draft				7100000	t0218	Nikaidō Izumiya	t0217	Shimonosaki Marina	auroruse	9000000
 897	1936	2026-11-29T17:55:11.389Z	pick	ancc-1936:35	Pick 35, 1936 ANCC Draft				7300000	t0214	Kamabuchi Carnifex	t0217	Shimonosaki Marina	auroruse	9000000
+898	1936	2026-11-29T17:55:30.756Z	player	p0787	Pierrick BERTHELOT	CB	80	28	22900000	t0047	Olympique de Lyonara	t0217	Shimonosaki Marina	auroruse	25000000
