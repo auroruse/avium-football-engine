@@ -537,43 +537,6 @@
  },
  {
   "by": "SwiftorArrow",
-  "at": "2026-11-29T11:34:02.831Z",
-  "approved": [],
-  "id": "e842ebee",
-  "kind": "deal",
-  "team": "t0268",
-  "teamName": "Kirfjord FK",
-  "sides": [
-   "t0268",
-   "t0056"
-  ],
-  "names": {
-   "t0268": "Kirfjord FK",
-   "t0056": "Atletico Olisibona"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1044",
-    "to": "t0268",
-    "fee": 3600000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0056": []
-  },
-  "locks": [
-   "p:p1044"
-  ],
-  "declined": {
-   "by": "auroruse",
-   "at": "2026-11-29T12:02:02.476Z",
-   "note": ""
-  }
- },
- {
-  "by": "SwiftorArrow",
   "at": "2026-11-29T11:44:48.023Z",
   "approved": [],
   "id": "117023f5",
