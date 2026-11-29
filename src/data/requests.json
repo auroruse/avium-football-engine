@@ -782,33 +782,33 @@
   ]
  },
  {
-  "by": "SwiftorArrow",
-  "at": "2026-11-29T11:29:25.598Z",
+  "by": "vlxq2",
+  "at": "2026-11-29T11:58:11.308Z",
   "approved": [],
   "id": "54027af1",
   "kind": "deal",
-  "team": "t0265",
-  "teamName": "FF Sundberg",
+  "team": "t0048",
+  "teamName": "Olympique de Massilia",
   "sides": [
-   "t0265",
-   "t0048"
+   "t0048",
+   "t0265"
   ],
   "names": {
-   "t0265": "FF Sundberg",
-   "t0048": "Olympique de Massilia"
+   "t0048": "Olympique de Massilia",
+   "t0265": "FF Sundberg"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p0811",
     "to": "t0265",
-    "fee": 2000000
+    "fee": 2200000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0048": [
-    "vlxq2"
+   "t0265": [
+    "SwiftorArrow"
    ]
   },
   "locks": [
