@@ -1122,3 +1122,10 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 845	1936	2026-11-29T14:57:04.335Z	player	p4336	Omid KHOSHNAM	ST	54	28	220000	t0286	Āzādī Rāhgozar	t0152	Union Nowgorod	zezelandnationstates-hash	200000
 846	1936	2026-11-29T14:57:23.583Z	pick	ancc-1936:85	Pick 85				4100000	t0205	Dynamo Mizuhara	t0272	Dunavárosi TK	auroruse	4100000
 847	1936	2026-11-29T14:57:56.153Z	player	p7014	Juhani HETEMAJ	LW/RW	72	17	7200000	t0154	Åulot FK	t0152	Union Nowgorod	zezelandnationstates-hash	8200000
+848	1936	2026-11-29T15:00:15.873Z	player	p0935	Salvador FIGUEIREDO	CM	80	30	17800000	t0285	Pas Nourabad	t0205	Dynamo Mizuhara	GeneralVarah	19000000
+849	1936	2026-11-29T15:00:20.706Z	pick	ancc-1936:34	Pick 34				7400000	t0209	Shizuku Athletic	t0154	Åulot FK	zezelandnationstates-hash	9000000
+850	1936	2026-11-29T15:00:38.465Z	player	p3412	Kalle VUORIJÄRVI	RB	73	27	5700000	t0207	Tsukumo Shinkeisei	t0203	Spartak Kanagawa	auroruse	5700000
+850	1936	2026-11-29T15:00:38.465Z	pick	ancc-1936:43	Pick 43				6100000	t0203	Spartak Kanagawa	t0207	Tsukumo Shinkeisei	auroruse	6100000
+851	1936	2026-11-29T15:02:56.074Z	pick	ancc-1936:83	Pick 83				4200000	t0215	Orughan FC	t0274	Újkeleti Hajós SK	zezelandnationstates-hash	4600000
+852	1936	2026-11-29T15:03:29.940Z	pick	ancc-1936:68	Pick 68				4900000	t0223	AC Shirasagi	t0271	Kisdunavári Honvéd	auroruse	5190000
+853	1936	2026-11-29T15:04:19.185Z	pick	ancc-1936:88	Pick 88				4000000	t0207	Tsukumo Shinkeisei	t0152	Union Nowgorod	auroruse	4540000
