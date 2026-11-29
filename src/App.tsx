@@ -16270,7 +16270,6 @@ export default function App() {
         <section className="ux-panel ux-dr-top" aria-label="Draft Board">
           <div className="ux-ph"><h2 className="ux-pt">{draftName(d)}</h2>
             <span className="ux-chip ux-dr-state">{state}</span>
-            {d.status === "waiting" && <span className="ux-dr-note">{d.picks.length} Picks, Two Hours Each; The Order As The Tables Stand</span>}
             <span className="ux-ph-gap" />
             {drRoundsOf(d) > 1 && <div className="ux-seg" role="group" aria-label="Round">{Array.from({ length: drRoundsOf(d) }, (_, i) => i + 1).map(n => (
               <button key={n} type="button" className={"ux-btnreset" + (drRound === n ? " ux-on" : "")} aria-pressed={drRound === n} onClick={() => setDrRound(n)}>Round {n}</button>))}</div>}
@@ -16308,11 +16307,11 @@ export default function App() {
             <span className="ux-fcount"><span style={mono}>{rows.length}</span> {rows.length === 1 ? "Player" : "Players"}</span>
           </div>
           <div className="ux-pbody"><table className="ux-tbl ux-dr-tbl">
-            <colgroup><col style={{ width: 48 }} /><col style={{ width: 250 }} /><col style={{ width: 52 }} /><col style={{ width: 76 }} /><col style={{ width: 210 }} /><col style={{ width: 48 }} />
+            <colgroup><col style={{ width: 48 }} /><col style={{ width: 250 }} /><col style={{ width: 52 }} /><col style={{ width: 76 }} /><col style={{ width: 210 }} /><col style={{ width: 48 }} />{overseer && <col style={{ width: 52 }} />}
               {DR_STATS.map(([k]) => <col key={k} style={{ width: 50 }} />)}<col style={{ width: 150 }} /></colgroup>
             <thead>
-              <tr className="ux-dr-band"><th colSpan={6} /><th colSpan={DR_STATS.length} className="ux-c">{drSeason ? `Season ${uxSeasonName(drSeason)}` : "Season Not Filed Yet"}</th><th /></tr>
-              <tr><th className="ux-n">Rk</th><th>Player</th><th>Pos</th><th>Nat</th><th>College</th><th className="ux-n">Age</th>
+              <tr className="ux-dr-band"><th colSpan={overseer ? 7 : 6} /><th colSpan={DR_STATS.length} className="ux-c">{drSeason ? `Season ${uxSeasonName(drSeason)}` : "Season Not Filed Yet"}</th><th /></tr>
+              <tr><th className="ux-n">Rk</th><th>Player</th><th>Pos</th><th>Nat</th><th>College</th><th className="ux-n">Age</th>{overseer && <th className="ux-c">OVR</th>}
                 {DR_STATS.map(([k, l, t]) => <th key={k} className="ux-n" title={t}>{l}</th>)}<th /></tr>
             </thead>
             <tbody>
@@ -16328,6 +16327,7 @@ export default function App() {
                       <span style={mono}>{r?.nat || "–"}</span></div></td>
                     <td><div className="ux-tc">{c ? <TeamCrest team={c} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}<SlideName text={c?.name || "–"} /></div></td>
                     <td className={"ux-n" + (age == null ? " ux-dim" : "")} style={mono}>{age ?? "–"}</td>
+                    {overseer && <td className="ux-c">{manBadge(id, r?.ovr)}</td>}
                     {DR_STATS.map(([k]) => { const v = f?.[k]; return (
                       <td key={k} className={"ux-n" + (v == null || (!v && k !== "RTG") ? " ux-dim" : "")} style={{ ...mono, ...(k === "RTG" && v != null ? { color: ratingColor(v), fontWeight: 600 } : null) }}>
                         {v == null ? "–" : k === "RTG" ? Number(v).toFixed(2).replace(/0$/, "") : v}</td>); })}
@@ -16335,7 +16335,7 @@ export default function App() {
                       : canPick ? <button type="button" className="ux-btnreset ux-btn ux-dr-go" disabled={drBusy}
                           onClick={() => { setDrMsg(""); setDrConfirm({ n: due.n, man: id, out: full ? makesWay(curRecs, own.squad, id) : null }); }}>Draft</button> : null}</td>
                   </tr>); })}
-              {!rows.length && <tr><td colSpan={7 + DR_STATS.length} className="ux-dim">{d.status === "done" ? "Nobody Drafted" : drPool.size ? "No Players Found" : "Nobody Left To Draft"}</td></tr>}
+              {!rows.length && <tr><td colSpan={(overseer ? 8 : 7) + DR_STATS.length} className="ux-dim">{d.status === "done" ? "Nobody Drafted" : drPool.size ? "No Players Found" : "Nobody Left To Draft"}</td></tr>}
             </tbody>
           </table></div>
         </section>
