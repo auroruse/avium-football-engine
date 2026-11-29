@@ -1,1 +1,178 @@
-[]
+[
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T14:58:12.173Z",
+  "approved": [],
+  "id": "496be757",
+  "kind": "deal",
+  "team": "t0205",
+  "teamName": "Dynamo Mizuhara",
+  "sides": [
+   "t0205",
+   "t0001"
+  ],
+  "names": {
+   "t0205": "Dynamo Mizuhara",
+   "t0001": "Arminia Berelstein"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0004",
+    "to": "t0205",
+    "fee": 31000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0001": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0004"
+  ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T14:59:25.565Z",
+  "approved": [],
+  "id": "1f3e00a5",
+  "kind": "deal",
+  "team": "t0209",
+  "teamName": "Shizuku Athletic",
+  "sides": [
+   "t0209",
+   "t0154"
+  ],
+  "names": {
+   "t0209": "Shizuku Athletic",
+   "t0154": "Åulot FK"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 34,
+    "from": "t0209",
+    "to": "t0154",
+    "fee": 9000000
+   }
+  ],
+  "rounds": 2,
+  "needs": {
+   "t0154": [
+    "zezelandnationstates-hash"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:34"
+  ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T14:59:38.788Z",
+  "approved": [],
+  "id": "ec6c6b31",
+  "kind": "deal",
+  "team": "t0207",
+  "teamName": "Tsukumo Shinkeisei",
+  "sides": [
+   "t0207",
+   "t0154"
+  ],
+  "names": {
+   "t0207": "Tsukumo Shinkeisei",
+   "t0154": "Åulot FK"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 88,
+    "from": "t0207",
+    "to": "t0154",
+    "fee": 4500000
+   }
+  ],
+  "rounds": 2,
+  "needs": {
+   "t0154": [
+    "zezelandnationstates-hash"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:88"
+  ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T14:58:59.978Z",
+  "approved": [],
+  "id": "b85dca32",
+  "kind": "deal",
+  "team": "t0205",
+  "teamName": "Dynamo Mizuhara",
+  "sides": [
+   "t0205",
+   "t0285"
+  ],
+  "names": {
+   "t0205": "Dynamo Mizuhara",
+   "t0285": "Pas Nourabad"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0935",
+    "to": "t0205",
+    "fee": 19000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0285": [
+    "GeneralVarah"
+   ]
+  },
+  "locks": [
+   "p:p0935"
+  ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T14:59:42.854Z",
+  "approved": [],
+  "id": "1745d96c",
+  "kind": "deal",
+  "team": "t0274",
+  "teamName": "Újkeleti Hajós SK",
+  "sides": [
+   "t0274",
+   "t0215"
+  ],
+  "names": {
+   "t0274": "Újkeleti Hajós SK",
+   "t0215": "Orughan FC"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 83,
+    "from": "t0215",
+    "to": "t0274",
+    "fee": 4200000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0215": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:83"
+  ]
+ }
+]
