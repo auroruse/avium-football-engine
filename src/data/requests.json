@@ -341,5 +341,39 @@
   "locks": [
    "p:p2393"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-29T15:53:46.683Z",
+  "approved": [],
+  "id": "8d24a1b5",
+  "kind": "deal",
+  "team": "t0017",
+  "teamName": "TSV 1912 Sturnheim",
+  "sides": [
+   "t0017",
+   "t0154"
+  ],
+  "names": {
+   "t0017": "TSV 1912 Sturnheim",
+   "t0154": "Åulot FK"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p5394",
+    "to": "t0017",
+    "fee": 14200000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0154": [
+    "zezelandnationstates-hash"
+   ]
+  },
+  "locks": [
+   "p:p5394"
+  ]
  }
 ]
