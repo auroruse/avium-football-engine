@@ -470,12 +470,23 @@ async function sync(env) {
   } finally { await S.unlease(); }
 }
 // Nothing is served from an empty database: the first request fills it.
-let filled = false;
+let filled = false, checkedAt = 0;
 async function ready(env, ctx) {
   const S = storeOf(env);
+  // A WORKER ON THE DATABASE NEVER SERVES IT BEHIND MAIN. Another worker the database refused for its limit commits to
+  // main instead, and this one went on serving the database without that commit: a deal undone, a draft started still
+  // waiting (29 November 2026). Every fifteen seconds at most, main's head is held against the last one the database took
+  // in; behind it, the database syncs first, and if it refuses for the limit this worker goes to main with the rest
+  // (orMain).
+  if (filled && !d1Back) {
+    if (Date.now() - checkedAt < LIVE_EVERY) return;
+    checkedAt = Date.now();
+    const head = await mainHead(env).catch(() => null);
+    if (head && head !== (await S.meta("seen"))) await sync(env).catch((e) => { if (refused(e)) throw e; console.error("sync:", e?.message || e); });
+    return;
+  }
   // First request of a worker, or back from main after the limit: commits main took meanwhile come in before anything
   // is served from the database.
-  if (filled && !d1Back) return;
   if ((await S.ver()) > 0) {
     if (d1Back || (await mainHead(env).catch(() => null)) !== (await S.meta("seen"))) await sync(env).catch((e) => console.error("sync:", e?.message || e));
     filled = true; d1Back = false; return;
