@@ -484,20 +484,20 @@
   ]
  },
  {
-  "by": "SwiftorArrow",
-  "at": "2026-11-29T08:50:12.521Z",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T08:54:43.599Z",
   "approved": [],
   "id": "c727425a",
   "kind": "deal",
-  "team": "t0261",
-  "teamName": "Jylland FF",
+  "team": "t0154",
+  "teamName": "Åulot FK",
   "sides": [
-   "t0261",
-   "t0154"
+   "t0154",
+   "t0261"
   ],
   "names": {
-   "t0261": "Jylland FF",
-   "t0154": "Åulot FK"
+   "t0154": "Åulot FK",
+   "t0261": "Jylland FF"
   },
   "moves": [
    {
@@ -510,13 +510,13 @@
     "kind": "player",
     "id": "p1181",
     "to": "t0261",
-    "fee": 41600000
+    "fee": 56000000
    }
   ],
-  "rounds": 2,
+  "rounds": 3,
   "needs": {
-   "t0154": [
-    "zezelandnationstates-hash"
+   "t0261": [
+    "SwiftorArrow"
    ]
   },
   "locks": [
