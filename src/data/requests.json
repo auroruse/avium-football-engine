@@ -1259,5 +1259,37 @@
   "locks": [
    "p:p2369"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T11:25:37.487Z",
+  "approved": [],
+  "id": "83e2b677",
+  "kind": "deal",
+  "team": "t0267",
+  "teamName": "IFK Eyrborg",
+  "sides": [
+   "t0267",
+   "t0194"
+  ],
+  "names": {
+   "t0267": "IFK Eyrborg",
+   "t0194": "Legio Augusta"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1508",
+    "to": "t0267",
+    "fee": 5700000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0194": []
+  },
+  "locks": [
+   "p:p1508"
+  ]
  }
 ]
