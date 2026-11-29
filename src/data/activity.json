@@ -1,5 +1,67 @@
 [
  {
+  "id": "49b4ff2a",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:58:52.746Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0164",
+    "name": "Rautaniemi JK",
+    "field": "squad",
+    "from": [
+     "p1369",
+     "p2771",
+     "p2782",
+     "p2773",
+     "p2774",
+     "p2775",
+     "p2776",
+     "p2777",
+     "p2778",
+     "p2779",
+     "p2780",
+     "p2770",
+     "p2781",
+     "p2772",
+     null,
+     null,
+     "p2784",
+     "p2783",
+     null,
+     "p2785",
+     null,
+     null
+    ],
+    "to": [
+     "p1369",
+     "p2771",
+     "p2782",
+     "p2773",
+     "p2774",
+     "p2775",
+     "p2776",
+     "p2777",
+     "p2778",
+     "p2779",
+     "p2780",
+     "p2770",
+     "p2772",
+     null,
+     null,
+     null,
+     "p2784",
+     "p2783",
+     null,
+     "p2785",
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ {
   "id": "b846d52a",
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:58:31.781Z",
