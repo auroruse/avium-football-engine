@@ -241,5 +241,39 @@
   "locks": [
    "p:p5279"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-29T15:48:28.384Z",
+  "approved": [],
+  "id": "24de4c12",
+  "kind": "deal",
+  "team": "t0010",
+  "teamName": "Eintracht Eisenfeld",
+  "sides": [
+   "t0010",
+   "t0203"
+  ],
+  "names": {
+   "t0010": "Eintracht Eisenfeld",
+   "t0203": "Spartak Kanagawa"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p5177",
+    "to": "t0010",
+    "fee": 17000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0203": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p5177"
+  ]
  }
 ]
