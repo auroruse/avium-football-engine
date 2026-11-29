@@ -376,5 +376,26 @@
    "p:p3877",
    "p:p3265"
   ]
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-11-29T14:31:29.322Z",
+  "approved": [],
+  "id": "b3789d3e",
+  "kind": "pos",
+  "player": "p7033",
+  "teamName": "Rachid BEN-SLIMANE",
+  "patch": {
+   "pos": [
+    "LM",
+    "LWB"
+   ]
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
