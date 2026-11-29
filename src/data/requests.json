@@ -396,40 +396,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-29T11:35:41.447Z",
-  "approved": [],
-  "id": "8834105b",
-  "kind": "deal",
-  "team": "t0225",
-  "teamName": "Bankoku Genkai",
-  "sides": [
-   "t0225",
-   "t0257"
-  ],
-  "names": {
-   "t0225": "Bankoku Genkai",
-   "t0257": "Östra IF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1089",
-    "to": "t0257",
-    "fee": 3000000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0257": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1089"
-  ]
- },
- {
   "by": "SwiftorArrow",
   "at": "2026-11-29T10:25:20.174Z",
   "approved": [],
