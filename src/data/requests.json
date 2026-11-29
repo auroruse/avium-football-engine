@@ -147,39 +147,5 @@
    "k:ancc-1936:20",
    "k:ancc-1936:64"
   ]
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T15:31:28.169Z",
-  "approved": [],
-  "id": "10d604b8",
-  "kind": "deal",
-  "team": "t0170",
-  "teamName": "Vostamo JK",
-  "sides": [
-   "t0170",
-   "t0374"
-  ],
-  "names": {
-   "t0170": "Vostamo JK",
-   "t0374": "Energie Vistgarde"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p6126",
-    "to": "t0170",
-    "fee": 1950000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0374": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p6126"
-  ]
  }
 ]
