@@ -862,5 +862,39 @@
    "p:p1116",
    "p:p0951"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T10:23:58.916Z",
+  "approved": [],
+  "id": "8834105b",
+  "kind": "deal",
+  "team": "t0257",
+  "teamName": "Östra IF",
+  "sides": [
+   "t0257",
+   "t0225"
+  ],
+  "names": {
+   "t0257": "Östra IF",
+   "t0225": "Bankoku Genkai"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1089",
+    "to": "t0257",
+    "fee": 2100000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0225": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p1089"
+  ]
  }
 ]
