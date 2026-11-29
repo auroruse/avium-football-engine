@@ -1,5 +1,29 @@
 [
  {
+  "id": "c913f800",
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T13:33:44.319Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "managers",
+    "id": "m0207",
+    "name": "Rangvald REHNSTRÖM",
+    "field": "style",
+    "from": null,
+    "to": "Park the Bus"
+   },
+   {
+    "kind": "teams",
+    "id": "t0260",
+    "name": "Kjellberg BK",
+    "field": "manager",
+    "from": "m0207",
+    "to": "m0079"
+   }
+  ]
+ },
+ {
   "id": "249c4ae1",
   "by": "vlxq2",
   "at": "2026-11-29T12:59:14.388Z",
