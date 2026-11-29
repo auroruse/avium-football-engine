@@ -754,6 +754,13 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
     if ((fin.loans || []).some(l => l.id === m.id)) errors.push(`${who("p:" + m.id)} is on loan`);
     else if (m.from && m.to && fin.books.has(m.from) && fin.books.has(m.to)) errors.push(`${who("p:" + m.id)}: a move between clubs is a deal now, made on Trades`);
   }
+  // A man who has played a season goes to no club whose league has not filed it (Moukden and Kirin, 29 November 2026): a free
+  // agent signed outside a deal included. `played` is on his record, `filed` on the league's.
+  if (!errors.length && rec.leagues?.length) { const nx = applyDraft(rec, live), byK = new Map(nx.teams.map(t => [teamKey(t), t])), pB = new Map(nx.players.map(p => [p.id, p]));
+    for (const m of tradeMoves(rec, nx)) { const t = m.kind === "player" && m.to ? byK.get(m.to) : null, p = t && pB.get(m.id);
+      if (!p?.played || isNational(t)) continue;
+      const f = nx.leagues.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0;
+      if (p.played > f) errors.push(`${p.name} has played ${p.played}: ${t.name.trim()}'s league has not filed it`); } }
   if (errors.length) return { ...none, errors: [...new Set(errors)] };
   return { scope, errors: [], apply: draftSizeOf(live) ? live : null, requests, money: monies };
 }

@@ -46,8 +46,9 @@ export function dealPlan(rec, draft, deal, h) {
   // Only between leagues at the same point of the calendar (Moukden and Kirin, 29 November 2026): a league's record carries
   // `filed`, the last season it filed, and a club of a league that has played the season deals with no club of one that has
   // not, so nobody plays the same season twice.
+  const filedOf = (t) => next.leagues?.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0;
   if (next.leagues?.length) {
-    const filedOf = (t) => next.leagues.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0, f = sides.map(filedOf);
+    const f = sides.map(filedOf);
     if (f.some(x => x !== f[0])) { const i = f.indexOf(Math.min(...f));
       return { errors: [`${nm(sides[i])}'s league has not filed ${Math.max(...f)} yet: no deals with clubs that have`], need: [] }; }
   }
@@ -88,6 +89,9 @@ export function dealPlan(rec, draft, deal, h) {
     if (fee == null) { errors.push(`${r.name}: a fee is a sum of money`); continue; }
     if ((fee || raw.loan) && !(from && to)) { errors.push(`${r.name}: a fee or a loan is between two clubs`); continue; }
     if (raw.loan && kind !== "player") { errors.push(`${r.name}: only a player is lent`); continue; }
+    // A man who has played a season, a free agent included, goes to no club whose league has not filed it (`played` on his
+    // record, the same day).
+    if (kind === "player" && to && next.leagues?.length && r.played > filedOf(byKey.get(to))) { errors.push(`${r.name} has played ${r.played}: ${nm(byKey.get(to))}'s league has not filed it`); continue; }
     moves.push({ kind, id: raw.id, from, to, name: r.name, ...(fee ? { fee } : null), ...(raw.loan ? { loan: true } : null) });
   }
   if (!moves.length && !extra.length && !errors.length) errors.push("A deal moves somebody");
