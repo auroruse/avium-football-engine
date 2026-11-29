@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T14:53:27.832Z",
+  "approved": [],
+  "id": "6344997a",
+  "kind": "deal",
+  "team": "t0275",
+  "teamName": "Szegvári Vasutas",
+  "sides": [
+   "t0275",
+   "t0204"
+  ],
+  "names": {
+   "t0275": "Szegvári Vasutas",
+   "t0204": "Viridia Shikisen"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 42,
+    "from": "t0204",
+    "to": "t0275",
+    "fee": 6300000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0204": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:42"
+  ]
+ }
+]
