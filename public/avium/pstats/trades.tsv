@@ -913,3 +913,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 737	1936	2026-11-29T07:49:50.521Z	player	p1203	Henrik KRISTIANSON	ST	81	20	42600000	t0144	Syväsjärvi JK	t0150	Musta Roudanjärvi	zezelandnationstates-hash	42600000
 737	1936	2026-11-29T07:49:50.521Z	player	p1171	Erik AALTO	GK	84	20	58900000	t0150	Musta Roudanjärvi	t0144	Syväsjärvi JK	zezelandnationstates-hash	58900000
 737	1936	2026-11-29T07:49:50.521Z	player	p1548	Omar KAZLUASKA	LW	88	21	118900000	t0150	Musta Roudanjärvi	t0144	Syväsjärvi JK	zezelandnationstates-hash	118900000
+738	1936	2026-11-29T07:55:11.727Z	player	p1363	Daru JAFARI	CM/DM	84	22	61900000	t0150	Musta Roudanjärvi	t0154	Åulot FK	zezelandnationstates-hash	61900000
+738	1936	2026-11-29T07:55:11.727Z	player	p1115	James FERUCCIO	CM/DM	83	20	55500000	t0154	Åulot FK	t0150	Musta Roudanjärvi	zezelandnationstates-hash	55500000

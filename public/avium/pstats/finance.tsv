@@ -2805,3 +2805,7 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-29T07:49:50.215Z	t0144	Syväsjärvi JK	fee	20000000	p2504	zezelandnationstates-hash
 1936	2026-11-29T07:49:50.215Z	t0150	Musta Roudanjärvi	fee	-42600000	p1203	zezelandnationstates-hash
 1936	2026-11-29T07:49:50.215Z	t0144	Syväsjärvi JK	fee	42600000	p1203	zezelandnationstates-hash
+1936	2026-11-29T07:55:11.397Z	t0154	Åulot FK	fee	-61900000	p1363	zezelandnationstates-hash
+1936	2026-11-29T07:55:11.397Z	t0150	Musta Roudanjärvi	fee	61900000	p1363	zezelandnationstates-hash
+1936	2026-11-29T07:55:11.397Z	t0150	Musta Roudanjärvi	fee	-55500000	p1115	zezelandnationstates-hash
+1936	2026-11-29T07:55:11.397Z	t0154	Åulot FK	fee	55500000	p1115	zezelandnationstates-hash
