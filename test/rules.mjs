@@ -567,7 +567,7 @@ console.log("\nmoney in deals (28 November 2026)");
 
   const sp = (f) => sposFor(String(f || "4-3-3").trim());
   const rows = tradeRows(rec, after(paid.apply), { season: 1936, by: OV, first: 7, slotsFor: sp, money: [...paid.money, ...pk.money, { parts: [kB, kC], men: [], picks: [{ draft: "ancc-test", n: 9, from: kC, to: kB, fee: 2e6 }] }], pickValue: (n) => R.pickValue(n, 44) });
-  ok("the log carries the fee on the man's row, and a pick as a row with its own", rows.find(r => r.id === bMan)?.fee === 5e6 && rows.some(r => r.kind === "pick" && r.id === "ancc-test:1" && r.value === 12e6)
+  ok("the log carries the fee on the man's row, and a pick as a row with its own", rows.find(r => r.id === bMan)?.fee === 5e6 && rows.some(r => r.kind === "pick" && r.id === "ancc-test:1" && r.value === 35e6)
     && rows.some(r => r.kind === "pick" && r.fee === 2e6 && r.from === kC) && JSON.stringify(parseTrades(dumpTrades(rows)).map(r => r.fee)) === JSON.stringify(rows.map(r => r.fee ?? null)), rows);
   ok("a man lent reads as a loan", tradeRows(rec, away, { season: 1936, slotsFor: sp, money: lend.money })[0].kind === "loan");
   const led = [{ season: 1936, date: "d", team: kB, club: "x", line: "gate", amount: 10, ref: "", by: "" }, { season: 1936, date: "d", team: kB, club: "x", line: "wages", amount: -4, ref: "", by: "" }, { season: 1936, date: "d", team: kB, club: "x", line: "fee", amount: -3, ref: bMan, by: "" }];

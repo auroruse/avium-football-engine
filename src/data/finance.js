@@ -71,7 +71,7 @@ export const F = {
   // NATION_G)) on top of its regional reach, where glory is its honours counted without the part history keeps.
   NATION: 0.1, NATION_G: 3,
   // Deals: what a club gives against what it gets between one person's own clubs; a draft pick's worth, first to last.
-  BAND: [0.5, 2], PICK_FIRST: 12e6, PICK_LAST: 3e6,
+  BAND: [0.5, 2], PICK_CURVE: [[1, 35e6], [5, 25e6], [10, 20e6], [20, 14e6], [30, 8e6], [44, 6e6], [88, 4e6]],
 };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const tierOf = (l) => Math.max(1, l?.tier || 1);
@@ -103,8 +103,16 @@ export const managerWeight = (m) => (m?.ovr == null ? 0 : F.MANAGER * wageWeight
 export const wageOf = (p, scale) => round(playerWeight(p) * (scale || 0));
 export const managerWage = (m, scale) => round(managerWeight(m) * (scale || 0));
 
-// A draft pick's worth: from PICK_FIRST at the first slot in a straight line to PICK_LAST at the last.
-export const pickValue = (n, of = 44) => Math.round((F.PICK_FIRST - (F.PICK_FIRST - F.PICK_LAST) * (Math.max(1, n) - 1) / Math.max(1, of - 1)) / 1e5) * 1e5;
+// A draft pick's worth by its number, about two-thirds of what the man that deep in a class is worth (ratings hidden, the
+// automatic picks going by match rating): straight between the points of PICK_CURVE, flat past its last (the user, 29
+// November 2026, the pick-1 price having been a fifth of the class's best man). `of` is kept for the callers; the price
+// is the slot's whatever the draft's length.
+export const pickValue = (n, of = 88) => {
+  const c = F.PICK_CURVE, x = Math.max(1, n);
+  let v = c[c.length - 1][1];
+  for (let i = 1; i < c.length; i++) if (x <= c[i][0]) { const [a, va] = c[i - 1], [b, vb] = c[i]; v = va + (vb - va) * (x - a) / (b - a); break; }
+  return Math.round(v / 1e5) * 1e5;
+};
 
 // ── THE ARCHIVE, AS THE BOOKS READ IT ────────────────────────────────────────────────────────────────────────────────
 // Season reports ([{ comp, year, text }], public/avium/pstats/<comp>/<year>.md) into every league season's final table and

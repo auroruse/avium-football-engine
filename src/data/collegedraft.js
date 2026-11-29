@@ -1,4 +1,5 @@
-// THE COLLEGE DRAFT (DESIGN.md, The ANCC, The draft; Moukden and Kirin, 13 October 2026). One round after the NL season,
+// THE COLLEGE DRAFT (DESIGN.md, The ANCC, The draft; Moukden and Kirin, 13 October 2026). Rounds after the NL season (two from
+// 1936, the order the same each round),
 // each pick a number and the club holding it: made by hand where an editor answers for the club, and at once, by the
 // season's match ratings, everywhere else and wherever the two hours a pick run out. The registry server (server/worker.js)
 // makes the picks and the app (src/App.tsx) shows the board, both judging a pick here.
@@ -157,12 +158,14 @@ export function runDraft(rec, d0, { now = new Date(), hand = () => false, board 
 // champion last), the season's figures named for the automatic picks. Errors, or the draft running, ready for runDraft.
 export function startDraft(rec, d0, order, stats, now = new Date()) {
   if (d0.status !== "waiting") return { errors: ["The draft has already started"] };
-  const d = JSON.parse(JSON.stringify(d0)), ids = new Set(rec.teams.filter(t => !NATIONAL.has(t.file) && !t.removed).map(teamKey)), seen = new Set();
+  const d = JSON.parse(JSON.stringify(d0)), ids = new Set(rec.teams.filter(t => !NATIONAL.has(t.file) && !t.removed).map(teamKey)), seen = new Map();
   for (const p of d.picks) {
     if (p.club == null) p.club = (order || [])[p.n - 1] ?? null;
     if (!p.club || !ids.has(p.club)) return { errors: [`Pick ${p.n} has no club`] };
   }
-  for (const p of d0.picks) if (p.club == null) { if (seen.has(d.picks[p.n - 1].club)) return { errors: ["A club has two picks from the tables"] }; seen.add(d.picks[p.n - 1].club); }
+  // A club comes round once a round: two of its picks from the tables never nearer than a round apart.
+  const fromTables = d0.picks.filter(p => p.club == null).map(p => [p.n, d.picks[p.n - 1].club]), round = new Set(fromTables.map(x => x[1])).size;
+  for (const [n, k] of fromTables) { const last = seen.get(k); if (last != null && n - last < round) return { errors: ["A club has two picks from the tables in one round"] }; seen.set(k, n); }
   if (stats != null && !/^public\/avium\/pstats\/[\w-]+\/[\w-]+\.tsv$/.test(stats)) return { errors: ["Not a season's player stats"] };
   return { draft: { ...d, status: "running", stats: stats || null, started: now.toISOString(), clock: null } };
 }

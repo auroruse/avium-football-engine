@@ -16049,6 +16049,8 @@ export default function App() {
       if (!L?.names?.length) return null;
       for (const k of [...L.names].reverse()) out.push(teamByArch.get(k)?.rkey || null);
     }
+    // Past the first round the order comes round again (the user, 29 November 2026: "After SSK it goes back to SPK").
+    for (let i = out.length, one = out.length; one && i < draftNow.picks.length; i++) out.push(out[i % one]);
     return out;
   }, [draftNow, pstats, curRecs, lgMd, teamByArch]);
   // The season's figures (the college league's season ending the draft's year): each man's, by name and college code.
@@ -16140,7 +16142,8 @@ export default function App() {
     const dueClub = live && due ? teamOfKey(due.club) : null;
     const left = live && due ? (d.status === "paused" ? d.clock?.left ?? null : d.clock?.until ? Date.parse(d.clock.until) - drNow : null) : null;
     const canPick = d.status === "running" && !!due && (overseer || draftMine.includes(due.club));
-    const ready = !!drTables && drTables.length === d.picks.length && drTables.every(Boolean) && new Set(drTables).size === drTables.length;
+    const one = drTables ? new Set(drTables).size : 0;
+    const ready = !!drTables && drTables.length === d.picks.length && drTables.every(Boolean) && drTables.every((k, i) => (i < one ? drTables.indexOf(k) === i : k === drTables[i - one]));
     const why = !ready ? "The Tables Do Not Yet Give Every Pick A Club" : !drSeason ? "File The Season's Player Stats First" : null;
     const state = d.status === "waiting" ? "Not Started" : d.status === "done" ? "Over" : d.status === "paused" ? "Paused" : `Pick ${due?.n} Of ${d.picks.length}`;
     const byPick = new Map(d.picks.filter(p => p.player).map(p => [p.player, p]));
