@@ -46,7 +46,7 @@ import { ACTIVITY_DIR, ACTIVITY_FILE, ACTIVITY_KEEP, activityEntry, archiveFile,
 import { icNow } from "../src/data/icclock.js";
 import { LIVE_FILES, liveFileDiff } from "../src/data/live.js";
 import { teamOvr } from "../src/data/schema.js";
-import { LIMIT_SAID, Store, derived, merge3, overLimit } from "./store.js";
+import { LIMIT_SAID, Store, derived, merge3, overLimit, overloaded } from "./store.js";
 const NATIONAL_FILES = new Set(["AVIUM", "ARTERRA"]);
 import { sposFor } from "../src/engine/formations.ts";
 
@@ -131,7 +131,25 @@ async function fileAt(env, head, p) {
   return liveBlob(env, sha);
 }
 let store = null;
-const storeOf = (env) => (env?.DB ? (store?.db === env.DB ? store : (store = new Store(env.DB))) : null);
+// One store a worker, whatever env object a request brings, so its snapshot outlives the request.
+// CLOUDFLARE'S DAILY LIMIT: when the database refuses for its allowance, this worker goes back to reading and committing
+// main directly, as it did before the database, until just after midnight UTC; the next sync merges those commits in.
+let d1Off = 0, d1Back = false;
+const storeOf = (env) => {
+  if (!env?.DB) return null;
+  if (d1Off) { if (Date.now() < d1Off) return null; d1Off = 0; d1Back = true; }
+  (store ??= new Store(env.DB)).db = env.DB;
+  return store;
+};
+const refused = (e) => { const m = String(e?.message || e); return e?.message === LIMIT_SAID || (overLimit(m) && !/^GitHub/.test(m)); };
+const nextMidnight = () => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) + 60_000; };
+// Work tried on the database, and again on main if the database refused it for the limit.
+async function orMain(env, work) {
+  try { return await work(); }
+  catch (e) { if (!storeOf(env) || !refused(e)) throw e;
+    // Too busy for a moment: ten minutes on main. Over the day's allowance: until it resets.
+    d1Off = overloaded(e?.cause || e?.message) ? Date.now() + 600_000 : nextMidnight(); console.warn("database over its limit: on main until", new Date(d1Off).toISOString()); return work(); }
+}
 const notFound = () => Object.assign(new Error("GitHub 404: Not Found"), { status: 404 });
 async function readJson(env, head, p, dflt) {
   const S = storeOf(env);
@@ -421,8 +439,9 @@ async function importFrom(env, S, head, seen) {
 // THE DATABASE TO MAIN: every file that reads otherwise than main has it, and the sheets, in one commit that says what
 // each save since the last said.
 async function exportTo(env, S, head) {
+  if ((await S.verOf(head)) === (await S.ver())) return null;
   const s = await S.current();
-  if ((await S.verOf(head)) === s.ver) return null;
+  await S.keep(s).catch((e) => console.error("keep:", e?.message || e));
   const had = await S.synced(), files = {}, shas = {};
   const put = async (p, t) => { const sha = await blobSha(t); if (had.get(p) !== sha) { files[p] = t; shas[p] = sha; } };
   for (const p of s.files()) if (!MAIN_ONLY(p)) await put(p, s.text(p));
@@ -451,9 +470,14 @@ async function sync(env) {
 // Nothing is served from an empty database: the first request fills it.
 let filled = false;
 async function ready(env, ctx) {
-  if (filled) return;
   const S = storeOf(env);
-  if ((await S.ver()) > 0) { filled = true; return; }
+  // First request of a worker, or back from main after the limit: commits main took meanwhile come in before anything
+  // is served from the database.
+  if (filled && !d1Back) return;
+  if ((await S.ver()) > 0) {
+    if (d1Back || (await mainHead(env).catch(() => null)) !== (await S.meta("seen"))) await sync(env).catch((e) => console.error("sync:", e?.message || e));
+    filled = true; d1Back = false; return;
+  }
   await sync(env);
   if ((await S.ver()) === 0) throw Object.assign(new Error("the registry is starting: try again in a minute"), { status: 503 });
   filled = true;
@@ -677,12 +701,14 @@ async function handle(req, env, ctx) {
 
 export default {
   async fetch(req, env, ctx) {
-    try { if (storeOf(env)) await ready(env, ctx); return cors(req, env, await handle(req, env, ctx)); }
+    // A spare of the request, for a second go on main once the database has read its body and refused.
+    const spare = storeOf(env) && req.clone ? req.clone() : req; let tries = 0;
+    try { return cors(req, env, await orMain(env, async () => { const q = tries++ ? spare : req; if (storeOf(env)) await ready(env, ctx); return handle(q, env, ctx); })); }
     catch (e) { const m = String(e?.message || e), lim = storeOf(env) && e?.status !== 429 && overLimit(m);
       return cors(req, env, json({ error: lim ? LIMIT_SAID : m }, lim ? 429 : e?.status && e.status < 600 ? e.status : 500)); }
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(draftClock(env).catch((e) => console.error("draft clock:", e?.message || e)));
+    ctx.waitUntil(orMain(env, () => draftClock(env)).catch((e) => console.error("draft clock:", e?.message || e)));
     if (storeOf(env)) ctx.waitUntil(sync(env).catch((e) => console.error("sync:", e?.message || e)));
   },
 };

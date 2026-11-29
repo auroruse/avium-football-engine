@@ -38,7 +38,7 @@ const RATING = (nullable) => `${nullable ? "json_type(data, '$.ovr') IS NULL OR 
 // D1 takes a GLOB pattern of 50 bytes at most, so a colour is checked in its parts.
 const HEX = (f) => `(length(json_extract(data, '$.${f}')) = 7 AND substr(json_extract(data, '$.${f}'), 1, 1) = '#' AND substr(json_extract(data, '$.${f}'), 2) NOT GLOB '*[^0-9A-Fa-f]*')`;
 const ROW = "key TEXT PRIMARY KEY, ord REAL NOT NULL, ver INTEGER NOT NULL, data TEXT NOT NULL CHECK (json_valid(data))";
-const TABLES = ["meta", "guard", "paths", "players", "managers", "teams", "leagues", "rows", "lines", "bodies", "gone", "pending", "commits", "synced"];
+const TABLES = ["meta", "guard", "paths", "players", "managers", "teams", "leagues", "rows", "lines", "bodies", "gone", "pending", "commits", "synced", "snap"];
 export const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v)",
   "CREATE TABLE IF NOT EXISTS guard (ok INTEGER NOT NULL, CONSTRAINT stale CHECK (ok = 1))",
@@ -65,6 +65,9 @@ export const SCHEMA = [
   ...["players", "managers", "teams", "leagues", "rows", "gone", "paths"].map(t => `CREATE INDEX IF NOT EXISTS ${t}_ver ON ${t} (ver)`),
   "INSERT OR IGNORE INTO meta (k, v) VALUES ('ver', 0)",
   "INSERT OR IGNORE INTO meta (k, v) VALUES ('lease', 0)",
+  // The whole database as of one version, in a few large rows, so a worker starting cold reads a handful of rows and
+  // what changed since instead of every row there is (Cloudflare counts rows read, not bytes).
+  "CREATE TABLE IF NOT EXISTS snap (n INTEGER PRIMARY KEY, ver INTEGER NOT NULL, part TEXT NOT NULL)",
 ];
 
 // ── a file as rows, and back ──
@@ -81,7 +84,8 @@ export function shapeOf(path, text) {
       }
     } catch {}
   }
-  if (isLines(path)) return { kind: "lines", lines: text.split("\n") };
+  // A log (.tsv) is one body: Cloudflare counts rows, so a changed ledger costs one row read and written, not a row a
+  // line. Logs kept as lines before this read as they did, and become a body at their next save.
   return { kind: "body", body: text };
 }
 function textOf(path, p, s) {
@@ -109,11 +113,15 @@ class Snapshot {
   // Every file it holds that the mirror writes to main.
   files() { return [...this.paths.keys()].filter(p => !p.startsWith("list:")); }
   clone(ver) { const s = new Snapshot(ver); s.paths = new Map(this.paths); s.rows = new Map(this.rows); s.lines = new Map(this.lines); s.bodies = new Map(this.bodies); s.gone = [...this.gone]; return s; }
+  dump() { return JSON.stringify({ ver: this.ver, paths: [...this.paths], rows: [...this.rows], lines: [...this.lines], bodies: [...this.bodies], gone: this.gone }); }
+  static from(t) { const o = JSON.parse(t), s = new Snapshot(Number(o.ver));
+    s.paths = new Map(o.paths); s.rows = new Map(o.rows); s.lines = new Map(o.lines); s.bodies = new Map(o.bodies); s.gone = o.gone; return s; }
 }
 
 // CLOUDFLARE'S LIMITS: a database over its allowance for the day (rows read or written, on the free plan) or too busy to
 // answer says so in its error; the registry says it plainly, and nothing was written.
 export const overLimit = (m) => /limit|exceed|quota|too many|overloaded|rate/i.test(String(m || "")) && !/CHECK|constraint|pattern/i.test(String(m || ""));
+export const overloaded = (m) => /overloaded|queued|too many requests/i.test(String(m || ""));
 export const LIMIT_SAID = "the registry is over Cloudflare's database limit for today; nothing was saved, try again after midnight UTC";
 const SQL_PARAM = 400_000;   // a bound parameter's length, well under D1's 2 MB a value
 function chunks(list, size = (x) => JSON.stringify(x).length) {
@@ -142,7 +150,7 @@ export function ordsFor(old, rows) {
 }
 
 export class Store {
-  constructor(db) { this.db = db; this.snap = null; this.ready = null; }
+  constructor(db) { this.db = db; this.snap = null; this.ready = null; this.loading = null; this.keptVer = null; }
   // The tables, made once a worker. A database never filled (version 0) is made afresh, so a table's checks can change
   // until the first fill; after it, a change to them is a migration of its own.
   init() {
@@ -152,11 +160,20 @@ export class Store {
       await this.db.batch(SCHEMA.map(q => this.db.prepare(q)));
     })().catch(e => { this.ready = null; throw e; }));
   }
-  async ver() { await this.init(); const r = await this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first(); return Number(r?.v ?? 0); }
+  // Asked at once, asked once (a save reads ten files, each asking).
+  async ver() { await this.init();
+    return (this.verAsk ??= this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first().then(r => Number(r?.v ?? 0)).finally(() => { this.verAsk = null; })); }
   // The database as it is now: the snapshot kept while nothing has saved since, else read again whole.
+  // Callers at once share one read.
   async current() {
     const v = await this.ver();
-    if (this.snap?.ver === v) return this.snap;
+    // A version asked before this worker's own save is older than the snapshot it keeps: the snapshot is the newer.
+    if (this.snap && this.snap.ver >= v) return this.snap;
+    return (this.loading ??= this.load(v).finally(() => { this.loading = null; }));
+  }
+  async load(v) {
+    if (!this.snap) this.snap = await this.kept().catch(() => null);
+    if (this.snap && this.snap.ver >= v) return this.snap;
     if (this.snap && v > this.snap.ver) { const s = await this.since(this.snap).catch(() => null); if (s) return (this.snap = s); }
     const q = (s) => this.db.prepare(s);
     const [meta, paths, players, managers, teams, leagues, rows, lines, bodies, gone] = await this.db.batch([
@@ -186,7 +203,9 @@ export class Store {
       q("SELECT path, body FROM bodies WHERE path IN (SELECT path FROM paths WHERE kind = 'body' AND ver > ?)", w),
       q("SELECT path, key, ver FROM gone WHERE ver > ?", w)]);
     const s = old.clone(Number(meta.results[0]?.v ?? 0));
-    for (const p of paths.results) { const was = old.paths.get(p.path); if (was && was.kind !== p.kind) return null; s.paths.set(p.path, { kind: p.kind, ver: Number(p.ver) }); }
+    for (const p of paths.results) { const was = old.paths.get(p.path);
+      if (was && was.kind !== p.kind) { if (was.kind === "lines" && p.kind === "body") s.lines.delete(p.path); else return null; }
+      s.paths.set(p.path, { kind: p.kind, ver: Number(p.ver) }); }
     const changed = new Map();
     Object.keys(RECORD_TABLE).forEach((path, i) => { if ([players, managers, teams, leagues][i].results.length) changed.set(path, [players, managers, teams, leagues][i].results); });
     for (const r of rows.results) { if (!changed.has(r.path)) changed.set(r.path, []); changed.get(r.path).push(r); }
@@ -266,7 +285,7 @@ export class Store {
     catch (e) {
       const m = String(e?.message || e);
       if (/stale/.test(m)) { this.snap = null; throw Object.assign(new Error("the registry moved on: read again"), { status: 422 }); }
-      if (overLimit(m)) throw Object.assign(new Error(LIMIT_SAID), { status: 429 });
+      if (overLimit(m)) throw Object.assign(new Error(LIMIT_SAID), { status: 429, cause: m });
       throw Object.assign(new Error("the database refused it: " + m.replace(/^D1_ERROR:\s*/, "")), { status: 400 });
     }
     this.snap = next;
@@ -280,7 +299,7 @@ export class Store {
     for (const [name, path] of Object.entries(live)) {
       const p = s.paths.get(path);
       if (!p || (since != null && p.ver <= since)) continue;
-      if (p.kind === "lines") files[name] = { text: s.text(path) };
+      if (p.kind === "lines" || isLines(path)) files[name] = { text: s.text(path) };
       else if (keyed[name] && p.kind === "rows" && since != null) {
         files[name] = { put: (s.rows.get(path) || []).filter(r => r.ver > since).map(r => JSON.parse(r.data)),
                         drop: s.gone.filter(g => g.path === path && g.ver > since).map(g => g.key) };
@@ -290,6 +309,20 @@ export class Store {
   }
 
   // The mirror's own book-keeping, outside any save's transaction.
+  // THE KEPT COPY (table snap): read by a cold worker, written by the mirror after each export that moved the version.
+  async kept() {
+    const r = (await this.db.prepare("SELECT ver, part FROM snap ORDER BY n").all()).results;
+    if (!r.length || r.some(x => x.ver !== r[0].ver)) return null;
+    const s = Snapshot.from(r.map(x => x.part).join(""));
+    this.keptVer = s.ver; return s;
+  }
+  async keep(s) {
+    if (this.keptVer === s.ver) return;
+    const t = s.dump(), parts = [];
+    for (let i = 0; i < t.length; i += SQL_PARAM) parts.push(t.slice(i, i + SQL_PARAM));
+    await this.db.batch([this.db.prepare("DELETE FROM snap"), ...parts.map((p, n) => this.db.prepare("INSERT INTO snap (n, ver, part) VALUES (?, ?, ?)").bind(n, s.ver, p))]);
+    this.keptVer = s.ver;
+  }
   async verOf(sha) { await this.init(); const r = await this.db.prepare("SELECT ver FROM commits WHERE sha = ?").bind(sha).first(); return r ? Number(r.ver) : null; }
   async synced() { await this.init(); return new Map((await this.db.prepare("SELECT path, gsha FROM synced").all()).results.map(r => [r.path, r.gsha])); }
   async meta(k) { await this.init(); return (await this.db.prepare("SELECT v FROM meta WHERE k = ?").bind(k).first())?.v ?? null; }
@@ -340,12 +373,13 @@ export function merge3(path, base, theirs, ours) {
     } catch { return theirs; }
   }
   if (isLines(path)) {
-    // A log: its header and its lines, each counted, so a line written twice stays twice.
+    // A log: its header and its lines, each counted, so a line written twice stays twice; a line both sides added (the
+    // same save put on main by hand while the database held it) is one line.
     const L = (x) => String(x ?? "").split("\n").filter((l, i, a) => !(i === a.length - 1 && l === ""));
     const b = L(base), t = L(theirs), o = L(ours), count = (xs) => xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
-    const bc = count(b.slice(1)), tc = count(t.slice(1)), drop = new Map(), add = [], met = new Map();
+    const bc = count(b.slice(1)), tc = count(t.slice(1)), oc = count(o.slice(1)), drop = new Map(), add = [], met = new Map();
     for (const [x, n] of bc) if ((tc.get(x) || 0) < n) drop.set(x, n - (tc.get(x) || 0));
-    for (const x of t.slice(1)) { met.set(x, (met.get(x) || 0) + 1); if (met.get(x) > (bc.get(x) || 0)) add.push(x); }
+    for (const x of t.slice(1)) { met.set(x, (met.get(x) || 0) + 1); if (met.get(x) > Math.max(bc.get(x) || 0, oc.get(x) || 0)) add.push(x); }
     const kept = o.slice(1).filter(x => { const n = drop.get(x) || 0; if (!n) return true; drop.set(x, n - 1); return false; });
     return [t[0], ...kept, ...add].join("\n") + (theirs.endsWith("\n") ? "\n" : "");
   }

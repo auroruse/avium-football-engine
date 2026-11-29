@@ -78,7 +78,7 @@ globalThis.fetch = async (url, opts = {}) => {
   }
   if (p.startsWith("/git/blobs/")) { const t = blobs.get(p.split("/").pop()); return t == null ? reply({ message: "Not Found" }, 404) : new Response(t, { status: 200 }); }
   if (p === "/git/trees" && m === "POST") {
-    const b = JSON.parse(opts.body), files = { ...gh.commits.get(b.base_tree.slice(5)) };
+    const b = JSON.parse(opts.body), files = { ...(gh.trees.get(b.base_tree)?.files || gh.commits.get(b.base_tree.slice(5))) };
     for (const e of b.tree) files[e.path] = e.content;
     const sha = "t" + ++gh.n; gh.trees.set(sha, { files, paths: b.tree.map(e => e.path) }); return reply({ sha });
   }
@@ -116,8 +116,8 @@ const tracked = Object.keys(start).filter(p => !p.startsWith("src/presets/") && 
 const off = tracked.filter(p => s.text(p) !== start[p]);
 ok("every file it holds comes back byte for byte", !off.length, off);
 const kinds = Object.fromEntries([...s.paths].map(([p, x]) => [p, x.kind]));
-ok("kept as rows, lines and bodies where each fits", ["players", "requests", "drafts", "loans", "sheets", "activity"].every(f => kinds[`src/data/${f}.json`] === "rows")
-   && kinds["public/avium/pstats/finance.tsv"] === "lines" && kinds["src/data/editors.json"] === "body", kinds);
+ok("records kept as rows, the rest each one body", ["players", "requests", "drafts", "loans", "sheets", "activity"].every(f => kinds[`src/data/${f}.json`] === "rows")
+   && kinds["public/avium/pstats/finance.tsv"] === "body" && kinds["src/data/editors.json"] === "body", kinds);
 ok("the World Cups on file are listed", s.list("public/avium/pstats/wc").includes("1936.tsv") || s.list("public/avium/pstats/wc").length > 0, s.list("public/avium/pstats/wc"));
 ok("nothing was committed to main", !gh.log.length);
 // Another worker, reading the database once now and only what changes after.
@@ -150,10 +150,6 @@ ok("a rating the table cannot hold is refused by the database itself", e?.status
 e = await S.commit(v1, { "src/data/teams.json": dump(T0.map((t, i) => (i === 0 ? { ...t, home: "red" } : t))) }, "x").catch(x => x);
 ok("so is a kit that is not a colour", e?.status === 400, e?.message);
 
-{ const real = DB.batch; DB.batch = async () => { throw new Error("D1_ERROR: Exceeded maximum daily rows written: SQLITE_ERROR"); };
-  const v = (await S.current()).ver, w = await call("/save", { method: "POST", session: skj, body: { cart: { v: 1, players: {}, teams: { [K]: { away: "#654321" } } } } });
-  DB.batch = real;
-  ok("over Cloudflare's database limit, the save is refused in plain words", w.status === 429 && /Cloudflare's database limit/.test(w.data?.error) && (await S.current()).ver === v, w); }
 
 console.log("the mirror");
 await sync();
@@ -164,6 +160,18 @@ ok("main reads as the database does", main("src/data/teams.json") === (await S.c
 ok("its commit is known as the version it holds", (await S.verOf(gh.head)) === (await S.current()).ver);
 const n0 = gh.log.length; await sync();
 ok("nothing new, nothing committed", gh.log.length === n0);
+
+console.log("over the limit");
+{ const real = DB.batch, now = Date.now; DB.batch = async () => { throw new Error("D1_ERROR: Exceeded maximum daily rows written: SQLITE_ERROR"); };
+  const v = (await S.current()).ver, n = gh.log.length, w = await call("/save", { method: "POST", session: skj, body: { cart: { v: 1, players: {}, teams: { [K]: { away: "#654321" } } } } });
+  DB.batch = real;
+  ok("over Cloudflare's database limit, the save goes to main instead", w.status === 200 && gh.log.length === n + 1 && JSON.parse(main("src/data/teams.json")).find(t => teamKey(t) === K).away === "#654321" && (await S.current()).ver === v, w);
+  r = await call("/draft");
+  ok("and until midnight UTC the worker reads main", r.status === 200 && gh.log.length === n + 1);
+  Date.now = () => now() + 86400e3;
+  try { r = await call("/draft"); await settle(); } finally { Date.now = now; }
+  s = await S.current();
+  ok("after it, main's commits come into the database before it answers", r.status === 200 && JSON.parse(s.rows.get("src/data/teams.json").find(q => q.key === K).data).away === "#654321" && s.ver > v); }
 
 console.log("main's own changes merged in");
 // The overseer renames a man through the registry while a script on main changes his rating and a ledger line is added.
@@ -199,6 +207,38 @@ ok("and the log marks it undone", (r.data?.activity || []).find(q => q.id === mi
 console.log("another worker");
 { const a = await S2.current(), b = await new St.Store(DB).current(), diff = b.files().filter(p => a.text(p) !== b.text(p));
   ok("brought up to now by what changed alone, it reads as a fresh read does", a.ver === b.ver && !diff.length && a.files().length === b.files().length, diff); }
+
+console.log("reading cheaply");
+await sync();
+{ const cold = new St.Store(DB), real = DB.batch; let full = 0;
+  DB.batch = async (list) => { if (list.some(q => /FROM lines ORDER BY path, n/.test(q.sql))) full++; return real.call(DB, list); };
+  const [a, b] = await Promise.all([cold.current(), cold.current()]);
+  DB.batch = real;
+  const kept = DB.raw.prepare("SELECT count(*) n, min(ver) v FROM snap").get();
+  ok("the mirror keeps a copy of the database in a few rows", kept.n > 0 && kept.n < 20 && kept.v === a.ver, kept);
+  ok("a cold worker starts from it, and two reads at once share it, with no whole read", a === b && full === 0, full);
+  const c = await new St.Store(DB).current(), d = b.files().filter(p => c.text(p) !== b.text(p));
+  ok("and it reads as the database does", c.ver === b.ver && !d.length, d); }
+
+console.log("a log kept as lines, as before");
+{ const T = "public/avium/pstats/trades.tsv", text = (await S.current()).text(T), raw = DB.raw, v = (await S.current()).ver;
+  raw.exec("BEGIN"); raw.prepare("DELETE FROM bodies WHERE path = ?").run(T);
+  text.split("\n").forEach((l, n) => raw.prepare("INSERT INTO lines (path, n, line) VALUES (?, ?, ?)").run(T, n, l));
+  raw.prepare("UPDATE paths SET kind = 'lines' WHERE path = ?").run(T); raw.prepare("DELETE FROM snap").run(); raw.exec("COMMIT");
+  const before = await (async () => { const x = new St.Store(DB); x.kept = async () => null; return x.current(); })();
+  ok("still reads as it did", before.text(T) === text && before.paths.get(T).kind === "lines");
+  S.snap = null; const w = await S.commit(v, { [T]: text + "1936\tx\n" }, null).catch(e => e);
+  const after = await new St.Store(DB).current(), behind = new St.Store(DB); behind.kept = async () => null; behind.snap = before;
+  const caught = await behind.current();
+  ok("its next save makes it one body, the lines gone", typeof w === "number" && after.paths.get(T).kind === "body" && after.text(T) === text + "1936\tx\n"
+     && raw.prepare("SELECT count(*) n FROM lines WHERE path = ?").get(T).n === 0, [w, after.paths.get(T), after.text(T) === text + "1936\tx\n", raw.prepare("SELECT count(*) n FROM lines WHERE path = ?").get(T).n]);
+  ok("and a worker that read it as lines follows by what changed", caught.text(T) === text + "1936\tx\n" && !caught.lines.has(T)); }
+
+console.log("a save on both sides");
+{ const P = "public/avium/pstats/finance.tsv", base = "H\na\nb\n", ours = "H\na\nb\nx\ny\n", theirs = "H\na\nb\nx\ny\nz\n";
+  ok("lines both sides added come in once, main's own after them", St.merge3(P, base, theirs, ours) === "H\na\nb\nx\ny\nz\n", St.merge3(P, base, theirs, ours));
+  ok("a line main wrote twice still comes in twice", St.merge3(P, base, "H\na\nb\nz\nz\n", ours) === "H\na\nb\nx\ny\nz\nz\n"); }
+ok("busy is not the day's allowance", St.overloaded("D1_ERROR: D1 DB is overloaded. Requests queued for too long.") && !St.overloaded("D1_ERROR: Exceeded maximum daily rows written"));
 
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);
