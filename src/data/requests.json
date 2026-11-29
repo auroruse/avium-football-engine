@@ -275,5 +275,39 @@
   "locks": [
    "p:p5177"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-29T15:49:39.318Z",
+  "approved": [],
+  "id": "a10a9cc6",
+  "kind": "deal",
+  "team": "t0011",
+  "teamName": "Velesi Prauvenburg",
+  "sides": [
+   "t0011",
+   "t0410"
+  ],
+  "names": {
+   "t0011": "Velesi Prauvenburg",
+   "t0410": "FK Yuchayurqu"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p6687",
+    "to": "t0011",
+    "fee": 19500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0410": [
+    "cornafiable"
+   ]
+  },
+  "locks": [
+   "p:p6687"
+  ]
  }
 ]
