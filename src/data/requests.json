@@ -379,7 +379,12 @@
   },
   "locks": [
    "p:p6563"
-  ]
+  ],
+  "declined": {
+   "by": "cornafiable",
+   "at": "2026-11-29T12:40:25.329Z",
+   "note": "Deemed too important of a player for the club"
+  }
  },
  {
   "by": "zezelandnationstates-hash",
