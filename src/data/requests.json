@@ -570,40 +570,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-29T12:01:16.705Z",
-  "approved": [],
-  "id": "83e2b677",
-  "kind": "deal",
-  "team": "t0194",
-  "teamName": "Legio Augusta",
-  "sides": [
-   "t0194",
-   "t0267"
-  ],
-  "names": {
-   "t0194": "Legio Augusta",
-   "t0267": "IFK Eyrborg"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1508",
-    "to": "t0267",
-    "fee": 6500000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0267": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1508"
-  ]
- },
- {
   "by": "SwiftorArrow",
   "at": "2026-11-29T11:28:59.555Z",
   "approved": [],
