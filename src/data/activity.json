@@ -1,5 +1,154 @@
 [
  {
+  "id": "9fcd9fa5",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T12:50:10.696Z",
+  "what": "accept",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0009",
+    "name": "SV Bairath Mürrental",
+    "field": "squad",
+    "from": [
+     "p0129",
+     "p0130",
+     "p0885",
+     "p0132",
+     "p1063",
+     "p0134",
+     "p0135",
+     "p0143",
+     "p0137",
+     "p0138",
+     "p0139",
+     "p0140",
+     "p0131",
+     "p0133",
+     "p0141",
+     null,
+     "p0136",
+     "p0142",
+     null,
+     null,
+     null,
+     "p0144"
+    ],
+    "to": [
+     "p0129",
+     "p0130",
+     "p0885",
+     "p0132",
+     "p1063",
+     "p0134",
+     "p0135",
+     "p0143",
+     "p0137",
+     "p0138",
+     "p0139",
+     null,
+     "p0131",
+     "p0133",
+     "p0141",
+     null,
+     "p0136",
+     "p0142",
+     null,
+     null,
+     null,
+     "p0144"
+    ]
+   },
+   {
+    "kind": "teams",
+    "id": "t0150",
+    "name": "Musta Roudanjärvi",
+    "field": "squad",
+    "from": [
+     "p2582",
+     "p2504",
+     "p1173",
+     "p1174",
+     "p2577",
+     "p1165",
+     "p2579",
+     "p1115",
+     "p2586",
+     "p1203",
+     "p2581",
+     null,
+     "p1423",
+     "p2583",
+     null,
+     null,
+     "p2578",
+     "p2584",
+     "p2585",
+     "p2580",
+     null,
+     null
+    ],
+    "to": [
+     "p0140",
+     "p2504",
+     "p1173",
+     "p1174",
+     "p2577",
+     "p1165",
+     "p2579",
+     "p1115",
+     "p2586",
+     "p1203",
+     "p2581",
+     "p2582",
+     "p1423",
+     "p2583",
+     null,
+     null,
+     "p2578",
+     "p2584",
+     "p2585",
+     "p2580",
+     null,
+     null
+    ]
+   }
+  ],
+  "money": {
+   "rows": [
+    {
+     "season": 1936,
+     "date": "2026-11-29T12:50:10.419Z",
+     "team": "t0150",
+     "club": "Musta Roudanjärvi",
+     "line": "fee",
+     "amount": -3500000,
+     "ref": "p0140",
+     "by": "zezelandnationstates-hash"
+    },
+    {
+     "season": 1936,
+     "date": "2026-11-29T12:50:10.419Z",
+     "team": "t0009",
+     "club": "SV Bairath Mürrental",
+     "line": "fee",
+     "amount": 3500000,
+     "ref": "p0140",
+     "by": "zezelandnationstates-hash"
+    }
+   ],
+   "picks": [],
+   "lent": [
+    {
+     "id": "p0140",
+     "from": "t0009",
+     "to": "t0150"
+    }
+   ],
+   "ended": []
+  }
+ },
+ {
   "id": "0cce7d0c",
   "by": "cornafiable",
   "at": "2026-11-29T12:48:23.001Z",
