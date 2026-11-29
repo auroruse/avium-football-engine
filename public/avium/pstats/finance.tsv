@@ -2777,3 +2777,7 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-29T07:11:12.555Z	t0154	Åulot FK	fee	25000000	p1617	zezelandnationstates-hash
 1936	2026-11-29T07:17:40.955Z	t0147	Roudanjärvi JK	fee	-16700000	p1258	zezelandnationstates-hash
 1936	2026-11-29T07:17:40.955Z	t0155	Murmánska Partisani	fee	16700000	p1258	zezelandnationstates-hash
+1936	2026-11-29T07:18:57.703Z	t0155	Murmánska Partisani	fee	-30100000	p5234	zezelandnationstates-hash
+1936	2026-11-29T07:18:57.703Z	t0277	Szatmár SK	fee	30100000	p5234	zezelandnationstates-hash
+1936	2026-11-29T07:18:57.703Z	t0277	Szatmár SK	fee	-2000000	p1378	zezelandnationstates-hash
+1936	2026-11-29T07:18:57.703Z	t0155	Murmánska Partisani	fee	2000000	p1378	zezelandnationstates-hash
