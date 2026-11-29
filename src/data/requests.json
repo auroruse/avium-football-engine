@@ -47,5 +47,20 @@
    ]
   },
   "locks": []
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-11-29T02:28:44.989Z",
+  "approved": [],
+  "id": "23091e3e",
+  "kind": "portrait",
+  "player": "p7038",
+  "teamName": "Bertrand Cayla",
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
