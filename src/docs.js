@@ -1,6 +1,6 @@
 // THE DOCUMENTATION (gear menu), written for Avium's editors and readers in plain terms. It runs from first use to how
-// the engine works: Basics, Browsing, Matches, Tournaments and Editing are how to use the app; Players, Tactics and The
-// Engine are how it plays. A page is a topic and a section a question. A block is one of:
+// the engine works: Basics, Browsing, Matches, Tournaments and Editing are how to use the app; Players, Finances, Tactics
+// and The Engine are how it plays. Finances reads its figures off src/data/finance.js, so it cannot drift from the books. A page is a topic and a section a question. A block is one of:
 //   "text"                          a paragraph
 //   { dl: [[term, text]] }          a list of terms, each a name the app itself uses (a button, a setting, a panel)
 //   { tbl: { head, rows, w, sm } }  a table, where the rows really have columns (w: widths in pixels, the last left to fill)
@@ -9,6 +9,8 @@
 // Explanation is written as paragraphs. A paragraph is never cut into labelled boxes to look like a figure.
 // A section keeps its id when it moves, so an address copied before a reorganisation still opens it; DOC_MOVED holds the
 // pages that were renamed.
+import { F } from "./data/finance.js";
+
 export const DOC_MOVED = { app: "browsing", start: "basics", styles: "tactics", ratings: "players" };
 export const DOCS = [
   { id: "basics", title: "Basics", sections: [
@@ -84,18 +86,8 @@ export const DOCS = [
       "Each row is one player, manager or draft pick: his nation, and his age, rating and value when he moved, the club he left and the club he joined with each one's league, the OOC date and time in your own time zone, and the fee. A signing from free agency reads Free Transfer, a loan reads Loan, and a release reads Released; a free agent comes from Free Agency and a released player goes to it. In date order the rows of one deal stand together, and a deal of more than one row has a head with its kind and its clubs. A player moved for nothing in a swap reads Swap Deal; hover it for every player in the deal with his value. A draft pick is a row of its own with the fee paid for it. Player, Age, Rtg, Value, OOC Date and Fee sort the table.",
     ] },
     { id: "finances", title: "Finances", body: [
-      "Every Avium club in a league has books. Nobody sets a figure in them: the engine works a season out when the league's season is filed, from the club's ground, its following, its league and its table, and the result is added to the club's balance. The balance is its transfer budget.",
-      { dl: [
-        ["Gate Receipts", "Home games times the crowd times the ticket. The crowd comes from the club's following and never passes the ground's capacity; a side that finished above the place its rating gave it draws more. A ticket costs more in a richer city."],
-        ["League Share", "Sixty per cent of the league's pot, shared equally. A league's pot follows its tier, the quality of its clubs and the size and wealth of its nation."],
-        ["Prize Money", "The other forty per cent by final place, and a sum for each round reached in the domestic cup, the Club World Cup and the Shield."],
-        ["Commercial", "Sponsors and shirts, from the following, the city's wealth and the league's market."],
-        ["Player Wages", "Each league pays out 55% of what its clubs took in. A player's wage is his share of that, by what a player of his rating and position is worth at his peak, so the same player is paid more in a richer league."],
-        ["Manager, Ground, Overheads", "The manager's wage, the cost of the ground, and 15% of everything the club took in."],
-      ] },
-      "A club is followed in every city of its nation, less the further away the city is: fully at home, half as strongly a hundred kilometres off. How much of a city follows football grows with the clubs that reach it, from one person in twenty toward a third, and those followers are split between the clubs by league level, honours and recent finishes. Success also travels: a club that has won recently is followed the length of its nation, whatever the distance. A title or a cup counts in full the season it is won and fades over about ten years to a quarter, which history keeps; a run in the Club World Cup or the Shield counts by the round reached.",
-      "When a season closes, a balance above that season's income is cut to it, then the result is added. A club below zero cannot pay a fee, but can still sell, swap, lend, borrow and sign free agents.",
-      "A club's Finances page shows its balance, where it is followed, its ground, the season's books as a chart and as accounts beside the league's average and the season to come, and every player's wage. Finances in the Registry lists every league, the picked league's clubs as a ledger, and its wages against its income: a dot above the line is a club paying more than its league's share.",
+      "A club's Finances page has its balance with the most it can hold and its projected result, the fees it has paid and received, its wage ratio and where it is followed. Below those are the season's books as a chart and as accounts, set beside the league's average and the season to come with Overheads in its five parts, and then every player's wage. Finances in the Registry lists every league with its pull, its income and how many of its clubs are below zero, then the picked league's clubs as a ledger and the league's wages against its income.",
+      "Finances, its own page in the documentation, explains how each figure is worked out.",
     ] },
     { id: "rating-changes", title: "Rating Changes", body: [
       "Rating Changes lists every ratings refresh on file. Batches, down the left, lists each refresh, newest first, with its rises and falls. Changes, in the middle, lists the picked batch a player a row, searchable and filtered by side or by rises and falls. Sides, on the right, gives each side's net change; picking a side filters Changes to it, and picking it again clears it.",
@@ -407,6 +399,59 @@ export const DOCS = [
     { id: "college-players", title: "College Players", body: [
       "The All-Nichirin Collegiate Championship is Nichirin's third tier: thirty-two college sides in four conferences. A player at a college shows no rating, value or traits, and no rating changes, to anyone but Kirin. Everyone sees his name, positions, age, college, year and figures, his match ratings included. A college side's own rating, its lines and its squad's value still show, and the moment a player leaves a college he shows like anyone else.",
       "A college course runs four years, First Year to Final Year. A player's year stands on his page where a value would.",
+    ] },
+  ] },
+  { id: "finances", title: "Finances", sections: [
+    { id: "the-books", title: "The Books", body: [
+      "Every Avium club in a league keeps books. College sides and national sides have none, and Arterra has no money at all. Nobody types a figure into them: when a league's season is filed, the engine works out each club's season from its ground, its city, its following, its league, its final place and its squad, and writes it into the ledger.",
+      "A season has four lines of income and four of costs. Gate Receipts is what the home crowds paid, League Share the club's equal part of the league's pot, Prize Money the rest of the pot by final place along with the cups, and Commercial its sponsors and everything sold under its name. Against those stand Player Wages, the Manager's wage, the Ground, and Overheads, which is the cost of running the club. The result is income less costs.",
+      "The result goes onto the club's balance, which is its transfer budget. Fees move money from one balance to another without making or losing any.",
+    ] },
+    { id: "the-league", title: "A League's Money", body: [
+      `A league's pull sets how much its clubs can earn. It starts from the tier (${F.TIER.join(", ")} from the first tier down), doubles for every ${F.QUAL_STEP} points its clubs' average rating stands above ${F.QUAL_AT}, halves for every ${F.QUAL_STEP} below, and rises with the size of the nation's economy, though less than in step.`,
+      `The pot for a season is $${F.POT / 1e6}M times the pull for a league of twenty clubs, and smaller in proportion for a smaller league. ${Math.round(F.POT_EQUAL * 100)}% of it is League Share, the same for every club. The other ${Math.round((1 - F.POT_EQUAL) * 100)}% is prize money in even steps: the bottom club takes one share, the next two, and so on up to the champion, who takes as many shares as the league has clubs.`,
+    ] },
+    { id: "following", title: "Following", body: [
+      "Gate receipts and commercial income both come from a club's following, the number of people who follow it.",
+      `A club is followed in every city of its nation, at full strength at home, about half as strongly ${Math.round(F.REACH_KM * Math.LN2 / 10) * 10} kilometres away, and hardly at all a few hundred kilometres out. The share of a city that follows football at all grows with the clubs that reach it, from ${Math.round(F.FOLLOW_MIN * 100)}% of its people toward ${Math.round(F.FOLLOW_MAX * 100)}%, and those followers are split between the clubs by how strongly each one reaches.`,
+      `That strength is the club's weight. A second-tier club weighs ${F.SPLIT_TIER[1]} of a first-tier one and a third-tier club ${F.SPLIT_TIER[2]}. Honours add to it, and so do the last three finishes, the latest counting most: a run of top places makes a club ${F.RECENT_HI} times as strong and a run of bottom places ${F.RECENT_LO}. A league title counts ${F.HONOUR.title}, a domestic cup ${F.HONOUR.cup}, the Club World Cup ${F.HONOUR.cwc} and the Shield ${F.HONOUR.cws}, and every season in a top flight adds a little. An honour counts in full the season it is won, then halves every ${F.HONOUR_HALF} years toward a quarter of itself, which the club keeps for good. A run in the Club World Cup or the Shield counts as part of a win by the round reached, a final as half of one.`,
+      "A club that has won recently is also followed the length of its nation, on top of its own region, so a champion from a small city still draws people from the capital.",
+      `Colonies keep their nation's code, so clubs are followed there too, at ${Math.round(F.OVERSEAS * 100)}% of what they would have if the colony were at home.`,
+      "A club's Finances page shows its followers, how many of them live in its own city, and every city that follows it, with how many people and what share.",
+    ] },
+    { id: "income", title: "Income", body: [
+      `Gate Receipts is every home game in the league and the cups, times the crowd, times the ticket. A bigger following draws a bigger crowd and a stronger league a slightly bigger one, a lower tier draws less, and no crowd is larger than the ground. A side that finishes well above the place its rating gave it draws up to ${Math.round(F.FORM_SWING * 100)}% more, and one well below it up to ${Math.round(F.FORM_SWING * 100)}% less. A ticket costs $${F.TICKET} in a first tier in a city of middling wealth, more in a richer city and less in a poorer one or a lower tier.`,
+      `League Share is ${Math.round(F.POT_EQUAL * 100)}% of the pot, the same for every club in the league.`,
+      `Prize Money is the rest of the pot by final place, plus the cups. A domestic cup's pot follows the nation's top league and pays a share for every round a club reaches, and the club keeps what each round paid, so the winner takes ${Math.round(F.CUP_ROUNDS.Winner * 100)}% of the pot on top of everything before. The Club World Cup pays every club the same by the round it went out in, from $${F.CWC.Group / 1e6}M for the group to $${F.CWC.Winner / 1e6}M for the winner, and the Shield pays ${Math.round(F.CWS_SHARE * 100)}% of that.`,
+      "Commercial comes from the following, the wealth of the club's city and the league's pull. It grows more slowly than the following: four times the followers brings about twice the commercial income.",
+      "The books read the league's newest season on file, with each club at the place it finished. A league with no season on file is read as a standard year, each club at the place its rating gives it.",
+    ] },
+    { id: "wages", title: "Wages", body: [
+      `A league pays its players about ${Math.round(F.WAGE_SHARE * 100)}% of what its clubs take in. Each player has a weight, from what a player of his rating and position is worth at his peak, with no age or form in it, so two players of the same rating at the same position weigh the same. His wage is his weight times his club's pay.`,
+      `The weight climbs steeply with rating up to a peak value of $${F.WAGE_KNEE / 1e6}M and slowly above it, so a star earns several times a regular starter's wage.`,
+      `A club's pay is its league's, moved toward what the club can afford. If the squad would cost more than ${Math.round(F.WAGE_SHARE * 100)}% of the club's income at the league's pay, the club pays everyone less; if it would cost less, the club pays everyone more, between ${F.WAGE_CLUB[0]} and ${F.WAGE_CLUB[1]} times the league's. Every club's wages end up between about half and three quarters of its income, and a player earns more at a rich club than at a poor one in the same league. His wage changes when he moves, and Trades shows what he would earn at the club he would join.`,
+      `A manager is paid ${F.MANAGER} of what a player of his rating would be, at his club's pay. A player on loan is paid by the club he plays for.`,
+    ] },
+    { id: "costs", title: "Ground And Overheads", body: [
+      `Ground is ${Math.round(F.GROUND * 100)}% of what the ground would take sold out for every home league game, so a big ground costs more to keep whether or not it fills.`,
+      `Overheads are everything else it costs to run the club, and the accounts show them in five parts under Overheads. Matchday is ${Math.round(F.OPS.gate * 100)}% of the gate. Selling is ${Math.round(F.OPS.commercial * 100)}% of commercial income, which pays for the goods and for the people who sell them and the sponsorships. Administration is ${Math.round(F.OPS.media * 100)}% of the league share and prize money. Staff And Offices is a sum for the club's staff, academy and offices that follows its league's pull and costs more in a richer city. Travel is every away league game at the average distance on the map to the league's other grounds, $${F.OPS_KM} a kilometre and less in a lower league, so a club far from the rest of its league pays the most.`,
+      "Overheads come to about a quarter of a club's income, a little more for a club with a large commercial side or a long way to travel.",
+    ] },
+    { id: "the-balance", title: "Closing A Season", body: [
+      "A league's season closes when it is filed, and every club in the league gets that season's eight lines in the ledger. First a balance above the season's income is cut down to it, on its own row called Over The Cap, so no club can hold more than a year's income. Then the season's result is added. The loans that the league's season ends fall due at the same time.",
+      "A club below zero cannot pay a fee. It can still sell, swap, lend, borrow and sign free agents, and its next result goes onto its balance like anyone's.",
+      "A closed season stays as it was written, so a change to how the books work first shows in the season to come.",
+    ] },
+    { id: "projection", title: "The Season To Come", body: [
+      "Projected, in a club's accounts, is next season as the books would read it today: income, ground and overheads from the club and its league as they stand, and wages from the squad it has now at its club's pay. Buy a player and the projected wages rise straight away; sell one and they fall.",
+      "The projected result is what the club would add to its balance if the season closed today, and Projected beside the balance shows the same figure. A projection in red means the club will lose money as things stand.",
+    ] },
+    { id: "deals", title: "Fees, Loans And Picks", body: [
+      "A fee is paid by the club a player joins to the club he leaves, and goes into both ledgers at the same moment. A player goes into a deal at his value and can be given any price, and a swap with no money in it is a deal like any other. No club can end a deal below zero unless the deal leaves it better off than it was.",
+      `Where one editor answers for every club in a deal, Kirin aside, each club must give between ${F.BAND[0]} and ${F.BAND[1]} times what it gets, so one person cannot move money between their own clubs for nothing.`,
+      "A loan moves a player for a season. The club he joins pays his wage, and once its league's season has closed either club can send him back.",
+      `A college draft pick has a price like a player's. Its value falls with its place in the draft, from $${F.PICK_CURVE[0][1] / 1e6}M for the first pick to $${F.PICK_CURVE[5][1] / 1e6}M by the ${F.PICK_CURVE[5][0]}th and $${F.PICK_CURVE[6][1] / 1e6}M by the ${F.PICK_CURVE[6][0]}th, and a pick bought or sold goes into the ledger with its fee.`,
+      "Signing a free agent and releasing a player cost nothing.",
     ] },
   ] },
   { id: "tactics", title: "Tactics", sections: [

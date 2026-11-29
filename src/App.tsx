@@ -45,7 +45,7 @@ import { activitySize, publicLog } from "./data/activity.js";
 import { cartItems, withoutItem } from "./data/cart.js";
 import { arrangeBench, placeFor, vacate, without } from "./data/squads.js";
 import { dealMoney, dealPlan } from "./data/deals.js";
-import { COSTS as FIN_COSTS, F as FIN, INCOME as FIN_INCOME, LINE_NAME as FIN_LINE, LINE_SHORT as FIN_SHORT, balancesOf, booksSet, feesOf, managerWage, parseLedger, pickValue, projection, seasonsOf, wageOf } from "./data/finance.js";
+import { COSTS as FIN_COSTS, F as FIN, INCOME as FIN_INCOME, LINE_NAME as FIN_LINE, LINE_SHORT as FIN_SHORT, OPS_NAME as FIN_OPS_NAME, OPS_PARTS as FIN_OPS, balancesOf, booksSet, feesOf, managerWage, parseLedger, pickValue, projection, seasonsOf, wageOf } from "./data/finance.js";
 import booksRec from "./data/books.json";
 import formRec from "./data/form.json";
 import loansRec from "./data/loans.json";
@@ -3513,7 +3513,7 @@ const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23
 const UX_POS_GROUPS = [["GK", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
 // A manager's seats, as the Managers page filters them: a club, a national side, both, or neither.
 // Registry, Teams, Finances: each money column's value off a club's books (finClub).
-const FIN_TM = { bal: c => c.balance, inc: c => c.last.income, wage: c => c.wages, wpct: c => c.wages / (c.last.income || 1), res: c => c.last.result,
+const FIN_TM = { bal: c => c.balance, inc: c => c.last.income, next: c => c.next?.income ?? null, wage: c => c.wages, wpct: c => c.wages / (c.next?.income || c.last.income || 1), res: c => c.last.result,
   fees: c => c.fees.got - c.fees.paid, fans: c => c.detail?.following ?? null };
 const UX_SEATS = [["", "All Seats"], ["club", "Clubs"], ["nt", "National Teams"], ["both", "Both"], ["none", "Free Agents"]];
 // A list table's row height (ux-tbl's): the Players table draws only the rows in view, and arrow keys keep the picked
@@ -19906,7 +19906,7 @@ export default function App() {
     // Each column at the width its widest entry and its heading (with the sort arrow) measured in the browser (11 October
     // 2026); the side's name takes whatever is left, and below the sum the list scrolls inside itself rather than cutting
     // names short.
-    const COLS = nt ? [36, null, 80, 44, 44, 44, 44, 60, 154, 120, 86, 64] : fin ? [40, null, 66, 194, 106, 100, 150, 96, 100, 64]
+    const COLS = nt ? [36, null, 80, 44, 44, 44, 44, 60, 154, 120, 86, 64] : fin ? [40, null, 66, 194, 106, 100, 124, 150, 96, 100, 64]
       : [40, null, 66, 194, 44, 44, 44, 44, 60, 110, 120, 86, 64];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + (nt ? 210 : 214);
     const setView = (v) => { if ((v === "nt") === nt) return; setUxTmView(v); setUxTmNat(""); setUxTmLg(""); setUxTmPick(null);
@@ -19944,7 +19944,7 @@ export default function App() {
               <colgroup>{COLS.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", nt ? "National Team" : "Club", null, true)}
                 {nt ? S("nat", "Conference", null, true) : <>{S("nat", "Nation", null, true)}{S("league", "League", null, true)}</>}
-                {fin ? <>{S("bal", "Balance", "ux-n")}{S("inc", "Income", "ux-n")}{S("wage", "Wages", "ux-n")}{S("fans", "Fanbase", "ux-n")}
+                {fin ? <>{S("bal", "Balance", "ux-n")}{S("inc", "Income", "ux-n")}{S("next", "Projected Income", "ux-n", false, "Next Season's Income")}{S("wage", "Wages", "ux-n")}{S("fans", "Fanbase", "ux-n")}
                   {S("res", "Result", "ux-n")}</>
                 : <>{S("ovr", "OVR", "ux-c")}{S("att", "ATT", "ux-c", false, "Attack")}{S("mid", "MID", "ux-c", false, "Midfield")}{S("def", "DEF", "ux-c", false, "Defence")}
                 {S("bench", "BENCH", "ux-c", false, "Bench")}{S("city", "City", null, true)}{S("style", "Style", null, true)}{S("shape", "Formation", null, true)}</>}
@@ -19957,7 +19957,7 @@ export default function App() {
                   {nt ? <td>{r.conf || dash}</td> : <>
                     <td title={r.natT?.name || r.natCode}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.natCode || "–"}</b></div></td>
                     <td title={r.t.league}><div className="ux-tc"><LeagueCrest league={r.t.league} size={16} /><span><SlideName text={r.t.league} /></span></div></td></>}
-                  {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
+                  {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}{money(fv(r, FIN_TM.next))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
                       <span style={{ color: fv(r, FIN_TM.wpct) > 0.75 ? "var(--ux-loss)" : "var(--ux-text-3)" }}> ({Math.round(100 * fv(r, FIN_TM.wpct))}%)</span></>}</td>
                     <td className="ux-n" style={mono}>{fv(r, FIN_TM.fans) == null ? dash : fv(r, FIN_TM.fans).toLocaleString("en-US")}</td>
                     {money(fv(r, FIN_TM.res), true, true)}</> : <>
@@ -20014,7 +20014,7 @@ export default function App() {
           <dl className="ux-plc-facts ux-tmff">
             <div><dt>Balance</dt><dd style={{ ...mono, color: c.balance < 0 ? "var(--ux-loss)" : undefined }}>{finM(c.balance)}</dd></div>
             <div><dt>Result</dt><dd style={{ ...mono, color: L.result < 0 ? "var(--ux-loss)" : "var(--ux-win)" }}>{finM(L.result, true)}</dd></div>
-            <div><dt>Wage %</dt><dd style={{ ...mono, color: c.wages / (L.income || 1) > 0.75 ? "var(--ux-loss)" : undefined }}>{Math.round(100 * c.wages / (L.income || 1))}%</dd></div>
+            <div><dt>Wage %</dt><dd style={{ ...mono, color: c.wages / (c.next?.income || L.income || 1) > 0.75 ? "var(--ux-loss)" : undefined }}>{Math.round(100 * c.wages / (c.next?.income || L.income || 1))}%</dd></div>
             <div><dt>Value</dt><dd style={mono}>{value != null ? moneyLabel(value) : "–"}</dd></div>
           </dl>
         </section>
@@ -20022,6 +20022,7 @@ export default function App() {
         {uxPanel("Club", null, (
           <dl className="ux-fin-dl">
             {kv("Fees Paid", finM(c.fees.paid))}{kv("Fees Received", finM(c.fees.got))}
+            {c.next && kv("Projected Income", finM(c.next.income))}
             {c.next && kv("Projected", finM(c.next.result, true), c.next.result < 0 ? "ux-fin-dn" : "ux-fin-up")}
             {d && kv("Followers", d.following.toLocaleString("en-US"))}
             {d && kv("Local", d.home.toLocaleString("en-US"))}
@@ -20265,6 +20266,13 @@ export default function App() {
         <td className="ux-n ux-dim" style={mono}>{finM(cost ? -a : a)}</td>
         <td className="ux-n" style={{ ...mono, color: (cost ? dv <= 0 : dv >= 0) ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(cost ? -dv : dv, true)}</td>
         <td className="ux-n ux-sep" style={mono}>{finM(cost ? -nx : nx)}</td></tr>); };
+    // An overheads part (FIN_OPS): a season closed before the parts were kept has only its total, so its part is a dash.
+    const sub = (p) => { const v = last.ops ? last.ops[p] || 0 : null, ms = mates.filter(s => s.ops), a = ms.length ? ms.reduce((t, s) => t + (s.ops[p] || 0), 0) / ms.length : null, nx = next?.ops?.[p], dash = <span className="ux-dim">&#8211;</span>; return (
+      <tr key={"ops:" + p} className="ux-fin-sub"><td>{FIN_OPS_NAME[p]}</td>
+        <td className="ux-n" style={mono}>{v == null ? dash : finM(-v)}</td><td className="ux-n ux-dim" style={mono}>{v == null ? "" : Math.round(100 * v / (last.income || 1)) + "%"}</td>
+        <td className="ux-n" style={mono}>{a == null ? dash : finM(-a)}</td>
+        <td className="ux-n" style={{ ...mono, color: v != null && a != null ? (v <= a ? "var(--ux-win)" : "var(--ux-loss)") : undefined }}>{v != null && a != null ? finM(a - v, true) : dash}</td>
+        <td className="ux-n ux-sep" style={mono}>{nx == null ? dash : finM(-nx)}</td></tr>); };
     const aInc = avg(s => s.income), aCost = avg(s => s.costs);
     const men = c.men.map(id => ({ id, r: recNow(id), wage: finWage(id, k) || 0 })).filter(m => m.r).sort((a, b) => b.wage - a.wage), wmax = Math.max(1, ...men.map(m => m.wage));
     const mgr = idOf(c.team?.manager) ? mgrNow(idOf(c.team.manager)) : null;
@@ -20327,7 +20335,7 @@ export default function App() {
                 <tr className="ux-fin-tot"><td>Income</td><td className="ux-n" style={mono}>{finM(last.income)}</td><td /><td className="ux-n" style={mono}>{finM(aInc)}</td>
                   <td className="ux-n" style={{ ...mono, color: last.income >= aInc ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.income - aInc, true)}</td><td className="ux-n" style={mono}>{finM(next.income)}</td></tr>
                 <tr className="ux-fin-grp"><td colSpan={6}>Costs</td></tr>
-                {FIN_COSTS.map(x => row(x, true))}
+                {FIN_COSTS.map(x => x === "ops" ? <Fragment key={x}>{row(x, true)}{FIN_OPS.map(sub)}</Fragment> : row(x, true))}
                 <tr className="ux-fin-tot"><td>Costs</td><td className="ux-n" style={mono}>{finM(-last.costs)}</td><td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.costs / (last.income || 1))}%</td>
                   <td className="ux-n" style={mono}>{finM(-aCost)}</td><td className="ux-n" style={{ ...mono, color: last.costs <= aCost ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(aCost - last.costs, true)}</td>
                   <td className="ux-n" style={mono}>{finM(-next.costs)}</td></tr>

@@ -105,6 +105,10 @@ export const INCOME = ["gate", "tv", "prize", "commercial"], COSTS = ["wages", "
 export const LINE_NAME = { gate: "Gate Receipts", tv: "League Share", prize: "Prize Money", commercial: "Commercial", wages: "Player Wages", staff: "Manager",
   ground: "Ground", ops: "Overheads", cap: "Over The Cap", fee: "Fees", cash: "Cash" };
 // The same lines in a word, for a chart's axis.
+// Overheads in their parts (29 November 2026: "Overhead should be broken down into subsections in the accounts"): a
+// season closed since then has a ledger row of its overheads for each, its part in REF.
+export const OPS_PARTS = ["matchday", "selling", "admin", "staff", "travel"];
+export const OPS_NAME = { matchday: "Matchday", selling: "Selling", admin: "Administration", staff: "Staff And Offices", travel: "Travel" };
 export const LINE_SHORT = { gate: "Gate", tv: "League", prize: "Prizes", commercial: "Commercial", wages: "Wages", staff: "Manager", ground: "Ground", ops: "Overheads" };
 
 // ── WHO HAS BOOKS ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -272,14 +276,14 @@ export function seasonBooks(rec, cities, arc) {
     lines.ground = round(F.GROUND * capacity * home * ticket);
     const rivals = city ? byLeague.get(l.name).map(cityOf).filter(c => c && c !== city && c.lat != null) : [];
     const away = rivals.length ? rivals.reduce((a, c) => a + km(city, c), 0) / rivals.length : 0;
-    const ops = { matchday: F.OPS.gate * lines.gate, selling: F.OPS.commercial * lines.commercial, media: F.OPS.media * (lines.tv + lines.prize),
-      base: F.OPS_BASE * l.pull * Math.pow(wealth, F.OPS_WEALTH), travel: home * away * F.OPS_KM * Math.pow(l.pull, F.OPS_KM_PULL) };
-    lines.ops = round(Object.values(ops).reduce((a, x) => a + x, 0));
+    const ops = { matchday: round(F.OPS.gate * lines.gate), selling: round(F.OPS.commercial * lines.commercial), admin: round(F.OPS.media * (lines.tv + lines.prize)),
+      staff: round(F.OPS_BASE * l.pull * Math.pow(wealth, F.OPS_WEALTH)), travel: round(home * away * F.OPS_KM * Math.pow(l.pull, F.OPS_KM_PULL)) };
+    lines.ops = OPS_PARTS.reduce((a, k) => a + ops[k], 0);
     const mgr = mBy.get(idOf(t.manager)) || null;
     out.push({ key: teamKey(t), code: t.code, name: t.name.trim(), nation: t.nation, league: l.name, tier: l.tier, city: city?.name || String(t.location || ""), cityPop: city?.pop || null,
       wealth, follow: fan.follow, share: fan.share, following: Math.round(following), home: Math.round(fan.home), where: fan.where,
       capacity, capEst: !cap0, crowd: Math.round(crowd), ticket: +ticket.toFixed(2), games: home + cupHome,
-      year, filed: !!row, place, of: n, rank, runs, ops: Object.fromEntries(Object.entries(ops).map(([k, v]) => [k, round(v)])), away: Math.round(away), honours: { titles: f.titles, cup: f.cup, cwc: f.cwc, cws: f.cws }, lines, income,
+      year, filed: !!row, place, of: n, rank, runs, ops, away: Math.round(away), honours: { titles: f.titles, cup: f.cup, cwc: f.cwc, cws: f.cws }, lines, income,
       weight: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id)), 0),
       uncut: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id), true), 0), mgrWeight: managerWeight(mgr) });
   }
@@ -312,7 +316,8 @@ export const balanceOf = (rows, team) => (rows || []).reduce((a, r) => a + (r.te
 export function seasonsOf(rows, team) {
   const by = new Map();
   for (const r of rows || []) if (r.team === team && (INCOME.includes(r.line) || COSTS.includes(r.line))) {
-    const s = by.get(r.season) || by.set(r.season, { season: r.season, lines: {} }).get(r.season); s.lines[r.line] = (s.lines[r.line] || 0) + Math.abs(r.amount); }
+    const s = by.get(r.season) || by.set(r.season, { season: r.season, lines: {} }).get(r.season); s.lines[r.line] = (s.lines[r.line] || 0) + Math.abs(r.amount);
+    if (r.line === "ops" && OPS_NAME[r.ref]) { s.ops ||= {}; s.ops[r.ref] = (s.ops[r.ref] || 0) + Math.abs(r.amount); } }
   return [...by.values()].sort((a, b) => b.season - a.season).map(s => { const income = INCOME.reduce((a, k) => a + (s.lines[k] || 0), 0), costs = COSTS.reduce((a, k) => a + (s.lines[k] || 0), 0);
     return { ...s, income, costs, result: income - costs }; });
 }
@@ -335,7 +340,8 @@ export function closeRows(books, rows, { std, now = new Date(), by = "books" } =
     const base = { season, date, team: c.key, club: c.name, ref: "", by }, b = bal.get(c.key) || 0;
     if (b > c.income) add.push({ ...base, line: "cap", amount: c.income - b });
     for (const k of INCOME) add.push({ ...base, line: k, amount: c.lines[k] });
-    for (const k of COSTS) add.push({ ...base, line: k, amount: -c.lines[k] });
+    for (const k of COSTS) if (k === "ops" && c.ops) { for (const p of OPS_PARTS) add.push({ ...base, line: k, ref: p, amount: -c.ops[p] }); }
+      else add.push({ ...base, line: k, amount: -c.lines[k] });
   }
   return add;
 }
@@ -348,7 +354,7 @@ export function booksDetail(books, at = new Date()) {
     leagues: Object.fromEntries(books.leagues.map(l => [l.name, { tier: l.tier, nation: l.nation, clubs: l.clubs, quality: +l.quality.toFixed(2), pull: r3(l.pull), pot: round(l.pot), income: l.income, scale: Math.round(l.scale) }])),
     clubs: Object.fromEntries(books.clubs.map(c => [c.key, { league: c.league, season: c.year, place: c.place, of: c.of, rank: c.rank, city: c.city, cityPop: c.cityPop, follow: r3(c.follow), share: r3(c.share),
       following: c.following, home: c.home, where: c.where.filter(w => w.n >= 1000), capacity: c.capacity, crowd: c.crowd, ticket: c.ticket, games: c.games, runs: c.runs, income: c.income, wages: c.lines.wages, result: c.result, scale: Math.round(c.scale),
-      lines: Object.fromEntries(Object.entries(c.lines).filter(([k]) => k !== "wages" && k !== "staff")) }])) };
+      lines: Object.fromEntries(Object.entries(c.lines).filter(([k]) => k !== "wages" && k !== "staff")), ops: c.ops }])) };
 }
 
 // THE SEASON TO COME, as it would close today: its income, ground and running costs as the books read them now (`detail`,
@@ -358,5 +364,5 @@ export function projection(last, wages, staff, detail) {
   if (!last) return null;
   const now = detail?.lines ? detail.lines : last.lines, income = INCOME.reduce((a, k) => a + (now[k] || 0), 0);
   const lines = { ...now, wages, staff }, costs = COSTS.reduce((a, k) => a + (lines[k] || 0), 0);
-  return { lines, income, costs, result: income - costs };
+  return { lines, ops: (detail?.lines ? detail.ops : last.ops) || null, income, costs, result: income - costs };
 }

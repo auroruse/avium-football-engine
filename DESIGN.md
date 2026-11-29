@@ -2078,7 +2078,9 @@ prizes, a base of $2.5M times its league's pull and its city's income a head to 
 the mean distance on the map to its league's other grounds at $150 a kilometre, times the pull to the power 0.8. They came
 to 27.5% of the world's income, a real club's quarter to a third; League One 25% to 42% a club, Ayanami Sei-Hachiman and
 Satsuno Nightingales, 2,900 and 2,600 km from the rest on average, the dearest to run. The world kept 4.7%, and a third of
-its clubs went below nothing.
+its clubs went below nothing. The accounts show them in their parts under Overheads (Matchday, Selling, Administration, Staff And
+Offices, Travel): a season closed since writes a ledger row for each, its part in REF; one closed before has its total only,
+and its parts show a dash.
 
 A club makes or loses money by how its squad compares
 with its ground, its city and its table. On the records of 28 November 2026 the world's 311 clubs take in $16.4B (gate
