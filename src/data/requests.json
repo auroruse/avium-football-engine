@@ -173,41 +173,5 @@
   "locks": [
    "p:p1310"
   ]
- },
- {
-  "by": "auroruse",
-  "at": "2026-11-29T16:04:04.594Z",
-  "approved": [],
-  "id": "df79990e",
-  "kind": "deal",
-  "team": "t0227",
-  "teamName": "Dai-Ichi Sen'ninhara",
-  "sides": [
-   "t0227",
-   "t0198"
-  ],
-  "names": {
-   "t0227": "Dai-Ichi Sen'ninhara",
-   "t0198": "FK Eichenhain"
-  },
-  "moves": [
-   {
-    "kind": "pick",
-    "draft": "ancc-1936",
-    "n": 62,
-    "from": "t0227",
-    "to": "t0198",
-    "fee": 6500000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0198": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "k:ancc-1936:62"
-  ]
  }
 ]
