@@ -35,40 +35,6 @@
  },
  {
   "by": "mrrv533-creator",
-  "at": "2026-11-29T15:44:14.538Z",
-  "approved": [],
-  "id": "65cf7055",
-  "kind": "deal",
-  "team": "t0006",
-  "teamName": "Veynacher SC",
-  "sides": [
-   "t0006",
-   "t0206"
-  ],
-  "names": {
-   "t0006": "Veynacher SC",
-   "t0206": "Imperial Sports Society"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1288",
-    "to": "t0006",
-    "fee": 17000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0206": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p1288"
-  ]
- },
- {
-  "by": "mrrv533-creator",
   "at": "2026-11-29T15:45:13.542Z",
   "approved": [],
   "id": "eba6e9c4",
