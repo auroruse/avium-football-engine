@@ -66,5 +66,46 @@
   "locks": [
    "p:p0294"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T20:26:15.367Z",
+  "approved": [],
+  "id": "af21428c",
+  "kind": "deal",
+  "team": "t0218",
+  "teamName": "Nikaidō Izumiya",
+  "sides": [
+   "t0218",
+   "t0001"
+  ],
+  "names": {
+   "t0218": "Nikaidō Izumiya",
+   "t0001": "Arminia Berelstein"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0012",
+    "to": "t0218",
+    "fee": 28000000
+   },
+   {
+    "kind": "player",
+    "id": "p3376",
+    "to": "t0001",
+    "fee": 2500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0001": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0012",
+   "p:p3376"
+  ]
  }
 ]
