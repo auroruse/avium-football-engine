@@ -1,5 +1,29 @@
 [
  {
+  "id": "ff24ebb2",
+  "by": "cornafiable",
+  "at": "2026-11-29T12:44:59.143Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0413",
+    "name": "FK Piqwa Hukllachasqa",
+    "field": "style",
+    "from": "Gegenpressing",
+    "to": "Counter-Attack"
+   },
+   {
+    "kind": "teams",
+    "id": "t0413",
+    "name": "FK Piqwa Hukllachasqa",
+    "field": "manager",
+    "from": "m0354",
+    "to": "m0304"
+   }
+  ]
+ },
+ {
   "id": "e74402e7",
   "by": "cornafiable",
   "at": "2026-11-29T12:38:26.933Z",

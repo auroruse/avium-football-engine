@@ -985,3 +985,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 793	1936	2026-11-29T12:37:30.809Z	player	p6809	Qhuychi PUKARA	CM	67	29	1700000	t0401	Riqpa Hukllachasqa			cornafiable	
 794	1936	2026-11-29T12:38:26.933Z	player	p5985	Dömötör PÁCZ	CM	62	24	760000	t0365	Tűztorony SE	t0410	FK Yuchayurqu	cornafiable	800000
 794	1936	2026-11-29T12:38:26.933Z	player	p6689	Pumay SALLQA	CM	71	33	1500000	t0410	FK Yuchayurqu	t0365	Tűztorony SE	cornafiable	1800000
+795	1936	2026-11-29T12:44:58.805Z	manager	m0354	Wiraqucha SUMAQ		72	50		t0413	FK Piqwa Hukllachasqa			cornafiable	
+795	1936	2026-11-29T12:44:58.805Z	manager	m0304	Đức Long NGÔ HOÀNG		74	47				t0413	FK Piqwa Hukllachasqa	cornafiable	
