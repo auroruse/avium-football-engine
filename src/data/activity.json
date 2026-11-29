@@ -1,5 +1,29 @@
 [
  {
+  "id": "93bf4a6c",
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T13:34:21.199Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0260",
+    "name": "Kjellberg BK",
+    "field": "style",
+    "from": "Park the Bus",
+    "to": "Gegenpressing"
+   },
+   {
+    "kind": "teams",
+    "id": "t0260",
+    "name": "Kjellberg BK",
+    "field": "manager",
+    "from": "m0079",
+    "to": "m0176"
+   }
+  ]
+ },
+ {
   "id": "c913f800",
   "by": "SwiftorArrow",
   "at": "2026-11-29T13:33:44.319Z",
