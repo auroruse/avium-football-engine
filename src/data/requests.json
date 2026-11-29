@@ -1308,5 +1308,37 @@
   "locks": [
    "p:p0054"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T11:28:59.555Z",
+  "approved": [],
+  "id": "45966f0d",
+  "kind": "deal",
+  "team": "t0265",
+  "teamName": "FF Sundberg",
+  "sides": [
+   "t0265",
+   "t0047"
+  ],
+  "names": {
+   "t0265": "FF Sundberg",
+   "t0047": "Olympique de Lyonara"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0797",
+    "to": "t0265",
+    "fee": 8100000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0047": []
+  },
+  "locks": [
+   "p:p0797"
+  ]
  }
 ]
