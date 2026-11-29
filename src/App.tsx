@@ -6221,6 +6221,8 @@ const uxLinesOf = (xi, bench, skill) => {
   for (const [l, re] of UX_LINES) { const ps = (xi || []).filter(p => p && re.test(p.spos || p.pos)); o[l] = ps.length ? ps.reduce((a, p) => a + at(p), 0) / ps.length : null; }
   const b = (bench || []).filter(Boolean);
   o.BENCH = b.length ? b.reduce((a, p) => a + (p.ovr ?? skill ?? 0), 0) / b.length : null;
+  // A college's lines would let anyone work its men's ratings out (Moukden and Kirin, 29 November 2026): hidden with them.
+  if ([...(xi || []), ...b].some(p => p && veiled(p.rid ?? p.id))) for (const k in o) o[k] = null;
   return o;
 };
 // Who is out of position on any sheet, worked out once for each set of sides (App.tsx uxOopIdx).
