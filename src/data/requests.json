@@ -717,33 +717,33 @@
   ]
  },
  {
-  "by": "SwiftorArrow",
-  "at": "2026-11-29T10:47:20.753Z",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T11:32:24.060Z",
   "approved": [],
   "id": "36b3f8c4",
   "kind": "deal",
-  "team": "t0262",
-  "teamName": "Södermalm IK",
+  "team": "t0153",
+  "teamName": "XIV. District JK",
   "sides": [
-   "t0262",
-   "t0153"
+   "t0153",
+   "t0262"
   ],
   "names": {
-   "t0262": "Södermalm IK",
-   "t0153": "XIV. District JK"
+   "t0153": "XIV. District JK",
+   "t0262": "Södermalm IK"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p2612",
     "to": "t0262",
-    "fee": 10600000
+    "fee": 11860000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0153": [
-    "zezelandnationstates-hash"
+   "t0262": [
+    "SwiftorArrow"
    ]
   },
   "locks": [
