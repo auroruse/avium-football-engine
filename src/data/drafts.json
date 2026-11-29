@@ -45,7 +45,7 @@
 {"n":43,"club":"t0292","player":"p5683","from":"t0343","out":null,"at":"2026-10-14T13:29:03.810Z","by":"GeneralVarah","auto":false},
 {"n":44,"club":"t0153","player":"p5288","from":"t0325","out":null,"at":"2026-10-14T13:29:47.660Z","by":"zezelandnationstates-hash","auto":false}
 ]},
-{"id":"ancc-1936","league":"l0021","year":1936,"window":7200,"status":"running","stats":"public/avium/pstats/ancc/1936.tsv","started":"2026-11-29T19:01:39.493Z","ended":null,"clock":{"n":35,"until":"2026-11-29T21:26:08.495Z"},"picks":[
+{"id":"ancc-1936","league":"l0021","year":1936,"window":7200,"status":"running","stats":"public/avium/pstats/ancc/1936.tsv","started":"2026-11-29T19:01:39.493Z","ended":null,"clock":{"n":36,"until":"2026-11-29T21:28:17.027Z"},"picks":[
 {"n":1,"club":"t0283","player":"p7125","from":"t0321","out":null,"at":"2026-11-29T19:07:48.318Z","by":"GeneralVarah","auto":false},
 {"n":2,"club":"t0207","player":"p7202","from":"t0336","out":null,"at":"2026-11-29T19:09:14.012Z","by":"auroruse","auto":false},
 {"n":3,"club":"t0216","player":"p7254","from":"t0346","out":null,"at":"2026-11-29T19:10:07.205Z","by":"auroruse","auto":false},
@@ -80,7 +80,7 @@
 {"n":32,"club":"t0224","player":"p5417","from":"t0331","out":"p1395","at":"2026-11-29T19:25:35.088Z","by":"auroruse","auto":false},
 {"n":33,"club":"t0154","player":"p5260","from":"t0324","out":null,"at":"2026-11-29T19:25:51.824Z","by":"zezelandnationstates-hash","auto":false},
 {"n":34,"club":"t0154","player":"p5584","from":"t0338","out":null,"at":"2026-11-29T19:26:08.495Z","by":"zezelandnationstates-hash","auto":false},
-{"n":35,"club":"t0217"},
+{"n":35,"club":"t0217","player":"p5371","from":"t0329","out":"p3361","at":"2026-11-29T19:28:17.027Z","by":"auroruse","auto":false},
 {"n":36,"club":"t0217"},
 {"n":37,"club":"t0286"},
 {"n":38,"club":"t0154"},
