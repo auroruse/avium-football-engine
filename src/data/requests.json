@@ -334,5 +334,60 @@
    "p:p1237",
    "p:p4296"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:42:42.989Z",
+  "approved": [],
+  "id": "6f89e211",
+  "kind": "deal",
+  "team": "t0171",
+  "teamName": "Kämyrvi FK",
+  "sides": [
+   "t0171",
+   "t0293"
+  ],
+  "names": {
+   "t0171": "Kämyrvi FK",
+   "t0293": "Mehrāvar AC"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p2875",
+    "to": "t0293",
+    "fee": 800000
+   },
+   {
+    "kind": "player",
+    "id": "p4439",
+    "to": "t0171",
+    "fee": 1000000
+   },
+   {
+    "kind": "player",
+    "id": "p4440",
+    "to": "t0171",
+    "fee": 300000
+   },
+   {
+    "kind": "player",
+    "id": "p2882",
+    "to": "t0293",
+    "fee": 900000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0293": [
+    "GeneralVarah"
+   ]
+  },
+  "locks": [
+   "p:p2875",
+   "p:p4439",
+   "p:p4440",
+   "p:p2882"
+  ]
  }
 ]
