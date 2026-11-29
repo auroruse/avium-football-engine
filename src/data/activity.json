@@ -1,5 +1,21 @@
 [
  {
+  "id": "070a4290",
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T14:03:31.161Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0260",
+    "name": "Kjellberg BK",
+    "field": "timeWasting",
+    "from": "Sometimes",
+    "to": "Never"
+   }
+  ]
+ },
+ {
   "id": "c2e6c50c",
   "by": "SwiftorArrow",
   "at": "2026-11-29T14:01:55.308Z",
