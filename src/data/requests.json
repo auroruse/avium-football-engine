@@ -35,38 +35,6 @@
  },
  {
   "by": "mrrv533-creator",
-  "at": "2026-11-29T15:45:13.542Z",
-  "approved": [],
-  "id": "eba6e9c4",
-  "kind": "deal",
-  "team": "t0007",
-  "teamName": "Sparta Amberdam",
-  "sides": [
-   "t0007",
-   "t0126"
-  ],
-  "names": {
-   "t0007": "Sparta Amberdam",
-   "t0126": "Manceshire City"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p2308",
-    "to": "t0007",
-    "fee": 12000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0126": []
-  },
-  "locks": [
-   "p:p2308"
-  ]
- },
- {
-  "by": "mrrv533-creator",
   "at": "2026-11-29T15:47:09.734Z",
   "approved": [],
   "id": "e2e55d3d",
