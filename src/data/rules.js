@@ -21,6 +21,7 @@ import { birthDateOk } from "./icclock.js";
 import { conferencesProblem, leagueNameFree, leagueRecord } from "./leagues.js";
 import { badgeOrder, traitsProblem } from "./badges.js";
 import { gradOk } from "./colleges.js";
+import { pickName } from "./collegedraft.js";
 import { manWorld, nationWorlds, sealDraft, teamWorld, WORLD_NAME } from "./worlds.js";
 import { personProblem, placeProblem, stadiumProblem, tidyDraft } from "./schema.js";
 
@@ -575,7 +576,7 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
   const { clubOf, mgrClubOf } = placesOf(rec);
   const nextAll = applyDraft(rec, draft);
   const playerBy = new Map(rec.players.map(r => [r.id, r])), mgrBy = new Map(rec.managers.map(r => [r.id, r]));
-  const who = (k) => (k.startsWith("k:") ? "Pick " + k.split(":")[2] : k.startsWith("m:") ? mgrBy.get(k.slice(2))?.name : playerBy.get(k.slice(2))?.name) || k.slice(2);
+  const who = (k) => (k.startsWith("k:") ? pickName(k.split(":")[1], k.split(":")[2]) : k.startsWith("m:") ? mgrBy.get(k.slice(2))?.name : playerBy.get(k.slice(2))?.name) || k.slice(2);
 
   // Every man and manager who changes club in the patches, and every man in a changed squad.
   const moves = [];
@@ -799,7 +800,7 @@ function settleRequest0(rec, editors, request, login, action, h, extra = {}) {
     if (sides.some(k => !teamBy.get(k))) return { errors: ["Not a deal"] };
     const held = new Set((extra.others || []).filter(r => r.id !== request.id && !r.declined).flatMap(r => (r.locks || []).filter(l => /^[pmk]:/.test(l))));
     const busy = dealLocks({ moves: extra.moves }).filter(l => held.has(l));
-    if (busy.length) return { errors: busy.map(l => `${l.startsWith("k:") ? "Pick " + l.split(":")[2] : (l.startsWith("m:") ? rec.managers : rec.players).find(x => x.id === l.slice(2))?.name || l.slice(2)}: waiting on a request`) };
+    if (busy.length) return { errors: busy.map(l => `${l.startsWith("k:") ? pickName(l.split(":")[1], l.split(":")[2]) : (l.startsWith("m:") ? rec.managers : rec.players).find(x => x.id === l.slice(2))?.name || l.slice(2)}: waiting on a request`) };
     const fit = dealPlan(rec, null, { sides, moves: extra.moves }, h);
     if (fit.errors.length) return { errors: fit.errors };
     const pay = dealMoney(rec, fit, h.money || null);

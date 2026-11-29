@@ -19,7 +19,7 @@ import { parseTrades } from "./data/trades.js";
 import { applyLive, liveText } from "./data/live.js";
 import { COLLEGE_SEASON, YEARS, collegeLeagues, collegeMen, gradFor, yearOf } from "./data/colleges.js";
 import { applyDraft, draftChanges, draftSize, draftWith, idOf, teamKey } from "./data/draft.js";
-import { autoOrder, currentDraft, draftPool, makesWay, pickDue } from "./data/collegedraft.js";
+import { autoOrder, currentDraft, draftName, draftPool, makesWay, pickDue, pickName } from "./data/collegedraft.js";
 import { BADGES, FAMILIES, LEVEL_NAME, LEVEL_TIER, badgeOf, badgeOrder, budgetOf, maxLevelOf, traitCost, traitId, traitKey, traitLv, traitsProblem, withTrait } from "./data/badges.js";
 // The playstyles' names, which are the registry file format (src/data/styles.js, shared with the registry server).
 import { STYLE_LBL } from "./data/styles.js";
@@ -3455,6 +3455,9 @@ function CupMark({ cup, size = 18 }) {
   return <img src={`${import.meta.env.BASE_URL}${WORLD}/leagues/${encodeURIComponent(cands[step])}.png`} alt="" width={size} height={size}
     onError={() => setStep(s => s + 1)} style={{ width: size, height: size, objectFit: "contain", flexShrink: 0 }} />;
 }
+// A DRAFT PICK'S MARK: the college league's badge (the ANCC's; Moukden and Kirin, 29 November 2026: "instead of PK, use
+// the ANCC logo").
+const PickMark = ({ size = 22 }) => <LeagueCrest league="All-Nichirin Collegiate Championship" size={size} />;
 function LeagueCrest({ league, alts, size = 20, style }) {
   // A step, not a boolean: each failed load moves to the next spelling, and the last candidate is
   // always the placeholder, so this cannot loop or end on a broken image.
@@ -15610,8 +15613,8 @@ export default function App() {
       return (
         <div key={"pk" + p.n} className={"ux-tr-row" + (m ? " ux-st-out" : "") + (held ? " ux-held" : "")}>
           <button type="button" className="ux-btnreset ux-tr-man" disabled={!live || held || !dests.length} aria-pressed={!!m} onClick={click}>
-            <b className="ux-tr-pos" style={{ ...mono, color: "var(--ux-text-2)" }}>PK</b>
-            <span className="ux-tr-nm">Pick <span style={mono}>{p.n}</span>, {draftNow.year} Draft</span>
+            <b className="ux-tr-pos"><PickMark size={18} /></b>
+            <span className="ux-tr-nm">{pickName(draftNow, p.n)}</span>
             {m && <span className="ux-tr-tag ux-st-out" title={"To " + trName(m.to)}>{uxIcon("fwd", "ux-xs")}{trCode(m.to)}</span>}
             <span className="ux-tr-val" style={mono}>{finM(worth)}</span>
           </button>
@@ -15704,12 +15707,12 @@ export default function App() {
     const crest = (k) => (k ? <span className="ux-tr-lc" title={trName(k)}>{teamOfKey(k) && <TeamCrest team={teamOfKey(k)} size={16} />}<b style={mono}>{trCode(k)}</b></span>
       : <span className="ux-dim">Free</span>);
     const row = (m) => {
-      const pk = m.kind === "pick", p = pk ? null : m.kind === "manager" ? mgrNow(m.id) : recNow(m.id), pos = pk ? "PK" : m.kind === "manager" ? "MGR" : posOfId(m.id);
-      const name = pk ? `Pick ${m.n}` : fullDisplayName(p?.name || m.id), v = pk ? pickValue(m.n, draftNow?.picks.length || 44) : trValueOf(m.kind, m.id);
+      const pk = m.kind === "pick", p = pk ? null : m.kind === "manager" ? mgrNow(m.id) : recNow(m.id), pos = pk ? "" : m.kind === "manager" ? "MGR" : posOfId(m.id);
+      const name = pk ? pickName(m.draft, m.n) : fullDisplayName(p?.name || m.id), v = pk ? pickValue(m.n, draftNow?.picks.length || 44) : trValueOf(m.kind, m.id);
       const priced = trPriced(m.from, m.to);
       return (
         <tr key={m.kind + (pk ? m.draft + m.n : m.id)}>
-          <td><div className="ux-tr-mv">{pk ? <span className="ux-tr-pkc" style={mono}>PK</span> : <PlayerShot name={p?.name || ""} size={28} />}
+          <td><div className="ux-tr-mv">{pk ? <span className="ux-tr-pkc"><PickMark size={24} /></span> : <PlayerShot name={p?.name || ""} size={28} />}
             <span className="ux-tr-mvt"><span className="ux-tr-mvn"><SlideName text={name} /></span>
               <span className="ux-tr-route"><b className="ux-tr-mvp" style={{ ...mono, color: pk || m.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>{pos}</b>
                 {crest(m.from)}{uxIcon("fwd", "ux-xs")}{m.to ? crest(m.to) : <span className="ux-dim">Released</span>}</span></span>
@@ -16037,8 +16040,8 @@ export default function App() {
       return uxReqMan(m.kind + m.id, p?.name || m.id, p?.ovr, m.kind === "manager" ? "MGR" : posOfId(m.id), m.from ? teamOfKey(m.from) : null,
         <>{price(m)}{m.from ? <>From <SlideName text={nm(m.from)} /></> : "Free Agent"}</>); };
     const pk = (m) => (
-      <div key={"k" + m.n} className="ux-rq-man"><span className="ux-rq-pk" style={mono}>PK</span>
-        <span className="ux-rq-mn"><b>Pick <span style={mono}>{m.n}</span></b><span>{price(m)}From <SlideName text={nm(m.from)} /></span></span></div>);
+      <div key={"k" + m.n} className="ux-rq-man"><span className="ux-rq-pk"><PickMark size={26} /></span>
+        <span className="ux-rq-mn"><b>{pickName(m.draft, m.n)}</b><span>{price(m)}From <SlideName text={nm(m.from)} /></span></span></div>);
     const net = new Map();
     for (const m of mv) if (m.fee && m.from && m.to) { net.set(m.to, (net.get(m.to) || 0) - m.fee); net.set(m.from, (net.get(m.from) || 0) + m.fee); }
     const nets = [...net].filter(x => x[1]), two = nets.length === 2 ? (nets[0][1] < 0 ? nets : [nets[1], nets[0]]) : null, rel = mv.filter(m => trIsMan(m) && !m.to);
@@ -16131,7 +16134,7 @@ export default function App() {
     if (!hit) return null;
     const club = teamOfKey(hit.p.club);
     return <span className="ux-dr-chip" title={`Drafted by ${club?.name || "a club"} with pick ${hit.p.n} of the ${hit.d.year} draft`}>
-      {club && <TeamCrest team={club} size={14} />}Pick {hit.p.n}, {hit.d.year} Draft</span>;
+      {club && <TeamCrest team={club} size={14} />}{pickName(hit.d, hit.p.n)}</span>;
   };
   const drLeft = (ms) => { if (ms == null) return null; if (ms <= 0) return "Time Up";
     const t = Math.floor(ms / 1000); return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
@@ -16212,7 +16215,7 @@ export default function App() {
     return (
       <div className="ux-body ux-dr">
         <section className="ux-panel ux-dr-top" aria-label="Draft Board">
-          <div className="ux-ph"><h2 className="ux-pt">{d.year} Draft</h2>
+          <div className="ux-ph"><h2 className="ux-pt">{draftName(d)}</h2>
             <span className="ux-chip ux-dr-state">{state}</span>
             {d.status === "waiting" && <span className="ux-dr-note">{d.picks.length} Picks, Two Hours Each; The Order As The Tables Stand</span>}
             <span className="ux-ph-gap" />
@@ -16310,12 +16313,12 @@ export default function App() {
   // A league's draft once it is over (Competitions, the league's Draft tab): the board, and every pick in a list.
   const renderUxCompDraft = (comp) => {
     const ds = drDoneOf(comp);
-    if (!ds.length) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-ph"><h2 className="ux-pt">Draft</h2></div><div className="ux-empty">No Draft On File</div></section></div>;
+    if (!ds.length) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-ph"><h2 className="ux-pt">ANCC Draft</h2></div><div className="ux-empty">No Draft On File</div></section></div>;
     return (
       <div className="ux-body ux-dr ux-dr-arch">
         {[...ds].reverse().map(d => (
           <section key={d.id} className="ux-panel" aria-label={`${d.year} Draft`}>
-            <div className="ux-ph"><h2 className="ux-pt">{d.year} Draft</h2><span className="ux-chip ux-dr-state">{d.picks.length} Picks</span></div>
+            <div className="ux-ph"><h2 className="ux-pt">{draftName(d)}</h2><span className="ux-chip ux-dr-state">{d.picks.length} Picks</span></div>
             {uxDraftBoard(d, false)}
           </section>))}
       </div>);
@@ -17572,7 +17575,7 @@ export default function App() {
   const mgrNm = (id) => (recBase.managers || []).find(m => m.id === id)?.name;
   const reqWhat = (r) => {
     const code = (k) => (k ? teamOfKey(k)?.code || (r.names?.[k] || "").trim() : "Free Agency");
-    if (r.moves?.length) return r.moves.map(m => `${m.kind === "pick" ? `Pick ${m.n}` : fullDisplayName((m.kind === "manager" ? mgrNm(m.id) : recById.get(m.id)?.name) || m.name || m.id)} To ${code(m.to)}${m.fee ? ` For ${finM(m.fee)}` : ""}${m.loan ? " On Loan" : ""}`).join(", ");
+    if (r.moves?.length) return r.moves.map(m => `${m.kind === "pick" ? pickName(m.draft, m.n) : fullDisplayName((m.kind === "manager" ? mgrNm(m.id) : recById.get(m.id)?.name) || m.name || m.id)} To ${code(m.to)}${m.fee ? ` For ${finM(m.fee)}` : ""}${m.loan ? " On Loan" : ""}`).join(", ");
     if (r.ins || r.outs) return [...(r.outs || []).map(m => `${fullDisplayName(recById.get(m.id || m)?.name || "")} Out`), ...(r.ins || []).map(m => `${fullDisplayName((m.kind === "manager" ? mgrNm(m.id) : recById.get(m.id || m)?.name) || "")} In`)].join(", ");
     if (r.kind === "pos") return `${fullDisplayName(r.teamName || "")}: ${posText(r.patch?.pos)}`;
     if (r.kind === "new") return `New ${r.what === "batch" ? "Players" : edKindName(r.what)}: ${fullDisplayName(r.rec?.name || r.teamName || "")}`;
@@ -17582,7 +17585,7 @@ export default function App() {
   const actWhat = (e) => { const out = [];
     for (const c of e.changes || []) if (c.kind === "teams" && c.field === "squad") { const was = new Set((c.from || []).filter(Boolean));
       for (const id of (c.to || []).filter(x => x && !was.has(x))) out.push(`${fullDisplayName(recById.get(id)?.name || id)} To ${teamOfKey(c.id)?.code || c.name}`); }
-    for (const x of e.money?.picks || []) out.push(`Pick ${x.n} To ${teamOfKey(x.to)?.code || x.to}`);
+    for (const x of e.money?.picks || []) out.push(`${pickName(x.draft, x.n)} To ${teamOfKey(x.to)?.code || x.to}`);
     if (!out.length) { const sides = edActLine(e).sides; return sides.slice(0, 3).join(", ") + (sides.length > 3 ? ` And ${sides.length - 3} More` : ""); }
     return out.join(", "); };
   const noteRow = (n) => { const open = noteOpen === n.id, what = n.ok ? actWhat(n.e) : reqWhat(n.r), note = !n.ok && n.r.declined.note;
@@ -18092,7 +18095,7 @@ export default function App() {
       // retired (user, 26 November 2026); every record is edited on its own page.
       const waitN = overseer ? reqOwn.filter(r => !reqMine.includes(r)).length : 0;
       [["home", "Home"], ["inbox", <>{overseer ? "Inbox" : "Sent"}{waitN > 0 && <b className="ux-pb-n" style={mono}>{waitN}</b>}</>], ["trades", "Trades"], ["activity", "Activity"],
-       ...(draftSees ? [["draft", <>Draft{draftYours && <i className="ux-pb-dot" title="Your Pick" />}</>]] : [])].forEach(([id, l]) =>
+       ...(draftSees ? [["draft", <>ANCC Draft{draftYours && <i className="ux-pb-dot" title="Your Pick" />}</>]] : [])].forEach(([id, l]) =>
         tabs.push(pageTab(id, l, edSec === id, () => { setEdSec(id); setEdCall(null); setEdSel(null); setEdQ(""); })));
     } else if (tab === "docs") {
       // Documentation: a page a topic.
@@ -20219,7 +20222,7 @@ export default function App() {
     const deals = c.rows.filter(r => r.line === "fee").slice().reverse();
     // The club on the other end of a fee: the ledger's other row for the same man at the same instant.
     const feeClub = (r) => { const o = ledger.find(x => x.ref === r.ref && x.date === r.date && x.team !== r.team && x.line === "fee"); return o ? teamOfKey(o.team) : null; };
-    const refOf = (r) => (r.ref.startsWith("m:") ? uxMgrLink(abbrevName(mgrNow(r.ref.slice(2))?.name || "Manager")) : r.ref.startsWith("k:") ? "Pick " + r.ref.split(":").pop() : nameOf(r.ref));
+    const refOf = (r) => (r.ref.startsWith("m:") ? uxMgrLink(abbrevName(mgrNow(r.ref.slice(2))?.name || "Manager")) : r.ref.startsWith("k:") ? pickName(r.ref.split(":")[1], r.ref.split(":")[2]) : nameOf(r.ref));
     const kv = (label, val, cls) => <div className="ux-fin-kv"><dt>{label}</dt><dd style={mono} className={cls}>{val}</dd></div>;
     const cityRow = (w) => <div key={w.city} className={"ux-fin-where" + (w.city === d?.city ? " ux-me" : "")}><span><CityLink name={w.city} /></span>
       <span style={mono}>{w.n.toLocaleString("en-US")}</span><span style={mono}>{w.share < 0.005 ? "<1%" : Math.round(100 * w.share) + "%"}</span></div>;
@@ -20460,7 +20463,8 @@ export default function App() {
       return (<div className="ux-trl-c">{tm ? <TeamCrest team={tm} size={24} /> : <span className="ux-crest-gap" style={{ width: 24 }} />}
         {two(tm ? <button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(tm)}><SlideName text={name} /></button> : <b><SlideName text={name} /></b>, leagueOf(k0))}</div>); };
     const who = (r) => {
-      if (r.kind === "pick") return <div className="ux-trl-p"><span className="ux-trl-pk" style={mono}>PK</span>{two(<b>{r.name}</b>, `${(String(r.id).match(/(\d{4})/) || [])[1] || ""} Draft`.trim())}</div>;
+      if (r.kind === "pick") { const [dr, n] = String(r.id).split(":");
+        return <div className="ux-trl-p"><span className="ux-trl-pk"><PickMark size={28} /></span>{two(<b>Pick <span style={mono}>{n}</span></b>, draftName(dr))}</div>; }
       const nm = fullDisplayName(r.name), pos = String(r.pos || "").split("/")[0];
       const link = r.kind === "manager" ? uxMgrLink(nm) : (() => { const pk = uxPlKey.get(pFold(r.name));
         return pk ? <button type="button" className="ux-btnreset ux-a" onClick={() => openPlayer(pk)}><SlideName text={nm} /></button> : <b><SlideName text={nm} /></b>; })();
@@ -20568,8 +20572,8 @@ export default function App() {
                     return (
                       <div key={r.kind + r.id} className="ux-trl-tipr">
                         <b className="ux-tr-pos" style={{ ...mono, color: r.kind === "pick" || r.kind === "manager" ? "var(--ux-text-2)" : POS_CLR[pos] }}>
-                          {r.kind === "pick" ? "PK" : r.kind === "manager" ? "MGR" : pos}</b>
-                        <span>{r.kind === "pick" ? r.name : fullDisplayName(r.name)}</span>
+                          {r.kind === "pick" ? <PickMark size={16} /> : r.kind === "manager" ? "MGR" : pos}</b>
+                        <span>{r.kind === "pick" ? pickName(...String(r.id).split(":")) : fullDisplayName(r.name)}</span>
                         {r.fee ? <span className="ux-dim" style={mono}>Fee {finM(r.fee)}</span> : null}
                         <b style={mono}>{v ? finM(v) : "–"}</b>
                       </div>); })}

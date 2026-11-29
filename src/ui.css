@@ -3433,3 +3433,6 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-note-what { color: var(--ux-text); line-height: 1.35; }
 .ux-note-open { padding: 0 4px 8px 28px; }
 .ux-note + .ux-note { border-top: 1px solid var(--ux-line); }
+
+/* A pick badge holds the ANCC logo (App.tsx PickMark), not a lettered disc. */
+.ux-rq-pk, .ux-tr-pkc, .ux-trl-pk { background: none; }

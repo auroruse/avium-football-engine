@@ -13,6 +13,7 @@
 // A side may not end with more men than places, or with two managers: `need` says which side must pick who makes way.
 // `h` judges squads as rules.js does: h.labels(team), h.fit(own, label), h.ovr(id), h.pos(id).
 import { applyDraft, draftWith, idOf, teamKey } from "./draft.js";
+import { pickName } from "./collegedraft.js";
 import { arrangeBench, bestSquad } from "./squads.js";
 import { fitsPlace, posList } from "./positions.js";
 
@@ -69,7 +70,7 @@ export function dealPlan(rec, draft, deal, h) {
     // A draft pick: between two of the deal's clubs, at the price paid for it. Who holds it, and who can pay, is the books'
     // to say (dealMoney).
     if (raw?.kind === "pick") {
-      const what = `Pick ${raw.n}`, k = `k${raw.draft}:${raw.n}`;
+      const what = pickName(raw.draft, raw.n), k = `k${raw.draft}:${raw.n}`;
       if (!keys.includes(raw.from) || !keys.includes(raw.to) || raw.from === raw.to) { errors.push(`${what} goes between two clubs in the deal`); continue; }
       if (seen.has(k)) { errors.push(`${what} is in the deal twice`); continue; }
       seen.add(k);
@@ -205,9 +206,10 @@ export function dealMoney(rec, plan, fin, { banded = false, band = [0.5, 2] } = 
     if (m.kind === "pick") {
       any = true;
       const d = fin?.draft, p = d && d.id === m.draft ? (d.picks || []).find(x => x.n === m.n) : null;
-      if (!p || d.status === "done") { errors.push(`Pick ${m.n}: only a pick in the coming draft is dealt`); continue; }
-      if (p.player) { errors.push(`Pick ${m.n} has been made`); continue; }
-      if (p.club ? p.club !== m.from : !fin.over) { errors.push(p.club ? `Pick ${m.n} is ${nm(p.club)}'s` : `Pick ${m.n} has no club on the board yet`); continue; }
+      const pn = pickName(m.draft, m.n);
+      if (!p || d.status === "done") { errors.push(`${pn}: only a pick in the coming draft is dealt`); continue; }
+      if (p.player) { errors.push(`${pn} has been made`); continue; }
+      if (p.club ? p.club !== m.from : !fin.over) { errors.push(p.club ? `${pn} is ${nm(p.club)}'s` : `${pn} has no club on the board yet`); continue; }
       const v = fin.pickValue ? fin.pickValue(m.n, d.picks.length) : 0;
       of(m.from).gives += v; of(m.to).gets += v; picks.push({ draft: m.draft, n: m.n, from: m.from, to: m.to, ...(m.fee ? { fee: m.fee } : null) });
       if (m.fee) pay(m.to, m.from, m.fee, "fee", `k:${m.draft}:${m.n}`);

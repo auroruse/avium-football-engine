@@ -23,6 +23,10 @@ export function dumpDrafts(list) {
   return "[\n" + (list || []).map(d => { const { picks, ...rest } = d;
     return JSON.stringify(rest).slice(0, -1) + ',"picks":[\n' + (picks || []).map(p => JSON.stringify(p)).join(",\n") + "\n]}"; }).join(",\n") + "\n]\n";
 }
+// A draft's name and a pick's, wherever a pick is dealt or shown (Moukden and Kirin, 29 November 2026): "1936 ANCC Draft",
+// "Pick 34, 1936 ANCC Draft", read off the draft's ID ("ancc-1936").
+export const draftName = (d) => { const m = /^([a-z]+)-(\d{4})$/i.exec(String((typeof d === "string" ? d : d?.id) || "")); return m ? `${m[2]} ${m[1].toUpperCase()} Draft` : "Draft"; };
+export const pickName = (d, n) => `Pick ${n}, ${draftName(d)}`;
 // The draft being run, or the newest.
 export const currentDraft = (list) => (list || []).find(d => d.status !== "done") || (list || [])[(list || []).length - 1] || null;
 // The pick due: the first not yet made, or null once all are.

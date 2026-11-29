@@ -8,6 +8,7 @@ import { ageOf } from "./icclock.js";
 import { idOf, teamKey } from "./draft.js";
 import { posList } from "./positions.js";
 import { trendsOf, valueContext, valueInputs, valueOf } from "./value.js";
+import { pickName } from "./collegedraft.js";
 
 // Each universe keeps its own log (src/data/worlds.js), beside its own archive.
 export const TRADES_FILE = "public/avium/pstats/trades.tsv";
@@ -81,7 +82,7 @@ export function tradeRows(rec, next, { season, now = new Date(), by = "", first 
       if (r.kind === "player" && (e.lent || []).some(l => l.id === r.id)) r.kind = "loan"; }
     for (const l of (e.ledger || [])) if (l.amount > 0 && l.line === "fee" && String(l.ref).startsWith("m:")) { const r = mine.find(x => x.kind === "manager" && x.id === l.ref.slice(2)); if (r) r.fee = l.amount; }
     const club = (k) => after.get(k)?.name.trim() || before.get(k)?.name.trim() || "";
-    for (const k of e.picks || []) rows.push({ deal: n, season, date, kind: "pick", id: `${k.draft}:${k.n}`, name: `Pick ${k.n}`, pos: "", ovr: "", age: "", value: pickValue ? pickValue(k.n) : "",
+    for (const k of e.picks || []) rows.push({ deal: n, season, date, kind: "pick", id: `${k.draft}:${k.n}`, name: pickName(k.draft, k.n), pos: "", ovr: "", age: "", value: pickValue ? pickValue(k.n) : "",
       from: k.from, fromClub: club(k.from), to: k.to, toClub: club(k.to), by, fee: k.fee || null });
   }
   return rows.sort((a, b) => a.deal - b.deal);
