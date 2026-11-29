@@ -660,40 +660,6 @@
  },
  {
   "by": "SwiftorArrow",
-  "at": "2026-11-29T11:02:01.584Z",
-  "approved": [],
-  "id": "07aa3815",
-  "kind": "deal",
-  "team": "t0266",
-  "teamName": "IK Rosengården",
-  "sides": [
-   "t0266",
-   "t0001"
-  ],
-  "names": {
-   "t0266": "IK Rosengården",
-   "t0001": "Arminia Berelstein"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0013",
-    "to": "t0266",
-    "fee": 4500000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0001": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0013"
-  ]
- },
- {
-  "by": "SwiftorArrow",
   "at": "2026-11-29T11:04:56.331Z",
   "approved": [],
   "id": "ae6c05fd",
