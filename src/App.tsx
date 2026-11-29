@@ -16222,12 +16222,13 @@ export default function App() {
         <span className="ux-dr-name"><span className="ux-dr-first"><SlideName text={nm.first || "\u00a0"} /></span>
           <b className="ux-dr-sur"><SlideName text={nm.last.toUpperCase()} /></b></span>
         <span className="ux-dr-sub" title={from?.name || undefined}><span className="ux-dr-pos" style={{ ...mono, color: POS_CLR[grp] }}>{pos}</span>
-          {from && <TeamCrest team={from} size={13} />}<span style={mono}>{from?.code || ""}</span><span className="ux-dr-ovr">{manBadge(p.player, man.ovr)}</span></span>
+          {from && <TeamCrest team={from} size={13} />}<span style={mono}>{from?.code || ""}</span></span>
       </>) : due ? <b className={"ux-dr-time" + (left != null && left <= 0 ? " ux-late" : "")} style={mono}>{d.status === "paused" ? "Paused" : drLeft(left) || "On The Clock"}</b>
         : <span className="ux-dr-sub" />}
       <span className="ux-dr-club" title={club?.name || undefined}>{club ? <TeamCrest team={club} size={14} /> : <span className="ux-crest-gap" style={{ width: 14 }} />}
         <span className="ux-dr-code" style={mono}>{club?.code || "TBD"}</span>
-        {p.auto && <small className="ux-dr-auto" title={p.by === "clock" ? "Made when the two hours ran out" : "Made automatically"}>{p.by === "clock" ? "Late" : "Auto"}</small>}</span>
+        {p.auto && <small className="ux-dr-auto" title={p.by === "clock" ? "Made when the two hours ran out" : "Made automatically"}>{p.by === "clock" ? "Late" : "Auto"}</small>}
+        {man && <span className="ux-dr-ovr">{manBadge(p.player, man.ovr)}</span>}</span>
     </>);
     const cls = "ux-dr-cell" + (man ? " ux-made" : "") + (due ? " ux-due" : "") + (drGive === p.n ? " ux-on" : "");
     const st = man && grp ? { ["--pos"]: POS_CLR[grp] } : undefined;
