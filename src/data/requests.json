@@ -46,40 +46,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T07:23:54.807Z",
-  "approved": [],
-  "id": "4e8084ab",
-  "kind": "deal",
-  "team": "t0145",
-  "teamName": "Pietari FK",
-  "sides": [
-   "t0145",
-   "t0012"
-  ],
-  "names": {
-   "t0145": "Pietari FK",
-   "t0012": "VfB Veynach"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0181",
-    "to": "t0145",
-    "fee": 12000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0012": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0181"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:35:18.594Z",
   "approved": [],
   "id": "eb2f0288",
