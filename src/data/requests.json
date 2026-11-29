@@ -1035,5 +1035,37 @@
   "locks": [
    "p:p1344"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T10:42:59.016Z",
+  "approved": [],
+  "id": "093cc1c4",
+  "kind": "deal",
+  "team": "t0260",
+  "teamName": "Kjellberg BK",
+  "sides": [
+   "t0260",
+   "t0055"
+  ],
+  "names": {
+   "t0260": "Kjellberg BK",
+   "t0055": "Club Aviación"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0913",
+    "to": "t0260",
+    "fee": 4300000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0055": []
+  },
+  "locks": [
+   "p:p0913"
+  ]
  }
 ]
