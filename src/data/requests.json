@@ -582,40 +582,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T09:33:08.577Z",
-  "approved": [],
-  "id": "46085be7",
-  "kind": "deal",
-  "team": "t0172",
-  "teamName": "Narovsky JK",
-  "sides": [
-   "t0172",
-   "t0377"
-  ],
-  "names": {
-   "t0172": "Narovsky JK",
-   "t0377": "Alvishausener TV"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p6175",
-    "to": "t0172",
-    "fee": 320000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0377": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p6175"
-  ]
- },
- {
   "by": "SwiftorArrow",
   "at": "2026-11-29T09:34:46.530Z",
   "approved": [],
