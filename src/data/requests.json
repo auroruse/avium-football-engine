@@ -1227,5 +1227,37 @@
   "locks": [
    "p:p0965"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T11:22:16.307Z",
+  "approved": [],
+  "id": "19ff782b",
+  "kind": "deal",
+  "team": "t0269",
+  "teamName": "Tingvalla BK",
+  "sides": [
+   "t0269",
+   "t0132"
+  ],
+  "names": {
+   "t0269": "Tingvalla BK",
+   "t0132": "Tyneside United"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p2369",
+    "to": "t0269",
+    "fee": 1900000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0132": []
+  },
+  "locks": [
+   "p:p2369"
+  ]
  }
 ]
