@@ -48,7 +48,7 @@
 {"id":"ancc-1936","league":"l0021","year":1936,"window":7200,"status":"waiting","stats":null,"started":null,"ended":null,"clock":null,"picks":[
 {"n":1,"club":"t0283"},
 {"n":2,"club":"t0207"},
-{"n":3,"club":"t0234"},
+{"n":3,"club":"t0216"},
 {"n":4,"club":"t0204"},
 {"n":5,"club":"t0002"},
 {"n":6,"club":"t0203"},
@@ -92,7 +92,7 @@
 {"n":44,"club":"t0207"},
 {"n":45,"club":"t0144"},
 {"n":46,"club":"t0242"},
-{"n":47,"club":"t0234"},
+{"n":47,"club":"t0216"},
 {"n":48,"club":"t0231"},
 {"n":49,"club":"t0243"},
 {"n":50,"club":"t0245"},
