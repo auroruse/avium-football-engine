@@ -605,38 +605,6 @@
  },
  {
   "by": "SwiftorArrow",
-  "at": "2026-11-29T11:20:38.967Z",
-  "approved": [],
-  "id": "4e9e2785",
-  "kind": "deal",
-  "team": "t0269",
-  "teamName": "Tingvalla BK",
-  "sides": [
-   "t0269",
-   "t0058"
-  ],
-  "names": {
-   "t0269": "Tingvalla BK",
-   "t0058": "Calé CF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0965",
-    "to": "t0269",
-    "fee": 1900000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0058": []
-  },
-  "locks": [
-   "p:p0965"
-  ]
- },
- {
-  "by": "SwiftorArrow",
   "at": "2026-11-29T11:22:16.307Z",
   "approved": [],
   "id": "19ff782b",
