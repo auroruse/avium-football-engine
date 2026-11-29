@@ -141,32 +141,34 @@
   ]
  },
  {
-  "by": "mrrv533-creator",
-  "at": "2026-11-29T15:58:10.835Z",
+  "by": "auroruse",
+  "at": "2026-11-29T16:05:46.500Z",
   "approved": [],
   "id": "0e6af33a",
   "kind": "deal",
-  "team": "t0020",
-  "teamName": "SSC Viseramünde",
+  "team": "t0143",
+  "teamName": "Scramrock Rovers",
   "sides": [
-   "t0020",
-   "t0143"
+   "t0143",
+   "t0020"
   ],
   "names": {
-   "t0020": "SSC Viseramünde",
-   "t0143": "Scramrock Rovers"
+   "t0143": "Scramrock Rovers",
+   "t0020": "SSC Viseramünde"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p1310",
     "to": "t0020",
-    "fee": 11500000
+    "fee": 14000000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0143": []
+   "t0020": [
+    "mrrv533-creator"
+   ]
   },
   "locks": [
    "p:p1310"
