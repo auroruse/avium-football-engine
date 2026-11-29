@@ -106,39 +106,5 @@
   "locks": [
    "p:p4499"
   ]
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T16:30:47.814Z",
-  "approved": [],
-  "id": "475225a6",
-  "kind": "deal",
-  "team": "t0168",
-  "teamName": "Jieknaluokta Polar Bears",
-  "sides": [
-   "t0168",
-   "t0298"
-  ],
-  "names": {
-   "t0168": "Jieknaluokta Polar Bears",
-   "t0298": "Foulād Āhanshahr"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p5916",
-    "to": "t0168",
-    "fee": 900000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0298": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p5916"
-  ]
  }
 ]
