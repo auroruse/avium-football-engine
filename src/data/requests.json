@@ -32,5 +32,39 @@
   "locks": [
    "p:p0771"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T20:22:32.020Z",
+  "approved": [],
+  "id": "04ac8e29",
+  "kind": "deal",
+  "team": "t0205",
+  "teamName": "Dynamo Mizuhara",
+  "sides": [
+   "t0205",
+   "t0019"
+  ],
+  "names": {
+   "t0205": "Dynamo Mizuhara",
+   "t0019": "RasenBallsport Züharin"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0294",
+    "to": "t0205",
+    "fee": 70000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0019": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0294"
+  ]
  }
 ]
