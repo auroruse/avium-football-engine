@@ -34,40 +34,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-29T16:04:52.286Z",
-  "approved": [],
-  "id": "e2e55d3d",
-  "kind": "deal",
-  "team": "t0126",
-  "teamName": "Manceshire City",
-  "sides": [
-   "t0126",
-   "t0009"
-  ],
-  "names": {
-   "t0126": "Manceshire City",
-   "t0009": "SV Bairath Mürrental"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p5279",
-    "to": "t0009",
-    "fee": 22000000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0009": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p5279"
-  ]
- },
- {
   "by": "mrrv533-creator",
   "at": "2026-11-29T15:49:39.318Z",
   "approved": [],
