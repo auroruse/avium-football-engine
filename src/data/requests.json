@@ -252,40 +252,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-29T11:33:17.597Z",
-  "approved": [],
-  "id": "014fb42d",
-  "kind": "deal",
-  "team": "t0205",
-  "teamName": "Dynamo Mizuhara",
-  "sides": [
-   "t0205",
-   "t0255"
-  ],
-  "names": {
-   "t0205": "Dynamo Mizuhara",
-   "t0255": "IF Hävnia"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1082",
-    "to": "t0255",
-    "fee": 24400000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0255": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1082"
-  ]
- },
- {
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T09:32:08.251Z",
   "approved": [],
