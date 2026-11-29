@@ -368,7 +368,14 @@ export function merge3(path, base, theirs, ours) {
         for (const f of new Set([...Object.keys(b || {}), ...Object.keys(t)])) if (!same(b?.[f], t[f])) { if (f in t) r[f] = t[f]; else delete r[f]; }
         out.push(Object.fromEntries([...Object.keys(t).filter(f => f in r), ...Object.keys(r).filter(f => !(f in t))].map(f => [f, r[f]])));
       }
-      for (const t of T) if (!om.has(k(t)) && !bm.has(k(t))) out.push(t);
+      // Rows only main added go where main has them: before the next row of main's that the merge kept (the log's
+      // newest first, so a night of saves on main lands on top, not at the oldest end).
+      T.forEach((t, i) => { if (om.has(k(t)) || bm.has(k(t))) return;
+        let at = -1;
+        for (let j = i + 1; j < T.length && at < 0; j++) { const key = k(T[j]); at = out.findIndex(r => k(r) === key); }
+        if (at < 0) out.push(t); else out.splice(at, 0, t); });
+      // The activity log and its archive are newest first by the time of each entry, whichever side wrote it.
+      if (/^src\/data\/activity(\.json$|\/)/.test(path) && out.every(r => typeof r.at === "string")) out.sort((x, y) => (x.at < y.at ? 1 : x.at > y.at ? -1 : 0));
       return spec.fmt(out);
     } catch { return theirs; }
   }

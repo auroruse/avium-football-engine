@@ -238,6 +238,13 @@ console.log("a save on both sides");
 { const P = "public/avium/pstats/finance.tsv", base = "H\na\nb\n", ours = "H\na\nb\nx\ny\n", theirs = "H\na\nb\nx\ny\nz\n";
   ok("lines both sides added come in once, main's own after them", St.merge3(P, base, theirs, ours) === "H\na\nb\nx\ny\nz\n", St.merge3(P, base, theirs, ours));
   ok("a line main wrote twice still comes in twice", St.merge3(P, base, "H\na\nb\nz\nz\n", ours) === "H\na\nb\nx\ny\nz\nz\n"); }
+{ const A = "src/data/activity.json", e = (id, at) => ({ id, by: "x", at, what: "edit", changes: [] }), f = St.rowsSpec(A).fmt;
+  const base = [e("b", "2"), e("a", "1")], ours = [e("d1", "3"), ...base], theirs = [e("m2", "5"), e("m1", "4"), ...base];
+  const got = JSON.parse(St.merge3(A, f(base), f(theirs), f(ours))).map(r => r.id);
+  ok("the log's entries from both sides land newest first", got.join() === "m2,m1,d1,b,a", got);
+  const R = "src/data/requests.json", q = (id) => ({ id, by: "x", at: "1", kind: "deal" }), g = St.rowsSpec(R).fmt;
+  const rq = JSON.parse(St.merge3(R, g([q("a"), q("b")]), g([q("a"), q("m"), q("b")]), g([q("a"), q("b"), q("d")]))).map(r => r.id);
+  ok("elsewhere, rows only main added go where main has them", rq.join() === "a,m,b,d", rq); }
 ok("busy is not the day's allowance", St.overloaded("D1_ERROR: D1 DB is overloaded. Requests queued for too long.") && !St.overloaded("D1_ERROR: Exceeded maximum daily rows written"));
 
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
