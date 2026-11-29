@@ -389,5 +389,46 @@
    "p:p4440",
    "p:p2882"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:46:44.565Z",
+  "approved": [],
+  "id": "d208516d",
+  "kind": "deal",
+  "team": "t0160",
+  "teamName": "Tsirvakka JK",
+  "sides": [
+   "t0160",
+   "t0212"
+  ],
+  "names": {
+   "t0160": "Tsirvakka JK",
+   "t0212": "AFC Makinohara"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3307",
+    "to": "t0160",
+    "fee": 11000000
+   },
+   {
+    "kind": "player",
+    "id": "p2716",
+    "to": "t0212",
+    "fee": 2100000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0212": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p3307",
+   "p:p2716"
+  ]
  }
 ]
