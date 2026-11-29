@@ -1167,5 +1167,39 @@
   "locks": [
    "p:p2612"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T10:49:07.213Z",
+  "approved": [],
+  "id": "1ca01381",
+  "kind": "deal",
+  "team": "t0262",
+  "teamName": "Södermalm IK",
+  "sides": [
+   "t0262",
+   "t0241"
+  ],
+  "names": {
+   "t0262": "Södermalm IK",
+   "t0241": "SC Rapid Ōtase"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3320",
+    "to": "t0262",
+    "fee": 5600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0241": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p3320"
+  ]
  }
 ]
