@@ -201,42 +201,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T15:58:04.402Z",
-  "approved": [],
-  "id": "83b5104a",
-  "kind": "deal",
-  "team": "t0154",
-  "teamName": "Åulot FK",
-  "sides": [
-   "t0154",
-   "t0208"
-  ],
-  "names": {
-   "t0154": "Åulot FK",
-   "t0208": "Kyōwa Naginomiya"
-  },
-  "moves": [
-   {
-    "kind": "pick",
-    "draft": "ancc-1936",
-    "n": 38,
-    "from": "t0208",
-    "to": "t0154",
-    "fee": 10900000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0208": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "k:ancc-1936:38"
-  ]
- },
- {
   "by": "mrrv533-creator",
   "at": "2026-11-29T15:58:10.835Z",
   "approved": [],
