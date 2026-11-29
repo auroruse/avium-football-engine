@@ -110,46 +110,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-29T11:33:39.089Z",
-  "approved": [],
-  "id": "74b453af",
-  "kind": "deal",
-  "team": "t0232",
-  "teamName": "Nishijin",
-  "sides": [
-   "t0232",
-   "t0401"
-  ],
-  "names": {
-   "t0232": "Nishijin",
-   "t0401": "Riqpa Hukllachasqa"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1135",
-    "to": "t0401",
-    "fee": 6000000
-   },
-   {
-    "kind": "player",
-    "id": "p6809",
-    "to": null
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0401": [
-    "cornafiable"
-   ]
-  },
-  "locks": [
-   "p:p1135",
-   "p:p6809"
-  ]
- },
- {
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T08:24:10.874Z",
   "approved": [],
