@@ -10380,6 +10380,7 @@ export default function App() {
   const [requests, setRequestsAll] = useState([]);
   const setRequests = (rs) => setRequestsAll(rs.filter(reqHere));
   const [inboxOpen, setInboxOpen] = useState(false);
+  const [inbOthers, setInbOthers] = useState(false); // the overseer's requests between other players, folded
   const [reqBusy, setReqBusy] = useState(null);                 // the request whose answer is on its way
   const [reqArm, setReqArm] = useState(null);                   // "<id>:decline" or "<id>:withdraw", the second step
   const [reqMsg, setReqMsg] = useState({});                     // what the server said, by request
@@ -10435,6 +10436,14 @@ export default function App() {
   const reqFor = useMemo(() => requests.filter(r => !r.declined && (overseer
     || Object.keys(r.needs || {}).some(k => !(r.approved || []).includes(k) && ownsKey(k)))), [requests, overseer, scope, recTeam]);
   const reqMine = useMemo(() => requests.filter(r => !!scope.login && String(r.by).toLowerCase() === scope.login.toLowerCase()), [requests, scope]);
+  // The overseer's requests in three lanes (Moukden and Kirin, 29 November 2026): "mine" waits on his own nations or on him
+  // as overseer, "npc" on a side no player answers for, "player" on another player's side, his to take only if he wants.
+  const reqLane = (r) => { const ks = Object.keys(r.needs || {}).filter(k => !(r.approved || []).includes(k)), me = String(scope.login || "").toLowerCase();
+    const of = (k) => { if (k === OVERSEER) return "mine"; const t = recTeam.get(k), nat = t ? (isNational(t) ? t.code : t.nation) : null, who = r.needs[k] || [];
+      return (scope.nations || []).includes(nat) || who.some(w => String(w).toLowerCase() === me) ? "mine" : who.length ? "player" : "npc"; };
+    const ls = ks.map(of); return ls.includes("mine") ? "mine" : ls.includes("npc") ? "npc" : "player"; };
+  // What counts as waiting on this person: the overseer's own and NPC lanes, never another player's.
+  const reqOwn = useMemo(() => (overseer ? reqFor.filter(r => reqLane(r) !== "player") : reqFor), [reqFor, overseer, scope, recTeam]);
   // New men waiting on the overseer, by the place each was asked for ("<side>|<place>"): the sheet shows them there.
   const reqWaitAt = useMemo(() => new Map(requests.filter(r => r.kind === "new" && r.what === "players" && !r.declined && r.rec?.side && Number.isInteger(r.rec.at))
     .map(r => [r.rec.side + "|" + r.rec.at, r])), [requests]);
@@ -14372,12 +14381,14 @@ export default function App() {
     </div>); };
 
   const renderUxRequests = () => {
-    const forMe = reqFor.filter(r => !reqMine.includes(r));
+    const forMe = reqFor.filter(r => !reqMine.includes(r)), lane = (l) => forMe.filter(r => reqLane(r) === l);
     const toPage = () => { closeInbox(); setTab("editor"); setEdSec("inbox"); };
-    const section = (title, list, mine) => list.length > 0 && (
+    const section = (title, list, mine, fold) => list.length > 0 && (
       <div role="group" aria-label={title}>
-        <div className="ux-drop-sec">{title}<b style={mono}>{list.length}</b></div>
-        {reqGroups(list).flatMap(g => (g.length >= REQ_GROUP ? [(
+        {fold ? <button type="button" className="ux-btnreset ux-drop-sec ux-drop-fold" aria-expanded={inbOthers} onClick={() => setInbOthers(o => !o)}>
+            {title}<b style={mono}>{list.length}</b>{uxIcon("caret", "ux-xs")}</button>
+          : <div className="ux-drop-sec">{title}<b style={mono}>{list.length}</b></div>}
+        {(!fold || inbOthers) && reqGroups(list).flatMap(g => (g.length >= REQ_GROUP ? [(
           <div key={g[0].by + "|" + g[0].at} className="ux-rg ux-rg-line">
             <div className="ux-rg-h">
               <span className="ux-rg-t"><b>{reqTitle(g)}</b>
@@ -14396,8 +14407,11 @@ export default function App() {
           </span>
         </div>
         <div className="ux-drop-body">
-          {section("For You", forMe, false)}
-          {section("Yours", reqMine, true)}
+          {overseer ? <>
+            {section("Yours", lane("mine"), false)}
+            {section("NPC Sides", lane("npc"), false)}
+            {section("Other Players", lane("player"), false, true)}</> : section("For You", forMe, false)}
+          {section("Sent", reqMine, true)}
           {!forMe.length && !reqMine.length && <div className="ux-empty ux-drop-none">Nothing Waiting</div>}
         </div>
       </div></>);
@@ -14905,7 +14919,7 @@ export default function App() {
             </div>
             {review && req && reqMsg[req.id] && <p className="ux-ed-rule ux-bad">{reqMsg[req.id]}</p>}
             {review && <dl className="ux-ed-dl">{field("Note", <input className="ux-ed-in" placeholder="Sent Back With A Rejection" value={f.note || ""} onChange={e => upd({ note: e.target.value })} />)}</dl>}
-            {!review && <p className="ux-ed-rule">Portraits are made on request. Badges go to Kirin on Discord, zipped.</p>}
+            {!review && <p className="ux-ed-rule">Badges go to Kirin on Discord, zipped.</p>}
             <div className="ux-ed-tfoot">
               <button type="button" className="ux-btnreset ux-btn" onClick={() => setEdNew(null)}>Cancel</button>
               {review ? <span className="ux-ed-acts">
@@ -15010,8 +15024,7 @@ export default function App() {
                       onClick={() => upd({ squad: squad.map((x, j) => (j === i ? p.id : x)), q: "" })}>Add</button>
                   </div>); })}
               </div>)}
-            {!review && <p className="ux-ed-rule">{k === "teams" ? "Badge: 500 by 500 PNG, transparent, 50px of padding on every side and a 25px white outline, zipped and DMed to Kirin on Discord."
-              : "Portraits are made on request."}</p>}
+            {!review && k === "teams" && <p className="ux-ed-rule">Badge: 500 by 500 PNG, transparent, 50px of padding on every side and a 25px white outline, zipped and DMed to Kirin on Discord.</p>}
             {review && req && reqMsg[req.id] && <p className="ux-ed-rule ux-bad">{reqMsg[req.id]}</p>}
             <div className="ux-ed-tfoot">
               <button type="button" className="ux-btnreset ux-btn" onClick={() => setEdNew(null)}>Cancel</button>
@@ -15247,7 +15260,7 @@ export default function App() {
         {review && req && reqMsg[req.id] && <p className="ux-ed-rule ux-bad">{reqMsg[req.id]}</p>}
         {review && <dl className="ux-ed-dl ux-ed-dl-n">{field("Note", <input className="ux-ed-in" placeholder="Sent Back With A Rejection" value={f.note || ""} onChange={e => upd({ note: e.target.value })} />)}</dl>}
         {!review && <p className="ux-ed-rule">Badges for the league and each club: 500 by 500 PNG, transparent, 50px of padding on every side and a 25px white outline,
-          zipped and DMed to Kirin on Discord. Portraits are made on request.</p>}
+          zipped and DMed to Kirin on Discord.</p>}
         <div className="ux-ed-tfoot">
           <button type="button" className="ux-btnreset ux-btn" onClick={() => setEdNew(null)}>Cancel</button>
           {review ? <span className="ux-ed-acts">
@@ -15889,7 +15902,7 @@ export default function App() {
   // THE OFFERS down the left: New Deal, then Your Move, Waiting, Declined and (the overseer) those between others.
   // THE OFFERS, under a button in the Deal header (the user, 29 November 2026, of the column they had: "does the deal sidebar
   // need its own fucking space at all???"): your move, waiting, declined, and the overseer's between others.
-  const trOffers = (groups, open) => { const n = groups.reduce((a, [, l]) => a + l.length, 0), mine = groups[0]?.[1].length || 0;
+  const trOffers = (groups, open) => { const n = groups.reduce((a, [, l]) => a + l.length, 0), mine = groups.filter(([h]) => h === "Your Move" || h === "NPC Clubs").reduce((a, [, l]) => a + l.length, 0);
     return (
       <span className="ux-tr-ofs">
         <button type="button" className={"ux-btnreset ux-btn" + (trOffersOpen ? " ux-on" : "")} aria-expanded={trOffersOpen} onClick={() => setTrOffersOpen(o => !o)}>
@@ -15970,7 +15983,8 @@ export default function App() {
     const others = overseer ? deals.filter(r => !r.declined && !yourMove.includes(r) && !waiting.includes(r)) : [];
     const r = trOpen ? deals.find(x => x.id === trOpen) || null : null;
     const dl = trDeal && (r || !trOpen) ? trDeal : trFresh(), edit = !r || !!dl.counter, plan = trPlanOf(dl), pay = trPayOf(plan);
-    const offers = trOffers([["Your Move", yourMove], ["Waiting", waiting], ["Declined", declined], ...(overseer ? [["Between Others", others]] : [])], r);
+    const npc = overseer ? yourMove.filter(x => reqLane(x) === "npc") : [], own = yourMove.filter(x => !npc.includes(x));
+    const offers = trOffers([["Your Move", own], ...(overseer ? [["NPC Clubs", npc]] : []), ["Waiting", waiting], ["Declined", declined], ...(overseer ? [["Other Players", others]] : [])], r);
     if (!dl.sides.length) return (
       <div className="ux-body ux-ed ux-tr ux-tr-none"><section className="ux-panel ux-grow"><div className="ux-ph"><span className="ux-tr-hb">{offers}</span></div><div className="ux-empty">No Clubs Of Yours</div></section></div>);
     const head = edit && !dl.counter
@@ -16007,13 +16021,15 @@ export default function App() {
           <span className="ux-rq-by"><img src={uxGh(r.by)} alt="" />{r.by}<span className="ux-ed-dot">&middot;</span>{ago(r.at)}</span>
         </div>
         <div className="ux-rq-cols" style={{ gridTemplateColumns: `repeat(${Math.min(ss.length, 3)}, minmax(0, 1fr))` }}>
-          {ss.map(k => { const gets = mv.filter(m => m.to === k);
-            return <div key={k}><div className="ux-rq-lh">To <SlideName text={nm(k)} /></div>{gets.length ? gets.map(m => (m.kind === "pick" ? pk(m) : man(m))) : <div className="ux-empty-sm">None</div>}</div>; })}
+          {ss.map(k => { const gets = mv.filter(m => m.to === k), cash = two && two[1][0] === k ? -two[0][1] : 0;
+            return <div key={k}><div className="ux-rq-lh">To <SlideName text={nm(k)} /></div>{gets.map(m => (m.kind === "pick" ? pk(m) : man(m)))}
+              {cash > 0 && <div className="ux-rq-man"><span className="ux-rq-pk" style={mono}>$</span>
+                <span className="ux-rq-mn"><b style={mono}>{finM(cash)}</b><span>From <SlideName text={nm(two[0][0])} /></span></span></div>}
+              {!gets.length && !cash && <div className="ux-empty-sm">None</div>}</div>; })}
         </div>
-        {(rel.length > 0 || nets.length > 0) && <div className="ux-rq-also">
+        {(rel.length > 0 || (nets.length > 0 && !two)) && <div className="ux-rq-also">
           {rel.length > 0 && uxCbRow("rel", "Released", rel.map(m => trManName(m.kind, m.id)).join(", "))}
-          {two ? uxCbRow("pay", "Pays", <>{nm(two[0][0])} To {nm(two[1][0])} <b style={mono}>{finM(-two[0][1])}</b></>)
-            : nets.length > 0 && uxCbRow("pay", "Net", nets.map(([k, v]) => `${nm(k)} ${finM(v, true)}`).join(", "))}</div>}
+          {nets.length > 0 && !two && uxCbRow("pay", "Net", nets.map(([k, v]) => `${nm(k)} ${finM(v, true)}`).join(", "))}</div>}
         <div className="ux-rq-f">{r.declined ? <span className="ux-rq-wait"><span className="ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span></span> : uxReqWait(r)}
           <button type="button" className="ux-btnreset ux-btn ux-btn-pri" onClick={() => { closeInbox(); edOpen("trades"); trView(r); }}>Open</button></div>
       </div>);
@@ -16751,9 +16767,6 @@ export default function App() {
           <button type="button" className={"ux-btnreset ux-ed-btr ux-uce-tr" + (f.tsel ? " ux-on" : "") + (!overseer && traitsProblem(man.badges, man.ovr) ? " ux-need" : "")} aria-expanded={f.tsel} onClick={() => upd({ tsel: !f.tsel })}>
             {(f.badges || []).length ? badgeOrder(f.badges).map(id => <BadgeIcon key={id} id={id} size={16} />) : <span className="ux-dim">Add</span>}</button>
           {f.tsel && edTraitList(f.badges, (ks) => upd({ badges: ks }), man.ovr, !overseer)}</div>
-        {!overseer && <div className="ux-uce-f"><span>Portrait</span>
-          <button type="button" className={"ux-btnreset ux-uce-pq" + (f.portrait ? " ux-on" : "")} aria-pressed={!!f.portrait} onClick={() => upd({ portrait: !f.portrait })}>
-            {f.portrait ? <>{uxIcon("check", "ux-xs")}Portrait Asked For</> : "Ask For A Portrait"}</button></div>}
         <div className="ux-uce-nfa">
           <button type="button" className="ux-btnreset ux-btn" onClick={() => setUcNew(null)}>Clear</button>
           <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!ready} onClick={() => { onAdd(man); setUcNew(null); }}>{uxIcon("plus", "ux-s")}Add To Squad</button></div>
@@ -17300,8 +17313,6 @@ export default function App() {
               <div className="ux-uce-f"><span>Joins</span><UxSidePick label="Joins" value={f.side || ""} groups={edSideChoices(true, true)} placeholder="Search Clubs" onPick={it => { const s = it.k || null, Tn = s ? edTeamRec(s) : null; upd({ side: s, at: Tn ? ucOpen(Tn)[0] ?? null : null }); }} /></div>
               {T && <label className="ux-uce-f"><span>Place</span>{uxPick("Place", f.at != null ? String(f.at) : "", [["", "Best Fit"], ...opens.map(i => [String(i), `${lab[i]}, ${i < 11 ? "Eleven" : "Bench"}`])], v => upd({ at: v === "" ? null : +v }))}</label>}
               {shCollege(f.side) && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(f.grad ?? gradFor(age)) || 1), YEARS.map((y, i) => [String(i + 1), y]), v => upd({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
-              {!overseer && <div className="ux-uce-f"><span>Portrait</span><button type="button" className={"ux-btnreset ux-uce-pq" + (f.portrait ? " ux-on" : "")} aria-pressed={!!f.portrait} onClick={() => upd({ portrait: !f.portrait })}>
-                {f.portrait ? <>{uxIcon("check", "ux-xs")}Portrait Asked For</> : "Ask For A Portrait"}</button></div>}
             </div>), false)}
           {uxPanel("On Save", null, (
             <div className="ux-uce-checks">
@@ -17418,8 +17429,6 @@ export default function App() {
               <button type="button" className="ux-btnreset ux-cb-x" title="Draw Again" aria-label="Draw Again" onClick={() => upd({ seed: Date.now() })}>{uxIcon("dice", "ux-s")}</button></span></div>
             <div className="ux-uce-f"><span>Ratings Not Given</span><div className="ux-seg" role="group" aria-label="Ratings">{(T ? [["level", "Club Level"], ["blank", "Blank"]] : [["blank", "Blank"]]).map(([v, l]) => (
               <button key={v} type="button" className={"ux-btnreset" + ((f.mode === v || (!T && v === "blank")) ? " ux-on" : "")} aria-pressed={f.mode === v} onClick={() => upd({ mode: v })}>{l}</button>))}</div></div>
-            {!overseer && <div className="ux-uce-f"><span>Portraits</span><button type="button" className={"ux-btnreset ux-uce-pq" + (f.portrait ? " ux-on" : "")} aria-pressed={!!f.portrait} onClick={() => upd({ portrait: !f.portrait })}>
-              {f.portrait ? <>{uxIcon("check", "ux-xs")}Asked For With Them</> : "Ask For Portraits"}</button></div>}
           </div>), true)}</div>
         <div className="ux-col">{uxPanel(`${men.length} New ${men.length === 1 ? "Player" : "Players"}`, T ? <span className="ux-uce-fclub" style={{ marginLeft: 8 }}><TeamCrest team={teamOfKey(f.side)} size={14} />{T.name.trim()}<span className="ux-dim">, <b style={mono}>{ucOpen(T).length}</b> Open</span></span> : null, (<>
           {bad.length > 0 && <div className="ux-uce-fbad" role="alert">{bad.slice(0, 3).map((b, i) => <div key={i}>{b.name}: {uxTitle(b.bad[0])}</div>)}</div>}
@@ -17528,8 +17537,8 @@ export default function App() {
     const clubs = sides.filter(t => !isNational(t)), lgs = new Set(clubs.map(t => t.nation + "|" + t.group));
     const men = new Set(sides.flatMap(t => edSq(t).filter(Boolean)));
     const openAll = sides.reduce((n, t) => n + ucOpen(t).length, 0);
-    const mineOpen = reqMine.filter(r => !r.declined), declined = reqMine.filter(r => r.declined), offers = reqFor.filter(r => r.kind === "deal" || r.kind === "trade");
-    const inbox = overseer ? reqFor.filter(r => !reqMine.includes(r)) : [];
+    const mineOpen = reqMine.filter(r => !r.declined), declined = reqMine.filter(r => r.declined), offers = reqOwn.filter(r => r.kind === "deal" || r.kind === "trade");
+    const inbox = overseer ? reqOwn.filter(r => !reqMine.includes(r)) : [];
     const keys = new Set(sides.map(teamKey));
     const acts = shownActivity.filter(e => overseer || (e.changes || []).some(c => keys.has(c.id)) || String(e.by).toLowerCase() === String(scope.login).toLowerCase()).slice(0, 14);
     const todo = [
@@ -17622,7 +17631,10 @@ export default function App() {
   // ── THE DESK: THE INBOX (the overseer's; an editor's Sent) ──
   const renderEdInbox = () => {
     if (!overseer) return renderEdRequests();
-    const waiting = reqFor.filter(r => !reqMine.includes(r)), groups = reqGroups(waiting);
+    // In three lanes: his own, NPC sides', and other players' (folded until opened).
+    const gLane = (g) => { const ls = g.map(reqLane); return ls.includes("mine") ? "mine" : ls.includes("npc") ? "npc" : "player"; };
+    const all = reqGroups(reqFor.filter(r => !reqMine.includes(r))), lanes = ["mine", "npc", "player"].map(l => all.filter(g => gLane(g) === l));
+    const groups = [...lanes[0], ...lanes[1], ...(inbOthers ? lanes[2] : [])], ownN = lanes[0].length + lanes[1].length;
     const gid = (g) => g[0].by + "|" + g[0].at, cur = groups.find(g => gid(g) === inbPick) || groups[0] || null;
     const live = activity.filter(e => e.what === "save" && String(e.by).toLowerCase() !== String(scope.login).toLowerCase()).slice(0, 20);
     const gTitle = (g) => (g.length >= REQ_GROUP ? reqTitle(g) : g.length > 1 ? `${g.length} Requests` : g[0].kind === "new" ? `New ${edKindName(g[0].what === "batch" ? "players" : g[0].what)}` : g[0].teamName);
@@ -17669,14 +17681,17 @@ export default function App() {
     return (
       <div className="ux-body ux-inb">
         <div className="ux-col">
-          {uxPanel("Inbox", <b className="ux-drop-n" style={mono}>{groups.length}</b>, (
-            <div className="ux-inb-list">{groups.map(g => { const s = gSides(g), on = cur && gid(g) === gid(cur), nat = natTeamByCode.get(recTeam.get([...s][0])?.nation || "");
+          {uxPanel("Inbox", <b className="ux-drop-n" style={mono}>{ownN}</b>, (
+            <div className="ux-inb-list">{lanes.flatMap((lg, li) => !lg.length ? [] : [li === 2
+              ? <button key={"h" + li} type="button" className="ux-btnreset ux-drop-sec ux-drop-fold" aria-expanded={inbOthers} onClick={() => setInbOthers(o => !o)}>Other Players<b style={mono}>{lg.length}</b>{uxIcon("caret", "ux-xs")}</button>
+              : <div key={"h" + li} className="ux-drop-sec">{li ? "NPC Sides" : "Yours"}<b style={mono}>{lg.length}</b></div>,
+              ...(li === 2 && !inbOthers ? [] : lg)]).map(g => { if (!Array.isArray(g)) return g; const s = gSides(g), on = cur && gid(g) === gid(cur), nat = natTeamByCode.get(recTeam.get([...s][0])?.nation || "");
               return (
               <button key={gid(g)} type="button" className={"ux-btnreset ux-inb-li" + (on ? " ux-on" : "")} onClick={() => { setInbPick(gid(g)); setInbClub(null); setReqSel(new Set()); }}>
                 <img className="ux-act-av" src={uxGh(g[0].by)} alt="" />
                 <span><b><SlideName text={gTitle(g)} /></b><span className="ux-dim">{nat && <TeamCrest team={nat} size={12} />}{edDots(nat?.name, s.size ? `${s.size} Club${s.size > 1 ? "s" : ""}` : g[0].by)}</span></span>
                 <span className="ux-act-when" style={mono}>{ago(g[0].at)}</span></button>); })}
-              {!groups.length && <div className="ux-empty-sm">None</div>}</div>), false)}
+              {!all.length && <div className="ux-empty-sm">None</div>}</div>), false)}
           {uxPanel("Live", null, (
             <div className="ux-inb-list">{live.map(e => edActRow(e, false))}{!live.length && <div className="ux-empty-sm">None</div>}</div>), true)}
         </div>
@@ -17833,8 +17848,8 @@ export default function App() {
         {session && isEditor && (
           <div className="ux-menu-wrap">
             <button type="button" className={"ux-btnreset ux-iconbtn" + (inboxOpen ? " ux-on" : "")} aria-haspopup="dialog" aria-expanded={inboxOpen}
-              aria-label={reqFor.length ? `Requests, ${reqFor.length} For You` : "Requests"} onClick={() => (inboxOpen ? closeInbox() : openInbox())}>
-              {uxIcon("inbox")}{reqFor.length > 0 && <span className="ux-count">{reqFor.length}</span>}</button>
+              aria-label={reqOwn.length ? `Requests, ${reqOwn.length} For You` : "Requests"} onClick={() => (inboxOpen ? closeInbox() : openInbox())}>
+              {uxIcon("inbox")}{reqOwn.length > 0 && <span className="ux-count">{reqOwn.length}</span>}</button>
             {inboxOpen && renderUxRequests()}
           </div>)}
         {!asViewer && (isEditor || draftCount > 0 || draftOpen) && (
@@ -18027,7 +18042,7 @@ export default function App() {
       title = <h1>Editor</h1>;
       // The desk (DESIGN.md "The Editor, redesigned"): Home, the Inbox (Sent for an editor), Trades, Activity. The Sheet is
       // retired (user, 26 November 2026); every record is edited on its own page.
-      const waitN = overseer ? reqFor.filter(r => !reqMine.includes(r)).length : 0;
+      const waitN = overseer ? reqOwn.filter(r => !reqMine.includes(r)).length : 0;
       [["home", "Home"], ["inbox", <>{overseer ? "Inbox" : "Sent"}{waitN > 0 && <b className="ux-pb-n" style={mono}>{waitN}</b>}</>], ["trades", "Trades"], ["activity", "Activity"],
        ...(draftSees ? [["draft", <>Draft{draftYours && <i className="ux-pb-dot" title="Your Pick" />}</>]] : [])].forEach(([id, l]) =>
         tabs.push(pageTab(id, l, edSec === id, () => { setEdSec(id); setEdCall(null); setEdSel(null); setEdQ(""); })));
@@ -19284,8 +19299,6 @@ export default function App() {
               <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />
                 : <span className="ux-uce-ro">{R.born ? uxDate(R.born) : "–"}{edLock}</span>}</div>
               {hidMan(rid) && overseer && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(R.grad) || ""), [...(yearOf(R.grad) ? [] : [["", "None"]]), ...YEARS.map((y, i) => [String(i + 1), y])], v => v && putP({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
-              {!overseer && <div className="ux-uce-f"><span>Portrait</span>{portraitAsked(rid) ? <span className="ux-uce-ro"><span className="ux-uce-st ux-rev">Portrait Asked For</span></span>
-                : <button type="button" className="ux-btnreset ux-btn ux-np-pq" onClick={() => askPortrait(rid)}>{uxIcon("image", "ux-s")}Request New Portrait</button>}</div>}
               {overseer && <div className="ux-uce-f"><span>Retire</span>{uxArmBtn("retire:" + rid, "Retire Player", "Confirm Retire", () => edRetire(rid))}</div>}
             </div>), false)}
           {ed ? uxPosPitch(ownPos, (ps) => putP({ pos: ps }), plSlot, setPlSlot) : uxPanel("Positions", null, (<>

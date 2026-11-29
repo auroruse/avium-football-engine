@@ -1,55 +1,5 @@
 [
  {
-  "by": "vlxq2",
-  "at": "2026-11-29T02:28:32.712Z",
-  "approved": [],
-  "id": "7800e0f4",
-  "kind": "portrait",
-  "player": "p7033",
-  "teamName": "Rachid Ben-Slimane",
-  "needs": {
-   "@overseer": [
-    "auroruse"
-   ]
-  },
-  "locks": [],
-  "declined": {
-   "by": "auroruse",
-   "at": "2026-11-29T11:27:44.048Z",
-   "note": ""
-  }
- },
- {
-  "by": "vlxq2",
-  "at": "2026-11-29T02:28:44.989Z",
-  "approved": [],
-  "id": "23091e3e",
-  "kind": "portrait",
-  "player": "p7038",
-  "teamName": "Bertrand Cayla",
-  "needs": {
-   "@overseer": [
-    "auroruse"
-   ]
-  },
-  "locks": []
- },
- {
-  "by": "vlxq2",
-  "at": "2026-11-29T02:28:58.443Z",
-  "approved": [],
-  "id": "93acf2bf",
-  "kind": "portrait",
-  "player": "p6896",
-  "teamName": "Ramon VIDAL",
-  "needs": {
-   "@overseer": [
-    "auroruse"
-   ]
-  },
-  "locks": []
- },
- {
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:39:32.193Z",
   "approved": [],
