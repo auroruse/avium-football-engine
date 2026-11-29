@@ -287,43 +287,6 @@
  },
  {
   "by": "SwiftorArrow",
-  "at": "2026-11-29T09:32:33.492Z",
-  "approved": [],
-  "id": "f34eb75e",
-  "kind": "deal",
-  "team": "t0256",
-  "teamName": "IK Malmhug",
-  "sides": [
-   "t0256",
-   "t0056"
-  ],
-  "names": {
-   "t0256": "IK Malmhug",
-   "t0056": "Atletico Olisibona"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0023",
-    "to": "t0256",
-    "fee": 8700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0056": []
-  },
-  "locks": [
-   "p:p0023"
-  ],
-  "declined": {
-   "by": "auroruse",
-   "at": "2026-11-29T11:51:02.930Z",
-   "note": ""
-  }
- },
- {
-  "by": "SwiftorArrow",
   "at": "2026-11-29T09:34:46.530Z",
   "approved": [],
   "id": "915b3cce",
