@@ -392,45 +392,5 @@
    "p:p3753",
    "p:p2753"
   ]
- },
- {
-  "by": "cornafiable",
-  "at": "2026-11-29T12:41:53.719Z",
-  "approved": [],
-  "id": "8282e13f",
-  "kind": "deal",
-  "team": "t0400",
-  "teamName": "FK Tombaq",
-  "sides": [
-   "t0400",
-   "t0246"
-  ],
-  "names": {
-   "t0400": "FK Tombaq",
-   "t0246": "Chūkyō Kōbusho"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1106",
-    "to": "t0400",
-    "fee": 5000000
-   },
-   {
-    "kind": "player",
-    "id": "p6580",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0246": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p1106",
-   "p:p6580"
-  ]
  }
 ]
