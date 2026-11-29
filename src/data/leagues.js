@@ -23,7 +23,7 @@ export const leagueRecord = (l) => ({ id: l.id, name: l.name, nation: l.nation, 
   ...(l.cwc ? { cwc: l.cwc } : null), ...(l.cws ? { cws: l.cws } : null),
   ...(l.legs && l.legs !== 2 ? { legs: l.legs } : null), ...(l.cupLegs === 2 ? { cupLegs: 2 } : null), ...(l.cupFixed ? { cupFixed: true } : null),
   ...(l.listed ? { listed: true } : null), ...(l.formerly?.length ? { formerly: l.formerly } : null),
-  ...(l.college ? { college: true } : null),
+  ...(l.college ? { college: true } : null), ...(l.filed ? { filed: l.filed } : null),
   ...(l.conferences?.length ? { conferences: l.conferences.map(c => ({ name: c.name, clubs: [...(c.clubs || [])] })) } : null) });
 
 // What is wrong with a league's conferences, or null: two to eight, each a name of its own and clubs of the league

@@ -24,6 +24,8 @@ const { readManLine } = R;
 let fails = 0;
 const ok = (name, cond, got) => { if (!cond) fails++; console.log(`  ${cond ? "ok  " : "FAIL"}  ${name}${got === undefined || cond ? "" : "   " + JSON.stringify(got).slice(0, 300)}`); };
 const rec = Object.fromEntries(["players", "managers", "teams", "sheets", "leagues"].map(k => [k, JSON.parse(readFileSync(join(ROOT, `src/data/${k}.json`), "utf8"))]));
+// The tests deal across leagues freely: the calendar rule (src/data/deals.js, leagues' `filed`) is tested on its own below.
+const LEAGUES_FILED = rec.leagues; rec.leagues = rec.leagues.map(({ filed, ...l }) => l);
 const editors = JSON.parse(readFileSync(join(ROOT, "src/data/editors.json"), "utf8"));
 const ovr = new Map(rec.players.map(p => [p.id, p.ovr]));
 const posOfRec = new Map(rec.players.map(p => [p.id, p.pos || []]));
@@ -320,6 +322,11 @@ console.log("a nation's clubs without its national side (the user, 11 October 20
 console.log("sheet cells a save keeps (11 October 2026)");
 // Saving the Dynamo Mizuhara and CSKA Radagorsk trade stripped the nation tags off CSKA men who were not in it: a cell the
 // sheet wrote its own way stays as it was while its man stays at the side, and goes when he leaves it.
+// A club of a league that has filed the season deals with no club of one that has not (29 November 2026).
+{ const DYM = rec.teams.find(t => t.id === "t0205"), CSR = rec.teams.find(t => t.id === "t0200"), cal = { ...rec, leagues: LEAGUES_FILED };
+  const same = (a, b) => (LEAGUES_FILED.find(l => l.name === a.group)?.filed || 0) === (LEAGUES_FILED.find(l => l.name === b.group)?.filed || 0);
+  const r = plan(OV, { deals: [{ sides: [teamKey(DYM), teamKey(CSR)], moves: [{ kind: "player", id: ids(DYM).find(Boolean), to: teamKey(CSR) }] }] }, [], cal);
+  ok("a deal between a league that has filed the season and one that has not is refused", same(DYM, CSR) || r.errors.some(e => /has not filed/.test(e)), r.errors); }
 { const k = teamKey, DYM = rec.teams.find(t => t.id === "t0205"), CSR = rec.teams.find(t => t.id === "t0200");
   // Compared as a set: the bench sort may move a man into one of the six new places that fits him (12 October 2026).
   const cells = (t) => t.squad.filter(v => v && typeof v === "object").map(v => JSON.stringify(v)).sort();

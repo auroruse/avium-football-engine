@@ -43,6 +43,14 @@ export function dealPlan(rec, draft, deal, h) {
   if (sides.some(isNat)) return { errors: ["National sides are not traded"], need: [] };
   // Two clubs to a deal (Moukden and Kirin, 29 November 2026: "Only allow 2-club trades").
   if (keys.length > 2) return { errors: ["A deal is between two clubs"], need: [] };
+  // Only between leagues at the same point of the calendar (Moukden and Kirin, 29 November 2026): a league's record carries
+  // `filed`, the last season it filed, and a club of a league that has played the season deals with no club of one that has
+  // not, so nobody plays the same season twice.
+  if (next.leagues?.length) {
+    const filedOf = (t) => next.leagues.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0, f = sides.map(filedOf);
+    if (f.some(x => x !== f[0])) { const i = f.indexOf(Math.min(...f));
+      return { errors: [`${nm(sides[i])}'s league has not filed ${Math.max(...f)} yet: no deals with clubs that have`], need: [] }; }
+  }
   const clubOf = new Map(), mgrOf = new Map();
   for (const t of next.teams) if (!isNat(t)) {
     for (const id of ids(t)) if (id) clubOf.set(id, teamKey(t));

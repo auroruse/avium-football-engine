@@ -3030,7 +3030,15 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-body.ux-edact { grid-template-columns: minmax(0, 980px); justify-content: center; }
 .ux-edact-l { padding: 0 12px 8px; }
 /* The Inbox: what waits as one row a save, the save opened with its men under their clubs, and the club previewed. */
-.ux-body.ux-inb { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr) minmax(280px, 360px); }
+.ux-body.ux-inb { grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) minmax(280px, 380px); }
+.ux-body.ux-inb > .ux-col > .ux-panel > .ux-inb-list, .ux-inb-body { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.ux-inb-g + .ux-inb-g, .ux-drop-sec + .ux-inb-g { border-top: 1px solid var(--ux-line); }
+.ux-inb-gh { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; }
+.ux-inb-gt { display: flex; flex-direction: column; min-width: 0; }
+.ux-inb-gt b { font-size: 13px; color: var(--ux-text); }
+.ux-inb-gt .ux-dim { font-size: 11px; }
+.ux-note-ok { color: var(--ux-win); }
+.ux-note-new { box-shadow: inset 2px 0 0 var(--ux-accent); }
 .ux-inb-list { display: flex; flex-direction: column; padding: 0 6px 6px; min-height: 0; overflow: auto; }
 .ux-inb-li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 44px; padding: 4px 6px; border-radius: 4px; text-align: left; }
 .ux-inb-li:hover { background: var(--ux-panel-2); }
@@ -3410,8 +3418,3 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-np-tr.ux-np-trf { flex: 1 1 auto; min-height: 0; max-height: none; }
 .ux-drop-fold { width: 100%; cursor: pointer; }
 .ux-drop-fold:hover { color: var(--ux-text-2); }
-/* The Inbox and Live share the column's height, each scrolling inside itself, so Live ends where the other columns end. */
-.ux-body.ux-inb > .ux-col { height: 100%; overflow: hidden; }
-.ux-panel.ux-inb-main { flex: 3 1 0; min-height: 0; overflow: hidden; }
-.ux-panel.ux-inb-live { flex: 2 1 0; min-height: 0; overflow: hidden; }
-.ux-inb-main > .ux-inb-list, .ux-inb-live > .ux-inb-list { flex: 1 1 0; min-height: 0; overflow-y: auto; }

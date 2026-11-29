@@ -3565,6 +3565,7 @@ const UX_ICON = {
   search: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>,
   image: <><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="8.5" cy="10" r="1.5" /><path d="M21 16l-5-5-11 8" /></>,
   up: <path d="M12 19V5M5 12l7-7 7 7" />, down: <path d="M12 5v14M19 12l-7 7-7-7" />,
+  bell: <><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></>,
   inbox: <><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></>,
   cart: <><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></>,
   lock: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>, plus: <path d="M12 5v14M5 12h14" />,
@@ -10384,6 +10385,8 @@ export default function App() {
   const setRequests = (rs) => setRequestsAll(rs.filter(reqHere));
   const [inboxOpen, setInboxOpen] = useState(false);
   const [inbOthers, setInbOthers] = useState(false); // the overseer's requests between other players, folded
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notesSeen, setNotesSeen] = useState(() => { try { return localStorage.getItem("aviumNotesSeen") || ""; } catch (e) { return ""; } });
   const [reqBusy, setReqBusy] = useState(null);                 // the request whose answer is on its way
   const [reqArm, setReqArm] = useState(null);                   // "<id>:decline" or "<id>:withdraw", the second step
   const [reqMsg, setReqMsg] = useState({});                     // what the server said, by request
@@ -10445,6 +10448,14 @@ export default function App() {
     const of = (k) => { if (k === OVERSEER) return "mine"; const t = recTeam.get(k), nat = t ? (isNational(t) ? t.code : t.nation) : null, who = r.needs[k] || [];
       return (scope.nations || []).includes(nat) || who.some(w => String(w).toLowerCase() === me) ? "mine" : who.length ? "player" : "npc"; };
     const ls = ks.map(of); return ls.includes("mine") ? "mine" : ls.includes("npc") ? "npc" : "player"; };
+  // NOTIFICATIONS: what came back on this person's requests and offers, accepted (the log's accepts made for them) or declined.
+  const notes = useMemo(() => { const me = String(scope.login || "").toLowerCase(); if (!me) return [];
+    const acc = activity.filter(e => e.what === "accept" && !e.undone && (e.for || []).some(w => String(w).toLowerCase() === me) && String(e.by).toLowerCase() !== me)
+      .map(e => ({ id: "a" + e.id, ok: true, by: e.by, at: e.at, e }));
+    const dec = reqMine.filter(r => r.declined).map(r => ({ id: "d" + r.id, ok: false, by: r.declined.by, at: r.declined.at || r.at, r }));
+    return [...acc, ...dec].sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 40); }, [activity, reqMine, scope]);
+  const notesNew = notes.filter(n => String(n.at) > notesSeen).length;
+  const seeNotes = () => { const t = new Date().toISOString(); setNotesSeen(t); try { localStorage.setItem("aviumNotesSeen", t); } catch (e) { /* storage unavailable */ } };
   // What counts as waiting on this person: the overseer's own and NPC lanes, never another player's.
   const reqOwn = useMemo(() => (overseer ? reqFor.filter(r => reqLane(r) !== "player") : reqFor), [reqFor, overseer, scope, recTeam]);
   // New men waiting on the overseer, by the place each was asked for ("<side>|<place>"): the sheet shows them there.
@@ -12697,6 +12708,8 @@ export default function App() {
   const edPutAside = (sec = edSec) => { setEdRev(null); setEdFormOff(o => ({ ...o, [sec]: true })); };
   // The sheet replaced the Teams, Players, Managers and Leagues pages; their forms are kept to review a request for a new
   // record, and the list form for Many. With neither open the editor is the sheet again.
+  // The Inbox page shows the notifications, so visiting it reads them.
+  useEffect(() => { if (tab === "editor" && edSec === "inbox" && notesNew) seeNotes(); }, [tab, edSec, notesNew]);
   useEffect(() => { if (!edNew && !["home", "inbox", "activity", "trades", "requests", "draft", "newplayer", "newplayers", "newmanager", "club", "league"].includes(edSec)) setEdSec("home"); }, [edNew, edSec]);
   const [edDetails, setEdDetails] = useState(null);  // a side's code, ground and city as being changed: { key, code, ground, cap, city }
   const [edPosAsk, setEdPosAsk] = useState(null);    // an editor asking for a player's positions: { id, a, b }
@@ -17535,6 +17548,15 @@ export default function App() {
       <span className="ux-act-when" style={mono}>{ago(e.at)}</span>
       {!compact && !e.undone && (overseer || mine) && uxArmBtn("undo:" + e.id, actBusy === e.id ? "Undoing" : <>{uxIcon("undo", "ux-xs")}Undo</>, "Confirm Undo", () => undoEntry(e))}
     </div>); };
+  const noteRow = (n) => { const sides = n.ok ? edActLine(n.e).sides : [];
+    const what = n.ok ? sides.slice(0, 3).join(", ") + (sides.length > 3 ? ` And ${sides.length - 3} More` : "") : (n.r.teamName || "Offer") + (n.r.declined.note ? `: ${n.r.declined.note}` : "");
+    return (
+    <div key={n.id} className={"ux-act-r" + (String(n.at) > notesSeen ? " ux-note-new" : "")}>
+      <img className="ux-act-av" src={uxGh(n.by)} alt="" />
+      <span className="ux-act-t"><span><b className={n.ok ? "ux-note-ok" : "ux-bad"}>{n.ok ? "Accepted" : "Declined"}</b> By {n.by}</span>
+        {what && <span className="ux-dim"><SlideName text={what} /></span>}</span>
+      <span className="ux-act-when" style={mono}>{ago(n.at)}</span>
+    </div>); };
   const renderEdHome = () => {
     const sides = edHomeSides, nat = natTeamByCode.get((scope.nations || [])[0]) || null;
     const clubs = sides.filter(t => !isNational(t)), lgs = new Set(clubs.map(t => t.nation + "|" + t.group));
@@ -17634,38 +17656,14 @@ export default function App() {
   // ── THE DESK: THE INBOX (the overseer's; an editor's Sent) ──
   const renderEdInbox = () => {
     if (!overseer) return renderEdRequests();
-    // In three lanes: his own, NPC sides', and other players' (folded until opened).
+    // Three columns (Moukden and Kirin, 29 November 2026: "just do Inbox, Live, and then add a notifications box"): every
+    // request open in the Inbox in its lane, his own, NPC sides' and other players' (folded), the log, and what came back.
     const gLane = (g) => { const ls = g.map(reqLane); return ls.includes("mine") ? "mine" : ls.includes("npc") ? "npc" : "player"; };
-    const all = reqGroups(reqFor.filter(r => !reqMine.includes(r))), lanes = ["mine", "npc", "player"].map(l => all.filter(g => gLane(g) === l));
-    const groups = [...lanes[0], ...lanes[1], ...(inbOthers ? lanes[2] : [])], ownN = lanes[0].length + lanes[1].length;
-    const gid = (g) => g[0].by + "|" + g[0].at, cur = groups.find(g => gid(g) === inbPick) || groups[0] || null;
-    const live = activity.filter(e => e.what === "save" && String(e.by).toLowerCase() !== String(scope.login).toLowerCase()).slice(0, 20);
+    const all = reqGroups(reqFor.filter(r => !reqMine.includes(r))), lanes = ["mine", "npc", "player"].map(l => all.filter(g => gLane(g) === l)), ownN = lanes[0].length + lanes[1].length;
+    const live = activity.filter(e => e.what === "save" && String(e.by).toLowerCase() !== String(scope.login).toLowerCase()).slice(0, 30);
     const gTitle = (g) => (g.length >= REQ_GROUP ? reqTitle(g) : g.length > 1 ? `${g.length} Requests` : g[0].kind === "new" ? `New ${edKindName(g[0].what === "batch" ? "players" : g[0].what)}` : g[0].teamName);
-    const gSides = (g) => new Set(g.map(r => r.rec?.side || r.team).filter(Boolean));
-    // The open save: its men by club, each with his gap to the club's level and his rating in a box.
-    const men = cur ? cur.filter(reqIsMan) : [], rest = cur ? cur.filter(r => !reqIsMan(r)) : [];
-    const bySide = new Map(); for (const r of men) { const k = r.rec.side || ""; if (!bySide.has(k)) bySide.set(k, []); bySide.get(k).push(r); }
     const ovrOf = (r) => reqEdit[r.id]?.ovr ?? (r.rec.ovr > 0 ? +r.rec.ovr : null);
     const lvlOf = (r) => (r.rec.side ? reqLevel(r.rec.side, posList(r.rec.pos)) : null);
-    const rs = men.map(ovrOf).filter(v => v != null), gaps = men.map(r => { const l = lvlOf(r), o = ovrOf(r); return l != null && o != null ? o - l : null; }).filter(v => v != null);
-    const pk = inbClub && bySide.has(inbClub) ? inbClub : [...bySide.keys()][0] || null;
-    const open = cur ? cur.filter(r => !r.declined) : [], picked = open.filter(r => reqSel.has(r.id));
-    const capAll = () => setReqEdit(o => { const n = { ...o }; for (const r of men) { const l = lvlOf(r), v = ovrOf(r); if (l != null && v != null && v > l) n[r.id] = { ovr: l }; } return n; });
-    // The preview: the picked club's eleven, bench and squad before and after these men.
-    const preview2 = (() => { if (!pk) return null; const T = recTeam.get(pk), tm = teamOfKey(pk); if (!T) return null;
-      const lab = teamLabels(T), sq = T.squad.map(v => idOf(v) ?? null), add = new Map();
-      for (const r of (bySide.get(pk) || []).filter(x => !x.declined)) { const i = Number.isInteger(r.rec.at) && !sq[r.rec.at] && !add.has(r.rec.at) ? r.rec.at : placeFor(sq.map((v, x) => v || (add.has(x) ? "x" : null)), lab, posFitCost, posList(r.rec.pos)); if (i >= 0) add.set(i, r); }
-      const rt = (i) => (sq[i] ? recById.get(sq[i])?.ovr : add.has(i) ? ovrOf(add.get(i)) : null);
-      const mean = (xs) => { const v = xs.filter(x => Number.isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-      const was = (a, b) => mean(sq.slice(a, b).map(id => (id ? recById.get(id)?.ovr : null))), now = (a, b) => mean(Array.from({ length: b - a }, (_, x) => rt(a + x)));
-      const fig = (l, a, b) => { const w = was(a, b), n = now(a, b);
-        return <div key={l}><span>{l}</span><b style={mono}>{w != null ? w.toFixed(1) : "–"}{n != null && (w == null || Math.abs(n - w) > 0.04) && <><span className="ux-chg-a">&#8594;</span>{n.toFixed(1)}</>}</b></div>; };
-      const line = (i) => { const id = sq[i], r = add.get(i), nm = id ? recById.get(id)?.name : r?.rec.name, pos = lab[i];
-        if (!nm) return <div key={i} className="ux-inb-pm ux-dim"><b className="ux-uce-pos" style={{ color: POS_CLR[pos] }}>{pos}</b><span>Open</span></div>;
-        return <div key={i} className="ux-inb-pm"><b className="ux-uce-pos" style={{ color: POS_CLR[pos] }}>{pos}</b><span><SlideName text={fullDisplayName(nm)} /></span>{r ? <span className="ux-uce-new">New</span> : <span />}
-          <span className="ux-dim" style={mono}>{id ? ageOf(recById.get(id)?.born) ?? "" : r?.rec.born ? ageOf(r.rec.born) : ""}</span>{rt(i) != null ? uxBadge(rt(i)) : <span className="ux-dim">–</span>}</div>; };
-      return { T, tm, pk, figs: [fig("Eleven", 0, 11), fig("Bench", 11, sq.length), fig("Squad", 0, sq.length)], xi: Array.from({ length: 11 }, (_, i) => line(i)), bench: Array.from({ length: sq.length - 11 }, (_, x) => line(11 + x)) };
-    })();
     const manRow = (r) => { const s = r.rec, pos = posList(s.pos), lvl = lvlOf(r), ovr = ovrOf(r), over = lvl != null && ovr != null && ovr > lvl, typed = reqEdit[r.id]?.ovr;
       return (
       <div key={r.id} className={"ux-inb-r" + (r.declined ? " ux-rg-dec" : "")}>
@@ -17681,64 +17679,57 @@ export default function App() {
           : <span className="ux-rg-msg ux-bad">Declined</span>}
         {reqMsg[r.id] && <span className="ux-rg-msg ux-bad" role="alert">{reqMsg[r.id]}</span>}
       </div>); };
+    const group = (g) => {
+      const men = g.filter(reqIsMan), rest = g.filter(r => !reqIsMan(r)), open = g.filter(r => !r.declined), picked = open.filter(r => reqSel.has(r.id));
+      const bySide = new Map(); for (const r of men) { const k = r.rec.side || ""; if (!bySide.has(k)) bySide.set(k, []); bySide.get(k).push(r); }
+      const over = men.some(r => { const l = lvlOf(r), v = ovrOf(r); return l != null && v != null && v > l; });
+      const capAll = () => setReqEdit(o => { const n = { ...o }; for (const r of men) { const l = lvlOf(r), v = ovrOf(r); if (l != null && v != null && v > l) n[r.id] = { ovr: l }; } return n; });
+      const many = g.length > 1;
+      return (
+        <div key={g[0].by + "|" + g[0].at} className="ux-inb-g">
+          {many && <div className="ux-inb-gh">
+            <img className="ux-act-av" src={uxGh(g[0].by)} alt="" />
+            <span className="ux-inb-gt"><b><SlideName text={gTitle(g)} /></b><span className="ux-dim">{g[0].by}<span className="ux-ed-dot">&middot;</span>{ago(g[0].at)}</span></span>
+            <span className="ux-ph-gap" />
+            {open.length > 0 && <>
+              {over && <button type="button" className="ux-btnreset ux-btn" onClick={capAll}>Cap At Level</button>}
+              {uxArmBtn("inb:d:" + g[0].id, picked.length ? `Decline ${picked.length}` : "Decline All", `Confirm Decline ${picked.length || open.length}`, () => settleMany((picked.length ? picked : open).map(r => reqAns(r, "decline"))))}
+              <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!!reqRun || !!reqBusy} onClick={() => settleMany((picked.length ? picked : open).map(r => reqAns(r, "accept")))}>
+                {reqRun ? `Saving ${reqRun.done} Of ${reqRun.n}` : picked.length ? `Accept ${picked.length}` : "Accept All"}</button></>}
+          </div>}
+          {[...bySide].map(([k, rows]) => { const tm = k ? teamOfKey(k) : null, lv = rows.filter(r => !r.declined);
+            return (
+            <div key={k || "none"} className="ux-inb-club">
+              <div className="ux-rg-ch">
+                {uxReqTick(lv.map(r => r.id), "Select " + (tm ? tm.name : "These"))}
+                {tm && <TeamCrest team={tm} size={18} />}
+                <b className="ux-rg-cn"><SlideName text={tm ? tm.name : "No Side"} /></b>
+                <span className="ux-rg-n"><span style={mono}>{rows.length}</span> New</span>
+                {lv.length > 0 && <button type="button" className="ux-btnreset ux-btn ux-rg-ca" disabled={!!reqBusy || !!reqRun} onClick={() => settleMany(lv.map(r => reqAns(r, "accept")))}>Accept <span style={mono}>{lv.length}</span></button>}
+              </div>
+              {rows.map(manRow)}
+            </div>); })}
+          {rest.map(r => <div key={r.id} className="ux-rq-pick">{uxReqBlock(r, false)}</div>)}
+        </div>); };
+    const head = (t, n, fold) => (fold
+      ? <button key={"h" + t} type="button" className="ux-btnreset ux-drop-sec ux-drop-fold" aria-expanded={inbOthers} onClick={() => setInbOthers(o => !o)}>{t}<b style={mono}>{n}</b>{uxIcon("caret", "ux-xs")}</button>
+      : <div key={"h" + t} className="ux-drop-sec">{t}<b style={mono}>{n}</b></div>);
     return (
       <div className="ux-body ux-inb">
         <div className="ux-col">
           {uxPanel("Inbox", <b className="ux-drop-n" style={mono}>{ownN}</b>, (
-            <div className="ux-inb-list">{lanes.flatMap((lg, li) => !lg.length ? [] : [li === 2
-              ? <button key={"h" + li} type="button" className="ux-btnreset ux-drop-sec ux-drop-fold" aria-expanded={inbOthers} onClick={() => setInbOthers(o => !o)}>Other Players<b style={mono}>{lg.length}</b>{uxIcon("caret", "ux-xs")}</button>
-              : <div key={"h" + li} className="ux-drop-sec">{li ? "NPC Sides" : "Yours"}<b style={mono}>{lg.length}</b></div>,
-              ...(li === 2 && !inbOthers ? [] : lg)]).map(g => { if (!Array.isArray(g)) return g; const s = gSides(g), on = cur && gid(g) === gid(cur), nat = natTeamByCode.get(recTeam.get([...s][0])?.nation || "");
-              return (
-              <button key={gid(g)} type="button" className={"ux-btnreset ux-inb-li" + (on ? " ux-on" : "")} onClick={() => { setInbPick(gid(g)); setInbClub(null); setReqSel(new Set()); }}>
-                <img className="ux-act-av" src={uxGh(g[0].by)} alt="" />
-                <span><b><SlideName text={gTitle(g)} /></b><span className="ux-dim">{nat && <TeamCrest team={nat} size={12} />}{edDots(nat?.name, s.size ? `${s.size} Club${s.size > 1 ? "s" : ""}` : g[0].by)}</span></span>
-                <span className="ux-act-when" style={mono}>{ago(g[0].at)}</span></button>); })}
-              {!all.length && <div className="ux-empty-sm">None</div>}</div>), false, null, "ux-inb-main")}
-          {uxPanel("Live", null, (
-            <div className="ux-inb-list">{live.map(e => edActRow(e, false))}{!live.length && <div className="ux-empty-sm">None</div>}</div>), false, null, "ux-inb-live")}
-        </div>
-        <div className="ux-col">
-          {cur ? uxPanel(gTitle(cur), (<>
-            <span className="ux-rq-by"><img src={uxGh(cur[0].by)} alt="" />{cur[0].by}<span className="ux-ed-dot">&middot;</span>{ago(cur[0].at)}</span>
-            <span className="ux-ph-gap" />
-            {open.length > 0 && <>
-              {uxReqTick(open.map(r => r.id), "Select All")}<span className="ux-inb-all">Select All</span>
-              {uxArmBtn("inb:d", picked.length ? `Decline ${picked.length}` : "Decline", `Confirm Decline ${picked.length || open.length}`, () => settleMany((picked.length ? picked : open).map(r => reqAns(r, "decline"))))}
-              <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!!reqRun || !!reqBusy} onClick={() => settleMany((picked.length ? picked : open).map(r => reqAns(r, "accept")))}>
-                {reqRun ? `Saving ${reqRun.done} Of ${reqRun.n}` : picked.length ? `Accept ${picked.length}` : "Accept All"}</button></>}</>), (<>
-            {men.length > 0 && (
-              <div className="ux-inb-sum">
-                <div><span>Clubs</span><b style={mono}>{bySide.size}</b></div>
-                <div><span>Ratings</span><b style={mono}>{rs.length ? `${Math.min(...rs)} To ${Math.max(...rs)}` : "Blank"}</b></div>
-                <div><span>Over Level</span><b style={mono}>{gaps.filter(x => x > 0).length ? `+${Math.min(...gaps.filter(x => x > 0))} To +${Math.max(...gaps)}` : "None"}</b></div>
-                <span className="ux-ph-gap" />
-                {gaps.some(x => x > 0) && <button type="button" className="ux-btnreset ux-btn" onClick={capAll}>Cap At Level</button>}
-              </div>)}
             <div className="ux-pbody ux-inb-body">
-              {[...bySide].map(([k, rows]) => { const tm = k ? teamOfKey(k) : null, lv = rows.filter(r => !r.declined);
-                return (
-                <div key={k || "none"} className={"ux-inb-club" + (pk === k ? " ux-on" : "")}>
-                  <div className="ux-rg-ch" onClick={() => setInbClub(k)}>
-                    {uxReqTick(lv.map(r => r.id), "Select " + (tm ? tm.name : "These"))}
-                    {tm && <TeamCrest team={tm} size={18} />}
-                    <b className="ux-rg-cn"><SlideName text={tm ? tm.name : "No Side"} /></b>
-                    <span className="ux-rg-n"><span style={mono}>{rows.length}</span> New</span>
-                    {lv.length > 0 && <button type="button" className="ux-btnreset ux-btn ux-rg-ca" disabled={!!reqBusy || !!reqRun} onClick={(e) => { e.stopPropagation(); settleMany(lv.map(r => reqAns(r, "accept"))); }}>Accept <span style={mono}>{lv.length}</span></button>}
-                  </div>
-                  {rows.map(manRow)}
-                </div>); })}
-              {rest.map(r => <div key={r.id} className="ux-rq-pick">{!r.declined && uxReqTick([r.id], "Select")}{uxReqBlock(r, false)}</div>)}
-            </div></>), true) : uxPanel("Inbox", null, <div className="ux-empty">Nothing Waiting</div>, true)}
+              {lanes[0].length > 0 && <>{head("Yours", lanes[0].length)}{lanes[0].map(group)}</>}
+              {lanes[1].length > 0 && <>{head("NPC Sides", lanes[1].length)}{lanes[1].map(group)}</>}
+              {lanes[2].length > 0 && <>{head("Other Players", lanes[2].length, true)}{inbOthers && lanes[2].map(group)}</>}
+              {!all.length && <div className="ux-empty">Nothing Waiting</div>}
+            </div>), true)}
         </div>
         <div className="ux-col">
-          {uxPanel("Preview", preview2?.tm ? <button type="button" className="ux-btnreset ux-btn" onClick={() => ucGo(preview2.pk, false)}>Open Club{uxIcon("fwd", "ux-s")}</button> : null, preview2 ? (
-            <div className="ux-pbody ux-inb-pv">
-              <div className="ux-inb-pvh">{preview2.tm && <TeamCrest team={preview2.tm} size={28} />}<span><b><SlideName text={preview2.T.name.trim()} /></b><span className="ux-dim"><SlideName text={preview2.T.group || ""} /></span></span></div>
-              <div className="ux-inb-figs">{preview2.figs}</div>
-              <div className="ux-inb-h">Starting Eleven</div>{preview2.xi}
-              <div className="ux-inb-h">Bench</div>{preview2.bench}
-            </div>) : <div className="ux-empty">None</div>, true)}
+          {uxPanel("Live", null, <div className="ux-inb-list">{live.map(e => edActRow(e, false))}{!live.length && <div className="ux-empty-sm">None</div>}</div>, true)}
+        </div>
+        <div className="ux-col">
+          {uxPanel("Notifications", null, <div className="ux-inb-list">{notes.map(noteRow)}{!notes.length && <div className="ux-empty-sm">None</div>}</div>, true)}
         </div>
       </div>);
   };
@@ -17848,6 +17839,19 @@ export default function App() {
               <button type="button" role="menuitem" className="ux-btnreset ux-menu-item" onClick={() => { setUxMenu(null); setTab("docs"); }}>Documentation</button>
             </div></>)}
         </div>
+        {session && isEditor && (
+          <div className="ux-menu-wrap">
+            <button type="button" className={"ux-btnreset ux-iconbtn" + (notesOpen ? " ux-on" : "")} aria-haspopup="dialog" aria-expanded={notesOpen}
+              aria-label={notesNew ? `Notifications, ${notesNew} New` : "Notifications"} onClick={() => { if (notesOpen) { setNotesOpen(false); seeNotes(); } else { setUxMenu(null); setAcctOpen(false); closeCart(); closeInbox(); setNotesOpen(true); } }}>
+              {uxIcon("bell")}{notesNew > 0 && <span className="ux-count">{notesNew}</span>}</button>
+            {notesOpen && (<>
+              <div className="ux-scrim" onClick={() => { setNotesOpen(false); seeNotes(); }} />
+              <div className="ux-drop" role="dialog" aria-label="Notifications" onKeyDown={e => { if (e.key === "Escape") { setNotesOpen(false); seeNotes(); } }}>
+                <div className="ux-ph"><h2 className="ux-pt">Notifications</h2>
+                  <span className="ux-drop-acts"><button type="button" className="ux-btnreset ux-cb-x" aria-label="Close" onClick={() => { setNotesOpen(false); seeNotes(); }}>{uxIcon("close", "ux-s")}</button></span></div>
+                <div className="ux-drop-body">{notes.map(noteRow)}{!notes.length && <div className="ux-empty ux-drop-none">Nothing Yet</div>}</div>
+              </div></>)}
+          </div>)}
         {session && isEditor && (
           <div className="ux-menu-wrap">
             <button type="button" className={"ux-btnreset ux-iconbtn" + (inboxOpen ? " ux-on" : "")} aria-haspopup="dialog" aria-expanded={inboxOpen}
