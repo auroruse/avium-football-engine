@@ -536,32 +536,34 @@
   ]
  },
  {
-  "by": "SwiftorArrow",
-  "at": "2026-11-29T11:04:56.331Z",
+  "by": "auroruse",
+  "at": "2026-11-29T11:59:46.603Z",
   "approved": [],
   "id": "ae6c05fd",
   "kind": "deal",
-  "team": "t0264",
-  "teamName": "IF Österhamn",
+  "team": "t0052",
+  "teamName": "ARF Brulignon",
   "sides": [
-   "t0264",
-   "t0052"
+   "t0052",
+   "t0264"
   ],
   "names": {
-   "t0264": "IF Österhamn",
-   "t0052": "ARF Brulignon"
+   "t0052": "ARF Brulignon",
+   "t0264": "IF Österhamn"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p0866",
     "to": "t0264",
-    "fee": 6000000
+    "fee": 7500000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0052": []
+   "t0264": [
+    "SwiftorArrow"
+   ]
   },
   "locks": [
    "p:p0866"
