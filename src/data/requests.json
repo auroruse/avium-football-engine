@@ -1,39 +1,5 @@
 [
  {
-  "by": "auroruse",
-  "at": "2026-11-29T15:03:58.478Z",
-  "approved": [],
-  "id": "5e98cd23",
-  "kind": "deal",
-  "team": "t0057",
-  "teamName": "Club Gimnastico",
-  "sides": [
-   "t0057",
-   "t0285"
-  ],
-  "names": {
-   "t0057": "Club Gimnastico",
-   "t0285": "Pas Nourabad"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0953",
-    "to": "t0285",
-    "fee": 17000000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0285": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p0953"
-  ]
- },
- {
   "by": "mrrv533-creator",
   "at": "2026-11-29T15:07:45.498Z",
   "approved": [],
@@ -65,87 +31,6 @@
   },
   "locks": [
    "p:p0771"
-  ]
- },
- {
-  "by": "auroruse",
-  "at": "2026-11-29T15:09:01.991Z",
-  "approved": [],
-  "id": "80984c84",
-  "kind": "deal",
-  "team": "t0210",
-  "teamName": "Ayanami Sei-Hachiman",
-  "sides": [
-   "t0210",
-   "t0286"
-  ],
-  "names": {
-   "t0210": "Ayanami Sei-Hachiman",
-   "t0286": "Āzādī Rāhgozar"
-  },
-  "moves": [
-   {
-    "kind": "pick",
-    "draft": "ancc-1936",
-    "n": 37,
-    "from": "t0210",
-    "to": "t0286",
-    "fee": 8000000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0286": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "k:ancc-1936:37"
-  ]
- },
- {
-  "by": "GeneralVarah",
-  "at": "2026-11-29T15:09:57.755Z",
-  "approved": [],
-  "id": "ce41d064",
-  "kind": "deal",
-  "team": "t0287",
-  "teamName": "Daryā Shushabad",
-  "sides": [
-   "t0287",
-   "t0226"
-  ],
-  "names": {
-   "t0287": "Daryā Shushabad",
-   "t0226": "Inter Chukyo"
-  },
-  "moves": [
-   {
-    "kind": "pick",
-    "draft": "ancc-1936",
-    "n": 20,
-    "from": "t0226",
-    "to": "t0287",
-    "fee": 14000000
-   },
-   {
-    "kind": "pick",
-    "draft": "ancc-1936",
-    "n": 64,
-    "from": "t0226",
-    "to": "t0287",
-    "fee": 5100000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0226": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "k:ancc-1936:20",
-   "k:ancc-1936:64"
   ]
  },
  {
@@ -182,6 +67,40 @@
   },
   "locks": [
    "k:ancc-1936:29"
+  ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T15:10:46.333Z",
+  "approved": [],
+  "id": "e8447d62",
+  "kind": "deal",
+  "team": "t0124",
+  "teamName": "Winscor FC",
+  "sides": [
+   "t0124",
+   "t0002"
+  ],
+  "names": {
+   "t0124": "Winscor FC",
+   "t0002": "Alemannia Haneburg 1900"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p5542",
+    "to": "t0002",
+    "fee": 40000000
+   }
+  ],
+  "rounds": 2,
+  "needs": {
+   "t0002": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p5542"
   ]
  }
 ]

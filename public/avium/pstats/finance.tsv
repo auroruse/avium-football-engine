@@ -3019,6 +3019,14 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-29T15:08:22.724Z	t0213	Takarazuka Kaigun	fee	5000000	k:ancc-1936:66	auroruse
 1936	2026-11-29T15:09:23.209Z	t0002	Alemannia Haneburg 1900	fee	-25500000	p1157	auroruse
 1936	2026-11-29T15:09:23.209Z	t0128	Prestune-Chicheham	fee	25500000	p1157	auroruse
+1936	2026-11-29T15:10:21.915Z	t0286	Āzādī Rāhgozar	fee	-8000000	k:ancc-1936:37	GeneralVarah
+1936	2026-11-29T15:10:21.915Z	t0210	Ayanami Sei-Hachiman	fee	8000000	k:ancc-1936:37	GeneralVarah
+1936	2026-11-29T15:10:57.277Z	t0285	Pas Nourabad	fee	-17000000	p0953	GeneralVarah
+1936	2026-11-29T15:10:57.277Z	t0057	Club Gimnastico	fee	17000000	p0953	GeneralVarah
+1936	2026-11-29T15:11:14.930Z	t0287	Daryā Shushabad	fee	-16000000	k:ancc-1936:20	GeneralVarah
+1936	2026-11-29T15:11:14.930Z	t0226	Inter Chukyo	fee	16000000	k:ancc-1936:20	GeneralVarah
+1936	2026-11-29T15:11:14.930Z	t0287	Daryā Shushabad	fee	-6500000	k:ancc-1936:64	GeneralVarah
+1936	2026-11-29T15:11:14.930Z	t0226	Inter Chukyo	fee	6500000	k:ancc-1936:64	GeneralVarah
 1936	2026-11-29T15:34:59.879Z	t0411	HFK Nawasqa	fee	-13700000	p2917	cornafiable
 1936	2026-11-29T15:34:59.879Z	t0173	KHY Palloseura	fee	13700000	p2917	cornafiable
 1936	2026-11-29T15:34:59.879Z	t0173	KHY Palloseura	fee	-3800000	p5704	cornafiable

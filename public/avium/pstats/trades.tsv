@@ -1133,9 +1133,13 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 855	1936	2026-11-29T15:08:03.616Z	player	p0004	Efraín ARENAS	CB/RB	83	28	28200000	t0001	Arminia Berelstein	t0205	Dynamo Mizuhara	auroruse	35500000
 856	1936	2026-11-29T15:08:22.930Z	pick	ancc-1936:66	Pick 66, 1936 ANCC Draft				5000000	t0213	Takarazuka Kaigun	t0281	Dobrezliemi Turulok	auroruse	5000000
 857	1936	2026-11-29T15:09:23.377Z	player	p1157	Harvey PAYNE	CM/AM	80	26	25100000	t0128	Prestune-Chicheham	t0002	Alemannia Haneburg 1900	auroruse	25500000
-858	1936	2026-11-29T15:35:00.263Z	player	p2917	Eevertti HÄYHÄ	RW	77	27	13700000	t0173	KHY Palloseura	t0411	HFK Nawasqa	cornafiable	13700000
-858	1936	2026-11-29T15:35:00.263Z	player	p5704	Arthur CHADWICK	CM/AM	70	22	3800000	t0411	HFK Nawasqa	t0173	KHY Palloseura	cornafiable	3800000
-859	1936	2026-11-29T15:36:02.940Z	player	p6126	Heiko DUNKEL	CM	65	24	1500000	t0374	Energie Vistgarde	t0170	Vostamo JK	mrrv533-creator	1950000
-860	1936	2026-11-29T15:36:56.132Z	player	p2921	Nyyrikki AROLA	CM	53	23	160000	t0173	KHY Palloseura			zezelandnationstates-hash	
-860	1936	2026-11-29T15:36:56.132Z	manager	m0141	Takamitsu KORYUSAI		59	60		t0173	KHY Palloseura			zezelandnationstates-hash	
-860	1936	2026-11-29T15:36:56.132Z	manager	m0207	Rangvald REHNSTRÖM		75	52				t0173	KHY Palloseura	zezelandnationstates-hash	
+858	1936	2026-11-29T15:10:22.051Z	pick	ancc-1936:37	Pick 37, 1936 ANCC Draft				7000000	t0210	Ayanami Sei-Hachiman	t0286	Āzādī Rāhgozar	GeneralVarah	8000000
+859	1936	2026-11-29T15:10:57.354Z	player	p0953	Eneko BERASATEGI	LW	77	26	15600000	t0057	Club Gimnastico	t0285	Pas Nourabad	GeneralVarah	17000000
+860	1936	2026-11-29T15:11:15.009Z	pick	ancc-1936:20	Pick 20, 1936 ANCC Draft				14000000	t0226	Inter Chukyo	t0287	Daryā Shushabad	GeneralVarah	16000000
+860	1936	2026-11-29T15:11:15.009Z	pick	ancc-1936:64	Pick 64, 1936 ANCC Draft				5100000	t0226	Inter Chukyo	t0287	Daryā Shushabad	GeneralVarah	6500000
+861	1936	2026-11-29T15:35:00.263Z	player	p2917	Eevertti HÄYHÄ	RW	77	27	13700000	t0173	KHY Palloseura	t0411	HFK Nawasqa	cornafiable	13700000
+861	1936	2026-11-29T15:35:00.263Z	player	p5704	Arthur CHADWICK	CM/AM	70	22	3800000	t0411	HFK Nawasqa	t0173	KHY Palloseura	cornafiable	3800000
+862	1936	2026-11-29T15:36:02.940Z	player	p6126	Heiko DUNKEL	CM	65	24	1500000	t0374	Energie Vistgarde	t0170	Vostamo JK	mrrv533-creator	1950000
+863	1936	2026-11-29T15:36:56.132Z	player	p2921	Nyyrikki AROLA	CM	53	23	160000	t0173	KHY Palloseura			zezelandnationstates-hash	
+863	1936	2026-11-29T15:36:56.132Z	manager	m0141	Takamitsu KORYUSAI		59	60		t0173	KHY Palloseura			zezelandnationstates-hash	
+863	1936	2026-11-29T15:36:56.132Z	manager	m0207	Rangvald REHNSTRÖM		75	52				t0173	KHY Palloseura	zezelandnationstates-hash	
