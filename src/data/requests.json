@@ -107,32 +107,34 @@
   }
  },
  {
-  "by": "mrrv533-creator",
-  "at": "2026-11-29T15:52:14.555Z",
+  "by": "auroruse",
+  "at": "2026-11-29T16:05:16.264Z",
   "approved": [],
   "id": "6dc210cd",
   "kind": "deal",
-  "team": "t0013",
-  "teamName": "HFC Zürmark",
+  "team": "t0134",
+  "teamName": "Estone Mansion",
   "sides": [
-   "t0013",
-   "t0134"
+   "t0134",
+   "t0013"
   ],
   "names": {
-   "t0013": "HFC Zürmark",
-   "t0134": "Estone Mansion"
+   "t0134": "Estone Mansion",
+   "t0013": "HFC Zürmark"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p2393",
     "to": "t0013",
-    "fee": 30000000
+    "fee": 33000000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0134": []
+   "t0013": [
+    "mrrv533-creator"
+   ]
   },
   "locks": [
    "p:p2393"
