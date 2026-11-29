@@ -46,7 +46,7 @@ import { ACTIVITY_DIR, ACTIVITY_FILE, ACTIVITY_KEEP, activityEntry, archiveFile,
 import { icNow } from "../src/data/icclock.js";
 import { LIVE_FILES, liveFileDiff } from "../src/data/live.js";
 import { teamOvr } from "../src/data/schema.js";
-import { LIMIT_SAID, Store, derived, merge3, overLimit, overloaded } from "./store.js";
+import { ENDED, LIMIT_SAID, Store, derived, merge3, overLimit, overloaded } from "./store.js";
 const NATIONAL_FILES = new Set(["AVIUM", "ARTERRA"]);
 import { sposFor } from "../src/engine/formations.ts";
 
@@ -300,18 +300,20 @@ async function liveHead(env) {
   liveHeadAt = { sha, at: Date.now() };
   return sha;
 }
-// Both keep the promise, so reads of the same thing at once share one call; a failed one is dropped and asked again.
-const keepTry = (m, k, p, cap) => { remember(m, k, p, cap); p.catch(() => { if (m.get(k) === p) m.delete(k); }); return p; };
-async function liveDir(env, sha, dir) {
-  const k = sha + ":" + dir;
-  if (liveDirs.has(k)) return liveDirs.get(k);
-  return keepTry(liveDirs, k, gh(env, `/repos/${env.REPO}/contents/${encodeURI(dir)}?ref=${sha}`).catch(e => { if (e.status === 404) return []; throw e; })
-    .then(l => new Map((Array.isArray(l) ? l : []).map(f => [f.name, f.sha]))), 128);
+// Both keep the promise, so reads of the same thing at once share one call; a failed one is dropped and asked again. A
+// call another request started dies with that request (a long poll the page let go, say) and can never settle here
+// (Store.share): it is dropped and asked again in this one, or it would fail every request after it on this worker.
+async function keepTry(m, k, make, cap) {
+  for (let again = false; ; again = true) {
+    let p = m.get(k);
+    if (!p) { p = make(); remember(m, k, p, cap); p.catch(() => { if (m.get(k) === p) m.delete(k); }); }
+    try { return await p; }
+    catch (e) { if (again || !ENDED(e)) throw e; if (m.get(k) === p) m.delete(k); }
+  }
 }
-async function liveBlob(env, sha) {
-  if (liveBlobs.has(sha)) return liveBlobs.get(sha);
-  return keepTry(liveBlobs, sha, gh(env, `/repos/${env.REPO}/git/blobs/${sha}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } }), 48);
-}
+const liveDir = (env, sha, dir) => keepTry(liveDirs, sha + ":" + dir, () => gh(env, `/repos/${env.REPO}/contents/${encodeURI(dir)}?ref=${sha}`)
+  .catch(e => { if (e.status === 404) return []; throw e; }).then(l => new Map((Array.isArray(l) ? l : []).map(f => [f.name, f.sha]))), 128);
+const liveBlob = (env, sha) => keepTry(liveBlobs, sha, () => gh(env, `/repos/${env.REPO}/git/blobs/${sha}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } }), 48);
 // What changed in the app's files between the commit a build was made from and main: only files whose blob differs are read.
 async function liveFor(env, built, head) {
   const k = built + ".." + head;

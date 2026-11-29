@@ -149,27 +149,39 @@ export function ordsFor(old, rows) {
   return out;
 }
 
+// A promise another request made and took with it when it ended.
+export const ENDED = (e) => /created by a request that has since ended/.test(String(e?.message || e));
 export class Store {
   constructor(db) { this.db = db; this.snap = null; this.ready = null; this.loading = null; this.keptVer = null; }
   // The tables, made once a worker. A database never filled (version 0) is made afresh, so a table's checks can change
   // until the first fill; after it, a change to them is a migration of its own.
   init() {
-    return (this.ready ??= (async () => {
+    return this.share("ready", () => (async () => {
       const v = await this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first().catch(() => null);
       if (!v || Number(v.v) === 0) await this.db.batch(TABLES.map(t => this.db.prepare(`DROP TABLE IF EXISTS ${t}`)));
       await this.db.batch(SCHEMA.map(q => this.db.prepare(q)));
     })().catch(e => { this.ready = null; throw e; }));
   }
+  // One call shared by everyone asking at once, kept in this[name]. A call another request started dies with that request
+  // and can never settle in this one (Cloudflare: "This promise was created by a request that has since ended"), and
+  // left kept it would fail every request after it on this worker: it is dropped and asked again here.
+  async share(name, make) {
+    for (let again = false; ; again = true) {
+      const p = (this[name] ??= make());
+      try { return await p; }
+      catch (e) { if (again || !ENDED(e)) throw e; if (this[name] === p) this[name] = null; }
+    }
+  }
   // Asked at once, asked once (a save reads ten files, each asking).
   async ver() { await this.init();
-    return (this.verAsk ??= this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first().then(r => Number(r?.v ?? 0)).finally(() => { this.verAsk = null; })); }
+    return this.share("verAsk", () => this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first().then(r => Number(r?.v ?? 0)).finally(() => { this.verAsk = null; })); }
   // The database as it is now: the snapshot kept while nothing has saved since, else read again whole.
   // Callers at once share one read.
   async current() {
     const v = await this.ver();
     // A version asked before this worker's own save is older than the snapshot it keeps: the snapshot is the newer.
     if (this.snap && this.snap.ver >= v) return this.snap;
-    return (this.loading ??= this.load(v).finally(() => { this.loading = null; }));
+    return this.share("loading", () => this.load(v).finally(() => { this.loading = null; }));
   }
   async load(v) {
     if (!this.snap) this.snap = await this.kept().catch(() => null);
