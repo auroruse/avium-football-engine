@@ -556,39 +556,5 @@
   "locks": [
    "p:p0248"
   ]
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T12:04:34.066Z",
-  "approved": [],
-  "id": "6c4128ca",
-  "kind": "deal",
-  "team": "t0276",
-  "teamName": "Pélyes SK",
-  "sides": [
-   "t0276",
-   "t0269"
-  ],
-  "names": {
-   "t0276": "Pélyes SK",
-   "t0269": "Tingvalla BK"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p4080",
-    "to": "t0276",
-    "fee": 6200000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0269": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p4080"
-  ]
  }
 ]
