@@ -1291,5 +1291,39 @@
   "locks": [
    "p:p1508"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T11:26:26.213Z",
+  "approved": [],
+  "id": "871146c5",
+  "kind": "deal",
+  "team": "t0267",
+  "teamName": "IFK Eyrborg",
+  "sides": [
+   "t0267",
+   "t0004"
+  ],
+  "names": {
+   "t0267": "IFK Eyrborg",
+   "t0004": "Fortuna Hammersburg 01"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0054",
+    "to": "t0267",
+    "fee": 5000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0004": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0054"
+  ]
  }
 ]
