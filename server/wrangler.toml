@@ -14,3 +14,9 @@ APP_ORIGINS = "https://auroruse.github.io,http://localhost:5173"
 # The college draft's clock (src/data/collegedraft.js): every five minutes, a pick whose two hours are up is made.
 [triggers]
 crons = ["*/5 * * * *"]
+
+# The registry's database (store.js): the records, the requests, the logs. Main is its mirror (worker.js sync).
+[[d1_databases]]
+binding = "DB"
+database_name = "avium-registry"
+database_id = "f7ac9f39-910c-40a4-9834-a1591564d7c1"

@@ -35,8 +35,10 @@ export const derived = (path) => path.startsWith("src/presets/");
 // ── the tables ──
 const NAT = (f) => `json_extract(data, '$.${f}') NOT GLOB '*[^A-Z]*' AND length(json_extract(data, '$.${f}')) BETWEEN 2 AND 4`;
 const RATING = (nullable) => `${nullable ? "json_type(data, '$.ovr') IS NULL OR " : ""}(json_type(data, '$.ovr') = 'integer' AND json_extract(data, '$.ovr') BETWEEN 25 AND 99)`;
-const HEX = (f) => `json_extract(data, '$.${f}') GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'`;
+// D1 takes a GLOB pattern of 50 bytes at most, so a colour is checked in its parts.
+const HEX = (f) => `(length(json_extract(data, '$.${f}')) = 7 AND substr(json_extract(data, '$.${f}'), 1, 1) = '#' AND substr(json_extract(data, '$.${f}'), 2) NOT GLOB '*[^0-9A-Fa-f]*')`;
 const ROW = "key TEXT PRIMARY KEY, ord REAL NOT NULL, ver INTEGER NOT NULL, data TEXT NOT NULL CHECK (json_valid(data))";
+const TABLES = ["meta", "guard", "paths", "players", "managers", "teams", "leagues", "rows", "lines", "bodies", "gone", "pending", "commits", "synced"];
 export const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v)",
   "CREATE TABLE IF NOT EXISTS guard (ok INTEGER NOT NULL, CONSTRAINT stale CHECK (ok = 1))",
@@ -137,8 +139,15 @@ export function ordsFor(old, rows) {
 
 export class Store {
   constructor(db) { this.db = db; this.snap = null; this.ready = null; }
-  // The tables, made once a worker.
-  init() { return (this.ready ??= this.db.batch(SCHEMA.map(q => this.db.prepare(q))).catch(e => { this.ready = null; throw e; })); }
+  // The tables, made once a worker. A database never filled (version 0) is made afresh, so a table's checks can change
+  // until the first fill; after it, a change to them is a migration of its own.
+  init() {
+    return (this.ready ??= (async () => {
+      const v = await this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first().catch(() => null);
+      if (!v || Number(v.v) === 0) await this.db.batch(TABLES.map(t => this.db.prepare(`DROP TABLE IF EXISTS ${t}`)));
+      await this.db.batch(SCHEMA.map(q => this.db.prepare(q)));
+    })().catch(e => { this.ready = null; throw e; }));
+  }
   async ver() { await this.init(); const r = await this.db.prepare("SELECT v FROM meta WHERE k = 'ver'").first(); return Number(r?.v ?? 0); }
   // The database as it is now: the snapshot kept while nothing has saved since, else read again whole.
   async current() {
