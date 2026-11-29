@@ -670,7 +670,12 @@
   },
   "locks": [
    "p:p1044"
-  ]
+  ],
+  "declined": {
+   "by": "auroruse",
+   "at": "2026-11-29T12:02:02.476Z",
+   "note": ""
+  }
  },
  {
   "by": "SwiftorArrow",
