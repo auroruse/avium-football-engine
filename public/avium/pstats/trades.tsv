@@ -1136,3 +1136,6 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 858	1936	2026-11-29T15:35:00.263Z	player	p2917	Eevertti HÄYHÄ	RW	77	27	13700000	t0173	KHY Palloseura	t0411	HFK Nawasqa	cornafiable	13700000
 858	1936	2026-11-29T15:35:00.263Z	player	p5704	Arthur CHADWICK	CM/AM	70	22	3800000	t0411	HFK Nawasqa	t0173	KHY Palloseura	cornafiable	3800000
 859	1936	2026-11-29T15:36:02.940Z	player	p6126	Heiko DUNKEL	CM	65	24	1500000	t0374	Energie Vistgarde	t0170	Vostamo JK	mrrv533-creator	1950000
+860	1936	2026-11-29T15:36:56.132Z	player	p2921	Nyyrikki AROLA	CM	53	23	160000	t0173	KHY Palloseura			zezelandnationstates-hash	
+860	1936	2026-11-29T15:36:56.132Z	manager	m0141	Takamitsu KORYUSAI		59	60		t0173	KHY Palloseura			zezelandnationstates-hash	
+860	1936	2026-11-29T15:36:56.132Z	manager	m0207	Rangvald REHNSTRÖM		75	52				t0173	KHY Palloseura	zezelandnationstates-hash	
