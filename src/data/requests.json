@@ -147,5 +147,46 @@
    "k:ancc-1936:20",
    "k:ancc-1936:64"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T15:26:58.489Z",
+  "approved": [],
+  "id": "06bf291c",
+  "kind": "deal",
+  "team": "t0173",
+  "teamName": "KHY Palloseura",
+  "sides": [
+   "t0173",
+   "t0411"
+  ],
+  "names": {
+   "t0173": "KHY Palloseura",
+   "t0411": "HFK Nawasqa"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p2917",
+    "to": "t0411",
+    "fee": 13700000
+   },
+   {
+    "kind": "player",
+    "id": "p5704",
+    "to": "t0173",
+    "fee": 3800000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0411": [
+    "cornafiable"
+   ]
+  },
+  "locks": [
+   "p:p2917",
+   "p:p5704"
+  ]
  }
 ]
