@@ -392,33 +392,34 @@
   }
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T12:00:11.693Z",
+  "by": "mrrv533-creator",
+  "at": "2026-11-29T12:46:52.716Z",
   "approved": [],
   "id": "3510536e",
   "kind": "deal",
-  "team": "t0150",
-  "teamName": "Musta Roudanjärvi",
+  "team": "t0009",
+  "teamName": "SV Bairath Mürrental",
   "sides": [
-   "t0150",
-   "t0009"
+   "t0009",
+   "t0150"
   ],
   "names": {
-   "t0150": "Musta Roudanjärvi",
-   "t0009": "SV Bairath Mürrental"
+   "t0009": "SV Bairath Mürrental",
+   "t0150": "Musta Roudanjärvi"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p0140",
     "to": "t0150",
-    "fee": 4570000
+    "fee": 3500000,
+    "loan": true
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0009": [
-    "mrrv533-creator"
+   "t0150": [
+    "zezelandnationstates-hash"
    ]
   },
   "locks": [
