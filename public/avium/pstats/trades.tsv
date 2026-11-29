@@ -1129,3 +1129,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 851	1936	2026-11-29T15:02:56.074Z	pick	ancc-1936:83	Pick 83				4200000	t0215	Orughan FC	t0274	Újkeleti Hajós SK	zezelandnationstates-hash	4600000
 852	1936	2026-11-29T15:03:29.940Z	pick	ancc-1936:68	Pick 68				4900000	t0223	AC Shirasagi	t0271	Kisdunavári Honvéd	auroruse	5190000
 853	1936	2026-11-29T15:04:19.185Z	pick	ancc-1936:88	Pick 88				4000000	t0207	Tsukumo Shinkeisei	t0152	Union Nowgorod	auroruse	4540000
+854	1936	2026-11-29T15:06:39.597Z	pick	ancc-1936:4	Pick 4				27500000	t0231	Union Takarazuka	t0204	Viridia Shikisen	auroruse	29000000
+855	1936	2026-11-29T15:08:03.616Z	player	p0004	Efraín ARENAS	CB/RB	83	28	28200000	t0001	Arminia Berelstein	t0205	Dynamo Mizuhara	auroruse	35500000
+856	1936	2026-11-29T15:08:22.930Z	pick	ancc-1936:66	Pick 66, 1936 ANCC Draft				5000000	t0213	Takarazuka Kaigun	t0281	Dobrezliemi Turulok	auroruse	5000000
+857	1936	2026-11-29T15:09:23.377Z	player	p1157	Harvey PAYNE	CM/AM	80	26	25100000	t0128	Prestune-Chicheham	t0002	Alemannia Haneburg 1900	auroruse	25500000
