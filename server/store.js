@@ -111,6 +111,10 @@ class Snapshot {
   clone(ver) { const s = new Snapshot(ver); s.paths = new Map(this.paths); s.rows = new Map(this.rows); s.lines = new Map(this.lines); s.bodies = new Map(this.bodies); s.gone = [...this.gone]; return s; }
 }
 
+// CLOUDFLARE'S LIMITS: a database over its allowance for the day (rows read or written, on the free plan) or too busy to
+// answer says so in its error; the registry says it plainly, and nothing was written.
+export const overLimit = (m) => /limit|exceed|quota|too many|overloaded|rate/i.test(String(m || "")) && !/CHECK|constraint|pattern/i.test(String(m || ""));
+export const LIMIT_SAID = "the registry is over Cloudflare's database limit for today; nothing was saved, try again after midnight UTC";
 const SQL_PARAM = 400_000;   // a bound parameter's length, well under D1's 2 MB a value
 function chunks(list, size = (x) => JSON.stringify(x).length) {
   const out = []; let cur = [], n = 0;
@@ -262,6 +266,7 @@ export class Store {
     catch (e) {
       const m = String(e?.message || e);
       if (/stale/.test(m)) { this.snap = null; throw Object.assign(new Error("the registry moved on: read again"), { status: 422 }); }
+      if (overLimit(m)) throw Object.assign(new Error(LIMIT_SAID), { status: 429 });
       throw Object.assign(new Error("the database refused it: " + m.replace(/^D1_ERROR:\s*/, "")), { status: 400 });
     }
     this.snap = next;

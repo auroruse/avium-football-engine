@@ -150,6 +150,11 @@ ok("a rating the table cannot hold is refused by the database itself", e?.status
 e = await S.commit(v1, { "src/data/teams.json": dump(T0.map((t, i) => (i === 0 ? { ...t, home: "red" } : t))) }, "x").catch(x => x);
 ok("so is a kit that is not a colour", e?.status === 400, e?.message);
 
+{ const real = DB.batch; DB.batch = async () => { throw new Error("D1_ERROR: Exceeded maximum daily rows written: SQLITE_ERROR"); };
+  const v = (await S.current()).ver, w = await call("/save", { method: "POST", session: skj, body: { cart: { v: 1, players: {}, teams: { [K]: { away: "#654321" } } } } });
+  DB.batch = real;
+  ok("over Cloudflare's database limit, the save is refused in plain words", w.status === 429 && /Cloudflare's database limit/.test(w.data?.error) && (await S.current()).ver === v, w); }
+
 console.log("the mirror");
 await sync();
 ok("one commit to main", gh.log.length === 1, gh.log.map(x => x.paths));

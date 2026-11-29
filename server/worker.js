@@ -46,7 +46,7 @@ import { ACTIVITY_DIR, ACTIVITY_FILE, ACTIVITY_KEEP, activityEntry, archiveFile,
 import { icNow } from "../src/data/icclock.js";
 import { LIVE_FILES, liveFileDiff } from "../src/data/live.js";
 import { teamOvr } from "../src/data/schema.js";
-import { Store, derived, merge3 } from "./store.js";
+import { LIMIT_SAID, Store, derived, merge3, overLimit } from "./store.js";
 const NATIONAL_FILES = new Set(["AVIUM", "ARTERRA"]);
 import { sposFor } from "../src/engine/formations.ts";
 
@@ -678,7 +678,8 @@ async function handle(req, env, ctx) {
 export default {
   async fetch(req, env, ctx) {
     try { if (storeOf(env)) await ready(env, ctx); return cors(req, env, await handle(req, env, ctx)); }
-    catch (e) { return cors(req, env, json({ error: String(e?.message || e) }, e?.status && e.status < 600 ? e.status : 500)); }
+    catch (e) { const m = String(e?.message || e), lim = storeOf(env) && e?.status !== 429 && overLimit(m);
+      return cors(req, env, json({ error: lim ? LIMIT_SAID : m }, lim ? 429 : e?.status && e.status < 600 ? e.status : 500)); }
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(draftClock(env).catch((e) => console.error("draft clock:", e?.message || e)));

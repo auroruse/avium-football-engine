@@ -10609,8 +10609,11 @@ export default function App() {
     if (!LIVE) ask();
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", ask); };
   }, []);
+  // No answer at all is Cloudflare stopping the registry before it runs (over the day's requests or its time), or the
+  // network: said plainly, never as "Failed to fetch".
   const authed = (path, body) => fetch(`${REGISTRY}${path}`, { method: "POST", body: JSON.stringify(body),
-    headers: { Authorization: `Bearer ${session?.token}`, "Content-Type": "application/json" } });
+    headers: { Authorization: `Bearer ${session?.token}`, "Content-Type": "application/json" } })
+    .catch(() => { throw new Error("The registry did not answer: nothing was saved. Try again in a minute; if it still fails, Cloudflare's limit for today is used up."); });
   // SAVE: the whole cart to the server, which puts live what this person may change and turns the rest into requests.
   // It refuses the lot on any problem, so a save that comes back is the whole cart, and the cart empties.
   // A college's new men go in with the year their course ends (DESIGN.md, The ANCC): the year picked on his form, else
@@ -17717,7 +17720,8 @@ export default function App() {
               </div>
               {rows.map(manRow)}
             </div>); })}
-          {rest.map(r => <div key={r.id} className="ux-rq-pick">{uxReqBlock(r, false)}</div>)}
+          {rest.map(r => (many ? <div key={r.id} className="ux-rq-pick">{r.declined ? <span /> : uxReqTick([r.id], "Select " + (r.teamName || "Request"))}{uxReqBlock(r, false)}</div>
+            : <div key={r.id}>{uxReqBlock(r, false)}</div>))}
         </div>); };
     const head = (t, n, fold) => (fold
       ? <button key={"h" + t} type="button" className="ux-btnreset ux-drop-sec ux-drop-fold" aria-expanded={inbOthers} onClick={() => setInbOthers(o => !o)}>{t}<b style={mono}>{n}</b>{uxIcon("caret", "ux-xs")}</button>
