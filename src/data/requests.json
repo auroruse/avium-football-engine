@@ -336,5 +336,45 @@
    ]
   },
   "locks": []
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T14:31:05.838Z",
+  "approved": [],
+  "id": "bfafe7be",
+  "kind": "deal",
+  "team": "t0256",
+  "teamName": "IK Malmhug",
+  "sides": [
+   "t0256",
+   "t0207"
+  ],
+  "names": {
+   "t0256": "IK Malmhug",
+   "t0207": "Tsukumo Shinkeisei"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3877",
+    "to": null
+   },
+   {
+    "kind": "player",
+    "id": "p3265",
+    "to": "t0256",
+    "fee": 17000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0207": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p3877",
+   "p:p3265"
+  ]
  }
 ]
