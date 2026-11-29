@@ -114,40 +114,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T07:26:54.922Z",
-  "approved": [],
-  "id": "b86f9c8c",
-  "kind": "deal",
-  "team": "t0183",
-  "teamName": "Karhuja Nowgorod",
-  "sides": [
-   "t0183",
-   "t0387"
-  ],
-  "names": {
-   "t0183": "Karhuja Nowgorod",
-   "t0387": "BSC Liezfurt"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p6342",
-    "to": "t0183",
-    "fee": 600000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0387": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p6342"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:27:47.740Z",
   "approved": [],
   "id": "a0410e5b",
