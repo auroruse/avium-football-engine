@@ -893,3 +893,4 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 725	1936	2026-11-29T07:18:57.950Z	player	p1378	Nazer SHAHRIVAR	AM	70	31	2200000	t0155	Murmánska Partisani	t0277	Szatmár SK	zezelandnationstates-hash	2000000
 725	1936	2026-11-29T07:18:57.950Z	player	p5234	Cuauhtémoc MOCTEZUMA	AM	78	22	24100000	t0277	Szatmár SK	t0155	Murmánska Partisani	zezelandnationstates-hash	30100000
 726	1936	2026-11-29T07:23:12.178Z	player	p2519	Leevi KAAREN	CM	76	30	8200000	t0145	Pietari FK	t0156	Perona JS	zezelandnationstates-hash	10200000
+727	1936	2026-11-29T07:25:50.867Z	player	p3072	Yuri GARZINOV	CM	72	19	6400000	t0183	Karhuja Nowgorod	t0159	Tolvajärvi PS	zezelandnationstates-hash	7400000
