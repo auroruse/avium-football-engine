@@ -528,33 +528,33 @@
   ]
  },
  {
-  "by": "SwiftorArrow",
-  "at": "2026-11-29T10:40:08.067Z",
+  "by": "auroruse",
+  "at": "2026-11-29T11:36:56.908Z",
   "approved": [],
   "id": "08cb13a5",
   "kind": "deal",
-  "team": "t0259",
-  "teamName": "IS Gurtheden",
+  "team": "t0228",
+  "teamName": "Manshu Yusen Ryōgaku",
   "sides": [
-   "t0259",
-   "t0228"
+   "t0228",
+   "t0259"
   ],
   "names": {
-   "t0259": "IS Gurtheden",
-   "t0228": "Manshu Yusen Ryōgaku"
+   "t0228": "Manshu Yusen Ryōgaku",
+   "t0259": "IS Gurtheden"
   },
   "moves": [
    {
     "kind": "player",
     "id": "p1344",
     "to": "t0259",
-    "fee": 2400000
+    "fee": 3400000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0228": [
-    "auroruse"
+   "t0259": [
+    "SwiftorArrow"
    ]
   },
   "locks": [
