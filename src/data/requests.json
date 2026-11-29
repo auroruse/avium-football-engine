@@ -267,7 +267,12 @@
   },
   "locks": [
    "p:p6687"
-  ]
+  ],
+  "declined": {
+   "by": "cornafiable",
+   "at": "2026-11-29T15:59:12.662Z",
+   "note": ""
+  }
  },
  {
   "by": "mrrv533-creator",
