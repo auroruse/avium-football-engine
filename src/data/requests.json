@@ -71,5 +71,41 @@
    "at": "2026-11-29T15:59:12.662Z",
    "note": ""
   }
+ },
+ {
+  "by": "GeneralVarah",
+  "at": "2026-11-29T16:13:18.712Z",
+  "approved": [],
+  "id": "1f17de0a",
+  "kind": "deal",
+  "team": "t0291",
+  "teamName": "Esteghlāl Sabzavar",
+  "sides": [
+   "t0291",
+   "t0206"
+  ],
+  "names": {
+   "t0291": "Esteghlāl Sabzavar",
+   "t0206": "Imperial Sports Society"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 84,
+    "from": "t0206",
+    "to": "t0291",
+    "fee": 5000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0206": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:84"
+  ]
  }
 ]
