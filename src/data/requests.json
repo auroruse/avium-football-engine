@@ -315,7 +315,12 @@
   },
   "locks": [
    "p:p0023"
-  ]
+  ],
+  "declined": {
+   "by": "auroruse",
+   "at": "2026-11-29T11:51:02.930Z",
+   "note": ""
+  }
  },
  {
   "by": "SwiftorArrow",
