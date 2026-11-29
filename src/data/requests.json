@@ -71,5 +71,37 @@
    "at": "2026-11-29T19:13:47.081Z",
    "note": ""
   }
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T20:02:48.355Z",
+  "approved": [],
+  "id": "ccd24f26",
+  "kind": "deal",
+  "team": "t0152",
+  "teamName": "Union Nowgorod",
+  "sides": [
+   "t0152",
+   "t0045"
+  ],
+  "names": {
+   "t0152": "Union Nowgorod",
+   "t0045": "Stade Lutècienne"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0010",
+    "to": "t0152",
+    "fee": 9560000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0045": []
+  },
+  "locks": [
+   "p:p0010"
+  ]
  }
 ]
