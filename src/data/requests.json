@@ -430,5 +430,37 @@
    "p:p3307",
    "p:p2716"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:50:27.658Z",
+  "approved": [],
+  "id": "1b583a5d",
+  "kind": "deal",
+  "team": "t0144",
+  "teamName": "Syväsjärvi JK",
+  "sides": [
+   "t0144",
+   "t0056"
+  ],
+  "names": {
+   "t0144": "Syväsjärvi JK",
+   "t0056": "Atletico Olisibona"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1044",
+    "to": "t0144",
+    "fee": 6600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0056": []
+  },
+  "locks": [
+   "p:p1044"
+  ]
  }
 ]
