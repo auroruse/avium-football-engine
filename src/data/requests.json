@@ -32,5 +32,20 @@
   "locks": [
    "p:p3862"
   ]
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-11-29T02:28:32.712Z",
+  "approved": [],
+  "id": "7800e0f4",
+  "kind": "portrait",
+  "player": "p7033",
+  "teamName": "Rachid Ben-Slimane",
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
