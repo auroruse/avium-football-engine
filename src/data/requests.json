@@ -111,5 +111,39 @@
   "locks": [
    "p:p1136"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:20:20.643Z",
+  "approved": [],
+  "id": "0f4941aa",
+  "kind": "deal",
+  "team": "t0277",
+  "teamName": "Szatmár SK",
+  "sides": [
+   "t0277",
+   "t0002"
+  ],
+  "names": {
+   "t0277": "Szatmár SK",
+   "t0002": "Alemannia Haneburg 1900"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0019",
+    "to": "t0277",
+    "fee": 27500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0002": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0019"
+  ]
  }
 ]
