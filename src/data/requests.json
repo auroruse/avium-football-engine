@@ -107,5 +107,45 @@
   "locks": [
    "k:ancc-1936:84"
   ]
+ },
+ {
+  "by": "cornafiable",
+  "at": "2026-11-29T16:13:24.162Z",
+  "approved": [],
+  "id": "ea0d581b",
+  "kind": "deal",
+  "team": "t0410",
+  "teamName": "FK Yuchayurqu",
+  "sides": [
+   "t0410",
+   "t0152"
+  ],
+  "names": {
+   "t0410": "FK Yuchayurqu",
+   "t0152": "Union Nowgorod"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p2606",
+    "to": "t0410",
+    "fee": 9200000
+   },
+   {
+    "kind": "player",
+    "id": "p5985",
+    "to": null
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0152": [
+    "zezelandnationstates-hash"
+   ]
+  },
+  "locks": [
+   "p:p2606",
+   "p:p5985"
+  ]
  }
 ]
