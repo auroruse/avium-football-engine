@@ -312,5 +312,29 @@
   "locks": [
    "p:p1545"
   ]
+ },
+ {
+  "by": "cornafiable",
+  "at": "2026-11-29T13:06:10.573Z",
+  "approved": [],
+  "id": "69cbaeb7",
+  "kind": "new",
+  "what": "managers",
+  "teamName": "Alexis Qupiqi",
+  "rec": {
+   "name": "Alexis Qupiqi",
+   "nat": "ANT",
+   "born": "1896-07-04",
+   "style": "verticaltiki",
+   "ovr": 77,
+   "what": "managers",
+   "side": "t0415"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
