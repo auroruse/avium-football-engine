@@ -287,43 +287,6 @@
  },
  {
   "by": "SwiftorArrow",
-  "at": "2026-11-29T10:25:20.174Z",
-  "approved": [],
-  "id": "1553a670",
-  "kind": "deal",
-  "team": "t0257",
-  "teamName": "Östra IF",
-  "sides": [
-   "t0257",
-   "t0045"
-  ],
-  "names": {
-   "t0257": "Östra IF",
-   "t0045": "Stade Lutècienne"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0010",
-    "to": "t0257",
-    "fee": 6000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0045": []
-  },
-  "locks": [
-   "p:p0010"
-  ],
-  "declined": {
-   "by": "auroruse",
-   "at": "2026-11-29T11:58:02.904Z",
-   "note": ""
-  }
- },
- {
-  "by": "SwiftorArrow",
   "at": "2026-11-29T10:39:20.803Z",
   "approved": [],
   "id": "00651486",
