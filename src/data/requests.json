@@ -345,7 +345,12 @@
   },
   "locks": [
    "p:p0261"
-  ]
+  ],
+  "declined": {
+   "by": "mrrv533-creator",
+   "at": "2026-11-29T12:44:19.319Z",
+   "note": ""
+  }
  },
  {
   "by": "SwiftorArrow",
