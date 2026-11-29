@@ -247,5 +247,20 @@ console.log("a save on both sides");
   ok("elsewhere, rows only main added go where main has them", rq.join() === "a,m,b,d", rq); }
 ok("busy is not the day's allowance", St.overloaded("D1_ERROR: D1 DB is overloaded. Requests queued for too long.") && !St.overloaded("D1_ERROR: Exceeded maximum daily rows written"));
 
+console.log("one poll");
+{ const v = (await S.current()).ver;
+  let r = await call(`/live?built=d1:${v}&r=&d=`);
+  const st = r.data?.stamps || {};
+  ok("the poll stamps the requests, the draft and the log", r.status === 200 && ["requests", "drafts", "activity"].every(k => typeof st[k] === "string" && st[k]), r.data?.stamps);
+  ok("and carries the requests and drafts the app's stamps are behind on", Array.isArray(r.data.requests) && Array.isArray(r.data.drafts) && r.data.drafts.length === (await S.current()).json("src/data/drafts.json").length);
+  r = await call(`/live?built=d1:${v}&r=${st.requests}&d=${st.drafts}`);
+  ok("not when they are current", r.status === 200 && !("requests" in r.data) && !("drafts" in r.data) && r.data.stamps.activity === st.activity);
+  r = await call(`/live?built=d1:${v}`);
+  ok("nor when it asked for none", r.status === 200 && !("requests" in r.data) && !("drafts" in r.data));
+  // On main (no database), where the patch itself is kept between answers.
+  const onMain = async (q) => { const res = await worker.fetch(new Request("https://avium-registry.avium.workers.dev" + q, { headers: { Origin: "https://auroruse.github.io" } }), { ...env, DB: undefined }, ctx); return res.json(); };
+  const a = await onMain(`/live?built=${gh.head}&r=&d=`), b = await onMain(`/live?built=${gh.head}&r=${a.stamps?.requests}&d=${a.stamps?.drafts}`);
+  ok("on main too, and an answer's extras are not kept for the next", Array.isArray(a.requests) && Array.isArray(a.drafts) && !("requests" in b) && !("drafts" in b), [Object.keys(a), Object.keys(b)]); }
+
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);

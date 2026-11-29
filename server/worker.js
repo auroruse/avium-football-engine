@@ -482,6 +482,19 @@ async function ready(env, ctx) {
   if ((await S.ver()) === 0) throw Object.assign(new Error("the registry is starting: try again in a minute"), { status: 503 });
   filled = true;
 }
+// THE APP'S ONE POLL (src/App.tsx): beside the patch, a stamp for the requests, the draft and the log, and the requests
+// (r=) and the drafts (d=) themselves when the stamp the app sent is not the current one, so a page open all evening
+// asks one thing a minute rather than four.
+const EXTRAS = { requests: "src/data/requests.json", drafts: DRAFT_FILE, activity: ACTIVITY_FILE };
+async function liveExtras(env, S, head, url) {
+  const s = S ? await S.current() : null;
+  const stamp = async (p) => { if (s) return "v" + (s.paths.get(p)?.ver ?? 0);
+    const i = p.lastIndexOf("/"); return (await liveDir(env, head, p.slice(0, i))).get(p.slice(i + 1)) || ""; };
+  const stamps = Object.fromEntries(await Promise.all(Object.entries(EXTRAS).map(async ([k, p]) => [k, await stamp(p)]))), out = { stamps };
+  for (const [k, q] of [["requests", "r"], ["drafts", "d"]])
+    if (url.searchParams.has(q) && url.searchParams.get(q) !== stamps[k]) out[k] = s ? (s.json(EXTRAS[k]) ?? []) : await readJson(env, head, EXTRAS[k], []);
+  return out;
+}
 // THE LIVE PATCH from the database: since the version the bundle's commit holds; a commit it does not know (built before
 // the database, or since main's last sync) gets every file whole, and a sync is started so the next answer knows it.
 const LIVE_KEYED = { players: true, managers: true, teams: true, leagues: true };
@@ -565,7 +578,10 @@ async function handle(req, env, ctx) {
     const built = String(url.searchParams.get("built") || "");
     if (!/^[0-9a-f]{40}$/.test(built) && !/^d1:\d+$/.test(built)) return json({ error: "built must be a commit" }, 400);
     const S = storeOf(env);
-    const res = json(S ? await liveFromStore(env, S, built, ctx) : await liveFor(env, built, await liveHead(env)));
+    // A copy: the patch is kept and shared between answers, and the extras are this answer's alone.
+    const out = { ...(S ? await liveFromStore(env, S, built, ctx) : await liveFor(env, built, await liveHead(env))) };
+    Object.assign(out, await liveExtras(env, S, out.head, url).catch((e) => { console.error("live extras:", e?.message || e); return {}; }));
+    const res = json(out);
     res.headers.set("Cache-Control", "no-store");
     return res;
   }

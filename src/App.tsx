@@ -10408,14 +10408,10 @@ export default function App() {
   const [reqEdit, setReqEdit] = useState({});                   // the overseer's rating for a new man, typed in his row: { id: { ovr } }
   const loadRequests = useCallback(() => fetch(`${REGISTRY}/requests`).then(r => (r.ok ? r.json() : null))
     .then(rs => { if (Array.isArray(rs)) setRequests(rs); }).catch(() => {}), []);
-  useEffect(() => {
-    if (!isEditor) return;
-    loadRequests();
-    let last = Date.now();
-    const back = () => { if (document.visibilityState === "visible" && Date.now() - last > 60e3) { last = Date.now(); loadRequests(); } };
-    document.addEventListener("visibilitychange", back);
-    return () => document.removeEventListener("visibilitychange", back);
-  }, [isEditor, loadRequests]);
+  // The one poll (below) carries them: asked at once when this page becomes an editor's.
+  const liveAsk = useRef<() => void>(() => {}), liveFast = useRef(false), liveEd = useRef(false), liveStamps = useRef<any>({});
+  liveEd.current = isEditor;
+  useEffect(() => { if (isEditor) liveAsk.current(); }, [isEditor]);
   const locks = useMemo(() => new Set(requests.flatMap(r => r.locks || [])), [requests]);
   // THE ACTIVITY LOG (src/data/activity.js): every save that put something live, newest first, read again whenever the
   // requests are (a save or an answer has just landed).
@@ -10426,7 +10422,7 @@ export default function App() {
   const shownActivity = useMemo(() => (overseer ? activity : publicLog(activity, EDITORS.overseers)), [activity, overseer]);
   const loadActivity = useCallback(() => fetch(`${REGISTRY}/activity`, session?.token ? { headers: { Authorization: `Bearer ${session.token}` } } : undefined).then(r => (r.ok ? r.json() : null))
     .then(a => { if (Array.isArray(a)) setActivity(a); }).catch(() => {}), [session?.token]);
-  useEffect(() => { if (isEditor) loadActivity(); }, [isEditor, requests, loadActivity]);
+  const loadActRef = useRef(loadActivity); loadActRef.current = loadActivity;
   // ── The record editor ──
   // The cart, the player or team in an edit dialog, and saving. The cart is laid over everything at load; a change made
   // now rebuilds the teams it touches exactly as the load builds them, so nothing waits for a reload.
@@ -10588,16 +10584,34 @@ export default function App() {
   // registry is asked what main has changed since this build; anything new is laid under the cart, as a save of one's own
   // is, so a trade or an edit made elsewhere shows here without a reload.
   const draftRef = useRef(draft); draftRef.current = draft;
+  // THE ONE POLL (server/worker.js liveExtras): the records as main has them, the requests and the drafts when they moved,
+  // and the log's stamp, so the log is read only when it changed. Every minute while this copy is on screen, every half
+  // minute while the draft board is open, every five once nobody has touched the page for ten; never while it is hidden.
   useEffect(() => {
     const sha = (globalThis as any).__aviumBuilt;
     if (!sha) return;
-    let busy = false;
-    const ask = async () => {
-      if (busy || document.visibilityState !== "visible") return;
-      busy = true;
+    let busy = false, last = 0, touched = Date.now(), timer: any = null;
+    const take = (d: any) => {
+      const st = d?.stamps; if (!st) return;
+      const was = liveStamps.current;
+      if (Array.isArray(d.requests) && liveEd.current) setRequests(d.requests);
+      if (Array.isArray(d.drafts) && !ARTERRA) setDrafts(d.drafts);
+      if (liveEd.current && st.activity !== was.activity) loadActRef.current();
+      liveStamps.current = { activity: liveEd.current ? st.activity : was.activity,
+        requests: (Array.isArray(d.requests) && liveEd.current) || was.requests === st.requests ? st.requests : was.requests,
+        drafts: Array.isArray(d.drafts) || was.drafts === st.drafts ? st.drafts : was.drafts };
+    };
+    const url = () => { const st = liveStamps.current;
+      return `${REGISTRY}/live?built=${sha}` + (liveEd.current ? `&r=${encodeURIComponent(st.requests || "")}` : "") + (ARTERRA ? "" : `&d=${encodeURIComponent(st.drafts || "")}`); };
+    const ask = async (force = false) => {
+      if (busy || document.visibilityState !== "visible" || !UNI.active) return;
+      if (!force && Date.now() - last < 15e3) return;
+      busy = true; last = Date.now();
       try {
-        const r = await fetch(`${REGISTRY}/live?built=${sha}`), d = r.ok ? await r.json() : null;
-        if (!d || d.v !== 1 || !d.files || d.head === LIVE?.head) return;
+        const r = await fetch(url()), d = r.ok ? await r.json() : null;
+        if (!d || d.v !== 1 || !d.files) return;
+        take(d);
+        if (d.head === LIVE?.head) return;
         const trades = liveText(d, "trades/" + WORLD), tradesWas = liveText(LIVE, "trades/" + WORLD);
         const books = liveText(d, "finance/" + WORLD), booksWas = liveText(LIVE, "finance/" + WORLD);
         const raw = applyLive(RAW_BUILT, d);
@@ -10608,10 +10622,21 @@ export default function App() {
         if (books != null && books !== booksWas) { setPstats(p => (p ? { ...p, finance: parseLedger(books) } : p)); setLedgerAdd([]); }
       } catch {} finally { busy = false; }
     };
-    const id = setInterval(ask, 60e3);
-    document.addEventListener("visibilitychange", ask);
-    if (!LIVE) ask();
-    return () => { clearInterval(id); document.removeEventListener("visibilitychange", ask); };
+    const every = () => (liveFast.current ? 30e3 : Date.now() - touched > 600e3 ? 300e3 : 60e3);
+    const tick = () => { clearTimeout(timer); timer = setTimeout(() => { ask(true).finally(tick); }, every()); };
+    const now = () => { ask(true); tick(); };
+    const seen = () => { if (document.visibilityState === "visible") ask(); };
+    const touch = () => { const idle = Date.now() - touched > 600e3; touched = Date.now(); if (idle) now(); };
+    const evs = ["pointerdown", "keydown", "wheel", "touchstart"];
+    liveAsk.current = now;
+    document.addEventListener("visibilitychange", seen);
+    for (const e of evs) window.addEventListener(e, touch, { passive: true });
+    const off = UNI.onActive((on) => { if (on) ask(); });
+    if (LIVE) take(LIVE);
+    if (!LIVE) ask(true);
+    tick();
+    return () => { clearTimeout(timer); liveAsk.current = () => {}; off(); document.removeEventListener("visibilitychange", seen);
+      for (const e of evs) window.removeEventListener(e, touch); };
   }, []);
   // No answer at all is Cloudflare stopping the registry before it runs (over the day's requests or its time), or the
   // network: said plainly, never as "Failed to fetch".
@@ -10639,6 +10664,7 @@ export default function App() {
       if (!res.ok) throw new Error(data.error || `The registry answered ${res.status}`);
       const next = landed(data.apply);
       if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
+      loadActivity();
       saveDraft({ v: 1, players: {} });
       showRecords(next);
       setSaveState({ ok: true, sha: data.sha, applied: data.applied || 0, asked: (data.requests || []).length });
@@ -10654,6 +10680,7 @@ export default function App() {
       if (!res.ok) { setReqMsg(m => ({ ...m, [r.id]: (data.errors || [data.error || `The registry answered ${res.status}`]).join(" ") })); loadRequests(); return false; }
       if (data.apply) showRecords(applyDraft(landed(data.apply), draft));
       if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
+      loadActivity();
       if (data.money?.length) setLedgerAdd(a => [...a, ...data.money]);
       if ((r.moves || []).some(m => m.kind === "pick")) loadDrafts();
       return true;
@@ -10686,6 +10713,7 @@ export default function App() {
         for (const d of data.applies || []) next = landed(d);
         if (next) showRecords(applyDraft(next, draft));
         if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
+        loadActivity();
         setReqMsg(m => ({ ...m, ...Object.fromEntries(Object.entries(data.errors || {}).map(([id, e]) => [id, (e || []).join(" ")])) }));
         forget(data.done || []);
         setReqRun(x => x && { ...x, done: Math.min(x.n, i + part.length) });
@@ -14112,7 +14140,7 @@ export default function App() {
   const closeCart = () => { if (!saveState?.busy) setDraftOpen(false); };
   const closeInbox = () => { if (!reqBusy) { setInboxOpen(false); setReqArm(null); } };
   const openCart = () => { setUxMenu(null); setAcctOpen(false); closeInbox(); setSaveState(null); setUndoCart(null); setDraftOpen(true); };
-  const openInbox = () => { setUxMenu(null); setAcctOpen(false); closeCart(); loadRequests(); setInboxOpen(true); };
+  const openInbox = () => { setUxMenu(null); setAcctOpen(false); closeCart(); liveAsk.current(); setInboxOpen(true); };
   const teamOfKey = (k) => teams.find(x => x.rkey === k) || null;
   const uxCbHead = (kind, name, team) => (<>
     {kind === "teams" ? <span className="ux-cb-crest">{team && <TeamCrest team={team} size={22} />}</span>
@@ -15970,6 +15998,7 @@ export default function App() {
     let d2 = draft; for (const it of items) d2 = withoutItem(recBase, d2, it);
     const next = landed(data.apply); saveDraft(d2); showRecords(applyDraft(next, d2));
     if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
+    loadActivity();
     // What the deal did to the books shows at once: its rows on the ledger here, the picks it moved on the board.
     if (data.money?.length) setLedgerAdd(a => [...a, ...data.money]);
     if ((cart.deals || []).some(d => (d.moves || []).some(m => m.kind === "pick"))) loadDrafts();
@@ -16082,10 +16111,10 @@ export default function App() {
   const drOpen = tab === "editor" && edSec === "draft" && draftSees;
   useEffect(() => {
     if (!drOpen) return;
-    loadDrafts();
-    const a = setInterval(loadDrafts, 30e3), b = setInterval(() => setDrNow(Date.now()), 1000);
-    return () => { clearInterval(a); clearInterval(b); };
-  }, [drOpen, loadDrafts]);
+    liveFast.current = true; liveAsk.current();
+    const b = setInterval(() => setDrNow(Date.now()), 1000);
+    return () => { liveFast.current = false; clearInterval(b); };
+  }, [drOpen]);
   // The clubs the tables give the picks as they stand: the college league's nation's divisions, the lowest first, each from
   // its last place up. Null while a table is loading or missing.
   const drTables = useMemo(() => {

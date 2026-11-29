@@ -14,7 +14,7 @@ const BUILT = import.meta.env.VITE_BUILT_SHA || ''
 const live = (): Promise<unknown> => {
   if (!/^[0-9a-f]{40}$/.test(BUILT)) return Promise.resolve(null)
   ;(globalThis as any).__aviumBuilt = BUILT
-  const ask = fetch(`https://avium-registry.avium.workers.dev/live?built=${BUILT}`).then(r => (r.ok ? r.json() : null)).catch(() => null)
+  const ask = fetch(`https://avium-registry.avium.workers.dev/live?built=${BUILT}&r=&d=`).then(r => (r.ok ? r.json() : null)).catch(() => null)
   return Promise.race([ask, new Promise(r => setTimeout(() => r(null), 2500))])
 }
 if (new URLSearchParams(window.location.search).has('universe'))
