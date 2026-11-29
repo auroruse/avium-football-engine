@@ -312,46 +312,5 @@
   "locks": [
    "p:p1545"
   ]
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T12:10:57.575Z",
-  "approved": [],
-  "id": "bc82699e",
-  "kind": "deal",
-  "team": "t0162",
-  "teamName": "Surtuja JK",
-  "sides": [
-   "t0162",
-   "t0247"
-  ],
-  "names": {
-   "t0162": "Surtuja JK",
-   "t0247": "Maccabi Gonen"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3753",
-    "to": "t0162",
-    "fee": 3900000
-   },
-   {
-    "kind": "player",
-    "id": "p2753",
-    "to": "t0247",
-    "fee": 1900000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0247": [
-    "khanategolden-tech"
-   ]
-  },
-  "locks": [
-   "p:p3753",
-   "p:p2753"
-  ]
  }
 ]
