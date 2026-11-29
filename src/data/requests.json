@@ -409,5 +409,37 @@
   "locks": [
    "k:ancc-1936:38"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-29T15:58:10.835Z",
+  "approved": [],
+  "id": "0e6af33a",
+  "kind": "deal",
+  "team": "t0020",
+  "teamName": "SSC Viseramünde",
+  "sides": [
+   "t0020",
+   "t0143"
+  ],
+  "names": {
+   "t0020": "SSC Viseramünde",
+   "t0143": "Scramrock Rovers"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1310",
+    "to": "t0020",
+    "fee": 11500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0143": []
+  },
+  "locks": [
+   "p:p1310"
+  ]
  }
 ]
