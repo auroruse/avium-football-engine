@@ -233,20 +233,20 @@
   ]
  },
  {
-  "by": "GeneralVarah",
-  "at": "2026-11-29T16:00:50.329Z",
+  "by": "auroruse",
+  "at": "2026-11-29T16:04:04.594Z",
   "approved": [],
   "id": "df79990e",
   "kind": "deal",
-  "team": "t0198",
-  "teamName": "FK Eichenhain",
+  "team": "t0227",
+  "teamName": "Dai-Ichi Sen'ninhara",
   "sides": [
-   "t0198",
-   "t0227"
+   "t0227",
+   "t0198"
   ],
   "names": {
-   "t0198": "FK Eichenhain",
-   "t0227": "Dai-Ichi Sen'ninhara"
+   "t0227": "Dai-Ichi Sen'ninhara",
+   "t0198": "FK Eichenhain"
   },
   "moves": [
    {
@@ -255,13 +255,13 @@
     "n": 62,
     "from": "t0227",
     "to": "t0198",
-    "fee": 5200000
+    "fee": 6500000
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0227": [
-    "auroruse"
+   "t0198": [
+    "GeneralVarah"
    ]
   },
   "locks": [
