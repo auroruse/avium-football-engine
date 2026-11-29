@@ -536,40 +536,6 @@
   ]
  },
  {
-  "by": "auroruse",
-  "at": "2026-11-29T12:00:21.026Z",
-  "approved": [],
-  "id": "cb82aba2",
-  "kind": "deal",
-  "team": "t0194",
-  "teamName": "Legio Augusta",
-  "sides": [
-   "t0194",
-   "t0264"
-  ],
-  "names": {
-   "t0194": "Legio Augusta",
-   "t0264": "IF Österhamn"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1270",
-    "to": "t0264",
-    "fee": 4000000
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0264": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1270"
-  ]
- },
- {
   "by": "SwiftorArrow",
   "at": "2026-11-29T11:28:59.555Z",
   "approved": [],
