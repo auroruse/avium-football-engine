@@ -1267,5 +1267,39 @@
   "locks": [
    "p:p1150"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T10:55:15.797Z",
+  "approved": [],
+  "id": "3e5fd90e",
+  "kind": "deal",
+  "team": "t0263",
+  "teamName": "Älvskrona IF",
+  "sides": [
+   "t0263",
+   "t0198"
+  ],
+  "names": {
+   "t0263": "Älvskrona IF",
+   "t0198": "FK Eichenhain"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1545",
+    "to": "t0263",
+    "fee": 2800000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0198": [
+    "GeneralVarah"
+   ]
+  },
+  "locks": [
+   "p:p1545"
+  ]
  }
 ]
