@@ -486,14 +486,29 @@ async function ready(env, ctx) {
 // (r=) and the drafts (d=) themselves when the stamp the app sent is not the current one, so a page open all evening
 // asks one thing a minute rather than four.
 const EXTRAS = { requests: "src/data/requests.json", drafts: DRAFT_FILE, activity: ACTIVITY_FILE };
+// A file's stamp: the version it last changed at in the database, or its blob on main.
+const stampIn = (s) => (p) => "v" + (s.paths.get(p)?.ver ?? 0);
+const stampAt = (env, head) => async (p) => { const i = p.lastIndexOf("/"); return (await liveDir(env, head, p.slice(0, i))).get(p.slice(i + 1)) || ""; };
 async function liveExtras(env, S, head, url) {
-  const s = S ? await S.current() : null;
-  const stamp = async (p) => { if (s) return "v" + (s.paths.get(p)?.ver ?? 0);
-    const i = p.lastIndexOf("/"); return (await liveDir(env, head, p.slice(0, i))).get(p.slice(i + 1)) || ""; };
+  const s = S ? await S.current() : null, stamp = s ? stampIn(s) : stampAt(env, head);
   const stamps = Object.fromEntries(await Promise.all(Object.entries(EXTRAS).map(async ([k, p]) => [k, await stamp(p)]))), out = { stamps };
   for (const [k, q] of [["requests", "r"], ["drafts", "d"]])
     if (url.searchParams.has(q) && url.searchParams.get(q) !== stamps[k]) out[k] = s ? (s.json(EXTRAS[k]) ?? []) : await readJson(env, head, EXTRAS[k], []);
   return out;
+}
+// THE DRAFT BOARD, AS IT HAPPENS (src/App.tsx): the board asks with the drafts' stamp it holds and is answered the moment
+// they change, or after t seconds (twenty at most) that they have not, so an open board sees a pick within a second or
+// two for three asks a minute. The database is looked at every second and a half; main's head every three, a read GitHub
+// does not count while it has not moved.
+async function draftWait(env, url) {
+  const had = String(url.searchParams.get("s") || ""), until = Date.now() + 1000 * Math.min(20, Math.max(1, +url.searchParams.get("t") || 20));
+  for (;;) {
+    const S = storeOf(env), s = S ? await S.current() : null, head = s ? null : await mainHead(env);
+    const stamp = await (s ? stampIn(s) : stampAt(env, head))(DRAFT_FILE);
+    if (stamp !== had) return { stamp, drafts: s ? (s.json(DRAFT_FILE) ?? []) : await readJson(env, head, DRAFT_FILE, []) };
+    if (Date.now() >= until) return { stamp };
+    await new Promise(r => setTimeout(r, S ? 1500 : 3000));
+  }
 }
 // THE LIVE PATCH from the database: since the version the bundle's commit holds; a commit it does not know (built before
 // the database, or since main's last sync) gets every file whole, and a sync is started so the next answer knows it.
@@ -587,6 +602,7 @@ async function handle(req, env, ctx) {
   }
   if (path === "/requests" && req.method === "GET") return json(await readOne(env, "src/data/requests.json", []));
   if (path === "/draft" && req.method === "GET") return json(await readOne(env, DRAFT_FILE, []));
+  if (path === "/draft/wait" && req.method === "GET") { const res = json(await draftWait(env, url)); res.headers.set("Cache-Control", "no-store"); return res; }
   // The overseer reads the whole log; everyone else what publicLog leaves (src/data/activity.js).
   if (path === "/activity" && req.method === "GET") { const head = await liveHead(env);
     const [log, eds, l] = await Promise.all([readJson(env, head, ACTIVITY_FILE, []).then(live => logRead(env, head, live)), readOne(env, "src/data/editors.json"), who(req, env)]);

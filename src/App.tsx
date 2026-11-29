@@ -10409,7 +10409,7 @@ export default function App() {
   const loadRequests = useCallback(() => fetch(`${REGISTRY}/requests`).then(r => (r.ok ? r.json() : null))
     .then(rs => { if (Array.isArray(rs)) setRequests(rs); }).catch(() => {}), []);
   // The one poll (below) carries them: asked at once when this page becomes an editor's.
-  const liveAsk = useRef<() => void>(() => {}), liveFast = useRef(false), liveEd = useRef(false), liveStamps = useRef<any>({});
+  const liveAsk = useRef<() => void>(() => {}), liveEd = useRef(false), liveStamps = useRef<any>({});
   liveEd.current = isEditor;
   useEffect(() => { if (isEditor) liveAsk.current(); }, [isEditor]);
   const locks = useMemo(() => new Set(requests.flatMap(r => r.locks || [])), [requests]);
@@ -10585,8 +10585,8 @@ export default function App() {
   // is, so a trade or an edit made elsewhere shows here without a reload.
   const draftRef = useRef(draft); draftRef.current = draft;
   // THE ONE POLL (server/worker.js liveExtras): the records as main has them, the requests and the drafts when they moved,
-  // and the log's stamp, so the log is read only when it changed. Every minute while this copy is on screen, every half
-  // minute while the draft board is open, every five once nobody has touched the page for ten; never while it is hidden.
+  // and the log's stamp, so the log is read only when it changed. Every minute while this copy is on screen, every five
+  // once nobody has touched the page for ten; never while it is hidden. The draft board waits on its own (below).
   useEffect(() => {
     const sha = (globalThis as any).__aviumBuilt;
     if (!sha) return;
@@ -10622,7 +10622,7 @@ export default function App() {
         if (books != null && books !== booksWas) { setPstats(p => (p ? { ...p, finance: parseLedger(books) } : p)); setLedgerAdd([]); }
       } catch {} finally { busy = false; }
     };
-    const every = () => (liveFast.current ? 30e3 : Date.now() - touched > 600e3 ? 300e3 : 60e3);
+    const every = () => (Date.now() - touched > 600e3 ? 300e3 : 60e3);
     const tick = () => { clearTimeout(timer); timer = setTimeout(() => { ask(true).finally(tick); }, every()); };
     const now = () => { ask(true); tick(); };
     const seen = () => { if (document.visibilityState === "visible") ask(); };
@@ -16111,9 +16111,23 @@ export default function App() {
   const drOpen = tab === "editor" && edSec === "draft" && draftSees;
   useEffect(() => {
     if (!drOpen) return;
-    liveFast.current = true; liveAsk.current();
+    // The board waits on the registry (server/worker.js draftWait): answered the moment the drafts change, asked again at
+    // once; while this copy is hidden or off screen it holds, asking nothing.
+    let stop = false; const ctl = new AbortController(), nap = (ms) => new Promise(r => setTimeout(r, ms));
+    (async () => {
+      while (!stop) {
+        if (document.visibilityState !== "visible" || !UNI.active) { await nap(2000); continue; }
+        try {
+          const s = liveStamps.current.drafts || "";
+          const r = await fetch(`${REGISTRY}/draft/wait?s=${encodeURIComponent(s)}`, { signal: ctl.signal }), d = r.ok ? await r.json() : null;
+          if (!d?.stamp) { await nap(5000); continue; }
+          if (Array.isArray(d.drafts) && !ARTERRA) setDrafts(d.drafts);
+          liveStamps.current = { ...liveStamps.current, drafts: d.stamp };
+        } catch { if (!stop) await nap(5000); }
+      }
+    })();
     const b = setInterval(() => setDrNow(Date.now()), 1000);
-    return () => { liveFast.current = false; clearInterval(b); };
+    return () => { stop = true; ctl.abort(); clearInterval(b); };
   }, [drOpen]);
   // The clubs the tables give the picks as they stand: the college league's nation's divisions, the lowest first, each from
   // its last place up. Null while a table is loading or missing.

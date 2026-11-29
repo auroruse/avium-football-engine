@@ -262,5 +262,20 @@ console.log("one poll");
   const a = await onMain(`/live?built=${gh.head}&r=&d=`), b = await onMain(`/live?built=${gh.head}&r=${a.stamps?.requests}&d=${a.stamps?.drafts}`);
   ok("on main too, and an answer's extras are not kept for the next", Array.isArray(a.requests) && Array.isArray(a.drafts) && !("requests" in b) && !("drafts" in b), [Object.keys(a), Object.keys(b)]); }
 
+console.log("the draft board, as it happens");
+{ let r = await call("/draft/wait?s=&t=1");
+  ok("a board holding nothing is answered at once with the drafts", r.status === 200 && Array.isArray(r.data.drafts) && r.data.stamp, r.data);
+  const st = r.data.stamp, t0 = Date.now();
+  r = await call(`/draft/wait?s=${st}&t=1`);
+  ok("a board that is current waits, then is told nothing moved", r.status === 200 && !("drafts" in r.data) && r.data.stamp === st && Date.now() - t0 >= 900, Date.now() - t0);
+  const D = "src/data/drafts.json", ds = (await S.current()).json(D), waiting = call(`/draft/wait?s=${st}&t=5`);
+  await new Promise(res => setTimeout(res, 200));
+  await S.commit((await S.ver()), { [D]: St.rowsSpec(D).fmt(ds.map((d, i) => (i === ds.length - 1 ? { ...d, window: (d.window || 0) + 1 } : d))) }, null);
+  const t1 = Date.now(); r = await waiting;
+  ok("and is answered within a beat of a change", r.status === 200 && Array.isArray(r.data.drafts) && r.data.stamp !== st && Date.now() - t1 < 2500, [Date.now() - t1, r.data.stamp]); 
+  const onMain = async (q) => (await worker.fetch(new Request("https://avium-registry.avium.workers.dev" + q), { ...env, DB: undefined }, ctx)).json();
+  const m = await onMain("/draft/wait?s=&t=1"), t2 = Date.now(), n = await onMain(`/draft/wait?s=${m.stamp}&t=1`);
+  ok("on main too", Array.isArray(m.drafts) && m.stamp && !("drafts" in n) && n.stamp === m.stamp && Date.now() - t2 >= 900, [m.stamp, n]); }
+
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);
