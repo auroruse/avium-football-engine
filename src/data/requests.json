@@ -34,46 +34,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T16:21:12.883Z",
-  "approved": [],
-  "id": "ea0d581b",
-  "kind": "deal",
-  "team": "t0152",
-  "teamName": "Union Nowgorod",
-  "sides": [
-   "t0152",
-   "t0410"
-  ],
-  "names": {
-   "t0152": "Union Nowgorod",
-   "t0410": "FK Yuchayurqu"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p2606",
-    "to": "t0410",
-    "fee": 9500000
-   },
-   {
-    "kind": "player",
-    "id": "p5985",
-    "to": null
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0410": [
-    "cornafiable"
-   ]
-  },
-  "locks": [
-   "p:p2606",
-   "p:p5985"
-  ]
- },
- {
   "by": "auroruse",
   "at": "2026-11-29T17:52:19.115Z",
   "approved": [],
