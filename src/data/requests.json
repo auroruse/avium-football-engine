@@ -485,54 +485,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T08:14:01.015Z",
-  "approved": [],
-  "id": "f9d78291",
-  "kind": "deal",
-  "team": "t0160",
-  "teamName": "Tsirvakka JK",
-  "sides": [
-   "t0160",
-   "t0255"
-  ],
-  "names": {
-   "t0160": "Tsirvakka JK",
-   "t0255": "IF Hävnia"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1102",
-    "to": "t0160",
-    "fee": 15100000
-   },
-   {
-    "kind": "player",
-    "id": "p2708",
-    "to": "t0255",
-    "fee": 15000000
-   },
-   {
-    "kind": "player",
-    "id": "p1190",
-    "to": "t0160",
-    "fee": 600000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0255": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1102",
-   "p:p2708",
-   "p:p1190"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T08:19:08.398Z",
   "approved": [],
   "id": "c727425a",
