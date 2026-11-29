@@ -315,45 +315,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T12:02:09.891Z",
-  "approved": [],
-  "id": "0d9c7e6d",
-  "kind": "deal",
-  "team": "t0275",
-  "teamName": "Szegvári Vasutas",
-  "sides": [
-   "t0275",
-   "t0016"
-  ],
-  "names": {
-   "t0275": "Szegvári Vasutas",
-   "t0016": "Brimunder TV"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0248",
-    "to": "t0275",
-    "fee": 8000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0016": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0248"
-  ],
-  "declined": {
-   "by": "mrrv533-creator",
-   "at": "2026-11-29T12:48:03.531Z",
-   "note": ""
-  }
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T12:10:57.575Z",
   "approved": [],
   "id": "bc82699e",
