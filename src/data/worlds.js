@@ -10,6 +10,8 @@
 //   never shared between the two, which also keeps an editor's rights, given by nation code, in one universe.
 //   A player or a manager: his own record says so, `world: "arterra"`; a record without the field is Avium's. It is set
 //   when he is made and never changes (no cart can patch it: it is not one of src/data/draft.js's fields).
+import { recordProblems, tidyDraft, touched } from "./schema.js";
+
 export const WORLDS = ["avium", "arterra"];
 export const WORLD_NAME = { avium: "Avium", arterra: "Arterra" };
 export const NT_FILE = { avium: "AVIUM", arterra: "ARTERRA" };
@@ -66,7 +68,8 @@ export function worldProblems(rec) {
 // the same one the server sends back for the app to lay over its own records, so both agree on where each new man is.
 export function sealDraft(rec, d, applyDraft) {
   if (!d) return { d, problems: [] };
-  let out = d;
+  // Its names put the way the records keep them, and every record it touches held to their shape (src/data/schema.js).
+  let out = tidyDraft(d);
   const added = [...(d.add?.players || []), ...(d.add?.managers || [])];
   if (added.some(r => !r.world)) {
     const next = applyDraft(rec, d), natW = nationWorlds(next.teams), at = new Map();
@@ -78,5 +81,6 @@ export function sealDraft(rec, d, applyDraft) {
     out = { ...d, add: { ...d.add, ...(d.add.players ? { players: d.add.players.map(stamp("p")) } : null),
                                     ...(d.add.managers ? { managers: d.add.managers.map(stamp("m")) } : null) } };
   }
-  return { d: out, problems: worldProblems(applyDraft(rec, out)) };
+  const next = applyDraft(rec, out), natW = nationWorlds(next.teams), key = (t) => t.id || t.file + "|" + t.code;
+  return { d: out, problems: [...worldProblems(next), ...recordProblems(next, { only: touched(rec, next, key), teamKey: key, worldOf: (t) => teamWorld(t, natW) })] };
 }

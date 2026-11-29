@@ -60,6 +60,7 @@ import { toBlob } from "html-to-image";
 import { gifPalette, gifWriter } from "./gif";
 import { shotBlob, shotWarm } from "./shot.js";
 import { DOCS, DOC_MOVED, TRAIT_DOC, TRAIT_FAM_DOC, POS_NAME } from "./docs.js";
+import { NAME_SUFFIX, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, titleCaseWord } from "./data/schema.js";
 import { CFG as ME_CFG, ME_DT, meRefInit, meTlInit, meTlStep, meTlWalk, meTlPark, meTlPack, ME_DEF_FORM, ME_MIND_PRICE, ME_STYLE_DEF, STYLE_PRESET, meStrategyOf, ME_ET_TICKS, ME_HALF_W, ME_INJURY, ME_INJ_SEASON, ME_MATCH_TICKS, ME_RED_WHY, ME_TPM, PITCH_L, PITCH_W, meAdded, meAddedMin, meBallStep, meDead, meDir, meFinalise, meGoalX, meInit, meMinute, meOther, mePickInjury, mePkInit, mePkLineUp, mePkNext, mePkResult, mePkSetup, mePkTaker, mePkTally, mePkTick, meSPShape, meShootout, meSub, meTick, ROLE_NAME, meStyleDef, meManagersPreMatch, meCelebT, ME_SIM_MIN, meAttrs, meBadgeFx, aerialOf } from "./engine";
 // AFTER the last import, deliberately: the harness builder strips everything up to and including
 // it, and a re-export sitting among the imports goes with them.
@@ -2910,29 +2911,7 @@ function assistPlayer(rng, players, scorer, delta, overridePosW) {
   a.rating = Math.max(3, Math.min(10, +(a.rating + (delta != null ? delta : 0.6)).toFixed(2)));
   return a;
 }
-// Known Gaelic clan surnames where "Mac" is followed by its own capitalized
-// root (MacDonald, MacKenzie) — NOT a general rule, since real surnames like
-// Machado/Machida/Macaraeg also start with "Mac" and must stay plain title-case.
-const MAC_SURNAMES = new Set(["macdonald","mackenzie","macleod","macarthur","macfarlane","macgregor","macintyre","mackay","macneil","macpherson","macqueen","macallister","macbride","macdougall","macewan","macinnes","macintosh","mackinnon","maclachlan","maclean","macmillan","macnab","macrae","mactavish"]);
-// A GENERATIONAL SUFFIX IS NOT A SURNAME WORD. The preset cell writes the surname in caps --
-// "Walter THURMANN III" -- and every caps word was fed through the title-caser, so the suffix came
-// out "Iii" in both display paths (abbrevName's "W. Thurmann Iii" and fullDisplayName's full form).
-// Bare "I", "V" and "X" are deliberately excluded: a single caps letter is an initial, not a third.
-// SO ARE XI AND ABOVE: this squad list holds a Xi Zhou, and no footballer is an eleventh namesake.
-// The test is only ever applied to a word that was ALL-CAPS in the source, which is what separates
-// the suffix in "Walter THURMANN III" from the given name in "Xi ZHOU" -- II and VI would otherwise
-// swallow the surname Ii and the given name Vi.
-const NAME_SUFFIX = /^(?:II|III|IV|VI|VII|VIII|IX)$/;
-function titleCaseWord(word) {
-  if (NAME_SUFFIX.test(word)) return word;
-  const capSeg = s => s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s;
-  return word.split("-").map(seg => {
-    let out = seg.split("'").map(capSeg).join("'");
-    if (out.startsWith("Mc") && out.length > 2) out = "Mc" + capSeg(out.slice(2));
-    else if (out.startsWith("Mac") && out.length > 3 && MAC_SURNAMES.has(out.toLowerCase())) out = "Mac" + capSeg(out.slice(3));
-    return out;
-  }).join("-");
-}
+// The surname title-caser (MacDonald, McKay, THURMANN III) is the records' own: src/data/schema.js titleCaseWord.
 // Preset/bulk-import player names may be given as a full first name ("Gabriel
 // Alexandre"), ALL-CAPS-surname style ("Shō ITOSHI", "Lebogang DU PHIRI",
 // "Odd Isak HÆTTA", or a bare mononym "GESORGINÉ"), or already abbreviated
@@ -3795,6 +3774,34 @@ function UxFace({ name }) {
 // its last letter's ends at the right; the letters' own side bearings are measured and stepped over. A name too long
 // for the width at that size has its letters narrowed to fit rather than made smaller, so it still fills the height.
 // Measured in the page: again when the banner changes width and when the font arrives.
+// A PERSON'S NAME TYPED IN TWO PARTS (src/data/schema.js personName): the given name, and the surname as it is spelled;
+// the record's name is made from them, so its capitals cannot come out wrong. `onName` gets { name, surname } as it is
+// typed (name "" while it will not do), or, with `commit`, once both boxes are left, only when it changed.
+function UxPersonName({ name, surname, onName, commit = false, disabled = false, autoFocus = false, small = false }) {
+  const from = (n, sp) => { const x = splitName(n || ""); return { g: x.given, s: sp || surnameFromCaps(x.caps) }; };
+  const [v, setV] = useState(() => from(name, surname));
+  const sent = useRef(name || ""), box = useRef(null);
+  useEffect(() => { if ((name || "") !== sent.current) { sent.current = name || ""; setV(from(name, surname)); } }, [name, surname]);
+  const read = (x) => (x.g || x.s ? personName(x.g, x.s) : { name: "", surname: null, problem: null });
+  const p = read(v);
+  const put = (nv) => { setV(nv); if (commit) return; const q = read(nv), n = q.problem ? "" : q.name; sent.current = n; onName({ name: n, surname: q.surname || null }); };
+  const leave = (e) => { if (!commit || box.current?.contains(e.relatedTarget)) return;
+    if (!p.problem && p.name && (p.name !== name || (p.surname || null) !== (surname || null))) { sent.current = p.name; onName({ name: p.name, surname: p.surname || null }); } };
+  const key = (e) => { if (commit && e.key === "Enter") e.currentTarget.blur(); };
+  const cls = (small ? "ux-many-in" : "ux-ed-in") + (p.problem && v.s ? " ux-need" : "");
+  return (
+    <span className="ux-pname" ref={box}>
+      <input className={cls} placeholder="Given Name" aria-label="Given Name" value={v.g} disabled={disabled} autoFocus={autoFocus} onChange={e => put({ ...v, g: e.target.value })} onBlur={leave} onKeyDown={key} />
+      <input className={cls} placeholder="Surname" aria-label="Surname" value={v.s} disabled={disabled} onChange={e => put({ ...v, s: e.target.value })} onBlur={leave} onKeyDown={key} />
+      {p.problem && v.s && <span className="ux-pname-why" role="alert">{uxTitle(p.problem)}</span>}
+    </span>);
+}
+// A place's name left in its box (src/data/schema.js placeProblem): tidied, and put only when it will do; the box says
+// why when it will not.
+const placeCommit = (max, cur, put) => (e) => { const v = cleanText(e.target.value), why = v ? placeProblem(v, max) : null;
+  e.target.classList.toggle("ux-need", !!why); e.target.title = why ? uxTitle(why) : ""; if (v && !why && v !== cur) put(v); };
+// A name as read: the surname's own spelling where the record keeps one ("Leopold von Fircks"), else the capitals title-cased.
+const shownName = (r) => (r?.surname ? (givenOf(r) ? givenOf(r) + " " : "") + r.surname : fullDisplayName(r?.name || ""));
 function UxSurname({ word }) {
   const svg = useRef(null), txt = useRef(null);
   const [fit, setFit] = useState(null);
@@ -14637,7 +14644,7 @@ export default function App() {
             {tm && <TeamCrest team={tm} size={48} />}
             <div className="ux-ed-names">
               <input className="ux-ed-in ux-ed-title" aria-label="Name" defaultValue={r.name.trim()} key={"n:" + key + r.name} disabled={!mine}
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== r.name.trim()) set({ name: v }); }} />
+                onBlur={placeCommit(40, r.name.trim(), v => set({ name: v }))} />
               <span className="ux-ed-sub">{edDots(nat ? "National Side" : tm?.league || r.group, nation && (natOptions.name.get(nation) || nation))}</span>
             </div>
             <div className="ux-ed-kits">
@@ -14756,8 +14763,7 @@ export default function App() {
         <div className="ux-ed-body ux-ed-two">
           {uxPanel("Player", null, (
             <dl className="ux-ed-dl" key={"f:" + id}>
-              {fact("Name", fullDisplayName(p.name), <input className="ux-ed-in" defaultValue={p.name} aria-label="Name"
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== p.name) setP({ name: v }); }} />)}
+              {fact("Name", shownName(p), <UxPersonName name={p.name} surname={p.surname} commit onName={setP} />)}
               {fact("Nationality", natOptions.name.get(p.nat) || p.nat,
                 <UxSidePick label="Nationality" value={p.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k !== p.nat && setP({ nat: it.k })} />)}
               {fact("Date Of Birth", p.born ? <span style={mono}>{uxDate(p.born)}</span> : "–", <input className="ux-ed-in" type="date" defaultValue={p.born || ""} aria-label="Date Of Birth"
@@ -14808,8 +14814,7 @@ export default function App() {
         <div className="ux-ed-body ux-ed-two">
           {uxPanel("Manager", null, (
             <dl className="ux-ed-dl" key={"m:" + id}>
-              {fact("Name", fullDisplayName(m.name), <input className="ux-ed-in" defaultValue={m.name} aria-label="Name"
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== m.name) setM({ name: v }); }} />)}
+              {fact("Name", shownName(m), <UxPersonName name={m.name} surname={m.surname} commit onName={setM} />)}
               {fact("Nationality", natOptions.name.get(m.nat) || m.nat,
                 <UxSidePick label="Nationality" value={m.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k !== m.nat && setM({ nat: it.k })} />)}
               {fact("Date Of Birth", m.born ? <span style={mono}>{uxDate(m.born)}</span> : "–", <input className="ux-ed-in" type="date" defaultValue={m.born || ""} aria-label="Date Of Birth"
@@ -14972,7 +14977,7 @@ export default function App() {
     const mgrPool = k !== "teams" ? [] : [[null, [{ k: "", name: "No Manager" }, ...curRecs.managers.filter(m => { const at = edSidesOfMgr(m.id).find(t => !isNational(t));
       return (!at || edMine(teamKey(at))) && !edLockedMen.has("m:" + m.id) && !artNats.has(m.nat); }).sort((a, b) => b.ovr - a.ovr).map(m => ({ k: m.id, name: fullDisplayName(m.name) }))]]];
     const fieldsOf = () => {
-      const base = { what: k, name: (f.name || "").trim() };
+      const base = { what: k, name: (f.name || "").trim(), ...(k !== "teams" && f.surname ? { surname: f.surname } : null) };
       if (k === "players") return { ...base, nat: f.nat, born: f.born, pos: posList([f.pos, f.pos2]), ovr: f.ovr ? Math.round(+f.ovr) : null, side: f.side || null, ...(f.badges?.length ? { badges: badgeOrder(f.badges) } : null) };
       if (k === "managers") return { ...base, nat: f.nat, born: f.born, style: f.style, ovr: f.ovr ? Math.round(+f.ovr) : null };
       return { ...base, nation, code: (f.code || "").trim().toUpperCase(), home: f.home || "#888888", away: f.away || "#ffffff",
@@ -14989,7 +14994,8 @@ export default function App() {
           : k === "players" ? edManyToggle(f) : null, (
           <div className="ux-ed-form">
             <dl className="ux-ed-dl">
-              {field("Name", <input className="ux-ed-in" placeholder={k === "teams" ? "Club Name" : "Given Name SURNAME"} value={f.name || ""} onChange={e => upd({ name: e.target.value })} />)}
+              {field("Name", k === "teams" ? <input className="ux-ed-in" placeholder="Club Name" value={f.name || ""} onChange={e => upd({ name: e.target.value })} />
+                : <UxPersonName name={f.name} surname={f.surname} onName={upd} />)}
               {k !== "teams" && field("Nationality", <UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(overseer || k === "players", k === "managers" ? mgrNations(scope) : undefined)} placeholder="Search Nations" onPick={it => upd({ nat: it.k })} />)}
               {k !== "teams" && field("Date Of Birth", edBornAge(f.born, f.age, upd, k === "managers" ? 90 : 60))}
               {k === "players" && field("Position", sel("Position", f.pos, Object.keys(POS_NAME).map(c => [c, `${c} ${POS_NAME[c]}`]), v => upd({ pos: v })))}
@@ -15155,7 +15161,7 @@ export default function App() {
             <LeagueCrest league={L.name} alts={L.formerly} size={48} />
             <div className="ux-ed-names">
               <input className="ux-ed-in ux-ed-title" aria-label="Name" defaultValue={L.name} key={"ln:" + key + L.name} disabled={!mine}
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== L.name) set({ name: v }); }} />
+                onBlur={placeCommit(50, L.name, v => set({ name: v }))} />
               <span className="ux-ed-sub"><span className="ux-tc">{nat && <TeamCrest team={nat} size={14} />}{natName}</span></span>
             </div>
             <div className="ux-ed-kits ux-ed-lgctl">
@@ -15310,7 +15316,7 @@ export default function App() {
           {field("Manager", <UxSidePick label="Manager" value={mg ? "__new" : c.manager || ""} groups={mgrChoices} placeholder="Search Managers"
             onPick={it => updC({ manager: it.k === "__new" ? { name: "", style: "balanced", nat: nation, born: "", ovr: "" } : it.k || null })} />)}
           {mg && <>
-            {field("Manager's Name", <input className="ux-ed-in" placeholder="Given Name SURNAME" value={mg.name} onChange={e => setMg({ name: e.target.value })} />)}
+            {field("Manager's Name", <UxPersonName name={mg.name} surname={mg.surname} onName={setMg} />)}
             {field("Style", <span className="ux-pick ux-ed-sel"><Sel aria-label="Style" value={mg.style} onChange={e => setMg({ style: e.target.value })}>
               {STYLES.map(s => <option key={s} value={s}>{STYLE_LBL[s]}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</span>)}
             {field("Date Of Birth", edBornAge(mg.born, mg.age, setMg, 90))}
@@ -15392,7 +15398,7 @@ export default function App() {
           <div className="ux-ed-np">
             <div className="ux-ed-lh">{np.at != null ? "Edit New Player" : "New Player"}</div>
             <dl className="ux-ed-dl ux-ed-dl-n ux-ed-npdl">
-              {field("Name", <input className="ux-ed-in" placeholder="Given Name SURNAME" value={np.name || ""} onChange={e => setNp({ name: e.target.value })} />)}
+              {field("Name", <UxPersonName name={np.name} surname={np.surname} onName={setNp} />)}
               {field("Position", <span className="ux-pick ux-ed-sel"><Sel aria-label="Position" value={np.pos || ""} onChange={e => setNp({ pos: e.target.value })}>
                 <option value="">Choose</option>{Object.keys(POS_NAME).map(x => <option key={x} value={x}>{x} {POS_NAME[x]}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</span>)}
               {field("Second", <span className="ux-pick ux-ed-sel"><Sel aria-label="Second Position" value={np.pos2 || ""} onChange={e => setNp({ pos2: e.target.value })}>
@@ -16457,9 +16463,9 @@ export default function App() {
       style: o.style || "balanced", side: src.cart ? o.side || null : src.clubMgr || src.club, at: src.cart ? o.at ?? null : src.i ?? null } });
     shDropPristine(); setShFormOpen(null); setShDock("rec"); };
   const shFormObj = (kind, f) => (kind === "players"
-    ? { name: (f.name || "").trim(), nat: f.nat, born: f.born || null, pos: posList([f.pos, f.pos2].filter(Boolean)), ovr: shNum(f.ovr), badges: f.badges?.length ? badgeOrder(f.badges) : [],
+    ? { name: (f.name || "").trim(), ...(f.surname ? { surname: f.surname } : null), nat: f.nat, born: f.born || null, pos: posList([f.pos, f.pos2].filter(Boolean)), ovr: shNum(f.ovr), badges: f.badges?.length ? badgeOrder(f.badges) : [],
         ...(f.bornSet ? { bornSet: true } : null), ...(f.grad != null ? { grad: f.grad } : null), ...(f.portrait && !overseer ? { portrait: true } : null) }
-    : { name: (f.name || "").trim(), nat: f.nat, born: f.born || null, style: f.style || "balanced", ovr: shNum(f.ovr) });
+    : { name: (f.name || "").trim(), ...(f.surname ? { surname: f.surname } : null), nat: f.nat, born: f.born || null, style: f.style || "balanced", ovr: shNum(f.ovr) });
   // Ready to go in: a name, nationality and date of birth; a position, or a style; a rating the person may leave blank
   // (the overseer's own go live, so his are rated, but a new club's men can wait for Roll Ratings); another nation's man
   // below its level; traits his rating affords.
@@ -16515,9 +16521,9 @@ export default function App() {
       patch({ formation: val, squad: refitLineup(rows, val).map(e => e.rid ?? null) }); return; }
     if (c === "tw") { if (SH_TW.includes(val)) patch({ timeWasting: val }); return; }
     if (c === "home" || c === "away") { const x = val.trim().startsWith("#") ? val.trim() : "#" + val.trim(); if (/^#[0-9A-Fa-f]{6}$/.test(x)) patch({ [c]: x }); else shSay("A Kit Is A Hex Colour"); return; }
-    if (c === "city") { if (val) patch({ location: val === shCity(T) ? T.location : val }); return; }
+    if (c === "city") { if (val) patch({ location: val === shCity(T) ? T.location : cleanText(val) }); return; }
     if (c === "name" && k.startsWith("new:")) { patch({ name: val.trim() }); return; }
-    if (c === "ground" || c === "cap") { const g = c === "ground" ? val.trim() : stripVenue(T.stadium || ""), cap = (c === "cap" ? val.trim() : venueCap(T.stadium) || "").replace(/[^\d,]/g, "");
+    if (c === "ground" || c === "cap") { const g = c === "ground" ? cleanText(val) : stripVenue(T.stadium || ""), cap = (c === "cap" ? val.trim() : venueCap(T.stadium) || "").replace(/[^\d,]/g, "");
       const n = cap ? Number(cap.replace(/,/g, "")).toLocaleString("en-US") : ""; if (g) patch({ stadium: g + (n ? ` (${n})` : "") }); return; }
   };
   // Remove Club (the overseer's, DESIGN.md "Editor"): out of the records when the cart is saved, its men and manager free
@@ -16754,7 +16760,7 @@ export default function App() {
     const nat0 = isNational(T) ? T.code : T.nation || (scope.nations || [])[0] || "";
     const f = ucNew && ucNew.k === k ? ucNew : { k, ...ucNewSeed(T, place, nat0) };
     const upd = (p) => setUcNew({ ...f, ...p });
-    const born = f.born || edBornFor(+f.age || 24), man = { what: "players", side: k, at: i, name: (f.name || "").trim(), nat: f.nat, born, pos: posList([f.pos, f.pos2].filter(Boolean)),
+    const born = f.born || edBornFor(+f.age || 24), man = { what: "players", side: k, at: i, name: (f.name || "").trim(), ...(f.surname ? { surname: f.surname } : null), nat: f.nat, born, pos: posList([f.pos, f.pos2].filter(Boolean)),
       ovr: +f.ovr > 0 ? Math.round(+f.ovr) : null, ...(f.badges?.length ? { badges: badgeOrder(f.badges) } : null), ...(f.portrait && !overseer ? { portrait: true } : null) };
     const lvl = T.squad ? clubLevel(T, man.pos, judge) : null, live = !k.startsWith("new:") && T.squad && ucLive(T, man);
     const cap = edCapOf(f.nat), okRating = man.ovr == null ? !overseer || k.startsWith("new:") : man.ovr >= 25 && man.ovr <= 99 && edUnderCap(f.nat, man.ovr);
@@ -16764,8 +16770,7 @@ export default function App() {
         {none && <option value="">{none}</option>}{POSITIONS.filter(c => c !== skip).map(c => <option key={c} value={c}>{c}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</label>);
     return (
       <div className="ux-uce-nf">
-        <label className="ux-uce-f"><span>Name</span><input className="ux-ed-in" autoFocus placeholder="Given SURNAME" value={f.name} onChange={e => upd({ name: e.target.value })}
-          onKeyDown={e => { if (e.key === "Enter" && ready) { onAdd(man); setUcNew(null); } }} /></label>
+        <label className="ux-uce-f" onKeyDown={e => { if (e.key === "Enter" && ready) { onAdd(man); setUcNew(null); } }}><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} onName={upd} /></label>
         <div className="ux-uce-f2">
           <label className="ux-uce-f"><span>Position</span>{posSel("Position", f.pos, v => upd({ pos: v, ...(f.pos2 === v ? { pos2: "" } : null) }))}</label>
           <label className="ux-uce-f"><span>Second Position</span>{posSel("Second Position", f.pos2, v => upd({ pos2: v }), "None", f.pos)}</label></div>
@@ -17210,7 +17215,7 @@ export default function App() {
           {uxPanel("League", null, (
             <div className="ux-lge-f">
               <label className="ux-uce-f ux-lge-nm"><span>Name</span><input className={"ux-ed-in" + (lgD && !nameFree ? " ux-need" : "")} disabled={!mine} key={"lgn" + (lgD?.id || lg.id) + (lg?.name || "")} defaultValue={cur.name || ""} placeholder="League Name"
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== cur.name) set({ name: v }); }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
+                onBlur={placeCommit(50, cur.name, v => set({ name: v }))} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
               <label className="ux-uce-f"><span>Tier</span>{uxPick("Tier", String(cur.tier ?? ""), [["", "None"], ...[1, 2, 3, 4, 5].map(x => [String(x), String(x)])], v => set({ tier: v === "" ? null : +v }))}</label>
               <label className="ux-uce-f"><span>Cup</span>{uxPick("Cup", cur.cup || "", [["", "None"], ...cups.map(x => [x, x])], v => set({ cup: v || null }))}</label>
             </div>), false)}
@@ -17321,7 +17326,7 @@ export default function App() {
         <div className="ux-col">
           {uxPanel("Record", null, (
             <div className="ux-np-rec">
-              <label className="ux-uce-f ux-np-wide"><span>Name</span><input className="ux-ed-in" autoFocus placeholder="Given SURNAME" value={f.name || ""} onChange={e => upd({ name: e.target.value })} /></label>
+              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} onName={upd} /></label>
               <div className="ux-uce-f"><span>Nationality</span><UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => upd({ nat: it.k })} /></div>
               <div className="ux-uce-f"><span>Born</span><span className="ux-uce-age">
                 <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={f.born || ""} onChange={e => upd({ born: e.target.value || "", bornSet: true })} />
@@ -17379,7 +17384,7 @@ export default function App() {
         <div className="ux-col">
           {uxPanel("Record", null, (
             <div className="ux-np-rec">
-              <label className="ux-uce-f ux-np-wide"><span>Name</span><input className="ux-ed-in" autoFocus placeholder="Given SURNAME" value={f.name || ""} onChange={e => upd({ name: e.target.value })} /></label>
+              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} onName={upd} /></label>
               <div className="ux-uce-f"><span>Nationality</span><UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(overseer, mgrNations(scope))} placeholder="Search Nations" onPick={it => upd({ nat: it.k })} /></div>
               <div className="ux-uce-f"><span>Born</span><span className="ux-uce-age">
                 <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={f.born || ""} onChange={e => upd({ born: e.target.value || "" })} />
@@ -17426,7 +17431,7 @@ export default function App() {
     }
     const men = ucManyRef.current.men.filter(m => !f.cut.includes(m.id)).map(m => ({ ...m, ...(f.edits[m.id] || {}) })), bad = ucManyRef.current.bad;
     const lab = T ? edLab(T) : [];
-    const why = (m) => !posList(m.pos).length ? "Position Needed" : m.ovr != null && !(m.ovr >= 25 && m.ovr <= 99) ? "Rating 25 To 99" : !edUnderCap(m.nat, m.ovr) && m.ovr != null ? `Below ${edCapOf(m.nat)}` : !overseer && traitsProblem(m.badges, m.ovr) ? "Too Many Traits" : overseer && m.ovr == null ? "Rating Needed" : null;
+    const why = (m) => personProblem(m) ? uxTitle(personProblem(m)) : !posList(m.pos).length ? "Position Needed" : m.ovr != null && !(m.ovr >= 25 && m.ovr <= 99) ? "Rating 25 To 99" : !edUnderCap(m.nat, m.ovr) && m.ovr != null ? `Below ${edCapOf(m.nat)}` : !overseer && traitsProblem(m.badges, m.ovr) ? "Too Many Traits" : overseer && m.ovr == null ? "Rating Needed" : null;
     const fix = men.filter(why).length, ok = men.filter(m => !why(m)), nLive = ok.filter(m => (T ? ucLive(T, m) : overseer)).length;
     const setE = (id, p) => upd({ edits: { ...f.edits, [id]: { ...(f.edits[id] || {}), ...p } } });
     const addAll = () => { shPut({ ...draft, new: [...shNew, ...ok.map(m => ({ ...m, id: edUid(), ...(f.portrait && !overseer ? { portrait: true } : null) }))] });
@@ -19301,8 +19306,7 @@ export default function App() {
               record, positions, and traits"): the record over the positions here, the traits the whole column beside them. */}
           {ed && uxPanel("Record", null, (
             <div className="ux-np-rec">
-              <label className="ux-uce-f ux-np-wide"><span>Name</span><input className="ux-ed-in" disabled={!overseer} key={"pn" + rid + R.name} defaultValue={R.name}
-                onBlur={e => { const v = e.target.value.trim(); if (v && v !== R.name) putP({ name: v }); }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
+              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName key={"pn" + rid} disabled={!overseer} name={R.name} surname={R.surname} commit onName={putP} /></label>
               <div className="ux-uce-f"><span>Nationality</span>{overseer ? <UxSidePick label="Nationality" value={R.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k && it.k !== R.nat && putP({ nat: it.k })} />
                 : <span className="ux-uce-ro">{natOptions.name.get(R.nat) || R.nat}{edLock}</span>}</div>
               <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />
@@ -23418,8 +23422,7 @@ export default function App() {
           <div className="ux-col">
             {uxPanel("Record", null, (
               <div className="ux-np-rec">
-                <label className="ux-uce-f ux-np-wide"><span>Name</span><input className="ux-ed-in" key={"mn" + m.id + M.name} defaultValue={M.name}
-                  onBlur={e => { const v = e.target.value.trim(); if (v && v !== M.name) putM({ name: v }); }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
+                <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName key={"mn" + m.id} name={M.name} surname={M.surname} commit onName={putM} /></label>
                 <div className="ux-uce-f"><span>Nationality</span><UxSidePick label="Nationality" value={M.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k && it.k !== M.nat && putM({ nat: it.k })} /></div>
                 <div className="ux-uce-f"><span>Born</span><input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={M.born || ""} onChange={e => e.target.value && birthDateOk(e.target.value) && putM({ born: e.target.value })} /></div>
                 <div className="ux-uce-f"><span>Style</span>{sides.length ? <span className="ux-uce-ro">{m.style ? STYLE_LBL[m.style] : "–"}<span className="ux-dim">Set By {sides[0].name}</span></span>

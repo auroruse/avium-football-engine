@@ -13,14 +13,15 @@ import { badgeOrder } from "./badges.js";
 import { gradOk } from "./colleges.js";
 import { leagueRecord } from "./leagues.js";
 import { posList } from "./positions.js";
+import { teamOvr } from "./schema.js";
 
 export const teamKey = (t) => t.id || t.file + "|" + t.code;
 const KINDS = {
   // pos is kept only for a man on no team (the position he last played, for whoever signs him); retired takes a man
   // out of play for good while his record stays. born is his date of birth, "YYYY-MM-DD" (src/data/icclock.js ages it);
   // grad the year a college player's course ends (src/data/colleges.js).
-  players: { fields: ["name", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
-  managers: { fields: ["name", "nat", "born", "style", "ovr"], key: (r) => r.id, label: (r) => r.name },
+  players: { fields: ["name", "surname", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
+  managers: { fields: ["name", "surname", "nat", "born", "style", "ovr"], key: (r) => r.id, label: (r) => r.name },
   // timeWasting is the one tactic a side keeps of its own; group and file move a club into another league, and removed
   // takes a club out of the records (both the overseer's; its men and manager go free, its seasons stay in the archive).
   teams: { fields: ["name", "code", "home", "away", "stadium", "location", "formation", "style", "manager", "squad", "timeWasting", "group", "file", "removed"], key: teamKey,
@@ -35,7 +36,7 @@ export const idOf = (v) => v && typeof v === "object" && "id" in v ? v.id : v;
 // A field as compared: badges in table order, a squad or a manager as the people it names, positions as a list.
 const norm = (f, v) => f === "badges" ? badgeOrder(v) : f === "squad" ? (v || []).map(s => idOf(s) ?? null)
   : f === "manager" ? idOf(v) ?? null : f === "retired" || f === "removed" ? !!v : f === "pos" ? (Array.isArray(v) ? (v.length ? v : null) : posList(v).length ? posList(v) : null)
-  : f === "born" || f === "cup" || f === "grad" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
+  : f === "born" || f === "cup" || f === "grad" || f === "surname" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
 // A squad kept at sixteen in a cart from before clubs had twenty-two places is the same squad with six open ones.
 const padTo = (x, n) => { const out = [...x]; while (out.length < n) out.push(null); return out; };
 const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(f, b), n = Math.max(x.length, y.length);
@@ -44,7 +45,8 @@ const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(
 
 // One player (or manager) record in the records' own key order; born, grad, pos, badges and retired only when they say
 // something.
-export const playerRecord = (r) => ({ id: r.id, name: r.name, nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
+// surname is the spelling of a surname its capitals do not give back (src/data/schema.js personName).
+export const playerRecord = (r) => ({ id: r.id, name: r.name, ...(r.surname ? { surname: r.surname } : null), nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
   // His universe (src/data/worlds.js), kept through every edit; no patch can set it.
   ...(r.world === "arterra" ? { world: "arterra" } : null),
   ...(gradOk(r.grad) ? { grad: r.grad } : null),
@@ -86,8 +88,15 @@ export function applyDraft(rec, draft) {
     const n = { ...l, ...Object.fromEntries(KINDS.leagues.fields.filter(f => f in p).map(f => [f, p[f]])) };
     if (n.name !== l.name) { moved.set(l.nation + "|" + l.name, n.name); n.formerly = [...(l.formerly || []), l.name].filter(x => x !== n.name); }
     return leagueRecord(n); }), ...(add.leagues || [])];
+  const players = [...rec.players.map(r => ps[r.id] ? playerRecord({ ...r, ...ps[r.id] }) : r), ...(add.players || [])];
+  // A side's rating is its eleven's (src/data/schema.js teamOvr), worked out again whenever its men or their ratings move.
+  const rated = new Set([...Object.keys(ps).filter(id => "ovr" in ps[id]), ...(add.players || []).map(r => r.id)]);
+  let ovrOf = null;
+  const rerate = (t, moved) => { if (!moved && !(t.squad || []).slice(0, 11).some(v => rated.has(idOf(v)))) return t;
+    ovrOf ??= ((m) => (id) => m.get(id))(new Map(players.map(r => [r.id, r.ovr])));
+    const o = teamOvr(t, ovrOf); return o === t.ovr ? t : { ...t, ovr: o }; };
   return { ...rec, leagues,
-    players: [...rec.players.map(r => ps[r.id] ? playerRecord({ ...r, ...ps[r.id] }) : r), ...(add.players || [])],
+    players,
     managers: [...rec.managers.map(r => ms[r.id] ? playerRecord({ ...r, ...ms[r.id] }) : r), ...(add.managers || [])],
     teams: [...rec.teams.filter(t => !ts[teamKey(t)]?.removed).map(t => {
       const p = ts[teamKey(t)];
@@ -97,8 +106,8 @@ export function applyDraft(rec, draft) {
       if (n.squad.some(v => fp(v) !== v)) n = { ...n, squad: n.squad.map(fp) };
       if (fm(n.manager) !== n.manager) n = { ...n, manager: fm(n.manager) };
       if (moved.has(n.nation + "|" + n.group)) n = { ...n, group: moved.get(n.nation + "|" + n.group) };
-      return n;
-    }), ...(add.teams || [])] };
+      return rerate(n, !!(p && "squad" in p));
+    }), ...(add.teams || []).map(t => rerate(t, true))] };
 }
 
 // What the draft actually changes against these records, a row a field: { kind, id, name, field, from, to }.

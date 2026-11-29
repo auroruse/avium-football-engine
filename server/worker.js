@@ -37,7 +37,7 @@ import { DRAFT_FILE, currentDraft, dumpDrafts, pickDue, ratingBoard, runDraft, s
 import { posFitCost, posList, slotLabels } from "../src/data/positions.js";
 import { dumpTrades, latestWorldCup, parseTrades, tradeMoves, tradeRows, tradesFile, trendsFrom } from "../src/data/trades.js";
 import { WORLDS, sealDraft } from "../src/data/worlds.js";
-import { ACTIVITY_FILE, activityEntry, dumpActivity, logWith, markUndone, mergeEntries, publicLog, undoPlan } from "../src/data/activity.js";
+import { ACTIVITY_DIR, ACTIVITY_FILE, ACTIVITY_KEEP, activityEntry, archiveFile, archiveWith, dumpActivity, logWith, markUndone, mergeEntries, publicLog, rollLog, undoPlan } from "../src/data/activity.js";
 import { icNow } from "../src/data/icclock.js";
 import { LIVE_FILES, liveFileDiff } from "../src/data/live.js";
 const NATIONAL_FILES = new Set(["AVIUM", "ARTERRA"]);
@@ -164,6 +164,20 @@ async function readMain(env) {
     .map(f => readJson(env, head, `src/data/${f}.json`)).concat(readJson(env, head, "src/data/requests.json", []), readJson(env, head, "src/data/leagues.json", []),
       readJson(env, head, DRAFT_FILE, []), readJson(env, head, ACTIVITY_FILE, []), readJson(env, head, LOANS_FILE, [])));
   return { head, tree, rec: { players, managers, teams, sheets, leagues }, editors, requests, drafts, activity, loans };
+}
+
+// THE ACTIVITY LOG'S FILES (src/data/activity.js): the live log, and any month of the archive the oldest entries roll into.
+async function logFiles(env, head, log) {
+  const { live, out } = rollLog(log), files = { [ACTIVITY_FILE]: dumpActivity(live) };
+  for (const [m, es] of Object.entries(out)) files[archiveFile(m)] = dumpActivity(archiveWith(await readJson(env, head, archiveFile(m), []), es));
+  return files;
+}
+// The archive's months, newest first, and the log read back across them: the live log, then the months until `keep`.
+const archiveMonths = async (env, head) => (await namesIn(env, head, ACTIVITY_DIR).catch(() => [])).filter(f => /\.json$/.test(f)).map(f => f.replace(/\.json$/, "")).sort().reverse();
+async function logRead(env, head, live, keep = ACTIVITY_KEEP) {
+  const out = [...(live || [])];
+  for (const m of await archiveMonths(env, head)) { if (out.length >= keep) break; out.push(...await readJson(env, head, archiveFile(m), [])); }
+  return out.slice(0, keep);
 }
 
 // ── the books (src/data/finance.js) ──────────────────────────────────────────────────────────────
@@ -408,7 +422,8 @@ async function handle(req, env) {
   if (path === "/requests" && req.method === "GET") return json(await readOne(env, "src/data/requests.json", []));
   if (path === "/draft" && req.method === "GET") return json(await readOne(env, DRAFT_FILE, []));
   // The overseer reads the whole log; everyone else what publicLog leaves (src/data/activity.js).
-  if (path === "/activity" && req.method === "GET") { const [log, eds, l] = await Promise.all([readOne(env, ACTIVITY_FILE, []), readOne(env, "src/data/editors.json"), who(req, env)]);
+  if (path === "/activity" && req.method === "GET") { const head = await liveHead(env);
+    const [log, eds, l] = await Promise.all([readJson(env, head, ACTIVITY_FILE, []).then(live => logRead(env, head, live)), readOne(env, "src/data/editors.json"), who(req, env)]);
     return json(scopeOf(eds, l).role === "overseer" ? log : publicLog(log, eds?.overseers)); }
 
   const login = await who(req, env);
@@ -431,7 +446,7 @@ async function handle(req, env) {
       if (plan.apply || plan.money?.length) Object.assign(files, await tradeLog(env, head, rec, next, login, plan.money || []));
       const entry = activityEntry(rec, plan.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "save" });
       if (entry && wrote.money) entry.money = wrote.money;
-      if (entry) files[ACTIVITY_FILE] = dumpActivity(logWith(activity, entry));
+      if (entry) Object.assign(files, await logFiles(env, head, logWith(activity, entry)));
       const added = ["players", "managers", "teams", "leagues"].reduce((n, k) => n + (plan.apply?.add?.[k]?.length || 0), 0);
       const applied = plan.apply ? draftChanges(rec, plan.apply).filter(c => c.field !== "pos").length + added : 0;
       if (!Object.keys(files).length) return nothing;
@@ -470,7 +485,7 @@ async function handle(req, env) {
         const asked = [...new Set(requests.filter(r => s.done.includes(r.id) && answers.find(a => a.id === r.id)?.action === "accept").map(r => r.by))];
         const entry = mergeEntries(parts, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "accept", for: asked });
         if (entry && wrote.money) entry.money = wrote.money;
-        if (entry) files[ACTIVITY_FILE] = dumpActivity(logWith(activity, entry)); }
+        if (entry) Object.assign(files, await logFiles(env, head, logWith(activity, entry))); }
       const acts = [...new Set(answers.filter(a => s.done.includes(a.id)).map(a => a.action + "s"))].join(" and ");
       return { files, message: `Registry: ${login} ${acts} ${s.done.length} request${s.done.length > 1 ? "s" : ""}`, result };
     });
@@ -494,7 +509,7 @@ async function handle(req, env) {
       if (s.apply || s.money) Object.assign(files, await tradeLog(env, head, rec, after, login, [s.money]));
       const entry = s.apply ? activityEntry(rec, s.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "accept", for: [r.by] }) : null;
       if (entry && wrote.money) entry.money = wrote.money;
-      if (entry) files[ACTIVITY_FILE] = dumpActivity(logWith(activity, entry));
+      if (entry) Object.assign(files, await logFiles(env, head, logWith(activity, entry)));
       return { files, message: `Registry: ${login} ${action}s ${r.teamName}'s ${r.kind === "deal" ? "offer" : "request"}`,
                result: { done: !!s.done, apply: s.apply || null, request: s.request, waiting: left, money: wrote.money?.rows || [] } };
     });
@@ -508,7 +523,10 @@ async function handle(req, env) {
     if (action !== "undo") return json({ error: "Unknown action" }, 400);
     let errors = null;
     const result = await withMain(env, async ({ head, rec, editors, activity, drafts, loans }) => {
-      const e = (activity || []).find(x => x.id === u[1]), scope = scopeOf(editors, login);
+      // An entry rolled into the archive is found there, and marked undone there.
+      let e = (activity || []).find(x => x.id === u[1]), month = null;
+      if (!e) for (const m of await archiveMonths(env, head)) { const a = await readJson(env, head, archiveFile(m), []); e = a.find(x => x.id === u[1]); if (e) { month = [m, a]; break; } }
+      const scope = scopeOf(editors, login);
       if (!e) { errors = ["No such entry"]; return { result: null }; }
       if (scope.role !== "overseer" && String(e.by).toLowerCase() !== login.toLowerCase()) { errors = ["Only the overseer or whoever made it can undo it"]; return { result: null }; }
       const p = undoPlan(rec, e, judge(rec));
@@ -517,11 +535,14 @@ async function handle(req, env) {
       if (z.problems.length) { errors = z.problems; return { result: null }; }
       const next = applyDraft(rec, p.apply), at = new Date().toISOString();
       const back = activityEntry(rec, p.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at, what: "undo", undoes: e.id });
-      const log = logWith(markUndone(activity, e.id, login, at), back);
+      const log = logWith(month ? activity : markUndone(activity, e.id, login, at), back);
       // The money of the deals it made goes back with it.
       const paid = e.money ? booksUndo(await booksNow(env, head, rec, drafts, loans, true), e.money, drafts, loans, login) : {};
-      const files = { ...filesFor(rec, next), [ACTIVITY_FILE]: dumpActivity(log), ...(await tradeLog(env, head, rec, next, login)), ...paid };
-      return { files, message: `Registry: ${login} undoes ${e.by}'s ${e.what}`, result: { apply: p.apply, activity: scope.role === "overseer" ? log : publicLog(log, editors?.overseers) } };
+      const files = { ...filesFor(rec, next), ...(await logFiles(env, head, log)), ...(await tradeLog(env, head, rec, next, login)), ...paid };
+      // What the app is sent back: the log as it now reads, the entry marked undone wherever it sits.
+      const full = (await logRead(env, head, log)).map(x => (x.id === e.id && !x.undone ? { ...x, undone: { by: login, at } } : x));
+      if (month) files[archiveFile(month[0])] = dumpActivity(archiveWith(files[archiveFile(month[0])] ? JSON.parse(files[archiveFile(month[0])]) : [], markUndone(month[1], e.id, login, at)));
+      return { files, message: `Registry: ${login} undoes ${e.by}'s ${e.what}`, result: { apply: p.apply, activity: scope.role === "overseer" ? full : publicLog(full, editors?.overseers) } };
     });
     return errors ? json({ errors }, 422) : json(result);
   }

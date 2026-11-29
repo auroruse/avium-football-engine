@@ -22,6 +22,7 @@ import { conferencesProblem, leagueNameFree, leagueRecord } from "./leagues.js";
 import { badgeOrder, traitsProblem } from "./badges.js";
 import { gradOk } from "./colleges.js";
 import { manWorld, nationWorlds, sealDraft, teamWorld, WORLD_NAME } from "./worlds.js";
+import { personProblem, placeProblem, stadiumProblem, tidyDraft } from "./schema.js";
 
 export const NATIONAL = new Set(["AVIUM", "ARTERRA"]);
 const lc = (s) => String(s || "").toLowerCase();
@@ -96,9 +97,9 @@ const nationCode = (v) => typeof v === "string" && /^[A-Z]{2,4}$/.test(v);
 const STYLE_NAMES = new Set(Object.values(STYLE_LBL));
 const styleName = (v) => STYLE_LBL[v] || (STYLE_NAMES.has(v) ? v : null);
 const TEAM_VALUE = {
-  name: (v) => text(v, 40), code: (v) => typeof v === "string" && /^[A-Z0-9]{2,4}$/.test(v),
+  name: (v) => text(v, 40) && !placeProblem(v, 40), code: (v) => typeof v === "string" && /^[A-Z0-9]{2,4}$/.test(v),
   home: (v) => typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v), away: (v) => typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v),
-  stadium: (v) => text(v, 60, true), location: (v) => text(v, 60, true),
+  stadium: (v) => text(v, 70) && !stadiumProblem(v), location: (v) => text(v, 60, true) && (!v || !placeProblem(v, 60)),
   formation: (v) => FORMATIONS.includes(v), style: (v) => STYLE_NAMES.has(v),
   timeWasting: (v) => TIME_WASTING.includes(v),
   // A club moved into another league (the overseer's): the league's name, and the sheet it is written on.
@@ -109,10 +110,14 @@ const TEAM_FIELD = { name: "name", code: "code", home: "home colour", away: "awa
                      formation: "formation", style: "style", manager: "manager", squad: "squad", timeWasting: "time wasting", group: "league", file: "sheet",
                      removed: "removal" };
 const TIME_WASTING = ["Never", "Sometimes", "Constantly"];
+// Why a name or a place will not do, in the schema's words (src/data/schema.js).
+const TEAM_WHY = { name: (v) => placeProblem(v, 40), stadium: stadiumProblem, location: (v) => (v ? placeProblem(v, 60) : null) };
 const codeClash = (teams, code, t) => { const natW = nationWorlds(teams); return teams.find(x => x !== t && x.code === code && teamWorld(x, natW) === teamWorld(t, natW)); };
 const tierOk = (v) => Number.isInteger(v) && v >= 0 && v <= 5;
 const cupOk = (v, leagues) => text(v, 50) && !(leagues || []).some(l => l.name.toLowerCase() === v.toLowerCase());
 const isNew = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+// A new man's surname spelling, when its capitals do not give it back (src/data/schema.js personName).
+const sur = (m) => (typeof m?.surname === "string" && m.surname ? { surname: m.surname } : null);
 // A player's positions as a record keeps them: one or two real positions, each once.
 const posOk = (v) => { const raw = Array.isArray(v) ? v : typeof v === "string" && v ? v.split("/") : [];
   return raw.length >= 1 && raw.length <= 2 && posList(raw).length === raw.length; };
@@ -122,6 +127,7 @@ function valueProblems(rec, next, changes) {
     const bad = (what) => out.push(`${c.name}: ${what}`);
     if (c.kind === "players" || c.kind === "managers") {
       if (c.field === "name" && !text(c.to, 60)) bad("not a usable name");
+      else if (c.field === "name") { const why = personProblem({ name: c.to }); if (why) bad(why); }
       if (c.field === "ovr" && !rating(c.to)) bad("a rating is a whole number from 25 to 99");
       if (c.field === "nat" && !nationCode(c.to)) bad("not a nationality");
       if (c.field === "born" && c.to != null && !birthDateOk(c.to, undefined, manWorld(rec[c.kind].find(r => r.id === c.id)))) bad("a date of birth is a real date, for a man at least 14");
@@ -147,7 +153,8 @@ function valueProblems(rec, next, changes) {
       continue;
     }
     if (c.kind !== "teams") continue;
-    if (TEAM_VALUE[c.field] && !TEAM_VALUE[c.field](c.to)) bad(`not a usable ${TEAM_FIELD[c.field]}`);
+    if (TEAM_VALUE[c.field] && !TEAM_VALUE[c.field](c.to)) { const why = typeof c.to === "string" && TEAM_WHY[c.field]?.(c.to);
+      bad(why ? `${TEAM_FIELD[c.field]}: ${why}` : `not a usable ${TEAM_FIELD[c.field]}`); }
     if (c.field === "manager" && c.to != null && !mgrs.has(c.to)) bad("no such manager");
     if (c.field === "removed" && isNational(rec.teams.find(t => teamKey(t) === c.id))) bad("a national side is never removed");
     if (c.field === "code" && TEAM_VALUE.code(c.to)) {
@@ -292,6 +299,7 @@ function newManProblems(rec, m, kind, scope, over, bad, ctx) {
   const w = m?.name || (kind === "players" ? "A new player" : "A new manager");
   if (!m || typeof m !== "object") { bad(`${w}: not a ${kind === "players" ? "player" : "manager"}`); return; }
   if (!text(m.name, 60)) bad(`${w}: not a usable name`);
+  else { const why = personProblem(m); if (why) bad(`${w}: ${why}`); }
   if (!nationCode(m.nat)) bad(`${w}: not a nationality`);
   else if (!over && !(kind === "managers" ? mgrNations(scope) : scope.nations).includes(m.nat)) { const why = kind === "players" ? foreignProblem(rec, m.nat, m.ovr) : "not a nationality of yours"; if (why) bad(`${w}: ${why}`); }
   if (!(m.born && birthDateOk(m.born, undefined, worldFor(rec, m.nat, ctx)))) bad(`${w}: a date of birth is a real date, for a man at least 14`);
@@ -428,7 +436,7 @@ function createDraft(rec, d, n, h) {
   let out = { v: 1, players: {}, ...(d || {}) };
   if (n.what === "players") {
     const id = nextId(next.players, "p"), side = n.side ? next.teams.find(t => teamKey(t) === n.side) : null;
-    add.players.push({ id, name: n.name, nat: n.nat, ovr: n.ovr, born: n.born, pos: posList(n.pos), ...(n.badges?.length ? { badges: badgeOrder(n.badges) } : null), ...(gradOk(n.grad) ? { grad: n.grad } : null) });
+    add.players.push({ id, name: n.name, ...sur(n), nat: n.nat, ovr: n.ovr, born: n.born, pos: posList(n.pos), ...(n.badges?.length ? { badges: badgeOrder(n.badges) } : null), ...(gradOk(n.grad) ? { grad: n.grad } : null) });
     out = { ...out, add };
     if (side) { const sq = squadIds(side), lab = h.labels(side), at = Number.isInteger(n.at) && n.at >= 0 && n.at < sq.length && !sq[n.at] ? n.at : -1,
         i = at >= 0 ? at : placeFor(sq, lab, h.fit, posList(n.pos));
@@ -440,7 +448,7 @@ function createDraft(rec, d, n, h) {
   }
   if (n.what === "managers") {
     const id = nextId(next.managers, "m"), side = n.side ? next.teams.find(t => teamKey(t) === n.side) : null;
-    add.managers.push({ id, name: n.name, nat: n.nat, ovr: n.ovr, born: n.born, style: styleName(n.style) });
+    add.managers.push({ id, name: n.name, ...sur(n), nat: n.nat, ovr: n.ovr, born: n.born, style: styleName(n.style) });
     out = { ...out, add };
     // Made for a side, he takes it over and a club plays his style; the man he replaces goes free.
     if (side) out = draftWith(out, rec, n.side, { manager: id, ...(isNational(side) ? null : { style: styleName(n.style) }) }, "teams");
@@ -450,7 +458,7 @@ function createDraft(rec, d, n, h) {
     // Each man on file with his positions; joining a side, into the place that fits him, keepers first.
     const side = n.side ? next.teams.find(t => teamKey(t) === n.side) : null, ids = [];
     for (const m of n.men) { const id = nextId([...next.players, ...add.players], "p"); ids.push(id);
-      add.players.push({ id, name: m.name, nat: m.nat, ovr: m.ovr, born: m.born, pos: posList(m.pos), ...(m.badges?.length ? { badges: badgeOrder(m.badges) } : null), ...(gradOk(m.grad) ? { grad: m.grad } : null) }); }
+      add.players.push({ id, name: m.name, ...sur(m), nat: m.nat, ovr: m.ovr, born: m.born, pos: posList(m.pos), ...(m.badges?.length ? { badges: badgeOrder(m.badges) } : null), ...(gradOk(m.grad) ? { grad: m.grad } : null) }); }
     out = { ...out, add };
     if (side) { const { sq, at } = placesForMen(side, n.men, h);
       if (at.size < n.men.length) return { errors: [`${side.name.trim()} has room for ${at.size} of the ${n.men.length}`] };
@@ -467,13 +475,13 @@ function createDraft(rec, d, n, h) {
       const squad = padPlaces(c.squad).map(v => {
         if (!isNew(v)) return v || null;
         const id = nextId(everyone(), "p");
-        add.players.push({ id, name: v.name, nat: v.nat, ovr: v.ovr, born: v.born, pos: posList(v.pos), ...(v.badges?.length ? { badges: badgeOrder(v.badges) } : null), ...(gradOk(v.grad) ? { grad: v.grad } : null) });
+        add.players.push({ id, name: v.name, ...sur(v), nat: v.nat, ovr: v.ovr, born: v.born, pos: posList(v.pos), ...(v.badges?.length ? { badges: badgeOrder(v.badges) } : null), ...(gradOk(v.grad) ? { grad: v.grad } : null) });
         return id;
       });
       let manager = null, style = "Balanced";
       if (isNew(c.manager)) {
         manager = nextId([...next.managers, ...add.managers], "m"); style = styleName(c.manager.style) || "Balanced";
-        add.managers.push({ id: manager, name: c.manager.name, nat: c.manager.nat, ovr: c.manager.ovr, born: c.manager.born, style });
+        add.managers.push({ id: manager, name: c.manager.name, ...sur(c.manager), nat: c.manager.nat, ovr: c.manager.ovr, born: c.manager.born, style });
       } else if (c.manager) {
         manager = c.manager;
         const side = next.teams.find(t => teamKey(t) === mgrClubOf.get(manager)), m = next.managers.find(x => x.id === manager);
@@ -505,10 +513,10 @@ function createDraft(rec, d, n, h) {
   const style = mgrSide?.style || styleName(mgrNew ? n.manager.style : mgrRec?.style) || "Balanced";
   let manager = mgrNew ? null : n.manager || null;
   if (mgrNew) { manager = nextId([...next.managers, ...add.managers], "m");
-    add.managers.push({ id: manager, name: n.manager.name, nat: n.manager.nat, ovr: n.manager.ovr, born: n.manager.born, style }); }
+    add.managers.push({ id: manager, name: n.manager.name, ...sur(n.manager), nat: n.manager.nat, ovr: n.manager.ovr, born: n.manager.born, style }); }
   // Its new men first, each a record of his own in his place.
   const squad = padPlaces(n.squad).map(v => { if (!isNew(v)) return v || null; const pid = nextId([...next.players, ...add.players], "p");
-    add.players.push({ id: pid, name: v.name, nat: v.nat, ovr: v.ovr, born: v.born, pos: posList(v.pos), ...(v.badges?.length ? { badges: badgeOrder(v.badges) } : null), ...(gradOk(v.grad) ? { grad: v.grad } : null) }); return pid; });
+    add.players.push({ id: pid, name: v.name, ...sur(v), nat: v.nat, ovr: v.ovr, born: v.born, pos: posList(v.pos), ...(v.badges?.length ? { badges: badgeOrder(v.badges) } : null), ...(gradOk(v.grad) ? { grad: v.grad } : null) }); return pid; });
   const ovrs = squad.slice(0, 11).filter(Boolean).map(pid => [...next.players, ...add.players].find(p => p.id === pid)?.ovr || 0);
   const team = { id, file, nation: n.nation, at: "", code: n.code, name: n.name, ovr: (ovrs.reduce((a, b) => a + b, 0) / Math.max(1, ovrs.length)).toFixed(1),
                  style, formation: n.formation, timeWasting: TIME_WASTING.includes(n.timeWasting) ? n.timeWasting : "Never", gkPassing: "Short", dlBehavior: "No Instruction",
@@ -534,8 +542,9 @@ const menLocks = (r) => [...(r.ins || []).map(m => (m.kind === "manager" ? "m:" 
 // or a trade between sides of the two is refused when it is asked, since nobody could ever accept it.
 const sealed = (rec, out) => { if (!out.apply || out.errors?.length) return out;
   const z = sealDraft(rec, out.apply, applyDraft); return z.problems.length ? { ...out, errors: z.problems, apply: null } : { ...out, apply: z.d }; };
-export function planSave(rec, ...rest) {
-  const plan = sealed(rec, planSave0(rec, ...rest));
+export function planSave(rec, editors, pending, login, cart, ...rest) {
+  // A cart's names are tidied before anything is judged (src/data/schema.js tidyDraft): a stray space is no refusal.
+  const plan = sealed(rec, planSave0(rec, editors, pending, login, tidyDraft(cart), ...rest));
   if (plan.errors.length) return { scope: plan.scope, errors: plan.errors, apply: null, requests: [] };
   const natW = nationWorlds(rec.teams), by = new Map(rec.teams.map(t => [teamKey(t), t])), bad = [];
   for (const r of plan.requests || []) { const ws = new Set([r.team, r.other, ...(r.sides || [])].filter(k => by.has(k)).map(k => teamWorld(by.get(k), natW)));

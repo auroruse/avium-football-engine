@@ -54,6 +54,25 @@ console.log("an editor's own sides and the overseer's things");
   ok("an editor may not change a player's date of birth", s.errors.some(e => /overseer's to change/.test(e)), s.errors); }
 { const s = plan(ED, { teams: { [teamKey(A)]: { name: "Arminia Berlin", home: "#112233" } } });
   ok("an editor renames and recolours their club outright", !s.errors.length && after(s.apply).teams.find(t => t.id === A.id).name === "Arminia Berlin" && !s.requests.length, s); }
+// The records' shape (src/data/schema.js): names as the records keep them, whatever is typed.
+{ const s = plan(ED, { teams: { [teamKey(A)]: { name: "ARMINIA BERELSTEIN" } } });
+  ok("a club's name is not taken in capitals", s.errors.some(e => /not in capitals/.test(e)), s.errors); }
+{ const s = plan(ED, { teams: { [teamKey(A)]: { name: "arminia berelstein" } } });
+  ok("nor all in small letters", s.errors.some(e => /capitals where they belong/.test(e)), s.errors); }
+{ const B = rec.teams.find(t => t.nation === "ALE" && t.id !== A.id && t.file === "ALE");
+  const s = plan(ED, { teams: { [teamKey(A)]: { name: B.name.toUpperCase() === B.name ? B.name : B.name.toLowerCase().replace(/^./, c => c.toUpperCase()) } } });
+  ok("nor another side's name in other capitals", s.errors.some(e => /another side is called that/.test(e)), s.errors); }
+{ const s = plan(OV, { teams: { [teamKey(A)]: { stadium: "Erdstadion  (12000)" } } });
+  ok("a ground's capacity is written with its commas", !s.errors.length && after(s.apply).teams.find(t => t.id === A.id).stadium === "Erdstadion (12,000)", s);
+  const t = plan(OV, { teams: { [teamKey(A)]: { stadium: "Erdstadion (12)" } } });
+  ok("and is a real ground's", t.errors.some(e => /capacity from 100/.test(e)), t.errors); }
+{ const p = ids(A)[0];
+  const s = plan(OV, { players: { [p]: { name: "Klaus Bernhard" } } });
+  ok("a man's name with its surname out of capitals is refused", s.errors.some(e => /surname goes in capitals/.test(e)), s.errors);
+  const t = plan(OV, { players: { [p]: { name: "Klaus  STRAUß", surname: "Strauß" } } });
+  ok("a surname its capitals give back keeps no spelling, and stray spaces go", !t.errors.length && (() => { const r = after(t.apply).players.find(x => x.id === p); return r.name === "Klaus STRAUß" && !r.surname; })(), t);
+  const u = plan(OV, { players: { [p]: { name: "Klaus VAN DIJK", surname: "van Dijk" } } });
+  ok("one they do not keeps its spelling", !u.errors.length && after(u.apply).players.find(x => x.id === p).surname === "van Dijk", u); }
 { const s = plan(ED, { teams: { [teamKey(A)]: { name: "Arminia Neu", stadium: "Neues Stadion (40,000)", location: "Berelstein", code: "ARN" } } });
   const r = s.requests[0];
   ok("a code goes to the overseer as a request", !s.errors.length && s.requests.length === 1 && r.kind === "details" && r.needs[OVERSEER] && r.patch.code === "ARN" && !("location" in r.patch) && !("code" in (s.apply?.teams?.[teamKey(A)] || {})), s);
@@ -171,7 +190,7 @@ const ESU_ED = "that1sealguy";
 const man = (name, pos, ovr) => ({ name, pos, nat: "ESU", born: "1910-05-05", ovr });
 const founding = (code, ovrs) => ({ name: "Test " + code, code, home: "#112233", away: "#ffffff", stadium: "Test Park (5,000)", location: "Testopolis", formation: "4-4-2",
   manager: { name: "Max MANAGER", nat: "ESU", born: "1890-01-01", style: "counterattack", ovr: null },
-  squad: ["GK", "LB", "CB", "CB", "RB", "LM", "CM", "CM", "RM", "ST", "ST"].map((pos, i) => man(`Player ${code}${i} TEST`, pos, ovrs[i] ?? null)).concat([null, null, null, null, null]) });
+  squad: ["GK", "LB", "CB", "CB", "RB", "LM", "CM", "CM", "RM", "ST", "ST"].map((pos, i) => man(`Player ${code[0]}${code.slice(1).toLowerCase()}${"abcdefghijk"[i]} TEST`, pos, ovrs[i] ?? null)).concat([null, null, null, null, null]) });
 const NEWL = { id: "L1", what: "leagues", name: "E.S.U. Test League", nation: "ESU", tier: 1, cup: null, clubs: [founding("TQA", [70, 68, null, 66]), founding("TQB", [])] };
 let leagueReq;
 { const s = plan(ESU_ED, { new: [NEWL] });
@@ -197,7 +216,7 @@ let leagueReq;
   ok("rated, the overseer lets it in", !yes.errors?.length && !!L && L.listed && L.nation === "ESU", yes.errors);
   ok("its clubs on the nation's own sheet, twenty-two places each", clubs.length === 2 && clubs.every(t => t.file === "ESU" && t.squad.length === 22 && ids(t).filter(Boolean).length === 11));
   ok("its new men on file with the ratings set", clubs.every(t => ids(t).filter(Boolean).every(id => n.players.find(p => p.id === id)?.ovr >= 25))
-    && n.players.some(p => p.name === "Player TQA0 TEST" && p.ovr === 70) && clubs.every(t => n.managers.find(m => m.id === t.manager)?.ovr === 70));
+    && n.players.some(p => p.name === "Player Tqaa TEST" && p.ovr === 70) && clubs.every(t => n.managers.find(m => m.id === t.manager)?.ovr === 70));
   const sheets = n && sheetsFromRecords(n);
   ok("and the nation gets a sheet", !!sheets?.ESU && sheets.ESU.split("\n").length === 3 && sheets.ESU.includes("E.S.U. Test League"), Object.keys(sheets || {})); }
 { const rated = { ...NEWL, clubs: NEWL.clubs.map(c => ({ ...c, manager: { ...c.manager, ovr: 66 }, squad: c.squad.map(v => v && { ...v, ovr: 61 }) })) };
@@ -514,6 +533,15 @@ console.log("\nthe activity log and undo (24 November 2026)");
   const m = mergeEntries([e, e2], { id: "m" });
   ok("an approval's entries read as one, a field changed and changed back dropping out", m.changes.every(c => c.field !== "location"), m.changes);
   ok("the log keeps the newest first and marks an undo", logWith(markUndone([e], "a1", OV, "t"), e2)[0].id === "a2" && logWith(markUndone([e], "a1", OV, "t"), e2)[1].undone?.by === OV); }
+// The log in two parts (29 November 2026): the newest hundred live, the rest rolled into a file a month, nothing let go.
+{ const { rollLog, archiveWith, ACTIVITY_LIVE, ACTIVITY_ROLL } = R;
+  const log = Array.from({ length: ACTIVITY_ROLL + 1 }, (_, i) => ({ id: "e" + i, at: new Date(Date.UTC(2026, 11, 1) - i * 36e5 * 6).toISOString() }));
+  const short = rollLog(log.slice(0, ACTIVITY_ROLL)), r = rollLog(log), rolled = Object.values(r.out).flat();
+  ok("the live log rolls only past its limit", !Object.keys(short.out).length && short.live.length === ACTIVITY_ROLL);
+  ok("then keeps its newest hundred, the rest by month", r.live.length === ACTIVITY_LIVE && r.live[0].id === "e0" && rolled.length === log.length - ACTIVITY_LIVE
+     && Object.entries(r.out).every(([m, es]) => es.every(x => x.at.startsWith(m))), Object.keys(r.out));
+  const m = Object.keys(r.out)[0], again = archiveWith(archiveWith([], r.out[m]), r.out[m].slice(0, 2));
+  ok("a month's archive holds each entry once, newest first", again.length === r.out[m].length && again.every((x, i) => !i || again[i - 1].at >= x.at)); }
 
 // MONEY IN DEALS (src/data/deals.js dealMoney, src/data/finance.js; 28 November 2026): fees, cash, picks and loans judged
 // against the books the server hands the rules (h.money), and what a deal that went live did to them.

@@ -24,6 +24,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # The records are held to their shape (src/data/schema.js) and to the sheets: a bad record never goes out.
+      - run: node test/records.mjs check
       - run: npm run build
         env:
           VITE_BUILT_SHA: ${{ github.sha }}

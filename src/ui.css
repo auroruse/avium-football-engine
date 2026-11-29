@@ -3418,3 +3418,10 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-np-tr.ux-np-trf { flex: 1 1 auto; min-height: 0; max-height: none; }
 .ux-drop-fold { width: 100%; cursor: pointer; }
 .ux-drop-fold:hover { color: var(--ux-text-2); }
+
+/* A person's name in two boxes (App.tsx UxPersonName): given name and surname side by side, the reason under them. */
+.ux-pname { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; flex: 1 1 auto; }
+.ux-pname > input { flex: 1 1 0; min-width: 0; }
+.ux-pname > input.ux-need { border-color: var(--ux-accent-ink); }
+.ux-pname-why { flex-basis: 100%; font-size: 11px; color: var(--ux-accent-ink); }
+.ux-ed-in.ux-need, .ux-many-in.ux-need { border-color: var(--ux-accent-ink); }

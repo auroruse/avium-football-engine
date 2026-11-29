@@ -15,6 +15,8 @@ import { fileURLToPath } from "node:url";
 import { FIELD, isSlot, sheetsFromRecords } from "../src/data/sheets.js";
 import { dumpRecords, playerRecord } from "../src/data/draft.js";
 import { CLUB_BENCH, clubBench, fitsPlace, posList } from "../src/data/positions.js";
+import { recordProblems, teamOvr } from "../src/data/schema.js";
+import { nationWorlds, teamWorld } from "../src/data/worlds.js";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
 const PRE = join(ROOT, "src/presets"), DATA = join(ROOT, "src/data");
@@ -149,6 +151,11 @@ function importSheets() {
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === "import") importSheets();
 else if (cmd === "export") {
+  // A side's rating is its eleven's (src/data/schema.js teamOvr): a script that changed ratings in the records leaves
+  // them right here, before the sheets are written.
+  const R0 = records(), ovr = new Map(R0.players.map(p => [p.id, p.ovr]));
+  let rerated = 0; for (const t of R0.teams) { const o = teamOvr(t, (id) => ovr.get(id)); if (o !== t.ovr) { t.ovr = o; rerated++; } }
+  if (rerated) { writeFileSync(join(DATA, "teams.json"), dumpRecords(R0.teams)); console.log(`${rerated} sides rated again from their elevens`); }
   const dir = arg ? resolve(arg) : PRE, S = sheetsFromRecords(records());
   mkdirSync(dir, { recursive: true });
   for (const [file, text] of Object.entries(S)) writeFileSync(join(dir, file + ".tsv"), text);
@@ -187,6 +194,11 @@ else if (cmd === "export") {
     t.squad.slice(11).forEach((v, i) => { const id = typeof v === "string" ? v : v?.id, r = id && byId.get(id);
       if (r && lab[i] && !fitsPlace(r.pos, lab[i])) odd++; }); }
   if (odd) console.log(`${odd} club substitutes sit in another group's bench place (allowed; the Editor marks them)`);
+  // The records' shape (src/data/schema.js): every name and place as the rulebook keeps them, every side's rating its eleven's.
+  const all = records(), natW = nationWorlds(all.teams);
+  const shape = recordProblems({ ...all, leagues: L }, { teamKey: (t) => t.id || t.file + "|" + t.code, worldOf: (t) => teamWorld(t, natW) });
+  for (const why of shape.slice(0, 40)) console.log(why);
+  bad += shape.length;
   console.log(bad ? `${bad} problems between the sheets, the records and the leagues` : `every sheet written from the records is byte-identical to src/presets, all ${L.length} leagues have their clubs, and all ${P.length} players their positions`);
   process.exit(bad ? 1 : 0);
 } else { console.error("usage: node test/records.mjs import | export [dir] | check"); process.exit(2); }

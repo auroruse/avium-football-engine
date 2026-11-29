@@ -6,8 +6,15 @@ import { applyDraft, draftChanges, draftWith, idOf, teamKey } from "./draft.js";
 import { EDITOR_TEAM_FIELDS, squadProblems } from "./rules.js";
 
 export const ACTIVITY_FILE = "src/data/activity.json";
-// The log keeps its newest entries; older saves stay in the git history.
-export const ACTIVITY_KEEP = 400;
+// THE LOG IN TWO PARTS (Moukden and Kirin, 29 November 2026: "a more efficient medium"). Every save rewrote the whole log,
+// 530 KB of it, through GitHub. Now the live file holds the newest ACTIVITY_LIVE entries, one a line, and is what a save
+// reads and writes; once it passes ACTIVITY_ROLL, everything past the newest ACTIVITY_LIVE goes to the archive at once,
+// a file a month (src/data/activity/<YYYY-MM>.json, newest first), so the archive is written once in fifty saves.
+// Nothing is let go. ACTIVITY_KEEP is how many the app is sent.
+export const ACTIVITY_DIR = "src/data/activity";
+export const ACTIVITY_LIVE = 100, ACTIVITY_ROLL = 150, ACTIVITY_KEEP = 400;
+export const archiveFile = (month) => `${ACTIVITY_DIR}/${month}.json`;
+const monthOf = (e) => (/^\d{4}-\d{2}/.test(String(e?.at || "")) ? String(e.at).slice(0, 7) : "undated");
 const KINDS = ["players", "managers", "teams", "leagues"];
 const keyOf = (k, r) => (k === "teams" ? teamKey(r) : r.id);
 
@@ -89,11 +96,23 @@ export function publicEntry(e, overseers) {
 }
 export const publicLog = (log, overseers) => (log || []).map(e => publicEntry(e, overseers)).filter(Boolean);
 
-// The log with an entry put first, its oldest beyond the keep let go.
-export const logWith = (log, entry) => (entry ? [entry, ...(log || [])].slice(0, ACTIVITY_KEEP) : log || []);
+// The log with an entry put first.
+export const logWith = (log, entry) => (entry ? [entry, ...(log || [])] : log || []);
+// The live log and what rolls out of it: { live, out: { <month>: [entries, newest first] } }.
+export function rollLog(log) {
+  const all = log || [];
+  if (all.length <= ACTIVITY_ROLL) return { live: all, out: {} };
+  const out = {};
+  for (const e of all.slice(ACTIVITY_LIVE)) (out[monthOf(e)] = out[monthOf(e)] || []).push(e);
+  return { live: all.slice(0, ACTIVITY_LIVE), out };
+}
+// A month's archive with entries rolled into it: newest first, each once.
+export const archiveWith = (old, add) => { const ids = new Set((add || []).map(e => e.id));
+  return [...(add || []), ...(old || []).filter(e => !ids.has(e.id))].sort((a, b) => String(b.at).localeCompare(String(a.at))); };
 // The log with an entry marked undone, by whom and when.
 export const markUndone = (log, id, by, at) => (log || []).map(e => (e.id === id ? { ...e, undone: { by, at } } : e));
-export const dumpActivity = (log) => JSON.stringify(log || [], null, 1) + "\n";
+// One entry a line, as the records are written.
+export const dumpActivity = (log) => ((log || []).length ? "[\n" + log.map(e => JSON.stringify(e)).join(",\n") + "\n]\n" : "[]\n");
 // Several entries as one (an approval answering many requests): a field changed twice reads from its first `from` to its
 // last `to`, and one back where it started drops out.
 export function mergeEntries(list, meta) {

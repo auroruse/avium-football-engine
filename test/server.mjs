@@ -181,7 +181,7 @@ rec = now();
 const mine0 = rec.teams.find(t => teamKey(t) === teamKey(skjClub)), save1 = (patch, session = skj) =>
   call("/save", { method: "POST", session, body: { cart: { v: 1, players: {}, teams: { [teamKey(mine0)]: patch } } } });
 r = await save1({ name: "IF\tHävnia" });
-ok("a tab in a name: refused (it would break the sheet)", r.status === 422 && /not a usable name/.test(r.data.errors.join()), r.data);
+ok("a tab in a name is a space by the time it is written (it would break the sheet)", r.status === 200 && !/\t/.test(JSON.stringify(now().teams)), r.data);
 r = await save1({ code: aleClub.code });
 ok("another team's code: refused", r.status === 422 && /already has the code/.test(r.data.errors.join()), r.data);
 r = await save1({ formation: "4-4-4", home: "red" });
