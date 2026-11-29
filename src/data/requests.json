@@ -969,5 +969,37 @@
    "p:p3330",
    "p:p3949"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T10:39:20.803Z",
+  "approved": [],
+  "id": "00651486",
+  "kind": "deal",
+  "team": "t0259",
+  "teamName": "IS Gurtheden",
+  "sides": [
+   "t0259",
+   "t0125"
+  ],
+  "names": {
+   "t0259": "IS Gurtheden",
+   "t0125": "Toteham Lilywhite"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1087",
+    "to": "t0259",
+    "fee": 1000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0125": []
+  },
+  "locks": [
+   "p:p1087"
+  ]
  }
 ]
