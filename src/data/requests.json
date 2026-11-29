@@ -72,5 +72,41 @@
    "p:p2606",
    "p:p5985"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-11-29T17:31:10.518Z",
+  "approved": [],
+  "id": "779cfb5e",
+  "kind": "deal",
+  "team": "t0002",
+  "teamName": "Alemannia Haneburg 1900",
+  "sides": [
+   "t0002",
+   "t0243"
+  ],
+  "names": {
+   "t0002": "Alemannia Haneburg 1900",
+   "t0243": "Concordia Hakata"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 5,
+    "from": "t0243",
+    "to": "t0002",
+    "fee": 30000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0243": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:5"
+  ]
  }
 ]
