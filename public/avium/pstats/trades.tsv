@@ -897,3 +897,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 728	1936	2026-11-29T07:27:24.513Z	player	p5594	Kaname KUROGANE	CM	75	22	10900000	t0409	FK Quri Wamp'u	t0415	Pamananqa Llaqta	cornafiable	9800000
 728	1936	2026-11-29T07:27:24.513Z	player	p6839	Chulluni WILLKAPOMA	CM	70	32	1600000	t0415	Pamananqa Llaqta			cornafiable	
 729	1936	2026-11-29T07:28:40.656Z	player	p4217	Rudolf SZIMONDY	ST	70	31	3200000	t0278	Fehérvárosi VTC	t0183	Karhuja Nowgorod	zezelandnationstates-hash	3000000
+730	1936	2026-11-29T07:29:50.208Z	player	p2673	Pouria ASGHARI	GK	66	30	1000000	t0157	Arkankeli FK	t0183	Karhuja Nowgorod	zezelandnationstates-hash	1000000
+730	1936	2026-11-29T07:29:50.208Z	player	p3075	Elias LUOMA	GK	44	22	20000	t0183	Karhuja Nowgorod	t0157	Arkankeli FK	zezelandnationstates-hash	
