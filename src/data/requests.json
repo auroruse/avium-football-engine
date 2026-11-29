@@ -233,42 +233,6 @@
   ]
  },
  {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T15:59:48.487Z",
-  "approved": [],
-  "id": "69aacd41",
-  "kind": "deal",
-  "team": "t0162",
-  "teamName": "Surtuja JK",
-  "sides": [
-   "t0162",
-   "t0204"
-  ],
-  "names": {
-   "t0162": "Surtuja JK",
-   "t0204": "Viridia Shikisen"
-  },
-  "moves": [
-   {
-    "kind": "pick",
-    "draft": "ancc-1936",
-    "n": 86,
-    "from": "t0204",
-    "to": "t0162",
-    "fee": 5510000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0204": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "k:ancc-1936:86"
-  ]
- },
- {
   "by": "GeneralVarah",
   "at": "2026-11-29T16:00:50.329Z",
   "approved": [],
