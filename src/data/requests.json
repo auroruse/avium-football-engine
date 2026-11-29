@@ -1,39 +1,5 @@
 [
  {
-  "by": "mrrv533-creator",
-  "at": "2026-11-28T22:41:39.689Z",
-  "approved": [],
-  "id": "318268ff",
-  "kind": "deal",
-  "team": "t0013",
-  "teamName": "HFC Zürmark",
-  "sides": [
-   "t0013",
-   "t0255"
-  ],
-  "names": {
-   "t0013": "HFC Zürmark",
-   "t0255": "IF Hävnia"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3862",
-    "to": "t0013",
-    "fee": 29000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0255": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p3862"
-  ]
- },
- {
   "by": "vlxq2",
   "at": "2026-11-29T02:28:32.712Z",
   "approved": [],
