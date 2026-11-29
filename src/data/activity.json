@@ -1,5 +1,67 @@
 [
  {
+  "id": "a0a16e40",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:33:11.986Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "teams",
+    "id": "t0170",
+    "name": "Vostamo JK",
+    "field": "squad",
+    "from": [
+     "p2859",
+     "p2860",
+     "p2861",
+     "p2862",
+     "p2863",
+     "p2864",
+     "p2865",
+     "p2866",
+     "p2867",
+     "p2868",
+     "p2874",
+     "p2870",
+     "p2871",
+     null,
+     null,
+     null,
+     null,
+     "p2872",
+     "p2873",
+     null,
+     null,
+     null
+    ],
+    "to": [
+     "p2859",
+     "p2860",
+     "p2861",
+     "p2862",
+     "p1764",
+     "p2864",
+     "p2865",
+     "p2866",
+     "p2867",
+     "p2868",
+     "p2874",
+     "p2870",
+     "p2863",
+     "p2871",
+     null,
+     null,
+     null,
+     "p2872",
+     "p2873",
+     null,
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ {
   "id": "0a18bf0b",
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:32:16.941Z",
