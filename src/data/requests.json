@@ -896,5 +896,39 @@
   "locks": [
    "p:p0553"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T12:00:11.693Z",
+  "approved": [],
+  "id": "3510536e",
+  "kind": "deal",
+  "team": "t0150",
+  "teamName": "Musta Roudanjärvi",
+  "sides": [
+   "t0150",
+   "t0009"
+  ],
+  "names": {
+   "t0150": "Musta Roudanjärvi",
+   "t0009": "SV Bairath Mürrental"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0140",
+    "to": "t0150",
+    "fee": 4570000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0009": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0140"
+  ]
  }
 ]
