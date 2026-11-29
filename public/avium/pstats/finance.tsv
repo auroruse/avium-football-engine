@@ -2965,3 +2965,15 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-29T14:46:58.900Z	t0240	Tōhara Colliers	fee	6000000	k:ancc-1936:45	auroruse
 1936	2026-11-29T14:48:56.141Z	t0148	RöPS	fee	-6190000	p2627	zezelandnationstates-hash
 1936	2026-11-29T14:48:56.141Z	t0154	Åulot FK	fee	6190000	p2627	zezelandnationstates-hash
+1936	2026-11-29T14:50:18.295Z	t0220	Kōshū Sentinels	fee	-55500000	p1366	GeneralVarah
+1936	2026-11-29T14:50:18.295Z	t0285	Pas Nourabad	fee	55500000	p1366	GeneralVarah
+1936	2026-11-29T14:50:18.295Z	t0285	Pas Nourabad	fee	-7900000	k:ancc-1936:31	GeneralVarah
+1936	2026-11-29T14:50:18.295Z	t0220	Kōshū Sentinels	fee	7900000	k:ancc-1936:31	GeneralVarah
+1936	2026-11-29T14:50:18.295Z	t0285	Pas Nourabad	fee	-4600000	k:ancc-1936:75	GeneralVarah
+1936	2026-11-29T14:50:18.295Z	t0220	Kōshū Sentinels	fee	4600000	k:ancc-1936:75	GeneralVarah
+1936	2026-11-29T14:50:33.651Z	t0154	Åulot FK	fee	-7600000	k:ancc-1936:33	auroruse
+1936	2026-11-29T14:50:33.651Z	t0221	Kannushi	fee	7600000	k:ancc-1936:33	auroruse
+1936	2026-11-29T14:51:01.553Z	t0240	Tōhara Colliers	fee	-7100000	p3301	GeneralVarah
+1936	2026-11-29T14:51:01.553Z	t0283	Sepāh Kuhestan	fee	7100000	p3301	GeneralVarah
+1936	2026-11-29T14:51:01.553Z	t0283	Sepāh Kuhestan	fee	-35000000	k:ancc-1936:1	GeneralVarah
+1936	2026-11-29T14:51:01.553Z	t0240	Tōhara Colliers	fee	35000000	k:ancc-1936:1	GeneralVarah
