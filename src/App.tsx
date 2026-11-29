@@ -2571,8 +2571,10 @@ function allocPreset(teams, plan, format, legs, names) {
   return grps;
 }
 // A group as a screen or a season file names it: its own name where a preset gave it one (a college league's conference),
-// else Group and its letter; and where a column only has room for a letter, a named group's initials (Capital Eight, CE).
-const initialsOf = (s) => String(s || "").split(/\s+/).filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(0, 2);
+// else Group and its letter; and where a column only has room for a letter, a named group's short name: the conference's
+// own where its record gives one (Capital Eight, C8), else its initials.
+const CONF_ABBR = new Map(RECORDS.leagues.flatMap(l => (l.conferences || []).filter(c => c.abbr).map(c => [c.name, c.abbr])));
+const initialsOf = (s) => CONF_ABBR.get(String(s || "").trim()) || String(s || "").split(/\s+/).filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(0, 2);
 const groupName = (g, gi) => g?.name || "Group " + (g?.label ?? String.fromCharCode(65 + (gi || 0)));
 const groupTag = (g, gi) => (g?.name ? initialsOf(g.name) : g?.label ?? String.fromCharCode(65 + (gi || 0)));
 
@@ -7578,8 +7580,8 @@ export default function App() {
       const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, ...fmt } : {}) };
       // A preset that names its groups fixes the allocation as well as the field.
       if (p.groups && !missing.length) { next.numGroups = Object.keys(p.groups).length; next.allocMode = "preset"; }
-      if (venues.length) Object.assign(next, { homeAdvGroup: "host", homeAdvKO: "host", homeAdvTeams: hostSide ? [hostSide.name] : [] });
       else if (next.allocMode === "preset") next.allocMode = "seed";
+      if (venues.length) Object.assign(next, { homeAdvGroup: "host", homeAdvKO: "host", homeAdvTeams: hostSide ? [hostSide.name] : [] });
       return next;
     });
   };
