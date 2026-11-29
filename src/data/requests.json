@@ -62,5 +62,20 @@
    ]
   },
   "locks": []
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-11-29T02:28:58.443Z",
+  "approved": [],
+  "id": "93acf2bf",
+  "kind": "portrait",
+  "player": "p6896",
+  "teamName": "Ramon VIDAL",
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
