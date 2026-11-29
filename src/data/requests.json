@@ -32,5 +32,100 @@
   "locks": [
    "p:p4860"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T14:48:15.150Z",
+  "approved": [],
+  "id": "7312b781",
+  "kind": "deal",
+  "team": "t0220",
+  "teamName": "Kōshū Sentinels",
+  "sides": [
+   "t0220",
+   "t0285"
+  ],
+  "names": {
+   "t0220": "Kōshū Sentinels",
+   "t0285": "Pas Nourabad"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1366",
+    "to": "t0220",
+    "fee": 55500000
+   },
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 31,
+    "from": "t0220",
+    "to": "t0285",
+    "fee": 7900000
+   },
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 75,
+    "from": "t0220",
+    "to": "t0285",
+    "fee": 4600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0285": [
+    "GeneralVarah"
+   ]
+  },
+  "locks": [
+   "p:p1366",
+   "k:ancc-1936:31",
+   "k:ancc-1936:75"
+  ]
+ },
+ {
+  "by": "GeneralVarah",
+  "at": "2026-11-29T14:48:25.805Z",
+  "approved": [],
+  "id": "ef28f1ab",
+  "kind": "deal",
+  "team": "t0283",
+  "teamName": "Sepāh Kuhestan",
+  "sides": [
+   "t0283",
+   "t0240"
+  ],
+  "names": {
+   "t0283": "Sepāh Kuhestan",
+   "t0240": "Tōhara Colliers"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p5839",
+    "to": "t0240",
+    "fee": 2700000
+   },
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 1,
+    "from": "t0240",
+    "to": "t0283",
+    "fee": 35000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0240": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p5839",
+   "k:ancc-1936:1"
+  ]
  }
 ]
