@@ -900,3 +900,4 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 730	1936	2026-11-29T07:29:50.208Z	player	p2673	Pouria ASGHARI	GK	66	30	1000000	t0157	Arkankeli FK	t0183	Karhuja Nowgorod	zezelandnationstates-hash	1000000
 730	1936	2026-11-29T07:29:50.208Z	player	p3075	Elias LUOMA	GK	44	22	20000	t0183	Karhuja Nowgorod	t0157	Arkankeli FK	zezelandnationstates-hash	
 731	1936	2026-11-29T07:31:35.063Z	player	p1709	Boris GRIGOROFFIC	CB	62	28	550000	t0169	Okrug JK	t0183	Karhuja Nowgorod	zezelandnationstates-hash	1100000
+732	1936	2026-11-29T07:32:16.941Z	player	p2869	Tuure SAARELA	ST	64	25	1500000	t0170	Vostamo JK	t0183	Karhuja Nowgorod	zezelandnationstates-hash	2400000
