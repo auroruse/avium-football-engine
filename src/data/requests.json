@@ -815,40 +815,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T12:01:41.303Z",
-  "approved": [],
-  "id": "fe877138",
-  "kind": "deal",
-  "team": "t0165",
-  "teamName": "Toksavaara Lõvid",
-  "sides": [
-   "t0165",
-   "t0245"
-  ],
-  "names": {
-   "t0165": "Toksavaara Lõvid",
-   "t0245": "Tohanto Naginomiya"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3722",
-    "to": "t0165",
-    "fee": 2370000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0245": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p3722"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T12:02:09.891Z",
   "approved": [],
   "id": "0d9c7e6d",
