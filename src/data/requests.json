@@ -72,39 +72,5 @@
    "p:p2606",
    "p:p5985"
   ]
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T16:23:32.992Z",
-  "approved": [],
-  "id": "c8837ff0",
-  "kind": "deal",
-  "team": "t0150",
-  "teamName": "Musta Roudanjärvi",
-  "sides": [
-   "t0150",
-   "t0297"
-  ],
-  "names": {
-   "t0150": "Musta Roudanjärvi",
-   "t0297": "Dāneshgāh Golestan"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p4499",
-    "to": "t0150",
-    "fee": 2510000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0297": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p4499"
-  ]
  }
 ]
