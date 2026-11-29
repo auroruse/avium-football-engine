@@ -394,7 +394,12 @@
   },
   "locks": [
    "p:p0761"
-  ]
+  ],
+  "declined": {
+   "by": "auroruse",
+   "at": "2026-11-29T11:31:24.052Z",
+   "note": ""
+  }
  },
  {
   "by": "zezelandnationstates-hash",
