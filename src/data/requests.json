@@ -46,38 +46,6 @@
  },
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-11-29T07:35:18.594Z",
-  "approved": [],
-  "id": "eb2f0288",
-  "kind": "deal",
-  "team": "t0158",
-  "teamName": "Kalaraava JK",
-  "sides": [
-   "t0158",
-   "t0125"
-  ],
-  "names": {
-   "t0158": "Kalaraava JK",
-   "t0125": "Toteham Lilywhite"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1062",
-    "to": "t0158",
-    "fee": 11000000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0125": []
-  },
-  "locks": [
-   "p:p1062"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:39:32.193Z",
   "approved": [],
   "id": "08570714",
