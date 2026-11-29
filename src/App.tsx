@@ -3513,7 +3513,7 @@ const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23
 const UX_POS_GROUPS = [["GK", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
 // A manager's seats, as the Managers page filters them: a club, a national side, both, or neither.
 // Registry, Teams, Finances: each money column's value off a club's books (finClub).
-const FIN_TM = { bal: c => c.balance, inc: c => c.last.income, next: c => c.next?.income ?? null, wage: c => c.wages, wpct: c => c.wages / (c.next?.income || c.last.income || 1), res: c => c.last.result,
+const FIN_TM = { bal: c => c.balance, inc: c => c.last.income, next: c => c.next?.result ?? null, wage: c => c.wages, wpct: c => c.wages / (c.next?.income || c.last.income || 1), res: c => c.last.result,
   fees: c => c.fees.got - c.fees.paid, fans: c => c.detail?.following ?? null };
 const UX_SEATS = [["", "All Seats"], ["club", "Clubs"], ["nt", "National Teams"], ["both", "Both"], ["none", "Free Agents"]];
 // A list table's row height (ux-tbl's): the Players table draws only the rows in view, and arrow keys keep the picked
@@ -19944,8 +19944,8 @@ export default function App() {
               <colgroup>{COLS.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", nt ? "National Team" : "Club", null, true)}
                 {nt ? S("nat", "Conference", null, true) : <>{S("nat", "Nation", null, true)}{S("league", "League", null, true)}</>}
-                {fin ? <>{S("bal", "Balance", "ux-n")}{S("inc", "Income", "ux-n")}{S("next", "Projected Income", "ux-n", false, "Next Season's Income")}{S("wage", "Wages", "ux-n")}{S("fans", "Fanbase", "ux-n")}
-                  {S("res", "Result", "ux-n")}</>
+                {fin ? <>{S("bal", "Balance", "ux-n")}{S("inc", "Income", "ux-n")}{S("wage", "Wages", "ux-n")}{S("fans", "Fanbase", "ux-n")}
+                  {S("res", "Result", "ux-n")}{S("next", "Projected", "ux-n", false, "Next Season's Profit Or Loss")}</>
                 : <>{S("ovr", "OVR", "ux-c")}{S("att", "ATT", "ux-c", false, "Attack")}{S("mid", "MID", "ux-c", false, "Midfield")}{S("def", "DEF", "ux-c", false, "Defence")}
                 {S("bench", "BENCH", "ux-c", false, "Bench")}{S("city", "City", null, true)}{S("style", "Style", null, true)}{S("shape", "Formation", null, true)}</>}
                 {S("value", "Value", "ux-n", false, "Squad Value")}</tr></thead>
@@ -19957,10 +19957,10 @@ export default function App() {
                   {nt ? <td>{r.conf || dash}</td> : <>
                     <td title={r.natT?.name || r.natCode}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.natCode || "–"}</b></div></td>
                     <td title={r.t.league}><div className="ux-tc"><LeagueCrest league={r.t.league} size={16} /><span><SlideName text={r.t.league} /></span></div></td></>}
-                  {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}{money(fv(r, FIN_TM.next))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
+                  {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
                       <span style={{ color: fv(r, FIN_TM.wpct) > 0.75 ? "var(--ux-loss)" : "var(--ux-text-3)" }}> ({Math.round(100 * fv(r, FIN_TM.wpct))}%)</span></>}</td>
                     <td className="ux-n" style={mono}>{fv(r, FIN_TM.fans) == null ? dash : fv(r, FIN_TM.fans).toLocaleString("en-US")}</td>
-                    {money(fv(r, FIN_TM.res), true, true)}</> : <>
+                    {money(fv(r, FIN_TM.res), true, true)}{money(fv(r, FIN_TM.next), true, true)}</> : <>
                   <td className="ux-c">{r.t.skill != null ? uxBadge(r.t.skill) : dash}</td>
                   {UX_TM_STRENGTH.map(l => <td key={l} className="ux-c">{r.L[l] != null ? uxBadge(r.L[l]) : dash}</td>)}
                   <td title={r.t.city || undefined}>{r.t.city ? <SlideName text={r.t.city} /> : dash}</td>
@@ -20022,7 +20022,6 @@ export default function App() {
         {uxPanel("Club", null, (
           <dl className="ux-fin-dl">
             {kv("Fees Paid", finM(c.fees.paid))}{kv("Fees Received", finM(c.fees.got))}
-            {c.next && kv("Projected Income", finM(c.next.income))}
             {c.next && kv("Projected", finM(c.next.result, true), c.next.result < 0 ? "ux-fin-dn" : "ux-fin-up")}
             {d && kv("Followers", d.following.toLocaleString("en-US"))}
             {d && kv("Local", d.home.toLocaleString("en-US"))}
@@ -20330,15 +20329,13 @@ export default function App() {
               <colgroup><col /><col style={{ width: 104 }} /><col style={{ width: 60 }} /><col style={{ width: 112 }} /><col style={{ width: 104 }} /><col style={{ width: 114 }} /></colgroup>
               <thead><tr><th /><th className="ux-n">{last.season}</th><th className="ux-n">%</th><th className="ux-n">League Avg</th><th className="ux-n">+/-</th><th className="ux-n">Projected</th></tr></thead>
               <tbody>
-                <tr className="ux-fin-grp"><td colSpan={6}>Income</td></tr>
-                {FIN_INCOME.map(x => row(x, false))}
                 <tr className="ux-fin-tot"><td>Income</td><td className="ux-n" style={mono}>{finM(last.income)}</td><td /><td className="ux-n" style={mono}>{finM(aInc)}</td>
                   <td className="ux-n" style={{ ...mono, color: last.income >= aInc ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.income - aInc, true)}</td><td className="ux-n" style={mono}>{finM(next.income)}</td></tr>
-                <tr className="ux-fin-grp"><td colSpan={6}>Costs</td></tr>
-                {FIN_COSTS.map(x => x === "ops" ? <Fragment key={x}>{row(x, true)}{FIN_OPS.map(sub)}</Fragment> : row(x, true))}
+                {FIN_INCOME.map(x => row(x, false))}
                 <tr className="ux-fin-tot"><td>Costs</td><td className="ux-n" style={mono}>{finM(-last.costs)}</td><td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.costs / (last.income || 1))}%</td>
                   <td className="ux-n" style={mono}>{finM(-aCost)}</td><td className="ux-n" style={{ ...mono, color: last.costs <= aCost ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(aCost - last.costs, true)}</td>
                   <td className="ux-n" style={mono}>{finM(-next.costs)}</td></tr>
+                {FIN_COSTS.map(x => x === "ops" ? <Fragment key={x}>{row(x, true)}{FIN_OPS.map(sub)}</Fragment> : row(x, true))}
                 <tr className="ux-fin-res"><td>Result</td><td className="ux-n" style={{ ...mono, color: last.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.result, true)}</td>
                   <td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.result / (last.income || 1))}%</td><td className="ux-n" style={mono}>{finM(aInc - aCost, true)}</td>
                   <td className="ux-n" style={mono}>{finM(last.result - (aInc - aCost), true)}</td>

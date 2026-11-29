@@ -3252,8 +3252,6 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-tmfin-w { margin-left: auto; font-size: 12px; }
 .ux-fin-dlg-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 6px; }
 .ux-fin-chart { padding: 4px 8px 0 4px; flex: none; }
-.ux-fin-acc tr.ux-fin-grp td { height: 26px; font: 700 12px/1 var(--ux-f-title); letter-spacing: .04em; text-transform: uppercase; color: var(--ux-text-2);
-  background: var(--ux-panel) !important; border-top: 1px solid var(--ux-line); }
 .ux-fin-acc tr.ux-fin-sub td { font-size: 12px; color: var(--ux-text-2); }
 .ux-fin-acc tr.ux-fin-sub td:first-child { padding-left: 26px; }
 .ux-tbl tr.ux-fin-tot td { font-weight: 700; background: var(--ux-panel-3) !important; }
