@@ -928,5 +928,46 @@
   "locks": [
    "p:p0010"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-11-29T10:34:37.035Z",
+  "approved": [],
+  "id": "13a81df8",
+  "kind": "deal",
+  "team": "t0261",
+  "teamName": "Jylland FF",
+  "sides": [
+   "t0261",
+   "t0214"
+  ],
+  "names": {
+   "t0261": "Jylland FF",
+   "t0214": "Kamabuchi Carnifex"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3330",
+    "to": "t0261",
+    "fee": 10900000
+   },
+   {
+    "kind": "player",
+    "id": "p3949",
+    "to": "t0214",
+    "fee": 17600000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0214": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p3330",
+   "p:p3949"
+  ]
  }
 ]
