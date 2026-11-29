@@ -908,3 +908,8 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 736	1936	2026-11-29T07:48:32.548Z	player	p1488	Tử Khoa HOÀNG	RB	69	34	500000			t0173	KHY Palloseura	zezelandnationstates-hash	
 736	1936	2026-11-29T07:48:32.548Z	player	p1459	Anta GINTING	CM	70	35	540000			t0173	KHY Palloseura	zezelandnationstates-hash	
 736	1936	2026-11-29T07:48:32.548Z	player	p1726	Rhulani KHOUZA	ST	70	31	2000000			t0173	KHY Palloseura	zezelandnationstates-hash	
+737	1936	2026-11-29T07:49:50.521Z	player	p2504	Rasmus JÄRVIK	CB	78	26	20000000	t0144	Syväsjärvi JK	t0150	Musta Roudanjärvi	zezelandnationstates-hash	20000000
+737	1936	2026-11-29T07:49:50.521Z	player	p1165	Kasper KALJURAND	CM	89	27	118000000	t0144	Syväsjärvi JK	t0150	Musta Roudanjärvi	zezelandnationstates-hash	118000000
+737	1936	2026-11-29T07:49:50.521Z	player	p1203	Henrik KRISTIANSON	ST	81	20	42600000	t0144	Syväsjärvi JK	t0150	Musta Roudanjärvi	zezelandnationstates-hash	42600000
+737	1936	2026-11-29T07:49:50.521Z	player	p1171	Erik AALTO	GK	84	20	58900000	t0150	Musta Roudanjärvi	t0144	Syväsjärvi JK	zezelandnationstates-hash	58900000
+737	1936	2026-11-29T07:49:50.521Z	player	p1548	Omar KAZLUASKA	LW	88	21	118900000	t0150	Musta Roudanjärvi	t0144	Syväsjärvi JK	zezelandnationstates-hash	118900000
