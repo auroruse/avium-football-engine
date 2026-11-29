@@ -59,8 +59,21 @@ export const F = {
   // pays a weight of 1 is still set on the uncut weights, so a man below the knee is paid what he was, and a league with
   // stars pays out less than WAGE_SHARE by what they no longer take.
   WAGE_SHARE: 0.65, WAGE_POW: 0.82, WAGE_KNEE: 20e6, WAGE_TOP_POW: 0.45, MANAGER: 0.6,
+  // A club pays what it can (the user, 29 November 2026, after the stars were flattened and the clubs with them kept what
+  // they no longer paid): its pay is the league's times (WAGE_SHARE / the share of its income the league's pay would take)
+  // to the power WAGE_PULL, within WAGE_CLUB. A rich club pays its whole squad more, a poor one less, and every club's
+  // wages come toward WAGE_SHARE of its income. A man's wage is his weight times his club's pay.
+  WAGE_PULL: 0.6, WAGE_CLUB: [0.6, 1.8],
   // Running the club: a share of what its ground would take sold out all season, and a share of everything it takes in.
-  GROUND: 0.12, OPS: 0.15,
+  GROUND: 0.12,
+  // Overheads, the club's own (the user, 29 November 2026: "Raise overheads, variable per club based on whatever variables
+  // we have"; 15% of income until then, where a real club spends a quarter to a third of its revenue outside wages):
+  // running its matchdays, a share of its gate; selling, a share of its commercial; handling its league share and prizes;
+  // a base for its staff, academy and offices, OPS_BASE times its league's pull and its city's income a head to the power
+  // OPS_WEALTH; and travel, every away game the mean distance to its league's other grounds at OPS_KM a kilometre, times
+  // the league's pull to the power OPS_KM_PULL (a lower league's trip is cheaper). On the 1936 books overheads came to 27.5%
+  // of the world's income (League One 25% to 42% a club), 4.7% of it left, a third of the clubs below nothing.
+  OPS: { gate: 0.22, commercial: 0.3, media: 0.08 }, OPS_BASE: 2.5e6, OPS_WEALTH: 0.5, OPS_KM: 150, OPS_KM_PULL: 0.8,
   // A club is followed in every city of its nation, less the further away: its weight reaches a city as
   // weight x e^(-km / REACH_KM), whole at home, half a hundred kilometres off. How much of a city follows football: from
   // FOLLOW_MIN of it, toward FOLLOW_MAX as the weights reaching it add up (1 - e^(-weights / FOLLOW_W)). Those people
@@ -256,12 +269,17 @@ export function seasonBooks(rec, cities, arc) {
     const commercial = F.COMM * Math.pow(following, F.COMM_POW) * Math.pow(wealth, F.COMM_WEALTH) * Math.pow(l.pull, F.COMM_PULL);
     const lines = { gate: round(gate), tv: round(tv), prize: round(prizeLeague + prizeCup), commercial: round(commercial) };
     const income = INCOME.reduce((a, k) => a + lines[k], 0);
-    lines.ground = round(F.GROUND * capacity * home * ticket); lines.ops = round(F.OPS * income);
+    lines.ground = round(F.GROUND * capacity * home * ticket);
+    const rivals = city ? byLeague.get(l.name).map(cityOf).filter(c => c && c !== city && c.lat != null) : [];
+    const away = rivals.length ? rivals.reduce((a, c) => a + km(city, c), 0) / rivals.length : 0;
+    const ops = { matchday: F.OPS.gate * lines.gate, selling: F.OPS.commercial * lines.commercial, media: F.OPS.media * (lines.tv + lines.prize),
+      base: F.OPS_BASE * l.pull * Math.pow(wealth, F.OPS_WEALTH), travel: home * away * F.OPS_KM * Math.pow(l.pull, F.OPS_KM_PULL) };
+    lines.ops = round(Object.values(ops).reduce((a, x) => a + x, 0));
     const mgr = mBy.get(idOf(t.manager)) || null;
     out.push({ key: teamKey(t), code: t.code, name: t.name.trim(), nation: t.nation, league: l.name, tier: l.tier, city: city?.name || String(t.location || ""), cityPop: city?.pop || null,
       wealth, follow: fan.follow, share: fan.share, following: Math.round(following), home: Math.round(fan.home), where: fan.where,
       capacity, capEst: !cap0, crowd: Math.round(crowd), ticket: +ticket.toFixed(2), games: home + cupHome,
-      year, filed: !!row, place, of: n, rank, runs, honours: { titles: f.titles, cup: f.cup, cwc: f.cwc, cws: f.cws }, lines, income,
+      year, filed: !!row, place, of: n, rank, runs, ops: Object.fromEntries(Object.entries(ops).map(([k, v]) => [k, round(v)])), away: Math.round(away), honours: { titles: f.titles, cup: f.cup, cwc: f.cwc, cws: f.cws }, lines, income,
       weight: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id)), 0),
       uncut: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id), true), 0), mgrWeight: managerWeight(mgr) });
   }
@@ -270,7 +288,9 @@ export function seasonBooks(rec, cities, arc) {
     const cs = out.filter(c => c.league === l.name), inc = cs.reduce((a, c) => a + c.income, 0), w = cs.reduce((a, c) => a + c.uncut, 0);
     l.income = inc; l.scale = w ? F.WAGE_SHARE * inc / w : 0;
     for (const c of cs) {
-      c.lines.wages = round(c.weight * l.scale); c.lines.staff = round(c.mgrWeight * l.scale);
+      const at = c.weight * l.scale / (c.income || 1);
+      c.scale = l.scale * (at > 0 ? clamp(Math.pow(F.WAGE_SHARE / at, F.WAGE_PULL), F.WAGE_CLUB[0], F.WAGE_CLUB[1]) : 1);
+      c.lines.wages = round(c.weight * c.scale); c.lines.staff = round(c.mgrWeight * c.scale);
       c.costs = COSTS.reduce((a, k) => a + c.lines[k], 0); c.result = c.income - c.costs;
     }
   }
@@ -327,12 +347,16 @@ export function booksDetail(books, at = new Date()) {
   return { at: at.toISOString(),
     leagues: Object.fromEntries(books.leagues.map(l => [l.name, { tier: l.tier, nation: l.nation, clubs: l.clubs, quality: +l.quality.toFixed(2), pull: r3(l.pull), pot: round(l.pot), income: l.income, scale: Math.round(l.scale) }])),
     clubs: Object.fromEntries(books.clubs.map(c => [c.key, { league: c.league, season: c.year, place: c.place, of: c.of, rank: c.rank, city: c.city, cityPop: c.cityPop, follow: r3(c.follow), share: r3(c.share),
-      following: c.following, home: c.home, where: c.where.filter(w => w.n >= 1000), capacity: c.capacity, crowd: c.crowd, ticket: c.ticket, games: c.games, runs: c.runs, income: c.income, wages: c.lines.wages, result: c.result }])) };
+      following: c.following, home: c.home, where: c.where.filter(w => w.n >= 1000), capacity: c.capacity, crowd: c.crowd, ticket: c.ticket, games: c.games, runs: c.runs, income: c.income, wages: c.lines.wages, result: c.result, scale: Math.round(c.scale),
+      lines: Object.fromEntries(Object.entries(c.lines).filter(([k]) => k !== "wages" && k !== "staff")) }])) };
 }
 
-// THE SEASON TO COME, as it would close today: last season's income, ground and share of running costs, and today's wages.
-export function projection(last, wages, staff) {
+// THE SEASON TO COME, as it would close today: its income, ground and running costs as the books read them now (`detail`,
+// the club's entry in src/data/books.json, on the model as it stands), else last season's; and today's wages. So a change
+// to the model shows in next season's figures without restating a season already closed (29 November 2026).
+export function projection(last, wages, staff, detail) {
   if (!last) return null;
-  const lines = { ...last.lines, wages, staff }, costs = COSTS.reduce((a, k) => a + (lines[k] || 0), 0);
-  return { lines, income: last.income, costs, result: last.income - costs };
+  const now = detail?.lines ? detail.lines : last.lines, income = INCOME.reduce((a, k) => a + (now[k] || 0), 0);
+  const lines = { ...now, wages, staff }, costs = COSTS.reduce((a, k) => a + (lines[k] || 0), 0);
+  return { lines, income, costs, result: income - costs };
 }

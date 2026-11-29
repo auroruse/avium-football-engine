@@ -12500,14 +12500,14 @@ export default function App() {
   const finIdx = useMemo(() => { const by = new Map(); for (const r of ledger) (by.get(r.team) || by.set(r.team, []).get(r.team)).push(r); return by; }, [ledger]);
   const finBooks = useMemo(() => (ARTERRA ? new Set() : booksSet(recBase)), [recBase]);
   const finLeagueOf = (k) => BOOKS.clubs[k]?.league || recTeam.get(k)?.group || "";
-  const finScaleOf = (k) => BOOKS.leagues[finLeagueOf(k)]?.scale || 0;
+  const finScaleOf = (k) => BOOKS.clubs[k]?.scale || BOOKS.leagues[finLeagueOf(k)]?.scale || 0;   // the club's own pay, else its league's
   const finWage = (id, k) => { const r = recNow(id), at = k || whereIs.get(id)?.club?.key; return r && at && finBooks.has(at) ? wageOf(r, finScaleOf(at)) : null; };
   const finMgrWage = (id, k) => { const r = id ? mgrNow(id) : null; return r && k && finBooks.has(k) ? managerWage(r, finScaleOf(k)) : null; };
   // A club's books: its balance, its closed seasons, today's wages, and the season to come as it would close today.
   const finClub = (k) => { if (!finBooks.has(k)) return null;
     const t = curRecs.teams.find(x => teamKey(x) === k), rows = finIdx.get(k) || [], seasons = seasonsOf(rows, k), last = seasons[0] || null;
     const men = (t?.squad || []).map(idOf).filter(Boolean), wages = men.reduce((a, id) => a + (finWage(id, k) || 0), 0), staff = finMgrWage(idOf(t?.manager), k) || 0;
-    return { k, team: t, men, rows, balance: finBal.get(k) || 0, seasons, last, wages, staff, next: projection(last, wages, staff), fees: feesOf(rows, k, null), detail: BOOKS.clubs[k] || null }; };
+    return { k, team: t, men, rows, balance: finBal.get(k) || 0, seasons, last, wages, staff, next: projection(last, wages, staff, BOOKS.clubs[k]), fees: feesOf(rows, k, null), detail: BOOKS.clubs[k] || null }; };
   // How the books stand, for a deal's money to be judged here as the server will judge it (src/data/deals.js dealMoney).
   const finNow = () => (ARTERRA ? null : { books: finBooks, balance: finBal, value: (id) => trValueAll("player", id) || 0, pickValue,
     draft: draftNow && draftNow.status !== "done" ? draftNow : null, loans: RAW.loans || [], over: overseer });
@@ -20293,7 +20293,7 @@ export default function App() {
             <div className="ux-fin-sec"><h3>Balance</h3>
               <div className="ux-fin-hero" style={{ ...mono, color: c.balance < 0 ? "var(--ux-loss)" : undefined }}>{finM(c.balance)}</div>
               <dl>{kv("Max Balance", finM(last.income))}{kv("Projected", finM(next.result, true), next.result < 0 ? "ux-fin-dn" : "ux-fin-up")}
-                {kv("Fees Paid", finM(c.fees.paid))}{kv("Fees Received", finM(c.fees.got))}{kv("Wage Ratio", Math.round(100 * c.wages / (last.income || 1)) + "%")}</dl></div>
+                {kv("Fees Paid", finM(c.fees.paid))}{kv("Fees Received", finM(c.fees.got))}{kv("Wage Ratio", Math.round(100 * c.wages / (next?.income || last.income || 1)) + "%")}</dl></div>
             {d && <div className="ux-fin-sec"><h3 className="ux-fin-h3">Following{(d.where || []).length > 3 && <button type="button" className="ux-btnreset ux-a ux-fin-more" onClick={() => setUxFinCities(true)}>All {d.where.length} Cities</button>}</h3>
               <dl>{kv("Followers", d.following.toLocaleString("en-US"))}{kv("Local", d.home.toLocaleString("en-US"))}{kv("Regional", Math.max(0, d.following - d.home).toLocaleString("en-US"))}</dl>
               <div className="ux-fin-where ux-fin-wh"><span>City</span><span>Followers</span><span>Share</span></div>

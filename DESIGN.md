@@ -2002,7 +2002,7 @@ its rating gives it in its league, a double round robin, no cups. Nine lines:
 | Player Wages | every man in the squad |
 | Manager | his wage |
 | Ground | 12% of what the ground would take sold out all season |
-| Overheads | 15% of everything the club took in |
+| Overheads | running matchdays (22% of gate), selling (30% of commercial), 8% of league share and prizes, a base for staff and offices, and travel to its league's other grounds |
 | Result | the four incomes less the four costs |
 
 **The league's pull** sets its money: its tier (1, 0.55, 0.3, 0.18 from the first down), the quality of its clubs
@@ -2063,11 +2063,24 @@ the best are paid most and the rest are not paid nothing. Above $20M of peak val
 November 2026: a 93 was paid $67M, a quarter of his club's income and 32% of his value a year, where a real star is
 nearer 15%; "fix that without ruining the middle and bottom"), and what the league pays a weight of 1 is still set on the
 uncut weights, so a man below $20M is paid what he was and a league with stars pays out less than 65%: on the 1936
-books League One 54%, the Elvesterian Premier League 60%, League Two 65%; the best paid in League One $28M. His wage is his weight's share of his league's wages. A man
-who moves to a richer league is paid more there. A manager is paid as 0.6 of a player of his rating. A man on loan is
-paid by the club he plays for.
+books League One 54%, the Elvesterian Premier League 60%, League Two 65%; the best paid in League One $28M. Those clubs then kept what their stars no longer took (Spartak Kanagawa projected
+$145M on 46% wages), so a club pays what it can: its pay is the league's times (65% / the share of its income the league's
+pay would take) to the power 0.6, within 0.6 and 1.8. A rich club pays its whole squad more and a poor one less; League
+One's clubs now pay 50% to 75% of their income, Spartak $101M ahead. A man's wage is his weight times his club's pay, so
+it changes when he moves. The app's copy of the books carries each club's pay and its season as the model reads it now,
+and next season's projection is taken from it, so a change to the model shows there without restating a closed season.
+A man who moves to a richer league or a richer club is paid more there. A manager is paid as 0.6 of a player of his
+rating, at his club's pay. A man on loan is paid by the club he plays for.
 
-So a league as a whole always makes a quarter of its income, and a club makes or loses money by how its squad compares
+Overheads (29 November 2026, "variable per club based on whatever variables we have"; 15% of income until then) are
+the club's own: 22% of its gate for running matchdays, 30% of its commercial for selling, 8% of its league share and
+prizes, a base of $2.5M times its league's pull and its city's income a head to the power 0.5, and travel, each away game
+the mean distance on the map to its league's other grounds at $150 a kilometre, times the pull to the power 0.8. They came
+to 27.5% of the world's income, a real club's quarter to a third; League One 25% to 42% a club, Ayanami Sei-Hachiman and
+Satsuno Nightingales, 2,900 and 2,600 km from the rest on average, the dearest to run. The world kept 4.7%, and a third of
+its clubs went below nothing.
+
+A club makes or loses money by how its squad compares
 with its ground, its city and its table. On the records of 28 November 2026 the world's 311 clubs take in $16.4B (gate
 33%, broadcasting 21%, prize money 18%, commercial 28%) and 52 of them lose money. Kyōwa Naginomiya makes $172M a season
 on a squad paid 30% of its income; Viridia Shikisen loses $78M on the league's second dearest squad, and Toyama
