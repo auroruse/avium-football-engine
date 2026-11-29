@@ -147,5 +147,41 @@
    "k:ancc-1936:20",
    "k:ancc-1936:64"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T15:36:25.276Z",
+  "approved": [],
+  "id": "c506df03",
+  "kind": "deal",
+  "team": "t0173",
+  "teamName": "KHY Palloseura",
+  "sides": [
+   "t0173",
+   "t0222"
+  ],
+  "names": {
+   "t0173": "KHY Palloseura",
+   "t0222": "Toyama Thunderbolts"
+  },
+  "moves": [
+   {
+    "kind": "pick",
+    "draft": "ancc-1936",
+    "n": 29,
+    "from": "t0222",
+    "to": "t0173",
+    "fee": 10000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0222": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "k:ancc-1936:29"
+  ]
  }
 ]
