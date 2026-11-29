@@ -7214,5 +7214,6 @@
 {"id":"p7281","name":"Mateo GELLHORN","nat":"AUR","ovr":80,"born":"1915-07-12","grad":1937,"pos":["RW"],"badges":["rapid:2"]},
 {"id":"p7282","name":"Arjun EKALAVYA","nat":"NSH","ovr":81,"born":"1917-04-13","grad":1939,"pos":["LB"],"badges":["crosser:2"]},
 {"id":"p7283","name":"Kenichi TOKUGAWA","nat":"NCH","ovr":82,"born":"1915-01-31","grad":1937,"pos":["DM"],"badges":["tempo:2","relentless:1"]},
-{"id":"p7284","name":"De'Vaughn BOISE","nat":"ESU","ovr":81,"born":"1915-09-27","grad":1937,"pos":["RW"],"badges":["trickster"]}
+{"id":"p7284","name":"De'Vaughn BOISE","nat":"ESU","ovr":81,"born":"1915-09-27","grad":1937,"pos":["RW"],"badges":["trickster"]},
+{"id":"p7285","name":"Tayo Antaqa","nat":"ANT","ovr":76,"born":"1917-12-14","pos":["CM","AM"],"badges":["squares:2"]}
 ]
