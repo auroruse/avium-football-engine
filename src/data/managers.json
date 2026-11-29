@@ -124,7 +124,7 @@
 {"id":"m0123","name":"Miika MANNERHEIM","nat":"KAR","ovr":76,"born":"1879-05-16"},
 {"id":"m0124","name":"Aalto JÄRVILAINEN","nat":"KAR","ovr":75,"born":"1895-03-21"},
 {"id":"m0125","name":"Eero AHTISAARI","nat":"KAR","ovr":75,"born":"1885-08-27"},
-{"id":"m0126","name":"Szilágy ERDŐS","nat":"TUR","ovr":70,"born":"1886-08-04"},
+{"id":"m0126","name":"Szilágy ERDŐS","nat":"TUR","ovr":70,"born":"1886-08-04","style":"Wing Play"},
 {"id":"m0127","name":"Eevert MAUNU","nat":"KAR","ovr":68,"born":"1890-10-03"},
 {"id":"m0128","name":"Jaako UOTILA","nat":"KAR","ovr":73,"born":"1882-09-04"},
 {"id":"m0129","name":"Ano KUOPPOLA","nat":"KAR","ovr":72,"born":"1898-12-24"},

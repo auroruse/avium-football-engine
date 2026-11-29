@@ -1,5 +1,29 @@
 [
  {
+  "id": "68bf0d11",
+  "by": "zezelandnationstates-hash",
+  "at": "2026-11-29T07:33:48.299Z",
+  "what": "save",
+  "changes": [
+   {
+    "kind": "managers",
+    "id": "m0126",
+    "name": "Szilágy ERDŐS",
+    "field": "style",
+    "from": null,
+    "to": "Wing Play"
+   },
+   {
+    "kind": "teams",
+    "id": "t0158",
+    "name": "Kalaraava JK",
+    "field": "manager",
+    "from": "m0126",
+    "to": null
+   }
+  ]
+ },
+ {
   "id": "a0a16e40",
   "by": "zezelandnationstates-hash",
   "at": "2026-11-29T07:33:11.986Z",
