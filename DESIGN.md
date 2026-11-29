@@ -2038,6 +2038,11 @@ Viridia now has 5.4 million, third behind Spartak Kanagawa (9.1 million) and Dyn
 rose from $149M to $177M and it still loses $62M on its wages. World 51 of 311 clubs in the red. The opening books were
 closed again on this model.
 
+**Overseas following (user, 29 November 2026).** A colony keeps its nation's code on the map, so Shashanka's 126 million
+counted as Nichirin's public: Spartak Kanagawa drew 1.25 million in Tsubayo, 18,760 km off. "Colony followers should
+still exist but be less, since it's overseas": a club followed in a city of its nation on another land (the map's
+NATION for each city) has 0.3 of what it would have there.
+
 **Gate Receipts.** A league game draws 32 x following^0.6 people, less in a lower tier (1, 0.7, 0.5, 0.35), a little more
 in a league with pull, and up to a quarter more or less as the club finished above or below the place its rating gave
 it ("Crowds follow results"). The crowd never passes the ground's capacity. A ticket is $32 in a city of median income, more
@@ -2051,9 +2056,14 @@ $14M for the group stage and $22M, $32M, $46M, $64M and $90M for the rounds afte
 
 **Commercial** is $14,000 x following^0.5, times the city's income a head (to the power 0.8) and the league's pull (0.9).
 
-**Wages** are what a league can pay, shared by what its men are worth. Each league pays out 55% of what its clubs took
-in. A man's weight is the value of a man of his rating and position at his peak (no age, no trend) to the power 0.82, so
-the best are paid most and the rest are not paid nothing; his wage is his weight's share of his league's wages. A man
+**Wages** are what a league can pay, shared by what its men are worth. Each league pays out 65% of what its clubs took
+in (55% until 29 November 2026, when nearly every club banked a quarter of its income: "230m wage bill and still 100m
+profit"). A man's weight is the value of a man of his rating and position at his peak (no age, no trend) to the power 0.82, so
+the best are paid most and the rest are not paid nothing. Above $20M of peak value it climbs only to the power 0.45 (29
+November 2026: a 93 was paid $67M, a quarter of his club's income and 32% of his value a year, where a real star is
+nearer 15%; "fix that without ruining the middle and bottom"), and what the league pays a weight of 1 is still set on the
+uncut weights, so a man below $20M is paid what he was and a league with stars pays out less than 65%: on the 1936
+books League One 54%, the Elvesterian Premier League 60%, League Two 65%; the best paid in League One $28M. His wage is his weight's share of his league's wages. A man
 who moves to a richer league is paid more there. A manager is paid as 0.6 of a player of his rating. A man on loan is
 paid by the club he plays for.
 
@@ -2117,7 +2127,7 @@ draft; under them each club's fees paid and received. Clubs ranks by net spend. 
   every man with his wage, his share of the bill and his value, the manager last, over Fees, the season's deals.
 - **Registry, Finances**, between Trades and Rating Changes. Three columns as Trades and Rating Changes: Leagues (pull,
   income, clubs in the red), Clubs (the picked league's ledger: place, crowd of capacity, income by line as one bar, wages
-  as a share of income, result, balance), and the league's wages against income, a dot a club over the 55% line.
+  as a share of income, result, balance), and the league's wages against income, a dot a club over the 65% line.
 - **Editor, Trades.** Each club in the deal shows its balance and wages. A man in the deal has a Fee box and a Loan
   switch; the club's picks stand under its bench; Cash is a row in the deal. The deal reads, per club: in, out, fees paid
   and received, balance before and after, wages before and after, places. An own-clubs deal shows what each club

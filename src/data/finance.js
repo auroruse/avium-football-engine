@@ -24,10 +24,11 @@ export async function fetchCities(site = MAP_SITE) {
 }
 export function citiesFrom(list, tsv) {
   const rows = String(tsv).replace(/\r/g, "").split("\n").filter(Boolean).map(l => l.split("\t")), head = rows.shift() || [];
-  const [K, N, LA, LO] = ["KIND", "NAME", "LATITUDE", "LONGITUDE"].map(n => head.indexOf(n)), at = new Map();
+  const [K, N, NA, LA, LO] = ["KIND", "NAME", "NATION", "LATITUDE", "LONGITUDE"].map(n => head.indexOf(n)), at = new Map();
   if ([K, N, LA, LO].some(i => i < 0)) throw new Error("not the map's coordinates table");
-  for (const r of rows) if (r[K] === "city" && !at.has(r[N])) at.set(r[N], [+r[LA], +r[LO]]);
-  const out = (list || []).filter(c => at.has(c.name)).map(c => ({ name: c.name, code: c.alpha3, pop: c.population, grdp: c.gdp, pc: c.gdpPerCapita, lat: at.get(c.name)[0], lon: at.get(c.name)[1] }));
+  for (const r of rows) if (r[K] === "city" && !at.has(r[N])) at.set(r[N], [+r[LA], +r[LO], NA < 0 ? "" : r[NA] || ""]);
+  // `land` is the country the city stands in on the map: a colony keeps its nation's code and has a land of its own.
+  const out = (list || []).filter(c => at.has(c.name)).map(c => ({ name: c.name, code: c.alpha3, pop: c.population, grdp: c.gdp, pc: c.gdpPerCapita, lat: at.get(c.name)[0], lon: at.get(c.name)[1], land: at.get(c.name)[2] }));
   if (!out.length) throw new Error("the Avium Map's cities came back empty");
   return out;
 }
@@ -50,10 +51,14 @@ export const F = {
   // cup's pot follows its nation's top league; the Club World Cup and Shield pay the same to everyone.
   CUP_ROUNDS: { "Round of 64": 0.004, "Round of 32": 0.008, "Round of 16": 0.016, "Quarter-finals": 0.032, "Semi-finals": 0.06, "Final": 0.1, Winner: 0.18 },
   CUP_POT: 20e6, CWC: { Group: 14e6, "Round of 16": 22e6, "Quarter-finals": 32e6, "Semi-finals": 46e6, Final: 64e6, Winner: 90e6 }, CWS_SHARE: 0.35,
-  // Wages: a league pays out WAGE_SHARE of what its clubs take in. A man's wage is his share of that, by his weight: what a
+  // Wages: a league pays out WAGE_SHARE of what its clubs take in (0.55 until 29 November 2026). A man's wage is his share of that, by his weight: what a
   // man of his rating and position is worth at his peak, to the power 0.82, so the best are paid most and the rest are
-  // not paid nothing. A manager is paid as MANAGER of a player of his rating.
-  WAGE_SHARE: 0.55, WAGE_POW: 0.82, MANAGER: 0.6,
+  // not paid nothing. A manager is paid as MANAGER of a player of his rating. Above WAGE_KNEE of peak value the weight
+  // climbs only to the power WAGE_TOP_POW (the user, 29 November 2026: a 93 was paid a quarter of his club's income, 32%
+  // of his value a year, where a real star is nearer 15%; "fix that without ruining the middle and bottom"). What a league
+  // pays a weight of 1 is still set on the uncut weights, so a man below the knee is paid what he was, and a league with
+  // stars pays out less than WAGE_SHARE by what they no longer take.
+  WAGE_SHARE: 0.65, WAGE_POW: 0.82, WAGE_KNEE: 20e6, WAGE_TOP_POW: 0.45, MANAGER: 0.6,
   // Running the club: a share of what its ground would take sold out all season, and a share of everything it takes in.
   GROUND: 0.12, OPS: 0.15,
   // A club is followed in every city of its nation, less the further away: its weight reaches a city as
@@ -61,6 +66,9 @@ export const F = {
   // FOLLOW_MIN of it, toward FOLLOW_MAX as the weights reaching it add up (1 - e^(-weights / FOLLOW_W)). Those people
   // are split between the clubs by the weights that reach them.
   REACH_KM: 150, RADIUS_KM: 6371, FOLLOW_MIN: 0.05, FOLLOW_MAX: 0.35, FOLLOW_W: 3,
+  // A club followed overseas, in a city of its nation on another land (a colony; the user, 29 November 2026: "colony
+  // followers should still exist but be less, since it's overseas"): OVERSEAS of what it would have there.
+  OVERSEAS: 0.3,
   // A club's weight: its league's level, its honours and its last three finishes.
   SPLIT_TIER: [1, 0.45, 0.2, 0.1], HONOUR_POW: 0.5, RECENT_LO: 0.7, RECENT_HI: 1.3,
   HONOUR: { title: 1, cup: 0.5, cwc: 2, cws: 0.75, season: 0.05 },
@@ -97,8 +105,9 @@ export const booksSet = (rec) => new Set(bookClubs(rec).map(teamKey));
 // ── WAGES ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 // A man's weight in his league's wages, and a manager's. A wage is the weight times what the league pays a weight of 1
 // (`scale`, in the latest closed books).
-export const wageWeight = (peak) => Math.pow(Math.max(peak || 0, 1) / 1e6, F.WAGE_POW);
-export const playerWeight = (p) => (p?.ovr == null ? 0 : wageWeight(wageValue(p.ovr, posList(p.pos)[0] || "CM")));
+export const wageWeight = (peak, uncut = false) => { const v = Math.max(peak || 0, 1), k = F.WAGE_KNEE;
+  return uncut || v <= k ? Math.pow(v / 1e6, F.WAGE_POW) : Math.pow(k / 1e6, F.WAGE_POW) * Math.pow(v / k, F.WAGE_TOP_POW); };
+export const playerWeight = (p, uncut = false) => (p?.ovr == null ? 0 : wageWeight(wageValue(p.ovr, posList(p.pos)[0] || "CM"), uncut));
 export const managerWeight = (m) => (m?.ovr == null ? 0 : F.MANAGER * wageWeight(wageBase(m.ovr)));
 export const wageOf = (p, scale) => round(playerWeight(p) * (scale || 0));
 export const managerWage = (m, scale) => round(managerWeight(m) * (scale || 0));
@@ -216,7 +225,8 @@ export function seasonBooks(rec, cities, arc) {
     const reach = list.map(t => { const f = fame.get(teamKey(t)); return f.weight * (Math.exp(-km(cityOf(t), j) / F.REACH_KM) + f.nation); }), sum = reach.reduce((a, x) => a + x, 0);
     if (!(sum > 0)) continue;
     const follow = F.FOLLOW_MIN + (F.FOLLOW_MAX - F.FOLLOW_MIN) * (1 - Math.exp(-sum / F.FOLLOW_W));
-    list.forEach((t, i) => { const f = fans.get(teamKey(t)), n = j.pop * follow * reach[i] / sum;
+    list.forEach((t, i) => { const f = fans.get(teamKey(t)), at = cityOf(t), away = !!(at.land && j.land && at.land !== j.land);
+      const n = j.pop * follow * reach[i] / sum * (away ? F.OVERSEAS : 1);
       f.total += n; if (cityOf(t) === j) { f.home = n; f.share = reach[i] / sum; f.follow = follow; }
       if (n >= 1) f.where.push({ city: j.name, n: Math.round(n), share: +(reach[i] / sum).toFixed(4), km: Math.round(km(cityOf(t), j)) }); });
   }
@@ -252,11 +262,12 @@ export function seasonBooks(rec, cities, arc) {
       wealth, follow: fan.follow, share: fan.share, following: Math.round(following), home: Math.round(fan.home), where: fan.where,
       capacity, capEst: !cap0, crowd: Math.round(crowd), ticket: +ticket.toFixed(2), games: home + cupHome,
       year, filed: !!row, place, of: n, rank, runs, honours: { titles: f.titles, cup: f.cup, cwc: f.cwc, cws: f.cws }, lines, income,
-      weight: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id)), 0), mgrWeight: managerWeight(mgr) });
+      weight: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id)), 0),
+      uncut: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id), true), 0), mgrWeight: managerWeight(mgr) });
   }
   // What each league pays: a share of its clubs' income, over its men's weights.
   for (const l of L.values()) {
-    const cs = out.filter(c => c.league === l.name), inc = cs.reduce((a, c) => a + c.income, 0), w = cs.reduce((a, c) => a + c.weight, 0);
+    const cs = out.filter(c => c.league === l.name), inc = cs.reduce((a, c) => a + c.income, 0), w = cs.reduce((a, c) => a + c.uncut, 0);
     l.income = inc; l.scale = w ? F.WAGE_SHARE * inc / w : 0;
     for (const c of cs) {
       c.lines.wages = round(c.weight * l.scale); c.lines.staff = round(c.mgrWeight * l.scale);
