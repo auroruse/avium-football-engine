@@ -23,6 +23,74 @@
   font-display: swap;
 }
 
+/* Neue Montreal, the app's face (Pangram Pangram, free personal-use licence; the app goes only to ACU sportswriters
+   and is not sold). Bundled so every copy renders it: until 30 November 2026 nothing shipped it, and the app drew in
+   Helvetica Neue wherever that was installed. Its cap height is Helvetica Neue's (715 against 714) and the three
+   overrides give it Helvetica Neue's line box exactly, so every row, button and panel keeps its height. Text sets about
+   4.5% narrower (Regular 4.2%, Medium 5.0%, Bold 4.5%, over every club and 1,500 players' names), so nothing that fit
+   before can overflow. Digits still come from AviumNumerals. 600 and 800 resolve to the Bold, as they did in Helvetica
+   Neue. Vietnamese letters with hooks and dots below (ạ, ư, ơ, ệ ...) are not in the face and fall back per glyph. */
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./fonts/NeueMontreal-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 95.2%;
+  descent-override: 21.3%;
+  line-gap-override: 2.8%;
+}
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./fonts/NeueMontreal-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 95.2%;
+  descent-override: 21.3%;
+  line-gap-override: 2.8%;
+}
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./fonts/NeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 95.2%;
+  descent-override: 21.3%;
+  line-gap-override: 2.8%;
+}
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./fonts/NeueMontreal-MediumItalic.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 95.2%;
+  descent-override: 21.3%;
+  line-gap-override: 2.8%;
+}
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./fonts/NeueMontreal-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 95.2%;
+  descent-override: 21.3%;
+  line-gap-override: 2.8%;
+}
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./fonts/NeueMontreal-BoldItalic.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 95.2%;
+  descent-override: 21.3%;
+  line-gap-override: 2.8%;
+}
+
 /* Agrandir — the 1934 World Cup's own face, used by that theme alone. Two weights is the whole set
    the UI needs: 400 and 700 are declared, and CSS font matching snaps the 500s and 600s the styles
    ask for onto the nearer real face rather than synthesising anything.
