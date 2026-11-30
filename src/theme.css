@@ -441,3 +441,142 @@
   --chrome-gold-44: #fad35444;
   --chrome-gold-66: #fad35466;
 }
+
+/* ── THE CLUB WORLD CUP AND THE CLUB WORLD SHIELD (Moukden and Kirin, 30 November 2026) ─────────────────────────────────
+   The 1936 posters' look (Avium Season Preview: build_qualifiers.py, build_covers.py) on the app: a navy sky with the
+   competition's own field over it (the trophy's fluted lines flaring as they rise for the Cup, the Shield's octagon tiled
+   edge to edge; design/cw-theme.py draws both into src/themes/), panels in the posters' navy gradient with a metal
+   hairline, titles and the lit tab in the competition's metal (Cup gold #ffe28c / #d6a034 / #966216, Shield silver
+   #f6f9ff / #b8c4d8 / #707e98), points in a metal pill, and the gold or silver button with dark ink on it.
+
+   Its face is Saira, the posters' own family for names, set so the app keeps every proportion Helvetica Neue gives it
+   ("Match Helvetica Neue EXACTLY; do NOT ruin any of the proportions we've curated"): size-adjust brings its capitals
+   to Helvetica Neue's (0.714 of the size against Saira's 0.688), its width axis is set at each weight the app draws so a
+   line runs as long as Helvetica Neue's at that weight (measured over every club name, a ninth of the players and the
+   app's labels: wdth 93.93 at 400, 96.48 at 500, 98.28 at 700, the 600s taking 700's because Helvetica Neue has no 600
+   and draws them Bold), and the line box is Helvetica Neue's (0.952 / 0.213 / 0.028, divided by the size-adjust because
+   it scales them too). Each band names one width, so the axis is held there whatever the text asks. Saira,
+   Omnibus-Type, SIL Open Font License (Saira-OFL.txt). Titles keep Barlow Condensed, as in every other theme. The
+   posters' Unbounded appears only in the banner art, which is a picture. */
+@font-face { font-family: 'Club World Sans'; src: url('./fonts/Saira.ttf') format('truetype'); font-weight: 100 449; font-stretch: 93.93%;
+  font-display: swap; size-adjust: 103.78%; ascent-override: 91.73%; descent-override: 20.52%; line-gap-override: 2.70%; }
+@font-face { font-family: 'Club World Sans'; src: url('./fonts/Saira.ttf') format('truetype'); font-weight: 450 549; font-stretch: 96.48%;
+  font-display: swap; size-adjust: 103.78%; ascent-override: 91.73%; descent-override: 20.52%; line-gap-override: 2.70%; }
+@font-face { font-family: 'Club World Sans'; src: url('./fonts/Saira.ttf') format('truetype'); font-weight: 550 900; font-stretch: 98.28%;
+  font-display: swap; size-adjust: 103.78%; ascent-override: 91.73%; descent-override: 20.52%; line-gap-override: 2.70%; }
+[data-theme="cwc"] {
+  --chrome-font: 'AviumNumerals','Club World Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-bg: #030820;
+  --chrome-bg-08: #03082008;
+  --chrome-bg-dd: #030820dd;
+  --chrome-bg2: #020616;
+  --chrome-bg3: #050c30;
+  --chrome-panel: #0a1450;
+  --chrome-panel-08: #0a145008;
+  --chrome-panel-66: #0a145066;
+  --chrome-border: #233282;
+  --chrome-border-33: #23328233;
+  --chrome-border-66: #23328266;
+  --chrome-border-88: #23328288;
+  --chrome-muted: #a3b1dd;
+  --chrome-muted-22: #a3b1dd22;
+  --chrome-muted-33: #a3b1dd33;
+  --chrome-muted-44: #a3b1dd44;
+  --chrome-muted-66: #a3b1dd66;
+  --chrome-muted-80: #a3b1dd80;
+  --chrome-muted-88: #a3b1dd88;
+  --chrome-brand: #d6a034;
+  --chrome-brand-11: #d6a03411;
+  --chrome-brand-14: #d6a03414;
+  --chrome-brand-1a: #d6a0341a;
+  --chrome-brand-20: #d6a03420;
+  --chrome-brand-22: #d6a03422;
+  --chrome-brand-33: #d6a03433;
+  --chrome-brand-44: #d6a03444;
+  --chrome-brand-66: #d6a03466;
+  --chrome-brand-88: #d6a03488;
+  --chrome-gold: #ffc54a;
+  --chrome-gold-11: #ffc54a11;
+  --chrome-gold-22: #ffc54a22;
+  --chrome-gold-44: #ffc54a44;
+  --chrome-gold-66: #ffc54a66;
+  --chrome-champion-glow: #2a2208;
+  --ui-on-accent: #0b1240;
+  --ui-on-accent-cc: #0b1240cc;
+  --cw-hi: #ffe28c; --cw-mid: #d6a034; --cw-lo: #966216;
+  --cw-field: url('./themes/cwc.svg');
+  --cw-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='17'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe28c'/%3E%3Cstop offset='.55' stop-color='%23d6a034'/%3E%3Cstop offset='1' stop-color='%23966216'/%3E%3C/linearGradient%3E%3Crect width='26' height='17' rx='6' fill='url(%23g)'/%3E%3C/svg%3E");
+}
+[data-theme="cws"] {
+  --chrome-font: 'AviumNumerals','Club World Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-bg: #030820;
+  --chrome-bg-08: #03082008;
+  --chrome-bg-dd: #030820dd;
+  --chrome-bg2: #020616;
+  --chrome-bg3: #050c30;
+  --chrome-panel: #0a1450;
+  --chrome-panel-08: #0a145008;
+  --chrome-panel-66: #0a145066;
+  --chrome-border: #233282;
+  --chrome-border-33: #23328233;
+  --chrome-border-66: #23328266;
+  --chrome-border-88: #23328288;
+  --chrome-muted: #a3b1dd;
+  --chrome-muted-22: #a3b1dd22;
+  --chrome-muted-33: #a3b1dd33;
+  --chrome-muted-44: #a3b1dd44;
+  --chrome-muted-66: #a3b1dd66;
+  --chrome-muted-80: #a3b1dd80;
+  --chrome-muted-88: #a3b1dd88;
+  --chrome-brand: #b8c4d8;
+  --chrome-brand-11: #b8c4d811;
+  --chrome-brand-14: #b8c4d814;
+  --chrome-brand-1a: #b8c4d81a;
+  --chrome-brand-20: #b8c4d820;
+  --chrome-brand-22: #b8c4d822;
+  --chrome-brand-33: #b8c4d833;
+  --chrome-brand-44: #b8c4d844;
+  --chrome-brand-66: #b8c4d866;
+  --chrome-brand-88: #b8c4d888;
+  --chrome-gold: #e0b54a;
+  --chrome-gold-11: #e0b54a11;
+  --chrome-gold-22: #e0b54a22;
+  --chrome-gold-44: #e0b54a44;
+  --chrome-gold-66: #e0b54a66;
+  --chrome-champion-glow: #26240c;
+  --ui-on-accent: #0b1240;
+  --ui-on-accent-cc: #0b1240cc;
+  --cw-hi: #f6f9ff; --cw-mid: #b8c4d8; --cw-lo: #707e98;
+  --cw-field: url('./themes/cws.svg');
+  --cw-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='17'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f9ff'/%3E%3Cstop offset='.55' stop-color='%23b8c4d8'/%3E%3Cstop offset='1' stop-color='%23707e98'/%3E%3C/linearGradient%3E%3Crect width='26' height='17' rx='6' fill='url(%23g)'/%3E%3C/svg%3E");
+}
+:is([data-theme="cwc"], [data-theme="cws"]) {
+  --cw-metal: linear-gradient(180deg, var(--cw-hi) 0%, var(--cw-mid) 55%, var(--cw-lo) 100%);
+  --cw-rule: linear-gradient(90deg, var(--cw-lo), var(--cw-hi), var(--cw-lo));
+}
+/* Paint only: every rule below changes colours, gradients and corners, never a size, a padding or a border's width. */
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-app { background: var(--cw-field) center bottom / cover no-repeat, var(--chrome-bg); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-topbar { background: rgba(2, 6, 22, .84); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-pagebar { background: rgba(4, 10, 40, .66); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-panel { border-radius: 16px; border-color: transparent; box-shadow: 0 18px 50px rgba(0, 0, 16, .45);
+  background: linear-gradient(165deg, rgba(12, 24, 92, .95), rgba(3, 8, 44, .97)) padding-box,
+              linear-gradient(160deg, color-mix(in srgb, var(--cw-hi) 80%, transparent), color-mix(in srgb, var(--cw-lo) 33%, transparent) 35%,
+                                      color-mix(in srgb, var(--cw-lo) 13%, transparent) 60%, color-mix(in srgb, var(--cw-mid) 67%, transparent)) border-box; }
+:is([data-theme="cwc"], [data-theme="cws"]) :is(.ux-pt, .ux-pb-title h1) { background: var(--cw-metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-pt::after { background: linear-gradient(90deg, var(--cw-hi), var(--cw-mid) 70%, transparent); }
+:is([data-theme="cwc"], [data-theme="cws"]) :is(.ux-sec.ux-on, .ux-pb-tab.ux-on)::after { background: var(--cw-rule); }
+:is([data-theme="cwc"], [data-theme="cws"]) :is(.ux-grp-h, .ux-lm-h) { color: var(--cw-hi); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-lm-h::before { background: var(--cw-metal); }
+:is([data-theme="cwc"], [data-theme="cws"]) :is(.ux-play, .ux-btn.ux-btn-pri, .ux-mini.ux-pri) { background: var(--cw-metal); border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-btn { border-color: color-mix(in srgb, var(--cw-mid) 40%, transparent); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-tie.ux-tie-f { border-color: color-mix(in srgb, var(--cw-hi) 60%, transparent); }
+/* A group's points in the metal pill, the number dark on it, centred in its own 30 px column. */
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-tgroups td.ux-strong { padding: 0; text-align: center; color: var(--ui-on-accent);
+  background-image: var(--cw-pill); background-position: center; background-repeat: no-repeat; }
+/* The match: the sidebar in the posters' navy behind a metal edge, and the art a little taller over the ground's photo,
+   where it floats and moves nothing (38 px: the two-line name reads, and it stays clear of the venue's lines under it). */
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-lm-side { background: linear-gradient(180deg, rgba(10, 20, 80, .97), rgba(3, 8, 40, .98));
+  border-left-color: color-mix(in srgb, var(--cw-mid) 45%, transparent); }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-lm-ground.ux-lm-pic .ux-lm-art { height: 38px; max-width: 90%; top: -2px; filter: none; }
+:is([data-theme="cwc"], [data-theme="cws"]) .ux-lm-art { filter: none; }

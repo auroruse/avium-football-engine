@@ -2178,10 +2178,12 @@ function buildKnockoutRandom(teams, hasTP, rng) {
 const UI_THEMES = [["default", "Standard"], null,
                    ["1936cor", "1936 World Cup"], ["1935skj", "1935 World Cup"], ["1934esu", "1934 World Cup"],
                    ["1933nch", "1933 World Cup"], ["1932ale", "1932 World Cup"], null,
-                   ["cwc", "Club World Cup"], null,
+                   ["cwc", "Club World Cup"], ["cws", "Club World Shield"], null,
                    ["nl1", "Nichirin League One"], ["nl2", "Nichirin League Two"],
                    ["stsc", "Sei'i Tai Shogun Cup"]];
 const UI_THEME_IDS = new Set(UI_THEMES.filter(Boolean).map(t => t[0]));
+// Themes whose stacked art is too tall to read in the full-time banner's 28 px strip ship a one-line copy, <id>-line.png.
+const THEME_LINE_ART = new Set(["cwc", "cws"]);
 // A var() that survives into a standalone .svg is invalid at computed-value time, and an invalid
 // fill falls back to black — which is exactly how the winner names and TBD exported black while
 // the four colours the old hand-kept substitution list happened to cover came out right. Resolving
@@ -2253,6 +2255,7 @@ function chromeExportColors(uiTheme) {
   if (uiTheme === "1934esu") return { panel: "#0f0f43", border: "#23237a", muted: "#8f95c9", brand: "#1d3fd1" };
   if (uiTheme === "1935skj") return { panel: "#04182a", border: "#003159", muted: "#8fb0cc", brand: "#ffd700" };
   if (uiTheme === "1936cor") return { panel: "#111a3f", border: "#2a3a80", muted: "#9aa7d6", brand: "#2559c0" };
+  if (uiTheme === "cwc" || uiTheme === "cws") return { panel: "#0a1450", border: "#233282", muted: "#a3b1dd", brand: uiTheme === "cwc" ? "#d6a034" : "#b8c4d8" };
   return { panel: "#141c2b", border: "#2a3a50", muted: "#7889a0", brand: "#e4002b" };
 }
 // ═══ PARSE ═══════════════════════════════════════════════════════════════════
@@ -9303,7 +9306,7 @@ export default function App() {
   // index, and the picture is its rounds alone under its name. Anything else (a click) is the whole tournament.
   const exportFixtures = async (which) => {
     const div = typeof which === "number" ? tGroups[which] : null, fxGroups = div ? [div] : tGroups, fxTitle = div ? div.name : tSlotName();
-    const fontStack = uiTheme === "1933nch" ? "Aoboshi One,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1934esu" ? "Agrandir,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1935skj" ? "FreightText Pro,Neue Montreal,Inter,Helvetica Neue,serif" : uiTheme === "1936cor" ? "Grenze,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
+    const fontStack = uiTheme === "1933nch" ? "Aoboshi One,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1934esu" ? "Agrandir,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1935skj" ? "FreightText Pro,Neue Montreal,Inter,Helvetica Neue,serif" : uiTheme === "1936cor" ? "Grenze,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
     const blocks = [], many = fxGroups.length > 1, seen = (m) => m && !m.bye && (m.home || m.away);
     const nGR = Math.max(0, ...fxGroups.map(g => g.schedule.length));
     for (let ri = 0; ri < nGR; ri++) {
@@ -9392,7 +9395,7 @@ export default function App() {
     // Drawn as a standalone .svg image and saved as a PNG (downloadSvgPng), outside the app's DOM,
     // so CSS custom properties from theme.css never resolve here — needs the literal
     // font name baked in at generation time instead of var(--chrome-font).
-    const fontStack = uiTheme === "1933nch" ? "Aoboshi One,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1934esu" ? "Agrandir,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1935skj" ? "FreightText Pro,Neue Montreal,Inter,Helvetica Neue,serif" : uiTheme === "1936cor" ? "Grenze,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
+    const fontStack = uiTheme === "1933nch" ? "Aoboshi One,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1934esu" ? "Agrandir,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1935skj" ? "FreightText Pro,Neue Montreal,Inter,Helvetica Neue,serif" : uiTheme === "1936cor" ? "Grenze,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
     const nR = ko.rounds.length;
     let firstReal = 0;
     for (let ri = 0; ri < nR - 1; ri++) { if (ko.rounds[ri].matches.some(m => !m.bye)) { firstReal = ri; break; } }
@@ -9534,7 +9537,7 @@ export default function App() {
   };
   const exportDEBracket = () => {
     const ko = tKO; if (!ko?.rounds?.length || !ko.losers) return;
-    const fontStack = uiTheme === "1933nch" ? "Aoboshi One,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1934esu" ? "Agrandir,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1935skj" ? "FreightText Pro,Neue Montreal,Inter,Helvetica Neue,serif" : uiTheme === "1936cor" ? "Grenze,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
+    const fontStack = uiTheme === "1933nch" ? "Aoboshi One,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1934esu" ? "Agrandir,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "1935skj" ? "FreightText Pro,Neue Montreal,Inter,Helvetica Neue,serif" : uiTheme === "1936cor" ? "Grenze,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
     const nR = ko.rounds.length;
     let wbFirst = 0;
     for (let ri = 0; ri < nR; ri++) { if (ko.rounds[ri].matches.some(m => !m.bye)) { wbFirst = ri; break; } }
@@ -25304,7 +25307,7 @@ export default function App() {
                     {side("home")}{side("away")}
                     <div className="ux-ft2-cmp">
                       {m.tourn && uiTheme !== "default" && (
-                        <img src={`${import.meta.env.BASE_URL}avium/banners/${uiTheme}.png`} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
+                        <img src={`${import.meta.env.BASE_URL}avium/banners/${uiTheme}${THEME_LINE_ART.has(uiTheme) ? "-line" : ""}.png`} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
                       <i /><span className="ux-ft2-t">{compLine}</span></div>
                     <div className="ux-ft2-sco ux-ft2-t" style={{ top: NT, height: CAP(SCO), fontSize: SCO }}>
                       <span>{out.goals.home}</span><i /><span>{out.goals.away}</span></div>
