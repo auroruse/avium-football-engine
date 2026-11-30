@@ -415,8 +415,8 @@
    eclipse off the top right, redrawn as a real one with its corona, diamond ring and aura (src/themes/, one per
    competition, by design/nichirin-theme.py);
    panels near-square on a hairline, so the ring shows faintly through them; titles and the lit tab in the corona (white,
-   the competition's pale, its bright, its deep); the lit section and tab marked by a short arc of the ring; the leader's
-   points in a ring.
+   the competition's pale, its bright, its deep); the leader's points in a ring. The lit
+   section, tab and panel title keep the app's own straight bar (the user: "the arcs dont work").
 
    The chrome follows the competition (the user's answer, 1 December 2026, over the Nichirin session's crimson
    throughout): data-comp, set by the app, is nl2 for NL2 (blue) and stsc for the Shogun Cup (gold); NL1, the ANCC and
@@ -424,9 +424,13 @@
 
    Display type is PP Neue Machina (panel headers and the leaders' numbers; the user kept it out of the header), a
    personal-use copy as the Nichirin session supplied it, in two weights; it runs 13 to 21% wider than Neue Montreal, so it
-   is set smaller where it stands in, and nothing else in the app changes face. */
-@font-face { font-family: 'Neue Machina'; src: url('./fonts/NeueMachina-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Neue Machina'; src: url('./fonts/NeueMachina-Ultrabold.otf') format('opentype'); font-weight: 800; font-display: swap; }
+   is set smaller where it stands in, and nothing else in the app changes face. Its own line box is tight to its capitals
+   (0.735 / 0.230), which sat them high of where Barlow Condensed and Neue Montreal put theirs; the overrides (1.04 / 0.16,
+   measured against Barlow Condensed in Chrome) put its capitals where a panel title's sit. */
+@font-face { font-family: 'Neue Machina'; src: url('./fonts/NeueMachina-Regular.otf') format('opentype'); font-weight: 400; font-display: swap;
+  ascent-override: 104%; descent-override: 16%; line-gap-override: 0%; }
+@font-face { font-family: 'Neue Machina'; src: url('./fonts/NeueMachina-Ultrabold.otf') format('opentype'); font-weight: 800; font-display: swap;
+  ascent-override: 104%; descent-override: 16%; line-gap-override: 0%; }
 [data-theme="nichirin"] {
   --chrome-bg: #07060a;
   --chrome-bg-08: #07060a08;
@@ -515,7 +519,6 @@
 [data-theme="nichirin"] {
   --nch-corona: linear-gradient(180deg, var(--nch-c0) 0%, var(--nch-c1) 30%, var(--nch-c2) 72%, var(--nch-c3) 100%);
   --nch-ember: linear-gradient(180deg, var(--nch-c2) 0%, var(--nch-c3) 100%);
-  --nch-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 7'%3E%3Cpath d='M1.5 6 Q15 -2.2 28.5 6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
   --nch-show: 'Neue Machina', 'Neue Montreal', 'Helvetica Neue', sans-serif;
 }
 /* Paint, and the display face set smaller where it stands in: no row, bar or panel changes size. */
@@ -525,11 +528,6 @@
 [data-theme="nichirin"] .ux-panel { border-radius: 3px; border-color: var(--chrome-border); background: rgba(18, 16, 22, .92); box-shadow: none; }
 [data-theme="nichirin"] :is(.ux-pt, .ux-pb-title h1) { background: var(--nch-corona); -webkit-background-clip: text; background-clip: text; color: transparent; }
 [data-theme="nichirin"] .ux-pt { font-family: var(--nch-show); font-weight: 800; font-size: 12px; letter-spacing: .06em; }
-[data-theme="nichirin"] .ux-pt::after { display: none; }
-/* the short arc under what is on, filled with the corona's light end */
-[data-theme="nichirin"] :is(.ux-sec.ux-on, .ux-pb-tab.ux-on)::after { left: 50%; right: auto; width: 30px; height: 7px; bottom: 2px; transform: translateX(-50%);
-  background: linear-gradient(90deg, var(--nch-c3), var(--nch-c2) 30%, var(--nch-c0) 50%, var(--nch-c2) 70%, var(--nch-c3));
-  -webkit-mask: var(--nch-arc) center / 100% 100% no-repeat; mask: var(--nch-arc) center / 100% 100% no-repeat; }
 [data-theme="nichirin"] :is(.ux-grp-h, .ux-lm-h) { color: var(--nch-c1); }
 [data-theme="nichirin"] .ux-lm-h::before { background: var(--nch-ember); }
 [data-theme="nichirin"] :is(.ux-play, .ux-btn.ux-btn-pri, .ux-mini.ux-pri) { background: var(--nch-ember); border-color: transparent; color: var(--ui-on-accent);
