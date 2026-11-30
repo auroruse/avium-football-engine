@@ -2180,7 +2180,7 @@ const UI_THEMES = [["default", "Standard"], null,
                    ["nichirin", "Nichirin"]];
 const UI_THEME_IDS = new Set(UI_THEMES.filter(Boolean).map(t => t[0]));
 // Themes whose stacked art is too tall to read in the full-time banner's 28 px strip ship a one-line copy, <id>-line.png.
-const THEME_LINE_ART = new Set(["cwc", "cws", "nl1", "nl2", "stsc"]);
+const THEME_LINE_ART = new Set(["cwc", "cws", "nl1", "nl2", "stsc", "ancc"]);
 // THE NICHIRIN THEME (Moukden and Kirin, 1 December 2026) replaced the NL1, NL2 and Shogun Cup themes, and draws its match art
 // by the competition being played: "The in-game league logos should only apply during Nichirin seasons (changing automatically
 // based on game; NL2 playoffs must count as NL2), and the ANCC during ANCC tournaments." Anything else has no band. Its chrome
@@ -2188,7 +2188,7 @@ const THEME_LINE_ART = new Set(["cwc", "cws", "nl1", "nl2", "stsc"]);
 const NCH_ART = { "Nichirin League One": "nl1", "Nichirin League Two": "nl2", "Sei'i Tai Shogun Cup": "stsc", "All-Nichirin Collegiate Championship": "ancc" };
 const nchArt = (name) => (name ? NCH_ART[LG.now.get(name) || name] || null : null);
 const OLD_THEMES = { nl1: "nichirin", nl2: "nichirin", stsc: "nichirin" };
-// A theme's match art: <id>.png stacked, <id>-line.png where it ships one; the ANCC's wordmark is one line already.
+// A theme's match art: <id>.png stacked, <id>-line.png where it ships one.
 const themeArtSrc = (id, line) => `${import.meta.env.BASE_URL}avium/banners/${id}${line && THEME_LINE_ART.has(id) ? "-line" : ""}.png`;
 // A var() that survives into a standalone .svg is invalid at computed-value time, and an invalid
 // fill falls back to black — which is exactly how the winner names and TBD exported black while
