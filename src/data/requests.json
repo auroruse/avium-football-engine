@@ -32,5 +32,39 @@
   "locks": [
    "p:p0771"
   ]
+ },
+ {
+  "by": "auroruse",
+  "at": "2026-11-29T15:10:46.333Z",
+  "approved": [],
+  "id": "e8447d62",
+  "kind": "deal",
+  "team": "t0124",
+  "teamName": "Winscor FC",
+  "sides": [
+   "t0124",
+   "t0002"
+  ],
+  "names": {
+   "t0124": "Winscor FC",
+   "t0002": "Alemannia Haneburg 1900"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p5542",
+    "to": "t0002",
+    "fee": 40000000
+   }
+  ],
+  "rounds": 2,
+  "needs": {
+   "t0002": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p5542"
+  ]
  }
 ]
