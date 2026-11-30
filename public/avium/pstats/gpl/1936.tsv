@@ -1,0 +1,298 @@
+#	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S		#	INJURED	POS	TEAM	INJURY	AT	ID
+1	Jari Tähtinen	FWD	KVC	25	25	2088	20		1	Soini Kroon	MID	KVC	27	26	2193	13		1	Beonetun Hocere	MID	SVP	28	27	2161	7.7		1	Soini Kroon	MID	KVC	27	26	2193	121		1	Viktor Zhdanovich	DEF	KNA	27	26	2066	123		1	Panoub Sobekhotep	GK	LGU	28	28	2520	162		1	Igor Zhukov	DEF	SVP	knee-acl	0.57	p5031
+2	Nilambar Senapati	FWD	BRT	28	23	1481	20		2	Beonetun Hocere	MID	SVP	28	27	2161	12		2	Dmitri Veselov	FWD	FSD	21	9	825	7.6		2	Beonetun Hocere	MID	SVP	28	27	2161	111		2	Xiang Qian	DEF	SVP	28	26	2247	103		2	Yuri Mikhailov	GK	VKR	28	28	2520	145		2	Danil Shostak	DEF	LGU	ank-lig	0.29	p4955
+3	Beonetleah Heordewic	FWD	SVP	28	26	2061	16		3	Yegor Kirsanov	FWD	FSD	26	17	1305	9		3	Stanoslav Sokoloff	FWD	ATW	27	26	2158	7.6		3	Viktor Kudinov	FWD	FKS	27	25	2325	85		3	Hải Dương Vũ	MID	KVC	26	26	2214	95		3	Alexander Cetkov	GK	VGW	28	28	2520	143		3	Desmond Dorofeev	DEF	SKM	knee-cart	0.07	p5061
+4	Dmitri Veselov	FWD	FSD	21	9	825	14		4	Sevastyan Roshchin	FWD	BRT	28	24	1950	9		4	Soini Kroon	MID	KVC	27	26	2193	7.6		4	Beonetleah Heordewic	FWD	SVP	28	26	2061	77		4	Lev Gusev	DEF	KVU	27	26	2239	91		4	Vladislav Trofimov	GK	ZYR	28	28	2520	136
+5	Stanoslav Sokoloff	FWD	ATW	27	26	2158	14		5	Steven Ilianov	MID	ATW	28	26	2329	9		5	Alilang Calamba	DEF	BRT	28	26	2062	7.6		5	Jari Tähtinen	FWD	KVC	25	25	2088	75		5	Vitaly Zhuravlev	DEF	VKR	27	26	2296	91		5	Jabulani Dlamini	GK	FSD	28	28	2520	117
+6	Viktor Kudinov	FWD	FKS	27	25	2325	14		6	Maxim Kozlov	MID	KTG	28	24	2073	9		6	Jari Tähtinen	FWD	KVC	25	25	2088	7.5		6	Yaroslav Larvov	MID	VGW	28	27	2342	73		6	Alilang Calamba	DEF	BRT	28	26	2062	91		6	Aleksandr Volkov	GK	KTG	28	28	2520	116
+7	Lev Grishin	FWD	VKR	25	22	1624	12		7	Daniil Yakovlev	MID	FSD	27	25	1832	8		7	Nilambar Senapati	FWD	BRT	28	23	1481	7.5		7	Sevastyan Roshchin	FWD	BRT	28	24	1950	67		7	Maksim Zubkov	DEF	LGU	26	23	2019	85		7	Alexis Karov	GK	MVC	28	28	2520	115
+8	Yuxuan Cui	FWD	SVP	28	15	1722	12		8	Leonid Drozdov	FWD	BRT	28	7	1142	8		8	Xiang Qian	DEF	SVP	28	26	2247	7.5		8	Eruera Waititi	FWD	FSD	27	25	1897	63		8	Araw Tapang	MID	KVC	27	27	2320	83		8	Rui Deng	GK	KVU	28	28	2520	114
+9	Stanislav Vetrovski	FWD	KNA	25	21	1415	11		9	Nuno Kharitonov	FWD	KNA	28	25	1877	8		9	Beonetleah Heordewic	FWD	SVP	28	26	2061	7.5		9	Andrei Borkov	MID	KNA	28	25	2247	58		9	Konstantin Shubin	DEF	KVU	25	23	1873	78		9	Artem Kovalchuk	GK	FKS	28	28	2520	113
+10	Fyodor Tarasov	FWD	SKM	28	26	1857	11		10	Semyon Lavrov	MID	LGU	24	21	1960	7		10	Stanleah Coc	DEF	SVP	25	24	1831	7.4		10	Alexandr Matveyev	MID	BRT	25	23	1851	57		10	Pyotr Savchenko	DEF	VKR	28	24	2035	77		10	Kliment Tchaikovsky	GK	BRT	28	28	2520	112
+11	Zakhar Yashin	FWD	LGU	25	21	1556	10		11	Tadros Amenemhat	MID	BRT	26	24	1973	7		11	Lev Grishin	FWD	VKR	25	22	1624	7.4		11	Peshraw Rekabi	FWD	VGW	25	25	2192	56		11	Konstantin Dronov	DEF	FSD	27	24	2182	76		11	Vieno Karjalainen	GK	ATW	28	28	2520	111
+12	Alexis Korokevsky	MID	VGW	26	25	2213	10		12	Timofey Nikitin	MID	VKR	27	26	2175	7		12	Viktor Kudinov	FWD	FKS	27	25	2325	7.4		12	Nikolai Lebedev	FWD	SVP	28	27	2055	56		12	Sulá Bikakö	DEF	BRT	26	24	2088	73		12	Oleg Belinsky	GK	KNA	28	28	2520	109
+13	Yegor Kirsanov	FWD	FSD	26	17	1305	10		13	Beonetleah Heordewic	FWD	SVP	28	26	2061	7		13	Timofey Nikitin	MID	VKR	27	26	2175	7.4		13	Sabit Nurgaliev	MID	KVU	25	24	2080	53		13	Tigluk Bereskin	DEF	VGW	28	26	2392	72		13	Farid Panganiban	GK	KVC	28	28	2520	101
+14	Timofey Nikitin	MID	VKR	27	26	2175	10		14	Yuxuan Cui	FWD	SVP	28	15	1722	7		14	Kirill Fedorov	FWD	MVC	10	10	618	7.3		14	Tadros Amenemhat	MID	BRT	26	24	1973	53		14	Lyosha Karamazov	DEF	KVC	28	25	2145	72		14	Igor Medvedev	GK	SKM	28	28	2520	97
+15	Eruera Waititi	FWD	FSD	27	25	1897	10		15	Odissey Lazarev	FWD	KVU	23	21	1824	6		15	Alexandr Matveyev	MID	BRT	25	23	1851	7.3		15	Timofey Nikitin	MID	VKR	27	26	2175	53		15	Matvei Zubkov	DEF	SKM	28	23	1674	72		15	Pyotor Kirilov	GK	SVP	28	28	2520	77
+16	Sevastyan Roshchin	FWD	BRT	28	24	1950	10		16	Alexandr Matveyev	MID	BRT	25	23	1851	6		16	Daniil Yakovlev	MID	FSD	27	25	1832	7.3		16	Sergei Brokovsky	MID	ATW	28	27	2257	51		16	Mikhail Zaytsev	DEF	KTG	26	22	1879	68
+17	Beonetun Hocere	MID	SVP	28	27	2161	10		17	Peshraw Rekabi	FWD	VGW	25	25	2192	6		17	Eruera Waititi	FWD	FSD	27	25	1897	7.3		17	Yuxuan Cui	FWD	SVP	28	15	1722	50		17	Maksim Viktorov	DEF	BRT	26	24	2104	66
+18	Sergei Titov	FWD	KNA	28	24	1544	10		18	Zakhar Yashin	FWD	LGU	25	21	1556	6		18	Semyon Lavrov	MID	LGU	24	21	1960	7.2		18	Stanoslav Sokoloff	FWD	ATW	27	26	2158	49		18	Jani Lehtonen	DEF	KVU	26	23	2108	64
+19	Darko Sukhanov	FWD	KNA	24	6	1008	9		19	Jari Tähtinen	FWD	KVC	25	25	2088	6		19	Denis Karpov	MID	SKM	25	21	1980	7.2		19	Odissey Lazarev	FWD	KVU	23	21	1824	48		19	Mikhail Drozdov	DEF	FSD	26	22	1825	64
+20	Peshraw Rekabi	FWD	VGW	25	25	2192	9		20	Lev Grishin	FWD	VKR	25	22	1624	6		20	Stanislav Vetrovski	FWD	KNA	25	21	1415	7.2		20	Archibald Bamford	MID	KVU	26	23	1946	48		20	Matvei Zhdanov	DEF	ZYR	27	24	2202	64
+21	Gennady Vasiliev	FWD	FSD	23	5	889	8		21	Nikita Vasilenko	FWD	ZYR	26	23	1609	6		21	Tadros Amenemhat	MID	BRT	26	24	1973	7.2		21	Konstantin Yashin	MID	SKM	28	24	2227	48		21	Archibald Bamford	MID	KVU	26	23	1946	63
+22	Sabit Nurgaliev	MID	KVU	25	24	2080	8		22	Girgis Ipuwer	FWD	SVP	27	27	2340	6		22	Nikolai Lebedev	FWD	SVP	28	27	2055	7.2		22	Nuno Kharitonov	FWD	KNA	28	25	1877	48		22	Yegor Zaitsev	DEF	SKM	28	24	2086	63
+23	Nikita Vasilenko	FWD	ZYR	26	23	1609	8		23	Viktor Kudinov	FWD	FKS	27	25	2325	6		23	Konstantin Kozlov	DEF	KVC	28	21	1708	7.2		23	Fyodor Tarasov	FWD	SKM	28	26	1857	46		23	Dmitri Gorbachov	DEF	KNA	27	22	1793	60
+24	Denis Poltavsky	FWD	LGU	26	7	1148	8		24	Eruera Waititi	FWD	FSD	27	25	1897	6		24	Vladislav Fomin	DEF	SKM	28	26	2256	7.2		24	Roman Belyaev	FWD	KTG	28	23	2057	44		24	Andrei Borkov	MID	KNA	28	25	2247	60
+25	Soini Kroon	MID	KVC	27	26	2193	8		25	Ilianov Dimitriev	FWD	SKM	27	6	996	6		25	Arseniy Nikolayev	FWD	KVC	13	2	460	7.1		25	Zakhar Yashin	FWD	LGU	25	21	1556	43		25	Danil Shostak	DEF	LGU	20	17	1592	59
+26	Leonid Drozdov	FWD	BRT	28	7	1142	8		26	Aleksei Ilyin	MID	BRT	28	24	2207	6		26	Igor Zhukov	DEF	SVP	16	15	1359	7.1		26	Denis Karpov	MID	SKM	25	21	1980	43		26	Alexandr Matveyev	MID	BRT	25	23	1851	59
+27	Denis Karpov	MID	SKM	25	21	1980	7		27	Nikolai Lebedev	FWD	SVP	28	27	2055	6		27	Anton Kravtsov	DEF	SKM	24	15	1316	7.1		27	Ilya Kravtsov	FWD	KTG	25	18	1616	43		27	Stanleah Coc	DEF	SVP	25	24	1831	59
+28	Dobrynya Afanasiev	FWD	KTG	26	14	1253	7		28	Sergei Krupsky	MID	KNA	28	24	2243	6		28	Alexis Korokevsky	MID	VGW	26	25	2213	7.1		28	Semyon Lavrov	MID	LGU	24	21	1960	42		28	Sabit Nurgaliev	MID	KVU	25	24	2080	58
+29	Arkady Osipov	MID	BRT	27	23	2014	7		29	Andrei Borkov	MID	KNA	28	25	2247	6		29	Nikita Vasilenko	FWD	ZYR	26	23	1609	7.1		29	Daniil Yakovlev	MID	FSD	27	25	1832	41		29	Yuri Bogdanov	DEF	KVU	27	26	2280	58
+30	Daniil Yakovlev	MID	FSD	27	25	1832	7		30	Kwame Rybnikov	MID	VGW	27	26	2303	5		30	Yegor Kirsanov	FWD	FSD	26	17	1305	7.1		30	Niibin Nadjiwon	FWD	VGW	28	27	2435	41		30	Luka Kalinin	DEF	FSD	28	25	2254	58
+31	Evgeny Sorokin	FWD	ZYR	28	21	1530	7		31	Yaroslav Larvov	MID	VGW	28	27	2342	5		31	Dobrynya Afanasiev	FWD	KTG	26	14	1253	7.1		31	Vidi Sastrowardoyo	MID	KVU	28	26	2016	41		31	Vladislav Fomin	DEF	SKM	28	26	2256	58
+32	Andrei Borkov	MID	KNA	28	25	2247	7		32	Konstantin Kozlov	DEF	KVC	28	21	1708	5		32	Arkady Osipov	MID	BRT	27	23	2014	7.1		32	Boris Galkin	MID	FSD	28	25	1979	40		32	Anton Bessmertny	DEF	KTG	27	23	1990	56
+33	Fyodor Valentinov	FWD	ATW	28	24	1532	6		33	Gleb Barinov	MID	VKR	28	27	2249	5		33	Yuri Bogdanov	DEF	KVU	27	26	2280	7.1		33	Mikhail Kazakov	FWD	MVC	26	25	2134	39		33	Oleg Andreev	DEF	FKS	28	23	2078	56
+34	Roman Belyaev	FWD	KTG	28	23	2057	6		34	Semyon Golubev	MID	VKR	28	24	1588	5		34	Lev Gusev	DEF	KVU	27	26	2239	7.1		34	Arkady Osipov	MID	BRT	27	23	2014	39		34	Georgi Petrov	DEF	ATW	27	25	2276	55
+35	Nuno Kharitonov	FWD	KNA	28	25	1877	6		35	Makar Kulikov	MID	FSD	28	24	2137	5		35	Sergei Yakovlev	MID	VKR	27	23	2090	7.1		35	Maxim Kozlov	MID	KTG	28	24	2073	39		35	Igor Zhukov	DEF	SVP	16	15	1359	54
+36	Amos Donnelly	FWD	SVP	21	20	1679	5		36	Konstantin Yashin	MID	SKM	28	24	2227	5		36	Anton Bessmertny	DEF	KTG	27	23	1990	7.1		36	Sergei Krupsky	MID	KNA	28	24	2243	39		36	Senya Kiselyov	MID	ATW	26	24	2009	53
+37	Odissey Lazarev	FWD	KVU	23	21	1824	5		37	Kordian Wróblewski	MID	SVP	22	22	1885	4		37	Viktor Zhdanovich	DEF	KNA	27	26	2066	7.1		37	Lev Grishin	FWD	VKR	25	22	1624	38		37	Sergei Antonov	DEF	MVC	28	25	2304	53
+38	Semyon Lavrov	MID	LGU	24	21	1960	5		38	Ruslan Ostapenko	FWD	KNA	22	0	656	4		38	Sevastyan Roshchin	FWD	BRT	28	24	1950	7.1		38	Fyodor Klyuev	MID	ZYR	28	25	2166	38		38	Mikhail Koval	DEF	KNA	28	24	2253	53
+39	Alexandr Matveyev	MID	BRT	25	23	1851	5		39	Odysseas Katsaros	MID	KVC	24	23	1373	4		39	Sergei Brokovsky	MID	ATW	28	27	2257	7.1		39	Ruslan Makarov	MID	SKM	28	24	2122	38		39	Alexis Korokevsky	MID	VGW	26	25	2213	52
+40	Archibald Bamford	MID	KVU	26	23	1946	5		40	Stanislav Vetrovski	FWD	KNA	25	21	1415	4		40	Yaroslav Larvov	MID	VGW	28	27	2342	7.1		40	Yegor Kirsanov	FWD	FSD	26	17	1305	37		40	Arkady Shuisky	DEF	VGW	28	26	2282	52
+41	Andrei Filippov	MID	VKR	26	23	1714	5		41	Andrei Filippov	MID	VKR	26	23	1714	4		41	Darko Kharitonov	DEF	SVP	28	20	1480	7.1		41	Andrei Kuznetsov	MID	KTG	27	23	2114	36		41	Mikhail Shcherbakov	DEF	FKS	28	23	2037	52
+42	Grigori Ignatiev	MID	KTG	26	23	1823	5		42	Grigori Ignatiev	MID	KTG	26	23	1823	4		42	Yuxuan Cui	FWD	SVP	28	15	1722	7.1		42	Boris Yushkov	MID	VKR	27	12	1308	35		42	Konstantin Kozlov	DEF	KVC	28	21	1708	52
+43	Sergei Yakovlev	MID	VKR	27	23	2090	5		43	Boris Yushkov	MID	VKR	27	12	1308	4		43	Ruslan Makarov	MID	SKM	28	24	2122	7.1		43	Nikita Vasilenko	FWD	ZYR	26	23	1609	34		43	Dmitri Lukyanov	DEF	FKS	28	23	1999	50
+44	Nikolai Lebedev	FWD	SVP	28	27	2055	5		44	Yegor Andreev	MID	FSD	27	25	2167	4		44	Konstantin Yashin	MID	SKM	28	24	2227	7.1		44	Vladimir Kozlov	MID	MVC	27	25	2270	34		44	Maxim Fedorov	DEF	KVC	28	25	1865	50
+45	Yegor Danilov	FWD	FKS	28	24	1602	5		45	Andrei Kuznetsov	MID	KTG	27	23	2114	4		45	Fyodor Tarasov	FWD	SKM	28	26	1857	7.1		45	Steven Ilianov	MID	ATW	28	26	2329	34		45	Kordian Wróblewski	MID	SVP	22	22	1885	49
+46	Arseniy Nikolayev	FWD	KVC	13	2	460	4		46	Nikolai Sviridov	MID	KNA	27	24	1986	4		46	Maxim Kozlov	MID	KTG	28	24	2073	7.1		46	Aleksandr Belyakov	DEF	KVC	28	24	2140	34		46	Konstantin Kharitonov	DEF	ATW	24	23	2050	49
+47	Ruslan Ostapenko	FWD	KNA	22	0	656	4		47	Nilambar Senapati	FWD	BRT	28	23	1481	4		47	Andrei Borkov	MID	KNA	28	25	2247	7.1		47	Alexis Korokevsky	MID	VGW	26	25	2213	33		47	Artem Lobanov	MID	LGU	28	25	2296	49
+48	Girgis Ipuwer	FWD	SVP	27	27	2340	4		48	Evgeny Sorokin	FWD	ZYR	28	21	1530	4		48	Sergei Titov	FWD	KNA	28	24	1544	7.1		48	Nikita Shirokov	MID	KVU	27	24	2049	33		48	Nikolai Baranov	DEF	MVC	28	23	2186	49
+49	Boris Yushkov	MID	VKR	27	12	1308	4		49	Gleb Kostiuk	MID	ZYR	28	24	1704	4		49	Desmond Dorofeev	DEF	SKM	16	14	1180	7.0		49	Nilambar Senapati	FWD	BRT	28	23	1481	33		49	Ruslan Makarov	MID	SKM	28	24	2122	49
+50	Yaroslav Larvov	MID	VGW	28	27	2342	4		50	Roman Belyaev	FWD	KTG	28	23	2057	4		50	Kordian Wróblewski	MID	SVP	22	22	1885	7.0		50	Evgeny Sorokin	FWD	ZYR	28	21	1530	33		50	Ivan Chernov	DEF	KTG	20	18	1519	48
+51	Niibin Nadjiwon	FWD	VGW	28	27	2435	4		51	Pyotr Malinovsky	MID	LGU	20	8	894	3		51	Gennady Vasiliev	FWD	FSD	23	5	889	7.0		51	Gleb Barinov	MID	VKR	28	27	2249	33		51	Denis Karpov	MID	SKM	25	21	1980	48
+52	Konstantin Kozlov	DEF	KVC	28	21	1708	4		52	Anatoly Vukašin	MID	ATW	23	22	1868	3		52	Darko Sukhanov	FWD	KNA	24	6	1008	7.0		52	Vitaly Zhukov	MID	SKM	23	23	1318	32		52	Soini Kroon	MID	KVC	27	26	2193	48
+53	Konstantin Yashin	MID	SKM	28	24	2227	4		53	Vitaly Zhukov	MID	SKM	23	23	1318	3		53	Peshraw Rekabi	FWD	VGW	25	25	2192	7.0		53	Stanislav Vetrovski	FWD	KNA	25	21	1415	32		53	Arkady Osipov	MID	BRT	27	23	2014	47
+54	Hloni Bhéngu	MID	BRT	16	3	586	3		54	Senya Kiselyov	MID	ATW	26	24	2009	3		54	Sabit Nurgaliev	MID	KVU	25	24	2080	7.0		54	Mikhail Moiseev	MID	SKM	26	18	1626	31		54	Pavel Bessonov	MID	FKS	27	25	2189	46
+55	Tenzin Tursunov	MID	KTG	20	6	772	3		55	Mikhail Moiseev	MID	SKM	26	18	1626	3		55	Sulá Bikakö	DEF	BRT	26	24	2088	7.0		55	Grigori Ignatiev	MID	KTG	26	23	1823	31		55	Bairam Kirillov	DEF	KVU	27	22	1839	46
+56	Pyotr Egorov	MID	BRT	23	16	1277	3		56	Stanoslav Sokoloff	FWD	ATW	27	26	2158	3		56	Maksim Viktorov	DEF	BRT	26	24	2104	7.0		56	Andrei Yudin	MID	FKS	28	25	2340	31		56	Beonetun Hocere	MID	SVP	28	27	2161	46
+57	Vadim Kolesnik	FWD	VKR	23	3	773	3		57	Ilya Kruglov	MID	FKS	27	22	1615	3		57	Jani Lehtonen	DEF	KVU	26	23	2108	7.0		57	Aleksei Ilyin	MID	BRT	28	24	2207	30		57	Anatoly Vukašin	MID	ATW	23	22	1868	45
+58	Nikita Krylov	MID	SKM	25	9	1115	3		58	Anton Biryukov	MID	LGU	27	23	2053	3		58	Denis Poltavsky	FWD	LGU	26	7	1148	7.0		58	Makar Kulikov	MID	FSD	28	24	2137	30		58	Ilya Chernenko	MID	KNA	27	24	1816	45
+59	Timur Gusev	MID	SKM	25	16	1329	3		59	Sergei Yakovlev	MID	VKR	27	23	2090	3		59	Andrei Filippov	MID	VKR	26	23	1714	7.0		59	Sergei Titov	FWD	KNA	28	24	1544	30		59	Steven Ilianov	MID	ATW	28	26	2329	45
+60	Tadros Amenemhat	MID	BRT	26	24	1973	3		60	Ilya Chernenko	MID	KNA	27	24	1816	3		60	Mikhail Moiseev	MID	SKM	26	18	1626	7.0		60	Amos Donnelly	FWD	SVP	21	20	1679	29		60	Tadros Amenemhat	MID	BRT	26	24	1973	44
+61	Ruslan Buryak	FWD	FKS	26	7	1114	3		61	Roman Stepanov	MID	BRT	28	23	2068	3		61	Vladimir Karovich	DEF	MVC	27	25	2259	7.0		61	Gennady Vasiliev	FWD	FSD	23	5	889	29		61	Rolan Vinogradov	DEF	KVU	27	15	1484	44
+62	Mikhail Moiseev	MID	SKM	26	18	1626	3		62	Alilang Calamba	DEF	BRT	28	26	2062	3		62	Boris Yushkov	MID	VKR	27	12	1308	7.0		62	Girgis Ipuwer	FWD	SVP	27	27	2340	29		62	Vitaly Kravchenko	DEF	LGU	27	16	1293	43
+63	Diethelm Geiger	MID	VGW	27	26	2372	3		63	Konstantin Bessmertny	FWD	ATW	28	5	1112	3		63	Konstantin Dronov	DEF	FSD	27	24	2182	7.0		63	Yuri Bogdanov	DEF	KVU	27	26	2280	29		63	Andrei Arkhipov	DEF	KVC	28	26	1933	43
+64	Ilianov Dimitriev	FWD	SKM	27	6	996	3		64	Sergei Brokovsky	MID	ATW	28	27	2257	3		64	Yegor Andreev	MID	FSD	27	25	2167	7.0		64	Ilianov Dimitriev	FWD	SKM	27	6	996	29		64	Taras Shilov	DEF	MVC	28	23	1647	43
+65	Andrei Kuznetsov	MID	KTG	27	23	2114	3		65	Arkady Shuisky	DEF	VGW	28	26	2282	3		65	Steven Ilianov	MID	ATW	28	26	2329	7.0		65	Leonid Drozdov	FWD	BRT	28	7	1142	29		65	Yaroslav Bondar	DEF	ZYR	25	23	1909	41
+66	Konstantin Bessmertny	FWD	ATW	28	5	1112	3		66	Niibin Nadjiwon	FWD	VGW	28	27	2435	3		66	Arkady Shuisky	DEF	VGW	28	26	2282	7.0		66	Konstantin Bessmertny	FWD	ATW	28	5	1112	29		66	Yegor Andreev	MID	FSD	27	25	2167	41
+67	Xiang Qian	DEF	SVP	28	26	2247	3		67	Yegor Danilov	FWD	FKS	28	24	1602	3		67	Sergei Tikhonov	MID	FKS	28	25	2260	7.0		67	Dmitri Veselov	FWD	FSD	21	9	825	28		67	Yaroslav Larvov	MID	VGW	28	27	2342	41
+68	Kwame Maslov	FWD	ZYR	28	9	1188	3		68	Fyodor Klyuev	MID	ZYR	28	25	2166	3		68	Grigori Yefimov	DEF	ZYR	28	23	2256	7.0		68	Dobrynya Afanasiev	FWD	KTG	26	14	1253	28		68	Makar Kulikov	MID	FSD	28	24	2137	41
+69	Gleb Kostiuk	MID	ZYR	28	24	1704	3		69	Igor Ponomarev	MID	FSD	28	23	1541	3		69	Fyodor Klyuev	MID	ZYR	28	25	2166	7.0		69	Jani Lehtonen	DEF	KVU	26	23	2108	27		69	Nikita Shirokov	MID	KVU	27	24	2049	40
+70	Ruslan Makarov	MID	SKM	28	24	2122	3		70	Ruslan Makarov	MID	SKM	28	24	2122	3		70	Farid Panganiban	GK	KVC	28	28	2520	7.0		70	Pavel Bessonov	MID	FKS	27	25	2189	27		70	Sergei Brokovsky	MID	ATW	28	27	2257	40
+71	Pavel Gromov	MID	KTG	4	0	106	2		71	Vladislav Mirov	FWD	KNA	28	5	1096	3		71	Aleksandr Belyakov	DEF	KVC	28	24	2140	7.0		71	Araw Tapang	MID	KVC	27	27	2320	27		71	Vladislav Bolshakov	DEF	FSD	25	10	1235	39
+72	Kirill Fedorov	FWD	MVC	10	10	618	2		72	Roman Terekhov	MID	LGU	5	2	225	2		72	Gleb Barinov	MID	VKR	28	27	2249	7.0		72	Anton Suvorov	MID	FSD	24	11	1011	26		72	Vladimir Kozlov	MID	MVC	27	25	2270	39
+73	Ilya Belyaev	FWD	SKM	13	1	411	2		73	Igor Voronov	FWD	KVU	9	8	681	2		73	Pyotr Savchenko	DEF	VKR	28	24	2035	7.0		73	Fyodor Valentinov	FWD	ATW	28	24	1532	26		73	Vladimir Karovich	DEF	MVC	27	25	2259	39
+74	Pyotr Malinovsky	MID	LGU	20	8	894	2		74	Kasimir Kuzmin	MID	FSD	9	2	289	2		74	Makar Kulikov	MID	FSD	28	24	2137	7.0		74	Vadim Kolesnik	FWD	VKR	23	3	773	25		74	Roman Stepanov	MID	BRT	28	23	2068	39
+75	Kordian Wróblewski	MID	SVP	22	22	1885	2		75	Igor Rozhkov	DEF	SKM	16	4	537	2		75	Yegor Zaitsev	DEF	SKM	28	24	2086	7.0		75	Hải Dương Vũ	MID	KVC	26	26	2214	25		75	Leonid Knyazev	MID	ZYR	26	22	1902	37
+76	Vitaly Zhukov	MID	SKM	23	23	1318	2		76	Dmitri Veselov	FWD	FSD	21	9	825	2		76	Ivan Pankratov	DEF	FKS	12	9	560	6.9		76	Nikolai Sviridov	MID	KNA	27	24	1986	25		76	Sergei Tikhonov	MID	FKS	28	25	2260	37
+77	Odysseas Katsaros	MID	KVC	24	23	1373	2		77	Gennady Vasiliev	FWD	FSD	23	5	889	2		77	Hloni Bhéngu	MID	BRT	16	3	586	6.9		77	Ilya Chernenko	MID	KNA	27	24	1816	25		77	Kirill Chumak	DEF	LGU	28	22	1635	37
+78	Viktor Orlov	MID	KTG	24	10	1076	2		78	Anton Suvorov	MID	FSD	24	11	1011	2		78	Oleg Malakhov	DEF	ZYR	16	6	577	6.9		78	Gleb Kostiuk	MID	ZYR	28	24	1704	25		78	Aleksandr Belyakov	DEF	KVC	28	24	2140	37
+79	Ilya Kravtsov	FWD	KTG	25	18	1616	2		79	Viktor Orlov	MID	KTG	24	10	1076	2		79	Tenzin Tursunov	MID	KTG	20	6	772	6.9		79	Boris Korneev	MID	LGU	27	23	1752	24		79	Daniil Yakovlev	MID	FSD	27	25	1832	36
+80	Mikhail Zaytsev	DEF	KTG	26	22	1879	2		80	Stanleah Coc	DEF	SVP	25	24	1831	2		80	Pyotr Egorov	MID	BRT	23	16	1277	6.9		80	Anton Biryukov	MID	LGU	27	23	2053	23		80	Aleksei Ilyin	MID	BRT	28	24	2207	35
+81	Yuri Bogdanov	DEF	KVU	27	26	2280	2		81	Semyon Mkrtchyan	MID	KVU	25	14	1500	2		81	Matvei Afanasiev	MID	LGU	23	19	1343	6.9		81	Sergei Yakovlev	MID	VKR	27	23	2090	23		81	Grigori Yefimov	DEF	ZYR	28	23	2256	35
+82	Anatoly Shubin	MID	ZYR	27	14	1259	2		82	Sabit Nurgaliev	MID	KVU	25	24	2080	2		82	Anton Suvorov	MID	FSD	24	11	1011	6.9		82	Yegor Danilov	FWD	FKS	28	24	1602	23		82	Konstantin Yashin	MID	SKM	28	24	2227	35
+83	Vitaly Kravchenko	DEF	LGU	27	16	1293	2		83	Nikita Krylov	MID	SKM	25	9	1115	2		83	Zakhar Yashin	FWD	LGU	25	21	1556	6.9		83	Kordian Wróblewski	MID	SVP	22	22	1885	22		83	Andrei Yudin	MID	FKS	28	25	2340	34
+84	Vladimir Kozlov	MID	MVC	27	25	2270	2		84	Timur Gusev	MID	SKM	25	16	1329	2		84	Denis Polunin	DEF	FKS	26	9	964	6.9		84	Anatoly Vukašin	MID	ATW	23	22	1868	22		84	Anatoly Korolev	DEF	KVC	28	10	1364	34
+85	Konstantin Dronov	DEF	FSD	27	24	2182	2		85	Denis Karpov	MID	SKM	25	21	1980	2		85	Hải Dương Vũ	MID	KVC	26	26	2214	6.9		85	Semyon Mkrtchyan	MID	KVU	25	14	1500	22		85	Anton Kravtsov	DEF	SKM	24	15	1316	33
+86	Yegor Andreev	MID	FSD	27	25	2167	2		86	Ilya Kravtsov	FWD	KTG	25	18	1616	2		86	Nikolai Belov	DEF	KTG	26	8	1160	6.9		86	Ruslan Buryak	FWD	FKS	26	7	1114	22		86	Konstantin Rybakov	DEF	ZYR	28	23	1919	33
+87	Alilang Calamba	DEF	BRT	28	26	2062	2		87	Sulá Bikakö	DEF	BRT	26	24	2088	2		87	Grigori Ignatiev	MID	KTG	26	23	1823	6.9		87	Diethelm Geiger	MID	VGW	27	26	2372	22		87	Gleb Barinov	MID	VKR	28	27	2249	33
+88	Steven Ilianov	MID	ATW	28	26	2329	2		88	Ruslan Buryak	FWD	FKS	26	7	1114	2		88	Akira Ikeda	DEF	VGW	27	22	1374	6.9		88	Vladimir Karovich	DEF	MVC	27	25	2259	22		88	Sergei Krupsky	MID	KNA	28	24	2243	33
+89	Andrei Yudin	MID	FKS	28	25	2340	2		89	Denis Poltavsky	FWD	LGU	26	7	1148	2		89	Nikolai Zorin	MID	FKS	27	23	1435	6.9		89	Odysseas Katsaros	MID	KVC	24	23	1373	21		89	Matteo Lindqvist	DEF	VKR	26	3	973	32
+90	Vidi Sastrowardoyo	MID	KVU	28	26	2016	2		90	Hải Dương Vũ	MID	KVC	26	26	2214	2		90	Andrei Kuznetsov	MID	KTG	27	23	2114	6.9		90	Darko Sukhanov	FWD	KNA	24	6	1008	21		90	Sergei Morozov	MID	KTG	26	23	1775	32
+91	Fyodor Klyuev	MID	ZYR	28	25	2166	2		91	Arkady Osipov	MID	BRT	27	23	2014	2		91	Bikëí Yëköl	DEF	KVC	27	13	1271	6.9		91	Anton Rudnev	MID	VKR	25	22	2029	21		91	Girgis Ipuwer	FWD	SVP	27	27	2340	32
+92	Aleksandr Belyakov	DEF	KVC	28	24	2140	2		92	Diethelm Geiger	MID	VGW	27	26	2372	2		92	Kliment Tchaikovsky	GK	BRT	28	28	2520	6.9		92	Timur Gusev	MID	SKM	25	16	1329	20		92	Denis Polunin	DEF	FKS	26	9	964	30
+93	Maxim Kozlov	MID	KTG	28	24	2073	2		93	Anatoly Shubin	MID	ZYR	27	14	1259	2		93	Leonid Drozdov	FWD	BRT	28	7	1142	6.9		93	Andrei Filippov	MID	VKR	26	23	1714	20		93	Timofey Nikitin	MID	VKR	27	26	2175	30
+94	Mikhail Koval	DEF	KNA	28	24	2253	2		94	Sergei Tikhonov	MID	FKS	28	25	2260	2		94	Andrei Yudin	MID	FKS	28	25	2340	6.9		94	Yegor Andreev	MID	FSD	27	25	2167	20		94	Florin Lapin	DEF	KNA	27	9	1027	30
+95	Valery Kulagin	MID	SVP	3	1	119	1		95	Grigori Yefimov	DEF	ZYR	28	23	2256	2		95	Evgeny Sorokin	FWD	ZYR	28	21	1530	6.9		95	Senya Kiselyov	MID	ATW	26	24	2009	19		95	Darko Kharitonov	DEF	SVP	28	20	1480	30
+96	Roman Terekhov	MID	LGU	5	2	225	1		96	Kwame Maslov	FWD	ZYR	28	9	1188	2		96	Panoub Sobekhotep	GK	LGU	28	28	2520	6.9		96	Roman Stepanov	MID	BRT	28	23	2068	19		96	Fyodor Klyuev	MID	ZYR	28	25	2166	30
+97	Arkady Maslov	FWD	ATW	9	1	216	1		97	Andrei Arkhipov	DEF	KVC	28	26	1933	2		97	Andrei Arkhipov	DEF	KVC	28	26	1933	6.9		97	Sergei Tikhonov	MID	FKS	28	25	2260	19		97	Desmond Dorofeev	DEF	SKM	16	14	1180	29
+98	Rafiq Savelyev	FWD	KNA	9	6	421	1		98	Fyodor Tarasov	FWD	SKM	28	26	1857	2		98	Anatoly Korolev	DEF	KVC	28	10	1364	6.9		98	Vladislav Mirov	FWD	KNA	28	5	1096	19		98	Mikhail Orlov	DEF	MVC	27	23	2091	29
+99	Sigurd Shilov	FWD	SVP	9	0	207	1		99	Sergei Titov	FWD	KNA	28	24	1544	2		99	Yuri Mikhailov	GK	VKR	28	28	2520	6.9		99	Igor Voronov	FWD	KVU	9	8	681	18		99	Andrei Kuznetsov	MID	KTG	27	23	2114	29
+100	Yulian Sobol	MID	KVC	10	1	278	1		100	Pavel Gromov	MID	KTG	4	0	106	1		100	Semyon Golubev	MID	VKR	28	24	1588	6.9		100	Viktor Orlov	MID	KTG	24	10	1076	18		100	Nikita Krylov	MID	SKM	25	9	1115	28
+101	Koceïla Idir	MID	BRT	12	1	377	1		101	Andrei Tursunov	MID	FKS	6	1	146	1		101	Jabulani Dlamini	GK	FSD	28	28	2520	6.9		101	Sulá Bikakö	DEF	BRT	26	24	2088	18		101	Savva Loginov	DEF	ATW	28	15	1404	28
+102	Maxim Voronin	FWD	MVC	15	1	436	1		102	Leonti Popov	DEF	BRT	7	7	404	1		102	Luka Kalinin	DEF	FSD	28	25	2254	6.9		102	Ilya Kruglov	MID	FKS	27	22	1615	18		102	Ivan Petrov	MID	MVC	21	18	1446	27
+103	Oleg Malakhov	DEF	ZYR	16	6	577	1		103	Sigurd Shilov	FWD	SVP	9	0	207	1		103	Boris Galkin	MID	FSD	28	25	1979	6.9		103	Kwame Maslov	FWD	ZYR	28	9	1188	18		103	Matvei Afanasiev	MID	LGU	23	19	1343	27
+104	Yura Bogdanov	MID	ATW	19	9	763	1		104	Ilya Belyaev	FWD	SKM	13	1	411	1		104	Igor Medvedev	GK	SKM	28	28	2520	6.9		104	Stanleah Coc	DEF	SVP	25	24	1831	17		104	Bogdan Lysenko	MID	ZYR	25	22	1770	27
+105	Mark Avdeyev	MID	ZYR	20	3	659	1		105	Maxim Voronin	FWD	MVC	15	1	436	1		105	Oleg Belinsky	GK	KNA	28	28	2520	6.9		105	Denis Poltavsky	FWD	LGU	26	7	1148	17		105	Anton Rudnev	MID	VKR	25	22	2029	27
+106	Ivan Chernov	DEF	KTG	20	18	1519	1		106	Igor Pechorin	MID	ATW	16	3	588	1		106	Mikhail Koval	DEF	KNA	28	24	2253	6.9		106	Oleg Andreev	DEF	FKS	28	23	2078	17		106	Maksim Chernov	DEF	SKM	25	6	892	27
+107	Ivan Petrov	MID	MVC	21	18	1446	1		107	Igor Zhukov	DEF	SVP	16	15	1359	1		107	Sergei Krupsky	MID	KNA	28	24	2243	6.9		107	Pyotr Malinovsky	MID	LGU	20	8	894	16		107	Sergei Yakovlev	MID	VKR	27	23	2090	27
+108	Anatoly Vukašin	MID	ATW	23	22	1868	1		108	Lev Kharitonov	MID	ZYR	17	2	547	1		108	Nuno Kharitonov	FWD	KNA	28	25	1877	6.9		108	Nikita Krylov	MID	SKM	25	9	1115	16		108	Nikolai Lebedev	FWD	SVP	28	27	2055	27
+109	Matvei Afanasiev	MID	LGU	23	19	1343	1		109	Amos Donnelly	FWD	SVP	21	20	1679	1		109	Rafiq Savelyev	FWD	KNA	9	6	421	6.8		109	Anton Bessmertny	DEF	KTG	27	23	1990	16		109	Vidi Sastrowardoyo	MID	KVU	28	26	2016	27
+110	Anton Suvorov	MID	FSD	24	11	1011	1		110	Gleb Fyodorov	MID	MVC	21	1	701	1		110	Artem Voronin	DEF	KTG	19	8	778	6.8		110	Arkady Shuisky	DEF	VGW	28	26	2282	16		110	Dmitri Sokolov	DEF	KTG	26	11	1150	26
+111	Velimir Bekmurzaev	MID	LGU	24	15	1152	1		111	Tenzin Oyelaran	MID	KVC	22	0	668	1		111	Pyotr Malinovsky	MID	LGU	20	8	894	6.8		111	Konstantin Kozlov	DEF	KVC	28	21	1708	16		111	Shmuel Jaffe	DEF	ATW	27	23	1866	26
+112	Roman Cherkasov	MID	FKS	25	6	841	1		112	Pyotr Egorov	MID	BRT	23	16	1277	1		112	Rodya Romanov	DEF	BRT	21	4	663	6.8		112	Semyon Golubev	MID	VKR	28	24	1588	16		112	Maxim Kozlov	MID	KTG	28	24	2073	26
+113	Semyon Mkrtchyan	MID	KVU	25	14	1500	1		113	Bairam Ovchinnikov	MID	LGU	23	6	914	1		113	Amos Donnelly	FWD	SVP	21	20	1679	6.8		113	Artem Lobanov	MID	LGU	28	25	2296	15		113	Rodya Romanov	DEF	BRT	21	4	663	25
+114	Bogdan Lysenko	MID	ZYR	25	22	1770	1		114	Vadim Kolesnik	FWD	VKR	23	3	773	1		114	Ruslan Ostapenko	FWD	KNA	22	0	656	6.8		114	Ivan Petrov	MID	MVC	21	18	1446	14		114	Lev Ponomarenko	MID	LGU	26	23	2070	25
+115	Anton Rudnev	MID	VKR	25	22	2029	1		115	Konstantin Kharitonov	DEF	ATW	24	23	2050	1		115	Odissey Lazarev	FWD	KVU	23	21	1824	6.8		115	Tenzin Oyelaran	MID	KVC	22	0	668	14		115	Andrei Filippov	MID	VKR	26	23	1714	25
+116	Sulá Bikakö	DEF	BRT	26	24	2088	1		116	Arkady Savin	MID	FKS	24	6	960	1		116	Vadim Kolesnik	FWD	VKR	23	3	773	6.8		116	Yuri Belov	MID	MVC	26	23	1677	14		116	Mikhail Moiseev	MID	SKM	26	18	1626	25
+117	Senya Kiselyov	MID	ATW	26	24	2009	1		117	Darko Sukhanov	FWD	KNA	24	6	1008	1		117	Viktor Orlov	MID	KTG	24	10	1076	6.8		117	Kwame Rybnikov	MID	VGW	27	26	2303	14		117	Nikolai Sviridov	MID	KNA	27	24	1986	25
+118	Denis Polunin	DEF	FKS	26	9	964	1		118	Yaroslav Bondar	DEF	ZYR	25	23	1909	1		118	Velimir Bekmurzaev	MID	LGU	24	15	1152	6.8		118	Bikëí Yëköl	DEF	KVC	27	13	1271	14		118	Semyon Mkrtchyan	MID	KVU	25	14	1500	24
+119	Lev Ponomarenko	MID	LGU	26	23	2070	1		119	Maksim Viktorov	DEF	BRT	26	24	2104	1		119	Nikita Krylov	MID	SKM	25	9	1115	6.8		119	Alilang Calamba	DEF	BRT	28	26	2062	14		119	Grigori Ignatiev	MID	KTG	26	23	1823	24
+120	Hải Dương Vũ	MID	KVC	26	26	2214	1		120	Alexis Korokevsky	MID	VGW	26	25	2213	1		120	Timur Gusev	MID	SKM	25	16	1329	6.8		120	Igor Ponomarev	MID	FSD	28	23	1541	14		120	Gleb Panfilov	DEF	KVC	27	5	962	24
+121	Mikhail Kazakov	FWD	MVC	26	25	2134	1		121	Jani Lehtonen	DEF	KVU	26	23	2108	1		121	Ruslan Buryak	FWD	FKS	26	7	1114	6.8		121	Anatoly Shubin	MID	ZYR	27	14	1259	13		121	Roman Veselov	DEF	KTG	27	23	1536	24
+122	Nikolai Belov	DEF	KTG	26	8	1160	1		122	Archibald Bamford	MID	KVU	26	23	1946	1		122	Archibald Bamford	MID	KVU	26	23	1946	6.8		122	Mikhail Orlov	DEF	MVC	27	23	2091	13		122	Bikëí Yëköl	DEF	KVC	27	13	1271	24
+123	Kaito Osipov	DEF	VGW	27	5	1207	1		123	Leonid Knyazev	MID	ZYR	26	22	1902	1		123	Dmitri Sokolov	DEF	KTG	26	11	1150	6.8		123	Viktor Zhdanovich	DEF	KNA	27	26	2066	13		123	Ilia Barenov	DEF	MVC	28	14	1296	24
+124	Boris Korneev	MID	LGU	27	23	1752	1		124	Maksim Zubkov	DEF	LGU	26	23	2019	1		124	Diethelm Geiger	MID	VGW	27	26	2372	6.8		124	Stanislav Chernyak	MID	ZYR	17	7	739	12		124	Ilya Tkachenko	DEF	VKR	28	21	1393	24
+125	Araw Tapang	MID	KVC	27	27	2320	1		125	Mikhail Kazakov	FWD	MVC	26	25	2134	1		125	Matvei Zhdanov	DEF	ZYR	27	24	2202	6.8		125	Mark Avdeyev	MID	ZYR	20	3	659	12		125	Artem Voronin	DEF	KTG	19	8	778	23
+126	Boris Lyutov	MID	MVC	27	12	1297	1		126	Mikhail Drozdov	DEF	FSD	26	22	1825	1		126	Anatoly Shubin	MID	ZYR	27	14	1259	6.8		126	Pavel Yaroshenko	MID	KNA	26	13	1317	12		126	Akira Ikeda	DEF	VGW	27	22	1374	23
+127	Vladimir Karovich	DEF	MVC	27	25	2259	1		127	Sergei Morozov	MID	KTG	26	23	1775	1		127	Vitaly Kravchenko	DEF	LGU	27	16	1293	6.8		127	Grigori Yefimov	DEF	ZYR	28	23	2256	12		127	Vladamir Luganov	DEF	ATW	28	21	1867	23
+128	Anton Bessmertny	DEF	KTG	27	23	1990	1		128	Nikolai Zorin	MID	FKS	27	23	1435	1		128	Araw Tapang	MID	KVC	27	27	2320	6.8		128	Pyotr Egorov	MID	BRT	23	16	1277	11		128	Jari Tähtinen	FWD	KVC	25	25	2088	22
+129	Florin Lapin	DEF	KNA	27	9	1027	1		129	Pavel Bessonov	MID	FKS	27	25	2189	1		129	Gleb Panfilov	DEF	KVC	27	5	962	6.8		129	Sergei Morozov	MID	KTG	26	23	1775	11		129	Anton Biryukov	MID	LGU	27	23	2053	22
+130	Nikolai Sviridov	MID	KNA	27	24	1986	1		130	Yuri Bogdanov	DEF	KVU	27	26	2280	1		130	Mikhail Orlov	DEF	MVC	27	23	2091	6.8		130	Vladislav Fomin	DEF	SKM	28	26	2256	11		130	Casimiro Snegov	MID	MVC	28	23	1790	22
+131	Bikëí Yëköl	DEF	KVC	27	13	1271	1		131	Nikita Shirokov	MID	KVU	27	24	2049	1		131	Vitaly Zhuravlev	DEF	VKR	27	26	2296	6.8		131	Nikolai Zorin	MID	FKS	27	23	1435	10		131	Timur Gusev	MID	SKM	25	16	1329	21
+132	Roman Stepanov	MID	BRT	28	23	2068	1		132	Matvei Zhdanov	DEF	ZYR	27	24	2202	1		132	Ilianov Dimitriev	FWD	SKM	27	6	996	6.8		132	Sigurd Shilov	FWD	SVP	9	0	207	9		132	Nikolai Belov	DEF	KTG	26	8	1160	21
+133	Savva Loginov	DEF	ATW	28	15	1404	1		133	Vitaly Kravchenko	DEF	LGU	27	16	1293	1		133	Roman Veselov	DEF	KTG	27	23	1536	6.8		133	Ruslan Ostapenko	FWD	KNA	22	0	656	9		133	Nikolai Zorin	MID	FKS	27	23	1435	21
+134	Sergei Brokovsky	MID	ATW	28	27	2257	1		134	Araw Tapang	MID	KVC	27	27	2320	1		134	Nikolai Sviridov	MID	KNA	27	24	1986	6.8		134	Bairam Ovchinnikov	MID	LGU	23	6	914	9		134	Boris Yushkov	MID	VKR	27	12	1308	21
+135	Dmitri Lukyanov	DEF	FKS	28	23	1999	1		135	Mikhail Orlov	DEF	MVC	27	23	2091	1		135	Roman Stepanov	MID	BRT	28	23	2068	6.8		135	Arkady Savin	MID	FKS	24	6	960	9		135	Kanë Dabá	DEF	SVP	28	20	1539	21
+136	Sergei Tikhonov	MID	FKS	28	25	2260	1		136	Vladimir Kozlov	MID	MVC	27	25	2270	1		136	Aleksei Ilyin	MID	BRT	28	24	2207	6.8		136	Leonid Knyazev	MID	ZYR	26	22	1902	9		136	Odissey Lazarev	FWD	KVU	23	21	1824	20
+137	Mikhail Shcherbakov	DEF	FKS	28	23	2037	1		137	Boris Lyutov	MID	MVC	27	12	1297	1		137	Niibin Nadjiwon	FWD	VGW	28	27	2435	6.8		137	Emeka Haddad	MID	VKR	26	7	1082	9		137	Pavel Yaroshenko	MID	KNA	26	13	1317	20
+138	Oleg Andreev	DEF	FKS	28	23	2078	1		138	Vladimir Karovich	DEF	MVC	27	25	2259	1		138	Yegor Danilov	FWD	FKS	28	24	1602	6.8		138	Mikhail Zaytsev	DEF	KTG	26	22	1879	9		138	David Martelev	DEF	VGW	27	23	1435	20
+139	Grigori Yefimov	DEF	ZYR	28	23	2256	1		139	Anton Bessmertny	DEF	KTG	27	23	1990	1		139	Vidi Sastrowardoyo	MID	KVU	28	26	2016	6.8		139	Matvei Zhdanov	DEF	ZYR	27	24	2202	9		139	Sevastyan Roshchin	FWD	BRT	28	24	1950	20
+140	Sergei Antonov	DEF	MVC	28	25	2304	1		140	Viktor Zhdanovich	DEF	KNA	27	26	2066	1		140	Kwame Maslov	FWD	ZYR	28	9	1188	6.8		140	Konstantin Rybakov	DEF	ZYR	28	23	1919	9		140	Pyotr Egorov	MID	BRT	23	16	1277	19
+141	Gleb Barinov	MID	VKR	28	27	2249	1		141	Bikëí Yëköl	DEF	KVC	27	13	1271	1		141	Gleb Kostiuk	MID	ZYR	28	24	1704	6.8		141	Rafiq Savelyev	FWD	KNA	9	6	421	8		141	Vladislav Trofimov	GK	ZYR	28	28	2520	19
+142	Ilya Tkachenko	DEF	VKR	28	21	1393	1		142	Fyodor Valentinov	FWD	ATW	28	24	1532	1		142	Konstantin Rybakov	DEF	ZYR	28	23	1919	6.8		142	Igor Pechorin	MID	ATW	16	3	588	8		142	Boris Galkin	MID	FSD	28	25	1979	19
+143	Semyon Golubev	MID	VKR	28	24	1588	1		143	Xiang Qian	DEF	SVP	28	26	2247	1		143	Artem Lobanov	MID	LGU	28	25	2296	6.8		143	Matvei Afanasiev	MID	LGU	23	19	1343	8		143	Igor Rozhkov	DEF	SKM	16	4	537	18
+144	Pyotr Savchenko	DEF	VKR	28	24	2035	1		144	Darko Kharitonov	DEF	SVP	28	20	1480	1		144	Kirill Chumak	DEF	LGU	28	22	1635	6.8		144	Mikhail Drozdov	DEF	FSD	26	22	1825	8		144	Aleksei Sergeev	DEF	LGU	23	9	1072	17
+145	Vladislav Fomin	DEF	SKM	28	26	2256	1		145	Andrei Yudin	MID	FKS	28	25	2340	1		145	Maxim Fedorov	DEF	KVC	28	25	1865	6.8		145	Bairam Kirillov	DEF	KVU	27	22	1839	8		145	Semyon Lavrov	MID	LGU	24	21	1960	17
+146	Matvei Zubkov	DEF	SKM	28	23	1674	1		146	Mikhail Shcherbakov	DEF	FKS	28	23	2037	1		146	Taras Shilov	DEF	MVC	28	23	1647	6.8		146	Konstantin Dronov	DEF	FSD	27	24	2182	8		146	Velimir Bekmurzaev	MID	LGU	24	15	1152	17
+147	Vladislav Mirov	FWD	KNA	28	5	1096	1		147	Vidi Sastrowardoyo	MID	KVU	28	26	2016	1		147	Matvei Zubkov	DEF	SKM	28	23	1674	6.8		147	Roman Terekhov	MID	LGU	5	2	225	7		147	Gennady Gromov	DEF	VGW	27	8	1176	17
+									148	Konstantin Rybakov	DEF	ZYR	28	23	1919	1		148	Aleksandr Volkov	GK	KTG	28	28	2520	6.8		148	Arseniy Nikolayev	FWD	KVC	13	2	460	7		148	Ilya Kruglov	MID	FKS	27	22	1615	17
+									149	Kirill Chumak	DEF	LGU	28	22	1635	1		149	Roman Belyaev	FWD	KTG	28	23	2057	6.8		149	Ilya Belyaev	FWD	SKM	13	1	411	7		149	Eruera Waititi	FWD	FSD	27	25	1897	17
+									150	Aleksandr Belyakov	DEF	KVC	28	24	2140	1		150	Dmitri Safonov	DEF	ZYR	10	8	479	6.7		150	Maxim Voronin	FWD	MVC	15	1	436	7		150	Nuno Kharitonov	FWD	KNA	28	25	1877	17
+									151	Anatoly Korolev	DEF	KVC	28	10	1364	1		151	Igor Rozhkov	DEF	SKM	16	4	537	6.7		151	Desmond Dorofeev	DEF	SKM	16	14	1180	7		151	Amos Donnelly	FWD	SVP	21	20	1679	16
+									152	Sergei Antonov	DEF	MVC	28	25	2304	1		152	Maksim Grigoriev	MID	BRT	16	2	426	6.7		152	Velimir Bekmurzaev	MID	LGU	24	15	1152	7		152	Igor Gorbunov	DEF	VKR	21	10	903	16
+									153	Pyotr Savchenko	DEF	VKR	28	24	2035	1		153	Lev Kharitonov	MID	ZYR	17	2	547	6.7		153	Lev Ponomarenko	MID	LGU	26	23	2070	7		153	Roman Cherkasov	MID	FKS	25	6	841	16
+									154	Boris Galkin	MID	FSD	28	25	1979	1		154	Valery Gerasimov	DEF	SVP	20	1	661	6.7		154	Lev Gusev	DEF	KVU	27	26	2239	7		154	Boris Korneev	MID	LGU	27	23	1752	16
+									155	Aleksandr Volkov	GK	KTG	28	28	2520	1		155	Gleb Fyodorov	MID	MVC	21	1	701	6.7		155	Vladamir Luganov	DEF	ATW	28	21	1867	7		155	Igor Ponomarev	MID	FSD	28	23	1541	16
+									156	Oleg Belinsky	GK	KNA	28	28	2520	1		156	Igor Gorbunov	DEF	VKR	21	10	903	6.7		156	Xiang Qian	DEF	SVP	28	26	2247	7		156	Sergei Titov	FWD	KNA	28	24	1544	16
+																		157	Tenzin Oyelaran	MID	KVC	22	0	668	6.7		157	Rui Deng	GK	KVU	28	28	2520	7		157	Anatoly Shiryaev	DEF	ZYR	10	0	297	14
+																		158	Firmino Varela	DEF	SVP	23	6	935	6.7		158	Panoub Sobekhotep	GK	LGU	28	28	2520	7		158	Oleg Malakhov	DEF	ZYR	16	6	577	14
+																		159	Bairam Ovchinnikov	MID	LGU	23	6	914	6.7		159	Andrei Arkhipov	DEF	KVC	28	26	1933	7		159	Odysseas Katsaros	MID	KVC	24	23	1373	14
+																		160	Vitaly Zhukov	MID	SKM	23	23	1318	6.7		160	Anatoly Korolev	DEF	KVC	28	10	1364	7		160	Viktor Kudinov	FWD	FKS	27	25	2325	14
+																		161	Arkady Savin	MID	FKS	24	6	960	6.7		161	Pyotr Savchenko	DEF	VKR	28	24	2035	7		161	Beonetleah Heordewic	FWD	SVP	28	26	2061	14
+																		162	Odysseas Katsaros	MID	KVC	24	23	1373	6.7		162	Kasimir Kuzmin	MID	FSD	9	2	289	6		162	Gleb Kostiuk	MID	ZYR	28	24	1704	14
+																		163	Roman Cherkasov	MID	FKS	25	6	841	6.7		163	Yulian Sobol	MID	KVC	10	1	278	6		163	Semyon Golubev	MID	VKR	28	24	1588	14
+																		164	Maksim Chernov	DEF	SKM	25	6	892	6.7		164	Koceïla Idir	MID	BRT	12	1	377	6		164	Andrei Seleznyov	DEF	VGW	18	8	768	13
+																		165	Ilya Kravtsov	FWD	KTG	25	18	1616	6.7		165	Hloni Bhéngu	MID	BRT	16	3	586	6		165	Boris Lyutov	MID	MVC	27	12	1297	13
+																		166	Matteo Lindqvist	DEF	VKR	26	3	973	6.7		166	Danil Shostak	DEF	LGU	20	17	1592	6		166	Hloni Bhéngu	MID	BRT	16	3	586	12
+																		167	Emeka Haddad	MID	VKR	26	7	1082	6.7		167	Roman Cherkasov	MID	FKS	25	6	841	6		167	Anton Suvorov	MID	FSD	24	11	1011	12
+																		168	Mikhail Drozdov	DEF	FSD	26	22	1825	6.7		168	Yaroslav Bondar	DEF	ZYR	25	23	1909	6		168	Vladislav Mirov	FWD	KNA	28	5	1096	12
+																		169	Pavel Yaroshenko	MID	KNA	26	13	1317	6.7		169	Georgi Petrov	DEF	ATW	27	25	2276	6		169	Dmitri Safonov	DEF	ZYR	10	8	479	11
+																		170	Shmuel Jaffe	DEF	ATW	27	23	1866	6.7		170	Boris Lyutov	MID	MVC	27	12	1297	6		170	Kirill Fedorov	FWD	MVC	10	10	618	11
+																		171	Kaito Osipov	DEF	VGW	27	5	1207	6.7		171	Roman Veselov	DEF	KTG	27	23	1536	6		171	Pitso Modisé	MID	SVP	19	3	617	11
+																		172	Gennady Gromov	DEF	VGW	27	8	1176	6.7		172	Tigluk Bereskin	DEF	VGW	28	26	2392	6		172	Firmino Varela	DEF	SVP	23	6	935	11
+																		173	Kwame Rybnikov	MID	VGW	27	26	2303	6.7		173	Artem Kovalchuk	GK	FKS	28	28	2520	6		173	Mikhail Kazakov	FWD	MVC	26	25	2134	11
+																		174	Girgis Ipuwer	FWD	SVP	27	27	2340	6.7		174	Mikhail Shcherbakov	DEF	FKS	28	23	2037	6		174	Dobrynya Afanasiev	FWD	KTG	26	14	1253	11
+																		175	Ilya Kruglov	MID	FKS	27	22	1615	6.7		175	Alexis Karov	GK	MVC	28	28	2520	6		175	Diethelm Geiger	MID	VGW	27	26	2372	11
+																		176	Nikita Shirokov	MID	KVU	27	24	2049	6.7		176	Casimiro Snegov	MID	MVC	28	23	1790	6		176	Vieno Karjalainen	GK	ATW	28	28	2520	11
+																		177	Boris Korneev	MID	LGU	27	23	1752	6.7		177	Sergei Antonov	DEF	MVC	28	25	2304	6		177	Yuxuan Cui	FWD	SVP	28	15	1722	11
+																		178	Boris Lyutov	MID	MVC	27	12	1297	6.7		178	Yegor Zaitsev	DEF	SKM	28	24	2086	6		178	Fyodor Tarasov	FWD	SKM	28	26	1857	11
+																		179	Florin Lapin	DEF	KNA	27	9	1027	6.7		179	Aleksandr Kolesnikov	FWD	BRT	8	2	239	5		179	Ivan Pankratov	DEF	FKS	12	9	560	10
+																		180	Ilya Chernenko	MID	KNA	27	24	1816	6.7		180	Kirill Fedorov	FWD	MVC	10	10	618	5		180	Aleksandr Sitnikov	DEF	ATW	15	5	543	10
+																		181	Savva Loginov	DEF	ATW	28	15	1404	6.7		181	Yura Bogdanov	MID	ATW	19	9	763	5		181	Stanislav Chernyak	MID	ZYR	17	7	739	10
+																		182	Konstantin Bessmertny	FWD	ATW	28	5	1112	6.7		182	Pitso Modisé	MID	SVP	19	3	617	5		182	Ilya Panov	DEF	FKS	18	2	575	10
+																		183	Fyodor Valentinov	FWD	ATW	28	24	1532	6.7		183	Gleb Fyodorov	MID	MVC	21	1	701	5		183	Pyotr Malinovsky	MID	LGU	20	8	894	10
+																		184	Pyotor Kirilov	GK	SVP	28	28	2520	6.7		184	Bogdan Lysenko	MID	ZYR	25	22	1770	5		184	Valery Gerasimov	DEF	SVP	20	1	661	10
+																		185	Kanë Dabá	DEF	SVP	28	20	1539	6.7		185	Kaito Osipov	DEF	VGW	27	5	1207	5		185	Darko Sukhanov	FWD	KNA	24	6	1008	10
+																		186	Artem Kovalchuk	GK	FKS	28	28	2520	6.7		186	Vitaly Zhuravlev	DEF	VKR	27	26	2296	5		186	Peshraw Rekabi	FWD	VGW	25	25	2192	10
+																		187	Rui Deng	GK	KVU	28	28	2520	6.7		187	Savva Loginov	DEF	ATW	28	15	1404	5		187	Emeka Haddad	MID	VKR	26	7	1082	10
+																		188	Vladislav Trofimov	GK	ZYR	28	28	2520	6.7		188	Farid Panganiban	GK	KVC	28	28	2520	5		188	Kaito Osipov	DEF	VGW	27	5	1207	10
+																		189	Lyosha Karamazov	DEF	KVC	28	25	2145	6.7		189	Maxim Fedorov	DEF	KVC	28	25	1865	5		189	Kwame Rybnikov	MID	VGW	27	26	2303	10
+																		190	Casimiro Snegov	MID	MVC	28	23	1790	6.7		190	Jabulani Dlamini	GK	FSD	28	28	2520	5		190	Anatoly Shubin	MID	ZYR	27	14	1259	10
+																		191	Sergei Antonov	DEF	MVC	28	25	2304	6.7		191	Pavel Gromov	MID	KTG	4	0	106	4		191	Artem Kovalchuk	GK	FKS	28	28	2520	10
+																		192	Ilya Tkachenko	DEF	VKR	28	21	1393	6.7		192	Leonti Popov	DEF	BRT	7	7	404	4		192	Kwame Maslov	FWD	ZYR	28	9	1188	10
+																		193	Igor Ponomarev	MID	FSD	28	23	1541	6.7		193	Igor Zhukov	DEF	SVP	16	15	1359	4		193	Leonti Popov	DEF	BRT	7	7	404	9
+																		194	Vladislav Mirov	FWD	KNA	28	5	1096	6.7		194	Lev Kharitonov	MID	ZYR	17	2	547	4		194	Igor Pechorin	MID	ATW	16	3	588	9
+																		195	Maxim Voronin	FWD	MVC	15	1	436	6.6		195	Artem Voronin	DEF	KTG	19	8	778	4		195	Ivan Filippov	MID	FSD	16	2	562	9
+																		196	Igor Pechorin	MID	ATW	16	3	588	6.6		196	Ivan Chernov	DEF	KTG	20	18	1519	4		196	Bairam Ovchinnikov	MID	LGU	23	6	914	9
+																		197	Ivan Filippov	MID	FSD	16	2	562	6.6		197	Tenzin Tursunov	MID	KTG	20	6	772	4		197	Arkady Savin	MID	FKS	24	6	960	9
+																		198	Stanislav Chernyak	MID	ZYR	17	7	739	6.6		198	Igor Gorbunov	DEF	VKR	21	10	903	4		198	Nilambar Senapati	FWD	BRT	28	23	1481	9
+																		199	Ilya Panov	DEF	FKS	18	2	575	6.6		199	Konstantin Shubin	DEF	KVU	25	23	1873	4		199	Svyatoslav Mironov	DEF	MVC	16	6	535	8
+																		200	Andrei Seleznyov	DEF	VGW	18	8	768	6.6		200	Maksim Viktorov	DEF	BRT	26	24	2104	4		200	Lev Kharitonov	MID	ZYR	17	2	547	8
+																		201	Danil Shostak	DEF	LGU	20	17	1592	6.6		201	Maksim Zubkov	DEF	LGU	26	23	2019	4		201	Tenzin Oyelaran	MID	KVC	22	0	668	8
+																		202	Ivan Chernov	DEF	KTG	20	18	1519	6.6		202	Nikolai Belov	DEF	KTG	26	8	1160	4		202	Viktor Orlov	MID	KTG	24	10	1076	8
+																		203	Aleksei Sergeev	DEF	LGU	23	9	1072	6.6		203	Rolan Vinogradov	DEF	KVU	27	15	1484	4		203	Lev Grishin	FWD	VKR	25	22	1624	8
+																		204	Konstantin Shubin	DEF	KVU	25	23	1873	6.6		204	Vieno Karjalainen	GK	ATW	28	28	2520	4		204	Ruslan Buryak	FWD	FKS	26	7	1114	8
+																		205	Bogdan Lysenko	MID	ZYR	25	22	1770	6.6		205	Darko Kharitonov	DEF	SVP	28	20	1480	4		205	Nikita Vasilenko	FWD	ZYR	26	23	1609	8
+																		206	Anton Rudnev	MID	VKR	25	22	2029	6.6		206	Kanë Dabá	DEF	SVP	28	20	1539	4		206	Yuri Belov	MID	MVC	26	23	1677	8
+																		207	Vladislav Bolshakov	DEF	FSD	25	10	1235	6.6		207	Lyosha Karamazov	DEF	KVC	28	25	2145	4		207	Yegor Kirsanov	FWD	FSD	26	17	1305	8
+																		208	Maksim Zubkov	DEF	LGU	26	23	2019	6.6		208	Maksim Lukin	MID	ZYR	5	0	150	3		208	Alexis Karov	GK	MVC	28	28	2520	8
+																		209	Lev Ponomarenko	MID	LGU	26	23	2070	6.6		209	Zakhar Grozdev	MID	LGU	8	0	193	3		209	Roman Belyaev	FWD	KTG	28	23	2057	8
+																		210	Mikhail Kazakov	FWD	MVC	26	25	2134	6.6		210	Ivan Pankratov	DEF	FKS	12	9	560	3		210	Yura Bogdanov	MID	ATW	19	9	763	7
+																		211	Yuri Belov	MID	MVC	26	23	1677	6.6		211	Ivan Filippov	MID	FSD	16	2	562	3		211	Gleb Fyodorov	MID	MVC	21	1	701	7
+																		212	Mikhail Zaytsev	DEF	KTG	26	22	1879	6.6		212	Maksim Grigoriev	MID	BRT	16	2	426	3		212	Zakhar Yashin	FWD	LGU	25	21	1556	7
+																		213	Sergei Morozov	MID	KTG	26	23	1775	6.6		213	Aleksei Sergeev	DEF	LGU	23	9	1072	3		213	Stanislav Vetrovski	FWD	KNA	25	21	1415	7
+																		214	Pavel Bessonov	MID	FKS	27	25	2189	6.6		214	Konstantin Kharitonov	DEF	ATW	24	23	2050	3		214	Kasimir Kuzmin	MID	FSD	9	2	289	6
+																		215	Bairam Kirillov	DEF	KVU	27	22	1839	6.6		215	Anton Kravtsov	DEF	SKM	24	15	1316	3		215	Yulian Sobol	MID	KVC	10	1	278	6
+																		216	Anton Biryukov	MID	LGU	27	23	2053	6.6		216	Denis Polunin	DEF	FKS	26	9	964	3		216	Lyudomir Shubin	MID	FSD	12	0	339	6
+																		217	Vladimir Kozlov	MID	MVC	27	25	2270	6.6		217	Vitaly Kravchenko	DEF	LGU	27	16	1293	3		217	Tenzin Tursunov	MID	KTG	20	6	772	6
+																		218	Vladamir Luganov	DEF	ATW	28	21	1867	6.6		218	Taras Shilov	DEF	MVC	28	23	1647	3		218	Dmitri Veselov	FWD	FSD	21	9	825	6
+																		219	Alexander Cetkov	GK	VGW	28	28	2520	6.6		219	Yuri Mikhailov	GK	VKR	28	28	2520	3		219	Fyodor Valentinov	FWD	ATW	28	24	1532	6
+																		220	Tigluk Bereskin	DEF	VGW	28	26	2392	6.6		220	Matvei Zubkov	DEF	SKM	28	23	1674	3		220	Niibin Nadjiwon	FWD	VGW	28	27	2435	6
+																		221	Mikhail Shcherbakov	DEF	FKS	28	23	2037	6.6		221	Zakhar Vlasov	MID	VKR	2	0	45	2		221	Evgeny Sorokin	FWD	ZYR	28	21	1530	6
+																		222	Oleg Andreev	DEF	FKS	28	23	2078	6.6		222	Denis Baranov	MID	KTG	6	1	178	2		222	Taras Korolev	DEF	FSD	8	4	331	5
+																		223	Alexis Karov	GK	MVC	28	28	2520	6.6		223	Danil Meleshko	DEF	VKR	8	3	301	2		223	Igor Voronov	FWD	KVU	9	8	681	5
+																		224	Igor Voronov	FWD	KVU	9	8	681	6.5		224	Soren Bolshakov	DEF	FSD	8	1	252	2		224	Mark Sidorenko	MID	VKR	10	0	291	5
+																		225	Aleksandr Sitnikov	DEF	ATW	15	5	543	6.5		225	Arkady Maslov	FWD	ATW	9	1	216	2		225	Koceïla Idir	MID	BRT	12	1	377	5
+																		226	Svyatoslav Mironov	DEF	MVC	16	6	535	6.5		226	Mark Sidorenko	MID	VKR	10	0	291	2		226	Maksim Grigoriev	MID	BRT	16	2	426	5
+																		227	Yura Bogdanov	MID	ATW	19	9	763	6.5		227	Viktor Ivanov	MID	VGW	11	3	343	2		227	Vitaly Zhukov	MID	SKM	23	23	1318	5
+																		228	Pitso Modisé	MID	SVP	19	3	617	6.5		228	Lyudomir Shubin	MID	FSD	12	0	339	2		228	Stanoslav Sokoloff	FWD	ATW	27	26	2158	5
+																		229	Mark Avdeyev	MID	ZYR	20	3	659	6.5		229	Aleksandr Sitnikov	DEF	ATW	15	5	543	2		229	Leonid Drozdov	FWD	BRT	28	7	1142	5
+																		230	Ivan Petrov	MID	MVC	21	18	1446	6.5		230	Igor Rozhkov	DEF	SKM	16	4	537	2		230	Zinoviy Naoumov	DEF	BRT	6	0	128	4
+																		231	Anatoly Vukašin	MID	ATW	23	22	1868	6.5		231	Andrei Seleznyov	DEF	VGW	18	8	768	2		231	Denis Baranov	MID	KTG	6	1	178	4
+																		232	Semyon Mkrtchyan	MID	KVU	25	14	1500	6.5		232	Valery Gerasimov	DEF	SVP	20	1	661	2		232	Gennady Vasiliev	FWD	FSD	23	5	889	4
+																		233	Senya Kiselyov	MID	ATW	26	24	2009	6.5		233	Firmino Varela	DEF	SVP	23	6	935	2		233	Ilya Kravtsov	FWD	KTG	25	18	1616	4
+																		234	Leonid Knyazev	MID	ZYR	26	22	1902	6.5		234	Vladislav Bolshakov	DEF	FSD	25	10	1235	2		234	Alexander Cetkov	GK	VGW	28	28	2520	4
+																		235	Georgi Petrov	DEF	ATW	27	25	2276	6.5		235	Dmitri Sokolov	DEF	KTG	26	11	1150	2		235	Yegor Danilov	FWD	FKS	28	24	1602	4
+																		236	Dmitri Gorbachov	DEF	KNA	27	22	1793	6.5		236	Gennady Gromov	DEF	VGW	27	8	1176	2		236	Aleksandr Volkov	GK	KTG	28	28	2520	4
+																		237	Dmitri Lukyanov	DEF	FKS	28	23	1999	6.5		237	Akira Ikeda	DEF	VGW	27	22	1374	2		237	Valery Kulagin	MID	SVP	3	1	119	3
+																		238	Ilia Barenov	DEF	MVC	28	14	1296	6.5		238	Gleb Panfilov	DEF	KVC	27	5	962	2		238	Tavish Asante	DEF	KTG	5	1	167	3
+																		239	Nikolai Baranov	DEF	MVC	28	23	2186	6.5		239	Dmitri Gorbachov	DEF	KNA	27	22	1793	2		239	Andrei Tursunov	MID	FKS	6	1	146	3
+																		240	Yaroslav Bondar	DEF	ZYR	25	23	1909	6.4		240	Kliment Tchaikovsky	GK	BRT	28	28	2520	2		240	Petros Nogedi	DEF	KVU	7	0	112	3
+																		241	Rolan Vinogradov	DEF	KVU	27	15	1484	6.4		241	Alexander Cetkov	GK	VGW	28	28	2520	2		241	Zakhar Grozdev	MID	LGU	8	0	193	3
+																		242	Konstantin Kharitonov	DEF	ATW	24	23	2050	6.2		242	Kirill Chumak	DEF	LGU	28	22	1635	2		242	Rafiq Savelyev	FWD	KNA	9	6	421	3
+																		243	David Martelev	DEF	VGW	27	23	1435	6.2		243	Ilia Barenov	DEF	MVC	28	14	1296	2		243	Lennart Seppänen	DEF	KVU	11	3	310	3
+																		244	Vieno Karjalainen	GK	ATW	28	28	2520	6.1		244	Ilya Tkachenko	DEF	VKR	28	21	1393	2		244	Ruslan Ostapenko	FWD	KNA	22	0	656	3
+																		245	Pavel Gromov	MID	KTG	4	0	106	7.3		245	Luka Kalinin	DEF	FSD	28	25	2254	2		245	Denis Poltavsky	FWD	LGU	26	7	1148	3
+																		246	Efim Kharitonov	DEF	KVU	1	1	50	7.3		246	Oleg Belinsky	GK	KNA	28	28	2520	2		246	Farid Panganiban	GK	KVC	28	28	2520	3
+																		247	Valery Kulagin	MID	SVP	3	1	119	7.0		247	Soren Halloran	DEF	ZYR	1	1	60	1		247	Efim Kharitonov	DEF	KVU	1	1	50	2
+																		248	Vasily Korolev	MID	VGW	1	0	40	7.0		248	Vsevolod Safonov	MID	FSD	1	1	51	1		248	Roman Terekhov	MID	LGU	5	2	225	2
+																		249	Anatoly Shiryaev	DEF	ZYR	10	0	297	6.9		249	Vasily Korolev	MID	VGW	1	0	40	1		249	Maksim Lukin	MID	ZYR	5	0	150	2
+																		250	Danil Meleshko	DEF	VKR	8	3	301	6.9		250	Elias Kalinin	DEF	ATW	2	0	61	1		250	Artem Lebedev	DEF	MVC	5	1	138	2
+																		251	Zinoviy Naoumov	DEF	BRT	6	0	128	6.8		251	Valery Kulagin	MID	SVP	3	1	119	1		251	Arseny Vorobyov	DEF	MVC	6	0	126	2
+																		252	Koceïla Idir	MID	BRT	12	1	377	6.8		252	Ranjit Mohanty	FWD	KVC	3	0	54	1		252	Siegfried Eichel	MID	VGW	6	1	115	2
+																		253	Yulian Sobol	MID	KVC	10	1	278	6.8		253	Idris Davydov	FWD	MVC	4	2	169	1		253	Bronislav Aleksandrov	DEF	SVP	7	0	158	2
+																		254	Roman Terekhov	MID	LGU	5	2	225	6.8		254	Kirill Demchenko	MID	VKR	4	4	210	1		254	Danil Meleshko	DEF	VKR	8	3	301	2
+																		255	Soren Bolshakov	DEF	FSD	8	1	252	6.8		255	Kirill Antonov	FWD	KTG	4	1	116	1		255	Sergei Grozdev	DEF	KNA	8	2	227	2
+																		256	Bronislav Aleksandrov	DEF	SVP	7	0	158	6.8		256	Ermolai Kuzmin	DEF	SKM	5	0	91	1		256	Soren Bolshakov	DEF	FSD	8	1	252	2
+																		257	Leonti Popov	DEF	BRT	7	7	404	6.8		257	Arseny Vorobyov	DEF	MVC	6	0	126	1		257	Alexandr Kozel	MID	KVU	9	1	211	2
+																		258	Kirill Demchenko	MID	VKR	4	4	210	6.8		258	Andrei Tursunov	MID	FKS	6	1	146	1		258	Maxim Voronin	FWD	MVC	15	1	436	2
+																		259	Vsevolod Safonov	MID	FSD	1	1	51	6.8		259	Svyatoslav Mironov	DEF	MVC	16	6	535	1		259	Panoub Sobekhotep	GK	LGU	28	28	2520	2
+																		260	Arkady Maslov	FWD	ATW	9	1	216	6.7		260	Rodya Romanov	DEF	BRT	21	4	663	1		260	Kirill Efremov	MID	ATW	1	1	49	1
+																		261	Petr Savin	MID	SKM	2	0	52	6.7		261	Matteo Lindqvist	DEF	VKR	26	3	973	1		261	Petr Savin	MID	SKM	2	0	52	1
+																		262	Aleksandr Kolesnikov	FWD	BRT	8	2	239	6.7		262	David Martelev	DEF	VGW	27	23	1435	1		262	Ostap Voronov	MID	FKS	2	2	114	1
+																		263	Taras Korolev	DEF	FSD	8	4	331	6.7		263	Dmitri Lukyanov	DEF	FKS	28	23	1999	1		263	Pavel Gromov	MID	KTG	4	0	106	1
+																		264	Ilya Belyaev	FWD	SKM	13	1	411	6.7		264	Nikolai Baranov	DEF	MVC	28	23	2186	1		264	Kirill Demchenko	MID	VKR	4	4	210	1
+																		265	Maksim Lukin	MID	ZYR	5	0	150	6.7		265	Aleksandr Volkov	GK	KTG	28	28	2520	1		265	Ermolai Kuzmin	DEF	SKM	5	0	91	1
+																		266	Sergei Grozdev	DEF	KNA	8	2	227	6.7		266	Mikhail Koval	DEF	KNA	28	24	2253	1		266	Arkady Maslov	FWD	ATW	9	1	216	1
+																		267	Zakhar Grozdev	MID	LGU	8	0	193	6.7											267	Sigurd Shilov	FWD	SVP	9	0	207	1
+																		268	Lyudomir Shubin	MID	FSD	12	0	339	6.7											268	Arseniy Nikolayev	FWD	KVC	13	2	460	1
+																		269	Kevin Martinov	DEF	VGW	2	1	63	6.7											269	Mark Avdeyev	MID	ZYR	20	3	659	1
+																		270	Radek Zelenka	MID	KVC	1	0	24	6.7											270	Vadim Kolesnik	FWD	VKR	23	3	773	1
+																		271	Konstantin Sergeev	DEF	KNA	1	0	26	6.7											271	Ilianov Dimitriev	FWD	SKM	27	6	996	1
+																		272	Andrei Tursunov	MID	FKS	6	1	146	6.7											272	Konstantin Bessmertny	FWD	ATW	28	5	1112	1
+																		273	Kasimir Kuzmin	MID	FSD	9	2	289	6.7											273	Pyotor Kirilov	GK	SVP	28	28	2520	1
+																		274	Sigurd Shilov	FWD	SVP	9	0	207	6.7											274	Rui Deng	GK	KVU	28	28	2520	1
+																		275	Tavish Asante	DEF	KTG	5	1	167	6.7											275	Igor Medvedev	GK	SKM	28	28	2520	1
+																		276	Kirill Antonov	FWD	KTG	4	1	116	6.7											276	Oleg Belinsky	GK	KNA	28	28	2520	1
+																		277	Aleksandr Rodionov	DEF	KVU	2	0	76	6.7
+																		278	Ostap Voronov	MID	FKS	2	2	114	6.7
+																		279	Arseny Maksimov	MID	VGW	2	1	79	6.7
+																		280	Ranjit Mohanty	FWD	KVC	3	0	54	6.7
+																		281	Alexandr Kozel	MID	KVU	9	1	211	6.6
+																		282	Arseny Vorobyov	DEF	MVC	6	0	126	6.6
+																		283	Elias Kalinin	DEF	ATW	2	0	61	6.6
+																		284	Siegfried Eichel	MID	VGW	6	1	115	6.6
+																		285	Viktor Ivanov	MID	VGW	11	3	343	6.6
+																		286	Ermolai Kuzmin	DEF	SKM	5	0	91	6.6
+																		287	Petros Nogedi	DEF	KVU	7	0	112	6.6
+																		288	Denis Baranov	MID	KTG	6	1	178	6.6
+																		289	Zakhar Vlasov	MID	VKR	2	0	45	6.6
+																		290	Varnava Aleksandrov	MID	KVU	2	0	47	6.6
+																		291	Artem Lebedev	DEF	MVC	5	1	138	6.5
+																		292	Mark Sidorenko	MID	VKR	10	0	291	6.5
+																		293	Idris Davydov	FWD	MVC	4	2	169	6.5
+																		294	Lennart Seppänen	DEF	KVU	11	3	310	6.4
+																		295	Soren Halloran	DEF	ZYR	1	1	60	6.3
+																		296	Julius Seppänen	DEF	KVC	1	1	54	6.1
+																		297	Kirill Efremov	MID	ATW	1	1	49	4.6
