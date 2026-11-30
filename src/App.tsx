@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo, Fragment } from "react";
+import { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo, useId, Fragment } from "react";
 import headerImg from "./header.png";
 // Read off public/stadiums at build time -- see the stadium-manifest plugin in
 // vite.config.js. Adding a photograph is the whole job; there is no list to update.
@@ -3780,10 +3780,27 @@ function UxPop({ at, children }) {
 // A PLAYER'S PORTRAIT CUT OUT FOR A BANNER: his own picture (public/avium/players, transparent behind him) standing on the
 // banner's foot, or with none on file a drawn head and shoulders in the banner's own ink, since the app's placeholder is a
 // disc on white made for the round tokens. Keyed on the name where it is drawn, so the next man starts at his own picture.
+// The drawn one is PlayerFace's figure (head, neck, shoulders, a jersey's collar) without its disc, in the banner's ink
+// (ui.css), lit from above by a white veil that fades down it, so the round tokens and the banners draw the same man.
+function UxFaceDrawn() {
+  const id = useId().replace(/:/g, "");
+  const fig = <><path d="M5 64c.8-10.6 6.8-17.6 15.4-20.4l6.8-2.4c1.4 2.8 2.9 4.9 4.8 6.6 1.9-1.7 3.4-3.8 4.8-6.6l6.8 2.4C52.2 46.4 58.2 53.4 59 64z" />
+    <path d="M32 13c5.9 0 9.6 4.5 9.6 10.9 0 4.1-1.3 7.4-3.5 9.6-1.8 1.8-3.9 2.9-6.1 2.9s-4.3-1.1-6.1-2.9c-2.2-2.2-3.5-5.5-3.5-9.6 0-6.4 3.7-10.9 9.6-10.9z" /></>;
+  return (
+    <svg viewBox="5 10 54 54" aria-hidden="true">
+      <defs><linearGradient id={"uxf" + id} x1="0" y1="12" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#fff" stopOpacity=".28" /><stop offset=".55" stopColor="#fff" stopOpacity=".06" /><stop offset="1" stopColor="#000" stopOpacity=".12" /></linearGradient></defs>
+      {fig}
+      <path d="M26.6 40.6 32 48.4 37.4 40.6z" /><path d="M26.6 40.6 32 48.4 37.4 40.6z" fill="#000" fillOpacity=".3" />
+      <path d="M27.6 33.8h8.8l1 7.1c0 0-2.6 2.6-5.8 2.6s-5.8-2.6-5.8-2.6z" />
+      <path d="M27.6 33.8h8.8l1 7.1c0 0-2.6 2.6-5.8 2.6s-5.8-2.6-5.8-2.6z" fill="#000" fillOpacity=".16" />
+      <g fill={`url(#uxf${id})`}>{fig}</g>
+      <path d="M27.4 41.4 32 47.6 36.6 41.4" fill="none" stroke="#000" strokeOpacity=".22" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>);
+}
 function UxFace({ name }) {
   const src = useNormFirst(shotChain(name).slice(0, -1), "portrait");
-  if (src === false) return (
-    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="19" /><path d="M8 100c3-27 20-40 42-40s39 13 42 40z" /></svg>);
+  if (src === false) return <UxFaceDrawn />;
   if (!src) return null;
   return <img src={src} alt="" draggable={false} />;
 }
@@ -6319,9 +6336,36 @@ const TraitCard = () => {
 // A face shows the first of his spellings on file, evened out to the house portrait (src/imgnorm.js), or the placeholder.
 // The answer is kept for the session, so a face mounted again (the full-time picture is drawn from a second copy of the
 // page) has its picture at once instead of asking for the missing spellings again (user, 11 October 2026).
+// A man with no picture of his own gets a drawn one (the user, 2 December 2026: the white placeholder disc replaced with "a
+// custom-made one, similar to the one in the player page, but better and more fitting"): the token in the theme's own panel
+// colours, lit from above, a head, neck and shoulders in its muted ink with a jersey's collar, ringed in its border colour.
+const PlayerFace = ({ size, style }) => {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true"
+         style={{ display: "block", flexShrink: 0, borderRadius: "50%", overflow: "hidden", ...style }}>
+      <defs>
+        <radialGradient id={"pfb" + id} cx=".5" cy=".28" r=".8">
+          <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--chrome-muted) 20%, var(--chrome-panel))" }} />
+          <stop offset="1" style={{ stopColor: "var(--chrome-bg2)" }} /></radialGradient>
+        <linearGradient id={"pff" + id} x1="0" y1="10" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--chrome-muted) 84%, var(--chrome-panel))" }} />
+          <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--chrome-muted) 38%, var(--chrome-panel))" }} /></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill={`url(#pfb${id})`} />
+      <g fill={`url(#pff${id})`}>
+        <path d="M5 64c.8-10.6 6.8-17.6 15.4-20.4l6.8-2.4c1.4 2.8 2.9 4.9 4.8 6.6 1.9-1.7 3.4-3.8 4.8-6.6l6.8 2.4C52.2 46.4 58.2 53.4 59 64z" />
+        <path d="M27.6 33.8h8.8l1 7.1c0 0-2.6 2.6-5.8 2.6s-5.8-2.6-5.8-2.6z" opacity=".78" />
+        <path d="M32 13c5.9 0 9.6 4.5 9.6 10.9 0 4.1-1.3 7.4-3.5 9.6-1.8 1.8-3.9 2.9-6.1 2.9s-4.3-1.1-6.1-2.9c-2.2-2.2-3.5-5.5-3.5-9.6 0-6.4 3.7-10.9 9.6-10.9z" />
+      </g>
+      <path d="M27.4 41.4 32 47.6 36.6 41.4" fill="none" style={{ stroke: "var(--chrome-bg2)" }} strokeWidth="1.5" strokeLinejoin="round" opacity=".55" />
+      <circle cx="32" cy="32" r="31.4" fill="none" style={{ stroke: "var(--chrome-border)" }} strokeWidth="1.2" />
+    </svg>);
+};
 const PlayerShot = ({ name, size, style }) => {
-  const src = useNormFirst(shotChain(name), "portrait");
+  const src = useNormFirst(shotChain(name).slice(0, -1), "portrait");
   const st = { width: size, height: size, borderRadius: "50%", objectFit: "cover", display: "block", background: "var(--chrome-bg-dd)", ...style };
+  if (src === false) return <PlayerFace size={size} style={style} />;
   return (src ? <img src={src} alt="" draggable={false} style={st} /> : <span aria-hidden="true" style={st} />
   );
 };
