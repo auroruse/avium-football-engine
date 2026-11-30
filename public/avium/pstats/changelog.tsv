@@ -1,5 +1,5 @@
 SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
-1932	World Cup	Heliodoro Medina	AEM	DEF	59	62
+1932	World Cup	Heliodoro Medina	MSK	DEF	59	62
 1932	World Cup	Axel Berg	LVO	GK	76	78
 1932	World Cup	Jesus Halconero	ASK	FWD	80	83
 1932	World Cup	Otar Tvalchrelidze	IX	DEF	56	59
@@ -727,14 +727,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Nikoloz Nadaraia	IX1	GK	59	58
 1934	EUFA Championship	Otar Tvalchrelidze	IX1	DEF	59	58
 1934	EUFA Championship	Toghrul Bakhshiyev	IX1	DEF	64	65
-1934	CONSEAF Championship	Ildefonso Morón	AEM	FWD	56	58
-1934	CONSEAF Championship	Khalil Alami	AEM	MID	54	56
-1934	CONSEAF Championship	Montasir El Andaloussi	AEM	DEF	64	62
-1934	CONSEAF Championship	Soufiane Lahlou	AEM	FWD	55	57
-1934	CONSEAF Championship	Heliodoro Medina	AEM	DEF	62	61
-1934	CONSEAF Championship	Noureddine Mansouri	AEM	MID	55	56
-1934	CONSEAF Championship	Rachid Benchekroun	AEM	DEF	62	61
-1934	CONSEAF Championship	Taoufik Amrani	AEM	MID	54	55
+1934	CONSEAF Championship	Ildefonso Morón	MSK	FWD	56	58
+1934	CONSEAF Championship	Khalil Alami	MSK	MID	54	56
+1934	CONSEAF Championship	Montasir El Andaloussi	MSK	DEF	64	62
+1934	CONSEAF Championship	Soufiane Lahlou	MSK	FWD	55	57
+1934	CONSEAF Championship	Heliodoro Medina	MSK	DEF	62	61
+1934	CONSEAF Championship	Noureddine Mansouri	MSK	MID	55	56
+1934	CONSEAF Championship	Rachid Benchekroun	MSK	DEF	62	61
+1934	CONSEAF Championship	Taoufik Amrani	MSK	MID	54	55
 1934	VAFC Championship	Wolfgang Steinberg	AGN	FWD	52	49
 1934	VAFC Championship	Joseph Nanau	AGN	GK	50	48
 1934	VAFC Championship	Philemon Iroga	AGN	FWD	48	46
@@ -1179,8 +1179,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Bastien Shengelia	IX1	FWD	76	74
 1934	EUFA Championship	Hayk Khitaryan	IX1	MID	82	81
 1934	EUFA Championship	Kakha Kvernadze	IX1	MID	83	85
-1934	CONSEAF Championship	Yassine Benali	AEM	GK	81	82
-1934	CONSEAF Championship	Youssef Valverde	AEM	MID	82	83
+1934	CONSEAF Championship	Yassine Benali	MSK	GK	81	82
+1934	CONSEAF Championship	Youssef Valverde	MSK	MID	82	83
 1934	EUFA Championship	Arthur Kohlberg	ALE	DEF	81	82
 1934	EUFA Championship	Dirk Platz	ALE	FWD	81	80
 1934	EUFA Championship	Ime Paulsen	ALE	MID	84	82
@@ -1681,9 +1681,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Western WC Qualifiers	Vlasios Nikolaou	AST	DEF	74	73
 1935	Eastern WC Qualifiers	Carnig Chalikyan	IX1	FWD	58	59
 1935	Eastern WC Qualifiers	Kakha Kvernadze	IX1	MID	85	86
-1935	Western WC Qualifiers	Heliodoro Medina	AEM	DEF	61	62
-1935	Western WC Qualifiers	Montasir El Andaloussi	AEM	DEF	62	63
-1935	Western WC Qualifiers	Youssef Valverde	AEM	MID	83	84
+1935	Western WC Qualifiers	Heliodoro Medina	MSK	DEF	61	62
+1935	Western WC Qualifiers	Montasir El Andaloussi	MSK	DEF	62	63
+1935	Western WC Qualifiers	Youssef Valverde	MSK	MID	83	84
 1935	Eastern WC Qualifiers	Lewis Bardsley	ELV	MID	88	89
 1935	Eastern WC Qualifiers	Gunner Cannon	ELV	MID	81	80
 1935	Eastern WC Qualifiers	Jabari Hess	ELV	DEF	75	74
@@ -2013,14 +2013,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	World Cup	Sofiane Mansouri	CNM	FWD	82	83
 1935	World Cup	Chérif Guerroudj	CNM	FWD	71	70
 1935	World Cup	Lakhdar Meziane	CNM	FWD	68	69
-1935	World Cup	Yassine Benali	AEM	GK	82	83
-1935	World Cup	Zakaria Bouhaddou	AEM	MID	77	78
-1935	World Cup	Montasir El Andaloussi	AEM	DEF	63	64
-1935	World Cup	Heliodoro Medina	AEM	DEF	62	63
-1935	World Cup	Rachid Benchekroun	AEM	DEF	61	62
-1935	World Cup	Badr Chraibi	AEM	DEF	56	57
-1935	World Cup	Idriss Messaoudi	AEM	MID	56	57
-1935	World Cup	Othmane El Fassi	AEM	MID	56	57
+1935	World Cup	Yassine Benali	MSK	GK	82	83
+1935	World Cup	Zakaria Bouhaddou	MSK	MID	77	78
+1935	World Cup	Montasir El Andaloussi	MSK	DEF	63	64
+1935	World Cup	Heliodoro Medina	MSK	DEF	62	63
+1935	World Cup	Rachid Benchekroun	MSK	DEF	61	62
+1935	World Cup	Badr Chraibi	MSK	DEF	56	57
+1935	World Cup	Idriss Messaoudi	MSK	MID	56	57
+1935	World Cup	Othmane El Fassi	MSK	MID	56	57
 1935	World Cup	Iker Sasieta Gorriti	IX	GK	74	73
 1935	World Cup	Xabier Aranburu Sasi	IX	DEF	74	73
 1935	World Cup	Albrecht Von Haast	ANH	MID	68	67
@@ -4292,7 +4292,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Nations League	Olander Strandberg	SKJ	DEF	85	86
 1935	Nations League	Rocco De Luca	ESU	MID	85	86
 1935	Nations League	Matías Salcedo	ASK	FWD	84	85
-1935	Nations League	Yassine Benali	AEM	GK	83	84
+1935	Nations League	Yassine Benali	MSK	GK	83	84
 1935	Nations League	Ashkan Mahdavi	VAR	MID	83	84
 1935	Nations League	Sudhir Chakraborty	NSH	MID	83	84
 1935	Nations League	James Smith	ELV	DEF	80	81
@@ -4479,7 +4479,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1936	World Cup	Gyan Hansda	ENR	MID	68	67
 1936	World Cup	Vusumuzi Zoulou	ASP	MID	67	66
 1936	World Cup	Dhanushkodi Thuraisingam	ARU	FWD	65	64
-1936	World Cup	Montasir El Andaloussi	AEM	DEF	64	63
+1936	World Cup	Montasir El Andaloussi	MSK	DEF	64	63
 1936	World Cup	Somaru Markam	ENR	DEF	64	63
 1936	World Cup	Jaroslav Navrátil	AKN	MID	64	63
 1936	World Cup	Raphael Simet	AKN	FWD	62	61
@@ -4487,7 +4487,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1936	World Cup	Tivadar Lakatos	GUP	MID	61	60
 1936	World Cup	Eleu Pokipala	AED	FWD	60	59
 1936	World Cup	Aloysius Kaviu	AKN	DEF	60	59
-1936	World Cup	Anass Berrada	AEM	DEF	60	59
+1936	World Cup	Anass Berrada	MSK	DEF	60	59
 1936	World Cup	Kaiwi Kanakaole	AED	GK	59	58
 1936	World Cup	Galsan Badmaev	AXE	MID	58	57
 1936	World Cup	Rajesh Narayan	ANB	FWD	57	56
