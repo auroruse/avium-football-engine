@@ -3179,3 +3179,1844 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-30T12:26:57.600Z	t0193	Inter Mantova	fee	14000000	p1204	auroruse
 1936	2026-11-30T12:27:40.511Z	t0225	Bankoku Genkai	fee	-25000000	p0932	auroruse
 1936	2026-11-30T12:27:40.511Z	t0056	Atletico Olisibona	fee	25000000	p0932	auroruse
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	gate	122181000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	prize	64617000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	commercial	90909000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	wages	-185747000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	staff	-7745000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	ground	-11329000		books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	ops	-26880000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	ops	-27273000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	ops	-7357000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	ops	-8379000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0001	Arminia Berelstein	ops	-2206000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	gate	74157000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	prize	80535000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	commercial	56237000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	wages	-149720000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	staff	-5008000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	ground	-6577000		books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	ops	-16315000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	ops	-16871000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	ops	-8630000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	ops	-7816000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0002	Alemannia Haneburg 1900	ops	-1737000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	gate	54129000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	prize	21105000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	commercial	44979000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	wages	-100324000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	staff	-3144000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	ground	-6496000		books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	ops	-11908000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	ops	-13494000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	ops	-3876000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	ops	-8269000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0003	SpVgg Leinenfeld	ops	-1750000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	gate	23869000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	prize	7022000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	commercial	8075000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	wages	-33950000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	staff	-1974000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	ground	-5836000		books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	ops	-5251000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	ops	-2423000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	ops	-1006000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	ops	-2070000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0004	Fortuna Hammersburg 01	ops	-524000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	gate	42197000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	prize	42779000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	commercial	55101000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	wages	-109780000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	staff	-2315000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	ground	-4304000		books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	ops	-9283000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	ops	-16530000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	ops	-5610000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	ops	-8227000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0005	FC Eisenfeld 02	ops	-2142000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	gate	42157000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	prize	23023000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	commercial	31986000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	wages	-79513000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	staff	-2409000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	ground	-5059000		books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	ops	-9275000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	ops	-9596000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	ops	-4029000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	ops	-8533000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0006	Veynacher SC	ops	-3280000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	gate	57330000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	prize	38061000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	commercial	60980000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	wages	-117166000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	staff	-2414000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	ground	-5316000		books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	ops	-12613000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	ops	-18294000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	ops	-5232000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	ops	-9810000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0007	Sparta Amberdam	ops	-2683000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	gate	48182000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	prize	32642000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	commercial	26171000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	wages	-80571000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	staff	-2210000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	ground	-4681000		books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	ops	-10600000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	ops	-7851000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	ops	-4799000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	ops	-7325000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0008	Prauvenburger Kickers	ops	-2463000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	gate	47341000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	prize	3837000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	commercial	29019000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	wages	-63665000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	staff	-1882000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	ground	-5681000		books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	ops	-10415000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	ops	-8706000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	ops	-2494000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	ops	-8609000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0009	SV Bairath Mürrental	ops	-1985000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	gate	40351000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	prize	17268000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	commercial	40917000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	wages	-77210000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	staff	-1785000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	ground	-4842000		books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	ops	-8877000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	ops	-12275000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	ops	-3569000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	ops	-8227000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0010	Eintracht Eisenfeld	ops	-2142000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	gate	35104000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	prize	11512000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	commercial	27815000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	wages	-59305000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	staff	-1927000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	ground	-4213000		books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	ops	-7723000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	ops	-8345000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	ops	-3108000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	ops	-7325000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0011	Velesi Prauvenburg	ops	-2463000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	gate	65659000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	prize	19186000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	commercial	37637000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	wages	-104157000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	staff	-1479000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	ground	-8431000		books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	ops	-14445000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	ops	-11291000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	ops	-3722000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	ops	-8533000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0012	VfB Veynach	ops	-3280000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	gate	53850000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	prize	44698000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	commercial	50253000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	wages	-98214000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	staff	-2059000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	ground	-5493000		books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	ops	-11847000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	ops	-15076000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	ops	-5763000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	ops	-10081000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0013	HFC Zürmark	ops	-2392000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	gate	17305000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	prize	6632000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	commercial	5297000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	wages	-27898000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	staff	-890000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	ground	-5007000		books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	ops	-3807000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	ops	-1589000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	ops	-975000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	ops	-1602000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0014	VfL Franmark	ops	-380000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	gate	16793000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	prize	5852000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	commercial	5490000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	wages	-24295000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	staff	-857000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	ground	-4995000		books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	ops	-3694000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	ops	-1647000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	ops	-913000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	ops	-1701000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0015	FC Randstadt	ops	-663000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	gate	37445000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	prize	15349000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	commercial	27491000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	wages	-64490000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	staff	-1517000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	ground	-4493000		books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	ops	-8238000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	ops	-8247000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	ops	-3415000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	ops	-7730000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0016	Brimunder TV	ops	-1850000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	gate	46817000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	prize	13430000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	commercial	29130000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	wages	-69667000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	staff	-1253000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	ground	-5618000		books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	ops	-10300000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	ops	-8739000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	ops	-3262000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	ops	-7878000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0017	TSV 1912 Sturnheim	ops	-2002000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	gate	42128000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	prize	7674000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	commercial	24799000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	wages	-52712000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	staff	-1554000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	ground	-5055000		books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	ops	-9268000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	ops	-7440000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	ops	-2801000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	ops	-7811000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0018	1. SC Nürbrecht 1888	ops	-1785000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	cap	-20999000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	gate	12095000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	prize	6242000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	commercial	3673000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	wages	-22898000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	staff	-1736000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	ground	-2622000		books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	ops	-2661000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	ops	-1102000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	ops	-944000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	ops	-1490000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0019	RasenBallsport Züharin	ops	-605000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	gate	24125000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	prize	5756000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	commercial	24117000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	wages	-54221000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	staff	-1575000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	ground	-2895000		books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	ops	-5308000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	ops	-7235000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	ops	-2648000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	ops	-7513000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0020	SSC Viseramünde	ops	-2142000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	gate	37752000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	prize	9593000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	commercial	23895000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	wages	-58148000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	staff	-859000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	ground	-4530000		books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	ops	-8305000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	ops	-7169000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	ops	-2955000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	ops	-7783000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0021	Dräsdner SC	ops	-2080000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	gate	11396000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	prize	5462000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	commercial	3581000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	wages	-19670000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	staff	-797000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	ground	-2295000		books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	ops	-2507000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	ops	-1074000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	ops	-882000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	ops	-1490000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0022	Magdelstein 95	ops	-532000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	gate	14482000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	prize	3901000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	commercial	4548000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	wages	-18311000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	staff	-836000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	ground	-2363000		books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	ops	-3186000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	ops	-1364000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	ops	-757000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	ops	-1527000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0023	1. FC Akenau	ops	-457000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	gate	15760000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	prize	3511000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	commercial	5311000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	wages	-19615000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	staff	-1746000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	ground	-2881000		books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	ops	-3467000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	ops	-1593000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	ops	-726000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	ops	-1612000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0024	TSG Kolmar	ops	-431000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	gate	21462000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	prize	5072000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	commercial	9053000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	wages	-26059000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	staff	-701000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	ground	-5107000		books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	ops	-4722000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	ops	-2716000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	ops	-850000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	ops	-2903000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0025	FC Bersel	ops	-530000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	gate	37365000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	tv	27340000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	prize	1919000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	commercial	35894000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	wages	-38473000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	staff	-2417000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	ground	-4484000		books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	ops	-8220000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	ops	-10768000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	ops	-2341000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	ops	-9514000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0026	VSV Eynde	ops	-2476000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	gate	18897000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	prize	4291000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	commercial	6356000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	wages	-19046000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	staff	-461000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	ground	-2934000		books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	ops	-4157000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	ops	-1907000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	ops	-788000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	ops	-2080000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0027	Union Karlsberg 1902	ops	-441000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	gate	15841000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	prize	4682000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	commercial	4948000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	wages	-18063000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	staff	-796000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	ground	-3579000		books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	ops	-3485000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	ops	-1484000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	ops	-819000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	ops	-1750000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0028	TuSpo Mürrental	ops	-522000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	gate	9783000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	prize	1561000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	commercial	3377000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	wages	-12276000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	staff	-506000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	ground	-2505000		books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	ops	-2152000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	ops	-1013000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	ops	-570000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	ops	-1603000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0029	Rot-Weiß Erpesfurt	ops	-490000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	gate	15472000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	prize	2731000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	commercial	5627000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	wages	-16134000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	staff	-713000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	ground	-3404000		books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	ops	-3404000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	ops	-1688000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	ops	-663000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	ops	-2070000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0030	SC St. Paulsen	ops	-524000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	gate	10894000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	prize	1951000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	commercial	3741000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	wages	-13222000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	staff	-1137000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	ground	-2569000		books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	ops	-2397000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	ops	-1122000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	ops	-601000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	ops	-1637000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0031	SSVg Saalebergen	ops	-450000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	gate	15525000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	prize	3121000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	commercial	5113000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	wages	-14909000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	staff	-975000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	ground	-3845000		books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	ops	-3416000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	ops	-1534000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	ops	-694000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	ops	-2050000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0032	FC Zürmark	ops	-505000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	gate	12247000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	prize	2341000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	commercial	4348000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	wages	-14664000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	staff	-452000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	ground	-2324000		books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	ops	-2694000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	ops	-1304000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	ops	-632000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	ops	-1713000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0033	HVC Grunnen	ops	-548000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	gate	16677000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	prize	390000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	commercial	6430000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	wages	-13441000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	staff	-515000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	ground	-3546000		books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	ops	-3669000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	ops	-1929000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	ops	-476000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	ops	-2142000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0034	VfL Maintal	ops	-397000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	gate	11032000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	prize	1170000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	commercial	3689000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	wages	-10713000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	staff	-312000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	ground	-2313000		books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	ops	-2427000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	ops	-1107000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	ops	-538000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	ops	-1705000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0035	Sportsfreunde Falkenberg	ops	-475000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	gate	8400000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	tv	5559000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	prize	780000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	commercial	2869000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	wages	-9430000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	staff	-363000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	ground	-2203000		books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	ops	-1848000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	ops	-861000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	ops	-507000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	ops	-1638000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0036	Lindner SV	ops	-800000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	gate	183857000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	prize	48194000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	commercial	107102000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	wages	-220315000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	staff	-8560000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	ground	-13238000		books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	ops	-40449000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	ops	-32131000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	ops	-5652000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	ops	-7742000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0045	Stade Lutècienne	ops	-478000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	gate	90903000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	prize	50210000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	commercial	44440000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	wages	-134350000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	staff	-3438000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	ground	-5039000		books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	ops	-19999000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	ops	-13332000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	ops	-5813000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	ops	-6066000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0047	Olympique de Lyonara	ops	-451000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	gate	23288000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	prize	3742000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	commercial	29105000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	wages	-58135000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	staff	-1956000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	ground	-2801000		books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	ops	-5123000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	ops	-8732000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	ops	-2096000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	ops	-5945000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0049	RC Carnelune	ops	-467000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	gate	81334000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	prize	36452000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	commercial	52108000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	wages	-100796000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	staff	-2740000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	ground	-6507000		books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	ops	-17893000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	ops	-15632000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	ops	-4712000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	ops	-7742000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0050	Universite Lutéce	ops	-478000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	gate	36942000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	prize	7484000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	commercial	45554000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	wages	-64639000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	staff	-2385000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	ground	-4433000		books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	ops	-8127000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	ops	-13666000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	ops	-2395000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	ops	-8509000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0052	ARF Brulignon	ops	-493000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	gate	56529000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	prize	22668000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	commercial	48323000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	wages	-90092000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	staff	-2233000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	ground	-4070000		books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	ops	-12436000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	ops	-14497000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	ops	-3610000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	ops	-9357000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0053	Luzilbourg City	ops	-578000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	gate	14190000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	tv	22452000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	prize	11226000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	commercial	14663000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	wages	-42071000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	staff	-1269000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	ground	-1703000		books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	ops	-3122000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	ops	-4399000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	ops	-2694000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	ops	-6021000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0054	Club des Marins	ops	-702000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	gate	20244000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	prize	52549000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	commercial	40102000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	wages	-73152000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	staff	-3076000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	ground	-1417000		books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	ops	-4454000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	ops	-12031000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	ops	-5789000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	ops	-5960000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0055	Club Aviación	ops	-492000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	gate	30816000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	prize	22513000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	commercial	35753000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	wages	-69232000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	staff	-1732000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	ground	-2589000		books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	ops	-6780000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	ops	-10726000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	ops	-3386000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	ops	-5999000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0056	Atletico Olisibona	ops	-955000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	gate	10599000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	prize	19578000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	commercial	17731000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	wages	-45208000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	staff	-1344000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	ground	-890000		books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	ops	-2332000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	ops	-5319000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	ops	-3151000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	ops	-5529000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0057	Club Gimnastico	ops	-799000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	gate	13542000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	prize	8807000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	commercial	14897000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	wages	-40595000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	staff	-1020000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	ground	-1625000		books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	ops	-2979000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	ops	-4469000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	ops	-2290000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	ops	-4937000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0058	Calé CF	ops	-639000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	gate	11713000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	prize	5871000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	commercial	16679000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	wages	-38510000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	staff	-573000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	ground	-1406000		books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	ops	-2577000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	ops	-5004000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	ops	-2055000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	ops	-4719000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0059	Deportivo Velazquita	ops	-602000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	gate	11080000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	prize	11742000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	commercial	18875000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	wages	-37667000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	staff	-1067000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	ground	-1330000		books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	ops	-2438000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	ops	-5663000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	ops	-2525000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	ops	-5373000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0060	CA Sarakusta	ops	-608000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	gate	5266000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	prize	37485000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	commercial	20569000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	wages	-49262000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	staff	-509000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	ground	-442000		books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	ops	-1159000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	ops	-6171000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	ops	-4584000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	ops	-4499000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0061	Real Castavera	ops	-526000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	gate	4275000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	tv	19815000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	prize	2936000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	commercial	12538000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	wages	-26341000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	staff	-271000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	ground	-513000		books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	ops	-941000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	ops	-3761000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	ops	-1820000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	ops	-4553000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0062	Real Toletaña	ops	-529000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	gate	61147000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	prize	38489000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	commercial	49623000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	wages	-116037000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	staff	-2391000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	ground	-5809000		books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	ops	-13452000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	ops	-14887000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	ops	-5228000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	ops	-6565000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0124	Winscor FC	ops	-862000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	gate	103850000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	prize	56111000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	commercial	88665000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	wages	-159493000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	staff	-4918000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	ground	-10295000		books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	ops	-22847000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	ops	-26600000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	ops	-6638000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	ops	-9337000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0125	Toteham Lilywhite	ops	-1152000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	gate	60617000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	prize	17055000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	commercial	25948000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	wages	-86008000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	staff	-2860000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	ground	-7526000		books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	ops	-13336000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	ops	-7784000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	ops	-3513000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	ops	-7030000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0126	Manceshire City	ops	-813000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	cap	-4245000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	gate	37764000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	prize	11939000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	commercial	21888000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	wages	-66665000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	staff	-2294000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	ground	-4532000		books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	ops	-8308000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	ops	-6566000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	ops	-3104000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	ops	-6386000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0127	Brunlea Rovers	ops	-844000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	gate	30713000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	prize	13644000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	commercial	25775000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	wages	-70050000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	staff	-3530000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	ground	-3686000		books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	ops	-6757000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	ops	-7733000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	ops	-3240000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	ops	-6474000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0128	Prestune-Chicheham	ops	-823000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	gate	29160000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	prize	10233000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	commercial	29136000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	wages	-63348000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	staff	-2362000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	ground	-3499000		books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	ops	-6415000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	ops	-8741000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	ops	-2968000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	ops	-7880000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0129	Britelme FC	ops	-1583000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	gate	45907000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	prize	15350000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	commercial	24825000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	wages	-70075000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	staff	-2616000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	ground	-5509000		books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	ops	-10100000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	ops	-7448000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	ops	-3377000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	ops	-6455000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0130	Broomwich Albion	ops	-1061000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	gate	53678000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	prize	22172000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	commercial	24280000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	wages	-85657000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	staff	-3309000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	ground	-8520000		books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	ops	-11809000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	ops	-7284000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	ops	-3923000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	ops	-7156000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0131	Gallican FC	ops	-1878000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	gate	62437000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	prize	33283000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	commercial	20981000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	wages	-86977000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	staff	-3246000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	ground	-6189000		books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	ops	-13736000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	ops	-6294000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	ops	-4812000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	ops	-6654000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0132	Tyneside United	ops	-1532000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	gate	57018000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	prize	42994000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	commercial	30645000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	wages	-97285000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	staff	-2634000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	ground	-5909000		books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	ops	-12544000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	ops	-9194000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	ops	-5588000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	ops	-6750000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0133	Shefford United	ops	-827000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	gate	69465000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	prize	52700000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	commercial	27667000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	wages	-91334000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	staff	-4119000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	ground	-6886000		books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	ops	-15282000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	ops	-8300000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	ops	-6365000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	ops	-6455000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0134	Estone Mansion	ops	-1061000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	gate	17966000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	prize	64405000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	commercial	17645000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	wages	-83115000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	staff	-6028000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	ground	-1707000		books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	ops	-3953000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	ops	-5294000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	ops	-7301000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	ops	-7314000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0135	Bixby Wanderers	ops	-2713000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	gate	81023000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	prize	6822000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	commercial	47505000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	wages	-93255000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	staff	-2449000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	ground	-9723000		books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	ops	-17825000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	ops	-14252000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	ops	-2695000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	ops	-9337000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0136	Westend FC	ops	-1152000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	gate	83406000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	prize	18761000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	commercial	45482000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	wages	-111284000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	staff	-3006000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	ground	-10009000		books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	ops	-18349000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	ops	-13645000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	ops	-3650000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	ops	-9337000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0137	Armoury FC	ops	-1152000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	gate	22311000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	prize	8528000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	commercial	20172000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	wages	-57424000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	staff	-1408000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	ground	-2677000		books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	ops	-4908000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	ops	-6052000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	ops	-2831000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	ops	-6677000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0138	Piswitch Town	ops	-1182000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	gate	33768000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	prize	23878000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	commercial	23134000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	wages	-72548000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	staff	-1930000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	ground	-4052000		books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	ops	-7429000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	ops	-6940000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	ops	-4059000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	ops	-6351000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0139	Myhailfborough FC	ops	-1422000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	gate	42082000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	prize	1706000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	commercial	23199000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	wages	-57134000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	staff	-1877000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	ground	-5050000		books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	ops	-9258000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	ops	-6960000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	ops	-2285000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	ops	-6455000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0140	Gaelham City	ops	-1061000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	gate	55939000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	prize	20467000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	commercial	26659000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	wages	-70513000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	staff	-2230000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	ground	-6713000		books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	ops	-12307000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	ops	-7998000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	ops	-3786000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	ops	-7030000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0141	Manceshire United	ops	-813000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	gate	50751000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	prize	5117000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	commercial	22067000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	wages	-62266000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	staff	-1626000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	ground	-6090000		books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	ops	-11165000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	ops	-6620000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	ops	-2558000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	ops	-6565000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0142	Winscor Chaplains	ops	-862000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	gate	34039000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	tv	26862000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	prize	3411000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	commercial	19193000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	wages	-52128000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	staff	-1808000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	ground	-4085000		books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	ops	-7489000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	ops	-5758000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	ops	-2422000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	ops	-6394000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0143	Scramrock Rovers	ops	-800000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	gate	440000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	prize	511000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	commercial	35000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	wages	-1205000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	staff	-29000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	ground	-131000		books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	ops	-97000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	ops	-11000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	ops	-59000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	ops	-57000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0169	Okrug JK	ops	-82000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	gate	422000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	prize	308000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	commercial	39000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	wages	-856000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	staff	-28000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	ground	-265000		books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	ops	-93000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	ops	-12000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	ops	-43000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	ops	-60000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0170	Vostamo JK	ops	-80000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	gate	438000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	prize	343000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	commercial	29000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	wages	-821000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	staff	-28000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	ground	-63000		books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	ops	-96000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	ops	-9000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	ops	-46000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	ops	-42000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0171	Kämyrvi FK	ops	-93000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	gate	946000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	prize	404000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	commercial	71000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	wages	-1100000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	staff	-31000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	ground	-108000		books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	ops	-208000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	ops	-21000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	ops	-51000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	ops	-54000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0172	Narovsky JK	ops	-55000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	gate	233000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	prize	272000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	commercial	23000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	wages	-580000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	staff	-20000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	ground	-27000		books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	ops	-51000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	ops	-7000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	ops	-40000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	ops	-39000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0174	Välive FC	ops	-63000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	gate	847000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	prize	290000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	commercial	160000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	wages	-846000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	staff	-29000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	ground	-98000		books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	ops	-186000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	ops	-48000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	ops	-41000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	ops	-71000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0175	JK Pietari 00	ops	-51000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	gate	2406000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	prize	325000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	commercial	161000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	wages	-1273000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	staff	-37000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	ground	-541000		books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	ops	-529000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	ops	-48000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	ops	-44000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	ops	-71000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0176	1830 Pietari JK	ops	-51000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	gate	587000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	prize	332000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	commercial	51000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	wages	-686000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	staff	-22000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	ground	-96000		books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	ops	-129000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	ops	-15000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	ops	-45000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	ops	-62000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0177	Tsirvakka Sudet PS	ops	-63000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	gate	466000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	prize	350000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	commercial	31000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	wages	-645000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	staff	-18000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	ground	-81000		books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	ops	-103000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	ops	-9000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	ops	-46000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	ops	-39000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0178	Inkeri JK	ops	-54000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	gate	353000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	prize	368000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	commercial	39000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	wages	-561000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	staff	-18000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	ground	-40000		books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	ops	-78000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	ops	-12000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	ops	-48000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	ops	-51000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0179	Väärnitsa JS	ops	-74000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	gate	336000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	prize	111000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	commercial	44000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	wages	-465000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	staff	-13000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	ground	-39000		books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	ops	-74000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	ops	-13000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	ops	-27000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	ops	-64000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0180	Murmánska Pyramiidat	ops	-76000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	gate	144000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	prize	404000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	commercial	71000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	wages	-478000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	staff	-14000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	ground	-16000		books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	ops	-32000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	ops	-21000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	ops	-51000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	ops	-54000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0181	Narovsky 1898 JK	ops	-55000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	gate	271000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	prize	386000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	commercial	32000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	wages	-560000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	staff	-11000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	ground	-31000		books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	ops	-60000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	ops	-10000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	ops	-49000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	ops	-60000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0182	Pohjanmaa Union	ops	-80000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	gate	168000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	prize	164000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	commercial	29000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	wages	-501000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	staff	-6000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	ground	-20000		books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	ops	-37000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	ops	-9000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	ops	-31000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	ops	-39000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0183	Karhuja Nowgorod	ops	-54000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	gate	247000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	prize	242000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	commercial	32000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	wages	-387000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	staff	-12000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	ground	-28000		books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	ops	-54000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	ops	-10000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	ops	-38000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	ops	-61000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0184	Åulot Pitkäveneet JK	ops	-67000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	gate	377000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	tv	228000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	prize	296000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	commercial	29000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	wages	-425000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	staff	-13000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	ground	-47000		books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	ops	-83000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	ops	-9000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	ops	-42000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	ops	-57000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0185	Okrug Ilvekset	ops	-82000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	gate	14153000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	prize	17268000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	commercial	7519000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	wages	-29578000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	staff	-485000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	ground	-1189000		books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	ops	-3114000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	ops	-2256000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	ops	-1602000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	ops	-716000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0247	Maccabi Gonen	ops	-126000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	gate	9459000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	prize	7760000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	commercial	4794000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	wages	-13398000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	staff	-640000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	ground	-795000		books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	ops	-2081000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	ops	-1438000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	ops	-841000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	ops	-700000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0248	Hasmonea Eretz	ops	-110000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	gate	7046000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	prize	1226000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	commercial	3690000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	wages	-9196000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	staff	-350000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	ground	-846000		books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	ops	-1550000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	ops	-1107000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	ops	-319000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	ops	-685000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0249	Hapoel Eshkarot	ops	-114000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	gate	13623000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	prize	817000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	commercial	4011000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	wages	-10505000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	staff	-384000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	ground	-1635000		books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	ops	-2997000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	ops	-1203000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	ops	-286000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	ops	-716000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0250	Shimshon Gonen	ops	-126000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	gate	7028000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	prize	2451000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	commercial	3097000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	wages	-9024000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	staff	-296000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	ground	-843000		books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	ops	-1546000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	ops	-929000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	ops	-417000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	ops	-796000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0251	Al-Ittihad Shalem	ops	-326000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	gate	2404000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	prize	409000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	commercial	746000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	wages	-5047000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	staff	-275000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	ground	-288000		books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	ops	-529000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	ops	-224000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	ops	-253000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	ops	-246000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0252	Maccabi Kadmona	ops	-145000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	gate	2300000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	prize	2043000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	commercial	3719000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	wages	-7213000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	staff	-280000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	ground	-276000		books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	ops	-506000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	ops	-1116000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	ops	-384000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	ops	-674000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0253	Ha-Notzrim Harmon	ops	-115000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	gate	3812000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	tv	2757000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	prize	1634000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	commercial	1195000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	wages	-6314000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	staff	-406000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	ground	-457000		books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	ops	-839000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	ops	-359000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	ops	-351000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	ops	-732000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0254	Kokhav Hadrei-Sheol	ops	-266000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	gate	36741000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	prize	8893000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	commercial	13475000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	wages	-47329000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	staff	-2326000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	ground	-4409000		books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	ops	-8083000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	ops	-4043000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	ops	-1536000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	ops	-3817000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0255	IF Hävnia	ops	-800000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	gate	27458000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	prize	34935000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	commercial	10865000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	wages	-52651000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	staff	-1826000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	ground	-2601000		books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	ops	-6041000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	ops	-3260000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	ops	-3619000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	ops	-2798000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0256	IK Malmhug	ops	-722000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	gate	25838000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	prize	16218000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	commercial	7541000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	wages	-38145000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	staff	-1047000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	ground	-2584000		books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	ops	-5684000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	ops	-2262000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	ops	-2122000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	ops	-2985000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0257	Östra IF	ops	-778000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	gate	21869000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	prize	15410000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	commercial	6354000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	wages	-36172000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	staff	-1992000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	ground	-2187000		books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	ops	-4811000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	ops	-1906000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	ops	-2057000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	ops	-2997000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0258	Vätterna FF	ops	-626000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	gate	13286000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	prize	7276000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	commercial	4635000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	wages	-25295000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	staff	-402000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	ground	-1594000		books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	ops	-2923000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	ops	-1391000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	ops	-1407000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	ops	-2997000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0259	IS Gurtheden	ops	-1052000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	gate	27418000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	prize	14601000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	commercial	10821000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	wages	-38464000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	staff	-1119000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	ground	-2742000		books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	ops	-6032000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	ops	-3246000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	ops	-1993000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	ops	-3791000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0260	Kjellberg BK	ops	-686000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	gate	14706000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	prize	8084000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	commercial	10742000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	wages	-30928000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	staff	-605000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	ground	-1765000		books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	ops	-3235000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	ops	-3223000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	ops	-1471000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	ops	-3277000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0261	Jylland FF	ops	-879000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	gate	23136000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	prize	5659000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	commercial	10847000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	wages	-31007000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	staff	-1303000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	ground	-2776000		books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	ops	-5090000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	ops	-3254000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	ops	-1277000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	ops	-3534000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0262	Södermalm IK	ops	-1018000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	gate	13436000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	prize	26127000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	commercial	8286000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	wages	-34148000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	staff	-654000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	ground	-1344000		books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	ops	-2956000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	ops	-2486000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	ops	-2915000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	ops	-2955000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0263	Älvskrona IF	ops	-615000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	gate	9430000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	prize	4851000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	commercial	10891000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	wages	-23596000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	staff	-805000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	ground	-1132000		books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	ops	-2075000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	ops	-3267000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	ops	-1213000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	ops	-3531000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0264	IF Österhamn	ops	-644000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	gate	12515000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	prize	6468000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	commercial	8032000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	wages	-22268000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	staff	-524000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	ground	-1502000		books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	ops	-2753000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	ops	-2410000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	ops	-1342000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	ops	-3539000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0265	FF Sundberg	ops	-749000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	gate	14818000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	prize	4042000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	commercial	10549000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	wages	-24900000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	staff	-1072000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	ground	-1778000		books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	ops	-3260000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	ops	-3165000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	ops	-1148000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	ops	-3817000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0266	IK Rosengården	ops	-800000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	gate	16531000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	prize	808000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	commercial	6383000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	wages	-20977000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	staff	-741000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	ground	-1984000		books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	ops	-3637000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	ops	-1915000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	ops	-889000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	ops	-3052000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0267	IFK Eyrborg	ops	-814000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	gate	11044000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	prize	2425000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	commercial	3876000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	wages	-18196000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	staff	-327000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	ground	-2041000		books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	ops	-2430000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	ops	-1163000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	ops	-1019000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	ops	-3515000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0268	Kirfjord FK	ops	-1106000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	gate	10663000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	prize	3234000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	commercial	4981000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	wages	-20519000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	staff	-229000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	ground	-1280000		books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	ops	-2346000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	ops	-1494000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	ops	-1083000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	ops	-3005000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0269	Tingvalla BK	ops	-606000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	gate	7404000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	tv	10308000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	prize	1617000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	commercial	9653000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	wages	-18624000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	staff	-385000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	ground	-888000		books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	ops	-1629000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	ops	-2896000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	ops	-954000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	ops	-3534000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0270	IS Gustafsberg	ops	-1018000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	gate	40126000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	prize	16778000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	commercial	11855000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	wages	-51255000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	staff	-988000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	ground	-2943000		books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	ops	-8828000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	ops	-3557000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	ops	-1834000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	ops	-1936000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0283	Sepāh Kuhestan	ops	-569000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	gate	24196000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	prize	6842000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	commercial	14564000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	wages	-36815000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	staff	-628000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	ground	-2366000		books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	ops	-5323000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	ops	-4369000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	ops	-1039000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	ops	-1848000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0284	Al-Nasr Golzar	ops	-1249000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	cap	-15793000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	gate	11409000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	prize	72733000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	commercial	3201000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	wages	-54869000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	staff	-688000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	ground	-735000		books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	ops	-2510000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	ops	-960000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	ops	-6310000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	ops	-820000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0285	Pas Nourabad	ops	-539000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	cap	-8087000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	gate	4146000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	prize	6887000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	commercial	3953000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	wages	-17111000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	staff	-269000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	ground	-421000		books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	ops	-912000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	ops	-1186000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	ops	-1043000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	ops	-1327000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0286	Āzādī Rāhgozar	ops	-793000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	gate	17711000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	prize	16643000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	commercial	4082000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	wages	-28791000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	staff	-332000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	ground	-1299000		books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	ops	-3896000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	ops	-1225000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	ops	-1823000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	ops	-1402000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0287	Daryā Shushabad	ops	-722000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	gate	8456000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	prize	4997000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	commercial	2139000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	wages	-13167000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	staff	-283000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	ground	-859000		books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	ops	-1860000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	ops	-642000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	ops	-891000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	ops	-881000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0288	Dasht Gandomabad	ops	-827000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	gate	13837000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	prize	1534000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	commercial	11028000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	wages	-14416000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	staff	-350000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	ground	-1461000		books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	ops	-3044000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	ops	-3308000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	ops	-614000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	ops	-1848000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0289	Al-Shu'la Golzar	ops	-1249000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	gate	4878000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	prize	903000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	commercial	1774000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	wages	-9029000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	staff	-193000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	ground	-515000		books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	ops	-1073000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	ops	-532000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	ops	-564000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	ops	-881000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0290	Naqsh Gandomabad	ops	-827000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	gate	10030000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	prize	3424000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	commercial	5188000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	wages	-12007000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	staff	-269000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	ground	-1059000		books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	ops	-2207000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	ops	-1556000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	ops	-766000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	ops	-1472000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0291	Esteghlāl Sabzavar	ops	-587000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	gate	3876000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	prize	2476000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	commercial	1600000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	wages	-9922000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	staff	-135000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	ground	-394000		books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	ops	-853000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	ops	-480000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	ops	-690000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	ops	-820000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0292	Homā Nourabad	ops	-539000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	gate	1691000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	prize	4367000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	commercial	1582000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	wages	-10216000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	staff	-125000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	ground	-172000		books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	ops	-372000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	ops	-475000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	ops	-841000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	ops	-775000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0293	Mehrāvar AC	ops	-514000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	gate	3947000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	tv	6145000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	prize	2794000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	commercial	1889000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	wages	-8927000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	staff	-118000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	ground	-417000		books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	ops	-868000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	ops	-567000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	ops	-715000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	ops	-775000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0294	Tarāzu Dashtvār	ops	-605000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	gate	7070000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	prize	998000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	commercial	917000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	wages	-6826000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	staff	-166000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	ground	-778000		books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	ops	-1555000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	ops	-275000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	ops	-142000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	ops	-235000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0295	Sarsabz Dorudgar	ops	-82000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	gate	6556000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	prize	357000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	commercial	924000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	wages	-5437000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	staff	-149000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	ground	-978000		books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	ops	-1442000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	ops	-277000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	ops	-91000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	ops	-246000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0296	Tondar Kuhestan	ops	-88000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	gate	686000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	prize	838000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	commercial	52000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	wages	-2559000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	staff	-76000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	ground	-98000		books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	ops	-151000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	ops	-16000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	ops	-130000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	ops	-75000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0297	Dāneshgāh Golestan	ops	-143000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	gate	5127000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	prize	834000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	commercial	655000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	wages	-5551000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	staff	-102000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	ground	-1157000		books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	ops	-1128000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	ops	-197000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	ops	-129000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	ops	-233000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0298	Foulād Āhanshahr	ops	-94000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	gate	7802000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	prize	594000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	commercial	1011000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	wages	-5622000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	staff	-162000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	ground	-824000		books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	ops	-1716000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	ops	-303000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	ops	-110000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	ops	-246000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0299	Derafsh FC	ops	-88000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	gate	6134000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	prize	918000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	commercial	650000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	wages	-4863000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	staff	-136000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	ground	-675000		books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	ops	-1349000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	ops	-195000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	ops	-136000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	ops	-233000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0300	Āzarakhsh Āhanshahr	ops	-94000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	gate	2229000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	prize	1234000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	commercial	208000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	wages	-3486000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	staff	-85000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	ground	-372000		books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	ops	-490000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	ops	-62000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	ops	-161000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	ops	-173000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0301	Bandar-e Āzādport	ops	-262000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	gate	2900000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	prize	674000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	commercial	305000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	wages	-3264000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	staff	-80000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	ground	-385000		books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	ops	-638000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	ops	-92000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	ops	-116000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	ops	-178000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0302	Bādbān	ops	-118000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	gate	4044000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	prize	277000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	commercial	481000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	wages	-3585000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	staff	-91000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	ground	-445000		books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	ops	-890000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	ops	-144000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	ops	-85000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	ops	-187000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0303	Bolur Sabzavar	ops	-140000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	gate	6972000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	prize	758000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	commercial	1047000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	wages	-4645000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	staff	-123000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	ground	-767000		books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	ops	-1534000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	ops	-314000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	ops	-123000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	ops	-276000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0304	Morvārid Āvanak	ops	-104000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	gate	2151000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	prize	598000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	commercial	157000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	wages	-2498000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	staff	-66000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	ground	-237000		books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	ops	-473000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	ops	-47000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	ops	-110000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	ops	-111000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0305	Ketāb-e Mehr	ops	-102000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	gate	3306000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	tv	781000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	prize	197000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	commercial	503000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	wages	-2538000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	staff	-76000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	ground	-364000		books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	ops	-727000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	ops	-151000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	ops	-78000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	ops	-222000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0306	Kārvān FC	ops	-145000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	gate	3901000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	prize	16768000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	commercial	1815000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	wages	-12607000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	staff	-226000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	ground	-385000		books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	ops	-858000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	ops	-545000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	ops	-1519000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	ops	-286000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0350	FK Britannica	ops	-263000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	cap	-2599000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	gate	895000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	prize	1661000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	commercial	306000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	wages	-5642000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	staff	-83000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	ground	-107000		books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	ops	-197000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	ops	-92000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	ops	-310000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	ops	-115000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0351	Dimitrovsk Cavaliers	ops	-355000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	gate	1789000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	prize	1107000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	commercial	286000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	wages	-3755000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	staff	-74000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	ground	-215000		books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	ops	-394000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	ops	-86000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	ops	-266000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	ops	-115000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0352	Korolevsky United	ops	-355000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	gate	3618000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	prize	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	commercial	1256000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	wages	-7495000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	staff	-179000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	ground	-434000		books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	ops	-796000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	ops	-377000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	ops	-354000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	ops	-262000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0353	Svyatogorsk Spearmen	ops	-432000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	gate	1656000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	prize	369000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	commercial	441000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	wages	-2810000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	staff	-44000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	ground	-199000		books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	ops	-364000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	ops	-132000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	ops	-207000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	ops	-192000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0354	Archtessa Warriors	ops	-249000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	gate	1281000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	prize	923000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	commercial	667000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	wages	-3208000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	staff	-41000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	ground	-154000		books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	ops	-282000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	ops	-200000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	ops	-251000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	ops	-276000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0355	Volnograd Wanderers	ops	-219000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	gate	2738000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	prize	185000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	commercial	2066000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	wages	-1663000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	staff	-44000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	ground	-329000		books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	ops	-602000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	ops	-620000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	ops	-192000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	ops	-519000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0356	Milovsk Canoneers	ops	-284000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	gate	986000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	prize	1845000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	commercial	585000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	wages	-4615000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	staff	-97000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	ground	-118000		books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	ops	-217000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	ops	-176000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	ops	-325000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	ops	-267000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0357	Sibirskaya Minutemen	ops	-249000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	gate	1742000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	prize	1292000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	commercial	853000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	wages	-3590000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	staff	-84000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	ground	-209000		books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	ops	-383000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	ops	-256000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	ops	-280000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	ops	-356000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0358	Kristalinsk Gunners	ops	-280000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	gate	1224000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	prize	7483000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	commercial	685000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	wages	-5541000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	staff	-131000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	ground	-121000		books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	ops	-269000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	ops	-206000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	ops	-776000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	ops	-272000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0359	FK Velikiy Roy	ops	-222000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	gate	769000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	prize	738000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	commercial	808000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	wages	-2517000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	staff	-63000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	ground	-92000		books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	ops	-169000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	ops	-242000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	ops	-236000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	ops	-276000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0360	FK Severomilsk	ops	-359000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	gate	748000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	prize	554000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	commercial	720000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	wages	-2802000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	staff	-71000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	ground	-90000		books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	ops	-165000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	ops	-216000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	ops	-221000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	ops	-269000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0361	Leonidgrad United	ops	-227000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	gate	421000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	prize	2399000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	commercial	146000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	wages	-3996000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	staff	-73000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	ground	-51000		books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	ops	-93000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	ops	-44000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	ops	-369000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	ops	-109000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0362	FK Sadograd	ops	-397000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	gate	495000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	prize	2030000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	commercial	510000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	wages	-4415000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	staff	-107000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	ground	-59000		books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	ops	-109000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	ops	-153000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	ops	-340000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	ops	-268000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0363	Kamenetsk Archers	ops	-477000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	gate	490000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	tv	2214000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	prize	1476000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	commercial	538000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	wages	-2494000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	staff	-337000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ground	-59000		books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-108000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-161000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-295000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-266000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-235000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	gate	6624000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	tv	14092000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	prize	7046000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	commercial	6219000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	wages	-21359000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	staff	-1740000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ground	-795000		books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-1457000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-1866000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-1691000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-3327000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-678000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	gate	16098000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	tv	14092000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	prize	19444000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	commercial	8828000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	wages	-38592000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	staff	-942000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ground	-1449000		books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-3542000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-2648000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-2683000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-4350000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-1127000	travel	books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	gate	12793000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	tv	14092000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	prize	2349000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	commercial	6332000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	wages	-23663000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	staff	-1598000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ground	-1795000		books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-2814000	matchday	books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-1900000	selling	books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-1315000	admin	books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-3681000	staff	books
+1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-642000	travel	books
