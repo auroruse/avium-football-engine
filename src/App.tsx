@@ -2177,11 +2177,19 @@ function buildKnockoutRandom(teams, hasTP, rng) {
 // The five World Cup themes (1932 to 1936) were removed on 1 December 2026 to make way for a Nichirin theme.
 const UI_THEMES = [["default", "Standard"], null,
                    ["cwc", "Club World Cup"], ["cws", "Club World Shield"], null,
-                   ["nl1", "Nichirin League One"], ["nl2", "Nichirin League Two"],
-                   ["stsc", "Sei'i Tai Shogun Cup"]];
+                   ["nichirin", "Nichirin"]];
 const UI_THEME_IDS = new Set(UI_THEMES.filter(Boolean).map(t => t[0]));
 // Themes whose stacked art is too tall to read in the full-time banner's 28 px strip ship a one-line copy, <id>-line.png.
-const THEME_LINE_ART = new Set(["cwc", "cws"]);
+const THEME_LINE_ART = new Set(["cwc", "cws", "nl1", "nl2", "stsc"]);
+// THE NICHIRIN THEME (Moukden and Kirin, 1 December 2026) replaced the NL1, NL2 and Shogun Cup themes, and draws its match art
+// by the competition being played: "The in-game league logos should only apply during Nichirin seasons (changing automatically
+// based on game; NL2 playoffs must count as NL2), and the ANCC during ANCC tournaments." Anything else has no band. Its chrome
+// follows the same competition (theme.css, data-comp). A competition is known by its name, renamed ones by what they are now.
+const NCH_ART = { "Nichirin League One": "nl1", "Nichirin League Two": "nl2", "Sei'i Tai Shogun Cup": "stsc", "All-Nichirin Collegiate Championship": "ancc" };
+const nchArt = (name) => (name ? NCH_ART[LG.now.get(name) || name] || null : null);
+const OLD_THEMES = { nl1: "nichirin", nl2: "nichirin", stsc: "nichirin" };
+// A theme's match art: <id>.png stacked, <id>-line.png where it ships one; the ANCC's wordmark is one line already.
+const themeArtSrc = (id, line) => `${import.meta.env.BASE_URL}avium/banners/${id}${line && THEME_LINE_ART.has(id) ? "-line" : ""}.png`;
 // A var() that survives into a standalone .svg is invalid at computed-value time, and an invalid
 // fill falls back to black — which is exactly how the winner names and TBD exported black while
 // the four colours the old hand-kept substitution list happened to cover came out right. Resolving
@@ -2249,6 +2257,7 @@ const downloadSvgPng = async (svg, name, families) => {
 };
 
 function chromeExportColors(uiTheme) {
+  if (uiTheme === "nichirin") return { panel: "#121016", border: "#2a2430", muted: "#9a98a6", brand: "#ba0028" };
   if (uiTheme === "cwc" || uiTheme === "cws") return { panel: "#0a1450", border: "#233282", muted: "#a3b1dd", brand: uiTheme === "cwc" ? "#d6a034" : "#b8c4d8" };
   return { panel: "#141c2b", border: "#2a3a50", muted: "#7889a0", brand: "#e4002b" };
 }
@@ -7532,7 +7541,7 @@ function AtlasMap({ pins, card, onOpen, focus, radius = 10, ver = ATLAS_HERE.til
 }
 export default function App() {
   const [tab, setTab] = useState("leagues");
-  const [uiTheme, setUiTheme] = useState(() => { if (!THEMES_ENABLED) return "default"; try { const v = localStorage.getItem("avium-theme"); return UI_THEME_IDS.has(v) ? v : "default"; } catch { return "default"; } });
+  const [uiTheme, setUiTheme] = useState(() => { if (!THEMES_ENABLED) return "default"; try { const v = localStorage.getItem("avium-theme"); return UI_THEME_IDS.has(v) ? v : OLD_THEMES[v] || "default"; } catch { return "default"; } });
   useEffect(() => { if (!THEMES_ENABLED) return; try { localStorage.setItem("avium-theme", uiTheme); } catch {} }, [uiTheme]);
   // THE UNIVERSE (the top of this file, WORLD): this copy of the app is one universe's, and holds nothing of the other.
   // Where the code below still asks which it is, this is the answer; the switch between them is the shell's (goUniverse).
@@ -22215,7 +22224,7 @@ export default function App() {
             aria-label={"Swap " + r.name + " With The Side Below"} onClick={() => tSwapStandings(gi, ri)}>{uxIcon("swap", "ux-s")}</button>}</div></td>
         {[r.p, r.w, r.d, r.l, r.gf, r.ga].map((v, k) => <td key={k} className="ux-n" style={mono}>{v}</td>)}
         <td className="ux-n" style={mono}>{gd > 0 ? "+" + gd : gd}</td>
-        <td className="ux-n ux-strong" style={mono}>{r.pts}</td>
+        <td className={"ux-n ux-strong" + (ri === 0 ? " ux-lead" : "")} style={mono}><span className="ux-ptsv">{r.pts}</span></td>
         {form && <td>{(form[r.name] || []).length
           ? <div className="ux-form ux-form-in">{form[r.name].slice(-5).map((f, i) => <i key={i} className={"ux-" + String(f.r).toLowerCase()}>{f.r}</i>)}</div>
           : <span className="ux-dim">&#8211;</span>}</td>}
@@ -23091,6 +23100,28 @@ export default function App() {
   // A fixture let go leaves its two sides behind as a friendly, on a friendly's terms.
   const lmDrop = () => { setTPendingPlayLive(null); setLmForce(true); setLm2ndLeg(false); setLmStartScore([0, 0]); setLmHomeAdv(null); };
   // A tournament fixture's name: its group and round, or its knockout round and leg.
+  // The Nichirin theme's competition for a fixture: a season's division names its league (an ANCC conference its championship)
+  // and its knockout is the cup; any other tournament is the league its clubs share, else the cup their leagues share, so a
+  // playoff of NL2's own clubs is NL2's. A friendly has none.
+  const tArtOf = (tg) => {
+    if (!tg) return null;
+    if (tSeason) { if (tg.type === "group") { const g = tGroups[tg.gi || 0]; return nchArt(g?.league || g?.name); } return nchArt(tCupName); }
+    const lgs = [...new Set(tournamentTeams.map(t => LG.now.get(t.group) || t.group))];
+    if (lgs.length === 1) return nchArt(lgs[0]);
+    const cups = [...new Set(lgs.map(l => LEAGUE_CUPS[l] || null))];
+    return cups.length === 1 ? nchArt(cups[0]) : null;
+  };
+  const tChromeComp = () => {
+    if (uiTheme !== "nichirin") return undefined;
+    const m = meRef.current;
+    if (tab === "live" && m?.tourn) return tArtOf(m.tourn.target) || undefined;
+    if (tab === "tournament" && tournamentTeams.length) {
+      if (!tSeason) return tArtOf({ type: "ko" }) || undefined;
+      const g = tCompPick === "cup" ? null : tGroups[+tCompPick];
+      return (tCompPick === "cup" ? nchArt(tCupName) : nchArt(g?.league || g?.name)) || undefined;
+    }
+    return undefined;
+  };
   const lmFixtureName = (tg) => {
     if (!tg) return "Friendly";
     if (tg.type === "group") return `${tGroups.length > 1 ? groupName(tGroups[tg.gi || 0], tg.gi || 0) + ", " : ""}Round ${(tg.ri || 0) + 1}`;
@@ -23649,7 +23680,7 @@ export default function App() {
   const uxPl = uxPlayerName ? uxPlayerData(uxPlayerName) : null;
 
   return (
-    <div data-theme={ARTERRA ? "default" : uiTheme} data-universe={WORLD} className="app-root" style={{ ...ui, background: "var(--chrome-bg)", color: "var(--ui-text)", height: "100vh", padding: 0 }}>
+    <div data-theme={ARTERRA ? "default" : uiTheme} data-comp={ARTERRA ? undefined : tChromeComp()} data-universe={WORLD} className="app-root" style={{ ...ui, background: "var(--chrome-bg)", color: "var(--ui-text)", height: "100vh", padding: 0 }}>
       <style>{APP_CSS}</style>
       <div className="width-gate ux-gate" role="alert">
         <img src={headerImg} alt="Avium Football Engine" />
@@ -25305,8 +25336,8 @@ export default function App() {
                     <div className="ux-ft2-veil" aria-hidden="true" />
                     {side("home")}{side("away")}
                     <div className="ux-ft2-cmp">
-                      {m.tourn && uiTheme !== "default" && (
-                        <img src={`${import.meta.env.BASE_URL}avium/banners/${uiTheme}${THEME_LINE_ART.has(uiTheme) ? "-line" : ""}.png`} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
+                      {m.tourn && (uiTheme === "nichirin" ? tArtOf(m.tourn.target) : uiTheme !== "default") && (
+                        <img src={themeArtSrc(uiTheme === "nichirin" ? tArtOf(m.tourn.target) : uiTheme, true)} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
                       <i /><span className="ux-ft2-t">{compLine}</span></div>
                     <div className="ux-ft2-sco ux-ft2-t" style={{ top: NT, height: CAP(SCO), fontSize: SCO }}>
                       <span>{out.goals.home}</span><i /><span>{out.goals.away}</span></div>
@@ -26216,8 +26247,8 @@ export default function App() {
                     {hasGroundPhoto && <div className="ux-lm-photo" style={{ backgroundImage: stadiumBg(venue) }} aria-hidden="true" />}
                     {/* THE THEME'S OWN BAND, over the ground the competition is played at. Theme-exclusive: the standard
                         theme has no file, and a theme shipping no match banner removes it on load failure. */}
-                    {uiTheme !== "default" && (
-                      <img className="ux-lm-art" src={`${import.meta.env.BASE_URL}avium/banners/${uiTheme}.png`} alt=""
+                    {(uiTheme === "nichirin" ? tArtOf(m?.tourn?.target) : uiTheme !== "default") && (
+                      <img className="ux-lm-art" src={themeArtSrc(uiTheme === "nichirin" ? tArtOf(m?.tourn?.target) : uiTheme, false)} alt=""
                            onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
                     <div className="ux-lm-venue">
                       <b>{venue || "Neutral Venue"}</b>
