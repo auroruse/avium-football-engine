@@ -4,8 +4,6 @@ One set, keyed by **theme id** — the filename IS the id. Drop a file in, reloa
 these, so no rebuild and no code change is needed to replace one. Adding a NEW theme still needs a
 row in `UI_THEMES` in `App.tsx`, because that is what puts it in the picker.
 
-A World Cup is keyed by year and host: `1933nch.png` is Nichirin's 1933 tournament.
-
 ## The in-match banner
 
 A band above the venue image on the match scoreboard. **Theme-exclusive**: no file, no band — the
