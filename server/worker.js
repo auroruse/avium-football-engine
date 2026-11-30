@@ -488,7 +488,8 @@ async function ready(env, ctx) {
   // First request of a worker, or back from main after the limit: commits main took meanwhile come in before anything
   // is served from the database.
   if ((await S.ver()) > 0) {
-    if (d1Back || (await mainHead(env).catch(() => null)) !== (await S.meta("seen"))) await sync(env).catch((e) => console.error("sync:", e?.message || e));
+    if (d1Back || (await mainHead(env).catch(() => null)) !== (await S.meta("seen"))) await sync(env).catch((e) => { if (refused(e)) throw e; console.error("sync:", e?.message || e); });
+    checkedAt = Date.now();
     filled = true; d1Back = false; return;
   }
   await sync(env);
