@@ -3077,12 +3077,19 @@ function parseStatBoards(text) {
 // was going to whoever had one good afternoon -- 1934's international season handed it to a 8.6
 // across four games and 239 minutes, over a keeper who played all nine and every minute of them.
 // Award it the way a real one is awarded: clear a minutes bar first, then be the best of who did.
-// A WORLD CUP'S comes from the champions (`only`, the winner's code): read off the whole field, 1934's
-// went to a Varahmehri injured in the round of 16 and 1935's to the third-placed side's playmaker.
-// The bar is still set by the whole tournament. Leagues and every other cup keep the open field.
+// A CUP'S OR AN INTERNATIONAL TOURNAMENT'S comes from the winners (`only`, the winner's code), Moukden and Kirin,
+// 1 December 2026: read off the whole field, 1934's World Cup went to a Varahmehri injured in the round of 16 and
+// 1935's to the third-placed side's playmaker. The bar is still set by the whole tournament. Leagues keep the open
+// field, and so do the WC qualifiers, which have no winner.
+// MVP_PICKS names the man where the user has chosen between winners the boards cannot separate (one decimal):
+// Tsukumo's Sherman, Howlader and Saint John all averaged 7.4 in the 1936 Club World Cup.
 const MVP_MIN_SHARE = 0.5;
-function seasonMVP(boards, only) {
+const MVP_PICKS = { "Club World Cup|1936": "Cooper Saint John", "Club World Shield|1936": "Herv\u00e9 Thibodeau" };
+const mvpFromWinner = (comp) => !LG.tier.has(LG.now.get(comp) || comp) && !/WC Qualifiers$/.test(comp);
+function seasonMVP(boards, only, pick) {
   const rtg = boards?.RTG || [];
+  const picked = pick && rtg.find(e => e.player === pick);
+  if (picked) return picked;
   const list = only && rtg.some(e => e.team === only) ? rtg.filter(e => e.team === only) : rtg;
   if (!list.length) return null;
   // The bar is half of however much football the competition actually had, read off whoever played
@@ -21337,7 +21344,7 @@ export default function App() {
     const b = s.boards || {};
     if (Object.keys(b).length) {
       for (const [k, l] of [["G", "Top Scorer"], ["A", "Top Playmaker"]]) { const e = uxTopOf(b, k); if (e) items.push({ k, label: l, man: e, v: e.v }); }
-      const mvp = seasonMVP(b, s.comp === "World Cup" ? uxArcT(sum?.champ)?.code : null);
+      const mvp = seasonMVP(b, mvpFromWinner(s.comp) ? uxArcT(sum?.champ)?.code : null, MVP_PICKS[s.comp + "|" + s.season]);
       if (mvp) items.push({ k: "mvp", label: "MVP", man: mvp, v: Number(mvp.v).toFixed(2).replace(/0$/, ""), clr: ratingColor(mvp.v) });
       const gg = uxTopOf(b, "SV"); if (gg) items.push({ k: "SV", label: "Golden Glove", man: gg, v: gg.v });
     } else if (R?.final) {
@@ -23898,7 +23905,7 @@ export default function App() {
                             </span>) : <span style={{ color: "var(--chrome-muted-66)" }}>&#8211;</span>}</td>
                           <td style={tdCell}>{playerCell(x, top("G"))}</td>
                           <td style={tdCell}>{playerCell(x, top("A"))}</td>
-                          <td style={tdCell}>{playerCell(x, seasonMVP(b2, x.comp === "World Cup" ? wt?.code : null))}</td>
+                          <td style={tdCell}>{playerCell(x, seasonMVP(b2, mvpFromWinner(x.comp) ? wt?.code : null, MVP_PICKS[x.comp + "|" + x.season]))}</td>
                           <td style={tdCell}>{playerCell(x, top("SV"))}</td>
                         </tr>
                       </tbody>
