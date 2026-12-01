@@ -1059,7 +1059,7 @@
 {"id":"p1080","name":"Vito MORETTI","nat":"ESU","ovr":77,"born":"1906-11-19","pos":["CM"],"badges":["tempo","givesaway:1"]},
 {"id":"p1081","name":"Felix HOFFMAN","nat":"ESU","ovr":78,"born":"1907-11-15","pos":["CM"],"badges":["shouldercheck:2"],"played":1936},
 {"id":"p1082","name":"Kendrick NAKAI","nat":"ESU","ovr":77,"born":"1908-08-12","pos":["CM","RM"],"badges":["crosser","longball"],"played":1936},
-{"id":"p1083","name":"Dominic WINSLOW","nat":"ESU","ovr":81,"born":"1915-12-12","pos":["ST","LW"],"badges":["squares"]},
+{"id":"p1083","name":"Dominic WINSLOW","nat":"ESU","ovr":81,"born":"1915-12-12","pos":["ST","LM"],"badges":["squares"]},
 {"id":"p1084","name":"Peter SELHORST","nat":"ESU","ovr":85,"born":"1908-05-27","pos":["ST"],"badges":["passandmove:2","ridestackles:1"],"played":1936},
 {"id":"p1085","name":"Raleigh PRESTON","nat":"ESU","ovr":77,"born":"1907-07-01","pos":["ST","RW"],"badges":["crosser:2"],"played":1936},
 {"id":"p1086","name":"Xavier CIENFUEGOS","nat":"ASK","ovr":86,"born":"1904-04-17","pos":["GK"],"badges":["composed:2","safehands:2"],"played":1936},
