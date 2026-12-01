@@ -14,8 +14,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FIELD, isSlot, sheetsFromRecords } from "../src/data/sheets.js";
 import { dumpRecords, playerRecord } from "../src/data/draft.js";
-import { posList } from "../src/data/positions.js";
-import { sortBench } from "../src/data/squads.js";
+import { posList, sortBench } from "../src/data/positions.js";
 import { recordProblems, teamOvr } from "../src/data/schema.js";
 import { nationWorlds, teamWorld } from "../src/data/worlds.js";
 

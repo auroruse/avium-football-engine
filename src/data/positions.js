@@ -82,6 +82,17 @@ export const slotLabels = (sposFor, formation, n, club = false) => {
   return [...xi, ...(club ? Array(Math.max(0, n - 11)).fill(SUB) : n <= 16 ? CLUB_BENCH : groups)].slice(0, n);
 };
 
+// A CLUB'S BENCH IN LINE ORDER (user, 2 December 2026): its places are all SUB (src/data/positions.js slotLabels), and its
+// men stand keeper, defenders, midfielders, forwards, by the first of their own positions, strongest first in each line
+// (equal ratings keep the order they stood in), the open places after them.
+export const openBench = (labels) => { const b = (labels || []).slice(11); return b.length > 0 && b.every(l => l === SUB); };
+export function sortBench(squad, ovrOf, posOf) {
+  const sq = [...squad], men = sq.slice(11).map((v, i) => [v, i]).filter(([v]) => v);
+  const line = (v) => { const g = POS_GROUP[posList(posOf?.(v))[0]]; return g ? GROUPS.indexOf(g) : 2; };
+  men.sort(([a, i], [b, j]) => line(a) - line(b) || (Number(ovrOf?.(b)) || 0) - (Number(ovrOf?.(a)) || 0) || i - j);
+  return [...sq.slice(0, 11), ...men.map(([v]) => v), ...Array(Math.max(0, sq.length - 11 - men.length)).fill(null)];
+}
+
 // WHAT A MAN IS WORTH OUT OF POSITION, as a rating: about what the skills of his own position cost him in the place he
 // is playing (the engine plays him on those skills; this is the figure the app shows). POS_DROP[own][place] is the
 // rating he loses there, worked out by test/posdrop.mjs from what each skill is worth in each line, measured in the lab.
