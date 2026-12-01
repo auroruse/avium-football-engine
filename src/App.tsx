@@ -23,7 +23,8 @@ import { autoOrder, currentDraft, draftName, draftPool, makesWay, pickDue, pickN
 import { BADGES, FAMILIES, LEVEL_NAME, LEVEL_TIER, badgeOf, badgeOrder, budgetOf, maxLevelOf, traitCost, traitId, traitKey, traitLv, traitsProblem, withTrait } from "./data/badges.js";
 // The playstyles' names, which are the registry file format (src/data/styles.js, shared with the registry server).
 import { STYLE_LBL } from "./data/styles.js";
-import { AFA_RANKINGS, AFA_YEARS, AFA_KEEP } from "./data/afa.js";
+import { AFA_RANKINGS, AFA_YEARS } from "./data/afa.js";
+import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF } from "./data/coeff.js";
 import { MANAGER_HISTORY, TRACKED_FROM } from "./data/spells.js";
 import { ageOf, birthDateOk, icNow, setClockWorld } from "./data/icclock.js";
 import { LONG_HEAD, LONG_SLOTS, LONG_YEAR, longBack, longMiss, longPlaceOfFile, longPlaceOfName, longSpan, parseLongBlock } from "./data/longout.js";
@@ -3499,7 +3500,7 @@ const LEAGUE_NAT = Object.fromEntries(PRESET_CLUBS.map(t => [t.league === MISC_L
 const REG_HOME = { sec: "nations", nation: null, team: null, tab: null };
 // The AFA ranking's years, oldest first, and the one an address names (else the newest).
 const AFA_YEAR_LIST = Object.keys(AFA_HERE).map(Number).sort((a, b) => a - b);
-const uxAfaYearOf = (y) => (AFA_YEAR_LIST.includes(y) ? y : AFA_YEAR_LIST[AFA_YEAR_LIST.length - 1]);
+const uxAfaYearOf = (y, list = AFA_YEAR_LIST) => (list.includes(y) ? y : list[list.length - 1]);
 const REG_SECS = [["nations", "Nations"], ["competitions", "Competitions"], ["players", "Players"], ["managers", "Managers"]];
 const REG_TEAM_TABS = ["overview", "squad", "tactics", "history", "honours"];
 // ── The new frame (DESIGN.md) ──
@@ -12987,7 +12988,7 @@ export default function App() {
     // then the stage on show and the round in Results, each when it is not the first).
     if (tab === "leagues" && reg.sec === "competitions") {
       segs.push("competitions");
-      if (reg.page === "afa") { segs.push("afa-rankings"); if (reg.afaYear) segs.push(String(reg.afaYear)); }
+      if (reg.page === "afa") { segs.push("afa-rankings"); if (reg.afaView) segs.push(reg.afaView); if (reg.afaYear) segs.push(String(reg.afaYear)); }
       else if (reg.page === "h2h") { segs.push("head-to-head"); if (reg.h2h?.a && reg.h2h?.b) segs.push(reg.h2h.kind === "nt" ? "national-teams" : "clubs", reg.h2h.a.toLowerCase(), reg.h2h.b.toLowerCase());
                                  else if (reg.h2h?.kind === "nt") segs.push("national-teams"); }
       else if (reg.page === "years" || reg.year) { segs.push("years"); if (reg.year) segs.push(String(reg.year)); }
@@ -13074,7 +13075,7 @@ export default function App() {
         go({ page: "h2h", h2h: cs[2] && cs[3] ? { kind: k, a: cs[2].toUpperCase(), b: cs[3].toUpperCase() } : { kind: k } }); return; }
       if (a === "years") { const y = parseInt(cs[1], 10); go({ page: "years", year: Number.isFinite(y) ? y : null }); return; }
       if (a === "afa-rankings" && ARTERRA) { go({}); return; }
-      if (a === "afa-rankings") { const y = parseInt(cs[1], 10); go({ page: "afa", afaYear: Number.isFinite(y) ? y : null }); return; }
+      if (a === "afa-rankings") { const v = cs[1] === "clubs" || cs[1] === "leagues" ? cs[1] : null, y = parseInt(cs[v ? 2 : 1], 10); go({ page: "afa", afaView: v, afaYear: Number.isFinite(y) ? y : null }); return; }
       const comp0 = UX_COMP_NAMES.find(c => compSlug(c) === urlSlug(cs[0])) || null;
       if (!comp0) { go({}); return; }
       const f = (cs[1] || "").toLowerCase(), comp = f === "cup" && LEAGUE_CUPS[comp0] ? LEAGUE_CUPS[comp0] : comp0;
@@ -18158,7 +18159,12 @@ export default function App() {
           const y = reg.year || uxArcYears[uxArcYears.length - 1];
           right = uxStepper("Year", uxArcYears.map(x => [String(x), String(x)]), String(y), v => uxGoYear(+v));
         }
-        if (cur === "afa") right = uxStepper("Year", AFA_YEAR_LIST.map(x => [String(x), String(x)]), String(uxAfaYearOf(reg.afaYear)), v => uxGoAfa(+v));
+        // National sides, clubs and leagues, each a year at a time (Moukden and Kirin, 1 December 2026).
+        if (cur === "afa") { const ys = reg.afaView ? COEFF_YEARS : AFA_YEAR_LIST;
+          right = (<>
+            <div className="ux-seg" role="group" aria-label="Rankings">{[[null, "AFA National Rankings"], ["clubs", "AFA Club Rankings"], ["leagues", "League Coefficients"]].map(([v, l]) => { const on = (reg.afaView || null) === v;
+              return <button key={l} type="button" className={"ux-btnreset" + (on ? " ux-on" : "")} aria-pressed={on} onClick={() => uxGoAfa(reg.afaYear || null, v)}>{l}</button>; })}</div>
+            {uxStepper("Year", ys.map(x => [String(x), String(x)]), String(uxAfaYearOf(reg.afaYear, ys)), v => uxGoAfa(+v))}</>); }
       }
     } else if (tab === "leagues" && uxPl) {
       // A player: his club (his country when he has none) as the step up, his name, his two pages, and his editor.
@@ -20938,7 +20944,7 @@ export default function App() {
             season: keep || (tb === "season" && pages.length ? urlSlug(pages[pages.length - 1].season) : null) });
   };
   const uxGoYear = (y) => { if (world !== "avium") setWorld("avium"); regGo({ sec: "competitions", page: "years", year: y ?? null }); };
-  const uxGoAfa = (y) => { if (world !== "avium") setWorld("avium"); regGo({ sec: "competitions", page: "afa", afaYear: y ?? null }); };
+  const uxGoAfa = (y, v) => { if (world !== "avium") setWorld("avium"); regGo({ sec: "competitions", page: "afa", afaYear: y ?? null, afaView: v === undefined ? reg.afaView || null : v }); };
   // A stepper: the one before, a pick, the one after.
   const uxStepper = (label, opts, value, onChange) => {
     const i = opts.findIndex(([v]) => v === value);
@@ -20993,40 +20999,138 @@ export default function App() {
   // Moukden and Kirin, 24 October 2026: "put these points leaderboards somewhere, per year", then "This doesn't seem
   // detailed enough ... a separate leaderboard page", "Competitions Tab". Every ranked side at the year's close: its place
   // and the move since the year before, its points and how many its matches that year won or lost it (from where the year
-  // began, once a third of its lead had faded: src/data/afa.js AFA_KEEP), its international record
+  // began, once a third of its lead had faded, written by test/afa.mjs beside the points), its international record
   // that year and the titles it won (src/data/afa.js, written by test/afa.mjs). A side new to the table reads New; in the
   // first year there is nothing to move from, so nobody does ("Move should just be – in 1932").
+  // The three tables share one grid (Moukden and Kirin, 1 December 2026: "Organize the columns better ... Align widths
+  // with the club and league rankings", then "Record can be separate here, and GD, and make that uniform with club
+  // rankings. Remove the goals column"): rank, move, name, its group, the headline figure and its change, then P W D L
+  // GD (a league's CWC and CWS places in the same width). A title a side holds is a badge after its name ("Remove the
+  // titles column. If a club or NT is holding a title domestic or international, put it as an icon next to the team name").
+  // The figures are fixed; the name and its group take a share of the panel, so they grow on a wide screen instead of
+  // cutting a league's name beside empty space ("Just unnecessary"), and the widest table, the clubs', still fits a
+  // 1280-pixel window without scrolling sideways ("The club rankings are scrolling sidewards?"). A name too long for its
+  // share ends in an ellipsis rather than push its badges out of the cell.
+  const RK = { rank: 44, move: 52, name: "16%", group: "15%", fig: 64, n: 34, a: 92, b: 72, c: 92, opp: 100 };
+  const rkCols = (...rest) => (<colgroup><col style={{ width: RK.rank }} /><col style={{ width: RK.move }} /><col style={{ width: RK.name }} /><col style={{ width: RK.group }} />
+    <col style={{ width: RK.fig }} /><col style={{ width: RK.fig }} />{rest.map((w, i) => <col key={i} style={{ width: w }} />)}<col /></colgroup>);
+  const rkRec = [RK.n, RK.n, RK.n, RK.n, RK.n];
+  const rkDash = <span className="ux-dim">{"–"}</span>;
+  const rkSigned = (v) => (v == null ? rkDash : (v > 0 ? "+" : "") + v);
+  const rkDelta = (d) => <td className="ux-n" style={{ ...mono, color: d > 0 ? "var(--ux-up)" : d < 0 ? "var(--ux-loss)" : undefined }}>{rkSigned(d)}</td>;
+  const rkRank = (i) => <td className={"ux-n" + (i === 0 ? " ux-gold ux-strong" : "")} style={mono}>{i + 1}</td>;
+  const rkRecHead = [["P", "Played"], ["W", "Won"], ["D", "Drawn"], ["L", "Lost"], ["GD", "Goal Difference"]].map(([h, tt]) => <th key={h} className="ux-n" title={tt}>{h}</th>);
+  const rkRecCells = (P, W, D, L, GD) => (<>{[P, W, D, L].map((v, j) => <td key={j} className="ux-n" style={mono}>{v ?? 0}</td>)}<td className="ux-n" style={mono}>{rkSigned(GD ?? 0)}</td></>);
+  const rkTitles = (list) => (list || []).length ? <span className="ux-rk-titles" title={list.join(", ")}>{list.map(c => <LeagueCrest key={c} league={c} size={14} style={{ display: "block" }} />)}</span> : null;
+  const rkName = (team, name, titles) => (
+    <td><div className="ux-tc">{team && <TeamCrest team={team} size={16} />}{team
+      ? <button type="button" className="ux-btnreset ux-a ux-rk-cut" title={name} onClick={() => openTeam(team)}>{name}</button> : <span>{name}</span>}{rkTitles(titles)}</div></td>);
+  // The World Cup and Nations League each national side holds at a year's close: the latest winner on file.
+  const ntHeld = (y) => { const last = new Map();
+    for (const yr of AFA_YEAR_LIST.filter(x => x <= y)) for (const [c, r] of Object.entries(AFA_YEARS_HERE[yr] || {})) for (const t of r[6] || []) last.set(t, c);
+    const m = new Map(); for (const t of ["World Cup", "Nations League"]) if (last.has(t)) { const c = last.get(t); m.set(c, [...(m.get(c) || []), t]); }
+    return m; };
   const renderUxAfa = (y) => {
-    const list = AFA_HERE[y] || [], det = AFA_YEARS_HERE[y] || {};
+    const list = AFA_HERE[y] || [], det = AFA_YEARS_HERE[y] || {}, held = ntHeld(y);
     const before = new Map((AFA_HERE[y - 1] || []).map(([c, v], i) => [c, { v, pos: i + 1 }]));
     const ntOf = (code) => teams.find(t => isIntlLeague(t.league) && worldOf(t) === "avium" && t.code === code) || null;
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <div className="ux-col">
-          {uxPanel(`AFA Rankings ${y}`, null, (
+          {uxPanel(`AFA National Rankings ${y}`, null, (
             <div className="ux-pbody"><table className="ux-tbl">
-              <colgroup><col style={{ width: 44 }} /><col style={{ width: 56 }} /><col style={{ width: 260 }} /><col style={{ width: 110 }} />
-                <col style={{ width: 64 }} /><col style={{ width: 64 }} />{[0, 1, 2, 3, 4, 5, 6].map(i => <col key={i} style={{ width: 44 }} />)}<col /></colgroup>
-              <thead><tr><th className="ux-n">Rank</th><th className="ux-n">Move</th><th>Side</th><th>Conference</th><th className="ux-n">Points</th><th className="ux-n" title="Points Won Or Lost In The Year's Matches">+/-</th>
-                {[["P", "Played"], ["W", "Won"], ["D", "Drawn"], ["L", "Lost"], ["GF", "Goals For"], ["GA", "Goals Against"], ["GD", "Goal Difference"]].map(([h, tt]) => <th key={h} className="ux-n" title={tt}>{h}</th>)}
-                <th>Titles</th></tr></thead>
-              <tbody>{list.map(([code, pts], i) => { const t = ntOf(code), was = before.get(code), mv = was ? was.pos - (i + 1) : null, d = Math.round(pts - (was ? 1500 + AFA_KEEP * (was.v - 1500) : 1500));
-                const r = det[code] || [], gd = (r[4] ?? 0) - (r[5] ?? 0), cf = t ? String(t.conference || CONF_BY_CODE.get(code) || "").replace(/ Conference$/, "") : "";
+              {rkCols(...rkRec, RK.c, RK.opp)}
+              <thead><tr><th className="ux-n">Rank</th><th className="ux-n">Move</th><th>Side</th><th>Conference</th><th className="ux-n">Points</th><th className="ux-n" title="Change Since The Year Before">+/-</th>
+                {rkRecHead}<th className="ux-n" title="Points Above Its Average Opponent">Performance</th><th className="ux-n" title="Its Opponents' Average Points">Opponents</th><th /></tr></thead>
+              <tbody>{list.map(([code, pts, d, perf, opp], i) => { const t = ntOf(code), was = before.get(code), mv = was ? was.pos - (i + 1) : null;
+                const r = det[code] || [], conf = t ? String(t.conference || CONF_BY_CODE.get(code) || "") : "", cf = conf.replace(/ Conference$/, "");
                 return (
                 <tr key={code}>
-                  <td className={"ux-n" + (i === 0 ? " ux-gold ux-strong" : "")} style={mono}>{i + 1}</td>
+                  {rkRank(i)}
                   <td className="ux-n" style={mono}>{mv ? <span className={"ux-facts-mv ux-" + (mv > 0 ? "up" : "down")}><UxArrow up={mv > 0} />{Math.abs(mv)}</span>
-                    : <span className="ux-dim">{was || !AFA_HERE[y - 1] ? "\u2013" : "New"}</span>}</td>
-                  <td><div className="ux-tc">{t && <TeamCrest team={t} size={16} />}{t
-                    ? <button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(t)}>{t.name}</button> : <span>{code}</span>}</div></td>
-                  <td className="ux-dim">{cf || "\u2013"}</td>
+                    : <span className="ux-dim">{was || !AFA_HERE[y - 1] ? "–" : "New"}</span>}</td>
+                  {rkName(t, t ? t.name : code, held.get(code))}
+                  <td>{cf ? <div className="ux-tc"><LeagueCrest league={conf} size={16} /><span>{cf}</span></div> : rkDash}</td>
                   <td className="ux-n ux-strong" style={mono}>{pts}</td>
-                  <td className="ux-n" style={{ ...mono, color: d > 0 ? "var(--ux-up)" : d < 0 ? "var(--ux-loss)" : undefined }}>{(d > 0 ? "+" : "") + d}</td>
-                  {[r[0], r[1], r[2], r[3], r[4], r[5]].map((v, j) => <td key={j} className="ux-n" style={mono}>{v ?? 0}</td>)}
-                  <td className="ux-n" style={mono}>{(gd > 0 ? "+" : "") + gd}</td>
-                  <td>{(r[6] || []).length ? <div style={{ display: "flex", alignItems: "center", gap: 14 }}>{r[6].map(c => (
-                    <span key={c} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ux-gold)", whiteSpace: "nowrap" }}><LeagueCrest league={c} size={16} />{c}</span>))}</div>
-                    : <span className="ux-dim">&#8211;</span>}</td>
+                  {rkDelta(d)}
+                  {rkRecCells(r[0], r[1], r[2], r[3], (r[4] ?? 0) - (r[5] ?? 0))}
+                  <td className="ux-n" style={mono}>{rkSigned(perf)}</td>
+                  <td className="ux-n" style={mono}>{opp ?? rkDash}</td><td />
+                </tr>); })}</tbody>
+            </table></div>), true)}
+        </div>
+      </div>);
+  };
+
+  // ── CLUB AND LEAGUE COEFFICIENTS, A YEAR AT A TIME (Competitions, AFA Rankings) ──
+  // Moukden and Kirin, 1 December 2026: "Club coefficient, same 1000 baseline, both, and make a separate league tab for the
+  // AFA rankings for those coefficients with CWC and CWS spots". Written by test/coeff.mjs into src/data/coeff.js: every club
+  // that played that year, two thirds on its CWC and CWS results and one third on a performance rating over its league,
+  // cup, CWC and CWS matches ("Club ranking should take three things into account"; "Should probably be more an
+  // achievement table"), and every top division, ranked on its six best clubs plus its size, which places them ("League
+  // coefficient should take league size into account").
+  const coeffMove = (list, prev, key, i) => { const j = prev ? prev.findIndex(r => r[0] === key) : -1;
+    return j >= 0 ? (j !== i ? <span className={"ux-facts-mv ux-" + (j > i ? "up" : "down")}><UxArrow up={j > i} />{Math.abs(j - i)}</span> : rkDash)
+      : <span className="ux-dim">{prev ? "New" : "–"}</span>; };
+  const renderUxClubCoeff = (y) => {
+    const list = CLUB_RANKINGS[y] || [], prev = CLUB_RANKINGS[y - 1];
+    const byName = new Map(teams.filter(t => !isIntlLeague(t.league) && worldOf(t) === "avium").map(t => [String(t.name).normalize("NFC"), t]));
+    return (
+      <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
+        <div className="ux-col">
+          {uxPanel(`AFA Club Rankings ${y}`, null, (
+            <div className="ux-pbody"><table className="ux-tbl">
+              {rkCols(...rkRec, RK.a, RK.b, RK.c, RK.opp, RK.opp + 16)}
+              <thead><tr><th className="ux-n">Rank</th><th className="ux-n">Move</th><th>Club</th><th>League</th><th className="ux-n">Points</th><th className="ux-n" title="Change Since The Year Before">+/-</th>
+                {rkRecHead}
+                <th className="ux-n" title="CWC And CWS Results: Two Thirds Of Points">Achievement</th><th className="ux-n" title="Every Match: One Third Of Points">Strength</th>
+                <th className="ux-n" title="Strength Above Its Average Opponent">Performance</th><th className="ux-n" title="Its League And Cup Opponents' Average Strength">Domestic Opp.</th>
+                <th className="ux-n" title="Its CWC And CWS Opponents' Average Strength">International Opp.</th><th /></tr></thead>
+              <tbody>{list.map(([name, pts, d, lg, P, W, D, L, perf, dom, intl, ach, str, gd, titles], i) => (
+                <tr key={name}>
+                  {rkRank(i)}
+                  <td className="ux-n" style={mono}>{coeffMove(list, prev, name, i)}</td>
+                  {rkName(byName.get(name), name, titles)}
+                  <td>{lg ? <div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lg}</button></div> : rkDash}</td>
+                  <td className="ux-n ux-strong" style={mono}>{pts}</td>
+                  {rkDelta(d)}
+                  {rkRecCells(P, W, D, L, gd)}
+                  <td className="ux-n" style={mono}>{ach ?? rkDash}</td>
+                  <td className="ux-n" style={mono}>{str ?? rkDash}</td>
+                  <td className="ux-n" style={mono}>{rkSigned(perf)}</td>
+                  <td className="ux-n" style={mono}>{dom ?? rkDash}</td>
+                  <td className="ux-n" style={mono}>{intl ?? rkDash}</td><td />
+                </tr>))}</tbody>
+            </table></div>), true)}
+        </div>
+      </div>);
+  };
+  const renderUxLeagueCoeff = (y) => {
+    const list = LEAGUE_COEFF[y] || [], prev = LEAGUE_COEFF[y - 1];
+    const was = new Map((prev || []).map(r => [r[0], r[1]])), half = RK.n * 5 / 2;
+    return (
+      <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
+        <div className="ux-col">
+          {uxPanel(`League Coefficients ${y}`, null, (
+            <div className="ux-pbody"><table className="ux-tbl">
+              {rkCols(half, half, RK.a, RK.b)}
+              <thead><tr><th className="ux-n">Rank</th><th className="ux-n">Move</th><th>League</th><th>Nation</th>
+                <th className="ux-n" title="Top Six, Plus Half As Much Again For Size">Score</th><th className="ux-n" title="Change Since The Year Before">+/-</th>
+                <th className="ux-n" title="Club World Cup Places Next Season">CWC</th><th className="ux-n" title="Club World Shield Places Next Season">CWS</th>
+                <th className="ux-n" title="Mean Strength Of Its Six Best Clubs">Top Six</th><th className="ux-n" title="Clubs In The League">Clubs</th><th /></tr></thead>
+              <tbody>{list.map(([lg, sc, t6, size, cwc, cws], i) => { const n = leagueNation(lg), d = sc != null && was.get(lg) != null ? sc - was.get(lg) : null;
+                return (
+                <tr key={lg}>
+                  {rkRank(i)}
+                  <td className="ux-n" style={mono}>{coeffMove(list, prev, lg, i)}</td>
+                  <td><div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lg}</button></div></td>
+                  <td>{n ? <div className="ux-tc"><TeamCrest team={n} size={16} /><span>{n.name}</span></div> : rkDash}</td>
+                  <td className="ux-n ux-strong" style={mono}>{sc ?? rkDash}</td>
+                  {rkDelta(d)}
+                  <td className="ux-n" style={mono}>{cwc || rkDash}</td>
+                  <td className="ux-n" style={mono}>{cws || rkDash}</td>
+                  <td className="ux-n" style={mono}>{t6 ?? rkDash}</td>
+                  <td className="ux-n" style={mono}>{size ?? rkDash}</td><td />
                 </tr>); })}</tbody>
             </table></div>), true)}
         </div>
@@ -23899,7 +24003,8 @@ export default function App() {
           {uxScreen === "comps" && renderUxComps()}
           {uxScreen === "cyear" && renderUxYear(reg.year || uxArcYears[uxArcYears.length - 1])}
           {uxScreen === "h2h" && renderUxH2H()}
-          {uxScreen === "cafa" && renderUxAfa(uxAfaYearOf(reg.afaYear))}
+          {uxScreen === "cafa" && (reg.afaView === "clubs" ? renderUxClubCoeff(uxAfaYearOf(reg.afaYear, COEFF_YEARS))
+            : reg.afaView === "leagues" ? renderUxLeagueCoeff(uxAfaYearOf(reg.afaYear, COEFF_YEARS)) : renderUxAfa(uxAfaYearOf(reg.afaYear)))}
           {uxScreen === "comp" && (lgEdit && lgOfComp(reg.comp) && lgCanEdit(lgOfComp(reg.comp)) ? renderLeagueEdit({ id: lgOfComp(reg.comp).id }) : uxCompPage(renderUxComp))}
           {uxScreen === "cseason" && uxCompPage(renderUxSeason)}
           {uxScreen === "crecords" && uxCompPage(renderUxRecords)}

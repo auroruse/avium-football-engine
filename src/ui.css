@@ -654,6 +654,9 @@
 .ux-crest-gap { display: inline-block; width: 24px; flex: none; }
 /* Where it stands for a crest in a crest-and-name cell, it keeps its width rather than stretching like the name. */
 .ux-tc > .ux-crest-gap { flex: none; -webkit-mask-image: none; mask-image: none; }
+/* The titles a side holds, close after its name (AFA rankings), never stretched or faded like the name span. */
+.ux-tc > .ux-rk-cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-tc > span.ux-rk-titles { flex: none; display: inline-flex; align-items: center; gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 
 /* ── Competitions: the archive ───────────────────────────────────────────────────────────────── */
 /* A competition's three pages and Head To Head split the window the same way, so a tab never moves a panel. */
