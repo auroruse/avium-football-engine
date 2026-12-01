@@ -3543,7 +3543,7 @@ const uxStageRank = (st) => {
 // A label off a report, in Title Case.
 const uxTitle = (x) => String(x || "").replace(/(^|[\s-])([a-z])/g, (_, a, c) => a + c.toUpperCase());
 // The Players page (FM's Player Search): three views of the same men, and the age bands and position groups it filters on.
-const UX_PS_VIEWS = [["overview", "Overview"], ["season", "Season"], ["career", "Career"]];
+const UX_PS_VIEWS = [["overview", "Overview"], ["career", "Career"], ["season", "Season"]];
 const UX_AGES = [["", "All Ages"], ["u21", "Under 21"], ["u23", "Under 23"], ["24", "24 To 29"], ["30", "30 And Over"]];
 const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23" ? a < 23 : k === "24" ? a >= 24 && a <= 29 : a >= 30));
 const UX_POS_GROUPS = [["GK", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
@@ -13891,6 +13891,7 @@ export default function App() {
   const [uxPsYear, setUxPsYear] = useState(null);
   const [uxPsSort, setUxPsSort] = useState({ k: "ovr", asc: false });
   const [uxPsAge, setUxPsAge] = useState("");
+  const [uxPsStatus, setUxPsStatus] = useState("");
   const [uxPsTrait, setUxPsTrait] = useState("");   // a trait's id: only the men who carry it
   const [uxPsPick, setUxPsPick] = useState(null);
   const [uxPsTop, setUxPsTop] = useState(0);
@@ -14209,6 +14210,11 @@ export default function App() {
       nationality: natTeamByCode.get(h.nat)?.name || h.nat, clubs: [], hof: h })) : playerIndex;
     const q = pFold(playerSearch), pf = playerPosFilter, nf = playerNatFilter, cf = playerClubFilter, lf = playerCompFilter, view = uxPsView;
     const out = [];
+    // HIS STATUS (user, 2 December 2026: "add filter for injured, suspended, or other statuses"): out with a long injury on
+    // file (longIdx), or out on loan (a loan in the records not yet due back). Bans live only in a tournament or a season
+    // being played, so there are none to filter on here.
+    const onLoan = new Set((RAW.loans || []).filter(l => !l.due).map(l => l.id));
+    const hurt = (p, rid, nm) => { if (p.hof) return false; const e = longIdx.of(rid, nm); return !!e && e.span.to > longIdx.now; };
     for (const p of base) {
       const nm = p.fullName || p.name, disp = fullDisplayName(nm), key = pFold(disp);
       if (q && !pFold(p.name).includes(q) && !key.includes(q)) continue;
@@ -14219,6 +14225,8 @@ export default function App() {
       const f = uxPsFacts.get(nm) || null;
       if (!uxAgeOk(uxPsAge, f?.age)) continue;
       if (uxPsTrait && !(f?.badges || []).some(k => traitId(k) === uxPsTrait)) continue;
+      if (uxPsStatus) { const rid = f?.rid || null, h = hurt(p, rid, nm);
+        if (uxPsStatus === "inj" ? !h : uxPsStatus === "fit" ? h || !!p.hof : uxPsStatus === "loan" ? !rid || !onLoan.has(rid) : false) continue; }
       const se = uxPsSeason.get(key) || null, c = uxCareers.get(key) || null;
       if (view === "season" && !se) continue;
       if (view === "career" && !c?.gp) continue;
@@ -14251,7 +14259,7 @@ export default function App() {
       return d ? d * dir : ro(b) - ro(a) || a.disp.localeCompare(b.disp);
     });
     return hidden.length ? out.concat(hidden) : out;
-  }, [uxScreen, pstats, playerIndex, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsView, uxPsSort,
+  }, [uxScreen, pstats, playerIndex, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
       uxPsFacts, uxPsSeason, uxPsMinGp, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
   // A new list starts at its top; coming back to the page (Back from a player) finds it where it was left.
   useEffect(() => { if (uxPsBox.current) uxPsBox.current.scrollTop = 0; setUxPsTop(0); },
@@ -19531,35 +19539,25 @@ export default function App() {
       const by = new Map();
       for (const x of rows) {
         const k = (x.intl ? "n|" : "c|") + x.team, m = by.get(k) || { intl: x.intl, code: x.team, side: x.side, ys: new Map() };
-        const a = m.ys.get(x.y) || { gp: 0, g: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0 };
-        a.gp += x.gp; a.g += x.G || 0; for (const f of ["A", "CC", "DC", "SV"]) a[f] += x[f] || 0;
-        if (x.RTG != null) { a.rs += x.RTG * x.gp; a.rg += x.gp; }
-        m.ys.set(x.y, a); by.set(k, m);
+        const a = m.ys.get(x.y) || { gp: 0, g: 0 }; a.gp += x.gp; a.g += x.G || 0; m.ys.set(x.y, a); by.set(k, m);
       }
-      const add = (c, a) => { for (const f of ["gp", "g", "A", "CC", "DC", "SV", "rs", "rg"]) c[f] += a[f]; };
       for (const m of by.values()) {
         let cur = null;
         for (const y of [...m.ys.keys()].sort((a, b) => a - b)) {
           const a = m.ys.get(y);
-          if (cur && (m.intl || y === cur.to + 1)) { cur.to = y; add(cur, a); }
-          else { spells.push(cur = { intl: m.intl, code: m.code, side: m.side, from: y, to: y, gp: 0, g: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0 }); add(cur, a); }
+          if (cur && (m.intl || y === cur.to + 1)) { cur.to = y; cur.gp += a.gp; cur.g += a.g; }
+          else spells.push(cur = { intl: m.intl, code: m.code, side: m.side, from: y, to: y, gp: a.gp, g: a.g });
         }
       }
       spells.sort((a, b) => a.intl - b.intl || b.to - a.to || b.from - a.from);
     }
     const clubSpells = spells.filter(x => !x.intl), natSpells = spells.filter(x => x.intl);
-    // CAREER ABOVE THE SEASON, ON THE SEASON'S COLUMNS (user, 2 December 2026: "Overview/season/career needs to be lining
-    // up wherever possible too ... move season after career"): the side where the season has its competition, the years
-    // where it has its side, then the same figures, so every number sits over its own.
-    const STAT_COLS = <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 40 }} /><col style={{ width: 36 }} /><col style={{ width: 36 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 48 }} /></colgroup>;
-    const STAT_HEADS = [["GP", "Games Played"], ["G", "Goals"], ["A", "Assists"], ["CC", "Chances Created"], ["DC", "Defensive Actions"], ["SV", "Saves"], ["Avg", "Average Rating"]];
     const spellRow = (x, i) => (
       <tr key={i} className={x.side ? "ux-link" : undefined} onClick={() => x.side && openTeam(x.side)}>
-        <td><div className="ux-tc">{x.side ? <TeamCrest team={x.side} size={16} /> : null}<span>{x.side ? x.side.name : formerName(x.code)}</span></div></td>
         <td className="ux-dim" style={mono}>{x.from === x.to ? uxSeasonLabel(x.from) : `${x.from}–${x.to}`}</td>
-        {num(x.gp)}{num(x.g)}{num(x.A)}{num(x.CC)}{num(x.DC)}{num(x.SV)}{rtgTd(x.rg ? x.rs / x.rg : null)}
+        <td><div className="ux-tc">{x.side ? <TeamCrest team={x.side} size={16} /> : null}<span>{x.side ? x.side.name : formerName(x.code)}</span></div></td>
+        <td className="ux-n" style={mono}>{x.gp}</td><td className="ux-n" style={mono}>{x.g}</td>
       </tr>);
-    const car = spells.reduce((c, x) => { for (const f of ["gp", "g", "A", "CC", "DC", "SV", "rs", "rg"]) c[f] += x[f]; return c; }, { gp: 0, g: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0 });
     // Honours: a title is a season he played for its winner. Qualifying groups are not titles.
     const won = new Map();
     for (const x of rows) {
@@ -19576,7 +19574,7 @@ export default function App() {
     // than the three the page was laid out for: the list shows UX_TRAIT_ROWS of them and scrolls inside itself for more.
     // Four and a half rows when there are more, so the next one shows cut off and the list reads as one that scrolls.
     const UX_TRAIT_ROWS = traits.length > 4 ? 4.5 : 4;
-    const right = honours.length > 0 || ed, under = (traits.length ? 12 + 38 + 44 * Math.min(traits.length, UX_TRAIT_ROWS) : 0) + (roles.length ? 1 + 44 * roles.length : 0)
+    const right = rows.length > 0 || ed, under = (traits.length ? 12 + 38 + 44 * Math.min(traits.length, UX_TRAIT_ROWS) : 0) + (roles.length ? 1 + 44 * roles.length : 0)
       + (oops.length ? 1 + 44 * oops.length : 0);
     return (
       <div className="ux-body" style={{ gridTemplateColumns: `${ed ? "minmax(400px, 460px)" : `minmax(300px, calc((100vh - ${370 + under}px) * 0.75 + 26px))`} minmax(0, 1fr)${right ? " 340px" : ""}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
@@ -19648,28 +19646,15 @@ export default function App() {
           {/* A LONG INJURY on file that the archive has not yet got past (longIdx): a warning row over his season, what it is
               and how long he is out (user, 24 November 2026: "cannot be on the header strip. Put it as a warning row in
               season stats"). */}
-          {rows.length > 0 && uxPanel("Career", drChipOf(rid), (<>
-            <div className="ux-pbody ux-fit"><table className="ux-tbl">
-              {STAT_COLS}
-              <thead><tr><th>Team</th><th>Years</th>{STAT_HEADS.map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}</tr></thead>
-              <tbody>
-                {clubSpells.map(spellRow)}
-                {natSpells.map((x, i) => spellRow(x, 100 + i))}
-              </tbody>
-            </table></div>
-            {/* The total sits on the block's foot, its own table on the same columns so the figures line up. */}
-            <table className="ux-tbl ux-foot">
-              {STAT_COLS}
-              <tbody><tr className="ux-tot"><td colSpan={2}>Total</td>
-                {num(car.gp)}{num(car.g)}{num(car.A)}{num(car.CC)}{num(car.DC)}{num(car.SV)}{rtgTd(car.rg ? car.rs / car.rg : null)}</tr></tbody>
-            </table></>), false)}
           {uxPanel("Season Stats", years.length > 0 && uxPick("Season", String(year), years.map(y => [String(y), uxSeasonLabel(y)]), v => setUxPlSel({ who: name, y: +v })),
             <>{(() => { const e = longIdx.of(rid, null); if (!e || e.span.to <= longIdx.now) return null; const b = longBack(e.span);
               return <div className="ux-injw">{tlIcon("injury")}<b>{e.label}</b><span>Out Until {b.label} <span style={mono}>{b.c}</span></span></div>; })()}
             {!yr.length ? <div className="ux-empty">{!pstats ? "Loading" : "No Matches Recorded"}</div> : (
             <div className="ux-pbody ux-fit"><table className="ux-tbl">
-              {STAT_COLS}
-              <thead><tr><th>Competition</th><th>Team</th>{STAT_HEADS.map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}</tr></thead>
+              <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 40 }} /><col style={{ width: 36 }} /><col style={{ width: 36 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 48 }} /></colgroup>
+              <thead><tr><th>Competition</th><th>Team</th>
+                {[["GP", "Games Played"], ["G", "Goals"], ["A", "Assists"], ["CC", "Chances Created"], ["DC", "Defensive Actions"], ["SV", "Saves"], ["Avg", "Average Rating"]].map(([h, t]) =>
+                  <th key={h} className="ux-n" title={t}>{h}</th>)}</tr></thead>
               <tbody>{yr.map(x => (
                 <tr key={x.s.id}>
                   <td><div className="ux-tc"><LeagueCrest league={x.s.comp} size={16} />
@@ -19686,6 +19671,21 @@ export default function App() {
         {right && ed && <div className="ux-col">{uxChangesPanel(cartList.filter(it => it.groups.some(g => g.kind === "players" && g.id === rid) || it.portrait?.player === rid))}</div>}
         {right && !ed && (
           <div className="ux-col">
+            {uxPanel("Career", drChipOf(rid), (<>
+              <div className="ux-pbody"><table className="ux-tbl">
+                <colgroup><col style={{ width: 86 }} /><col /><col style={{ width: 48 }} /><col style={{ width: 52 }} /></colgroup>
+                <thead><tr><th>Years</th><th>Team</th><th className="ux-n">Apps</th><th className="ux-n">Goals</th></tr></thead>
+                <tbody>
+                  {clubSpells.map(spellRow)}
+                  {natSpells.map((x, i) => spellRow(x, 100 + i))}
+                </tbody>
+              </table></div>
+              {/* The total sits on the block's foot, its own table on the same columns so the figures line up. */}
+              <table className="ux-tbl ux-foot">
+                <colgroup><col style={{ width: 86 }} /><col /><col style={{ width: 48 }} /><col style={{ width: 52 }} /></colgroup>
+                <tbody><tr className="ux-tot"><td colSpan={2}>Total</td>
+                  <td className="ux-n" style={mono}>{spells.reduce((a, x) => a + x.gp, 0)}</td><td className="ux-n" style={mono}>{spells.reduce((a, x) => a + x.g, 0)}</td></tr></tbody>
+              </table></>), true)}
             {honours.length > 0 && uxPanel("Honours", null, (
               <div className="ux-pbody ux-hon-list">{honours.map(([comp, ss]) => (
                 <div key={comp} className="ux-hrow">
@@ -19754,19 +19754,19 @@ export default function App() {
       const oo = p.hof ? [] : uxOopSides(r.f?.rid ? oopIdx.get(r.f.rid) : oopIdx.get(r.nm), ps, seen(r.f?.rid, p.ovr));
       return <td><span className="ux-poss" style={mono}>{ps.map(x => <b key={x} style={{ color: POS_CLR[x] || "var(--ux-text-2)" }}>{x}</b>)}{uxOopMarkAll(oo, ps)}</span></td>; };
     const side = (t, none) => <td title={t?.name}><div className="ux-tc">{t && <TeamCrest team={t} size={16} />}<span className={t ? undefined : "ux-dim"}>{t ? t.name : none}</span></div></td>;
-    const COLS = {
-      overview: [40, 200, 88, 52, 80, 200, 60, 84, 60],
-      season: [40, 200, 88, 200, 48, 44, 44, 48, 48, 48, 60],
-      career: [40, 200, 88, 64, 52, 48, 48, 48, 52, 48, 60],
-    }[view];
-    const head = view === "overview"
-      ? [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
-         S("club", "Club", null, true), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"), S("avg", "Avg", "ux-n", false, "Career Average Rating")]
-      : [S("name", "Player", null, true), S("pos", "Pos", null, true),
-         view === "season" ? S("club", "Club", null, true) : S("yrs", "Seasons", "ux-c"),
-         ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
-           .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
-         S("avg", "Avg", "ux-n", false, "Average Rating")];
+    // THE THREE VIEWS LINE UP (user, 2 December 2026): the same player, position, age, nationality and club columns in
+    // each, the club taking what is left so the right-hand block ends at the same edge, Avg last in all three, and the
+    // figures in the same places in Career and Season (Career's Seasons sits before them).
+    const STATS = [48, 44, 44, 48, 48, 48];
+    const COLS = [40, 200, 88, 52, 80, null, ...(view === "overview" ? [60, 84] : view === "career" ? [64, ...STATS] : STATS), 60];
+    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 160;
+    const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
+      S("club", "Club", null, true),
+      ...(view === "overview" ? [S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"), S("avg", "Avg", "ux-n", false, "Career Average Rating")]
+        : [...(view === "career" ? [S("yrs", "Seasons", "ux-c")] : []),
+           ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
+             .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
+           S("avg", "Avg", "ux-n", false, "Average Rating")])];
     const row = (r, i) => {
       const fg = view === "season" ? r.se : r.c;
       return (
@@ -19774,15 +19774,15 @@ export default function App() {
           <td className="ux-dim" style={mono}>{i + 1}</td>
           <td><button type="button" className="ux-btnreset ux-a ux-nm" onClick={(e) => { e.stopPropagation(); uxPsGo(r); }}>{r.disp}</button></td>
           {poss(r)}
+          {uxNum(r.f?.age, "ux-c")}
+          <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.p.natCode || "–"}</b></div></td>
+          {view === "season" ? side(r.se?.club || null, "") : side(r.clubT, r.p.hof ? "Retired" : "Free Agent")}
           {view === "overview" ? (<>
-            {uxNum(r.f?.age, "ux-c")}
-            <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.p.natCode || "–"}</b></div></td>
-            {side(r.clubT, r.p.hof ? "Retired" : "Free Agent")}
             <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
             <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
             {uxAvgTd(r.c?.RTG ?? null, (r.c?.rg || 0) >= careerRtg.minGp)}
           </>) : (<>
-            {view === "season" ? side(r.se?.club || null, "") : uxNum(r.yrs, "ux-c")}
+            {view === "career" && uxNum(r.yrs, "ux-c")}
             {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
             {uxAvgTd(fg?.RTG ?? null, view === "season" ? (fg?.rg || 0) >= uxPsMinGp : (fg?.rg || 0) >= careerRtg.minGp)}
           </>)}
@@ -19792,6 +19792,7 @@ export default function App() {
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr) 340px" }}>
         <section className="ux-panel">
           <div className="ux-ph"><h2 className="ux-pt">Players</h2>
+            <span className="ux-fcount ux-ph-count"><span style={mono}>{rows.length.toLocaleString("en-US")}</span> {rows.length === 1 ? "Player" : "Players"}</span>
             <div className="ux-ph-ctl">
               <div className="ux-seg" role="group" aria-label="View">
                 {UX_PS_VIEWS.map(([v, l]) => (
@@ -19810,15 +19811,15 @@ export default function App() {
                 ...playerClubItems.filter(([lg]) => !playerCompFilter || lg === playerCompFilter)]} />
             {uxPickG("Age", uxPsAge, [[null, UX_AGES]], setUxPsAge)}
             {uxPickG("Trait", uxPsTrait, [[null, [["", "All Traits"]]], ...FAMILIES.map(f => [f, BADGES.filter(b => b.fam === f && !b.flaw).map(b => [b.id, b.name])]), ["Flaws", BADGES.filter(b => b.flaw).map(b => [b.id, b.name])]], setUxPsTrait)}
+            {uxPickG("Status", uxPsStatus, [[null, [["", "All Statuses"], ["fit", "Available"], ["inj", "Injured"], ["loan", "On Loan"]]]], setUxPsStatus)}
             {warnChips.map(c => (
               <button key={c.key} type="button" className="ux-btnreset ux-fault" style={{ color: c.color }} title={c.title} onClick={() => setWarnOpen(w => (w === c.key ? null : c.key))}>
                 <span style={mono}>{c.lines.length}</span> {c.label[0].toUpperCase() + c.label.slice(1)}</button>))}
-            <span className="ux-fcount"><span style={mono}>{rows.length.toLocaleString("en-US")}</span> {rows.length === 1 ? "Player" : "Players"}</span>
           </div>
           <div className="ux-pbody ux-ps" ref={uxPsBox} tabIndex={0} aria-label="Players"
             onKeyDown={(e) => uxRowKeys(e, rows, pick, r => setUxPsPick(r.nm), uxPsGo, uxPsBox.current)}
             onScroll={() => { if (uxPsRaf.current) return; uxPsRaf.current = requestAnimationFrame(() => { uxPsRaf.current = 0; setUxPsTop(uxPsBox.current?.scrollTop || 0); }); }}>
-            <table className="ux-tbl">
+            <table className="ux-tbl" style={{ minWidth: minW }}>
               <colgroup>{COLS.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>
               <thead><tr><th>#</th>{head}</tr></thead>
               <tbody>
@@ -20501,8 +20502,8 @@ export default function App() {
     // Prize money: the league's share by finishing place, then each cup run's pay, as the books work them out (books.json).
     const cupPay = (d?.runs || []).reduce((a, r) => a + (r.pay || 0), 0), prizeNx = next?.lines?.prize ?? null, prizeP = { v: last.lines.prize || 0, nx: prizeNx || 0 };
     const prizeSubs = !d || prizeNx == null ? [] : [
-      subRow("prize:league", <span className="ux-tc"><LeagueCrest league={d.league || lg} size={14} />{`${d.league || lg} (${ordinal(d.place)} Of ${d.of})`}</span>, null, null, Math.max(0, prizeNx - cupPay), prizeP, false),
-      ...(d.runs || []).map((r, i) => subRow("prize:" + i, <span className="ux-tc"><LeagueCrest league={PSTATS_COMP[r.comp] || r.comp} size={14} />{`${PSTATS_COMP[r.comp] || r.comp} (${r.reach})`}</span>,
+      subRow("prize:league", <div className="ux-tc"><LeagueCrest league={d.league || lg} size={14} /><span><SlideName text={`${d.league || lg} (${ordinal(d.place)} Of ${d.of})`} /></span></div>, null, null, Math.max(0, prizeNx - cupPay), prizeP, false),
+      ...(d.runs || []).map((r, i) => subRow("prize:" + i, <div className="ux-tc"><LeagueCrest league={PSTATS_COMP[r.comp] || r.comp} size={14} /><span><SlideName text={`${PSTATS_COMP[r.comp] || r.comp} (${r.reach})`} /></span></div>,
         null, null, r.pay || 0, prizeP, false))];
     const aInc = avg(s => s.income), aCost = avg(s => s.costs);
     const men = c.men.map(id => ({ id, r: recNow(id), wage: finWage(id, k) || 0 })).filter(m => m.r).sort((a, b) => b.wage - a.wage), wmax = Math.max(1, ...men.map(m => m.wage));
@@ -20558,7 +20559,8 @@ export default function App() {
           <section className="ux-panel ux-grow">
             <div className="ux-ph"><h2 className="ux-pt">Accounts</h2></div>
             <div className="ux-pbody"><table className="ux-tbl ux-fin-acc">
-              <colgroup><col /><col style={{ width: 104 }} /><col style={{ width: 60 }} /><col style={{ width: 112 }} /><col style={{ width: 104 }} /><col style={{ width: 114 }} /></colgroup>
+              {/* The figures at the width the widest of them needs (−$300.5M in bold), so the names have the rest. */}
+              <colgroup><col /><col style={{ width: 86 }} /><col style={{ width: 46 }} /><col style={{ width: 92 }} /><col style={{ width: 86 }} /><col style={{ width: 92 }} /></colgroup>
               <thead><tr><th /><th className="ux-n">{last.season}</th><th className="ux-n">%</th><th className="ux-n">League Avg</th><th className="ux-n">+/-</th><th className="ux-n">Projected</th></tr></thead>
               <tbody>
                 <tr className="ux-fin-tot"><td>Income</td><td className="ux-n" style={mono}>{finM(last.income)}</td><td /><td className="ux-n" style={mono}>{finM(aInc)}</td>

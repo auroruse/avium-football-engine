@@ -541,6 +541,8 @@
 /* Selects stop at 180px and the search gives way to 140px, so Players' row of six fits at 1440px wide. */
 .ux-filters .ux-pick select { height: 30px; max-width: 160px; }
 .ux-fcount { margin-left: auto; font-size: 11px; color: var(--ux-text-3); white-space: nowrap; }
+/* A list's count beside its heading rather than at the end of its filters. */
+.ux-ph > .ux-fcount.ux-ph-count { margin-left: 0; }
 .ux-fault { height: 24px; padding: 0 8px; border-radius: 4px; border: 1px solid currentColor; font-size: 11px; font-weight: 600; white-space: nowrap; }
 /* A head that sorts, the one in use white with a caret; the picked row with the accent at its edge. */
 .ux-tbl th.ux-sort { cursor: pointer; user-select: none; transition: color var(--ux-fast); }
