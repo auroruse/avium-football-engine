@@ -5239,7 +5239,7 @@
 {"id":"p5299","name":"Senta TANIKAWA","nat":"NCH","ovr":70,"born":"1914-12-30","grad":1936,"pos":["ST"],"badges":["quickstep:1"],"played":1936},
 {"id":"p5300","name":"Lazare CAMBRONNE","nat":"ARV","ovr":76,"born":"1913-07-21","grad":1935,"pos":["CB"],"badges":["aerial:2"],"played":1936},
 {"id":"p5301","name":"Shōin NAGAKURA","nat":"NCH","ovr":77,"born":"1915-08-04","grad":1936,"pos":["AM"],"badges":["quickstep:2"],"played":1936},
-{"id":"p5302","name":"Homura YAGAMI","nat":"NCH","ovr":83,"born":"1913-11-19","grad":1935,"pos":["ST"],"badges":["ontherun:1","poacher:1"],"played":1936},
+{"id":"p5302","name":"Homura YAGAMI","nat":"NCH","ovr":83,"born":"1913-11-19","grad":1935,"pos":["ST"],"badges":["finisher:2","ontherun:1","poacher:2","greedy"]},
 {"id":"p5303","name":"Shōgo SAWAMURA","nat":"NCH","ovr":73,"born":"1913-08-20","grad":1935,"pos":["GK"],"badges":["commanding"]},
 {"id":"p5304","name":"Dilshad BARZANI","nat":"ADV","ovr":73,"born":"1915-04-12","grad":1936,"pos":["LB","LWB"],"badges":["closesdown:1"],"played":1936},
 {"id":"p5305","name":"Ryōsuke HANADA","nat":"NCH","ovr":70,"born":"1915-06-08","grad":1937,"pos":["CB"],"badges":["aerial:1"],"played":1936},
