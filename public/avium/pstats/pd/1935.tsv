@@ -1,14 +1,14 @@
 #	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S
-1	Volkert Lindenau	FWD	ATO	14	14	1011	13		1	Nuno Almada	MID	ATO	14	14	1221	7		1	Ausiàs Campanar	MID	CA	14	14	1049	7.8		1	Vicent Massanassa	MID	VLQ	14	14	1066	36		1	Harlan Carruthers	DEF	SRK	14	14	1260	68		1	Servando Aínsa	GK	SRK	14	14	1260	69
+1	Volkert Lindenau	FWD	ATO	14	14	1011	13		1	Nuno Almada	MID	ATO	14	14	1221	7		1	Andrés Tarazona	MID	CA	14	14	1049	7.8		1	Vicent Massanassa	MID	VLQ	14	14	1066	36		1	Harlan Carruthers	DEF	SRK	14	14	1260	68		1	Servando Aínsa	GK	SRK	14	14	1260	69
 2	Dwight Whitfield	FWD	RT	14	14	980	9		2	Marcelino Burguillos	MID	RT	14	14	1150	7		2	Yeray Bengoetxea	MID	CGV	14	14	1059	7.5		2	Kenzō Takemiya	FWD	RC	14	14	846	34		2	Eusébio Carneiro	DEF	CCF	14	14	1180	60		2	Anastasio Illescas	GK	RT	14	14	1260	61
 3	Nicasio Miguelturra	FWD	RC	14	14	1103	8		3	Bastien Villeneuve	MID	RC	14	14	1102	6		3	Volkert Lindenau	FWD	ATO	14	14	1011	7.5		3	Bastien Villeneuve	MID	RC	14	14	1102	32		3	Baldomero Almagro	DEF	RC	14	14	1155	57		3	Guillem Orriols	GK	VLQ	14	14	1260	59
 4	Domingo Illueca	FWD	SRK	14	14	1200	7		4	Salvador Figueiredo	MID	ATO	14	14	1133	5		4	Ibai Urrutia	DEF	CA	14	14	1189	7.4		4	Cipriano Moneva	MID	SRK	14	14	1223	32		4	Ibai Urrutia	DEF	CA	14	14	1189	57		4	Melquíades Porzuna	GK	RC	14	14	1260	57
-5	Matías Salcedo	FWD	CA	14	14	986	7		5	Hugo Vilarinho	MID	CCF	14	14	861	5		5	Salvador Figueiredo	MID	ATO	14	14	1133	7.4		5	Ausiàs Campanar	MID	CA	14	14	1049	32		5	Dinis Estrela	MID	CCF	14	14	1038	57		5	Ilídio Paradela	GK	CCF	14	14	1260	51
+5	Matías Salcedo	FWD	CA	14	14	986	7		5	Hugo Vilarinho	MID	CCF	14	14	861	5		5	Salvador Figueiredo	MID	ATO	14	14	1133	7.4		5	Andrés Tarazona	MID	CA	14	14	1049	32		5	Dinis Estrela	MID	CCF	14	14	1038	57		5	Ilídio Paradela	GK	CCF	14	14	1260	51
 6	Thạch Lam Trương	MID	ATO	14	14	1052	5		6	Vicent Massanassa	MID	VLQ	14	14	1066	5		6	Dwight Whitfield	FWD	RT	14	14	980	7.3		6	Yeray Bengoetxea	MID	CGV	14	14	1059	32		6	Teodomiro Daimiel	DEF	RC	14	14	1247	55		6	Gorka Agirretxe	GK	CGV	14	14	1260	50
 7	Kenzō Takemiya	FWD	RC	14	14	846	4		7	Francisco Alameda	DEF	ATO	14	14	1233	4		7	Ismael Menéndez	DEF	ATO	14	14	1104	7.3		7	Salvador Figueiredo	MID	ATO	14	14	1133	31		7	Ludovic Fontenelle	DEF	VLQ	14	14	1260	55		7	Shenoute Nebamun	GK	ATO	14	14	1260	40
 8	Yeray Bengoetxea	MID	CGV	14	14	1059	4		8	Gil Moutinho	MID	ATO	14	14	1260	4		8	Hugo Vilarinho	MID	CCF	14	14	861	7.2		8	Marcelino Burguillos	MID	RT	14	14	1150	28		8	Rodrigo Alvarenga	DEF	SRK	14	14	1139	55		8	Anselmo Rebelo	GK	CA	14	14	1260	35
 9	Koldo Aranburu	FWD	CGV	14	14	862	4		9	Aires Montez	MID	CCF	14	14	1080	4		9	Dinis Estrela	MID	CCF	14	14	1038	7.2		9	Koldo Aranburu	FWD	CGV	14	14	862	27		9	Vasco Trindade	DEF	CA	14	14	1260	51
-10	Nyoman Suarjana	FWD	VLQ	14	14	926	4		10	Ausiàs Campanar	MID	CA	14	14	1049	4		10	Vicent Massanassa	MID	VLQ	14	14	1066	7.2		10	Dwight Whitfield	FWD	RT	14	14	980	25		10	Tatsuya Shirakawa	DEF	ATO	14	14	1231	49
+10	Nyoman Suarjana	FWD	VLQ	14	14	926	4		10	Andrés Tarazona	MID	CA	14	14	1049	4		10	Vicent Massanassa	MID	VLQ	14	14	1066	7.2		10	Dwight Whitfield	FWD	RT	14	14	980	25		10	Tatsuya Shirakawa	DEF	ATO	14	14	1231	49
 11	Puso Kalaw	MID	VLQ	14	14	1167	4		11	Kenzō Takemiya	FWD	RC	14	14	846	3		11	Kenzō Takemiya	FWD	RC	14	14	846	7.2		11	Aires Montez	MID	CCF	14	14	1080	24		11	Fulgencio Manzanares	DEF	RC	14	14	1167	48
 12	Aristides Pimentel	FWD	CA	13	0	438	3		12	Rufino Borja	MID	SRK	14	14	1153	3		12	Aleix Benimaclet	DEF	CA	14	14	1260	7.2		12	Volkert Lindenau	FWD	ATO	14	14	1011	24		12	Kolthe Harkhuf	MID	CCF	14	14	1260	48
 13	Teotónio Cavaco	FWD	ATO	14	14	894	3		13	Teotónio Cavaco	FWD	ATO	14	14	894	2		13	Nicolau Ferrandis	DEF	RT	14	14	1198	7.2		13	Eneko Berasategi	FWD	CGV	14	14	1079	24		13	Isidoro Mocejón	DEF	RT	14	14	1260	47
@@ -16,7 +16,7 @@
 15	Jao Macaraeg	FWD	CCF	14	14	930	3		15	Gaudioso Ejea	MID	SRK	14	14	961	2		15	Guillem Orriols	GK	VLQ	14	14	1260	7.1		15	Dinis Estrela	MID	CCF	14	14	1038	23		15	Eckhardt Oberholzer	DEF	ATO	14	14	1260	45
 16	Dinis Estrela	MID	CCF	14	14	1038	3		16	Volkmar Scherer	FWD	CA	14	14	996	2		16	Melquíades Porzuna	GK	RC	14	14	1260	7.1		16	Nuno Almada	MID	ATO	14	14	1221	22		16	Ismael Menéndez	DEF	ATO	14	14	1104	45
 17	Cipriano Moneva	MID	SRK	14	14	1223	3		17	Julen Arrieta	MID	CGV	14	14	1205	2		17	Nuno Almada	MID	ATO	14	14	1221	7.1		17	Augustin Aragonés	MID	CA	14	14	1207	22		17	Pishoy Djehuty	DEF	SRK	14	14	1236	45
-18	Ausiàs Campanar	MID	CA	14	14	1049	3		18	Yeray Bengoetxea	MID	CGV	14	14	1059	2		18	Firmino Loureiro	MID	CA	14	14	1148	7.1		18	Volkmar Scherer	FWD	CA	14	14	996	22		18	Aleix Benimaclet	DEF	CA	14	14	1260	44
+18	Andrés Tarazona	MID	CA	14	14	1049	3		18	Yeray Bengoetxea	MID	CGV	14	14	1059	2		18	Firmino Loureiro	MID	CA	14	14	1148	7.1		18	Volkmar Scherer	FWD	CA	14	14	996	22		18	Aleix Benimaclet	DEF	CA	14	14	1260	44
 19	Julen Arrieta	MID	CGV	14	14	1205	3		19	Bernat Tormos	DEF	VLQ	14	14	1260	2		19	Teodomiro Daimiel	DEF	RC	14	14	1247	7.1		19	Patxi Elorriaga	FWD	CGV	14	14	1108	22		19	Fabrice Delahaye	DEF	VLQ	14	14	1242	44
 20	Fructuoso Navahermosa	FWD	RT	14	14	872	3		20	Kidlat Ilagan	MID	VLQ	14	14	1151	2		20	Joaquim Brandão	DEF	CCF	14	14	1225	7.1		20	Herminio Tomelloso	MID	RC	14	14	1178	20		20	Gani Cacapit	DEF	VLQ	14	14	1228	44
 21	Haoran Peng	MID	CCF	13	0	367	2		21	Dwight Whitfield	FWD	RT	14	14	980	2		21	Rodrigo Alvarenga	DEF	SRK	14	14	1139	7.1		21	Rufino Borja	MID	SRK	14	14	1153	20		21	Casimiro Nambroca	DEF	RT	14	14	1195	44
@@ -27,7 +27,7 @@
 26	Titus Calloway	MID	SRK	14	14	1053	2		26	Herminio Tomelloso	MID	RC	14	14	1178	1		26	Koldo Aranburu	FWD	CGV	14	14	862	7.0		26	Gaudioso Ejea	MID	SRK	14	14	961	17		26	Duarte Magalhães	DEF	CA	14	14	1197	41
 27	Aitor Urdangarin	MID	VLQ	14	14	1167	2		27	Nicasio Miguelturra	FWD	RC	14	14	1103	1		27	Matías Salcedo	FWD	CA	14	14	986	7.0		27	Jokin Otaegi	FWD	CGV	11	0	213	15		27	Ander Zumalde	DEF	CGV	14	14	1201	41
 28	Unax Garmendia	MID	CGV	6	0	163	1		28	Eckhardt Oberholzer	DEF	ATO	14	14	1260	1		28	Aires Montez	MID	CCF	14	14	1080	7.0		28	Jao Macaraeg	FWD	CCF	14	14	930	15		28	Hor Senedjem	DEF	RC	14	14	1260	40
-29	Peio Mendizabal	FWD	CGV	11	0	380	1		29	Tatsuya Shirakawa	DEF	ATO	14	14	1231	1		29	Julen Arrieta	MID	CGV	14	14	1205	7.0		29	Matías Salcedo	FWD	CA	14	14	986	14		29	Ausiàs Campanar	MID	CA	14	14	1049	40
+29	Peio Mendizabal	FWD	CGV	11	0	380	1		29	Tatsuya Shirakawa	DEF	ATO	14	14	1231	1		29	Julen Arrieta	MID	CGV	14	14	1205	7.0		29	Matías Salcedo	FWD	CA	14	14	986	14		29	Andrés Tarazona	MID	CA	14	14	1049	40
 30	Aniceto Menasalbas	FWD	RT	12	0	296	1		30	Volkert Lindenau	FWD	ATO	14	14	1011	1		30	Mikel Goikoetxea	MID	CGV	14	14	1231	7.0		30	Joan Xirau	MID	CA	13	13	1044	13		30	Kidlat Ilagan	MID	VLQ	14	14	1151	39
 31	Zakaria Bouhaddou	FWD	ATO	12	0	406	1		31	Thạch Lam Trương	MID	ATO	14	14	1052	1		31	Marcelino Burguillos	MID	RT	14	14	1150	7.0		31	Gil Moutinho	MID	ATO	14	14	1260	13		31	Vicent Massanassa	MID	VLQ	14	14	1066	39
 32	Vĩnh Phúc Đoàn	MID	ATO	13	0	386	1		32	Emídio Campelo	DEF	CCF	14	0	552	1		32	Francisco Alameda	DEF	ATO	14	14	1233	7.0		32	Julen Arrieta	MID	CGV	14	14	1205	13		32	Iñaki Larrañaga	DEF	CGV	14	14	1260	38

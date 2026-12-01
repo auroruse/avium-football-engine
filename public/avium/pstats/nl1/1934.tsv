@@ -5,8 +5,8 @@
 4	Taiga Bashira	FWD	DYM	36	23		4	Hiro Oshiro	MID	DYM	37	11		4	Wout Vandenberghe	MID	TAK	35	7.5		4	Miltiadis Galanis	FWD	VIR	36	76		4	Kōzō Fujise	DEF	DYM	35	151		4	Od-Erdene Tsakhia	GK	ORU	38	177
 5	Constantin Reverdin	FWD	AYA	37	21		5	Arslanbaatar Ganbold	MID	ORU	37	11		5	Aurélien Pasquier	MID	SHZ	35	7.5		5	Yerrin Chindura	MID	ISS	37	69		5	Takeru Nakandakari	DEF	NIK	37	142		5	Juhani Hämälainen	GK	AYA	38	176
 6	Hiromu Furuhashi	FWD	SHZ	37	21		6	Masaru Jakamarra	MID	ISS	38	11		6	Trent Hawthorne	FWD	ISS	36	7.5		6	Kenji Nagase	FWD	SSK	38	68		6	Kōki Samejima	DEF	TAK	37	142		6	Dural Tanumura	GK	SSK	38	175
-7	József Antall	FWD	NAG	36	20		7	Kenji Nagase	FWD	SSK	38	11		7	Taiga Bashira	FWD	DYM	36	7.5		7	Octave Desjardins	MID	DYM	36	67		7	Ørjan Skjelbred	DEF	SHM	37	141		7	Haruki Edagawa	GK	SUM	38	169
-8	Arnold Bjarnfreðsson	FWD	TAK	37	20		8	Ander Zubikarai	FWD	MAK	35	10		8	Octave Desjardins	MID	DYM	36	7.5		8	Voptá Hendá	FWD	FCH	37	66		8	Tömörbaatar Ganzorig	DEF	ORU	38	139		8	Joavnna Gaup	GK	TOY	38	167
+7	József Antall	FWD	NAG	36	20		7	Kenji Nagase	FWD	SSK	38	11		7	Taiga Bashira	FWD	DYM	36	7.5		7	Léon Mazet	MID	DYM	36	67		7	Ørjan Skjelbred	DEF	SHM	37	141		7	Haruki Edagawa	GK	SUM	38	169
+8	Arnold Bjarnfreðsson	FWD	TAK	37	20		8	Ander Zubikarai	FWD	MAK	35	10		8	Léon Mazet	MID	DYM	36	7.5		8	Voptá Hendá	FWD	FCH	37	66		8	Tömörbaatar Ganzorig	DEF	ORU	38	139		8	Joavnna Gaup	GK	TOY	38	167
 9	Sepideh Shakibaii	FWD	TOY	34	18		9	Stacho Buchta	MID	NAG	37	10		9	Raffaele Lucchese	MID	ISS	37	7.5		9	Neçirvan Barzani	FWD	SSK	35	64		9	Niklas Weidmann	DEF	FCH	37	136		9	Ryūnosuke Chimura	GK	MAK	38	142
 10	Kenichi Mitsui	FWD	DYM	37	18		10	Sixten Karlsson	MID	SPK	38	10		10	Erlend Mikkelsen	MID	SHZ	37	7.5		10	Denis Kuznetsov	FWD	SPK	36	62		10	Began Andersen	DEF	SHZ	35	135		10	Unai Izagirre	GK	KAM	38	135
 11	Ganzorig Erdene	FWD	ORU	37	18		11	Yūshin Takamura	MID	MAK	38	10		11	Hiro Oshiro	MID	DYM	37	7.5		11	Rúben Guerreiro	FWD	MAK	36	62		11	Masaki Togawa	DEF	TAK	37	135		11	Ashim Bhattacharya	GK	SHM	38	133
@@ -20,7 +20,7 @@
 19	Voptá Hendá	FWD	FCH	37	15		19	Ned Stowmarsh	MID	ASH	35	7		19	Daigo Takanashi	DEF	SPK	38	7.3		19	Ander Zubikarai	FWD	MAK	35	56		19	Tōru Chikuami	DEF	TAK	38	120		19	Nikolaos Papadopoulos	GK	VIR	35	99
 20	Kōtarō Unno	FWD	KAM	37	14		20	Aurélien Pasquier	MID	SHZ	35	7		20	Began Andersen	DEF	SHZ	35	7.2		20	Rasmus Karlssen	FWD	SHM	37	56		20	Shintarō Katahira	DEF	KAM	37	119		20	Miklós Nagy	GK	ISS	38	98
 21	Luca Higashiyama	MID	VIR	37	14		21	Onni Pitkänen	MID	TOY	36	7		21	Denis Kuznetsov	FWD	SPK	36	7.2		21	Stacho Buchta	MID	NAG	37	55		21	Daigo Takanashi	DEF	SPK	38	117		21	Aoto Kurokōchi	GK	VIR	5	15
-22	Ryōga Ikarashi	FWD	FCH	37	14		22	Octave Desjardins	MID	DYM	36	7		22	Shō Itoshi	FWD	SPK	36	7.2		22	Aurélien Pasquier	MID	SHZ	35	54		22	Renpei Shimotsuma	DEF	NIK	35	115
+22	Ryōga Ikarashi	FWD	FCH	37	14		22	Léon Mazet	MID	DYM	36	7		22	Shō Itoshi	FWD	SPK	36	7.2		22	Aurélien Pasquier	MID	SHZ	35	54		22	Renpei Shimotsuma	DEF	NIK	35	115
 23	Yūdai Kaminaga	FWD	ORU	30	13		23	Raffaele Lucchese	MID	ISS	37	7		23	Yoshikazu Takanen	DEF	DYM	36	7.2		23	Raffaele Lucchese	MID	ISS	37	54		23	Johan De Ridder	DEF	SSK	36	114
 24	Levi Nez	FWD	SUM	36	13		24	Marcello La Barca	MID	SPK	37	7		24	Hiromu Furuhashi	FWD	SHZ	37	7.2		24	Umberto Bellarmino	MID	NAG	37	54		24	Matej Holešovský	DEF	SEN	37	114
 25	Thibault Verschueren	FWD	KAM	37	13		25	Shōhei Kaburagi	MID	TAK	37	7		25	Arnold Bjarnfreðsson	FWD	TAK	37	7.2		25	Siim Kallasmaa	MID	SAT	37	54		25	Bjarke Lindqvist	DEF	ASH	37	113
@@ -74,7 +74,7 @@
 73	Nyunda Yiribaru	MID	SHM	36	5		73	Ryland Nash	FWD	DYM	37	5		73	Masaki Togawa	DEF	TAK	37	7.0		73	Eeriks Uđđi	MID	MAK	37	36		73	Buri Bulchiru Kaishan	MID	ORU	38	78
 74	Seiji Kasuga	MID	AYA	36	5		74	Kenichi Mitsui	FWD	DYM	37	5		74	Filippo Castiglione	DEF	SPK	37	7.0		74	Gijs Dreesens	MID	DYM	37	36		74	Yerrin Chindura	MID	ISS	37	77
 75	Pedram Nazeri	MID	TOY	36	5		75	Daichi Komaba	MID	VIR	37	5		75	Kazuyoshi Hiranuma	DEF	SPK	37	7.0		75	August Rittenhouse	MID	VIR	37	36		75	Péter Szabó	MID	SPK	37	77
-76	Octave Desjardins	MID	DYM	36	5		76	Bürgedei Dashnyam	FWD	ORU	37	5		76	Niklas Weidmann	DEF	FCH	37	7.0		76	Buri Bulchiru Kaishan	MID	ORU	38	36		76	Gijs Dreesens	MID	DYM	37	77
+76	Léon Mazet	MID	DYM	36	5		76	Bürgedei Dashnyam	FWD	ORU	37	5		76	Niklas Weidmann	DEF	FCH	37	7.0		76	Buri Bulchiru Kaishan	MID	ORU	38	36		76	Gijs Dreesens	MID	DYM	37	77
 77	Gakuto Minamikawa	MID	SUM	37	5		77	Gergő Tóth	MID	SSK	37	5		77	Cristian Urdaneta	DEF	NIK	37	7.0		77	Junya Narahara	MID	SHM	34	35		77	Kōsuke Yokomizo	MID	SEN	38	77
 78	Katsuyoshi Endō	MID	SPK	37	5		78	Kanata Murakumo	MID	SHZ	37	5		78	Yūto Shiranui	DEF	SHZ	37	7.0		78	Shinji Kawarabuki	MID	SHM	36	35		78	Keisuke Nozawa	MID	KAM	37	76
 79	Stacho Buchta	MID	NAG	37	5		79	Tōgo Tanioka	MID	SHZ	37	5		79	Kōki Samejima	DEF	TAK	37	7.0		79	Torbjørn Kvamme	MID	NIK	36	35		79	Sixten Karlsson	MID	SPK	38	76
@@ -127,7 +127,7 @@
 126	Teruki Saruwatari	MID	SSK	36	3		126	Genta Obinata	MID	TAK	38	4		126	Neçirvan Barzani	FWD	SSK	35	6.9		126	Fumito Katagiri	FWD	NAG	33	25		126	Akseli Ruotsalainen	DEF	TOY	37	60
 127	Marcello La Barca	MID	SPK	37	3		127	Takamasa Hida	MID	KAM	38	4		127	Robert Berthold	FWD	NIK	35	6.9		127	Jun Teshigawara	FWD	AYA	35	25		127	Valente Pantuso	DEF	NAG	38	60
 128	Takeru Nakandakari	DEF	NIK	37	3		128	Taishi Inomata	DEF	MAK	38	4		128	Nikolaos Papadopoulos	GK	VIR	35	6.9		128	Junichiro Tarugara	MID	NIK	34	24		128	Yūdai Tōjō	DEF	FCH	38	60
-129	Andrea Ferrari	DEF	MAK	37	3		129	Kengo Okitsu	MID	DYM	38	4		129	Levi Nez	FWD	SUM	36	6.9		129	Issei Kunieda	MID	TOY	36	24		129	Octave Desjardins	MID	DYM	36	59
+129	Andrea Ferrari	DEF	MAK	37	3		129	Kengo Okitsu	MID	DYM	38	4		129	Levi Nez	FWD	SUM	36	6.9		129	Issei Kunieda	MID	TOY	36	24		129	Léon Mazet	MID	DYM	36	59
 130	Eetu Hämäläinen	MID	TOY	37	3		130	Shin Segawa	MID	SSK	38	4		130	Ákos Tolvaj	FWD	SEN	36	6.9		130	Sōma Kirizuka	MID	MAK	37	24		130	Kanata Murakumo	MID	SHZ	37	59
 131	Toma Piecha	MID	SEN	37	3		131	Kenshirō Unagami	DEF	SHZ	38	4		131	Rúben Guerreiro	FWD	MAK	36	6.9		131	Daichi Komaba	MID	VIR	37	24		131	Wahyu Wibowo	MID	SUM	34	58
 132	Tatsunori Nijigahara	DEF	FCH	37	3		132	Rikiya Kawashiri	DEF	AYA	19	3		132	Kenneth Haugland	DEF	VIR	36	6.9		132	Niccolò Donizetti	MID	SUM	38	24		132	Tetsuya Mibu	MID	NAG	36	58

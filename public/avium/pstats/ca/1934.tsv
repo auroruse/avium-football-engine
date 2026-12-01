@@ -21,7 +21,7 @@
 20	Gauthier Dewinter	FWD	BLG	18	4		20	Nil Berenguer	MID	FCB	18	4		20	Fernand Mullenbach	MID	LUZ	18	7.2		20	Édouard Laroche	FWD	RCC	18	24		20	Fabio Marchisio	DEF	CDM	18	48
 21	Renzo Pastorelli	MID	CDM	18	4		21	Hugo Saint-Laurent	DEF	LUT	18	4		21	Osamu Matsumoto	MID	RCC	18	7.2		21	Ettore Bianchi	MID	OM	18	22		21	Valentin Peixoto	DEF	RCC	18	48
 22	Olivier Zenner	DEF	LUZ	10	3		22	Norbert Schiltz	DEF	LUZ	18	4		22	Cyprien Malartre	MID	RCC	18	7.2		22	Damien Roquefeuil	FWD	RCC	18	22		22	Aurélien Vanhecke	MID	BLG	18	47
-23	Julien Bellando	FWD	CDM	13	3		23	Léo Origer	MID	LUZ	18	4		23	Étienne Barral	GK	CDM	18	7.2		23	Gonzalo Valbuena	MID	FCB	18	20		23	Pierrick Berthelot	DEF	OL	18	46
+23	Julien Bellando	FWD	CDM	13	3		23	Léo Origer	MID	LUZ	18	4		23	Étienne Barral	GK	CDM	18	7.2		23	Quico	MID	FCB	18	20		23	Pierrick Berthelot	DEF	OL	18	46
 24	Lander Bruneel	FWD	BLG	14	3		24	Octave Faravel	MID	OL	18	4		24	Ahmet Aydin	GK	OM	18	7.2		24	Jean-Pierre Susilovic	MID	LUT	18	20		24	Osamu Matsumoto	MID	RCC	18	45
 25	Émeric Boisclair	MID	OL	14	3		25	Dorian Roussel	MID	OL	18	4		25	Mathis Weiler	GK	LUZ	18	7.2		25	Charles-Henri Boissieu	MID	CDM	18	20		25	Émile D'Artagnan	DEF	LUT	18	45
 26	Nabil Ouazzani	MID	OM	17	3		26	Federico Cardinale	MID	OL	18	4		26	Lander Bruneel	FWD	BLG	14	7.1		26	Itsuki Sakagami	FWD	LUT	18	20		26	Enzo Gorlomi	DEF	OM	17	44
@@ -67,15 +67,15 @@
 66	Grégoire Sauveterre	MID	BOR	16	1		66	Đại Đông Nguyễn	FWD	OM	18	1		66	Louis-Marie Gerbault	MID	ULT	17	6.9		66	Louis-Marie Gerbault	MID	ULT	17	11		66	Pascal Villemain	MID	BOR	17	27
 67	Serge Boucheron	DEF	BOR	16	1		67	Clément Desrosiers	DEF	ULT	18	1		67	Ettore Bianchi	MID	OM	18	6.9		67	Yann Mercereau	MID	BOR	17	11		67	Yeray Bengoetxea	MID	FCB	18	27
 68	Conan Neitzel	MID	OM	17	1		68	Sébastien Lauriol	MID	ULT	18	1		68	Adrien Vauthier	MID	ULT	18	6.9		68	Marc Duhr	MID	LUZ	18	11		68	Antoine Bagradian	MID	LUT	16	26
-69	Louis-Marie Gerbault	MID	ULT	17	1		69	Théophile Anquetil	MID	ULT	18	1		69	Gonzalo Valbuena	MID	FCB	18	6.9		69	Antoine Ferracci	MID	CDM	18	11		69	Théophile Anquetil	MID	ULT	18	26
-70	Pascal Villemain	MID	BOR	17	1		70	Nicolas Boulloche	FWD	ULT	18	1		70	Youssef Valverde	MID	FCB	18	6.9		70	Hervé Laffitte	FWD	BOR	17	10		70	Gonzalo Valbuena	MID	FCB	18	26
+69	Louis-Marie Gerbault	MID	ULT	17	1		69	Théophile Anquetil	MID	ULT	18	1		69	Quico	MID	FCB	18	6.9		69	Antoine Ferracci	MID	CDM	18	11		69	Théophile Anquetil	MID	ULT	18	26
+70	Pascal Villemain	MID	BOR	17	1		70	Nicolas Boulloche	FWD	ULT	18	1		70	Youssef Valverde	MID	FCB	18	6.9		70	Hervé Laffitte	FWD	BOR	17	10		70	Quico	MID	FCB	18	26
 71	Yann Mercereau	MID	BOR	17	1		71	Xavier Montbrun	DEF	BOR	18	1		71	Rémi Wagener	MID	LUZ	18	6.9		71	Gauthier Dewinter	FWD	BLG	18	10		71	Aymeric Lescure	DEF	RCC	16	25
 72	Pieter-Jan Moens	FWD	BLG	17	1		72	Aurèle Castelnau	DEF	BOR	18	1		72	Julien Kirsch	MID	LUZ	18	6.9		72	Bastien Cavaillès	MID	OM	16	9		72	Dorian Roussel	MID	OL	18	24
 73	Ferdinand Dumas	MID	OM	18	1		73	Loïc Tardiveau	MID	BOR	18	1		73	Stijn Delvaux	MID	BLG	18	6.9		73	Adrien Vauthier	MID	ULT	18	9		73	Fabrice Duquesnoy	DEF	BOR	18	24
 74	Aurélien Fouché	DEF	ULT	18	1		74	Régis Chambonnet	FWD	BOR	18	1		74	Aurélien Vanhecke	MID	BLG	18	6.9		74	Nil Berenguer	MID	FCB	18	8		74	Léandre Pochard	MID	OL	18	23
-75	Vincent Tremblay	FWD	ULT	18	1		75	Gonzalo Valbuena	MID	FCB	18	1		75	Federico Cardinale	MID	OL	18	6.9		75	Fernand Mullenbach	MID	LUZ	18	8		75	Bastien Cavaillès	MID	OM	16	22
+75	Vincent Tremblay	FWD	ULT	18	1		75	Quico	MID	FCB	18	1		75	Federico Cardinale	MID	OL	18	6.9		75	Fernand Mullenbach	MID	LUZ	18	8		75	Bastien Cavaillès	MID	OM	16	22
 76	Xavier Montbrun	DEF	BOR	18	1		76	Oriol Montagut	DEF	LUT	18	1		76	Jean-Michel Roubaud	MID	CDM	18	6.9		76	Aurélien Vanhecke	MID	BLG	18	8		76	Fernand Mullenbach	MID	LUZ	18	22
-77	Gonzalo Valbuena	MID	FCB	18	1		77	Killian Charpentier	DEF	LUZ	18	1		77	Ferdinand Dumas	MID	OM	18	6.9		77	Pierre-Louis Anfossi	MID	CDM	18	8		77	Serge Boucheron	DEF	BOR	16	21
+77	Quico	MID	FCB	18	1		77	Killian Charpentier	DEF	LUZ	18	1		77	Ferdinand Dumas	MID	OM	18	6.9		77	Pierre-Louis Anfossi	MID	CDM	18	8		77	Serge Boucheron	DEF	BOR	16	21
 78	Nil Berenguer	MID	FCB	18	1		78	Marc Duhr	MID	LUZ	18	1		78	Théophile Anquetil	MID	ULT	18	6.9		78	Victorin Dauphiné	MID	RCC	18	8		78	Ivan Soubeyran	FWD	BOR	18	20
 79	Yeray Bengoetxea	MID	FCB	18	1		79	Édouard Pescatore	FWD	LUZ	18	1		79	Marin Chassagne	FWD	ULT	18	6.9		79	Fabio Marchisio	DEF	CDM	18	6		79	Thibaut Maesschalck	MID	BLG	14	20
 80	Émile D'Artagnan	DEF	LUT	18	1		80	Kobe Servais	MID	BLG	18	1		80	Yeray Bengoetxea	MID	FCB	18	6.9		80	Rachid Benyahia	DEF	OM	18	6		80	Olivier Zenner	DEF	LUZ	10	20

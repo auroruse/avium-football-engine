@@ -1,10 +1,10 @@
 #	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S
-1	August Rittenhouse	MID	VIR	13	13	999	8		1	Luca Higashiyama	MID	VIR	14	14	892	8		1	Ausiàs Campanar	MID	CA	6	6	434	8.1		1	Luca Higashiyama	MID	VIR	14	14	892	41		1	Don Archibald Bates	DEF	SHE	14	14	1260	65		1	Nikolaos Papadopoulos	GK	VIR	14	14	1260	62
+1	August Rittenhouse	MID	VIR	13	13	999	8		1	Luca Higashiyama	MID	VIR	14	14	892	8		1	Andrés Tarazona	MID	CA	6	6	434	8.1		1	Luca Higashiyama	MID	VIR	14	14	892	41		1	Don Archibald Bates	DEF	SHE	14	14	1260	65		1	Nikolaos Papadopoulos	GK	VIR	14	14	1260	62
 2	Horace Peshlakai	FWD	SHE	14	14	814	8		2	Gerhart Stromeyer	MID	AGL	8	8	583	7		2	Thor Andresen	FWD	SPA	6	6	421	8.1		2	Spencer Chadwick	MID	SHE	13	13	891	39		2	Ismael Menéndez	DEF	ATO	12	12	1080	62		2	Toma Shimabukuro	GK	AYA	12	12	1080	44
 3	Adalbert Brandhofer	FWD	YNC	8	8	612	6		3	Nuno Almada	MID	ATO	11	11	767	6		3	Luca Higashiyama	MID	VIR	14	14	892	8.0		3	Huy Lam Đặng	MID	AYA	12	12	914	31		3	Genma Nishigawa	DEF	VIR	14	14	1240	60		3	Shenoute Nebamun	GK	ATO	12	12	1080	42
 4	Huy Lam Đặng	MID	AYA	12	12	914	6		4	Spencer Chadwick	MID	SHE	13	13	891	6		4	Ibai Urrutia	DEF	CA	6	6	477	7.7		4	Catmon Nacpil	FWD	BNG	10	10	703	31		4	Alvaro Valdovinos	DEF	SHE	14	14	1183	56		4	Renzo Agbayani	GK	BNG	10	10	900	38
 5	Édouard Pescatore	FWD	LUZ	7	7	427	5		5	Junjie Xu	MID	BNG	10	10	874	5		5	Adalbert Brandhofer	FWD	YNC	8	8	612	7.7		5	Stephan Kiefer	MID	E02	10	10	745	30		5	Aurèle Castelnau	DEF	BOR	10	10	900	51		5	Anatoly Obolensky	GK	KRK	6	6	540	36
-6	Karel Černý	FWD	CSB	8	8	720	5		6	Frans Cuijpers	FWD	E02	10	10	523	5		6	Horace Peshlakai	FWD	SHE	14	14	814	7.7		6	Lewis Bardsley	FWD	TOT	10	10	737	28		6	Yanbo Ma	DEF	BNG	10	10	900	48		6	Palmiro Contini	GK	LA	8	8	720	36
+6	Karel Černý	FWD	CSB	8	8	720	5		6	Frans Cuijpers	FWD	E02	10	10	523	5		6	Horace Peshlakai	FWD	SHE	14	14	814	7.7		6	Ivo Haldane	FWD	TOT	10	10	737	28		6	Yanbo Ma	DEF	BNG	10	10	900	48		6	Palmiro Contini	GK	LA	8	8	720	36
 7	Marc-Antoine Peyrefitte	FWD	BOR	10	10	607	5		7	Simphiwe Chabalala	MID	TOT	10	10	781	5		7	Emmett Prendergast	MID	CSB	4	4	273	7.6		7	Thor Andresen	FWD	SPA	6	6	421	26		7	Tatsuya Shirakawa	DEF	ATO	12	12	1080	48		7	Marvin Oppenheimer	GK	E02	10	10	900	36
 8	Catmon Nacpil	FWD	BNG	10	10	703	5		8	Itsuki Toguchi	MID	AYA	12	12	963	5		8	James Feruccio	MID	AFK	6	6	447	7.6		8	Kay Wilms	FWD	E02	10	10	667	26		8	Gen Fija	DEF	AYA	11	11	760	46		8	Eisuke Sato	GK	NAG	8	8	720	35
 9	Frans Cuijpers	FWD	E02	10	10	523	5		9	Ismael Menéndez	DEF	ATO	12	12	1080	5		9	Orkun Çeti̇n	MID	NAG	7	7	431	7.6		9	Ryūnosuke Tōdō	FWD	VIR	12	1	487	26		9	Eckhardt Oberholzer	DEF	ATO	12	12	1032	45		9	Tristan Margetts	GK	SHE	14	14	1260	35
@@ -13,16 +13,16 @@
 12	Zakaria Bouhaddou	FWD	ATO	12	0	469	5		12	Pisenti Ramose	MID	LA	8	8	718	4		12	Ismael Menéndez	DEF	ATO	12	12	1080	7.6		12	Bruno Del Pino	FWD	RSR	6	6	490	24		12	Hayate Shirakawa	DEF	AYA	12	12	1080	43		12	Ronan Brival	GK	BOR	10	10	900	31
 13	Kannan Kurup	FWD	LA	8	8	708	4		13	Hajime Ōyama	MID	AYA	12	0	407	4		13	August Rittenhouse	MID	VIR	13	13	999	7.6		13	Charlie Grey	FWD	TYN	8	8	481	24		13	Sascha Van Middlesworth	DEF	E02	10	10	900	42		13	Massimo Visconti	GK	TOT	10	10	900	31
 14	Hervé Laffitte	FWD	BOR	10	0	318	4		14	Miltiadis Galanis	FWD	VIR	13	13	774	4		14	Spencer Chadwick	MID	SHE	13	13	891	7.6		14	Horace Peshlakai	FWD	SHE	14	14	814	24		14	Valter Hagberg	DEF	VAT	8	8	720	41		14	Olav Jensen	GK	SPA	6	6	540	31
-15	Lewis Bardsley	FWD	TOT	10	10	737	4		15	August Rittenhouse	MID	VIR	13	13	999	4		15	Stacho Buchta	MID	NAG	8	8	636	7.5		15	Ondřej Černý	MID	TYN	8	8	558	23		15	Rafaël Altena	DEF	E02	10	10	900	41		15	Valter Stubbe	GK	VAT	8	8	720	31
+15	Ivo Haldane	FWD	TOT	10	10	737	4		15	August Rittenhouse	MID	VIR	13	13	999	4		15	Stacho Buchta	MID	NAG	8	8	636	7.5		15	Ondřej Černý	MID	TYN	8	8	558	23		15	Rafaël Altena	DEF	E02	10	10	900	41		15	Valter Stubbe	GK	VAT	8	8	720	31
 16	Themistoklis Zervas	MID	VIR	12	12	749	4		16	Ravid Biton	MID	ESH	5	5	322	3		16	Simphiwe Chabalala	MID	TOT	10	10	781	7.5		16	Itsuki Toguchi	MID	AYA	12	12	963	22		16	Haoyu Shi	DEF	BNG	10	10	900	40		16	Árvin Kodály	GK	SZT	6	6	540	30
-17	Ryūnosuke Tōdō	FWD	VIR	12	1	487	4		17	Spyridon Lykoudis	MID	AGL	5	0	84	3		17	Lewis Bardsley	FWD	TOT	10	10	737	7.5		17	Orkun Çeti̇n	MID	NAG	7	7	431	21		17	Teguh Setiawan	DEF	VIR	13	13	1004	40		17	Mathis Weiler	GK	LUZ	8	8	720	30
+17	Ryūnosuke Tōdō	FWD	VIR	12	1	487	4		17	Spyridon Lykoudis	MID	AGL	5	0	84	3		17	Ivo Haldane	FWD	TOT	10	10	737	7.5		17	Orkun Çeti̇n	MID	NAG	7	7	431	21		17	Teguh Setiawan	DEF	VIR	13	13	1004	40		17	Mathis Weiler	GK	LUZ	8	8	720	30
 18	Volkert Lindenau	FWD	ATO	12	12	721	4		18	Thor Andresen	FWD	SPA	6	6	421	3		18	Ane Ludvigsen	DEF	SPA	6	6	540	7.4		18	Gerhart Stromeyer	MID	AGL	8	8	583	21		18	Aristeidis Georgiou	DEF	AGL	8	8	689	39		18	Behnam Sarzeri	GK	EST	6	6	540	28
 19	Miltiadis Galanis	FWD	VIR	13	13	774	4		19	Ran Uzan	MID	HET	6	6	483	3		19	Konsta Yrjölä	DEF	AFK	6	6	471	7.4		19	Timur Iskanderov	MID	CSB	8	8	608	21		19	Francisco Alameda	DEF	ATO	12	12	1036	39		19	Benjámin Dreimann	GK	DBZ	6	6	540	28
 20	Luca Higashiyama	MID	VIR	14	14	892	4		20	Osman Mamut	DEF	KRK	6	6	519	3		20	Dario Spinetta	FWD	CDM	6	6	450	7.4		20	Berat Çankaya	FWD	YNC	8	8	689	21		20	Thibault Rochefort	DEF	AGL	7	7	629	38		20	Jean Montblanche	GK	AFK	6	6	540	28
 21	Klim Zaytsev	MID	KRK	6	6	458	3		21	Márk Vígh	MID	SZT	6	6	480	3		21	Neçirvan Barzani	FWD	AFK	6	6	405	7.4		21	Frans Cuijpers	FWD	E02	10	10	523	21		21	Kyffin Llewellyn	DEF	TYN	8	8	686	38		21	Evgeny Karpov	GK	CSB	8	8	720	28
 22	John Poacher	FWD	DBZ	6	6	359	3		22	Daivid Fedoroff	MID	XIV	6	6	504	3		22	Matías Salcedo	FWD	CA	6	6	435	7.4		22	Gil Moutinho	FWD	ATO	12	12	1018	21		22	August Rittenhouse	MID	VIR	13	13	999	37		22	Raka Wijaya	GK	YNC	8	8	720	27
 23	Yvan Massena	MID	CDM	6	6	433	3		23	Szabolcs Mezei	MID	DBZ	6	6	540	3		23	Thibault Rochefort	DEF	AGL	7	7	629	7.4		23	Nuno Almada	MID	ATO	11	11	767	20		23	Tsuyoshi Tsukimori	DEF	AYA	12	12	1080	37		23	Prasert Bùi	GK	AGL	8	8	720	26
-24	Dario Spinetta	FWD	CDM	6	6	450	3		24	Ausiàs Campanar	MID	CA	6	6	434	3		24	Philip Klein	DEF	TYN	8	8	720	7.4		24	Makisig Liwanag	MID	AYA	12	12	846	20		24	Julian Bosblooms	MID	SHE	13	13	1148	36		24	Kasperi Karinen	GK	RSR	6	6	540	25
+24	Dario Spinetta	FWD	CDM	6	6	450	3		24	Andrés Tarazona	MID	CA	6	6	434	3		24	Philip Klein	DEF	TYN	8	8	720	7.4		24	Makisig Liwanag	MID	AYA	12	12	846	20		24	Julian Bosblooms	MID	SHE	13	13	1148	36		24	Kasperi Karinen	GK	RSR	6	6	540	25
 25	Chenguang Pei	FWD	AFK	6	6	440	3		25	Rayan Khathlan	MID	SHU	6	6	488	3		25	Anton Friedeberg	MID	TYN	8	8	602	7.4		25	Stacho Buchta	MID	NAG	8	8	636	19		25	Arturo Morgado	DEF	TYN	8	8	720	36		25	Arno Coster	GK	GUR	6	6	540	23
 26	Matías Salcedo	FWD	CA	6	6	435	3		26	Sheng Huang	MID	NAG	8	8	607	3		26	Ondřej Černý	MID	TYN	8	8	558	7.4		26	Salvador Figueiredo	MID	ATO	12	12	926	19		26	Luca Higashiyama	MID	VIR	14	14	892	35		26	Étienne Barral	GK	CDM	6	6	540	23
 27	Omar Tamimi	FWD	SHU	6	6	495	3		27	Anton Friedeberg	MID	TYN	8	8	602	3		27	Aurèle Montfaucon	DEF	CSB	8	8	678	7.4		27	August Rittenhouse	MID	VIR	13	13	999	18		27	Ferdinand Dumas	MID	AYA	12	12	1014	35		27	Ansgar Kessler	GK	TYN	8	8	720	22
@@ -40,7 +40,7 @@
 39	Kōhei Asamura	FWD	AYA	11	0	415	3		39	Heike Kaiser	DEF	E02	10	10	900	2		39	Marvin Oppenheimer	GK	E02	10	10	900	7.3		39	Cortland Beaumont	MID	TYN	8	8	720	14		39	Kazuki Fondo	DEF	VIR	14	14	1260	32
 40	Rémi Gauthier	FWD	AYA	12	12	665	3		40	Stephan Kiefer	MID	E02	10	10	745	2		40	Wilfried Sorge	MID	E02	10	10	816	7.3		40	Julien Kirsch	MID	LUZ	8	8	620	14		40	Meine Carlsen	DEF	SPA	6	6	498	31
 41	Teotónio Cavaco	FWD	ATO	12	12	769	3		41	Wilfried Sorge	MID	E02	10	10	816	2		41	Toma Shimabukuro	GK	AYA	12	12	1080	7.3		41	Fedor Frolov	FWD	KRK	6	6	428	14		41	Orville Easterbrook	DEF	YNC	8	8	720	31
-42	Gil Moutinho	FWD	ATO	12	12	1018	3		42	Lewis Bardsley	FWD	TOT	10	10	737	2		42	Makisig Liwanag	MID	AYA	12	12	846	7.3		42	Neçirvan Barzani	FWD	AFK	6	6	405	14		42	Vojtěch Novotný	DEF	TOT	10	10	875	31
+42	Gil Moutinho	FWD	ATO	12	12	1018	3		42	Ivo Haldane	FWD	TOT	10	10	737	2		42	Makisig Liwanag	MID	AYA	12	12	846	7.3		42	Neçirvan Barzani	FWD	AFK	6	6	405	14		42	Vojtěch Novotný	DEF	TOT	10	10	875	31
 43	Alden Maddox	MID	SHE	14	14	1093	3		43	Gen Fija	DEF	AYA	11	11	760	2		43	Roope Hietala	MID	XIV	4	4	303	7.2		43	József Antall	FWD	NAG	8	8	720	14		43	Daichi Komaba	MID	VIR	14	14	1215	30
 44	Oscar Carstensen	FWD	SPA	6	6	515	2		44	Huy Lam Đặng	MID	AYA	12	12	914	2		44	Ime Paulsen	MID	SPA	6	6	403	7.2		44	Masaharu Onodera	FWD	AGL	8	8	555	14		44	Huy Lam Đặng	MID	AYA	12	12	914	30
 45	Frej Alserda	MID	SPA	6	0	226	2		45	Francisco Alameda	DEF	ATO	12	12	1036	2		45	Günther Rajala	FWD	XIV	6	6	459	7.2		45	Rowan Fenwick	FWD	TYN	8	0	273	14		45	Voltaire Salonga	DEF	AGL	8	8	720	30
@@ -84,7 +84,7 @@
 83	Issam Zoghbi	FWD	ESH	6	6	371	1		83	Adel Al-Dakhil	MID	SHU	6	6	501	1		83	Osman Mamut	DEF	KRK	6	6	519	7.1		83	Daivid Fedoroff	MID	XIV	6	6	504	9		83	Nuno Almada	MID	ATO	11	11	767	23
 84	Ghassan Ghanem	MID	ESH	6	6	417	1		84	Muhannad Al-Raml	MID	SHU	6	6	540	1		84	Laurent Grimaldi	DEF	CDM	6	6	540	7.1		84	Csanád Apáca	MID	DBZ	6	6	410	9		84	Tetsuya Mibu	MID	NAG	8	8	677	23
 85	Hauke Olesen	MID	SPA	6	6	458	1		85	Abdulrahman Al-Bishi	FWD	SHU	6	6	352	1		85	Duarte Magalhães	DEF	CA	6	6	518	7.1		85	Renzo Pastorelli	MID	CDM	6	6	400	9		85	Erik Sundqvist	MID	VAT	8	8	580	23
-86	Ime Paulsen	MID	SPA	6	6	403	1		86	Thibault Rochefort	DEF	AGL	7	7	629	1		86	Anatole Beauregard	DEF	LA	7	7	619	7.1		86	Ausiàs Campanar	MID	CA	6	6	434	9		86	Amichai Shtern	DEF	HET	6	6	513	23
+86	Ime Paulsen	MID	SPA	6	6	403	1		86	Thibault Rochefort	DEF	AGL	7	7	629	1		86	Anatole Beauregard	DEF	LA	7	7	619	7.1		86	Andrés Tarazona	MID	CA	6	6	434	9		86	Amichai Shtern	DEF	HET	6	6	513	23
 87	Ole Toft	FWD	SPA	6	6	417	1		87	Norbert Schiltz	DEF	LUZ	7	7	545	1		87	Feng Ji	DEF	BNG	7	7	542	7.1		87	Sheng Huang	MID	NAG	8	8	607	9		87	Ernst Tiesenhausen	DEF	ECH	6	6	514	23
 88	Shai Azoulay	MID	HET	6	6	540	1		88	Ambrose Pickett	MID	VAT	7	7	584	1		88	Prasert Bùi	GK	AGL	8	8	720	7.1		88	Clayton Langston	MID	AGL	8	8	688	9		88	Erik Baltás	DEF	DBZ	6	6	540	23
 89	Ran Uzan	MID	HET	6	6	483	1		89	Wyatt Bradford	DEF	NAG	8	8	682	1		89	Masaharu Onodera	FWD	AGL	8	8	555	7.1		89	Fernand Mullenbach	MID	LUZ	8	8	601	9		89	Lorenzo Squillaci	DEF	TOT	10	10	862	23
@@ -195,7 +195,7 @@
 																		194	Johan Weinertitz	DEF	E02	10	0	389	6.9		194	Behnam Sarzeri	GK	EST	6	6	540	4		194	Miltiadis Galanis	FWD	VIR	13	13	774	12
 																		195	Ferdinand Dumas	MID	AYA	12	12	1014	6.9		195	Yūto Kanbara	DEF	TYN	8	8	720	3		195	Ravid Biton	MID	ESH	5	5	322	12
 																		196	Rémi Gauthier	FWD	AYA	12	12	665	6.9		196	Camille Theisen	DEF	LUZ	8	8	720	3		196	Zaid Al-Hazmi	MID	SHU	6	0	206	12
-																		197	Teotónio Cavaco	FWD	ATO	12	12	769	6.9		197	Orville Easterbrook	DEF	YNC	8	8	720	3		197	Ausiàs Campanar	MID	CA	6	6	434	12
+																		197	Teotónio Cavaco	FWD	ATO	12	12	769	6.9		197	Orville Easterbrook	DEF	YNC	8	8	720	3		197	Andrés Tarazona	MID	CA	6	6	434	12
 																		198	Zakaria Bouhaddou	FWD	ATO	12	0	469	6.9		198	Aurèle Castelnau	DEF	BOR	10	10	900	3		198	Léo Origer	MID	LUZ	8	8	670	12
 																		199	Hayate Shirakawa	DEF	AYA	12	12	1080	6.9		199	Yanbo Ma	DEF	BNG	10	10	900	3		199	Rolf Svegårdh	MID	VAT	8	8	503	12
 																		200	Teguh Setiawan	DEF	VIR	13	13	1004	6.9		200	Haoyu Shi	DEF	BNG	10	10	900	3		200	Cyprian Regent	MID	YNC	8	8	691	12
@@ -250,7 +250,7 @@
 																		249	Adi Madmoni	MID	HET	6	6	518	6.7		249	Valter Hagberg	DEF	VAT	8	8	720	2		249	Tsubasa Takanashi	DEF	NAG	8	0	248	10
 																		250	Rodion Titov	MID	KRK	6	6	540	6.7		250	Vilhelm Andersson	DEF	VAT	8	8	720	2		250	Yoshinori Mizoguchi	FWD	YNC	8	8	577	9
 																		251	Modest Zhilin	MID	KRK	6	6	441	6.7		251	Ruggero Spadafora	DEF	TOT	9	0	210	2		251	Ivan Soubeyran	FWD	BOR	10	10	765	9
-																		252	Walter Katona	MID	SZT	6	6	540	6.7		252	Johan Weinertitz	DEF	E02	10	0	389	2		252	Lewis Bardsley	FWD	TOT	10	10	737	9
+																		252	Walter Katona	MID	SZT	6	6	540	6.7		252	Johan Weinertitz	DEF	E02	10	0	389	2		252	Ivo Haldane	FWD	TOT	10	10	737	9
 																		253	Pascal Mendel	MID	ZUR	6	6	540	6.7		253	Sascha Van Middlesworth	DEF	E02	10	10	900	2		253	Haydar Şen	FWD	SHE	14	0	460	9
 																		254	Wenzeslaus Pfeiffer	MID	ZUR	6	6	487	6.7		254	Jose Carlos Pescador	DEF	VIR	14	14	1187	2		254	Régis Chambonnet	FWD	BOR	10	10	758	9
 																		255	Volkmar Schachtleitner	MID	ECH	6	6	540	6.7		255	Genma Nishigawa	DEF	VIR	14	14	1240	2		255	Idan Suissa	MID	HET	6	6	471	9

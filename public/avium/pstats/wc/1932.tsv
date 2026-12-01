@@ -21,7 +21,7 @@
 20	Rémi Gauthier	FWD	ARV	7	3		20	Rocco De Luca	MID	ESU	5	1		20	Luca Higashiyama	MID	NCH	7	7.7
 21	Simón Arismendi	FWD	HOL	7	3		21	Matías Salcedo	FWD	ASK	5	1		21	Miltiadis Galanis	FWD	AST	4	7.6
 22	Ewald Pluta	MID	SYL	3	2		22	Taiga Bashira	MID	NCH	6	1		22	Oriol Montagut	DEF	ASK	5	7.6
-23	Made Djelantik	FWD	CAH	3	2		23	Ricardo Sherman	MID	HOL	6	1		23	Gonzalo Valbuena	MID	ASK	5	7.6
+23	Made Djelantik	FWD	CAH	3	2		23	Ricardo Sherman	MID	HOL	6	1		23	Quico	MID	ASK	5	7.6
 24	Cihan Kartaca	MID	SEL	3	2		24	Takeru Mikado	MID	NCH	7	1		24	Valentin Peixoto	DEF	ASK	5	7.6
 25	Petr Procházka	MID	ALE	4	2		25	Shō Itoshi	FWD	NCH	7	1		25	Daigo Takanashi	DEF	NCH	7	7.6
 26	Kuzma Zvezdinsky	MID	RUD	4	2		26	Ganzorig Erdene	FWD	NCH	7	1		26	Vojtěch Novotný	DEF	ALE	4	7.5
@@ -81,7 +81,7 @@
 80	Marcus Wright	MID	ELV	4	1		80	Fengqi Lu	MID	FUR	4	1		80	Fulgens Tirkey	DEF	ENR	3	7.2
 81	Kleanthis Paleologos	DEF	AST	4	1		81	Thomas Hargreaves	MID	ELV	4	1		81	Panting Jugah	DEF	CAH	3	7.2
 82	Prokopis Karagiannis	MID	AST	4	1		82	Marcus Wright	MID	ELV	4	1		82	Florian Gruber	DEF	ALE	4	7.2
-83	Dionysios Vlahos	MID	AST	4	1		83	Lewis Bardsley	MID	ELV	4	1		83	Quang Diệu Cao	DEF	GAI	4	7.2
+83	Dionysios Vlahos	MID	AST	4	1		83	Ivo Haldane	MID	ELV	4	1		83	Quang Diệu Cao	DEF	GAI	4	7.2
 84	Iraklis Christodoulou	FWD	AST	4	1		84	Arthur Whitmore	MID	ELV	4	1		84	Aristeidis Georgiou	DEF	AST	4	7.2
 85	Diego Quintana	DEF	ASK	4	1		85	Aristeidis Georgiou	DEF	AST	4	1		85	Jakub Dvořák	DEF	ALE	4	7.2
 86	Eemeli Uusitalo	DEF	KAR	5	1		86	Spyridon Lykoudis	DEF	AST	4	1		86	Tử Khoa Hoàng	DEF	GAI	4	7.2
@@ -91,13 +91,13 @@
 90	Gustavo Quintero	DEF	HOL	5	1		90	Iraklis Christodoulou	FWD	AST	4	1		90	Liam Bopp	DEF	PON	4	7.2
 91	Oriol Montagut	DEF	ASK	5	1		91	Santeri Helkanen	DEF	KAR	5	1		91	Matvei Popov	DEF	RUD	4	7.2
 92	Rodrigo Alvarenga	DEF	ASK	5	1		92	Jaan Soosaar	MID	KAR	5	1		92	Diego Quintana	DEF	ASK	4	7.2
-93	Gonzalo Valbuena	MID	ASK	5	1		93	Osmo Rástoš	MID	KAR	5	1		93	Rosendo Zapatero	FWD	AUR	5	7.2
+93	Quico	MID	ASK	5	1		93	Osmo Rástoš	MID	KAR	5	1		93	Rosendo Zapatero	FWD	AUR	5	7.2
 94	Bernardo Figueira	FWD	ASK	5	1		94	Nathaniel Vitale	DEF	ESU	5	1		94	Nathaniel Vitale	DEF	ESU	5	7.2
 95	Arcadio Villa	FWD	AUR	5	1		95	Elliot Farnsworth	DEF	ESU	5	1		95	Santeri Helkanen	DEF	KAR	5	7.2
 96	Severino Guzmán	FWD	AUR	5	1		96	Trent Hawthorne	FWD	ESU	5	1		96	Eemeli Uusitalo	DEF	KAR	5	7.2
 97	Taiga Bashira	MID	NCH	6	1		97	Valentin Peixoto	DEF	ASK	5	1		97	Gen Fija	DEF	NCH	7	7.2
 98	Emmett Harrison	DEF	CAL	7	1		98	Oriol Montagut	DEF	ASK	5	1		98	Emmett Harrison	DEF	CAL	7	7.2
-99	Clayton Caldwell	DEF	CAL	7	1		99	Gonzalo Valbuena	MID	ASK	5	1		99	Shin Segawa	DEF	NCH	7	7.2
+99	Clayton Caldwell	DEF	CAL	7	1		99	Quico	MID	ASK	5	1		99	Shin Segawa	DEF	NCH	7	7.2
 100	Jadarian Royce	MID	CAL	7	1		100	Yeray Bengoetxea	MID	ASK	5	1		100	Hipui Mutang	DEF	CAH	2	7.1
 101	Daigo Takanashi	DEF	NCH	7	1		101	Bernardo Figueira	FWD	ASK	5	1		101	Kannan Kurup	FWD	CAH	3	7.1
 102	Guillaume Chardon	MID	ARV	7	1		102	Jenaro Salamanca	DEF	AUR	5	1		102	Dural Tanumura	GK	NKI	3	7.1
@@ -116,9 +116,9 @@
 							115	Gen Fija	DEF	NCH	7	1		115	Iraklis Christodoulou	FWD	AST	4	7.1
 							116	Luca Higashiyama	MID	NCH	7	1		116	Earl Tomlinson	MID	HOL	4	7.1
 							117	Shin Segawa	DEF	NCH	7	1		117	Themistoklis Zervas	MID	AST	4	7.1
-							118	Kōzō Fujise	DEF	NCH	7	1		118	Lewis Bardsley	MID	ELV	4	7.1
+							118	Kōzō Fujise	DEF	NCH	7	1		118	Ivo Haldane	MID	ELV	4	7.1
 							119	Makoto Kishima	MID	NCH	7	1		119	Dionysios Vlahos	MID	AST	4	7.1
-							120	Octave Desjardins	MID	ARV	7	1		120	Kuzma Zvezdinsky	MID	RUD	4	7.1
+							120	Léon Mazet	MID	ARV	7	1		120	Kuzma Zvezdinsky	MID	RUD	4	7.1
 							121	Claude Lemaitre	MID	ARV	7	1		121	Diedrich Fassbender	MID	PON	4	7.1
 							122	Rémi Gauthier	FWD	ARV	7	1		122	Xiang Qian	DEF	FUR	4	7.1
 							123	Tomás Uzcátegui	DEF	HOL	7	1		123	Mingzhe Xiong	DEF	FUR	4	7.1
@@ -137,7 +137,7 @@
 														136	Emiliano Luna	MID	AUR	5	7.1
 														137	Horace Peshlakai	FWD	CAL	7	7.1
 														138	Rémi Gauthier	FWD	ARV	7	7.1
-														139	Octave Desjardins	MID	ARV	7	7.1
+														139	Léon Mazet	MID	ARV	7	7.1
 														140	Myron Tsosie	DEF	CAL	7	7.1
 														141	Dylan Evans	MID	ELV	2	7.0
 														142	Cosimo Colombo	FWD	VIC	3	7.0

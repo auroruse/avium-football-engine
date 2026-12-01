@@ -17,12 +17,12 @@
 16	Detlef Lorenz	FWD	BIX	38	12		16	Harrison Vose	FWD	PCH	38	8		16	Tyson Yazzie	DEF	GAL	38	7.3		16	Martim Duarte	MID	BIX	38	62		16	Maxence Beauvilliers	DEF	WE	38	121		16	Yassine Benali	GK	PCH	38	134
 17	Dietrich Kunze	FWD	PIS	38	12		17	Nándor Mészáros	MID	WE	38	8		17	Pierre Petit	FWD	GAL	38	7.3		17	Alden Maddox	MID	SHE	38	60		17	Harry Brown	DEF	WE	38	120		17	Saša Radović	GK	BRW	38	122
 18	Harrison Vose	FWD	PCH	38	11		18	Marcus Ellingham	FWD	WE	38	8		18	Marcus Ellingham	FWD	WE	38	7.3		18	Pierre Petit	FWD	GAL	38	60		18	Marcus Redfern	DEF	BRI	38	120		18	Xavier Cienfuegos	GK	WIN	38	109
-19	Spencer Chadwick	MID	SHE	38	11		19	Axel Anderson	MID	PIS	38	8		19	Tunç Kenaanoğlu	DEF	BRI	38	7.3		19	Lewis Bardsley	FWD	TOT	38	60		19	Wilf Carbrook	DEF	SHE	38	118		19	Massimo Visconti	GK	TOT	38	105
+19	Spencer Chadwick	MID	SHE	38	11		19	Axel Anderson	MID	PIS	38	8		19	Tunç Kenaanoğlu	DEF	BRI	38	7.3		19	Ivo Haldane	FWD	TOT	38	60		19	Wilf Carbrook	DEF	SHE	38	118		19	Massimo Visconti	GK	TOT	38	105
 20	Ferruccio Noseda	MID	PIS	38	11		20	Alfie Stokesley	MID	MYH	38	8		20	Danilo Della Rocca	DEF	MYH	38	7.3		20	Ollie Shaw	FWD	TOT	38	60		20	Beckett Ashworth	DEF	GAE	38	118		20	Tristan Margetts	GK	SHE	38	105
 21	Harry Caine	FWD	TOT	35	10		21	Kent Forsberg	MID	MYH	38	8		21	Zsolt Harmathy	MID	BRI	37	7.2		21	Sawyer Pinkerton	FWD	MNC	38	60		21	Kyffin Llewellyn	DEF	TYN	38	118		21	Sam Fairweather	GK	GAE	7	24
 22	Leon Vogel	FWD	WIN	38	10		22	Corwin Thistlewood	MID	GAE	38	8		22	Jadarian Royce	MID	WIN	38	7.2		22	Augustin Aragonés	FWD	MNC	38	60		22	Dario Moretti	DEF	BIX	38	114		22	Vasco Madeira	GK	AFC	12	23
 23	Tatsuki Akagawa	FWD	WNC	38	10		23	Ashley Halliwell	MID	BRW	38	8		23	Cael Cunningham	MID	GAL	38	7.2		23	Dillon Heath	FWD	TYN	38	60		23	Qiushi Zhang	DEF	PIS	38	114		23	Tom Norris	GK	MNC	7	21
-24	Lewis Bardsley	FWD	TOT	38	10		24	Djeferson Béliveau	MID	STM	38	8		24	Olegario Pérez	MID	PCH	38	7.2		24	Axel Anderson	MID	PIS	38	59		24	Vojtěch Novotný	DEF	TOT	37	111		24	Niall Birkett	GK	WNC	6	20
+24	Ivo Haldane	FWD	TOT	38	10		24	Djeferson Béliveau	MID	STM	38	8		24	Olegario Pérez	MID	PCH	38	7.2		24	Axel Anderson	MID	PIS	38	59		24	Vojtěch Novotný	DEF	TOT	37	111		24	Niall Birkett	GK	WNC	6	20
 25	Peter Selhorst	FWD	BIX	38	10		25	Ottavio Scarlatti	FWD	AFC	38	8		25	Lokendra Bahadur	MID	WE	38	7.2		25	Anton Friedeberg	MID	TYN	38	59		25	Owen Ashworth	DEF	WE	38	111		25	Vittore Gabbiadini	GK	BRU	8	20
 26	Eiichi Fujimori	FWD	TYN	38	10		26	Augustijn Verhoeven	MID	MNU	37	7		26	Álvaro Carvalho	MID	BIX	38	7.2		26	Cael Price	FWD	GAL	38	56		26	Joris Van Antwerp	DEF	WIN	35	109		26	Torquil Blythe	GK	MYH	11	19
 27	Nándor Mészáros	MID	WE	38	9		27	Emrys Lockwood	DEF	WIN	38	7		27	Martim Duarte	MID	BIX	38	7.2		27	Jonathan Fields	FWD	PCH	38	56		27	Kazuki Fondo	DEF	TOT	38	109		27	Declan Neal	GK	TYN	8	18
@@ -82,12 +82,12 @@
 81	Antonio Sangüesa	MID	STM	38	5		81	Mateo Calderón	MID	MNC	37	4		81	Ludvig Johansson	DEF	GAL	38	7.0		81	Kyle Sedgwick	FWD	MNU	35	37		81	Marco Perono	DEF	GAE	36	78
 82	Tyler Aldridge	MID	AFC	38	5		82	Brock Fairweather	DEF	WIN	38	4		82	Sōma Kirishima	FWD	GAL	38	7.0		82	Colwyn Powell	FWD	MYH	36	37		82	Spencer Chadwick	MID	SHE	38	76
 83	Ryan Cole	MID	WIN	27	4		83	Wolfram Eberhardt	DEF	MNU	38	4		83	Lorenzo Squillaci	DEF	TOT	38	7.0		83	Scott Riley	FWD	PCH	37	37		83	Duarte Vasques	MID	MYH	38	76
-84	Scott Blackwood	FWD	PIS	30	4		84	Braulio Salvatierra	MID	MNU	38	4		84	Lewis Bardsley	FWD	TOT	38	7.0		84	Pierre-Marie Auvray	MID	BRU	35	36		84	Miles Cheswick	MID	WE	38	75
+84	Scott Blackwood	FWD	PIS	30	4		84	Braulio Salvatierra	MID	MNU	38	4		84	Ivo Haldane	FWD	TOT	38	7.0		84	Pierre-Marie Auvray	MID	BRU	35	36		84	Miles Cheswick	MID	WE	38	75
 85	Ethan Blake	MID	BRU	33	4		85	Tyson Yazzie	DEF	GAL	38	4		85	Jabari Hess	DEF	PCH	38	7.0		85	Alvaro Small	MID	MNU	37	36		85	Julian Bosblooms	MID	SHE	38	75
 86	Simo Mannerheim	MID	GAE	34	4		86	Cael Cunningham	MID	GAL	38	4		86	Reuben Mendoza	DEF	PCH	38	7.0		86	Zsolt Harmathy	MID	BRI	37	36		86	Axel Anderson	MID	PIS	38	75
 87	Ludovico Riggio	MID	MYH	35	4		87	Ayato Hachikawa	MID	GAL	38	4		87	Harrison Vose	FWD	PCH	38	7.0		87	Conor Dale	MID	WIN	38	36		87	Felix Hoffman	MID	BRW	38	75
 88	Connor Palliser	FWD	SCR	36	4		88	Pierre Petit	FWD	GAL	38	4		88	Harry Brown	DEF	WE	38	7.0		88	Rhys Warwick	MID	BIX	38	36		88	Emrys Lockwood	DEF	WIN	38	75
-89	Charlie Grey	FWD	TYN	37	4		89	Lewis Bardsley	FWD	TOT	38	4		89	Mátyás Szendrei	DEF	BIX	38	7.0		89	Rachid Ouédraogo	MID	BRU	38	36		89	Charles Lagarde	DEF	STM	38	75
+89	Charlie Grey	FWD	TYN	37	4		89	Ivo Haldane	FWD	TOT	38	4		89	Mátyás Szendrei	DEF	BIX	38	7.0		89	Rachid Ouédraogo	MID	BRU	38	36		89	Charles Lagarde	DEF	STM	38	75
 90	Arthur Whitmore	MID	WIN	38	4		90	Nelis Harberts	DEF	PCH	38	4		90	Dario Moretti	DEF	BIX	38	7.0		90	Gunner Cannon	MID	TYN	38	36		90	Jedidiah Wanamaker	DEF	AFC	38	75
 91	Cael Cunningham	MID	GAL	38	4		91	Reuben Mendoza	DEF	PCH	38	4		91	Lachlan Barwick	DEF	BIX	38	7.0		91	Severino Guzmán	FWD	STM	34	35		91	Ayato Hachikawa	MID	GAL	38	74
 92	Ross Doyle	MID	GAL	38	4		92	George Smith	MID	PCH	38	4		92	Peter Selhorst	FWD	BIX	38	7.0		92	Harry Caine	FWD	TOT	35	35		92	Théo Lachapelle	DEF	MNC	38	74
@@ -184,7 +184,7 @@
 183	Zsolt Harmathy	MID	BRI	37	1		183	Colin Bruguiére	MID	AFC	36	1		183	Reece Floyd	DEF	BRI	30	6.8		183	Ladislav Kučera	DEF	MYH	38	10		183	Harrison Vose	FWD	PCH	38	34
 184	Angel Castejón	DEF	WIN	38	1		184	Vojtěch Novotný	DEF	TOT	37	1		184	Liam Stone	DEF	TYN	30	6.8		184	Charles Lagarde	DEF	STM	38	10		184	Alfie Stokesley	MID	MYH	38	34
 185	Brock Fairweather	DEF	WIN	38	1		185	Rafferty Cross	MID	TOT	37	1		185	Kazimierz Wójcik	DEF	SCR	33	6.8		185	Ethan Dunmore	MID	SCR	31	10		185	Biel Biel	FWD	WNC	37	33
-186	Sterling Caulfield	DEF	WNC	38	1		186	Alejandro Varga	DEF	PCH	37	1		186	Domenico Vivaldi	DEF	MNC	34	6.8		186	Tadhg Oakes	MID	PCH	32	10		186	Lewis Bardsley	FWD	TOT	38	33
+186	Sterling Caulfield	DEF	WNC	38	1		186	Alejandro Varga	DEF	PCH	37	1		186	Domenico Vivaldi	DEF	MNC	34	6.8		186	Tadhg Oakes	MID	PCH	32	10		186	Ivo Haldane	FWD	TOT	38	33
 187	Stellan Hjorth	MID	WNC	38	1		187	Kacper Dembiński	MID	BIX	37	1		187	András Kelemen	DEF	GAL	36	6.8		187	Inácio Madureira	DEF	MNU	38	9		187	Peter Selhorst	FWD	BIX	38	33
 188	Tyson Yazzie	DEF	GAL	38	1		188	Declan Knightley	FWD	BIX	37	1		188	Marco Perono	DEF	GAE	36	6.8		188	Giacomo Constantino	DEF	GAE	38	9		188	Charlie Grey	FWD	TYN	37	32
 189	Rory Kincardine	DEF	GAL	38	1		189	Fionn Larraghy	MID	SCR	37	1		189	Miroslav Přibyl	FWD	GAE	36	6.8		189	Harry Brown	DEF	WE	38	9		189	Findlay Brodick	FWD	GAL	38	32

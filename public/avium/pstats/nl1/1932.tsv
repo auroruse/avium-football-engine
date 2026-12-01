@@ -1,15 +1,15 @@
 #	PLAYER	POS	TEAM	GP	G		#	PLAYER	POS	TEAM	GP	A		#	PLAYER	POS	TEAM	GP	RTG
-1	Trent Hawthorne	FWD	ISS	38	31		1	Yeray Bengoetxea	MID	ISS	38	19		1	Octave Desjardins	MID	DYM	37	7.7
-2	Luca Higashiyama	MID	VIR	38	31		2	Octave Desjardins	MID	DYM	37	17		2	Trent Hawthorne	FWD	ISS	38	7.5
+1	Trent Hawthorne	FWD	ISS	38	31		1	Yeray Bengoetxea	MID	ISS	38	19		1	Léon Mazet	MID	DYM	37	7.7
+2	Luca Higashiyama	MID	VIR	38	31		2	Léon Mazet	MID	DYM	37	17		2	Trent Hawthorne	FWD	ISS	38	7.5
 3	Shō Itoshi	FWD	SPK	38	29		3	Rui Ōe	MID	DYM	38	16		3	Luca Higashiyama	MID	VIR	38	7.3
 4	Kenichi Mitsui	FWD	DYM	38	28		4	Hiro Oshiro	MID	DYM	38	14		4	Takeru Mikado	MID	SPK	38	7.3
-5	Masaru Jakamarra	FWD	SSK	38	25		5	Gonzalo Valbuena	MID	SPK	38	14		5	Rui Ōe	MID	DYM	38	7.3
+5	Masaru Jakamarra	FWD	SSK	38	25		5	Quico	MID	SPK	38	14		5	Rui Ōe	MID	DYM	38	7.3
 6	Ganzorig Erdene	FWD	ORU	38	24		6	Ngor Thon	FWD	NAG	38	14		6	Filippo Castiglione	DEF	SPK	38	7.3
-7	Octave Desjardins	MID	DYM	37	18		7	Yoru Shirase	FWD	SPK	38	11		7	Kōzō Fujise	DEF	SPK	38	7.3
+7	Léon Mazet	MID	DYM	37	18		7	Yoru Shirase	FWD	SPK	38	11		7	Kōzō Fujise	DEF	SPK	38	7.3
 8	Rui Ōe	MID	DYM	38	16		8	Denis Kuznetsov	FWD	SPK	38	11		8	Kenichi Mitsui	FWD	DYM	38	7.1
 9	Tomer Mizrahi	FWD	VAL	38	16		9	Tōgo Tanioka	FWD	SHZ	38	11		9	Masaru Jakamarra	FWD	SSK	38	7.1
 10	Takeru Mikado	MID	SPK	38	14		10	Pedram Nazeri	FWD	TOY	38	11		10	Shō Itoshi	FWD	SPK	38	7.1
-11	Denis Kuznetsov	FWD	SPK	38	14		11	Luca Higashiyama	MID	VIR	38	11		11	Gonzalo Valbuena	MID	SPK	38	7.1
+11	Denis Kuznetsov	FWD	SPK	38	14		11	Luca Higashiyama	MID	VIR	38	11		11	Quico	MID	SPK	38	7.1
 12	Tōgo Tanioka	FWD	SHZ	38	14		12	Ignac Jonderko	FWD	SSK	36	10		12	Makoto Kishima	MID	SSK	38	7.1
 13	Ngor Thon	FWD	NAG	38	14		13	Trent Hawthorne	FWD	ISS	38	10		13	Yeray Bengoetxea	MID	ISS	38	7.1
 14	Hajime Morimoto	FWD	TOY	38	14		14	Makoto Kishima	MID	SSK	38	10		14	Taiga Bashira	MID	ISS	38	7.1
@@ -25,7 +25,7 @@
 24	Yoru Shirase	FWD	SPK	38	9		24	Genma Nishigawa	DEF	VIR	38	8		24	Jordan Stanford	GK	SPK	38	7.0
 25	Ambroz Jonderenko	MID	RYO	36	8		25	Makisig Liwanag	MID	AYA	37	7		25	Daigo Takanashi	DEF	SPK	38	7.0
 26	Taiga Bashira	MID	ISS	38	8		26	Toma Piecha	FWD	SEN	37	7		26	Genma Nishigawa	DEF	VIR	38	7.0
-27	Gonzalo Valbuena	MID	SPK	38	8		27	Kenichi Mitsui	FWD	DYM	38	7		27	Gen Fija	DEF	AYA	38	7.0
+27	Quico	MID	SPK	38	8		27	Kenichi Mitsui	FWD	DYM	38	7		27	Gen Fija	DEF	AYA	38	7.0
 28	Pedram Nazeri	FWD	TOY	38	8		28	Jerzy Wiśniewski	DEF	VAL	38	7		28	Shin Segawa	DEF	SSK	38	7.0
 29	Ewald Pluta	MID	RYO	38	7		29	Gen Fija	DEF	AYA	38	7		29	Ignac Jonderko	FWD	SSK	36	6.9
 30	Muzaffer Doğan	FWD	SUM	38	7		30	Anta Ginting	MID	AYA	38	7		30	Gijs Dreesens	MID	DYM	36	6.9

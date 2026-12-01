@@ -1,6 +1,6 @@
 #	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S
-1	Valery Polyakov	FWD	UKA	12	12	965	13		1	Yrjö Hietanen	DEF	XIV	13	13	1170	10		1	Ausiàs Campanar	MID	CA	8	7	511	8.1		1	Arcadio Villa	MID	MYH	13	13	1008	34		1	Simon Schulhof	DEF	MYH	13	12	1000	68		1	Ivan Dolgorukiy	GK	UKA	12	12	1080	59
-2	Homura Yagami	FWD	NSJ	12	11	769	9		2	Ausiàs Campanar	MID	CA	8	7	511	6		2	Jens Geirsson	FWD	HAV	8	8	545	8.0		2	Ferruccio Noseda	MID	PIS	10	10	900	31		2	Boris Vinogradov	MID	UKA	12	12	1080	55		2	Ryōichi Nakashima	GK	PIS	10	10	900	45
+1	Valery Polyakov	FWD	UKA	12	12	965	13		1	Yrjö Hietanen	DEF	XIV	13	13	1170	10		1	Andrés Tarazona	MID	CA	8	7	511	8.1		1	Arcadio Villa	MID	MYH	13	13	1008	34		1	Simon Schulhof	DEF	MYH	13	12	1000	68		1	Ivan Dolgorukiy	GK	UKA	12	12	1080	59
+2	Homura Yagami	FWD	NSJ	12	11	769	9		2	Andrés Tarazona	MID	CA	8	7	511	6		2	Jens Geirsson	FWD	HAV	8	8	545	8.0		2	Ferruccio Noseda	MID	PIS	10	10	900	31		2	Boris Vinogradov	MID	UKA	12	12	1080	55		2	Ryōichi Nakashima	GK	PIS	10	10	900	45
 3	Saleim Razhimi	FWD	XIV	13	13	915	9		3	Boris Vinogradov	MID	UKA	12	12	1080	6		3	Ime Paulsen	MID	SPA	10	10	805	7.8		3	Ander Zubikarai	FWD	KAN	8	8	611	30		3	Meine Carlsen	DEF	SPA	10	10	808	49		3	Ludvig Laaksonen	GK	XIV	13	13	1168	44
 4	Ander Zubikarai	FWD	KAN	8	8	611	8		4	Ime Paulsen	MID	SPA	10	10	805	5		4	Sōta Wakatsuki	MID	PAS	10	10	699	7.8		4	Gijs Dreesens	FWD	SPA	10	10	745	30		4	Fyodor Chistyakov	DEF	UKA	12	12	1051	49		4	Shūji Kannazuki	GK	KAN	8	8	719	42
 5	István Magvasi	FWD	TTK	6	6	540	7		5	Valery Polyakov	FWD	UKA	12	12	965	5		5	Lothar Höfler	MID	STU	6	6	411	7.7		5	Ashkan Mahdavi	FWD	PAS	10	9	820	30		5	Tilman Zartmann	DEF	PIS	10	10	882	48		5	Crispin Whitfield	GK	MYH	12	12	1080	41
@@ -32,7 +32,7 @@
 31	Michiya Ōkubo	MID	NSJ	12	1	377	3		31	Matías Salcedo	FWD	CA	8	7	546	2		31	Matías Salcedo	FWD	CA	8	7	546	7.3		31	Gerhart Stromeyer	MID	AGL	6	6	472	18		31	Ryōhei Ikegaya	DEF	KAN	8	7	635	33		31	Grigori Sidorov	GK	SKM	2	2	180	12
 32	Roope Hietala	MID	XIV	13	12	900	3		32	Diethelm Weidenbach	MID	LA	9	9	746	2		32	Anton Westerberg	DEF	HAV	8	8	720	7.3		32	Idan Suissa	MID	HET	6	6	510	18		32	Cesare Castaldo	DEF	LA	10	9	810	32		32	Dávid Pataky	GK	DTK	4	4	327	12
 33	Lothar Höfler	MID	STU	6	6	411	2		33	Shun'ichi Tamba	FWD	NSJ	10	0	216	2		33	Ane Ludvigsen	DEF	SPA	10	10	815	7.3		33	Ezequiel Mulholland	MID	RSR	8	8	481	18		33	Toby Redgrave	MID	PIS	10	10	815	31		33	Rikard Läck	GK	SDM	5	5	450	12
-34	Shigematsu Sato	FWD	KAN	6	5	382	2		34	Axel Anderson	MID	PIS	10	10	681	2		34	Ole Toft	FWD	SPA	10	10	704	7.3		34	Ausiàs Campanar	MID	CA	8	7	511	18		34	Norbert Schiltz	DEF	LUZ	8	8	664	31		34	Rafael Rosario	GK	INT	6	6	540	12
+34	Shigematsu Sato	FWD	KAN	6	5	382	2		34	Axel Anderson	MID	PIS	10	10	681	2		34	Ole Toft	FWD	SPA	10	10	704	7.3		34	Andrés Tarazona	MID	CA	8	7	511	18		34	Norbert Schiltz	DEF	LUZ	8	8	664	31		34	Rafael Rosario	GK	INT	6	6	540	12
 35	Silas Davis	MID	NSR	6	6	463	2		35	Dietrich Kunze	FWD	PIS	10	10	700	2		35	Ferruccio Noseda	MID	PIS	10	10	900	7.3		35	Sōta Wakatsuki	MID	PAS	10	10	699	18		35	Vasco Trindade	DEF	CA	8	8	720	31		35	Shadmehr Gharibian	GK	PAS	1	1	90	11
 36	Dominic Winslow	FWD	INT	6	6	512	2		36	Wendell Abernathy	FWD	LA	10	9	824	2		36	Boris Vinogradov	MID	UKA	12	12	1080	7.3		36	Sadao Higuchi	FWD	NSJ	12	12	786	18		36	Diethelm Weidenbach	MID	LA	9	9	746	30		36	Prasert Bùi	GK	AGL	4	4	360	11
 37	Emil Lehner	FWD	INT	6	6	415	2		37	Lakhdar Hamidi	MID	LA	10	9	590	2		37	Cédric Serre	MID	MYH	13	12	844	7.3		37	Nabil Ouazzani	MID	OM	6	6	430	16		37	Isidoro Mocejón	DEF	RT	7	7	630	30		37	Konrád Nemes	GK	DTK	4	2	214	9
@@ -98,7 +98,7 @@
 97	Aleix Benimaclet	DEF	CA	8	7	647	1		97	Alistair Fairweather	FWD	YNC	8	8	542	1		97	Tomoyuki Akizuki	DEF	NSJ	12	12	963	7.1		97	Aniceto Menasalbas	MID	RT	8	8	636	8		97	Aaron Kumpula	DEF	XIV	13	13	1081	22
 98	Damián Quevedo	MID	CA	8	2	351	1		98	Zeki Nari̇n	MID	YNC	8	8	598	1		98	Robin Karlsson	MID	XIV	13	12	909	7.1		98	Aurélien Villefranche	MID	YNC	8	8	555	8		98	Jens Geirsson	FWD	HAV	8	8	545	21
 99	Joan Xirau	MID	CA	8	7	546	1		99	Orville Easterbrook	DEF	YNC	8	8	596	1		99	Hietta Auvinen	DEF	XIV	13	12	1058	7.1		99	Zeki Nari̇n	MID	YNC	8	8	598	8		99	Kent Forsberg	MID	HAV	8	8	682	21
-100	Ausiàs Campanar	MID	CA	8	7	511	1		100	Teemo Õunapuu	MID	RSR	8	1	281	1		100	Zdeno Medved	DEF	XIV	13	12	958	7.1		100	Evgeny Pletnev	MID	UKA	12	0	320	8		100	Klim Zaytsev	MID	KRK	8	7	577	21
+100	Andrés Tarazona	MID	CA	8	7	511	1		100	Teemo Õunapuu	MID	RSR	8	1	281	1		100	Zdeno Medved	DEF	XIV	13	12	958	7.1		100	Evgeny Pletnev	MID	UKA	12	0	320	8		100	Klim Zaytsev	MID	KRK	8	7	577	21
 101	Rostislav Sukhanov	FWD	KRK	8	2	343	1		101	Bruno Del Pino	FWD	RSR	8	8	720	1		101	Dávid Pataky	GK	DTK	4	4	327	7.0		101	Hans-Joachim Enns	MID	STU	5	5	386	7		101	Axel Anderson	MID	PIS	10	10	681	21
 102	Diethelm Weidenbach	MID	LA	9	9	746	1		102	Ezequiel Mulholland	MID	RSR	8	8	481	1		102	Aristeidis Georgiou	DEF	AGL	5	4	317	7.0		102	Pater Dyrda	MID	CSB	6	6	432	7		102	Lorens Christensen	MID	SPA	10	10	883	21
 103	Mohsen Tabrizi	DEF	PAS	9	9	692	1		103	Pat Hassell	DEF	PIS	10	9	831	1		103	Sándor Teleki	DEF	DTK	5	5	319	7.0		103	Maoz Shaked	MID	AIS	6	6	445	7		103	Esteban Palomer	MID	INT	6	6	453	21
@@ -164,7 +164,7 @@
 																		163	Ansis Dzenis	MID	RIE	6	6	512	6.9		163	György Erdős	MID	DTK	4	3	197	4		163	Emmett Prendergast	MID	CSB	6	6	407	15
 																		164	Yanbo Ma	DEF	BNG	6	6	522	6.9		164	Konstantin Yashin	MID	SKM	5	4	322	4		164	Povilas Sabaliauskas	MID	HAG	6	6	473	15
 																		165	Péter Mákos	DEF	TTK	6	6	501	6.9		165	Ziqiang Bao	MID	BNG	6	6	396	4		165	Aarne Peltoniemi	MID	OM	6	6	351	15
-																		166	Kenneth Haugland	DEF	NSR	6	5	418	6.9		166	Till Höffler	MID	STU	6	1	219	4		166	Ausiàs Campanar	MID	CA	8	7	511	15
+																		166	Kenneth Haugland	DEF	NSR	6	5	418	6.9		166	Till Höffler	MID	STU	6	1	219	4		166	Andrés Tarazona	MID	CA	8	7	511	15
 																		167	Bruno Dreyer	DEF	HAG	6	6	540	6.9		167	Loïc Kervadec	MID	NSR	6	5	458	4		167	Rodion Titov	MID	KRK	8	6	513	15
 																		168	Sigfrid Filipsson	DEF	SDM	6	6	540	6.9		168	Povilas Sabaliauskas	MID	HAG	6	6	473	4		168	Mattheus Brinkhof	MID	NSJ	12	11	933	15
 																		169	Lukács Rózsa	DEF	DTK	6	6	503	6.9		169	Zbigniew Wróblewski	MID	HAG	6	2	368	4		169	Yegor Zaitsev	DEF	SKM	4	4	318	15

@@ -10,7 +10,7 @@
 9	Pierre Petit	FWD	GAL	8	5		9	Naoto Umenokōji	DEF	ISS	10	4		9	Anselmo Carranza	MID	OT	6	7.7		9	Sōma Kirishima	FWD	DYM	13	24		9	Yūto Shiranui	DEF	SHZ	14	41		9	Klaus Bernhard	GK	ARM	12	37
 10	Alex Kaczmarek	FWD	SKH	8	5		10	Geert Winklers	FWD	E02	10	4		10	Torvald Skogsberg	FWD	OTR	6	7.7		10	Itsuki Sakagami	FWD	LUT	15	24		10	Began Andersen	DEF	SHZ	13	39		10	Rautta Kokko	GK	VKS	10	35
 11	Scott Riley	FWD	PCH	8	5		11	Kuzma Zvezdinsky	MID	ARM	12	4		11	Raleigh Preston	FWD	NSR	6	7.7		11	Raffaele Lucchese	MID	ISS	10	23		11	Teppei Motohashi	DEF	DYM	13	38		11	Rafael Rosario	GK	INT	8	34
-12	Teppo Estinen	MID	VKS	10	5		12	Telmo Candeias	MID	ARM	12	4		12	Octave Desjardins	MID	HAN	8	7.7		12	Yerrin Chindura	MID	ISS	9	22		12	Philippe Taillardat	DEF	LUT	15	37		12	Rudy Gizinski	GK	CSR	6	33
+12	Teppo Estinen	MID	VKS	10	5		12	Telmo Candeias	MID	ARM	12	4		12	Léon Mazet	MID	HAN	8	7.7		12	Yerrin Chindura	MID	ISS	9	22		12	Philippe Taillardat	DEF	LUT	15	37		12	Rudy Gizinski	GK	CSR	6	33
 13	Zsolt Vadász	FWD	DTK	10	5		13	Kyōsuke Komine	FWD	SHZ	12	4		13	Masaru Jakamarra	FWD	PCH	8	7.7		13	Epaminondas Mavromatis	MID	SHZ	14	22		13	Daichi Komatsubara	MID	SHZ	14	35		13	Faisal Al-Dosari	GK	NSR	6	31
 14	Adolf Grimm	FWD	E02	10	5		14	Kendrick Nakai	MID	DYM	13	4		14	Denis Kuznetsov	FWD	SPK	8	7.7		14	Ellis West	FWD	GAL	8	22		14	Jean-Pierre Susilovic	MID	LUT	15	33		14	Erik Aalto	GK	MRJ	6	29
 15	Sōma Kirishima	FWD	DYM	13	5		15	Silvio Caruso	FWD	LUT	13	4		15	Brock Fairweather	DEF	WIN	6	7.6		15	Scott Riley	FWD	PCH	8	22		15	Mattieu Donnadieu	DEF	ARM	12	33		15	Struan MacAllister	GK	GAL	8	29
@@ -28,10 +28,10 @@
 27	Haruto Kido	MID	SHZ	14	4		27	Hervé Thibodeau	FWD	OL	8	3		27	Narra Catacutan	DEF	HAN	8	7.4		27	Freek Hendriks	FWD	MYH	6	17		27	Ibai Urrutia	DEF	INT	8	27		27	Kurt Andela	GK	F01	6	19
 28	Valentino Zaccagni	MID	LUT	15	4		28	Tole-Buqa Inalchi	MID	SKH	8	3		28	Lauri Purvalainen	MID	SYV	8	7.4		28	Hiromu Furuhashi	FWD	SHZ	14	17		28	Takamasa Hida	DEF	SHZ	12	27		28	Nils Nyquist	GK	HAV	6	19
 29	Siegmund Stracke	FWD	LUT	15	4		29	Mehran Shahi	MID	SKH	8	3		29	Tole-Buqa Inalchi	MID	SKH	8	7.4		29	Siegmund Stracke	FWD	LUT	15	17		29	Tadhana Batumbakal	DEF	SKH	8	27		29	Rikard Storgård	GK	OTR	6	19
-30	Osip Yudin	FWD	UKA	6	3		30	Olegario Pérez	MID	PCH	8	3		30	Léandre Pochard	MID	OL	8	7.4		30	Octave Desjardins	MID	HAN	8	16		30	Clayton Caldwell	DEF	ARM	12	27		30	Crispin Whitfield	GK	MYH	6	19
+30	Osip Yudin	FWD	UKA	6	3		30	Olegario Pérez	MID	PCH	8	3		30	Léandre Pochard	MID	OL	8	7.4		30	Léon Mazet	MID	HAN	8	16		30	Clayton Caldwell	DEF	ARM	12	27		30	Crispin Whitfield	GK	MYH	6	19
 31	Hjalmar Lindström	FWD	OT	6	3		31	Scott Riley	FWD	PCH	8	3		31	Takeru Mikado	MID	SKH	8	7.4		31	Kiyoshi Torigoe	MID	ISS	10	16		31	Valentino Zaccagni	MID	LUT	15	26		31	Jordan Stanford	GK	SPK	8	16
 32	Cael Price	FWD	GAL	8	3		32	Sofiane Mansouri	MID	INT	8	3		32	Mehran Shahi	MID	SKH	8	7.4		32	Jean-Pierre Susilovic	MID	LUT	15	16		32	Stephan Kiefer	MID	E02	10	26		32	Simon Persson	GK	MLM	6	8
-33	Ellis West	FWD	GAL	8	3		33	Octave Desjardins	MID	HAN	8	3		33	Olegario Pérez	MID	PCH	8	7.4		33	Goffredo Ruggeri	FWD	OT	5	15		33	Sylvain Courtemanche	DEF	OL	8	26		33	Eesko Vähäjärvi	GK	PIE	2	5
+33	Ellis West	FWD	GAL	8	3		33	Léon Mazet	MID	HAN	8	3		33	Olegario Pérez	MID	PCH	8	7.4		33	Goffredo Ruggeri	FWD	OT	5	15		33	Sylvain Courtemanche	DEF	OL	8	26		33	Eesko Vähäjärvi	GK	PIE	2	5
 34	Lothaire Chalumeau	DEF	OL	8	3		34	Arthur Kohlberg	DEF	SPK	8	3		34	Teppo Estinen	MID	VKS	10	7.4		34	Reuben Ashton	FWD	WIN	6	15		34	Hiro Oshiro	MID	DYM	13	25
 35	Federico Cardinale	MID	OL	8	3		35	Raffaele Lucchese	MID	ISS	10	3		35	Oriol Montagut	DEF	LUT	15	7.4		35	Flórián Losonczy	FWD	TTK	6	15		35	Heike Kaiser	DEF	E02	10	25
 36	Mehran Shahi	MID	SKH	8	3		36	Trent Hawthorne	FWD	ISS	10	3		36	Valentino Zaccagni	MID	LUT	15	7.4		36	Tim Pukki	FWD	PIE	6	15		36	Rafaël Altena	DEF	E02	10	25
@@ -48,7 +48,7 @@
 47	Gijsbert Troost	FWD	HAN	5	2		47	Aurélien Pasquier	MID	SHZ	14	3		47	Daigo Takanashi	DEF	SPK	8	7.3		47	Victor Tvedt	MID	HAV	6	13		47	Nathaniel Vitale	DEF	HAN	8	24
 48	Arthur Whitmore	MID	WIN	6	2		48	Valentino Zaccagni	MID	LUT	15	3		48	Henrik Kristianson	FWD	SYV	8	7.3		48	Léandre Pochard	MID	OL	8	13		48	Boris Vinogradov	MID	UKA	6	23
 49	Leon Vogel	FWD	WIN	6	2		49	Côme Delacroix	MID	LUT	3	2		49	Ellis West	FWD	GAL	8	7.3		49	Olegario Pérez	MID	PCH	8	13		49	Rui Ōe	MID	DYM	8	23
-50	Gonzalo Valbuena	MID	F01	6	2		50	Jack Kershaw	DEF	INT	4	2		50	Hervé Thibodeau	FWD	OL	8	7.3		50	Marcello La Barca	MID	SPK	8	13		50	Jakub Dvořák	MID	ARM	12	23
+50	Quico	MID	F01	6	2		50	Jack Kershaw	DEF	INT	4	2		50	Hervé Thibodeau	FWD	OL	8	7.3		50	Marcello La Barca	MID	SPK	8	13		50	Jakub Dvořák	MID	ARM	12	23
 51	Oseas Mattsson	FWD	MLM	6	2		51	Oswald Lange	MID	F01	5	2		51	Dominic Winslow	FWD	INT	8	7.3		51	Tomáš Svoboda	MID	ARM	12	13		51	Aurélien Pasquier	MID	SHZ	14	23
 52	Leo Strauss	FWD	MLM	6	2		52	Vittorio Ferrara	DEF	OT	5	2		52	Pierre Petit	FWD	GAL	8	7.3		52	Kieran Frost	MID	SHZ	14	13		52	János Juhász	DEF	TTK	6	23
 53	Karl Schmidt	FWD	MLM	6	2		53	Angel Castejón	DEF	WIN	6	2		53	Alex Kaczmarek	FWD	SKH	8	7.3		53	Daichi Komatsubara	MID	SHZ	14	13		53	Tomer Ivgi	DEF	SGN	6	23
@@ -68,10 +68,10 @@
 67	Takeru Mikado	MID	SKH	8	2		67	Set Törngren	MID	MLM	6	1		67	Íñigo Basterretxea	DEF	MYH	6	7.2		67	Sulo Toivakka	FWD	GAL	8	12		67	Rintarō Kiyomizu	DEF	SKH	8	21
 68	Kaveh Bahmani	FWD	SKH	8	2		68	Oseas Mattsson	FWD	MLM	6	1		68	Ladislav Kučera	DEF	MYH	6	7.2		68	Pierre Petit	FWD	GAL	8	12		68	Kasper Kaljurand	MID	SYV	8	20
 69	Ryōhei Iwakuma	DEF	SKH	8	2		69	Karl Schmidt	FWD	MLM	6	1		69	Philip McDonald	DEF	OTR	6	7.2		69	Kaveh Bahmani	FWD	SKH	8	12		69	Lauri Purvalainen	MID	SYV	8	20
-70	George Smith	MID	PCH	8	2		70	Poul Brodersen	MID	HAV	6	1		70	Gonzalo Valbuena	MID	F01	6	7.2		70	Alex Kaczmarek	FWD	SKH	8	12		70	Serafim Correia	MID	ISS	10	20
+70	George Smith	MID	PCH	8	2		70	Poul Brodersen	MID	HAV	6	1		70	Quico	MID	F01	6	7.2		70	Alex Kaczmarek	FWD	SKH	8	12		70	Serafim Correia	MID	ISS	10	20
 71	Olegario Pérez	MID	PCH	8	2		71	Kent Forsberg	MID	HAV	6	1		71	Victor Tvedt	MID	HAV	6	7.2		71	Masaru Jakamarra	FWD	PCH	8	12		71	Lőrincz Orbán	MID	DTK	10	20
 72	Hans-Jürgen Hōnigsberg	FWD	PCH	8	2		72	Sven Emilsson	MID	HAV	6	1		72	Leevi Kaaren	MID	PIE	6	7.2		72	Dominic Winslow	FWD	INT	8	12		72	Erno Jumanen	MID	VKS	10	20
-73	Octave Desjardins	MID	HAN	8	2		73	Jens Geirsson	FWD	HAV	6	1		73	Duarte Vasques	MID	MYH	6	7.2		73	Gijs Dreesens	MID	F01	6	10		73	Santteri Ylikangas	DEF	MRJ	6	20
+73	Léon Mazet	MID	HAN	8	2		73	Jens Geirsson	FWD	HAV	6	1		73	Duarte Vasques	MID	MYH	6	7.2		73	Gijs Dreesens	MID	F01	6	10		73	Santteri Ylikangas	DEF	MRJ	6	20
 74	Ádám Kiss	MID	DTK	8	2		74	Tim Pukki	FWD	PIE	6	1		74	Alton Begay	MID	OT	6	7.2		74	Daniel Lindén	MID	MLM	6	10		74	Rémy Bourdelle	DEF	RCC	6	20
 75	Kimi Vostanen	MID	VKS	10	2		75	Ladislav Kučera	DEF	MYH	6	1		75	Dolev Nagar	MID	MGN	6	7.2		75	Cédric Serre	MID	MYH	6	10		75	Haraldur Ólafsson	DEF	MLM	6	20
 76	Johannn Baumgartner	FWD	DTK	10	2		76	Pirmin Hoffmeister	MID	MYH	6	1		76	Christophe Gagnon	GK	OL	8	7.2		76	Lavr Vronsky	MID	UKA	6	10		76	Valentin Peixoto	DEF	RCC	6	20
@@ -117,7 +117,7 @@
 116	Vilgot Roos	FWD	OTR	6	1		116	Ryōhei Iwakuma	DEF	SKH	8	1		116	Kenshirō Unagami	DEF	SHZ	14	7.1		116	Jaan Soosaar	MID	VKS	10	7		116	Tiziano Ricci	DEF	INT	8	17
 117	Torvald Skogsberg	FWD	OTR	6	1		117	Jabari Hess	DEF	PCH	8	1		117	Yūto Shiranui	DEF	SHZ	14	7.1		117	Teppo Estinen	MID	VKS	10	7		117	Hiromu Furuhashi	FWD	SHZ	14	16
 118	Fyodor Chistyakov	DEF	UKA	6	1		118	Reuben Mendoza	DEF	PCH	8	1		118	Hugo Saint-Laurent	DEF	LUT	15	7.1		118	György Erdős	MID	DTK	10	7		118	Harvey Payne	MID	PCH	8	16
-119	Jenaro Salamanca	DEF	OT	6	1		119	Harvey Payne	MID	PCH	8	1		119	Xavier Cienfuegos	GK	WIN	6	7.0		119	Wilfried Sorge	MID	E02	10	7		119	Octave Desjardins	MID	HAN	8	16
+119	Jenaro Salamanca	DEF	OT	6	1		119	Harvey Payne	MID	PCH	8	1		119	Xavier Cienfuegos	GK	WIN	6	7.0		119	Wilfried Sorge	MID	E02	10	7		119	Léon Mazet	MID	HAN	8	16
 120	Anselmo Carranza	MID	OT	6	1		120	Tadhg Oakes	MID	PCH	8	1		120	Faisal Al-Dosari	GK	NSR	6	7.0		120	Abe Bosman	MID	ARM	12	7		120	Jocelyn Teissier	MID	RCC	6	16
 121	Guillaume Maison	MID	OT	6	1		121	Masaru Jakamarra	FWD	PCH	8	1		121	Angel Castejón	DEF	WIN	6	7.0		121	Igor Novikov	MID	DYM	13	7		121	Íker Olabarría	MID	ISS	7	16
 122	Rocco De Luca	MID	OT	6	1		122	Jonathan Fields	FWD	PCH	8	1		122	Joris Van Antwerp	DEF	WIN	6	7.0		122	Haruto Kido	MID	SHZ	14	7		122	Esteban Palomer	MID	INT	8	16
@@ -139,7 +139,7 @@
 138	Timothée Arsenault	MID	OL	8	1		138	Danilo Della Rocca	DEF	ISS	10	1		138	Litto Tulp	MID	PIE	6	7.0		138	Léon Chastellain	GK	RCC	6	7		138	Leon Bierhals	MID	HAN	8	15
 139	Tadhana Batumbakal	DEF	SKH	8	1		139	Keigo Machida	DEF	ISS	10	1		139	Cédric Serre	MID	MYH	6	7.0		139	Kiyoshi Murandin	MID	HAN	5	6		139	Raffaele Lucchese	MID	ISS	10	15
 140	Tole-Buqa Inalchi	MID	SKH	8	1		140	Serafim Correia	MID	ISS	10	1		140	Alban Fresnaye	DEF	RCC	6	7.0		140	Arthur Whitmore	MID	WIN	6	6		140	Teppo Estinen	MID	VKS	10	15
-141	Parviz Ghaderi	FWD	SKH	8	1		141	Kiyoshi Torigoe	MID	ISS	10	1		141	Jocelyn Teissier	MID	RCC	6	7.0		141	Gonzalo Valbuena	MID	F01	6	6		141	Wiebe Simons	MID	E02	10	15
+141	Parviz Ghaderi	FWD	SKH	8	1		141	Kiyoshi Torigoe	MID	ISS	10	1		141	Jocelyn Teissier	MID	RCC	6	7.0		141	Quico	MID	F01	6	6		141	Wiebe Simons	MID	E02	10	15
 142	Harvey Payne	MID	PCH	8	1		142	James Smith	DEF	VKS	10	1		142	Ewald Pluta	MID	CSR	6	7.0		142	Ernő Koncz	MID	TTK	6	6		142	Wilfried Sorge	MID	E02	10	15
 143	Tadhg Oakes	MID	PCH	8	1		143	Jaan Soosaar	MID	VKS	10	1		143	Johan Stille	DEF	OTR	6	7.0		143	Marcus Wright	MID	MYH	6	6		143	Keiran Standish	MID	DYM	13	15
 144	Jonathan Fields	FWD	PCH	8	1		144	Balázs Jaminai	MID	VKS	10	1		144	Dmitry Belov	DEF	UKA	6	7.0		144	Pirmin Hoffmeister	MID	MYH	6	6		144	Raz Zoaretz	MID	SGN	6	15
@@ -158,7 +158,7 @@
 157	Katsuyoshi Endō	MID	SPK	8	1		157	Stijn Boelens	MID	ARM	12	1		157	Tatsuhiko Ōmagari	DEF	INT	8	7.0		157	Wiebe Simons	MID	E02	10	6		157	Siegmund Stracke	FWD	LUT	15	14
 158	Olander Strandberg	DEF	SPK	8	1		158	Began Andersen	DEF	SHZ	13	1		158	Evgeny Makarov	DEF	HAN	8	7.0		158	Philippe Taillardat	DEF	LUT	15	5		158	Namsarai Ayusheev	MID	CSR	6	14
 159	Detlef Lorenz	FWD	ISS	9	1		159	Kōzō Fujise	DEF	DYM	13	1		159	Nathaniel Vitale	DEF	HAN	8	7.0		159	Yūki Hattori	FWD	MRJ	6	5		159	Alton Begay	MID	OT	6	14
-160	Danilo Della Rocca	DEF	ISS	10	1		160	Teppei Motohashi	DEF	DYM	13	1		160	Arthur Kohlberg	DEF	SPK	8	7.0		160	Otmar Loritz	FWD	F01	6	5		160	Gonzalo Valbuena	MID	F01	6	14
+160	Danilo Della Rocca	DEF	ISS	10	1		160	Teppei Motohashi	DEF	DYM	13	1		160	Arthur Kohlberg	DEF	SPK	8	7.0		160	Otmar Loritz	FWD	F01	6	5		160	Quico	MID	F01	6	14
 161	Serafim Correia	MID	ISS	10	1		161	Sōma Kirishima	FWD	DYM	13	1		161	Sixten Karlsson	MID	SPK	8	7.0		161	Nevo Pinto	FWD	SGN	6	5		161	Daniel Lindén	MID	MLM	6	14
 162	Rhys Warwick	MID	ISS	10	1		162	Hiro Oshiro	MID	DYM	13	1		162	Rasmus Järvik	DEF	SYV	8	7.0		162	Elad Ifrach	FWD	SGN	6	5		162	Kent Forsberg	MID	HAV	6	14
 163	Erno Jumanen	MID	VKS	10	1		163	Yoru Shirase	FWD	DYM	13	1		163	Zalán Váradi	DEF	GAL	8	7.0		163	Ramin Qajarian	FWD	SGN	6	5		163	Duarte Vasques	MID	MYH	6	14
