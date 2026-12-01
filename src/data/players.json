@@ -5545,7 +5545,7 @@
 {"id":"p5605","name":"Shichirō INUI","nat":"NCH","ovr":73,"born":"1916-02-03","grad":1937,"pos":["RW"],"badges":["squares:1"],"played":1936},
 {"id":"p5606","name":"Kōsaku CHIKAMATSU","nat":"NCH","ovr":70,"born":"1916-05-19","grad":1938,"pos":["ST"],"badges":["firsttouch:1"],"played":1936},
 {"id":"p5607","name":"Ginzō ASABA","nat":"NCH","ovr":69,"born":"1915-04-27","grad":1937,"pos":["LW"],"played":1936},
-{"id":"p5608","name":"Nagamasa SUMINOKURA","nat":"NCH","ovr":79,"born":"1915-05-16","grad":1936,"pos":["LWB"],"badges":["ontherun:1"],"played":1936},
+{"id":"p5608","name":"Nagamasa SUMINOKURA","nat":"NCH","ovr":79,"born":"1915-05-16","grad":1936,"pos":["LWB","LB"],"badges":["ontherun:1"]},
 {"id":"p5609","name":"Fletcher BLIGH","nat":"ELV","ovr":79,"born":"1916-07-09","grad":1938,"pos":["RW"],"badges":["drawsfoul:2"],"played":1936},
 {"id":"p5610","name":"Toshiaki KIDOKORO","nat":"NCH","ovr":72,"born":"1913-08-01","grad":1935,"pos":["GK"],"badges":["strongwrists:1"],"played":1936},
 {"id":"p5611","name":"Ginzō SEKIGUCHI","nat":"NCH","ovr":76,"born":"1914-06-10","grad":1936,"pos":["CB"],"badges":["strong:1"],"played":1936},
