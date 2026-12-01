@@ -21,7 +21,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1933	World Cup	Shō Itoshi	NCH	MID	91	87
 1933	World Cup	Luca Higashiyama	NCH	MID	90	89
 1933	World Cup	Rui Ōe	NCH	MID	88	87
-1933	World Cup	Antoine Bagradian	ARV	MID	89	88
+1933	World Cup	Antoine Bagradian	ARV	MID	83	82
 1933	World Cup	Leon Vogel	ESU	FWD	89	88
 1933	World Cup	Pau Puigcorbé	ASK	FWD	88	87
 1933	World Cup	Alton Begay	CAL	DEF	84	86
@@ -61,7 +61,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1932	Club World Cup	Péter Szabó	WIN	MID	88	91
 1932	Club World Cup	Vilmos Szilágyi	HAN	FWD	77	79
 1932	Club World Cup	Corwin Thistlewood	GAE	MID	74	75
-1932	Club World Cup	Antoine Bagradian	LUT	MID	88	82
+1932	Club World Cup	Antoine Bagradian	LUT	MID	89	83
 1932	Club World Cup	Rocco De Luca	OT	MID	87	85
 1932	Club World Cup	Renato Fioravanti	WIN	FWD	82	79
 1932	Club World Cup	Conor Dale	WIN	MID	84	79
@@ -209,6 +209,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Michiaki Enomoto	NIK	FWD	70	69
 1934	nl1	Sōhei Okuno	NIK	MID	69	68
 1934	Karjanian Premier League	Christian Leino	SYV	GK	76	78
+1934	Karjanian Cup	Christian Leino	SYV	GK	78	80
 1934	Karjanian Premier League	Henrik Kristianson	SYV	FWD	75	77
 1934	Karjanian Premier League	Armes Purtunen	PIE	FWD	79	80
 1934	Karjanian Premier League	Tim Pukki	PIE	FWD	82	83
@@ -219,15 +220,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Karjanian Premier League	Takuma Nakamura	KUI	FWD	82	81
 1934	Karjanian Premier League	Kanata Hanashima	VKS	FWD	74	77
 1934	Karjanian Premier League	James Smith	VKS	DEF	75	77
+1934	Karjanian Cup	James Smith	VKS	DEF	77	79
 1934	Karjanian Premier League	Roððo Duongi	NOW	FWD	78	79
 1934	Karjanian Premier League	Yūki Hattori	MRJ	FWD	75	77
+1934	Karjanian Cup	Yūki Hattori	MRJ	FWD	77	79
 1934	Karjanian Premier League	Erik Aalto	MRJ	GK	74	77
-1934	Karjanian Premier League	Toma Shimabukuro	LAA	GK	78	80
+1934	Karjanian Cup	Erik Aalto	MRJ	GK	77	80
+1934	Karjanian Premier League	Toma Shimabukuro	LAA	GK	80	82
 1934	Karjanian Premier League	Salteni Pöyhönen	AFK	FWD	71	75
 1934	Karjanian Premier League	Márton Nagy	SYV	MID	75	77
-1934	Karjanian Premier League	Bertel Vainojärven	SYV	FWD	80	79
+1934	Karjanian Premier League	Bertel Vainojärven	SYV	FWD	77	76
 1934	Karjanian Premier League	Henrik Kristianson	SYV	FWD	77	79
-1934	Karjanian Premier League	Litto Tulp	PIE	MID	78	79
+1934	Karjanian Premier League	Litto Tulp	PIE	MID	79	80
 1934	Karjanian Premier League	Armes Purtunen	PIE	FWD	80	81
 1934	Karjanian Premier League	Tim Pukki	PIE	FWD	83	84
 1934	Karjanian Premier League	Kalle Räikkönen	RJK	DEF	79	78
@@ -404,10 +408,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Alemannische Oberliga	Clayton Caldwell	ARM	DEF	82	84
 1934	Alemannische Oberliga	Kuzma Zvezdinsky	ARM	MID	82	83
 1934	Alemannische Oberliga	Florian Gruber	ARM	DEF	81	83
-1934	Alemannische Oberliga	Severin Weyermann	ARM	FWD	81	78
+1934	Alemannische Oberliga	Severin Weyermann	ARM	FWD	81	77
 1934	Alemannische Oberliga	Stijn Boelens	ARM	MID	80	84
-1934	Alemannische Oberliga	Abe Bosman	ARM	MID	79	77
-1934	Alemannische Oberliga	Rodion Prokhorov	ARM	MID	78	75
+1934	Alemannische Oberliga	Abe Bosman	ARM	MID	79	75
+1934	Alemannische Oberliga	Rodion Prokhorov	ARM	MID	77	74
 1934	Alemannische Oberliga	Hartmann Kiefer	ZUR	DEF	76	80
 1934	Alemannische Oberliga	Raphael Jung	ZUR	FWD	77	80
 1934	Alemannische Oberliga	Hartwin Schwarz	ZUR	MID	76	79
@@ -425,45 +429,45 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Alemannische Oberliga	Adalbert Süss	ZUR	MID	74	71
 1934	Alemannische Oberliga	Marius Plechter	ZUR	FWD	74	70
 1934	Alemannische Oberliga	Salvatore Romano	HAN	MID	76	79
-1934	Alemannische Oberliga	Emmett Harrison	HAN	DEF	79	81
-1934	Alemannische Oberliga	Leon Bierhals	HAN	MID	78	80
+1934	Alemannische Oberliga	Emmett Harrison	HAN	DEF	79	80
+1934	Alemannische Oberliga	Leon Bierhals	HAN	MID	78	81
 1934	Alemannische Oberliga	Narra Catacutan	HAN	DEF	83	85
 1934	Alemannische Oberliga	Nathaniel Vitale	HAN	DEF	82	84
 1934	Alemannische Oberliga	Vilmos Szilágyi	HAN	FWD	79	80
-1934	Alemannische Oberliga	Frederick Peters	HAN	MID	78	79
+1934	Alemannische Oberliga	Frederick Peters	HAN	MID	78	78
 1934	Alemannische Oberliga	Lisandro Rivas	HAN	MID	78	79
 1934	Alemannische Oberliga	Matthias Noack	HAN	GK	88	87
 1934	Alemannische Oberliga	Peer Brandes	HAN	MID	76	75
-1934	Alemannische Oberliga	Sven Reier	HAN	MID	82	80
+1934	Alemannische Oberliga	Sven Reier	HAN	MID	83	81
 1934	Alemannische Oberliga	Gijsbert Troost	HAN	FWD	77	75
 1934	Alemannische Oberliga	Nikolaus Scholze	HAN	MID	75	73
 1934	Alemannische Oberliga	Ephraim Snyder	HAN	DEF	79	76
-1934	Alemannische Oberliga	Kurt Andela	F01	GK	78	79
-1934	Alemannische Oberliga	Lucas Jespersen	F01	DEF	78	80
-1934	Alemannische Oberliga	Rolf Siemon	F01	MID	78	80
-1934	Alemannische Oberliga	Guntram Dirksen	F01	DEF	77	79
+1934	Alemannische Oberliga	Kurt Andela	F01	GK	78	80
+1934	Alemannische Oberliga	Lucas Jespersen	F01	DEF	78	81
+1934	Alemannische Oberliga	Rolf Siemon	F01	MID	78	78
+1934	Alemannische Oberliga	Guntram Dirksen	F01	DEF	77	80
 1934	Alemannische Oberliga	Jan Svendsen	F01	DEF	77	76
-1934	Alemannische Oberliga	Manfred Frankenstein	F01	DEF	76	79
-1934	Alemannische Oberliga	Sikke Pauwels	F01	MID	76	78
+1934	Alemannische Oberliga	Manfred Frankenstein	F01	DEF	76	81
+1934	Alemannische Oberliga	Sikke Pauwels	F01	MID	76	77
 1934	Alemannische Oberliga	Oswald Lange	F01	MID	76	77
-1934	Alemannische Oberliga	Otmar Loritz	F01	FWD	76	77
+1934	Alemannische Oberliga	Otmar Loritz	F01	FWD	76	76
 1934	Alemannische Oberliga	Damian Assenberg	F01	MID	75	78
-1934	Alemannische Oberliga	Maxi Hintzen	F01	FWD	75	79
+1934	Alemannische Oberliga	Maxi Hintzen	F01	FWD	75	77
 1934	Alemannische Oberliga	Till Gärtner	F01	DEF	75	73
 1934	Alemannische Oberliga	Ewoud Arkes	F01	MID	75	72
-1934	Alemannische Oberliga	Klaus Jonasen	F01	FWD	73	75
+1934	Alemannische Oberliga	Klaus Jonasen	F01	FWD	73	74
 1934	Alemannische Oberliga	Rochus Sneijer	F01	MID	72	71
-1934	Alemannische Oberliga	Marvin Oppenheimer	E02	GK	75	79
+1934	Alemannische Oberliga	Marvin Oppenheimer	E02	GK	75	80
 1934	Alemannische Oberliga	Chris Weimann	E02	DEF	79	81
 1934	Alemannische Oberliga	Wilfried Sorge	E02	MID	78	80
-1934	Alemannische Oberliga	Frans Cuijpers	E02	FWD	78	80
-1934	Alemannische Oberliga	Johan Weinertitz	E02	DEF	74	76
-1934	Alemannische Oberliga	Rafaël Altena	E02	DEF	77	78
-1934	Alemannische Oberliga	Stephan Kiefer	E02	MID	78	79
-1934	Alemannische Oberliga	Sascha Van Middlesworth	E02	DEF	80	79
-1934	Alemannische Oberliga	Kay Wilms	E02	FWD	77	76
-1934	Alemannische Oberliga	Adolf Grimm	E02	FWD	77	76
-1934	Alemannische Oberliga	Dirk Thälmann	E02	MID	73	71
+1934	Alemannische Oberliga	Frans Cuijpers	E02	FWD	78	79
+1934	Alemannische Oberliga	Johan Weinertitz	E02	DEF	74	77
+1934	Alemannische Oberliga	Rafaël Altena	E02	DEF	77	79
+1934	Alemannische Oberliga	Stephan Kiefer	E02	MID	78	80
+1934	Alemannische Oberliga	Sascha Van Middlesworth	E02	DEF	80	80
+1934	Alemannische Oberliga	Kay Wilms	E02	FWD	77	77
+1934	Alemannische Oberliga	Adolf Grimm	E02	FWD	77	77
+1934	Alemannische Oberliga	Dirk Thälmann	E02	MID	73	70
 1934	Alemannische Oberliga	Lorens Christensen	SPA	MID	74	77
 1934	Alemannische Oberliga	Thor Andresen	SPA	FWD	82	84
 1934	Alemannische Oberliga	Ole Toft	SPA	FWD	79	81
@@ -593,7 +597,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Alemannische Oberliga	Cosimo Colombo	LEI	FWD	80	78
 1934	Alemannische Oberliga	Robert Kirchner	LEI	GK	79	76
 1934	Alemannische Oberliga	Levente Kovács	LEI	DEF	79	77
-1934	Alemannische Oberliga	Cayetano Montoya	LEI	DEF	79	78
+1934	Alemannische Oberliga	Cayetano Montoya	LEI	DEF	80	79
 1934	Alemannische Oberliga	Desmond Benally	LEI	MID	79	78
 1934	Alemannische Oberliga	Bernardo Figueira	LEI	FWD	79	78
 1934	Alemannische Oberliga	Thomas Waldhaus	LEI	DEF	78	80
@@ -876,21 +880,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Bolesław Kwiatkowski	COR	FWD	70	69
 1934	EUFA Championship	Radosław Gołębiowski	COR	FWD	72	73
 1934	EUFA Championship	Sławomir Jędrzejczyk	COR	MID	73	72
-1934	EUFA Championship	Egor Goryunov	CSR	FWD	73	71
-1934	EUFA Championship	Fyodor Korsakov	CSR	MID	72	70
-1934	EUFA Championship	Namsarai Ayusheev	CSR	MID	74	76
-1934	EUFA Championship	Dávid Pataky	DTK	GK	71	73
-1934	EUFA Championship	Miklós Szlitlán	DTK	DEF	71	73
-1934	EUFA Championship	Nimród Somogyi	DTK	FWD	70	72
-1934	EUFA Championship	Sándor Teleki	DTK	DEF	70	72
-1934	EUFA Championship	Csongor Pásztor	DTK	DEF	67	66
-1934	EUFA Championship	Koppány Tálcásy	DTK	MID	71	72
-1934	EUFA Championship	Lukács Rózsa	DTK	DEF	69	68
-1934	EUFA Championship	Lőrincz Orbán	DTK	MID	73	72
-1934	EUFA Championship	Milán Szentesy	DTK	MID	70	69
-1934	EUFA Championship	Zsombor Nyitráv	DTK	MID	74	75
-1934	EUFA Championship	Dirk Thälmann	E02	MID	71	70
-1934	EUFA Championship	Geert Winklers	E02	FWD	74	75
+1934	Club World Cup	Egor Goryunov	CSR	FWD	73	71
+1934	Club World Cup	Fyodor Korsakov	CSR	MID	72	70
+1934	Club World Cup	Namsarai Ayusheev	CSR	MID	74	76
+1934	Club World Cup	Dávid Pataky	DTK	GK	71	73
+1934	Club World Cup	Miklós Szlitlán	DTK	DEF	71	73
+1934	Club World Cup	Nimród Somogyi	DTK	FWD	70	72
+1934	Club World Cup	Sándor Teleki	DTK	DEF	70	72
+1934	Club World Cup	Csongor Pásztor	DTK	DEF	67	66
+1934	Club World Cup	Koppány Tálcásy	DTK	MID	71	72
+1934	Club World Cup	Lukács Rózsa	DTK	DEF	69	68
+1934	Club World Cup	Lőrincz Orbán	DTK	MID	73	72
+1934	Club World Cup	Milán Szentesy	DTK	MID	70	69
+1934	Club World Cup	Zsombor Nyitráv	DTK	MID	74	75
+1934	Alemannische Oberliga	Geert Winklers	E02	FWD	74	75
 1934	VAFC Championship	Mwalé Löpwi	ENC	FWD	50	47
 1934	VAFC Championship	William Bwemara	ENC	GK	52	49
 1934	VAFC Championship	Douglas MacKenzie	ENC	DEF	50	48
@@ -949,9 +952,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	PFA Championship	Khagen Basumatary	GUP	DEF	60	61
 1934	PFA Championship	Lajos Újföldi	GUP	MID	68	69
 1934	World Cup	Nilotpal Konwar	GUP	DEF	55	56
-1934	EUFA Championship	Anton Westerberg	HAV	DEF	74	76
-1934	EUFA Championship	Arvid Wettergren	HAV	FWD	71	70
-1934	EUFA Championship	Wojciech Borucki	HAV	DEF	70	69
+1934	Club World Cup	Anton Westerberg	HAV	DEF	74	76
+1934	Club World Cup	Arvid Wettergren	HAV	FWD	71	70
+1934	Club World Cup	Wojciech Borucki	HAV	DEF	70	69
 1934	VAFC Championship	Andres Raivo	KFK	GK	42	39
 1934	VAFC Championship	Dōren Lâchūaton	KFK	FWD	43	41
 1934	VAFC Championship	Nūmho Laranyal	KFK	MID	44	46
@@ -982,15 +985,15 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Reinhold Von Ungern	LVO	MID	72	71
 1934	EUFA Championship	Ulrik Zilinkas	LVO	MID	74	75
 1934	EUFA Championship	Woldemar Wrangell	LVO	FWD	68	69
-1934	PFA Championship	Itamar Ben-Zaken	MGN	MID	63	61
-1934	PFA Championship	Erez Malka	MGN	FWD	63	62
-1934	PFA Championship	Kyrillos Sennefer	MGN	DEF	64	63
-1934	PFA Championship	Navid Zarrinkoub	MGN	MID	67	68
-1934	PFA Championship	Netanel Elbaz	MGN	MID	66	65
-1934	PFA Championship	Zohar Lavi	MGN	DEF	64	65
-1934	EUFA Championship	Jan Morsztyn	MLM	MID	70	72
-1934	EUFA Championship	Leif Jonsson	MLM	DEF	69	67
-1934	CONSEAF Championship	Neil Dike	MLM	FWD	71	72
+1934	Hagbia Haleumi Hashiboniti	Itamar Ben-Zaken	MGN	MID	63	61
+1934	Hagbia Haleumi Hashiboniti	Erez Malka	MGN	FWD	63	62
+1934	Hagbia Haleumi Hashiboniti	Kyrillos Sennefer	MGN	DEF	64	63
+1934	Hagbia Haleumi Hashiboniti	Navid Zarrinkoub	MGN	MID	67	68
+1934	Hagbia Haleumi Hashiboniti	Netanel Elbaz	MGN	MID	66	65
+1934	Hagbia Haleumi Hashiboniti	Zohar Lavi	MGN	DEF	64	65
+1934	Club World Cup	Jan Morsztyn	MLM	MID	70	72
+1934	Club World Cup	Leif Jonsson	MLM	DEF	69	67
+1934	Club World Cup	Neil Dike	MLM	FWD	71	72
 1934	CONSEAF Championship	Atiqtalik Ahmaogak	IX3	GK	65	66
 1934	CONSEAF Championship	Dorofei Lestenkof	IX3	FWD	64	63
 1934	CONSEAF Championship	Eben Nageak	IX3	DEF	63	62
@@ -1001,10 +1004,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	CONSEAF Championship	Piquk Ipalook	IX3	DEF	63	64
 1934	CONSEAF Championship	Qillaq Nutaaq	IX3	MID	62	61
 1934	CONSEAF Championship	Veniamin Tarakanoff	IX3	MID	66	67
-1934	EUFA Championship	Almeri Palomäki	MRJ	MID	72	71
-1934	EUFA Championship	Iilpo Kolemainen	MRJ	MID	74	73
-1934	EUFA Championship	Ohto Voutilainen	MRJ	DEF	73	72
-1934	EUFA Championship	Yakov Sorokin	MYH	MID	74	75
+1934	Club World Cup	Almeri Palomäki	MRJ	MID	72	71
+1934	Karjanian Cup	Iilpo Kolemainen	MRJ	MID	74	73
+1934	Karjanian Cup	Ohto Voutilainen	MRJ	DEF	73	72
+1934	Elvesterian Premier League	Yakov Sorokin	MYH	MID	74	75
 1934	PFA Championship	Anirban Goswami	NSH	DEF	74	76
 1934	PFA Championship	Ashim Bhattacharya	NSH	GK	73	75
 1934	PFA Championship	Bhupen Narishita	NSH	FWD	70	68
@@ -1012,6 +1015,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	PFA Championship	Susumu Uehara	NSH	DEF	69	71
 1934	PFA Championship	Yoshio Hanazawa	NSH	FWD	73	75
 1934	World Cup	Amiya Majumdar	NSH	DEF	69	70
+1934	Nations League	Amiya Majumdar	NSH	DEF	69	70
 1934	PFA Championship	Haripada Bagchi	NSH	MID	70	69
 1934	PFA Championship	Khagendra Mitra	NSH	DEF	71	72
 1934	PFA Championship	Phani Kyaithang	NSH	DEF	73	74
@@ -1044,20 +1048,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	PFA Championship	Moüses Kyrillos	NDH	FWD	55	56
 1934	PFA Championship	Petros Nogedi	NDH	MID	52	53
 1934	PFA Championship	Tadros Sonqi	NDH	MID	56	57
-1934	PFA Championship	Faisal Al-Dosari	NSR	GK	66	68
-1934	PFA Championship	Jaadallah El-Farid	NSR	MID	63	65
-1934	PFA Championship	Badr Yami	NSR	MID	61	60
-1934	PFA Championship	Majed Al-Otaibi	NSR	DEF	63	62
-1934	PFA Championship	Turki Ibn Shammari	NSR	DEF	65	64
-1934	PFA Championship	Yazeed Al-Braik	NSR	FWD	60	61
-1934	EUFA Championship	Nathan Grandmaison	OL	FWD	73	71
-1934	EUFA Championship	Eeriks Uđđi	OTR	DEF	72	74
-1934	EUFA Championship	Kjell Davidsson	OTR	MID	71	69
-1934	EUFA Championship	Sigurd Filipsson	OTR	MID	72	70
-1934	EUFA Championship	Staffan Hage	OTR	FWD	74	72
-1934	EUFA Championship	Sten Hvit	OTR	DEF	74	76
-1934	EUFA Championship	Johan Stille	OTR	DEF	73	74
-1934	EUFA Championship	Sten Herdin	OTR	MID	74	73
+1934	Club World Cup	Faisal Al-Dosari	NSR	GK	66	68
+1934	Club World Cup	Jaadallah El-Farid	NSR	MID	63	65
+1934	Club World Cup	Badr Yami	NSR	MID	61	60
+1934	Club World Cup	Majed Al-Otaibi	NSR	DEF	63	62
+1934	Club World Cup	Turki Ibn Shammari	NSR	DEF	65	64
+1934	Club World Cup	Yazeed Al-Braik	NSR	FWD	60	61
+1934	Championnat Arvernois	Nathan Grandmaison	OL	FWD	73	71
+1934	Nichirin League One	Eeriks Uđđi	MAK	DEF	72	74
+1934	Club World Cup	Kjell Davidsson	OTR	MID	71	69
+1934	Club World Cup	Sigurd Filipsson	OTR	MID	72	70
+1934	Club World Cup	Staffan Hage	OTR	FWD	74	72
+1934	Club World Cup	Sten Hvit	OTR	DEF	74	76
+1934	Club World Cup	Johan Stille	OTR	DEF	73	74
+1934	Club World Cup	Sten Herdin	OTR	MID	74	73
 1934	VAFC Championship	Arman Dosmukhamed	PER	DEF	70	72
 1934	VAFC Championship	Evgeny Karpov	PER	GK	72	74
 1934	VAFC Championship	Fedor Frolov	PER	FWD	70	72
@@ -1079,10 +1083,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Jakub Svoboda	IX2	GK	71	70
 1934	EUFA Championship	Miroslav Přibyl	IX2	FWD	74	75
 1934	EUFA Championship	Zbyněk Bezruč	IX2	MID	69	68
-1934	EUFA Championship	Édouard Laroche	RCC	FWD	70	72
-1934	EUFA Championship	Aymeric Lescure	RCC	DEF	73	72
-1934	EUFA Championship	Fyodor Chistyakov	RUD	DEF	74	73
-1934	EUFA Championship	Lev Zhdanov	RUD	DEF	72	71
+1934	Championnat Arvernois	Édouard Laroche	RCC	FWD	70	72
+1934	Championnat Arvernois	Aymeric Lescure	RCC	DEF	73	72
+1934	Club World Cup	Fyodor Chistyakov	UKA	DEF	74	73
+1934	Club World Cup	Lev Zhdanov	CSR	DEF	72	71
 1934	CONSEAF Championship	Amos Donnelly	SAL	FWD	70	72
 1934	CONSEAF Championship	Elijah Tanner	SAL	MID	70	72
 1934	CONSEAF Championship	Josiah Halloway	SAL	DEF	70	68
@@ -1096,16 +1100,16 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	PFA Championship	Darven Miçkas	SEL	FWD	74	75
 1934	Nations League	Kutay Bulut	SEL	DEF	74	75
 1934	PFA Championship	Zeki Nari̇n	SEL	MID	73	74
-1934	PFA Championship	Guy Sharabi	SGN	DEF	65	67
-1934	PFA Championship	Koby Ben-Shabbat	SGN	MID	66	64
-1934	PFA Championship	Tomer Ivgi	SGN	DEF	65	67
-1934	PFA Championship	Elad Ifrach	SGN	FWD	67	66
-1934	PFA Championship	Hadar Rahamim	SGN	DEF	64	63
-1934	PFA Championship	Liran Gozlan	SGN	MID	61	60
-1934	PFA Championship	Nevo Pinto	SGN	FWD	67	66
-1934	PFA Championship	Ramin Qajarian	SGN	FWD	67	66
-1934	PFA Championship	Raz Zoaretz	SGN	MID	66	67
-1934	PFA Championship	Uri Kastiel	SGN	FWD	67	66
+1934	Hagbia Haleumi Hashiboniti	Guy Sharabi	SGN	DEF	65	67
+1934	Hagbia Haleumi Hashiboniti	Koby Ben-Shabbat	SGN	MID	66	64
+1934	Hagbia Haleumi Hashiboniti	Tomer Ivgi	SGN	DEF	65	67
+1934	Hagbia Haleumi Hashiboniti	Elad Ifrach	SGN	FWD	67	66
+1934	Hagbia Haleumi Hashiboniti	Hadar Rahamim	SGN	DEF	64	63
+1934	Hagbia Haleumi Hashiboniti	Liran Gozlan	SGN	MID	61	60
+1934	Hagbia Haleumi Hashiboniti	Nevo Pinto	SGN	FWD	67	66
+1934	Hagbia Haleumi Hashiboniti	Ramin Qajarian	SGN	FWD	67	66
+1934	Hagbia Haleumi Hashiboniti	Raz Zoaretz	SGN	MID	66	67
+1934	Hagbia Haleumi Hashiboniti	Uri Kastiel	SGN	FWD	67	66
 1934	PFA Championship	Oded Levi	SHI	DEF	70	67
 1934	PFA Championship	Asaf Bar-Lev	SHI	DEF	72	70
 1934	PFA Championship	Dvir Alon	SHI	MID	72	74
@@ -1114,13 +1118,13 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Nations League	Dolev Nagar	SHI	MID	67	68
 1934	PFA Championship	Maoz Shaked	SHI	MID	71	72
 1934	PFA Championship	Nadav Tzur	SHI	DEF	68	67
-1934	PFA Championship	Roi Ben-Haim	SHI	DEF	68	69
+1934	Hagbia Haleumi Hashiboniti	Roi Ben-Haim	MGN	DEF	68	69
 1934	PFA Championship	Segev Even-Khen	SHI	MID	72	73
 1934	PFA Championship	Tomer Mizrahi	SHI	DEF	70	69
 1934	PFA Championship	Yerucham Lehrer	SHI	MID	74	75
 1934	PFA Championship	Yishai Galili	SHI	MID	69	70
 1934	PFA Championship	Yonatan Cohen	SHI	GK	72	73
-1934	VAFC Championship	Kanata Murakumo	SHZ	MID	74	73
+1934	Nichirin League One	Kanata Murakumo	SHZ	MID	74	73
 1934	Nations League	Ambroz Jonderenko	SYL	FWD	74	76
 1934	Nations League	Otton Muc	SYL	DEF	72	70
 1934	Nations League	Ignac Jonderko	SYL	DEF	73	74
@@ -1129,11 +1133,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Boler Zgajewski	SYL	FWD	72	71
 1934	Nations League	Pater Dyrda	SYL	MID	72	73
 1934	Nations League	Jonek Zgajewski	SYL	DEF	74	73
-1934	PFA Championship	Nima Sarmast	SKH	DEF	54	56
-1934	VAFC Championship	Ryōhei Iwakuma	SKH	DEF	73	75
-1934	PFA Championship	Kaveh Bahmani	SKH	FWD	68	67
-1934	PFA Championship	Parviz Ghaderi	SKH	FWD	66	65
-1934	PFA Championship	Vandad Tabrizi	SKH	MID	65	66
+1934	Club World Cup	Nima Sarmast	SKH	DEF	54	56
+1934	Club World Cup	Ryōhei Iwakuma	SKH	DEF	73	75
+1934	Club World Cup	Kaveh Bahmani	SKH	FWD	68	67
+1934	Club World Cup	Parviz Ghaderi	SKH	FWD	66	65
+1934	Club World Cup	Vandad Tabrizi	SKH	MID	65	66
 1934	CONSEAF Championship	Duol Akol	SSA	GK	46	43
 1934	CONSEAF Championship	Puok Gatluak	SSA	FWD	46	43
 1934	CONSEAF Championship	Biel Chuol	SSA	DEF	47	49
@@ -1144,18 +1148,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	CONSEAF Championship	Eitan Halevi	SSA	MID	43	44
 1934	CONSEAF Championship	Ring Majok	SSA	DEF	41	42
 1934	CONSEAF Championship	Shmuel Berkovits	SSA	DEF	42	43
-1934	EUFA Championship	János Juhász	TTK	DEF	70	72
-1934	EUFA Championship	Ernő Koncz	TTK	MID	72	73
-1934	EUFA Championship	Ferencz Tóth	TTK	GK	72	73
-1934	EUFA Championship	Flórián Losonczy	TTK	FWD	73	72
-1934	EUFA Championship	Péter Mákos	TTK	DEF	69	70
-1934	EUFA Championship	Valter Fehér	TTK	FWD	70	69
-1934	EUFA Championship	Ákos Tanyasi	TTK	DEF	68	67
+1934	Club World Cup	János Juhász	TTK	DEF	70	72
+1934	Club World Cup	Ernő Koncz	TTK	MID	72	73
+1934	Club World Cup	Ferencz Tóth	TTK	GK	72	73
+1934	Club World Cup	Flórián Losonczy	TTK	FWD	73	72
+1934	Club World Cup	Péter Mákos	TTK	DEF	69	70
+1934	Club World Cup	Valter Fehér	TTK	FWD	70	69
+1934	Club World Cup	Ákos Tanyasi	TTK	DEF	68	67
 1934	EUFA Championship	István Magvasi	TUR	FWD	74	76
 1934	EUFA Championship	Zsolt Vadász	TUR	FWD	74	75
-1934	EUFA Championship	Evgeny Pletnev	UKA	MID	69	68
-1934	EUFA Championship	Lavr Vronsky	UKA	MID	74	75
-1934	EUFA Championship	Osip Yudin	UKA	FWD	73	74
+1934	Club World Cup	Evgeny Pletnev	UKA	MID	69	68
+1934	Club World Cup	Lavr Vronsky	UKA	MID	74	75
+1934	Club World Cup	Osip Yudin	UKA	FWD	73	74
 1934	CONSEAF Championship	Bienvenu Wongo	VAN	FWD	46	43
 1934	CONSEAF Championship	Comlan Gbanou	VAN	GK	48	45
 1934	CONSEAF Championship	Gennaro Mancini	VAN	DEF	47	48
@@ -1168,8 +1172,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	PFA Championship	Ardalan Danesh	VAR	DEF	73	74
 1934	PFA Championship	Mehran Shahi	VAR	MID	72	73
 1934	PFA Championship	Siavash Mehrian	VAR	MID	74	75
-1934	EUFA Championship	Sándor Bodor	VKS	MID	74	72
-1934	VAFC Championship	Chu Hwang	VKS	DEF	70	69
+1934	Karjanian Cup	Sándor Bodor	VKS	MID	74	72
+1934	Karjanian Cup	Chu Hwang	VKS	DEF	70	69
 1934	CONSEAF Championship	Alceste Derocles	CNM	DEF	76	77
 1934	CONSEAF Championship	Sofiane Mansouri	CNM	MID	79	81
 1934	PFA Championship	Lakhdar Hamidi	ADV	MID	79	81
@@ -1190,14 +1194,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Thor Andresen	ALE	FWD	84	83
 1934	EUFA Championship	Vojtěch Novotný	ALE	DEF	83	84
 1934	EUFA Championship	Wieland Hummel	ALE	FWD	79	80
-1934	CONSEAF Championship	Abe Bosman	ARM	MID	77	75
 1934	CONSEAF Championship	Clayton Caldwell	ARM	DEF	84	83
 1934	CONSEAF Championship	Efraín Arenas	ARM	DEF	84	86
 1934	EUFA Championship	Florian Gruber	ARM	DEF	83	84
 1934	EUFA Championship	Kuzma Zvezdinsky	ARM	MID	83	85
-1934	EUFA Championship	Matěj Křížek	ARM	DEF	79	78
-1934	World Cup	Rodion Prokhorov	ARM	MID	75	74
-1934	EUFA Championship	Severin Weyermann	ARM	FWD	78	77
+1934	Alemannische Oberliga	Matěj Křížek	ARM	DEF	79	78
+1934	World Cup	Rodion Prokhorov	ARM	MID	78	77
 1934	Nations League	Shō Itoshi	ARM	FWD	89	88
 1934	EUFA Championship	Stijn Boelens	ARM	MID	84	86
 1934	EUFA Championship	Telmo Candeias	ARM	MID	86	84
@@ -1216,7 +1218,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Íker Olabarría	ASK	MID	85	86
 1934	EUFA Championship	Ismael Menéndez	ASK	DEF	85	86
 1934	EUFA Championship	Jesus Halconero	ASK	FWD	83	82
-1934	EUFA Championship	Joan Xirau	ASK	MID	81	80
+1934	Club World Cup	Joan Xirau	INT	MID	81	80
 1934	EUFA Championship	Martim Duarte	ASK	MID	82	81
 1934	EUFA Championship	Matías Salcedo	ASK	FWD	85	84
 1934	EUFA Championship	Nélson Ferreira	ASK	FWD	81	82
@@ -1236,7 +1238,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	VAFC Championship	Đại Đông Nguyễn	GAI	FWD	81	82
 1934	CONSEAF Championship	Ánselmo Fernandez	AUR	MID	78	79
 1934	CONSEAF Championship	Arcadio Villa	AUR	MID	78	79
-1934	World Cup	Cayetano Montoya	AUR	DEF	78	79
+1934	World Cup	Cayetano Montoya	AUR	DEF	79	80
 1934	CONSEAF Championship	Emiliano Luna	AUR	MID	79	78
 1934	CONSEAF Championship	Ivo Brandão	AUR	FWD	77	78
 1934	CONSEAF Championship	Jacinto Valencia	AUR	DEF	78	77
@@ -1263,25 +1265,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Peter Baláž	COR	DEF	78	80
 1934	EUFA Championship	Szymon Kowalczyk	COR	MID	75	74
 1934	EUFA Championship	Zbigniew Lewandowski	COR	DEF	78	79
-1934	EUFA Championship	Johannn Baumgartner	DTK	FWD	75	73
-1934	EUFA Championship	Chris Hadleigh	DYM	DEF	75	74
-1934	EUFA Championship	Keiran Standish	DYM	MID	78	77
-1934	VAFC Championship	Kengo Okitsu	DYM	MID	76	74
-1934	VAFC Championship	Seishirō Amane	DYM	DEF	78	80
-1934	VAFC Championship	Sōma Kirishima	DYM	FWD	78	79
-1934	VAFC Championship	Teppei Motohashi	DYM	DEF	77	79
-1934	VAFC Championship	Yoru Shirase	DYM	FWD	79	80
-1934	EUFA Championship	Adolf Grimm	E02	FWD	76	77
+1934	Club World Cup	Johannn Baumgartner	DTK	FWD	75	73
+1934	Elvesterian Premier League	Chris Hadleigh	SCR	DEF	75	74
+1934	Elvesterian Premier League	Keiran Standish	WE	MID	78	77
+1934	Nichirin League One	Kengo Okitsu	DYM	MID	76	74
+1934	Nichirin League One	Seishirō Amane	VIR	DEF	78	80
+1934	Elvesterian Premier League	Sōma Kirishima	GAL	FWD	78	79
+1934	Nichirin League One	Teppei Motohashi	DYM	DEF	77	79
+1934	Elvesterian Premier League	Yoru Shirase	BRI	FWD	79	80
 1934	EUFA Championship	Chris Weimann	E02	DEF	81	82
-1934	EUFA Championship	Frans Cuijpers	E02	FWD	80	79
-1934	EUFA Championship	Heike Kaiser	E02	DEF	78	80
-1934	EUFA Championship	Johan Weinertitz	E02	DEF	76	77
-1934	EUFA Championship	Kay Wilms	E02	FWD	76	77
-1934	EUFA Championship	Marvin Oppenheimer	E02	GK	79	80
-1934	EUFA Championship	Rafaël Altena	E02	DEF	78	79
-1934	EUFA Championship	Sascha Van Middlesworth	E02	DEF	79	80
-1934	EUFA Championship	Stephan Kiefer	E02	MID	79	80
-1934	EUFA Championship	Wiebe Simons	E02	MID	76	75
+1934	Alemannische Oberliga	Heike Kaiser	E02	DEF	78	80
+1934	Alemannische Oberliga	Wiebe Simons	E02	MID	76	75
 1934	EUFA Championship	Arthur Whitmore	ELV	MID	80	81
 1934	EUFA Championship	Conor Dale	ELV	MID	79	78
 1934	EUFA Championship	Dillon Heath	ELV	FWD	82	81
@@ -1310,47 +1304,35 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	CONSEAF Championship	Vito Moretti	ESU	MID	83	81
 1934	EUFA Championship	Gijs Dreesens	F01	MID	88	90
 1934	EUFA Championship	Gonzalo Valbuena	F01	MID	90	91
-1934	EUFA Championship	Guntram Dirksen	F01	DEF	79	80
-1934	EUFA Championship	Klaus Jonasen	F01	FWD	75	74
-1934	EUFA Championship	Kurt Andela	F01	GK	79	80
-1934	EUFA Championship	Lucas Jespersen	F01	DEF	80	81
-1934	EUFA Championship	Manfred Frankenstein	F01	DEF	79	81
-1934	EUFA Championship	Maxi Hintzen	F01	FWD	79	77
-1934	EUFA Championship	Otmar Loritz	F01	FWD	77	76
-1934	EUFA Championship	Rolf Siemon	F01	MID	80	78
-1934	EUFA Championship	Sikke Pauwels	F01	MID	78	77
 1934	VAFC Championship	Sheng Huang	FUR	MID	79	81
 1934	VAFC Championship	Yang Chen	FUR	GK	75	76
 1934	VAFC Championship	Zemin Mao	FUR	FWD	78	80
-1934	EUFA Championship	András Kelemen	GAL	DEF	76	74
-1934	VAFC Championship	Ayato Hachikawa	GAL	MID	78	79
-1934	EUFA Championship	Ellis West	GAL	FWD	79	81
-1934	EUFA Championship	Findlay Brodick	GAL	FWD	79	77
-1934	EUFA Championship	Rory Kincardine	GAL	DEF	77	79
-1934	EUFA Championship	Struan MacAllister	GAL	GK	78	79
-1934	EUFA Championship	Sulo Toivakka	GAL	FWD	78	77
+1934	Elvesterian Premier League	András Kelemen	GAL	DEF	76	74
+1934	Elvesterian Premier League	Ayato Hachikawa	GAL	MID	78	79
+1934	Elvesterian Premier League	Ellis West	GAL	FWD	79	81
+1934	Elvesterian Premier League	Findlay Brodick	GAL	FWD	79	77
+1934	Elvesterian Premier League	Rory Kincardine	GAL	DEF	77	79
+1934	Elvesterian Premier League	Struan MacAllister	GAL	GK	78	79
+1934	Club World Cup	Sulo Toivakka	GAL	FWD	78	77
 1934	VAFC Championship	Ilya Morozov	GIA	MID	80	81
 1934	VAFC Championship	Chenguang Pei	GUA	FWD	76	78
 1934	VAFC Championship	Guowei Sun	GUA	FWD	75	77
 1934	VAFC Championship	Heng Kong	GUA	DEF	77	75
 1934	VAFC Championship	Lingyun Hao	GUA	MID	76	73
 1934	VAFC Championship	Qiushi Zhang	GUA	MID	76	78
-1934	CONSEAF Championship	Emmett Harrison	HAN	DEF	81	80
 1934	CONSEAF Championship	Ephraim Snyder	HAN	DEF	76	77
 1934	EUFA Championship	Evgeny Makarov	HAN	DEF	76	77
-1934	EUFA Championship	Frederick Peters	HAN	MID	79	78
 1934	PFA Championship	Kiyoshi Murandin	HAN	MID	83	82
-1934	EUFA Championship	Leon Bierhals	HAN	MID	80	81
 1934	EUFA Championship	Matthias Noack	HAN	GK	87	88
 1934	VAFC Championship	Narra Catacutan	HAN	DEF	85	87
 1934	EUFA Championship	Salvatore Romano	HAN	MID	79	77
-1934	World Cup	Sven Reier	HAN	MID	80	81
+1934	World Cup	Sven Reier	HAN	MID	82	83
 1934	EUFA Championship	Vilmos Szilágyi	HAN	FWD	80	81
-1934	EUFA Championship	Carlos López	HAV	DEF	75	74
-1934	EUFA Championship	Eetu Lehtinen	HAV	FWD	78	76
-1934	EUFA Championship	Iisakki Saarikoski	HAV	DEF	76	78
-1934	EUFA Championship	Jens Geirsson	HAV	FWD	77	79
-1934	EUFA Championship	Uwe Schneider	HAV	FWD	77	75
+1934	Club World Cup	Carlos López	HAV	DEF	75	74
+1934	Club World Cup	Eetu Lehtinen	HAV	FWD	78	76
+1934	Club World Cup	Iisakki Saarikoski	HAV	DEF	76	78
+1934	Club World Cup	Jens Geirsson	HAV	FWD	77	79
+1934	Club World Cup	Uwe Schneider	HAV	FWD	77	75
 1934	CONSEAF Championship	Alvaro Small	HOL	MID	77	76
 1934	CONSEAF Championship	Ambrose Pickett	HOL	MID	80	81
 1934	CONSEAF Championship	Callum Calhoun	HOL	GK	81	83
@@ -1363,20 +1345,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	CONSEAF Championship	Ricardo Sherman	HOL	MID	84	86
 1934	CONSEAF Championship	Simón Arismendi	HOL	FWD	86	87
 1934	CONSEAF Championship	Wade Boone	HOL	DEF	81	83
-1934	EUFA Championship	Donovan Centurione	INT	FWD	77	75
-1934	EUFA Championship	Emil Lehner	INT	FWD	79	77
-1934	EUFA Championship	Ettore Longobardi	INT	MID	77	74
-1934	EUFA Championship	Jack Kershaw	INT	DEF	76	74
-1934	EUFA Championship	Rafferty Tinsley	INT	MID	76	74
-1934	EUFA Championship	Detlef Lorenz	ISS	FWD	77	75
-1934	VAFC Championship	Keigo Machida	ISS	DEF	80	79
-1934	EUFA Championship	Nicolas Bellamy	ISS	DEF	79	80
+1934	Club World Cup	Donovan Centurione	INT	FWD	77	75
+1934	Club World Cup	Emil Lehner	INT	FWD	79	77
+1934	Club World Cup	Ettore Longobardi	INT	MID	77	74
+1934	Club World Cup	Jack Kershaw	INT	DEF	76	74
+1934	Club World Cup	Rafferty Tinsley	INT	MID	76	74
+1934	Elvesterian Premier League	Detlef Lorenz	BIX	FWD	77	75
+1934	Nichirin League One	Keigo Machida	ISS	DEF	80	79
+1934	Nichirin League One	Nicolas Bellamy	ISS	DEF	79	80
 1934	World Cup	Ovidio Vico	ISS	MID	76	75
-1934	EUFA Championship	Rhys Warwick	ISS	MID	78	77
-1934	EUFA Championship	Serafim Correia	ISS	MID	79	80
+1934	Elvesterian Premier League	Rhys Warwick	BIX	MID	78	77
+1934	Nichirin League One	Serafim Correia	ISS	MID	79	80
 1934	EUFA Championship	Aleksi Järveläinen	KAR	GK	82	83
 1934	EUFA Championship	Armes Purtunen	KAR	FWD	81	79
-1934	EUFA Championship	Christian Leino	KAR	GK	80	79
+1934	Club World Cup	Christian Leino	SYV	GK	80	79
 1934	EUFA Championship	Heikki Kovalainen	KAR	DEF	79	77
 1934	EUFA Championship	Jaan Soosaar	KAR	MID	83	84
 1934	EUFA Championship	Kasper Kaljurand	KAR	MID	86	87
@@ -1394,12 +1376,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	PFA Championship	Psote Neferhotep	KMT	MID	78	77
 1934	PFA Championship	Sarapamon Nakhtmin	KMT	FWD	79	81
 1934	PFA Championship	Shenoute Nebamun	KMT	GK	76	77
-1934	EUFA Championship	Anselme Vauquelin	LUT	DEF	80	79
+1934	Championnat Arvernois	Anselme Vauquelin	LUT	DEF	80	79
 1934	EUFA Championship	Émile D'Artagnan	LUT	DEF	85	87
 1934	EUFA Championship	Fabien Blanchet	LUT	GK	86	87
-1934	VAFC Championship	Itsuki Sakagami	LUT	FWD	77	76
+1934	Championnat Arvernois	Itsuki Sakagami	LUT	FWD	77	76
 1934	EUFA Championship	Oriol Montagut	LUT	DEF	87	88
-1934	EUFA Championship	Philippe Taillardat	LUT	DEF	79	80
+1934	Championnat Arvernois	Philippe Taillardat	LUT	DEF	79	80
 1934	CONSEAF Championship	Rosendo Zapatero	LUT	FWD	85	87
 1934	CONSEAF Championship	Siegmund Stracke	LUT	FWD	82	80
 1934	CONSEAF Championship	Silvio Caruso	LUT	FWD	85	83
@@ -1409,28 +1391,28 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Ernst Tiesenhausen	LVO	DEF	75	73
 1934	EUFA Championship	Gvidas Rimkevičius	LVO	DEF	77	79
 1934	EUFA Championship	Omar Kazluaska	LVO	FWD	79	81
-1934	EUFA Championship	Artur Morgensson	MLM	DEF	75	76
-1934	EUFA Championship	Daniel Lindén	MLM	MID	76	78
-1934	EUFA Championship	Karl Schmidt	MLM	FWD	78	79
-1934	EUFA Championship	Lennart Sommar	MLM	MID	76	78
-1934	EUFA Championship	Leo Strauss	MLM	FWD	77	76
-1934	EUFA Championship	Oseas Mattsson	MLM	FWD	78	79
-1934	EUFA Championship	Simon Persson	MLM	GK	75	73
-1934	EUFA Championship	Wilhelm Wilhelmson	MLM	DEF	77	79
-1934	EUFA Championship	Erik Aalto	MRJ	GK	80	82
-1934	EUFA Championship	Olli Aaskruus	MRJ	DEF	75	74
-1934	EUFA Championship	Oskari Paanalainen	MRJ	DEF	78	80
-1934	EUFA Championship	Péter Alföldi	MRJ	FWD	75	74
-1934	EUFA Championship	Santteri Ylikangas	MRJ	DEF	78	80
-1934	VAFC Championship	Yuki Endō	MRJ	MID	78	76
-1934	VAFC Championship	Yūki Hattori	MRJ	FWD	79	77
-1934	EUFA Championship	Colwyn Powell	MYH	FWD	76	73
-1934	EUFA Championship	Crispin Whitfield	MYH	GK	78	76
-1934	EUFA Championship	Dario Prado	MYH	DEF	79	76
-1934	EUFA Championship	Duarte Vasques	MYH	MID	76	78
-1934	EUFA Championship	Íñigo Basterretxea	MYH	DEF	76	78
-1934	EUFA Championship	Ludovico Riggio	MYH	MID	77	75
-1934	EUFA Championship	Marcus Wright	MYH	MID	79	78
+1934	Club World Cup	Artur Morgensson	MLM	DEF	75	76
+1934	Club World Cup	Daniel Lindén	MLM	MID	76	78
+1934	Club World Cup	Karl Schmidt	MLM	FWD	78	79
+1934	Club World Cup	Lennart Sommar	MLM	MID	76	78
+1934	Club World Cup	Leo Strauss	MLM	FWD	77	76
+1934	Club World Cup	Oseas Mattsson	MLM	FWD	78	79
+1934	Club World Cup	Simon Persson	MLM	GK	75	73
+1934	Club World Cup	Wilhelm Wilhelmson	MLM	DEF	77	79
+1934	Club World Cup	Erik Aalto	MRJ	GK	80	82
+1934	Karjanian Cup	Olli Aaskruus	MRJ	DEF	75	74
+1934	Karjanian Cup	Oskari Paanalainen	MRJ	DEF	78	80
+1934	Karjanian Cup	Péter Alföldi	MRJ	FWD	75	74
+1934	Karjanian Cup	Santteri Ylikangas	MRJ	DEF	78	80
+1934	Karjanian Cup	Yuki Endō	MRJ	MID	78	76
+1934	Club World Cup	Yūki Hattori	MRJ	FWD	79	77
+1934	Elvesterian Premier League	Colwyn Powell	MYH	FWD	76	73
+1934	Elvesterian Premier League	Crispin Whitfield	MYH	GK	78	76
+1934	Elvesterian Premier League	Dario Prado	MYH	DEF	79	76
+1934	Elvesterian Premier League	Duarte Vasques	MYH	MID	76	78
+1934	Club World Cup	Íñigo Basterretxea	MYH	DEF	76	78
+1934	Elvesterian Premier League	Ludovico Riggio	MYH	MID	77	75
+1934	Elvesterian Premier League	Marcus Wright	MYH	MID	79	78
 1934	VAFC Championship	Eisuke Sato	NCH	GK	83	84
 1934	Nations League	Ganzorig Erdene	NCH	FWD	86	87
 1934	VAFC Championship	Gen Fija	NCH	DEF	83	84
@@ -1454,47 +1436,47 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	CONSEAF Championship	Durí Karí	NIR	MID	78	80
 1934	PFA Championship	Basem Shenouda	NDH	GK	84	86
 1934	PFA Championship	Merkurios Kudanbes	NDH	DEF	75	77
-1934	VAFC Championship	Kōhei Gushiken	NSR	DEF	76	77
-1934	EUFA Championship	Loïc Kervadec	NSR	MID	78	77
-1934	CONSEAF Championship	Raleigh Preston	NSR	FWD	79	80
-1934	CONSEAF Championship	Silas Davis	NSR	MID	78	77
-1934	EUFA Championship	Amaury Brissaud	OL	DEF	79	78
-1934	EUFA Championship	Christophe Gagnon	OL	GK	82	83
+1934	Club World Cup	Kōhei Gushiken	NSR	DEF	76	77
+1934	Club World Cup	Loïc Kervadec	NSR	MID	78	77
+1934	Club World Cup	Raleigh Preston	NSR	FWD	79	80
+1934	Club World Cup	Silas Davis	NSR	MID	78	77
+1934	Championnat Arvernois	Amaury Brissaud	OL	DEF	79	78
+1934	Championnat Arvernois	Christophe Gagnon	OL	GK	82	83
 1934	EUFA Championship	Dorian Roussel	OL	MID	79	80
-1934	EUFA Championship	Federico Cardinale	OL	MID	77	79
-1934	EUFA Championship	Félicien Couture	OL	MID	79	80
-1934	EUFA Championship	Hervé Thibodeau	OL	FWD	82	84
-1934	EUFA Championship	Léandre Pochard	OL	MID	78	79
-1934	EUFA Championship	Lothaire Chalumeau	OL	DEF	75	77
-1934	EUFA Championship	Octave Faravel	OL	MID	78	77
-1934	EUFA Championship	Pierrick Berthelot	OL	DEF	79	80
-1934	EUFA Championship	Sylvain Courtemanche	OL	DEF	79	80
-1934	EUFA Championship	Anselmo Carranza	OT	MID	81	83
-1934	EUFA Championship	Corrado Montanari	OT	MID	78	77
-1934	CONSEAF Championship	Myron Tsosie	OT	DEF	78	77
-1934	EUFA Championship	Alfred Varde	OTR	FWD	78	76
-1934	EUFA Championship	Fredrik Busck	OTR	MID	76	75
-1934	EUFA Championship	Philip McDonald	OTR	DEF	77	79
-1934	EUFA Championship	Rikard Storgård	OTR	GK	77	78
-1934	EUFA Championship	Torvald Skogsberg	OTR	FWD	75	77
-1934	EUFA Championship	Harvey Payne	PCH	MID	78	80
-1934	EUFA Championship	Jonathan Cannon	PCH	MID	78	77
-1934	EUFA Championship	Jonathan Fields	PCH	FWD	79	78
-1934	EUFA Championship	Nelis Harberts	PCH	DEF	79	80
-1934	EUFA Championship	Scott Riley	PCH	FWD	77	79
-1934	EUFA Championship	Tadhg Oakes	PCH	MID	78	77
+1934	Championnat Arvernois	Federico Cardinale	OL	MID	77	79
+1934	Championnat Arvernois	Félicien Couture	OL	MID	79	80
+1934	Championnat Arvernois	Hervé Thibodeau	OL	FWD	82	84
+1934	Championnat Arvernois	Léandre Pochard	OL	MID	78	79
+1934	Championnat Arvernois	Lothaire Chalumeau	OL	DEF	75	77
+1934	Championnat Arvernois	Octave Faravel	OL	MID	78	77
+1934	Championnat Arvernois	Pierrick Berthelot	OL	DEF	79	80
+1934	Championnat Arvernois	Sylvain Courtemanche	OL	DEF	79	80
+1934	Club World Cup	Anselmo Carranza	OT	MID	81	83
+1934	Club World Cup	Corrado Montanari	OT	MID	78	77
+1934	Club World Cup	Myron Tsosie	OT	DEF	78	77
+1934	Club World Cup	Alfred Varde	OTR	FWD	78	76
+1934	Club World Cup	Fredrik Busck	OTR	MID	76	75
+1934	Club World Cup	Philip McDonald	OTR	DEF	77	79
+1934	Club World Cup	Rikard Storgård	OTR	GK	77	78
+1934	Club World Cup	Torvald Skogsberg	OTR	FWD	75	77
+1934	Elvesterian Premier League	Harvey Payne	PCH	MID	78	80
+1934	Elvesterian Premier League	Jonathan Cannon	PCH	MID	78	77
+1934	Elvesterian Premier League	Jonathan Fields	PCH	FWD	79	78
+1934	Elvesterian Premier League	Nelis Harberts	PCH	DEF	79	80
+1934	Elvesterian Premier League	Scott Riley	PCH	FWD	77	79
+1934	Elvesterian Premier League	Tadhg Oakes	PCH	MID	78	77
 1934	VAFC Championship	Alimjan Turghun	PER	FWD	78	80
-1934	EUFA Championship	Eesko Vähäjärvi	PIE	GK	77	76
+1934	Club World Cup	Eesko Vähäjärvi	PIE	GK	77	76
 1934	World Cup	Katsuki Watanabe	PIE	MID	79	78
-1934	EUFA Championship	Kristian Hansen	PIE	DEF	78	77
-1934	EUFA Championship	Leevi Kaaren	PIE	MID	75	77
-1934	World Cup	Litto Tulp	PIE	MID	79	80
-1934	EUFA Championship	Louis Blanche	PIE	DEF	79	78
-1934	EUFA Championship	Markku Hongisto	PIE	MID	77	76
-1934	EUFA Championship	Robert Kivisilta	PIE	DEF	75	74
-1934	EUFA Championship	Soino Jaakola	PIE	MID	78	79
-1934	EUFA Championship	Teima Uibo	PIE	DEF	76	74
-1934	EUFA Championship	Tuomas Tuulensuu	PIE	FWD	77	75
+1934	Karjanian Cup	Kristian Hansen	PIE	DEF	78	77
+1934	Karjanian Cup	Leevi Kaaren	PIE	MID	75	77
+1934	World Cup	Litto Tulp	PIE	MID	78	79
+1934	Karjanian Cup	Louis Blanche	PIE	DEF	79	78
+1934	Karjanian Cup	Markku Hongisto	PIE	MID	77	76
+1934	Karjanian Cup	Robert Kivisilta	PIE	DEF	75	74
+1934	Karjanian Cup	Soino Jaakola	PIE	MID	78	79
+1934	Karjanian Cup	Teima Uibo	PIE	DEF	76	74
+1934	Karjanian Cup	Tuomas Tuulensuu	PIE	FWD	77	75
 1934	EUFA Championship	Karel Černý	IX2	FWD	79	80
 1934	EUFA Championship	Ladislav Kučera	IX2	DEF	77	76
 1934	CONSEAF Championship	August Rittenhouse	PON	MID	85	86
@@ -1505,20 +1487,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	CONSEAF Championship	Maximilian Mollenhauer	PON	GK	84	83
 1934	CONSEAF Championship	Pirmin Hoffmeister	PON	MID	77	76
 1934	CONSEAF Championship	Robert Schlösser	PON	FWD	77	75
-1934	CONSEAF Championship	Simon Schulhof	PON	DEF	77	78
+1934	Club World Cup	Simon Schulhof	MYH	DEF	77	78
 1934	CONSEAF Championship	Tilman Zartmann	PON	DEF	79	80
 1934	CONSEAF Championship	Volkmar Scherer	PON	FWD	79	81
 1934	CONSEAF Championship	Wilhelm Giesel	PON	FWD	81	82
-1934	EUFA Championship	Ambroise Guerrier	RCC	MID	78	77
-1934	EUFA Championship	Cyprien Malartre	RCC	MID	77	76
-1934	EUFA Championship	Damien Roquefeuil	RCC	FWD	75	74
-1934	EUFA Championship	Élie Marchesseau	RCC	FWD	80	78
-1934	EUFA Championship	Jocelyn Teissier	RCC	MID	78	79
-1934	EUFA Championship	Léon Chastellain	RCC	GK	77	74
-1934	EUFA Championship	Nolan Perrigault	RCC	FWD	76	75
+1934	Championnat Arvernois	Ambroise Guerrier	RCC	MID	78	77
+1934	Championnat Arvernois	Cyprien Malartre	RCC	MID	77	76
+1934	Championnat Arvernois	Damien Roquefeuil	RCC	FWD	75	74
+1934	Championnat Arvernois	Élie Marchesseau	RCC	FWD	80	78
+1934	Championnat Arvernois	Jocelyn Teissier	RCC	MID	78	79
+1934	Championnat Arvernois	Léon Chastellain	RCC	GK	77	74
+1934	Championnat Arvernois	Nolan Perrigault	RCC	FWD	76	75
 1934	PFA Championship	Osamu Matsumoto	RCC	MID	75	77
-1934	EUFA Championship	Rémy Bourdelle	RCC	DEF	78	80
-1934	EUFA Championship	Valentin Peixoto	RCC	DEF	79	81
+1934	Championnat Arvernois	Rémy Bourdelle	RCC	DEF	78	80
+1934	Championnat Arvernois	Valentin Peixoto	RCC	DEF	79	81
 1934	EUFA Championship	Alex Kaczmarek	RUD	FWD	77	79
 1934	World Cup	Alexei Razumovsky	RUD	DEF	76	77
 1934	EUFA Championship	Arkady Vsevolozhsky	RUD	MID	77	75
@@ -1554,18 +1536,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	VAFC Championship	Makisig Liwanag	SGD	MID	78	80
 1934	VAFC Championship	Renzo Agbayani	SGD	GK	77	79
 1934	VAFC Championship	Sagip Gatmaitan	SGD	DEF	76	77
-1934	EUFA Championship	Aurélien Pasquier	SHZ	MID	81	82
-1934	EUFA Championship	Began Andersen	SHZ	DEF	78	80
-1934	EUFA Championship	Erlend Mikkelsen	SHZ	MID	77	79
-1934	VAFC Championship	Haruto Kido	SHZ	MID	76	77
-1934	VAFC Championship	Kenshirō Unagami	SHZ	DEF	80	82
-1934	VAFC Championship	Yūto Shiranui	SHZ	DEF	77	79
+1934	Nichirin League One	Aurélien Pasquier	SHZ	MID	81	82
+1934	Nichirin League One	Began Andersen	SHZ	DEF	78	80
+1934	Nichirin League One	Erlend Mikkelsen	SHZ	MID	77	79
+1934	Nichirin League One	Haruto Kido	SHZ	MID	76	77
+1934	Nichirin League One	Kenshirō Unagami	SHZ	DEF	80	82
+1934	Nichirin League One	Yūto Shiranui	SHZ	DEF	77	79
 1934	Nations League	Ewald Pluta	SYL	MID	76	77
 1934	Nations League	Martin Widera	SYL	MID	77	79
-1934	Nations League	Stacho Buchta	SYL	MID	79	81
+1934	Nations League	Stacho Buchta	SYL	MID	80	82
 1934	Nations League	Toma Piecha	SYL	MID	75	72
-1934	VAFC Championship	Kai Ouyang	SKH	GK	78	79
-1934	VAFC Championship	Tole-Buqa Inalchi	SKH	MID	75	77
+1934	Club World Cup	Kai Ouyang	SKH	GK	78	79
+1934	Club World Cup	Tole-Buqa Inalchi	SKH	MID	75	77
 1934	Nations League	Emrik Halvorsen	SKJ	FWD	78	77
 1934	EUFA Championship	Erik Sundqvist	SKJ	MID	79	81
 1934	EUFA Championship	Henrik Kristianson	SKJ	FWD	79	78
@@ -1574,27 +1556,27 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Joar Berglund	SKJ	MID	78	77
 1934	EUFA Championship	Kenneth Haugland	SKJ	DEF	83	85
 1934	EUFA Championship	Kent Forsberg	SKJ	MID	81	80
-1934	EUFA Championship	Ludvig Johansson	SKJ	DEF	76	77
+1934	Elvesterian Premier League	Ludvig Johansson	GAL	DEF	76	77
 1934	EUFA Championship	Magnus Andersson	SKJ	GK	81	83
 1934	EUFA Championship	Niall Kinsella	SKJ	FWD	79	77
-1934	EUFA Championship	Nils Nyquist	SKJ	GK	78	77
+1934	Club World Cup	Nils Nyquist	HAV	GK	78	77
 1934	EUFA Championship	Olander Strandberg	SKJ	DEF	82	84
 1934	EUFA Championship	Olof Sjöberg	SKJ	DEF	83	85
 1934	EUFA Championship	Rasmus Karlssen	SKJ	FWD	79	77
 1934	EUFA Championship	Sixten Karlsson	SKJ	MID	83	81
 1934	EUFA Championship	Torbjørn Kvamme	SKJ	MID	79	78
 1934	EUFA Championship	Victor Tvedt	SKJ	MID	85	86
-1934	EUFA Championship	Karl Hauschka	SPK	DEF	78	77
-1934	VAFC Championship	Katsuyoshi Endō	SPK	MID	77	76
-1934	EUFA Championship	Nuno Gouveia	SPK	MID	81	83
-1934	VAFC Championship	Yōhei Takigawa	SPK	FWD	77	75
+1934	Elvesterian Premier League	Karl Hauschka	BRU	DEF	78	77
+1934	Nichirin League One	Katsuyoshi Endō	SPK	MID	77	76
+1934	Nichirin League One	Nuno Gouveia	SPK	MID	81	83
+1934	Nichirin League One	Yōhei Takigawa	SPK	FWD	77	75
 1934	World Cup	András Arató	SYV	FWD	77	76
-1934	World Cup	Bertel Vainojärven	SYV	FWD	79	76
-1934	EUFA Championship	Lauri Purvalainen	SYV	MID	78	80
-1934	EUFA Championship	Pekka Sihvonen	SYV	DEF	77	76
-1934	VAFC Championship	Ryūhei Amamiya	SYV	MID	78	77
-1934	EUFA Championship	Teemo Højland	SYV	MID	77	75
-1934	EUFA Championship	Yngvar Gustavsonn	SYV	FWD	78	76
+1934	World Cup	Bertel Vainojärven	SYV	FWD	80	77
+1934	Karjanian Cup	Lauri Purvalainen	SYV	MID	78	80
+1934	Karjanian Cup	Pekka Sihvonen	SYV	DEF	77	76
+1934	Karjanian Cup	Ryūhei Amamiya	SYV	MID	78	77
+1934	Karjanian Cup	Teemo Højland	SYV	MID	77	75
+1934	Karjanian Cup	Yngvar Gustavsonn	SYV	FWD	78	76
 1934	World Cup	Tibor Almási	TTK	FWD	77	75
 1934	EUFA Championship	Balázs Jaminai	TUR	MID	78	76
 1934	EUFA Championship	Bendegúz Farkasházy	TUR	DEF	76	75
@@ -1605,7 +1587,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Péter Szabó	TUR	MID	89	90
 1934	Nations League	Saša Radović	TUR	GK	81	82
 1934	EUFA Championship	Zalán Váradi	TUR	DEF	77	79
-1934	EUFA Championship	Zoltán Tóth	TUR	DEF	75	74
+1934	Karjanian Cup	Zoltán Tóth	PIE	DEF	75	74
 1934	PFA Championship	Ashkan Mahdavi	VAR	MID	80	81
 1934	PFA Championship	Daru Jafari	VAR	MID	80	82
 1934	PFA Championship	Pedram Nazeri	VAR	FWD	78	81
@@ -1626,25 +1608,25 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	EUFA Championship	Massimo Visconti	VIC	GK	87	85
 1934	EUFA Championship	Raffaele Lucchese	VIC	MID	84	85
 1934	EUFA Championship	Renato Fioravanti	VIC	FWD	79	76
-1934	EUFA Championship	Erno Jumanen	VKS	MID	75	76
-1934	EUFA Championship	Kimi Vostanen	VKS	MID	75	74
-1934	EUFA Championship	Teppo Estinen	VKS	MID	77	79
+1934	Karjanian Cup	Erno Jumanen	VKS	MID	75	76
+1934	Karjanian Cup	Kimi Vostanen	VKS	MID	75	74
+1934	Karjanian Cup	Teppo Estinen	VKS	MID	77	79
 1934	World Cup	Brock Fairweather	WIN	DEF	82	84
-1934	EUFA Championship	Reuben Ashton	WIN	FWD	78	77
+1934	Elvesterian Premier League	Reuben Ashton	WIN	FWD	78	77
 1934	Karjanian Premier League	Kanata Hanashima	VKS	FWD	77	80
 1934	Karjanian Premier League	Roððo Duongi	NOW	FWD	79	80
 1934	Karjanian Premier League	Salteni Pöyhönen	AFK	FWD	75	79
 1934	Karjanian Premier League	Takuma Nakamura	KUI	FWD	81	80
-1934	nl1	Toma Shimabukuro	AYA	GK	80	82
+1934	nl1	Toma Shimabukuro	AYA	GK	78	80
 1935	Eastern WC Qualifiers	Florian Van Can	ALE	FWD	91	92
 1935	Eastern WC Qualifiers	Gijs Dreesens	ALE	MID	90	91
 1935	Eastern WC Qualifiers	Jorrit Blankenburg	ALE	FWD	82	83
 1935	Eastern WC Qualifiers	Dirk Platz	ALE	FWD	80	79
-1935	Eastern WC Qualifiers	Ime Paulsen	ALE	MID	82	81
+1935	Eastern WC Qualifiers	Ime Paulsen	ALE	MID	83	82
 1935	Western WC Qualifiers	Comlan Gbanou	VAN	GK	45	43
 1935	Western WC Qualifiers	Hugo Saint-Laurent	ARV	DEF	88	89
 1935	Western WC Qualifiers	Octave Desjardins	ARV	MID	91	92
-1935	Western WC Qualifiers	Rémi Gauthier	ARV	FWD	86	87
+1935	Western WC Qualifiers	Rémi Gauthier	ARV	FWD	85	86
 1935	Western WC Qualifiers	Émile D'Artagnan	ARV	DEF	87	88
 1935	Western WC Qualifiers	Antoine Bagradian	ARV	MID	82	81
 1935	Western WC Qualifiers	Fabien Blanchet	ARV	GK	87	86
@@ -1653,7 +1635,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Western WC Qualifiers	Pierre Petit	ARV	FWD	83	82
 1935	Western WC Qualifiers	Tristan Fabron	ARV	MID	78	77
 1935	Western WC Qualifiers	Gonzalo Valbuena	ASK	MID	91	92
-1935	Western WC Qualifiers	Ismael Menéndez	ASK	DEF	86	87
+1935	Western WC Qualifiers	Ismael Menéndez	ASK	DEF	87	88
 1935	Western WC Qualifiers	Jesus Halconero	ASK	FWD	82	81
 1935	Western WC Qualifiers	Nélson Ferreira	ASK	FWD	82	81
 1935	Western WC Qualifiers	Rodrigo Alvarenga	ASK	DEF	80	79
@@ -1676,7 +1658,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Western WC Qualifiers	Jadarian Royce	ESU	MID	89	90
 1935	Western WC Qualifiers	Freek Hendriks	ESU	FWD	78	77
 1935	Western WC Qualifiers	Vito Moretti	ESU	MID	81	80
-1935	Western WC Qualifiers	Themistoklis Zervas	AST	MID	82	84
+1935	Western WC Qualifiers	Themistoklis Zervas	AST	MID	81	83
 1935	Western WC Qualifiers	Aristeidis Georgiou	AST	DEF	75	76
 1935	Western WC Qualifiers	Vlasios Nikolaou	AST	DEF	74	73
 1935	Eastern WC Qualifiers	Carnig Chalikyan	IX1	FWD	58	59
@@ -1702,11 +1684,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Western WC Qualifiers	Simón Arismendi	HOL	FWD	87	88
 1935	Western WC Qualifiers	Ambrose Pickett	HOL	MID	81	80
 1935	Western WC Qualifiers	Fabián Machado	HOL	FWD	81	80
-1935	Western WC Qualifiers	James Feruccio	HOL	MID	80	79
+1935	Western WC Qualifiers	James Feruccio	HOL	MID	82	81
 1935	Western WC Qualifiers	Kemar Browner	HOL	MID	82	81
 1935	Western WC Qualifiers	Reuben Mendoza	HOL	DEF	77	75
 1935	Western WC Qualifiers	Sudhir Chakraborty	NSH	MID	82	84
-1935	Eastern WC Qualifiers	Konsta Yrjölä	KAR	DEF	82	84
+1935	Eastern WC Qualifiers	Konsta Yrjölä	KAR	DEF	83	85
 1935	Eastern WC Qualifiers	Kasper Kaljurand	KAR	MID	87	88
 1935	Eastern WC Qualifiers	Kuismaa Kivisild	KAR	FWD	80	81
 1935	Eastern WC Qualifiers	Armes Purtunen	KAR	FWD	79	78
@@ -1738,11 +1720,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Eastern WC Qualifiers	Ivan Gavrilovic	PER	DEF	71	72
 1935	Eastern WC Qualifiers	Miroslav Přibyl	IX2	FWD	75	77
 1935	Eastern WC Qualifiers	Ladislav Kučera	IX2	DEF	76	75
-1935	Western WC Qualifiers	August Rittenhouse	PON	MID	86	87
+1935	Western WC Qualifiers	August Rittenhouse	PON	MID	87	88
 1935	Western WC Qualifiers	Tilman Zartmann	PON	DEF	80	81
 1935	Western WC Qualifiers	Maximilian Mollenhauer	PON	GK	83	82
 1935	Western WC Qualifiers	Robert Schlösser	PON	FWD	75	74
-1935	Western WC Qualifiers	Volkmar Scherer	PON	FWD	81	79
+1935	Western WC Qualifiers	Volkmar Scherer	PON	FWD	79	77
 1935	Eastern WC Qualifiers	Denis Kuznetsov	RUD	FWD	89	90
 1935	Eastern WC Qualifiers	Kuzma Zvezdinsky	RUD	MID	85	86
 1935	Eastern WC Qualifiers	Pavel Sokolov	RUD	FWD	78	79
@@ -1752,47 +1734,47 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Western WC Qualifiers	Merkurios Kudanbes	NDH	DEF	77	80
 1935	Western WC Qualifiers	William Levice	SAL	MID	78	81
 1935	Western WC Qualifiers	Amos Donnelly	SAL	FWD	72	73
-1935	Eastern WC Qualifiers	Catmon Nacpil	SGD	FWD	78	79
-1935	Eastern WC Qualifiers	Makisig Liwanag	SGD	MID	80	81
+1935	Eastern WC Qualifiers	Catmon Nacpil	SGD	FWD	79	80
+1935	Eastern WC Qualifiers	Makisig Liwanag	SGD	MID	81	82
 1935	Eastern WC Qualifiers	Sagip Gatmaitan	SGD	DEF	77	74
 1935	Eastern WC Qualifiers	Muzaffer Doğan	SEL	DEF	78	80
-1935	Eastern WC Qualifiers	Orkun Çeti̇n	SEL	MID	85	86
+1935	Eastern WC Qualifiers	Orkun Çeti̇n	SEL	MID	86	87
 1935	Eastern WC Qualifiers	Tunç Kenaanoğlu	SEL	DEF	83	84
 1935	Eastern WC Qualifiers	Selçuk Demirci	SEL	MID	79	78
 1935	Eastern WC Qualifiers	Dvir Alon	SHI	MID	74	75
 1935	Eastern WC Qualifiers	Yerucham Lehrer	SHI	MID	75	76
 1935	Eastern WC Qualifiers	Martin Widera	SYL	MID	79	80
-1935	Eastern WC Qualifiers	Stacho Buchta	SYL	MID	81	82
+1935	Eastern WC Qualifiers	Stacho Buchta	SYL	MID	82	83
 1935	Eastern WC Qualifiers	Otton Muc	SYL	DEF	70	67
-1935	Western WC Qualifiers	Simphiwe Chabalala	ASP	MID	82	84
+1935	Western WC Qualifiers	Simphiwe Chabalala	ASP	MID	83	85
 1935	Western WC Qualifiers	Rolihlahla Mbeki	ASP	FWD	64	63
 1935	Western WC Qualifiers	Biel Chuol	SSA	DEF	49	50
 1935	Western WC Qualifiers	Gatdet Hoth	SSA	MID	48	49
 1935	Western WC Qualifiers	Niibin Nadjiwon	ATA	FWD	60	61
-1935	Eastern WC Qualifiers	Huy Lam Đặng	GAI	MID	83	84
+1935	Eastern WC Qualifiers	Huy Lam Đặng	GAI	MID	85	86
 1935	Eastern WC Qualifiers	Péter Szabó	TUR	MID	90	91
 1935	Eastern WC Qualifiers	Sepideh Shakibaii	VAR	MID	86	87
 1935	Western WC Qualifiers	Valentino Zaccagni	VIC	MID	84	86
 1935	Western WC Qualifiers	Filippo Castiglione	VIC	DEF	86	87
-1935	Western WC Qualifiers	Lorenzo Squillaci	VIC	DEF	81	82
+1935	Western WC Qualifiers	Lorenzo Squillaci	VIC	DEF	80	81
 1935	Western WC Qualifiers	Raffaele Lucchese	VIC	FWD	85	86
 1935	Western WC Qualifiers	Andrea Ferrari	VIC	DEF	82	81
 1935	Western WC Qualifiers	Danilo Della Rocca	VIC	DEF	80	79
 1935	Western WC Qualifiers	Egeo Scalera	VIC	MID	78	77
 1935	Western WC Qualifiers	Salvatore Romano	VIC	MID	77	76
 1935	Western WC Qualifiers	Rubel Munshi	AWB	FWD	63	64
-1934	Club World Shield	August Rittenhouse	VIR	MID	87	88
-1934	Club World Shield	Themistoklis Zervas	VIR	MID	84	83
+1934	Club World Shield	August Rittenhouse	VIR	MID	86	87
+1934	Club World Shield	Themistoklis Zervas	VIR	MID	82	81
 1934	Club World Shield	Horace Peshlakai	SHE	FWD	85	87
 1934	Club World Shield	Spencer Chadwick	SHE	MID	83	85
 1934	Club World Shield	Eliel Klemetti	SHE	DEF	77	76
 1934	Club World Shield	Alceste Derocles	SHE	DEF	77	76
-1934	Club World Shield	Huy Lam Đặng	AYA	MID	84	86
+1934	Club World Shield	Huy Lam Đặng	AYA	MID	83	85
 1934	Club World Shield	Gen Fija	AYA	DEF	84	85
-1934	Club World Shield	Makisig Liwanag	AYA	MID	81	82
+1934	Club World Shield	Makisig Liwanag	AYA	MID	80	81
 1934	Club World Shield	Itsuki Toguchi	AYA	MID	79	80
-1934	Club World Shield	Rémi Gauthier	AYA	FWD	87	86
-1934	Club World Shield	Ismael Menéndez	ATO	DEF	87	88
+1934	Club World Shield	Rémi Gauthier	AYA	FWD	86	85
+1934	Club World Shield	Ismael Menéndez	ATO	DEF	86	87
 1934	Club World Shield	Salvador Figueiredo	ATO	MID	80	81
 1934	Club World Shield	Gil Moutinho	ATO	FWD	79	78
 1934	Club World Shield	Stephan Kiefer	E02	MID	80	82
@@ -1800,17 +1782,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Club World Shield	Heike Kaiser	E02	DEF	80	81
 1934	Club World Shield	Wiebe Simons	E02	MID	75	74
 1934	Club World Shield	Geert Winklers	E02	FWD	75	74
-1934	Club World Shield	Simphiwe Chabalala	TOT	MID	84	85
+1934	Club World Shield	Simphiwe Chabalala	TOT	MID	82	83
 1934	Club World Shield	Izan Santander	TOT	DEF	80	79
 1934	Club World Shield	Emilio Bianchi	TOT	MID	77	76
-1934	Club World Shield	Lorenzo Squillaci	TOT	DEF	82	81
+1934	Club World Shield	Lorenzo Squillaci	TOT	DEF	81	80
 1934	Club World Shield	Aurélien Boissonnade	TOT	FWD	82	81
 1934	Club World Shield	Marc-Antoine Peyrefitte	BOR	FWD	76	78
 1934	Club World Shield	Aurèle Castelnau	BOR	DEF	78	79
 1934	Club World Shield	Fabrice Duquesnoy	BOR	DEF	75	74
 1934	Club World Shield	Yanbo Ma	BNG	DEF	69	71
 1934	Club World Shield	Haoyu Shi	BNG	DEF	69	71
-1934	Club World Shield	Catmon Nacpil	BNG	FWD	79	80
+1934	Club World Shield	Catmon Nacpil	BNG	FWD	78	79
 1934	Club World Shield	Zemin Mao	BNG	FWD	80	79
 1934	Club World Shield	Weilin Fu	BNG	MID	69	68
 1934	Club World Shield	Jianhong Lin	BNG	MID	63	62
@@ -1832,8 +1814,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Club World Shield	Cyprian Regent	YNC	MID	76	75
 1934	Club World Shield	Onur Tekeli̇	YNC	MID	74	73
 1934	Club World Shield	Yoshinori Mizoguchi	YNC	FWD	78	77
-1934	Club World Shield	Orkun Çeti̇n	NAG	MID	86	87
-1934	Club World Shield	Stacho Buchta	NAG	MID	82	83
+1934	Club World Shield	Orkun Çeti̇n	NAG	MID	85	86
+1934	Club World Shield	Stacho Buchta	NAG	MID	79	80
 1934	Club World Shield	Wyatt Bradford	NAG	DEF	83	84
 1934	Club World Shield	József Antall	NAG	FWD	84	83
 1934	Club World Shield	Federico Soberon	NAG	DEF	77	76
@@ -1847,7 +1829,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Club World Shield	Oswald Hanke	CSB	DEF	72	71
 1934	Club World Shield	Thor Andresen	SPA	FWD	83	85
 1934	Club World Shield	Ane Ludvigsen	SPA	DEF	79	80
-1934	Club World Shield	Ime Paulsen	SPA	MID	81	82
+1934	Club World Shield	Ime Paulsen	SPA	MID	82	83
 1934	Club World Shield	Filip Kartensen	SPA	FWD	75	74
 1934	Club World Shield	Dario Spinetta	CDM	FWD	72	74
 1934	Club World Shield	Charles-Henri Boissieu	CDM	MID	74	73
@@ -1864,15 +1846,15 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	Club World Shield	Mitch Dales	GUR	FWD	78	77
 1934	Club World Shield	Ausiàs Campanar	CA	MID	82	84
 1934	Club World Shield	Matías Salcedo	CA	FWD	84	85
-1934	Club World Shield	Volkmar Scherer	CA	FWD	79	77
+1934	Club World Shield	Volkmar Scherer	CA	FWD	81	79
 1934	Club World Shield	Augustin Aragonés	CA	FWD	81	80
 1934	Club World Shield	Aleix Benimaclet	CA	DEF	80	79
 1934	Club World Shield	Rui Seabra	CA	DEF	78	77
 1934	Club World Shield	Damián Quevedo	CA	MID	76	75
 1934	Club World Shield	Naif Khaldi	SHU	FWD	66	67
 1934	Club World Shield	Abdulrahman Al-Bishi	SHU	FWD	65	66
-1934	Club World Shield	James Feruccio	AFK	MID	79	81
-1934	Club World Shield	Konsta Yrjölä	AFK	DEF	84	85
+1934	Club World Shield	James Feruccio	AFK	MID	80	82
+1934	Club World Shield	Konsta Yrjölä	AFK	DEF	82	83
 1934	Club World Shield	Jalo Rehn	AFK	MID	75	74
 1934	Club World Shield	Valde Latvala	AFK	MID	73	72
 1934	Club World Shield	Nuuti Miettinen	AFK	DEF	73	72
@@ -2654,7 +2636,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Championnat Arvernois	Amaury Brissaud	OL	DEF	78	77
 1935	Championnat Arvernois	Lothaire Chalumeau	OL	DEF	77	79
 1935	Championnat Arvernois	Octave Faravel	OL	MID	77	79
-1935	Championnat Arvernois	Đại Đông Nguyễn	OM	FWD	82	80
+1935	Championnat Arvernois	Đại Đông Nguyễn	OM	FWD	75	73
 1935	Championnat Arvernois	Nabil Ouazzani	OM	MID	78	81
 1935	Championnat Arvernois	Sergei Smirnov	OM	DEF	78	80
 1935	Championnat Arvernois	Octave Étienne	OM	FWD	77	76
@@ -3746,7 +3728,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	nl2	Kōhei Itagaki	OTA	DEF	70	71
 1935	nl2	Yasuharu Katsuragawa	OTA	GK	69	71
 1935	nl2	Eren Peretz	RYO	MID	78	79
-1935	nl2	Hoàng Ly Ngô	RYO	MID	76	78
+1935	nl2	Hoàng Ly Ngô	RYO	MID	78	80
 1935	nl2	Yūya Tachikawa	RYO	GK	76	78
 1935	nl2	Hiroaki Tomioka	RYO	MID	73	74
 1935	nl2	Kentarō Ishizuka	RYO	DEF	73	74
@@ -4365,13 +4347,13 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	Nations League	Yanbo Ma	GUA	DEF	71	70
 1935	Nations League	Ruben Sihombing	CAH	MID	71	70
 1935	Nations League	Hamza Benali	CNM	GK	64	63
-1935	Eastern WC Qualifiers	Đại Đông Nguyễn	GAI	FWD	80	73
+1935	Eastern WC Qualifiers	Đại Đông Nguyễn	GAI	FWD	82	75
 1935	Eastern WC Qualifiers	Vĩnh Phúc Đoàn	GAI	DEF	76	78
-1935	Eastern WC Qualifiers	Prasert Bùi	GAI	GK	76	71
+1936	Eastern WC Qualifiers	Prasert Bùi	GAI	GK	76	71
 1935	Eastern WC Qualifiers	Quang Diệu Cao	GAI	DEF	74	76
 1935	Eastern WC Qualifiers	Thanh Bạc Văn	GAI	DEF	74	76
 1935	Eastern WC Qualifiers	Vũ Lương Huỳnh	GAI	MID	72	74
-1935	Eastern WC Qualifiers	Hoàng Ly Ngô	GAI	MID	78	80
+1935	Eastern WC Qualifiers	Hoàng Ly Ngô	GAI	MID	76	78
 1935	Eastern WC Qualifiers	Vũ Châu Văn Võ	GAI	FWD	70	71
 1935	Eastern WC Qualifiers	Ngọc Minh Lê	GAI	DEF	71	70
 1935	Eastern WC Qualifiers	Tuấn Đạt Phan Bùi	GAI	MID	71	72
