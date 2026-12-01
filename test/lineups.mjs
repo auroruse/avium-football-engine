@@ -5,7 +5,7 @@
 // men of that group, strongest first, and a national bench covers its eleven slot for slot, each place the best man left
 // for that starter's position.
 //
-//   node test/lineups.mjs          report what would change, side by side
+//   node test/lineups.mjs          report what would change, side by side (clubs only; NATIONS=1 adds national sides)
 //   node test/lineups.mjs write    write it into src/data/teams.json (then node test/records.mjs export)
 //   ONLY=GAI node test/lineups.mjs [write]   just the sides with those codes
 //   node test/lineups.mjs nations [write]
@@ -33,7 +33,7 @@ writeFileSync(ENTRY, `export * from ${JSON.stringify(join(ROOT, "src/data/positi
   + `export { dumpRecords } from ${JSON.stringify(join(ROOT, "src/data/draft.js"))};\n`
   + `export { bestSquad } from ${JSON.stringify(join(ROOT, "src/data/squads.js"))};\n`);
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [ENTRY, "--bundle", "--format=esm", "--platform=node", `--outfile=${OUT}`, "--log-level=error"]);
-const { ovrAt, posFitCost, posList, fitsPlace, slotLabels, sposFor, meHungarian, dumpRecords, bestSquad } = await import(pathToFileURL(OUT).href);
+const { ovrAt, posDrop, posFitCost, posList, fitsPlace, slotLabels, sposFor, meHungarian, dumpRecords, bestSquad } = await import(pathToFileURL(OUT).href);
 
 const read = (f) => JSON.parse(readFileSync(join(ROOT, "src/data", f), "utf8"));
 const players = new Map(read("players.json").map(p => [p.id, p]));
@@ -71,7 +71,8 @@ function select(t) {
     places.forEach((_, i) => men.map(v => [score(i, v), v]).sort((a, b) => b[0] - a[0]).slice(0, 24).forEach(([, v]) => keep.add(v)));
     return men.filter(v => keep.has(v)); };
   const tie = (v) => (now.has(idOf(v)) ? 1 : 0);
-  const xiScore = (i, v) => at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + tie(v);
+  // A man in his own place before a better man out of it (squads.js bestSquad, 2 December 2026).
+  const xiScore = (i, v) => (posDrop(own(v), xiPos[i]) === 0 ? 1e6 : 0) + at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + tie(v);
   const xi = assign(xiPos, short(xiPos, pool, xiScore), xiScore);
   const left = pool.filter(v => !xi.includes(v));
   const labels = slotLabels(sposFor, t.formation, n, false).slice(11);
@@ -119,6 +120,9 @@ let sides = 0, changed = 0, xiChanged = 0, gain = 0, moved = 0;
 const report = [];
 for (const t of teams) {
   if (t.removed || COLLEGE.has(t.group) || !Array.isArray(t.squad) || !t.squad.length) continue;
+  // NATIONAL SIDES ARE LEFT ALONE unless asked for by name (user, 2 December 2026: "Don't run national squad re-optimize
+  // after this shit again"): NATIONS=1 includes them.
+  if (NATIONAL.has(t.file) && !process.env.NATIONS) continue;
   if (process.env.ONLY && !process.env.ONLY.split(",").includes(t.code)) continue;   // ONLY=GAI,ALE: just those sides
   sides++;
   const before = t.squad, after = pick(t);

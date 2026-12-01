@@ -4,7 +4,7 @@
 // where given, is a man's own positions; without it a man is judged by the place he stands in. Squads stay at twenty-two
 // places, club and country alike (a club's six newest open until they are filled), so a man comes in only where a place is open.
 
-import { fitsPlace, openBench, ovrAt, posFitCost, sortBench } from "./positions.js";
+import { fitsPlace, openBench, ovrAt, posDrop, posFitCost, sortBench } from "./positions.js";
 export { openBench, sortBench };
 import { meHungarian } from "../engine/assignment.ts";
 
@@ -82,7 +82,11 @@ export function bestSquad(squad, labels, ovrOf, posOf, club = true) {
   const sq = squad, n = sq.length, xiPos = labels.slice(0, 11), benchLab = labels.slice(11);
   const own = (v) => posOf(v) || [], at = (v, place) => ovrAt(ovrOf(v), own(v), place);
   const men = sq.filter(Boolean);
-  const xi = assign(xiPos, men, (i, v) => at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + (sq[i] === v ? 1 : 0));
+  // OUT OF POSITION ONLY WHEN NOTHING ELSE WILL DO (user, 2 December 2026: "tries to avoid out of position unless fucking
+  // necessary"): a man who plays the place at no cost (posDrop 0) beats any man who does not, whatever their ratings, so
+  // the eleven has as many men in their own places as the squad allows; rating as played decides among the rest.
+  const natural = (v, place) => (posDrop(own(v), place) === 0 ? 1e6 : 0);
+  const xi = assign(xiPos, men, (i, v) => natural(v, xiPos[i]) + at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + (sq[i] === v ? 1 : 0));
   const left = men.filter(v => !xi.includes(v));
   let bench;
   if (club && openBench(labels)) {

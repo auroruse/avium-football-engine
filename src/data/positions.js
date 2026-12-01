@@ -100,7 +100,8 @@ export function sortBench(squad, ovrOf, posOf) {
 // A bench place is a group (Moukden and Kirin, 13 October 2026: "if a player DEF for example is placed in MID there should
 // be an alert and OVR decrease"): a man of the group fills it at no cost, any other at the least that one of the group's
 // positions costs him, since the side turns to that place's man for that line.
-// CF (2 December 2026) was not measured: its row and column are the mean of AM's and ST's, one point to either of them.
+// CF (2 December 2026) was not measured: its row and column are the mean of AM's and ST's, and it plays either of them, as
+// either plays it, at no cost (user: "CF needs to be compatible with AM and ST").
 // POS_DROP BEGIN (test/posdrop.mjs write, weights measured, lab/positions2 run 38101243006 and lab/positions run 38098352381)
 export const POS_DROP = {
   LB: {CB: 0, RB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, CF: 7, ST: 10},
@@ -110,13 +111,13 @@ export const POS_DROP = {
   RWB: {LB: 2, CB: 2, RB: 2, LWB: 0, DM: 1, CM: 1, AM: 2, LM: 2, RM: 2, LW: 2, RW: 2, CF: 4, ST: 6},
   DM: {LB: 3, CB: 3, RB: 3, LWB: 1, RWB: 1, CM: 0, AM: 1, LM: 1, RM: 1, LW: 2, RW: 2, CF: 3, ST: 5},
   CM: {LB: 3, CB: 3, RB: 3, LWB: 1, RWB: 1, DM: 0, AM: 0, LM: 0, RM: 0, LW: 2, RW: 2, CF: 3, ST: 5},
-  AM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 1, CM: 1, LM: 1, RM: 1, LW: 2, RW: 2, CF: 1, ST: 4},
+  AM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 1, CM: 1, LM: 1, RM: 1, LW: 2, RW: 2, CF: 0, ST: 4},
   LM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 0, CM: 0, AM: 0, RM: 0, LW: 2, RW: 2, CF: 3, ST: 5},
   RM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 0, CM: 0, AM: 0, LM: 0, LW: 2, RW: 2, CF: 3, ST: 5},
   LW: {LB: 5, CB: 5, RB: 5, LWB: 3, RWB: 3, DM: 3, CM: 4, AM: 3, LM: 4, RM: 4, RW: 0, CF: 2, ST: 1},
   RW: {LB: 5, CB: 5, RB: 5, LWB: 3, RWB: 3, DM: 3, CM: 4, AM: 3, LM: 4, RM: 4, LW: 0, CF: 2, ST: 1},
-  CF: {LB: 4, CB: 4, RB: 4, LWB: 3, RWB: 3, DM: 3, CM: 3, AM: 1, LM: 3, RM: 3, LW: 2, RW: 2, ST: 1},
-  ST: {LB: 5, CB: 5, RB: 5, LWB: 4, RWB: 4, DM: 4, CM: 5, AM: 4, LM: 5, RM: 5, LW: 2, RW: 2, CF: 1},
+  CF: {LB: 4, CB: 4, RB: 4, LWB: 3, RWB: 3, DM: 3, CM: 3, AM: 0, LM: 3, RM: 3, LW: 2, RW: 2, ST: 0},
+  ST: {LB: 5, CB: 5, RB: 5, LWB: 4, RWB: 4, DM: 4, CM: 5, AM: 4, LM: 5, RM: 5, LW: 2, RW: 2, CF: 0},
 };
 // POS_DROP END
 export const posDrop = (own, place) => {
