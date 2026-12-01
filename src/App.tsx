@@ -3543,7 +3543,7 @@ const uxStageRank = (st) => {
 // A label off a report, in Title Case.
 const uxTitle = (x) => String(x || "").replace(/(^|[\s-])([a-z])/g, (_, a, c) => a + c.toUpperCase());
 // The Players page (FM's Player Search): three views of the same men, and the age bands and position groups it filters on.
-const UX_PS_VIEWS = [["overview", "Overview"], ["career", "Career"], ["season", "Season"]];
+const UX_PS_VIEWS = [["career", "Career"], ["season", "Season"]];
 const UX_AGES = [["", "All Ages"], ["u21", "Under 21"], ["u23", "Under 23"], ["24", "24 To 29"], ["30", "30 And Over"]];
 const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23" ? a < 23 : k === "24" ? a >= 24 && a <= 29 : a >= 30));
 const UX_POS_GROUPS = [["GK", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
@@ -13887,7 +13887,7 @@ export default function App() {
   const [uxPlSel, setUxPlSel] = useState({ who: null, y: null });       // a player page's season: { who, y }
   // The Players page: its view, the Season view's year, the sort, the age band, the man in the card, and how far the
   // table is scrolled (only the rows in view are drawn).
-  const [uxPsView, setUxPsView] = useState("overview");
+  const [uxPsView, setUxPsView] = useState("career");
   const [uxPsYear, setUxPsYear] = useState(null);
   const [uxPsSort, setUxPsSort] = useState({ k: "ovr", asc: false });
   const [uxPsAge, setUxPsAge] = useState("");
@@ -14229,7 +14229,6 @@ export default function App() {
         if (uxPsStatus === "inj" ? !h : uxPsStatus === "fit" ? h || !!p.hof : uxPsStatus === "loan" ? !rid || !onLoan.has(rid) : false) continue; }
       const se = uxPsSeason.get(key) || null, c = uxCareers.get(key) || null;
       if (view === "season" && !se) continue;
-      if (view === "career" && !c?.gp) continue;
       const clubT = p.clubs[0] ? teamByName.get(p.clubs[0].name) || null
         : p.hof?.club ? teams.find(t => t.code === p.hof.club && !isIntlLeague(t.league)) || null : null;
       out.push({ p, nm, disp, key, f, se, c, clubT, natT: p.natCode ? natTeamByCode.get(p.natCode) || null : null,
@@ -19649,6 +19648,13 @@ export default function App() {
           {uxPanel("Season Stats", years.length > 0 && uxPick("Season", String(year), years.map(y => [String(y), uxSeasonLabel(y)]), v => setUxPlSel({ who: name, y: +v })),
             <>{(() => { const e = longIdx.of(rid, null); if (!e || e.span.to <= longIdx.now) return null; const b = longBack(e.span);
               return <div className="ux-injw">{tlIcon("injury")}<b>{e.label}</b><span>Out Until {b.label} <span style={mono}>{b.c}</span></span></div>; })()}
+            {/* OUT ON LOAN (user, 2 December 2026: "In the same place where injuries are shown, show if a player is on loan ...
+                Show both if a player is injured and on loan"). A loan runs until the borrower's league closes its next
+                season (test/finance.mjs close); once it has, he is due back. */}
+            {(() => { const l = rid ? (RAW.loans || []).find(x => x.id === rid) : null, home = l ? teamOfKey(l.from) : null; if (!l || !home) return null;
+              const end = l.due || (booksRec.clubs?.[l.to]?.season ? booksRec.clubs[l.to].season + 1 : null);
+              return <div className="ux-injw ux-loanw">{uxIcon("swap")}<b><span className="ux-tc">On Loan From <button type="button" className="ux-btnreset ux-a ux-tc" onClick={() => openTeam(home)}><TeamCrest team={home} size={14} />{home.name}</button></span></b>
+                <span>{l.due ? "Due Back" : end ? <>Until End Of <span style={mono}>{end}</span></> : null}</span></div>; })()}
             {!yr.length ? <div className="ux-empty">{!pstats ? "Loading" : "No Matches Recorded"}</div> : (
             <div className="ux-pbody ux-fit"><table className="ux-tbl">
               <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 40 }} /><col style={{ width: 36 }} /><col style={{ width: 36 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 48 }} /></colgroup>
@@ -19746,7 +19752,7 @@ export default function App() {
     const VIEW_H = 1400, top = Math.max(0, Math.min(uxPsTop, rows.length * UX_ROW_H - 200));
     const i0 = Math.max(0, (Math.floor(top / UX_ROW_H) - 10) & ~1), i1 = Math.min(rows.length, Math.ceil((top + VIEW_H) / UX_ROW_H) + 10);
     const S = (k, label, cls, text, title) => uxSortTh(uxPsSort, setUxPsSort, k, label, cls, text, title);
-    const setView = (v) => { setUxPsView(v); setUxPsSort(v === "overview" ? { k: "ovr", asc: false } : { k: "avg", asc: false }); };
+    const setView = (v) => { setUxPsView(v); setUxPsSort(v === "career" ? { k: "ovr", asc: false } : { k: "avg", asc: false }); };
     const nations = [...playerNations].sort((a, b) => a.name.localeCompare(b.name)).map(n => [n.name, n.name]);
     // His own positions, and the alert when a side plays him out of position (uxOopMarkAll).
     const oopIdx = uxOopIdx();
@@ -19754,19 +19760,17 @@ export default function App() {
       const oo = p.hof ? [] : uxOopSides(r.f?.rid ? oopIdx.get(r.f.rid) : oopIdx.get(r.nm), ps, seen(r.f?.rid, p.ovr));
       return <td><span className="ux-poss" style={mono}>{ps.map(x => <b key={x} style={{ color: POS_CLR[x] || "var(--ux-text-2)" }}>{x}</b>)}{uxOopMarkAll(oo, ps)}</span></td>; };
     const side = (t, none) => <td title={t?.name}><div className="ux-tc">{t && <TeamCrest team={t} size={16} />}<span className={t ? undefined : "ux-dim"}>{t ? t.name : none}</span></div></td>;
-    // THE THREE VIEWS LINE UP (user, 2 December 2026): the same player, position, age, nationality and club columns in
-    // each, the club taking what is left so the right-hand block ends at the same edge, Avg last in all three, and the
-    // figures in the same places in Career and Season (Career's Seasons sits before them).
-    const STATS = [48, 44, 44, 48, 48, 48];
-    const COLS = [40, 200, 88, 52, 80, null, ...(view === "overview" ? [60, 84] : view === "career" ? [64, ...STATS] : STATS), 60];
+    // CAREER AND SEASON LINE UP (user, 2 December 2026: "Merge career and overview player list. Keep everything lined up
+    // with season whenever possible."): the same columns in both, OVR and Value included, the club taking what is left.
+    // Career's Seasons sits between the club and OVR, so from OVR to Avg every column is in the same place in both.
+    const career = view === "career", STATS = [48, 44, 44, 48, 48, 48];
+    const COLS = [40, 200, 88, 52, 80, null, ...(career ? [64] : []), 60, 84, ...STATS, 60];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 160;
     const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
-      S("club", "Club", null, true),
-      ...(view === "overview" ? [S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"), S("avg", "Avg", "ux-n", false, "Career Average Rating")]
-        : [...(view === "career" ? [S("yrs", "Seasons", "ux-c")] : []),
-           ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
-             .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
-           S("avg", "Avg", "ux-n", false, "Average Rating")])];
+      S("club", "Club", null, true), ...(career ? [S("yrs", "Seasons", "ux-c")] : []), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"),
+      ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
+        .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
+      S("avg", "Avg", "ux-n", false, career ? "Career Average Rating" : "Average Rating")];
     const row = (r, i) => {
       const fg = view === "season" ? r.se : r.c;
       return (
@@ -19777,15 +19781,11 @@ export default function App() {
           {uxNum(r.f?.age, "ux-c")}
           <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.p.natCode || "–"}</b></div></td>
           {view === "season" ? side(r.se?.club || null, "") : side(r.clubT, r.p.hof ? "Retired" : "Free Agent")}
-          {view === "overview" ? (<>
-            <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
-            <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
-            {uxAvgTd(r.c?.RTG ?? null, (r.c?.rg || 0) >= careerRtg.minGp)}
-          </>) : (<>
-            {view === "career" && uxNum(r.yrs, "ux-c")}
-            {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
-            {uxAvgTd(fg?.RTG ?? null, view === "season" ? (fg?.rg || 0) >= uxPsMinGp : (fg?.rg || 0) >= careerRtg.minGp)}
-          </>)}
+          {career && uxNum(r.yrs || null, "ux-c")}
+          <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
+          <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
+          {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
+          {uxAvgTd(fg?.RTG ?? null, career ? (fg?.rg || 0) >= careerRtg.minGp : (fg?.rg || 0) >= uxPsMinGp)}
         </tr>);
     };
     return (
@@ -19826,7 +19826,7 @@ export default function App() {
                 {uxGapTop(i0, COLS.length)}
                 {rows.slice(i0, i1).map((r, j) => row(r, i0 + j))}
                 {i1 < rows.length && <tr className="ux-gap" style={{ height: (rows.length - i1) * UX_ROW_H }}><td colSpan={COLS.length} /></tr>}
-                {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">{!pstats && view !== "overview" ? "Loading" : "No Players Found"}</td></tr>}
+                {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">{!pstats && view === "season" ? "Loading" : "No Players Found"}</td></tr>}
               </tbody>
             </table>
           </div>

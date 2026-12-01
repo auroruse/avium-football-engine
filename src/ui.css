@@ -1657,6 +1657,9 @@ tr.ux-vac { cursor: default; }
 .ux-injw > svg { flex: none; width: 12px; height: 12px; }
 .ux-injw b { flex: 1; min-width: 0; }
 .ux-injw > span { flex: none; color: var(--ux-text-2); }
+.ux-injw.ux-loanw { background: color-mix(in srgb, var(--ui-info) 12%, transparent); box-shadow: inset 2px 0 0 var(--ui-info); }
+.ux-injw.ux-loanw > svg { color: var(--ui-info); }
+.ux-loanw .ux-tc { display: inline-flex; align-items: center; gap: 6px; }
 .ux-ft2-k, .ux-ft2-z { font: 400 11.5px/1 var(--chrome-font); font-variant-numeric: tabular-nums; } .ux-ft2-z { color: var(--ux-line-2); } .ux-ft2-k.ux-b { font-weight: 700; }
 .ux-ft2-rt { font: 700 12px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-ft2-tm { display: flex; flex-direction: column; align-items: flex-end; padding-right: 3px; font: 600 10px/1.1 var(--chrome-font); font-variant-numeric: tabular-nums; }
