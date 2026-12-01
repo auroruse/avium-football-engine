@@ -108,6 +108,7 @@
 .ux-pb-title h1 { margin: 0; font: 700 20px/1 var(--ux-f-title); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
 .ux-pb-up { display: flex; align-items: center; gap: 6px; color: var(--ux-text-3); font-size: 13px; white-space: nowrap; transition: color var(--ux-fast); }
 .ux-pb-up:hover { color: var(--ux-text); }
+.ux-pb-full { color: var(--ux-text-3); font-size: 13px; white-space: nowrap; }
 .ux-pb-tab { display: flex; align-items: center; padding: 0 12px; position: relative; color: var(--ux-text-2); font-size: 13px; white-space: nowrap;
   transition: color var(--ux-fast); }
 .ux-pb-tab:hover { color: var(--ux-text); }

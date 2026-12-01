@@ -3018,20 +3018,19 @@ const pstatsYear = (yy) => (+yy >= 50 ? 1800 : 1900) + +yy;
 const PSTATS_KIND = { wc: 0, western: 0.5, eastern: 0.6, eufa: 1.5, vafc: 1.5, pfa: 1.5, conseaf: 1.5, cwc: 2, cws: 2.5, natl: 3 };
 const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Slytlia has a badge and a record but no preset row yet, so it is a former side by the same
-// mechanism until it gets one. THO and LEC left when the records they appeared in were renamed. An Independent XI
-// stands in for a side retconned out of the world (East Kaukasos, Polabiny and Albinya on 9 October 2026, Morozia on the
-// 10th); their results stand. It is not a standing team, so it is numbered only within a tournament that had more than
-// one (IX1, IX2...), and is plain IX, Independent XI, everywhere else (Moukden and Kirin, 10 October 2026).
+// mechanism until it gets one. THO and LEC left when the records they appeared in were renamed. The sides retconned out
+// of the world (9 and 10 October 2026) keep their results under the players who would not play for Rudania (1 December
+// 2026): East Kaukasos as the Kheravi XI, Polabiny the Mirovi XI, Morozia the Brestovi XI. Albinya's World Cup and the
+// scratch side of the early tournaments are the Independent XI.
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
 const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", AZR: "Azropa", BAS: "Bassyria", BJO: "Bjornifjordaland", CAR: "Carolinaca",
   CHO: "Choppyhausen", CRO: "Croblade", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
-  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", IX1: "Independent XI 1", IX2: "Independent XI 2",
-  IX3: "Independent XI 3", IX4: "Independent XI 4" };
+  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", KHE: "Kheravi XI", MIR: "Mirovi XI",
+  BRE: "Brestovi XI" };
 const formerName = (code) => FORMER_TEAMS[code] || code;
 // A former side's badge outlives its preset row, so a report naming one still gets its crest.
 const FORMER_BY_NAME = Object.fromEntries(Object.entries(FORMER_TEAMS).map(([c, n]) => [n, c]));
-// What a side was called in a season. A retconned side's name moves from season to season (its Independent XI numbered
-// only where a tournament had several), so it carries the name it went by in each (src/data/spells.js, `as`), and has
+// What a side was called in a season. A retconned side carries the name it went by in each (src/data/spells.js, `as`), and has
 // none in a season it did not play.
 const sideNameIn = (t, s) => (t?.as ? t.as[String(s.id).replace(/\.(tsv|md|hist)$/i, "")] || null : t?.name);
 const PSTATS_CLR = { G: "var(--ui-attack)", A: "var(--ui-style-tikitaka)", RTG: "var(--chrome-brand)",
@@ -18171,7 +18170,9 @@ export default function App() {
       const up = uxPl.clubT || uxPl.natT, cur = reg.tab === "history" ? "history" : "overview";
       title = (<>
         {up && <button type="button" className="ux-btnreset ux-pb-up" onClick={() => openTeam(up)}><TeamCrest team={up} size={18} />{up.name}{uxIcon("fwd", "ux-s")}</button>}
-        <h1>{uxPl.disp}</h1></>);
+        <h1>{uxPl.disp}</h1>
+        {/* A man known by one word carries his whole name beside it (src/data/draft.js, full). */}
+        {uxPl.rec?.full && <span className="ux-pb-full">{uxPl.rec.full}</span>}</>);
       [["overview", "Overview"], ["history", "History"]].forEach(([id, label]) => tabs.push(pageTab(id, label, cur === id, () => setReg(r => ({ ...r, tab: id === "history" ? "history" : null })))));
       right = (<>
         {uxPl.hofRow && <span className="ux-chip ux-hof">Hall Of Fame <span style={mono}>{uxPl.hofRow.inducted}</span></span>}
@@ -23774,7 +23775,7 @@ export default function App() {
                 <td className="ux-dim" style={mono}>{uxSeasonName(x.s)}</td>
                 <td><div className="ux-tc"><LeagueCrest league={x.s.comp} size={16} />
                   {uxCanOpenSeason(x.s) ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(x.s)}>{x.s.comp}</button></span> : <span>{x.s.comp}</span>}</div></td>
-                {/* A retconned side wears the code it had in that tournament: IX, or IX1 and on where there were several. */}
+                {/* A retconned side wears the code it had in that tournament. */}
                 {many && <td title={sideNameIn(x.t, x.s) || x.t.name}>{side(x.t.as ? { ...x.t, code: FORMER_BY_NAME[sideNameIn(x.t, x.s)] || x.t.code } : x.t, true)}</td>}
                 <td>{finish(x)}</td>{recTds(x.rec)}
               </tr>))}</tbody>

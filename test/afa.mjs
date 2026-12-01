@@ -16,7 +16,7 @@
 // matches' worth of draws with a 1000-point side ("Shrink thin records toward 1500", when Antiqa went to 8th on five
 // World Cup matches). The confederation championships are left out, matches and titles ("Don't use championships at
 // all"). A year's matches are its World Cup's qualifying, then its World Cup and Nations League ("qualifiers should count
-// for the year its for not the year its in"). Sides that no longer exist (Calveria, Slytlia, the Independent XIs) play
+// for the year its for not the year its in"). Sides that no longer exist (Calveria, Slytlia, the Independent XI and the Rudanian exile XIs) play
 // in the table but are not ranked. A year is added when it closes: add its files to YEARS and write.
 //
 //   node test/afa.mjs           print every year
@@ -94,7 +94,7 @@ let prev = new Map();
 for (const y of Object.keys(YEARS).map(Number)) {
   const n = season(y);
   const live = new Set(avium.map(t => t.code));
-  const unknown = [...played].filter(x => !live.has(x) && !/^Independent XI|^Calveria$|^Slytlia$/.test(x));
+  const unknown = [...played].filter(x => !live.has(x) && !/^Independent XI$|^(Kheravi|Mirovi|Brestovi) XI$|^Calveria$|^Slytlia$/.test(x));
   if (unknown.length) throw new Error(`${y}: sides with no record: ${unknown.join(", ")}`);
   const table = rateTable(ALL.map(m => ({ a: m.a, b: m.b, s: m.s, f: KEEP ** (y - m.y) * m.w, intl: true })), { base: BASE, prior: PRIOR, start: prev });
   // [code, points, the change since the year before (null if new), points above its average opponent, its opponents' mean]

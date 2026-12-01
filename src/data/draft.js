@@ -46,7 +46,8 @@ const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(
 // One player (or manager) record in the records' own key order; born, grad, pos, badges and retired only when they say
 // something.
 // surname is the spelling of a surname its capitals do not give back (src/data/schema.js personName).
-export const playerRecord = (r) => ({ id: r.id, name: r.name, ...(r.surname ? { surname: r.surname } : null), nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
+// full is the whole name of a man the game knows by one word (user, 1 December 2026: Quico, "Full name: Quim Casals").
+export const playerRecord = (r) => ({ id: r.id, name: r.name, ...(r.surname ? { surname: r.surname } : null), ...(r.full ? { full: r.full } : null), nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
   // His universe (src/data/worlds.js), kept through every edit; no patch can set it.
   ...(r.world === "arterra" ? { world: "arterra" } : null),
   ...(gradOk(r.grad) ? { grad: r.grad } : null),

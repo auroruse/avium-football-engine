@@ -38,23 +38,23 @@ export const MANAGER_HISTORY = [
   { side: "t0109", name: "Dar Hadid", spells: [["m0116", "1932"], ["m0190", SEP_1934], ["m0092", EARLY_1935]] },   // Beauchamp; Yagihara; Weber
   { side: "t0106", name: "Tierra Arcadia", spells: [["m0089", "1932"], ["m0097", EARLY_1935]] },      // Rautinen; Sarelainen
   { side: "t0114", name: "Axerfreditenshin", spells: [["m0097", "1932"], ["m0089", EARLY_1935]] },    // Sarelainen; Rautinen
-  // Sides retconned out of the world, their seasons in the archive as Independent XIs (9 October 2026): East Kaukasos
-  // (it left the sheets on 12 September 2026), Albinya and, from 10 October 2026, Morozia. An Independent XI is not a
-  // standing team, so it is numbered only in a tournament that had more than one (Moukden and Kirin, 10 October 2026):
-  // `as` gives the name each went by in each season it played, `key` keeps the three apart.
-  { former: { key: "AEK", code: "IX", name: "Independent XI", nt: true,
+  // Sides retconned out of the world (9 and 10 October 2026), their seasons in the archive under the names of the
+  // players who would not play for Rudania (1 December 2026): East Kaukasos as the Kheravi XI, Polabiny as the Mirovi
+  // XI, Morozia as the Brestovi XI. Albinya's one World Cup is still an Independent XI. `as` gives the name each went by
+  // in each season it played, `key` keeps them apart.
+  { former: { key: "AEK", code: "KHE", name: "Kheravi XI", nt: true,
       as: {
-        "eastern/1935": "Independent XI 1", "eufa/1932": "Independent XI 1", "eufa/1933": "Independent XI 1",
-        "eufa/1934": "Independent XI 1", "natl/1932": "Independent XI 1", "natl/1933": "Independent XI 1",
-        "natl/1934": "Independent XI 1", "wc/1933": "Independent XI" } },
+        "eastern/1935": "Kheravi XI", "eufa/1932": "Kheravi XI", "eufa/1933": "Kheravi XI",
+        "eufa/1934": "Kheravi XI", "natl/1932": "Kheravi XI", "natl/1933": "Kheravi XI",
+        "natl/1934": "Kheravi XI", "wc/1933": "Kheravi XI" } },
     spells: [["m0179", "1932"], ["m0192", SEP_1934]] },                                               // Kurobe; Shulha
   { former: { key: "ALB", code: "IX", name: "Independent XI", nt: true, as: { "wc/1935": "Independent XI" } },
     spells: [["m0080", "1932"]] },                                                                    // Etxebarria Zubeldia
-  { former: { key: "MOR", code: "IX", name: "Independent XI", nt: true,
+  { former: { key: "MOR", code: "BRE", name: "Brestovi XI", nt: true,
       as: {
-        "conseaf/1932": "Independent XI", "conseaf/1933": "Independent XI 1", "conseaf/1934": "Independent XI",
-        "natl/1932": "Independent XI 3", "natl/1933": "Independent XI 3", "natl/1934": "Independent XI 3",
-        "western/1935": "Independent XI" } },
+        "conseaf/1932": "Brestovi XI", "conseaf/1933": "Brestovi XI", "conseaf/1934": "Brestovi XI",
+        "natl/1932": "Brestovi XI", "natl/1933": "Brestovi XI", "natl/1934": "Brestovi XI",
+        "western/1935": "Brestovi XI" } },
     spells: [["m0088", "1932"]] },                                                                    // Fazekas
   // Clubs.
   { former: { key: "CSB", code: "CSB", name: "CSKA Bramytolne" }, spells: [["m0163", "1932"]] },            // Skoryk; club removed 8 November 2026
