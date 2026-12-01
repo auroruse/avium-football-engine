@@ -19531,25 +19531,35 @@ export default function App() {
       const by = new Map();
       for (const x of rows) {
         const k = (x.intl ? "n|" : "c|") + x.team, m = by.get(k) || { intl: x.intl, code: x.team, side: x.side, ys: new Map() };
-        const a = m.ys.get(x.y) || { gp: 0, g: 0 }; a.gp += x.gp; a.g += x.G || 0; m.ys.set(x.y, a); by.set(k, m);
+        const a = m.ys.get(x.y) || { gp: 0, g: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0 };
+        a.gp += x.gp; a.g += x.G || 0; for (const f of ["A", "CC", "DC", "SV"]) a[f] += x[f] || 0;
+        if (x.RTG != null) { a.rs += x.RTG * x.gp; a.rg += x.gp; }
+        m.ys.set(x.y, a); by.set(k, m);
       }
+      const add = (c, a) => { for (const f of ["gp", "g", "A", "CC", "DC", "SV", "rs", "rg"]) c[f] += a[f]; };
       for (const m of by.values()) {
         let cur = null;
         for (const y of [...m.ys.keys()].sort((a, b) => a - b)) {
           const a = m.ys.get(y);
-          if (cur && (m.intl || y === cur.to + 1)) { cur.to = y; cur.gp += a.gp; cur.g += a.g; }
-          else spells.push(cur = { intl: m.intl, code: m.code, side: m.side, from: y, to: y, gp: a.gp, g: a.g });
+          if (cur && (m.intl || y === cur.to + 1)) { cur.to = y; add(cur, a); }
+          else { spells.push(cur = { intl: m.intl, code: m.code, side: m.side, from: y, to: y, gp: 0, g: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0 }); add(cur, a); }
         }
       }
       spells.sort((a, b) => a.intl - b.intl || b.to - a.to || b.from - a.from);
     }
     const clubSpells = spells.filter(x => !x.intl), natSpells = spells.filter(x => x.intl);
+    // CAREER ABOVE THE SEASON, ON THE SEASON'S COLUMNS (user, 2 December 2026: "Overview/season/career needs to be lining
+    // up wherever possible too ... move season after career"): the side where the season has its competition, the years
+    // where it has its side, then the same figures, so every number sits over its own.
+    const STAT_COLS = <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 40 }} /><col style={{ width: 36 }} /><col style={{ width: 36 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 48 }} /></colgroup>;
+    const STAT_HEADS = [["GP", "Games Played"], ["G", "Goals"], ["A", "Assists"], ["CC", "Chances Created"], ["DC", "Defensive Actions"], ["SV", "Saves"], ["Avg", "Average Rating"]];
     const spellRow = (x, i) => (
       <tr key={i} className={x.side ? "ux-link" : undefined} onClick={() => x.side && openTeam(x.side)}>
-        <td className="ux-dim" style={mono}>{x.from === x.to ? uxSeasonLabel(x.from) : `${x.from}–${x.to}`}</td>
         <td><div className="ux-tc">{x.side ? <TeamCrest team={x.side} size={16} /> : null}<span>{x.side ? x.side.name : formerName(x.code)}</span></div></td>
-        <td className="ux-n" style={mono}>{x.gp}</td><td className="ux-n" style={mono}>{x.g}</td>
+        <td className="ux-dim" style={mono}>{x.from === x.to ? uxSeasonLabel(x.from) : `${x.from}–${x.to}`}</td>
+        {num(x.gp)}{num(x.g)}{num(x.A)}{num(x.CC)}{num(x.DC)}{num(x.SV)}{rtgTd(x.rg ? x.rs / x.rg : null)}
       </tr>);
+    const car = spells.reduce((c, x) => { for (const f of ["gp", "g", "A", "CC", "DC", "SV", "rs", "rg"]) c[f] += x[f]; return c; }, { gp: 0, g: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0 });
     // Honours: a title is a season he played for its winner. Qualifying groups are not titles.
     const won = new Map();
     for (const x of rows) {
@@ -19566,7 +19576,7 @@ export default function App() {
     // than the three the page was laid out for: the list shows UX_TRAIT_ROWS of them and scrolls inside itself for more.
     // Four and a half rows when there are more, so the next one shows cut off and the list reads as one that scrolls.
     const UX_TRAIT_ROWS = traits.length > 4 ? 4.5 : 4;
-    const right = rows.length > 0 || ed, under = (traits.length ? 12 + 38 + 44 * Math.min(traits.length, UX_TRAIT_ROWS) : 0) + (roles.length ? 1 + 44 * roles.length : 0)
+    const right = honours.length > 0 || ed, under = (traits.length ? 12 + 38 + 44 * Math.min(traits.length, UX_TRAIT_ROWS) : 0) + (roles.length ? 1 + 44 * roles.length : 0)
       + (oops.length ? 1 + 44 * oops.length : 0);
     return (
       <div className="ux-body" style={{ gridTemplateColumns: `${ed ? "minmax(400px, 460px)" : `minmax(300px, calc((100vh - ${370 + under}px) * 0.75 + 26px))`} minmax(0, 1fr)${right ? " 340px" : ""}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
@@ -19638,15 +19648,28 @@ export default function App() {
           {/* A LONG INJURY on file that the archive has not yet got past (longIdx): a warning row over his season, what it is
               and how long he is out (user, 24 November 2026: "cannot be on the header strip. Put it as a warning row in
               season stats"). */}
+          {rows.length > 0 && uxPanel("Career", drChipOf(rid), (<>
+            <div className="ux-pbody ux-fit"><table className="ux-tbl">
+              {STAT_COLS}
+              <thead><tr><th>Team</th><th>Years</th>{STAT_HEADS.map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}</tr></thead>
+              <tbody>
+                {clubSpells.map(spellRow)}
+                {natSpells.map((x, i) => spellRow(x, 100 + i))}
+              </tbody>
+            </table></div>
+            {/* The total sits on the block's foot, its own table on the same columns so the figures line up. */}
+            <table className="ux-tbl ux-foot">
+              {STAT_COLS}
+              <tbody><tr className="ux-tot"><td colSpan={2}>Total</td>
+                {num(car.gp)}{num(car.g)}{num(car.A)}{num(car.CC)}{num(car.DC)}{num(car.SV)}{rtgTd(car.rg ? car.rs / car.rg : null)}</tr></tbody>
+            </table></>), false)}
           {uxPanel("Season Stats", years.length > 0 && uxPick("Season", String(year), years.map(y => [String(y), uxSeasonLabel(y)]), v => setUxPlSel({ who: name, y: +v })),
             <>{(() => { const e = longIdx.of(rid, null); if (!e || e.span.to <= longIdx.now) return null; const b = longBack(e.span);
               return <div className="ux-injw">{tlIcon("injury")}<b>{e.label}</b><span>Out Until {b.label} <span style={mono}>{b.c}</span></span></div>; })()}
             {!yr.length ? <div className="ux-empty">{!pstats ? "Loading" : "No Matches Recorded"}</div> : (
             <div className="ux-pbody ux-fit"><table className="ux-tbl">
-              <colgroup><col /><col style={{ width: 74 }} /><col style={{ width: 40 }} /><col style={{ width: 36 }} /><col style={{ width: 36 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 40 }} /><col style={{ width: 48 }} /></colgroup>
-              <thead><tr><th>Competition</th><th>Team</th>
-                {[["GP", "Games Played"], ["G", "Goals"], ["A", "Assists"], ["CC", "Chances Created"], ["DC", "Defensive Actions"], ["SV", "Saves"], ["Avg", "Average Rating"]].map(([h, t]) =>
-                  <th key={h} className="ux-n" title={t}>{h}</th>)}</tr></thead>
+              {STAT_COLS}
+              <thead><tr><th>Competition</th><th>Team</th>{STAT_HEADS.map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}</tr></thead>
               <tbody>{yr.map(x => (
                 <tr key={x.s.id}>
                   <td><div className="ux-tc"><LeagueCrest league={x.s.comp} size={16} />
@@ -19663,21 +19686,6 @@ export default function App() {
         {right && ed && <div className="ux-col">{uxChangesPanel(cartList.filter(it => it.groups.some(g => g.kind === "players" && g.id === rid) || it.portrait?.player === rid))}</div>}
         {right && !ed && (
           <div className="ux-col">
-            {uxPanel("Career", drChipOf(rid), (<>
-              <div className="ux-pbody"><table className="ux-tbl">
-                <colgroup><col style={{ width: 86 }} /><col /><col style={{ width: 48 }} /><col style={{ width: 52 }} /></colgroup>
-                <thead><tr><th>Years</th><th>Team</th><th className="ux-n">Apps</th><th className="ux-n">Goals</th></tr></thead>
-                <tbody>
-                  {clubSpells.map(spellRow)}
-                  {natSpells.map((x, i) => spellRow(x, 100 + i))}
-                </tbody>
-              </table></div>
-              {/* The total sits on the block's foot, its own table on the same columns so the figures line up. */}
-              <table className="ux-tbl ux-foot">
-                <colgroup><col style={{ width: 86 }} /><col /><col style={{ width: 48 }} /><col style={{ width: 52 }} /></colgroup>
-                <tbody><tr className="ux-tot"><td colSpan={2}>Total</td>
-                  <td className="ux-n" style={mono}>{spells.reduce((a, x) => a + x.gp, 0)}</td><td className="ux-n" style={mono}>{spells.reduce((a, x) => a + x.g, 0)}</td></tr></tbody>
-              </table></>), true)}
             {honours.length > 0 && uxPanel("Honours", null, (
               <div className="ux-pbody ux-hon-list">{honours.map(([comp, ss]) => (
                 <div key={comp} className="ux-hrow">
