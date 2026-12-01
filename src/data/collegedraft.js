@@ -85,7 +85,7 @@ function squadsOf(rec) {
   return { team: (k) => T.get(k) || null, get: (k) => S.get(k) || (T.get(k)?.squad || []).map(v => idOf(v) ?? null), set: (k, sq) => S.set(k, sq),
            patch: () => (S.size ? { v: 1, players: {}, teams: Object.fromEntries([...S].map(([k, sq]) => [k, { squad: sq }])) } : null) };
 }
-const tidy = (sq, lab, h) => (h.pos ? arrangeBench(sq, lab, (id) => h.pos(id), fitsPlace) : sq);
+const tidy = (sq, lab, h) => (h.pos ? arrangeBench(sq, lab, (id) => h.pos(id), fitsPlace, (id) => h.ovr?.(id)) : sq);
 // A man taken out of a squad, its bench filling in behind a starter.
 function leave(S, k, id, h) {
   const t = S.team(k), lab = h.labels(t);

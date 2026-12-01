@@ -4,7 +4,7 @@
 // where given, is a man's own positions; without it a man is judged by the place he stands in. Squads stay at twenty-two
 // places, club and country alike (a club's six newest open until they are filled), so a man comes in only where a place is open.
 
-import { fitsPlace, ovrAt, posFitCost } from "./positions.js";
+import { GROUPS, POS_GROUP, SUB, fitsPlace, ovrAt, posFitCost, posList } from "./positions.js";
 import { meHungarian } from "../engine/assignment.ts";
 
 // A man leaving. A starting place he leaves goes to the bench player who fits it best (then the higher rated), whose
@@ -12,7 +12,7 @@ import { meHungarian } from "../engine/assignment.ts";
 export function vacate(squad, i, labels, fit, ovrOf, posOf) {
   const sq = [...squad];
   sq[i] = null;
-  if (i >= 11) return sq;
+  if (i >= 11) return openBench(labels) ? sortBench(sq, ovrOf, posOf) : sq;
   let best = -1, bestCost = Infinity, bestOvr = -Infinity;
   for (let j = 11; j < sq.length; j++) {
     if (!sq[j]) continue;
@@ -20,7 +20,18 @@ export function vacate(squad, i, labels, fit, ovrOf, posOf) {
     if (c < bestCost - 1e-9 || (Math.abs(c - bestCost) < 1e-9 && o > bestOvr)) { best = j; bestCost = c; bestOvr = o; }
   }
   if (best >= 0) { sq[i] = sq[best]; sq[best] = null; }
-  return sq;
+  return openBench(labels) ? sortBench(sq, ovrOf, posOf) : sq;
+}
+
+// A CLUB'S BENCH IN LINE ORDER (user, 2 December 2026): its places are all SUB (src/data/positions.js slotLabels), and its
+// men stand keeper, defenders, midfielders, forwards, by the first of their own positions, strongest first in each line
+// (equal ratings keep the order they stood in), the open places after them.
+export const openBench = (labels) => { const b = (labels || []).slice(11); return b.length > 0 && b.every(l => l === SUB); };
+export function sortBench(squad, ovrOf, posOf) {
+  const sq = [...squad], men = sq.slice(11).map((v, i) => [v, i]).filter(([v]) => v);
+  const line = (v) => { const g = POS_GROUP[posList(posOf?.(v))[0]]; return g ? GROUPS.indexOf(g) : 2; };
+  men.sort(([a, i], [b, j]) => line(a) - line(b) || (Number(ovrOf?.(b)) || 0) - (Number(ovrOf?.(a)) || 0) || i - j);
+  return [...sq.slice(0, 11), ...men.map(([v]) => v), ...Array(Math.max(0, sq.length - 11 - men.length)).fill(null)];
 }
 
 // Where a man coming in goes: an open starting place first (the one his position fits best), else the open bench
@@ -42,7 +53,8 @@ export const without = (squad, id, labels, fit, ovrOf, posOf) => {
 // goes, the substitutes are put in the places their own positions fit -- as many as the bench allows, a man who fits
 // where he stands staying there -- and the rest keep the order they had. `fits(own, label)` is positions.js fitsPlace;
 // `posOf(v)` a man's positions, for an ID or a new man.
-export function arrangeBench(squad, labels, posOf, fits) {
+export function arrangeBench(squad, labels, posOf, fits, ovrOf) {
+  if (openBench(labels)) return sortBench(squad, ovrOf, posOf);
   const sq = [...squad], idx = [];
   for (let i = 11; i < sq.length; i++) idx.push(i);
   if (!posOf || !fits || !idx.some(i => sq[i])) return sq;
@@ -82,7 +94,9 @@ export function bestSquad(squad, labels, ovrOf, posOf, club = true) {
   const xi = assign(xiPos, men, (i, v) => at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + (sq[i] === v ? 1 : 0));
   const left = men.filter(v => !xi.includes(v));
   let bench;
-  if (club) {
+  if (club && openBench(labels)) {
+    return sortBench([...xi, ...left, ...Array(Math.max(0, n - 11 - left.length)).fill(null)].slice(0, n), ovrOf, own);
+  } else if (club) {
     // Men of a place's group in it, strongest first, a man staying out of a place he does not fit wherever he can.
     bench = assign(benchLab, left, (i, v) => (fitsPlace(own(v), benchLab[i]) ? 1e6 : 0) + ovrOf(v) * 100 - i * 0.01 * ovrOf(v));
     // Within each group the strongest first (equal ratings keep the order they stand in, or two trade places every run).

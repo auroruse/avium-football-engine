@@ -52,7 +52,7 @@ import formRec from "./data/form.json";
 import loansRec from "./data/loans.json";
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from "recharts";
 // The position grid and the fit cost (src/data/positions.js), shared with the registry server.
-import { CLUB_BENCH, GROUP_NAME, POSITIONS, POS_GROUP as GROUP_OF, POS_ROLE, clubBench, fitsPlace, ovrAt, ownFor, posDrop, posFitCost, posList, posText } from "./data/positions.js";
+import { CLUB_BENCH, SUB, GROUP_NAME, POSITIONS, POS_GROUP as GROUP_OF, POS_ROLE, clubBench, fitsPlace, ovrAt, ownFor, posDrop, posFitCost, posList, posText } from "./data/positions.js";
 import stadiumsTSV from "./stadiums.tsv?raw";
 import { makePool, jobSeed, poolSize } from "./sim/pool";
 import { CM, FIT_MISS, FIT_OOP_DEPTH, FIT_POS_XY, FIT_ROLE_W, FIT_WEAK, FORMATIONS, FORM_SPOS, FPOS2, R, RNG, STRAT_DEF, STYLE_FIT_NEED, STYLE_FIT_SPOS, _fitOf, _fitParts, buildSquad, computeStyleFit, createMatchState, fill, fitEffOvr, fitRoleW, flipUrg, meBench, meFitFor, meFreshOut, meSide, meStrategyFor, parseOvr, pick, pitchSlots, quickPenShootout, runPositionalMatch, simFirstLeg, simJob, simPositionalMatch, simSecondLeg, simTwoLegMatch, sposFor, rolesFor, subCapFor } from "./sim/core";
@@ -3543,6 +3543,8 @@ const uxStageRank = (st) => {
 // A label off a report, in Title Case.
 const uxTitle = (x) => String(x || "").replace(/(^|[\s-])([a-z])/g, (_, a, c) => a + c.toUpperCase());
 // The Players page (FM's Player Search): three views of the same men, and the age bands and position groups it filters on.
+// An open club bench place has no group to show (positions.js SUB).
+const labTxt = (l) => (l === SUB ? "–" : l);
 const UX_PS_VIEWS = [["career", "Career"], ["season", "Season"]];
 const UX_AGES = [["", "All Ages"], ["u21", "Under 21"], ["u23", "Under 23"], ["24", "24 To 29"], ["30", "30 And Over"]];
 const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23" ? a < 23 : k === "24" ? a >= 24 && a <= 29 : a >= 30));
@@ -10633,8 +10635,9 @@ export default function App() {
   const styleKeyOf = (label) => Object.keys(STYLE_LBL).find(k => STYLE_LBL[k].toLowerCase() === String(label || "").trim().toLowerCase()) || null;
   // A squad's places (src/data/positions.js slotLabels): the eleven's positions, then each bench place's group.
   // club: a club's squad, whose bench keeps its old five first (src/data/positions.js); a national side's mirrors its eleven.
+  // A club's bench places are all SUB, any man in any of them, in line order (user, 2 December 2026).
   const slotLabels = (formation, n, club = false) => { const xi = sposFor(formation), g = xi.map(p => GROUP_OF[p] || "MID");
-    return [...xi, ...(n <= 16 ? CLUB_BENCH : club ? clubBench(g) : g)].slice(0, n); };
+    return [...xi, ...(club ? Array(Math.max(0, n - 11)).fill(SUB) : n <= 16 ? CLUB_BENCH : g)].slice(0, n); };
   const teamLabels = (t) => slotLabels(String(t.formation).trim(), t.squad.length, !isNational(t));
   // A SIDE'S BENCH IN ITS PLACES, the open ones as well (Moukden and Kirin, 12 October 2026: "Vacant spots should be shown",
   // in the squad views and never in a match): each man at the place he was named in, an open place as { vacant, lab }
@@ -10901,7 +10904,7 @@ export default function App() {
     if (c.field === "squad") {
       const base = recTeam.get(c.id), fa = String(base?.formation || "").trim(), fb = String(formationAfter || fa).trim();
       const club = !base || !isNational(base);
-      const la = slotLabels(fa, c.from.length, club), lb = slotLabels(fb, c.to.length, club), at = (lab, i) => lab[i] + (i >= 11 ? " (Bench)" : "");
+      const la = slotLabels(fa, c.from.length, club), lb = slotLabels(fb, c.to.length, club), at = (lab, i) => (lab[i] === SUB ? "Bench" : lab[i] + (i >= 11 ? " (Bench)" : ""));
       const slot = (s, dim = true) => { const [p, b] = s.split(" "); return <span className={dim ? "ux-chg-o" : undefined}><span style={mono}>{p}</span>{b ? " " + b : ""}</span>; };
       const joined = c.to.map((id, i) => [id, i]).filter(([id]) => id && !c.from.includes(id));
       const left = c.from.filter(id => id && !c.to.includes(id));
@@ -12638,7 +12641,9 @@ export default function App() {
   const finBooks = useMemo(() => (ARTERRA ? new Set() : booksSet(recBase)), [recBase]);
   const finLeagueOf = (k) => BOOKS.clubs[k]?.league || recTeam.get(k)?.group || "";
   const finScaleOf = (k) => BOOKS.clubs[k]?.scale || BOOKS.leagues[finLeagueOf(k)]?.scale || 0;   // the club's own pay, else its league's
-  const finWage = (id, k) => { const r = recNow(id), at = k || whereIs.get(id)?.club?.key; return r && at && finBooks.has(at) ? wageOf(r, finScaleOf(at)) : null; };
+  // The season wages are paid in now: the one after the newest the books were drawn from (an ANCC rookie's pay goes by it).
+  const finSeason = useMemo(() => Math.max(0, ...Object.values(BOOKS.clubs || {}).map(c => c.season || 0)) + 1 || null, []);
+  const finWage = (id, k) => { const r = recNow(id), at = k || whereIs.get(id)?.club?.key; return r && at && finBooks.has(at) ? wageOf(r, finScaleOf(at), finSeason) : null; };
   const finMgrWage = (id, k) => { const r = id ? mgrNow(id) : null; return r && k && finBooks.has(k) ? managerWage(r, finScaleOf(k)) : null; };
   // A club's books: its balance, its closed seasons, today's wages, and the season to come as it would close today.
   const finClub = (k) => { if (!finBooks.has(k)) return null;
@@ -14712,7 +14717,7 @@ export default function App() {
     if (i < 0) { setEdMsg(`${t.name.trim()} has no free place`); return; }
     const from = nat ? null : whereIs.get(id)?.club?.key; sq[i] = id;
     // ...and the substitutes sorted into the bench places their groups fit, where the bench allows.
-    let d = draftWith(draft, recBase, key, { squad: arrangeBench(sq, lab, ownOfId, fitsPlace) }, "teams");
+    let d = draftWith(draft, recBase, key, { squad: arrangeBench(sq, lab, ownOfId, fitsPlace, ovrOfId) }, "teams");
     if (from && from !== key) { const f = edTeamRec(from); d = draftWith(d, recBase, from, { squad: without(edSq(f), id, edLab(f), posFitCost, ovrOfId, ownOfId) }, "teams"); }
     edPut(d); };
   // A manager into one of this person's sides, bringing his style; a club he leaves is left without one.
@@ -14756,7 +14761,7 @@ export default function App() {
     const set = (patch) => edPut(draftWith(draft, recBase, key, patch, "teams"));
     const held = (id) => !!id && edLockedMen.has("p:" + id);
     const swap = (a, b) => { if (a == null || b == null || a === b) return; const s = [...sq]; [s[a], s[b]] = [s[b], s[a]];
-      if (s.slice(0, 11).some(v => !v)) return; set({ squad: s }); };
+      if (s.slice(0, 11).some(v => !v)) return; set({ squad: arrangeBench(s, lab, ownOfId, fitsPlace, ovrOfId) }); };
     const call = nat && edCall?.key === key ? edCall : null;
     const pickPlace = (i) => { if (!mine) return; if (call) { callInto(i); return; }
       if (edSel == null) setEdSel(i); else { swap(edSel, i); setEdSel(null); } };
@@ -14764,7 +14769,7 @@ export default function App() {
     // A NATIONAL CALL-UP (user, 11 October 2026): into an open place, else into the place of the man picked to drop.
     const callUp = (id) => { if (open) { edBringTo(key, id); return; } setEdCall(c => (c?.id === id ? null : { key, id })); setEdSel(null); };
     const callInto = (i) => { if (held(sq[i])) return; const s = [...sq]; s[i] = call.id;
-      set({ squad: arrangeBench(s, lab, ownOfId, fitsPlace) }); setEdCall(null); setEdSel(null); };
+      set({ squad: arrangeBench(s, lab, ownOfId, fitsPlace, ovrOfId) }); setEdCall(null); setEdSel(null); };
     // A new shape re-slots the eleven by each man's own positions (a national bench follows its eleven).
     const reform = (nf) => { const n = sq.length, rows = sq.map((rid, i) => ({ rid, own: rid ? ownOfId(rid) : [], natPos: lab[i], spos: lab[i], bench: i >= 11, benchSize: n - 11,
                                                                        clubBench: !nat && n - 11 === 11 }));
@@ -14796,7 +14801,7 @@ export default function App() {
                   <div key={i} className={"ux-ed-brow " + placeCls(i)} {...dnd(i)} title={held(id) ? "Waiting On A Request" : undefined}>
                     {/* A bench place takes a man of its group (a keeper, a defender, a midfielder or a forward): an open place shows
                         its group, a filled one the position of his that fits it (else his first), in red when he is not of the group. */}
-                    {(() => { const own = id ? ownOfId(id) : [], odd = !!id && !fitsPlace(own, lab[i]), shown = id && own.length ? own.find(x => fitsPlace([x], lab[i])) || own[0] : lab[i];
+                    {(() => { const own = id ? ownOfId(id) : [], odd = !!id && !fitsPlace(own, lab[i]), shown = id && own.length ? own.find(x => fitsPlace([x], lab[i])) || own[0] : labTxt(lab[i]);
                       return <b className={"ux-ed-bpos" + (odd ? " ux-oop" : "")} style={{ ...mono, color: POS_CLR[shown] }}
                         title={GROUP_NAME[lab[i]] ? `${GROUP_NAME[lab[i]]}'s Place` + (odd ? `: Not A ${GROUP_NAME[lab[i]]}` : "") : undefined}>{shown}</b>; })()}
                     <button type="button" className="ux-btnreset ux-ed-bman" onClick={() => pickPlace(i)} aria-pressed={edSel === i}>
@@ -15783,7 +15788,7 @@ export default function App() {
     const askP = need.some(n => n.what === "players"), askM = need.some(n => n.what === "manager"), mgr = idOf(t.manager);
     const live = edit && (dl.sides.length > 1 || dl.fa);
     const benchPos = (id, i) => ownOfId(id).find(x => fitsPlace([x], lab[i])) || ownOfId(id)[0] || lab[i];
-    const open = (i) => <div key={"o" + i} className="ux-tr-row ux-tr-open"><b className="ux-tr-pos" style={mono}>{lab[i]}</b><span className="ux-ed-open">Open</span></div>;
+    const open = (i) => <div key={"o" + i} className="ux-tr-row ux-tr-open"><b className="ux-tr-pos" style={mono}>{labTxt(lab[i])}</b><span className="ux-ed-open">Open</span></div>;
     const pickRow = (p) => { const same = (x) => x.kind === "pick" && x.draft === draftNow.id && x.n === p.n, m = dl.moves.find(same) || null, dests = dl.sides.filter(x => x !== key && finBooks.has(x));
       const held = requests.some(q => !q.declined && q.id !== trOpen && (q.locks || []).includes(`k:${draftNow.id}:${p.n}`)), worth = pickValue(p.n, draftNow.picks.length);
       // A click sends it to the next club it can go to, and past the last takes it out; it goes at its slot's worth.
@@ -17174,7 +17179,7 @@ export default function App() {
         <tr key={i} {...common} className={"ux-uce-r" + (on ? " ux-on" : "") + (swapOn && ucSwap !== i ? " ux-uce-target" : "")} draggable={!edLockedMen.has("p:" + id)}
           onDragStart={(e) => { ucDragRef.current = i; e.dataTransfer.effectAllowed = "move"; }} onDragEnd={() => { ucDragRef.current = null; }}
           onClick={() => { if (swapOn && ucSwap !== i) { moveTo(ucSwap, i); return; } setUcSwap(null); setUcPick(on ? null : i); setUcForOff(false); }}>
-          <td><span className="ux-uce-pos" style={{ color: oop ? "var(--ux-loss)" : POS_CLR[i < 11 ? place : posOfId(id)] || POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: oop ? "var(--ux-loss)" : POS_CLR[i < 11 ? place : posOfId(id)] || POS_CLR[place] }}>{place === SUB ? posOfId(id) || "–" : place}</span></td>
           <td><div className="ux-sqn"><span className="ux-sqf" aria-hidden="true"><PlayerShot name={nm} size="100%" /></span><span className="ux-strong ux-sqnm"><SlideName text={fullDisplayName(nm)} /></span>
             {edLockedMen.has("p:" + id) && <span className="ux-uce-wait" title="Waiting On A Request">{uxIcon("lock", "ux-xs")}</span>}</div></td>
           <td><div className="ux-sqtr">{traitsTop(seen(id, r?.badges) || []).map(b => <BadgeIcon key={b} id={b} size={14} />)}</div></td>
@@ -17188,7 +17193,7 @@ export default function App() {
       if (n) { const live = !n.batch && !k.startsWith("new:") && ucLive(T, n);
         return (
         <tr key={i} {...common} className={"ux-uce-r ux-uce-staged" + (on ? " ux-on" : "")} onClick={() => setUcPick(on ? null : i)}>
-          <td><span className="ux-uce-pos" style={{ color: POS_CLR[posList(n.pos)[0]] || POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: POS_CLR[posList(n.pos)[0]] || POS_CLR[place] }}>{place === SUB ? posList(n.pos)[0] || "–" : place}</span></td>
           <td><div className="ux-sqn"><span className="ux-sqf" aria-hidden="true"><PlayerShot name={n.name} size="100%" /></span><span className="ux-strong ux-sqnm"><SlideName text={fullDisplayName(n.name)} /></span><span className="ux-uce-new">New</span></div></td>
           <td /><td /><td className="ux-n" style={mono}>{n.born ? ageOf(n.born) : "–"}</td>
           <td className="ux-c">{n.ovr != null ? uxBadge(n.ovr) : <span className="ux-dim">Blank</span>}</td>
@@ -17198,7 +17203,7 @@ export default function App() {
       if (wr) { const w = wr.rec;
         return (
         <tr key={i} className="ux-uce-r ux-uce-waiting" title="Waiting For Review">
-          <td><span className="ux-uce-pos" style={{ color: POS_CLR[posList(w.pos)[0]] || POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: POS_CLR[posList(w.pos)[0]] || POS_CLR[place] }}>{place === SUB ? posList(w.pos)[0] || "–" : place}</span></td>
           <td><div className="ux-sqn"><span className="ux-sqf" aria-hidden="true"><PlayerShot name={w.name} size="100%" /></span><span className="ux-sqnm"><SlideName text={fullDisplayName(w.name)} /></span></div></td>
           <td /><td /><td className="ux-n" style={mono}>{w.born ? ageOf(w.born) : "–"}</td>
           <td className="ux-c">{w.ovr != null ? uxBadge(w.ovr) : <span className="ux-dim">Blank</span>}</td>
@@ -17207,7 +17212,7 @@ export default function App() {
       return (
         <tr key={i} {...common} className={"ux-uce-r ux-uce-open" + (on || (ucPick == null && lit === i) ? " ux-on" : "") + (swapOn ? " ux-uce-target" : "")}
           onClick={() => { if (swapOn) { moveTo(ucSwap, i); return; } setUcPick(on ? null : i); setUcForOff(false); }}>
-          <td><span className="ux-uce-pos" style={{ color: POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: POS_CLR[place] }}>{labTxt(place)}</span></td>
           <td colSpan={6}><div className="ux-uce-add"><span className="ux-uce-plus"><i aria-hidden="true">{uxIcon("plus", "ux-xs")}</i>{on || (ucPick == null && lit === i) ? (nt ? "Pick From Nationals" : "Choosing") : nt ? "Call Up" : "Add Player"}</span></div></td>
         </tr>);
     };
@@ -17362,17 +17367,17 @@ export default function App() {
     const row = (i) => { const v = raw[i], on = ucPick === i, place = lab[i];
       if (typeof v === "string") { const r = recNow(v);
         return (<tr key={i} className={"ux-uce-r" + (on ? " ux-on" : "")} onClick={() => setUcPick(on ? null : i)}>
-          <td><span className="ux-uce-pos" style={{ color: POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: POS_CLR[place] }}>{labTxt(place)}</span></td>
           <td><div className="ux-sqn"><span className="ux-sqf" aria-hidden="true"><PlayerShot name={r?.name || ""} size="100%" /></span><span className="ux-strong ux-sqnm"><SlideName text={fullDisplayName(r?.name || v)} /></span></div></td>
           <td className="ux-n" style={mono}>{r?.born ? ageOf(r.born) : "–"}</td><td className="ux-c">{manBadge(v, r?.ovr)}</td>
           <td className="ux-c"><button type="button" className="ux-btnreset ux-cb-x" aria-label="Take Out" onClick={(e) => { e.stopPropagation(); const s = padSq(c.squad); s[i] = null; shSetClub(k, { squad: s }); }}>{uxIcon("close", "ux-xs")}</button></td></tr>); }
       if (v) return (<tr key={i} className={"ux-uce-r ux-uce-staged" + (on ? " ux-on" : "")} onClick={() => setUcPick(on ? null : i)}>
-          <td><span className="ux-uce-pos" style={{ color: POS_CLR[posList(v.pos)[0]] || POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: POS_CLR[posList(v.pos)[0]] || POS_CLR[place] }}>{place === SUB ? posList(v.pos)[0] || "–" : place}</span></td>
           <td><div className="ux-sqn"><span className="ux-sqf" aria-hidden="true"><PlayerShot name={v.name} size="100%" /></span><span className="ux-strong ux-sqnm"><SlideName text={fullDisplayName(v.name)} /></span><span className="ux-uce-new">New</span></div></td>
           <td className="ux-n" style={mono}>{v.born ? ageOf(v.born) : "–"}</td><td className="ux-c">{v.ovr != null ? uxBadge(v.ovr) : <span className="ux-dim">Blank</span>}</td>
           <td className="ux-c"><button type="button" className="ux-btnreset ux-cb-x" aria-label="Take Out" onClick={(e) => { e.stopPropagation(); const s = padSq(c.squad); s[i] = null; shSetClub(k, { squad: s }); }}>{uxIcon("close", "ux-xs")}</button></td></tr>);
       return (<tr key={i} className={"ux-uce-r ux-uce-open" + (on ? " ux-on" : "")} onClick={() => setUcPick(on ? null : i)}>
-          <td><span className="ux-uce-pos" style={{ color: POS_CLR[place] }}>{place}</span></td>
+          <td><span className="ux-uce-pos" style={{ color: POS_CLR[place] }}>{labTxt(place)}</span></td>
           <td colSpan={4}><div className="ux-uce-add"><span className="ux-uce-plus"><i aria-hidden="true">{uxIcon("plus", "ux-xs")}</i>{on ? "Pick Beside" : "Add Player"}</span></div></td></tr>);
     };
     return (
@@ -17543,7 +17548,7 @@ export default function App() {
                   onBlur={e => { const y = Math.round(+e.target.value); if (y >= 14 && y <= 60 && y !== age) upd({ born: edBornFor(y), bornSet: true }); }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} />
                 <button type="button" className="ux-btnreset ux-cb-x" title="Another Date For This Age" aria-label="Another Date For This Age" disabled={!f.born} onClick={() => upd({ born: edBornFor(ageOf(f.born)), bornSet: true })}>{uxIcon("dice", "ux-s")}</button></span></div>
               <div className="ux-uce-f"><span>Joins</span><UxSidePick label="Joins" value={f.side || ""} groups={edSideChoices(true, true)} placeholder="Search Clubs" onPick={it => { const s = it.k || null, Tn = s ? edTeamRec(s) : null; upd({ side: s, at: Tn ? ucOpen(Tn)[0] ?? null : null }); }} /></div>
-              {T && <label className="ux-uce-f"><span>Place</span>{uxPick("Place", f.at != null ? String(f.at) : "", [["", "Best Fit"], ...opens.map(i => [String(i), `${lab[i]}, ${i < 11 ? "Eleven" : "Bench"}`])], v => upd({ at: v === "" ? null : +v }))}</label>}
+              {T && <label className="ux-uce-f"><span>Place</span>{uxPick("Place", f.at != null ? String(f.at) : "", [["", "Best Fit"], ...opens.map(i => [String(i), lab[i] === SUB ? "Bench" : `${lab[i]}, ${i < 11 ? "Eleven" : "Bench"}`])], v => upd({ at: v === "" ? null : +v }))}</label>}
               {shCollege(f.side) && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(f.grad ?? gradFor(age)) || 1), YEARS.map((y, i) => [String(i + 1), y]), v => upd({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
             </div>), false)}
           {uxPanel("On Save", null, (
@@ -18895,14 +18900,14 @@ export default function App() {
             : statSeasons.length > 0 && uxPick("Season", ss?.id || "", statSeasons.map(s => [s.id, uxSeasonName(s)]), setUxStatSeason)) : <span className="ux-chip" style={mono}>{t.formation || "4-3-3"}</span>}</>),
             uxSqView === "list" ? (
             <div className="ux-pbody"><table className="ux-tbl ux-sq">
-              <colgroup><col style={{ width: 66 }} /><col /><col style={{ width: 62 }} /><col style={{ width: 32 }} /><col style={{ width: 34 }} /><col style={{ width: 44 }} /><col style={{ width: 50 }} />
+              <colgroup><col style={{ width: 78 }} /><col /><col style={{ width: 62 }} /><col style={{ width: 32 }} /><col style={{ width: 34 }} /><col style={{ width: 44 }} /><col style={{ width: 50 }} />
                 <col style={{ width: 30 }} /><col style={{ width: 26 }} /><col style={{ width: 26 }} /><col style={{ width: 44 }} /></colgroup>
               <thead><tr><th>Pos</th><th>Player</th><th>Traits</th><th>{isNT ? "Club" : "Nat"}</th><th className="ux-n">Age</th><th className="ux-c">Rtg</th><th className="ux-n">Value</th>
                 <th className="ux-n">GP</th><th className="ux-n">G</th><th className="ux-n">A</th><th className="ux-n">Avg</th></tr></thead>
               <tbody>{xi.map(squadRow)}<tr className="ux-sep"><td colSpan={11} /></tr>
                 {benchPlaces(t, bench, isNT).map((p, i) => p.vacant ? (
                   <tr key={"v" + i} className="ux-vac">
-                    <td><span className="ux-pos">{p.lab}</span></td><td><div className="ux-sqn"><span className="ux-sqf ux-open" aria-hidden="true" />Vacant</div></td>
+                    <td><span className="ux-pos">{labTxt(p.lab)}</span></td><td><div className="ux-sqn"><span className="ux-sqf ux-open" aria-hidden="true" />Vacant</div></td>
                     <td /><td /><td /><td /><td /><td /><td /><td /><td />
                   </tr>) : squadRow(p, 100 + i))}</tbody>
             </table></div>
@@ -18917,7 +18922,7 @@ export default function App() {
                 <div className="ux-bn-h">Bench</div>
                 <div className="ux-bn-l" role="list">{benchPlaces(t, bench, isNT).map((p, i) => { if (p.vacant) return (
                     <div key={i} role="listitem" className="ux-bn-m ux-vac"><span className="ux-bn-nm">Vacant</span>
-                      <span className="ux-bn-c"><span className="ux-bn-tok ux-open" /><span className="ux-pl-pos" style={mono}>{p.lab}</span></span></div>);
+                      <span className="ux-bn-c"><span className="ux-bn-tok ux-open" /><span className="ux-pl-pos" style={mono}>{labTxt(p.lab)}</span></span></div>);
                   const nm = p.fullName || p.name, pos = posOf(p), { last } = splitSurname(nm, p.name), own = p.own?.length ? p.own : [pos];
                   const ovr = seen(p.rid, p.ovr ?? t.skill), place = p.lab || p.pos, oop = uxOop(own, place);
                   return (
@@ -23611,7 +23616,7 @@ export default function App() {
       return uxPanel("Team Sheet", sw, view === "bench" ? (
         <div className="ux-pbody"><div className="ux-mbench" aria-label="Bench">
           {(sh[side].places || bench).map((p, i) => { if (p.vacant) return (
-              <div key={i} className="ux-mb-row ux-vac"><span className="ux-pos" style={mono}>{p.lab}</span><span className="ux-mb-n">Vacant</span><span /></div>);
+              <div key={i} className="ux-mb-row ux-vac"><span className="ux-pos" style={mono}>{labTxt(p.lab)}</span><span className="ux-mb-n">Vacant</span><span /></div>);
             const nm = p.fullName || p.name, pos = benchSpos(p, playerByName.get(nm)) || p.pos, ovr = seen(p.rid, p.ovr ?? t.skill);
             return (
               <div key={i} className="ux-mb-row">

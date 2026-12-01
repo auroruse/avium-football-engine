@@ -32,10 +32,14 @@ const ovr = new Map(rec.players.map(p => [p.id, p.ovr]));
 const posOfRec = new Map(rec.players.map(p => [p.id, p.pos || []]));
 const h = { labels: (t) => slotLabels(sposFor, String(t.formation).trim(), t.squad.length, !["AVIUM", "ARTERRA"].includes(t.file)), fit: posFitCost, ovr: (id) => ovr.get(id) ?? 0, pos: (id) => posOfRec.get(id) || [] };
 const ids = (t) => t.squad.map(v => idOf(v) ?? null);
-// A bench place as clubs laid it out before 13 October 2026 (the five, then the six), where it stands now in line order
-// (src/data/positions.js clubBenchOrder): the cases below were written against the old places and keep their men.
-const old = (t, i) => { if (i < 11 || t.squad.length <= 16 || ["AVIUM", "ARTERRA"].includes(t.file)) return i;
-  return 11 + R.clubBenchOrder(sposFor(String(t.formation).trim()).map(p => R.POS_GROUP[p] || "MID")).indexOf(i - 11); };
+// A bench place as clubs laid it out before 13 October 2026 (the five, then the six), as a man of that group on the bench
+// now: club benches have no places since 2 December 2026 (src/data/squads.js sortBench), so the cases below, written
+// against the old places, take the man of the same line (the k-th of it), else any substitute.
+const old = (t, i) => { if (i < 11 || ["AVIUM", "ARTERRA"].includes(t.file)) return i;
+  const lay = [...R.CLUB_BENCH, ...R.clubBenchRest(sposFor(String(t.formation).trim()).map(p => R.POS_GROUP[p] || "MID"))], g = lay[i - 11];
+  const k = lay.slice(0, i - 11).filter(x => x === g).length, grp = (id) => R.POS_GROUP[[].concat(rec.players.find(p => p.id === id)?.pos || [])[0]];
+  const men = ids(t).map((v, j) => [v, j]).filter(([v, j]) => j >= 11 && v), of = men.filter(([v]) => grp(v) === g);
+  return (of[k] || of[0] || men[(i - 11) % Math.max(1, men.length)] || [null, i])[1]; };
 const ED = "mrrv533-creator", OV = "auroruse", NCH_ED = "auroruse";       // ALE's editor; the overseer (who also edits NCH)
 const A = rec.teams.find(t => t.file === "ALE" && t.code === "ARM"), A2 = rec.teams.find(t => t.file === "ALE" && t.code === "HAN");
 const B = rec.teams.find(t => t.file === "NCH" && t.code === "SPK");
@@ -391,7 +395,10 @@ console.log("the sheet (12 October 2026)");
   const sq = ids(A), open = [...sq]; open[old(A, 12)] = null; const T = after(plan(OV, { teams: { [teamKey(A)]: { squad: open } } }).apply), at = old(A, 12);
   const s = plan(OV, { new: [{ id: "n9", what: "players", name: "Hans MUSTER", nat: "ALE", born: "1910-05-05", pos: ["ST"], ovr: 70, side: teamKey(A), at }] }, [], T);
   const n = s.apply && after(s.apply, T), club = n?.teams.find(t => t.id === A.id), p9 = n?.players.find(x => x.name === "Hans MUSTER");
-  ok("a new man typed into a place goes to that place", !s.errors.length && !!p9 && club.squad.map(idOf).indexOf(p9.id) === at, [s.errors, club?.squad]); }
+  // A club's bench has no places since 2 December 2026: a man typed onto it joins it in line order (squads.js sortBench).
+  const got = club?.squad.map(idOf) || [];
+  ok("a new man typed onto a club's bench joins it in line order", !s.errors.length && !!p9 && got.indexOf(p9.id) >= 11
+    && JSON.stringify(R.sortBench(got, (id) => (n.players.find(x => x.id === id)?.ovr), (id) => (n.players.find(x => x.id === id)?.pos))) === JSON.stringify(got), [s.errors, club?.squad]); }
 { // A new club with new men of its own and its time wasting. Fourteen men from any of the nation's clubs that has one in
   // that place: taking the first fourteen clubs came up a man short once one of them opened it (15 October 2026).
   const clubs = rec.teams.filter(t => t.file === "ALE" && t.id !== A.id), squad = clubs.map(t => ids(t)[old(t, 15)]).filter(Boolean).slice(0, 14);

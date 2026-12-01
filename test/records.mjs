@@ -14,7 +14,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FIELD, isSlot, sheetsFromRecords } from "../src/data/sheets.js";
 import { dumpRecords, playerRecord } from "../src/data/draft.js";
-import { CLUB_BENCH, clubBench, fitsPlace, posList } from "../src/data/positions.js";
+import { posList } from "../src/data/positions.js";
+import { sortBench } from "../src/data/squads.js";
 import { recordProblems, teamOvr } from "../src/data/schema.js";
 import { nationWorlds, teamWorld } from "../src/data/worlds.js";
 
@@ -160,6 +161,15 @@ else if (cmd === "export") {
   mkdirSync(dir, { recursive: true });
   for (const [file, text] of Object.entries(S)) writeFileSync(join(dir, file + ".tsv"), text);
   console.log(`${Object.keys(S).length} sheets written to ${dir}`);
+} else if (cmd === "bench") {
+  // Every club's bench into line order, strongest first in each line (src/data/squads.js sortBench).
+  const R0 = records(), P0 = new Map(R0.players.map(p => [p.id, p])), id = (v) => (typeof v === "string" ? v : v?.id);
+  let n = 0;
+  for (const t of R0.teams) { if (["AVIUM", "ARTERRA"].includes(t.file) || !Array.isArray(t.squad)) continue;
+    const sq = sortBench(t.squad, (v) => P0.get(id(v))?.ovr, (v) => P0.get(id(v))?.pos);
+    if (JSON.stringify(sq) !== JSON.stringify(t.squad)) { t.squad = sq; n++; } }
+  if (n) writeFileSync(join(DATA, "teams.json"), dumpRecords(R0.teams));
+  console.log(`${n} club benches put in line order`);
 } else if (cmd === "check") {
   const S = sheetsFromRecords(records());
   let bad = 0;
@@ -184,16 +194,12 @@ else if (cmd === "export") {
   const P = records().players, byId = new Map(P.map(r => [r.id, r]));
   for (const r of P) { const raw = Array.isArray(r.pos) ? r.pos : [];
     if (!raw.length || raw.length > 2 || posList(raw).length !== raw.length) { bad++; if (bad < 40) console.log(`${r.name} (${r.id}) has positions ${JSON.stringify(r.pos)}`); } }
-  // A man in another group's bench place is the editor's choice, marked in the app: counted here, refused nowhere. A club's
-  // bench places in line order (src/data/positions.js clubBench), from its eleven's groups as Slots.tsv has them.
-  const LINE = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
-  const SLOTS = new Map(readFileSync(join(PRE, "Slots.tsv"), "utf8").trim().split("\n").slice(1).map(l => l.split("\t")).map(c => [c[0], [...c[2]].map(x => LINE[x])]));
+  // A club's bench in line order, strongest first in each line (src/data/squads.js sortBench; user, 2 December 2026).
   let odd = 0;
   for (const t of T) { if (NATIONAL.has(t.file)) continue;
-    const g = SLOTS.get(String(t.formation).trim()), lab = t.squad.length > 16 && g ? clubBench(g) : CLUB_BENCH;
-    t.squad.slice(11).forEach((v, i) => { const id = typeof v === "string" ? v : v?.id, r = id && byId.get(id);
-      if (r && lab[i] && !fitsPlace(r.pos, lab[i])) odd++; }); }
-  if (odd) console.log(`${odd} club substitutes sit in another group's bench place (allowed; the Editor marks them)`);
+    const sq = t.squad.map(v => (typeof v === "string" ? v : v?.id) || null);
+    if (JSON.stringify(sortBench(sq, (id) => byId.get(id)?.ovr, (id) => byId.get(id)?.pos)) !== JSON.stringify(sq)) odd++; }
+  if (odd) console.log(`${odd} club benches out of line order (node test/records.mjs bench)`);
   // The records' shape (src/data/schema.js): every name and place as the rulebook keeps them, every side's rating its eleven's.
   const all = records(), natW = nationWorlds(all.teams);
   const shape = recordProblems({ ...all, leagues: L }, { teamKey: (t) => t.id || t.file + "|" + t.code, worldOf: (t) => teamWorld(t, natW) });

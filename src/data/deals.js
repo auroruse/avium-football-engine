@@ -151,7 +151,7 @@ export function dealPlan(rec, draft, deal, h) {
       sq[at] = m.id; placed.push({ id: m.id, i: at, was: left.find(x => x.i === at)?.was || null });
     }
     // Then the club reorganises for its best eleven and bench with the men it now has (squads.js bestSquad).
-    const fin = after > len ? sq : bestSquad(arrangeBench(sq, lab, (id) => posList(h.pos?.(id)), fitsPlace), lab, (id) => h.ovr(id), (id) => posList(h.pos?.(id)), true);
+    const fin = after > len ? sq : bestSquad(arrangeBench(sq, lab, (id) => posList(h.pos?.(id)), fitsPlace, (id) => h.ovr(id)), lab, (id) => h.ovr(id), (id) => posList(h.pos?.(id)), true);
     // Managers: one a side. A man coming in takes the dugout and brings his style.
     const mGo = moves.filter(m => m.kind === "manager" && m.from === k), mCome = moves.filter(m => m.kind === "manager" && m.to === k);
     const mWas = idOf(t.manager) ?? null;

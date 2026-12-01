@@ -32,6 +32,7 @@ export const posText = (v) => posList(v).join("/");
 // sheet's bench man, a group; `b` a position or a bench place's group, which any of its positions fills at no cost. An
 // empty list is a man whose positions are not known, who fits anywhere as every man did before they had them.
 export function posFitCost(a, b) {
+  if (a === SUB || b === SUB) return 0;
   if (Array.isArray(a)) { if (!a.length) return b === "GK" ? 1000 : 0; return Math.min(...a.map(x => posFitCost(x, b))); }
   if (GROUP_POS[a] && a !== "GK") return Math.min(...GROUP_POS[a].map(x => posFitCost(x, b)));
   if (GROUP_POS[b] && b !== "GK") return POS_GROUP[a] === b ? 0 : Math.min(...GROUP_POS[b].map(x => posFitCost(a, x)));
@@ -40,7 +41,7 @@ export function posFitCost(a, b) {
   return Math.abs(A[0] - B[0]) + 1.2 * Math.abs(A[1] - B[1]);
 }
 // Whether a man's positions include a place: the position itself, or one of a bench place's group.
-export const fitsPlace = (own, place) => { const l = posList(own); return !l.length || (GROUP_POS[place] ? l.some(p => POS_GROUP[p] === place) : l.includes(place)); };
+export const fitsPlace = (own, place) => { if (place === SUB) return true; const l = posList(own); return !l.length || (GROUP_POS[place] ? l.some(p => POS_GROUP[p] === place) : l.includes(place)); };
 // Which of his positions he plays a place from: the place itself if it is his, else whichever of his two costs him less
 // there (POS_DROP), the nearer where they cost the same. The engine plays him from the same one (src/engine/attributes.ts
 // meOwnFor). Taken as the nearer alone, a striker and right winger at left wing played it as a striker, two down, where a
@@ -70,9 +71,15 @@ export const clubBenchRest = (groups) => {
 export const clubBenchOrder = (groups) => [...CLUB_BENCH, ...clubBenchRest(groups)].map((g, i) => [g, i])
   .sort((a, b) => GROUPS.indexOf(a[0]) - GROUPS.indexOf(b[0]) || a[1] - b[1]).map(([, i]) => i);
 export const clubBench = (groups) => { const g = [...CLUB_BENCH, ...clubBenchRest(groups)]; return clubBenchOrder(groups).map(i => g[i]); };
+// A CLUB'S BENCH HAS NO PLACES (user, 2 December 2026: "Remove bench slot restrictions: Just automatically reorganize into
+// GK-DEF-MID-FWD order, by OVR within each"): every club bench place is SUB, which any man fills at no cost, and the
+// substitutes stand in line order, strongest first in each line (src/data/squads.js sortBench). CLUB_BENCH and clubBench
+// stay for the engine (src/sim/core.ts buildSquad), whose substitutions go by each man's own positions. A national
+// side's bench still mirrors its eleven.
+export const SUB = "SUB";
 export const slotLabels = (sposFor, formation, n, club = false) => {
   const xi = sposFor(String(formation || "4-3-3").trim()), groups = xi.map(p => POS_GROUP[p] || "MID");
-  return [...xi, ...(n <= 16 ? CLUB_BENCH : club ? clubBench(groups) : groups)].slice(0, n);
+  return [...xi, ...(club ? Array(Math.max(0, n - 11)).fill(SUB) : n <= 16 ? CLUB_BENCH : groups)].slice(0, n);
 };
 
 // WHAT A MAN IS WORTH OUT OF POSITION, as a rating: about what the skills of his own position cost him in the place he
@@ -100,6 +107,7 @@ export const POS_DROP = {
 };
 // POS_DROP END
 export const posDrop = (own, place) => {
+  if (place === SUB) return 0;
   const l = posList(own);
   if (l.length && place !== "GK" && GROUP_POS[place]) { if (l.some(p => POS_GROUP[p] === place)) return 0;
     const ds = GROUP_POS[place].map(q => posDrop(l, q)); return ds.includes(null) ? null : Math.min(...ds); }

@@ -124,9 +124,17 @@ export const booksSet = (rec) => new Set(bookClubs(rec).map(teamKey));
 // (`scale`, in the latest closed books).
 export const wageWeight = (peak, uncut = false) => { const v = Math.max(peak || 0, 1), k = F.WAGE_KNEE;
   return uncut || v <= k ? Math.pow(v / 1e6, F.WAGE_POW) : Math.pow(k / 1e6, F.WAGE_POW) * Math.pow(v / k, F.WAGE_TOP_POW); };
-export const playerWeight = (p, uncut = false) => (p?.ovr == null ? 0 : wageWeight(wageValue(p.ovr, posList(p.pos)[0] || "CM"), uncut));
+// AN ANCC ROOKIE (user, 2 December 2026: "make ANCC rookies have lower wage demands"; three seasons, half): a man out of
+// the colleges earns half a man's wage for his rating and position until two seasons after the year his class left
+// (grad): in 1937 the classes of 1935 and 1936, and any man out early. `season` is the season the wage is paid in; without
+// one nobody counts as a rookie. The league's pay per weight is set on the full weights (uncut), so the saving is the
+// club's.
+export const ROOKIE_SEASONS = 2, ROOKIE_PAY = 0.5;
+export const isRookie = (p, season) => p?.grad != null && season != null && +p.grad >= season - ROOKIE_SEASONS;
+export const playerWeight = (p, uncut = false, season = null) => (p?.ovr == null ? 0
+  : wageWeight(wageValue(p.ovr, posList(p.pos)[0] || "CM"), uncut) * (!uncut && isRookie(p, season) ? ROOKIE_PAY : 1));
 export const managerWeight = (m) => (m?.ovr == null ? 0 : F.MANAGER * wageWeight(wageBase(m.ovr)));
-export const wageOf = (p, scale) => round(playerWeight(p) * (scale || 0));
+export const wageOf = (p, scale, season = null) => round(playerWeight(p, false, season) * (scale || 0));
 export const managerWage = (m, scale) => round(managerWeight(m) * (scale || 0));
 
 // A draft pick's worth by its number, about two-thirds of what the man that deep in a class is worth (ratings hidden, the
@@ -284,7 +292,7 @@ export function seasonBooks(rec, cities, arc) {
       wealth, follow: fan.follow, share: fan.share, following: Math.round(following), home: Math.round(fan.home), where: fan.where,
       capacity, capEst: !cap0, crowd: Math.round(crowd), ticket: +ticket.toFixed(2), games: home + cupHome,
       year, filed: !!row, place, of: n, rank, runs, ops, away: Math.round(away), honours: { titles: f.titles, cup: f.cup, cwc: f.cwc, cws: f.cws }, lines, income,
-      weight: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id)), 0),
+      weight: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id), false, year), 0),
       uncut: t.squad.map(idOf).filter(Boolean).reduce((a, id) => a + playerWeight(pBy.get(id), true), 0), mgrWeight: managerWeight(mgr) });
   }
   // What each league pays: a share of its clubs' income, over its men's weights.

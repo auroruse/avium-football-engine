@@ -11,7 +11,7 @@
 // nationality, traits) is never an editor's, but an editor may ask the overseer to change one of their own players'
 // positions. A league's name, tier and cup are its nation's editors' to change outright.
 import { applyDraft, draftChanges, draftWith, idOf, teamKey } from "./draft.js";
-import { arrangeBench, placeFor, without } from "./squads.js";
+import { arrangeBench, openBench, placeFor, without } from "./squads.js";
 import { dealEffect, dealHasMoney, dealLocks, dealMoney, dealOut, dealPlan, dealSides, finCopy, spend } from "./deals.js";
 import { tradeMoves } from "./trades.js";
 import { STYLE_LBL } from "./styles.js";
@@ -205,7 +205,7 @@ function placesOf(rec) {
 // A manager coming in takes the side's dugout and brings his style; his old side is left without one.
 // Each bench place keeps its group (src/data/positions.js): after men come and go the substitutes are sorted into the
 // places their positions fit, where the bench allows. A place that cannot be fitted shows in the app; it refuses nothing.
-const benchSorted = (sq, lab, h) => (h.pos ? arrangeBench(sq, lab, (id) => h.pos(id), fitsPlace) : sq);
+const benchSorted = (sq, lab, h) => (h.pos ? arrangeBench(sq, lab, (id) => h.pos(id), fitsPlace, (id) => h.ovr?.(id)) : sq);
 function tradeDraft(rec, d, tr, h) {
   const errors = [], now = () => applyDraft(rec, d), cur = (k) => now().teams.find(t => teamKey(t) === k);
   const A = cur(tr.side), B = cur(tr.other), name = (id) => rec.players.find(p => p.id === id)?.name || id;
@@ -444,7 +444,10 @@ function createDraft(rec, d, n, h) {
       if (i < 0) return { errors: [`${side.name.trim()} has no free place for ${n.name}`] };
       // A man typed into a place of his own choosing stays in it (the Editor's Sheet, 12 October 2026): to the bench sort
       // he fits wherever he stands. One placed by best fit is sorted with the rest.
-      sq[i] = id; out = draftWith(out, rec, n.side, { squad: benchSorted(sq, lab, { ...h, pos: (x) => (x === id ? (at >= 0 ? [] : posList(n.pos)) : h.pos?.(x)) }) }, "teams"); }
+      // A club bench has no places (2 December 2026): there he takes his line and rating like the rest.
+      const free = openBench(lab);
+      sq[i] = id; out = draftWith(out, rec, n.side, { squad: benchSorted(sq, lab, { ...h, pos: (x) => (x === id ? (at >= 0 && !free ? [] : posList(n.pos)) : h.pos?.(x)),
+        ovr: (x) => (x === id ? n.ovr : h.ovr?.(x)) }) }, "teams"); }
     return { errors: [], d: out, id };
   }
   if (n.what === "managers") {
@@ -464,7 +467,8 @@ function createDraft(rec, d, n, h) {
     if (side) { const { sq, at } = placesForMen(side, n.men, h);
       if (at.size < n.men.length) return { errors: [`${side.name.trim()} has room for ${at.size} of the ${n.men.length}`] };
       const placed = sq.map(v => (typeof v === "string" && v.startsWith("#") ? ids[+v.slice(1)] : v)), mine = new Map(ids.map((x, k) => [x, posList(n.men[k].pos)]));
-      out = draftWith(out, rec, n.side, { squad: benchSorted(placed, h.labels(side), { ...h, pos: (x) => mine.get(x) || h.pos?.(x) }) }, "teams"); }
+      const mOvr = new Map(ids.map((x, k) => [x, n.men[k].ovr]));
+      out = draftWith(out, rec, n.side, { squad: benchSorted(placed, h.labels(side), { ...h, pos: (x) => mine.get(x) || h.pos?.(x), ovr: (x) => (mOvr.has(x) ? mOvr.get(x) : h.ovr?.(x)) }) }, "teams"); }
     return { errors: [], d: out };
   }
   if (n.what === "leagues") {
