@@ -22,7 +22,7 @@
 {"id":"p0021","name":"Ephraim SNYDER","nat":"PON","ovr":75,"born":"1905-07-02","pos":["RB"],"badges":["longball","manon:1"],"played":1936},
 {"id":"p0022","name":"Sven REIER","nat":"ALE","ovr":77,"born":"1907-11-27","pos":["DM"],"badges":["manon:1","pressresistant:1"],"played":1936},
 {"id":"p0023","name":"Kiyoshi MURANDIN","nat":"NKI","ovr":76,"born":"1906-07-17","pos":["DM","CM"],"badges":["longball:2"],"played":1936},
-{"id":"p0024","name":"Léon MAZET","nat":"ARV","ovr":94,"born":"1912-12-03","pos":["AM"],"badges":["trickster:3","firsttouch:2","disguise:1"],"played":1936},
+{"id":"p0024","name":"Léon MAZET","nat":"ARV","ovr":94,"born":"1912-12-03","pos":["LW","AM"],"badges":["trickster:3","firsttouch:2","disguise:1"]},
 {"id":"p0025","name":"Leon BIERHALS","nat":"ALE","ovr":80,"born":"1908-10-15","pos":["AM"],"badges":["finisher","strong:1","greedy:1"],"played":1936},
 {"id":"p0026","name":"Kamron CHANCELLOR","nat":"HOL","ovr":91,"born":"1905-10-21","pos":["AM"],"badges":["quickstep:2","strong:2","ridestackles:2"],"played":1936},
 {"id":"p0027","name":"Vilmos SZILÁGYI","nat":"TUR","ovr":81,"born":"1910-11-15","pos":["ST"],"badges":["drawsfoul"],"played":1936},
