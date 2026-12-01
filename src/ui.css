@@ -1602,7 +1602,7 @@ tr.ux-vac { cursor: default; }
 .ux-ft2-bs.ux-r .ux-ft2-bx { flex-direction: row-reverse; }
 .ux-ft2-bx .ux-ft2-t { font-size: 17px; font-weight: 700; letter-spacing: .08em; color: #fff; }
 .ux-ft2-cmp { position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center; align-items: center; gap: 8px; height: 12px; }
-.ux-ft2-cmp img { height: 28px; width: auto; margin-right: 6px; object-fit: contain; }
+.ux-ft2-cmp img { height: 28px; width: auto; object-fit: contain; }
 .ux-ft2-cmp i { flex: none; width: 4px; height: 12px; background: var(--ux-accent); transform: skewX(-20deg); }
 .ux-ft2-cmp .ux-ft2-t { font-size: 15px; font-weight: 700; letter-spacing: .14em; white-space: nowrap; }
 .ux-ft2-sco { position: absolute; left: 50%; width: 400px; margin-left: -200px; display: grid; grid-template-columns: 1fr 36px 1fr; align-items: center;
@@ -3438,3 +3438,37 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 
 /* A pick badge holds the ANCC logo (App.tsx PickMark), not a lettered disc. */
 .ux-rq-pk, .ux-tr-pkc, .ux-trl-pk { background: none; }
+
+/* ── A nation's leagues and clubs (Moukden and Kirin, 1 December 2026; design/mock/nation-leagues.html) ──────────────────
+   Each division a column under the banner, all on one screen; a table longer than its column scrolls inside it. Every
+   row's parts sit on one centre line: the crest, the name, the figures, the form chips and the badge. */
+.ux-nat-body { display: flex; flex-direction: column; overflow: hidden; }
+.ux-nlg { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; padding: 12px; }
+.ux-nlg-p { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--ux-panel); border: 1px solid var(--ux-line); border-radius: 3px; }
+.ux-nlg-h { flex: none; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-bottom: 1px solid var(--ux-line); }
+.ux-nlg-h > img, .ux-nlg-h > svg { flex: none; display: block; }
+.ux-nlg-hd { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.ux-nlg-name { font-size: 14px; font-weight: 700; line-height: 16px; color: var(--ux-text); }
+.ux-nlg-mvp { display: flex; align-items: center; gap: 5px; height: 14px; font-size: 11px; line-height: 14px; color: var(--ux-text-3); white-space: nowrap; }
+.ux-nlg-mvp b { font-weight: 500; color: var(--ux-text-2); }
+.ux-nlg-mvp > img, .ux-nlg-mvp > svg { display: block; flex: none; }
+.ux-nlg-mvp:not(:disabled):hover b { color: var(--ux-text); }
+.ux-nlg-star { display: block; flex: none; width: 13px; height: 13px; fill: var(--ux-gold); }
+.ux-nlg-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ux-line-2) transparent; }
+.ux-nlg-t th { height: 20px; font-size: 10.5px; }
+.ux-nlg-t td { height: 17px; line-height: 17px; vertical-align: middle; }
+.ux-nlg-t th:first-child, .ux-nlg-t td:first-child { padding-left: 10px; }
+.ux-nlg-club { display: flex; align-items: center; gap: 8px; min-width: 0; height: 17px; }
+.ux-nlg-club > img, .ux-nlg-club > svg { display: block; flex: none; }
+.ux-nlg-form { display: flex; align-items: center; gap: 2px; height: 17px; }
+.ux-nlg-form i { display: block; width: 14px; height: 13px; border-radius: 2px; font-size: 8.5px; font-weight: 700; line-height: 13px; text-align: center; font-style: normal; }
+.ux-nlg-form .ux-w { background: var(--ux-win-bg); color: var(--ux-win); }
+.ux-nlg-form .ux-d { background: var(--ux-draw-bg); color: var(--ux-draw); }
+.ux-nlg-form .ux-l { background: var(--ux-loss-bg); color: var(--ux-loss); }
+.ux-nlg-mv { display: inline-flex; align-items: center; height: 17px; vertical-align: top; }
+.ux-nlg-mv.ux-up { color: var(--ux-up); } .ux-nlg-mv.ux-down { color: var(--ux-down); }
+.ux-nlg-confs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+.ux-nlg-confs > table:nth-child(odd) { border-right: 1px solid var(--ux-line); }
+.ux-nlg-confs > table:nth-child(n+3) { border-top: 1px solid var(--ux-line); }
+.ux-tbl tbody tr.ux-z-cwc td:first-child { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ux-gold) 70%, #b06a1a); }
+.ux-tbl tbody tr.ux-z-cws td:first-child { box-shadow: inset 3px 0 0 #aab6c8; }

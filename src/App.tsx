@@ -57,6 +57,10 @@ import { makePool, jobSeed, poolSize } from "./sim/pool";
 import { CM, FIT_MISS, FIT_OOP_DEPTH, FIT_POS_XY, FIT_ROLE_W, FIT_WEAK, FORMATIONS, FORM_SPOS, FPOS2, R, RNG, STRAT_DEF, STYLE_FIT_NEED, STYLE_FIT_SPOS, _fitOf, _fitParts, buildSquad, computeStyleFit, createMatchState, fill, fitEffOvr, fitRoleW, flipUrg, meBench, meFitFor, meFreshOut, meSide, meStrategyFor, parseOvr, pick, pitchSlots, quickPenShootout, runPositionalMatch, simFirstLeg, simJob, simPositionalMatch, simSecondLeg, simTwoLegMatch, sposFor, rolesFor, subCapFor } from "./sim/core";
 import participantsTSV from "./participants.tsv?raw";
 import { toBlob } from "html-to-image";
+import { groundBg } from "./groundArt.js";
+import cityPopRec from "./data/citypop.json";
+// A city's population, for what a drawn ground shows behind its far stand (src/groundArt.js).
+const cityPop = (c) => cityPopRec[String(c || "").normalize("NFC")] || 0;
 import { gifPalette, gifWriter } from "./gif";
 import { shotBlob, shotWarm } from "./shot.js";
 import { DOCS, DOC_MOVED, TRAIT_DOC, TRAIT_FAM_DOC, POS_NAME } from "./docs.js";
@@ -2189,6 +2193,8 @@ const NCH_ART = { "Nichirin League One": "nl1", "Nichirin League Two": "nl2", "S
 const nchArt = (name) => (name ? NCH_ART[LG.now.get(name) || name] || null : null);
 const OLD_THEMES = { nl1: "nichirin", nl2: "nichirin", stsc: "nichirin" };
 // A theme's match art: <id>.png stacked, <id>-line.png where it ships one.
+// The competitions outside the Nichirin set that ship a long banner, for the full-time line.
+const LINE_ART_OF = { "Club World Cup": "cwc", "Club World Shield": "cws" };
 const themeArtSrc = (id, line) => `${import.meta.env.BASE_URL}avium/banners/${id}${line && THEME_LINE_ART.has(id) ? "-line" : ""}.png`;
 // A var() that survives into a standalone .svg is invalid at computed-value time, and an invalid
 // fill falls back to black — which is exactly how the winner names and TBD exported black while
@@ -3763,20 +3769,6 @@ const uxYearOf = (s) => Math.floor(uxWhen(s) / 10);
 // one.
 const UX_COMP_ABBR = { allskyarnskan: "ALS", natl: "NL", western: "WCQ", eastern: "WCQ" };
 const uxCompAbbr = (s) => { const d = String(s?.id || "").split("/")[0]; return UX_COMP_ABBR[d] || d.toUpperCase(); };
-// A HOVER CARD PLACED WHERE IT CAN BE READ WHOLE: under what it describes when the panel's view has room for it there,
-// over it when it does not, and failing both on whichever side has more, kept inside the view. `at` holds the anchor's
-// centre, top and bottom and the view's top and bottom, in the coordinates of the card's container. The card is drawn
-// under the anchor first and measured before the browser paints, so a flip never shows.
-function UxPop({ at, children }) {
-  const ref = useRef(null);
-  const [h, setH] = useState(0);
-  useLayoutEffect(() => { const el = ref.current; if (el && el.offsetHeight !== h) setH(el.offsetHeight); });
-  const gap = 6, edge = 8, below = at.bottom + gap, above = at.top - gap - h;
-  const top = !h || below + h <= at.viewBottom - edge ? below
-    : above >= at.viewTop + edge ? above
-    : at.viewBottom - at.bottom >= at.top - at.viewTop ? Math.max(at.viewTop + edge, at.viewBottom - edge - h) : at.viewTop + edge;
-  return <div ref={ref} className="ux-pyr-card" style={{ top, left: `clamp(0px, ${at.x - 150}px, calc(100% - 300px))` }}>{children}</div>;
-}
 // A PLAYER'S PORTRAIT CUT OUT FOR A BANNER: his own picture (public/avium/players, transparent behind him) standing on the
 // banner's foot, or with none on file a drawn head and shoulders in the banner's own ink, since the app's placeholder is a
 // disc on white made for the round tokens. Keyed on the name where it is drawn, so the next man starts at his own picture.
@@ -13448,7 +13440,6 @@ export default function App() {
   const clubGroup = (t) => (t.league === MISC_LEAGUE ? t.comp || "Non-League" : t.league);
 
   // ── The Registry's pictures: the Atlas, a nation's pyramid, the dynasty bands ──
-  const [pyrHover, setPyrHover] = useState(null);                 // the crest under the pointer: { t, px, x, top, bottom, viewTop, viewBottom }
   const [dynHover, setDynHover] = useState(null);                 // the stripe under the pointer: "<comp>|<season id>"
   const teamByKey = useMemo(() => new Map(teams.filter(t => t.rkey).map(t => [t.rkey, t])), [teams]);
   const teamByArch = useMemo(() => { const m = new Map(); for (const t of teams) m.set(archKey(t.name), t); return m; }, [teams]);
@@ -19074,7 +19065,7 @@ export default function App() {
     const byName = new Map(r.g.clubs.map(t => [String(t.name).trim().normalize("NFC"), t]));
     const confs = lg.conferences.map(c => ({ name: c.name, clubs: (c.clubs || []).map(id => byName.get(nameOf.get(id))).filter(Boolean)
       .map(t => { const cl = ok ? confLine(text, archKey(t.name)) : null;
-        return { t, pos: cl?.pos ?? null, was: cl ? { comp: r.g.comp, pos: cl.pos, of: cl.of, season: L.s.season } : null }; })
+        return { t, cl, pos: cl?.pos ?? null, was: cl ? { comp: r.g.comp, pos: cl.pos, of: cl.of, season: L.s.season } : null }; })
       .sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0)) }));
     return { confs, text, ok };
   };
@@ -19099,55 +19090,111 @@ export default function App() {
       .sort((a, b) => uxWhen(b.s) - uxWhen(a.s) || b.t - a.t || b.cup - a.cup).slice(0, 5).reverse();
     // Every title the national side has won, the retired championships with them.
     const titles = pstats ? regRecord(nt).titles.filter(([c]) => UX_HONOURS.includes(c)).sort((a, b) => UX_HONOURS.indexOf(a[0]) - UX_HONOURS.indexOf(b[0])) : [];
-    const { tiers, pools, lasts, placeOf, rows } = uxNatLayout(n);
-    // The crest's place and how much of the pyramid the panel shows, in the pyramid's own coordinates.
-    const hoverAt = (e, t, x) => {
-      const el = e.currentTarget, pyr = el.closest(".ux-pyr"); if (!pyr) return;
-      const r = el.getBoundingClientRect(), p = pyr.getBoundingClientRect(), v = (el.closest(".ux-pbody") || pyr).getBoundingClientRect();
-      setPyrHover({ t, px: x || null, x: r.left + r.width / 2 - p.left, top: r.top - p.top, bottom: r.bottom - p.top, viewTop: v.top - p.top, viewBottom: v.bottom - p.top });
-    };
-    const club = (t, x, champ) => { const mv = x?.moved || x?.next; return (
-      <button key={t.id} type="button" className={"ux-btnreset ux-pyr-club" + (champ ? " ux-champ" : "") + (mv ? " ux-came-" + mv : "")} aria-label={t.name} onClick={() => openTeam(t)}
-        onMouseEnter={e => hoverAt(e, t, x)} onFocus={e => hoverAt(e, t, x)} onMouseLeave={() => setPyrHover(null)} onBlur={() => setPyrHover(null)}>
-        <span className="ux-pyr-crest"><TeamCrest team={t} size="100%" />
-          {mv && (
-            <span className={"ux-pyr-mv ux-" + mv} title={mv === "up" ? "Promoted" : "Relegated"}>
-              <UxArrow up={mv === "up"} /></span>)}
-        </span>
-        {x !== undefined && <span className={"ux-pyr-pos" + (champ ? " ux-gold" : "")} style={mono}>{x?.pos ?? "–"}</span>}
-      </button>); };
-    const rail = (key, head, list) => (
-      <div key={key} className="ux-pyr-row">
-        <div className="ux-pyr-head">{head}</div>
-        <div className="ux-pyr-rail" style={{ gridTemplateColumns: `repeat(${list.length}, minmax(0, 64px))` }}>{list}</div>
-      </div>);
-    const rowHead = (r) => (<>
-      <LeagueCrest league={r.g.comp} size={22} />
-      {uxArcBy.has(r.g.comp) || lgOfComp(r.g.comp)
-        ? <button type="button" className="ux-btnreset ux-pyr-name ux-a" onClick={() => openComp(r.g.comp)}>{r.g.name}</button>
-        : <span className="ux-pyr-name">{r.g.name}</span>}</>);
-    // A COLLEGE LEAGUE (DESIGN.md, The ANCC) is its conferences, two abreast, each in its last season's finishing order
-    // with the place under every crest, and the playoff's winner on gold (the user, 24 October 2026: "Split this into four
-    // conferences and have the results reflect properly"). A club the season file does not hold shows a dash, after the rest.
-    const confRail = (r) => {
-      const cf = uxNatConfs(r, lasts); if (!cf) return null;
-      const { confs, text, ok } = cf, won = ok ? tournWinner(text) : null, wonKey = won ? archKey(won) : null;
+    const { pools, lasts, rows } = uxNatLayout(n);
+    // ITS LEAGUES AND CLUBS (Moukden and Kirin, 1 December 2026; design/mock/nation-leagues.html): each division's last
+    // table in a column of its own, the college league's conferences two by two, all of it on one screen under the banner,
+    // each headed by its season's MVP. A table longer than its column scrolls inside it ("I don't expect any league to
+    // exceed 24 teams, but have it as a fallback"). The clubs are the division's now, in last season's finishing order,
+    // with any that came up or down after the rest (uxNatLayout); a zone is the colour at a row's left edge.
+    const ZONE_NAME = { champ: "Champions", cwc: "Club World Cup", cws: "Club World Shield", up: "Promoted", playoff: "Playoff", down: "Relegated" };
+    const lgRec = (comp) => (curRecs.leagues || []).find(l => l.name === comp || (l.formerly || []).includes(comp)) || null;
+    const head = (comp, name, s) => {
+      const m = s?.boards && Object.keys(s.boards).length ? seasonMVP(s.boards, null, MVP_PICKS[s.comp + "|" + s.season]) : null;
+      const mt = m ? teams.find(t => t.code === m.team && t.league === s.comp) || teams.find(t => t.code === m.team && !isIntlLeague(t.league)) || null : null;
+      const go = !!m && playerByName.has(m.player);
       return (
-        <div key={r.g.comp} className="ux-pyr-row">
-          <div className="ux-pyr-head">{rowHead(r)}</div>
-          <div className="ux-pyr-confs">{confs.map(c => (
-            <div key={c.name} className="ux-pyr-conf">
-              <div className="ux-pyr-cname">{c.name}</div>
-              <div className="ux-pyr-rail" style={{ gridTemplateColumns: `repeat(${c.clubs.length}, minmax(0, 64px))` }}>
-                {c.clubs.map(x => club(x.t, x, !!wonKey && archKey(x.t.name) === wonKey))}</div>
-            </div>))}</div>
+        <div className="ux-nlg-h">
+          <LeagueCrest league={comp} size={26} />
+          <div className="ux-nlg-hd">
+            {uxArcBy.has(comp) || lgOfComp(comp)
+              ? <button type="button" className="ux-btnreset ux-nlg-name ux-a" onClick={() => openComp(comp)}>{name}</button>
+              : <span className="ux-nlg-name">{name}</span>}
+            {m && (
+              <button type="button" className="ux-btnreset ux-nlg-mvp" disabled={!go} onClick={() => go && openPlayer(m.player)} title={"MVP " + s.season}>
+                <svg className="ux-nlg-star" viewBox="0 0 24 24" aria-label="MVP" role="img"><title>MVP</title>
+                  <path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z" /></svg>
+                <b>{m.player}</b>{mt && <TeamCrest team={mt} size={13} />}
+                <span style={mono}>{Number(m.v).toFixed(2).replace(/0$/, "")}</span></button>)}
+          </div>
         </div>);
     };
+    // The rating badge at the row's height: the small one's face on a 14 px line, so it sits in a 17 px row with room.
+    const badge = (t) => <span style={{ ...ovrBlock(t.skill, "sm"), ...mono, padding: "0 4px", lineHeight: "14px", verticalAlign: "middle" }}>{showOvr(t.skill)}</span>;
+    const clubCell = (t) => <div className="ux-nlg-club"><TeamCrest team={t} size={14} /><SlideName text={t.name} /></div>;
+    const gdOf = (v) => { const d = Number(String(v ?? "").replace(/[^\d-]/g, "")); return v == null || v === "" || !isFinite(d) ? "" : d > 0 ? "+" + d : String(d); };
+    const tablePanel = (r) => {
+      const L = lasts.get(r.g.comp), R = L ? uxRep(L.s) : null, F = R?.final || null;
+      const col = (re) => F ? F.head.findIndex(h => re.test(String(h).trim())) : -1;
+      const ti = col(/^(team|club)$/i), gdJ = col(/^gd$/i), ptsJ = col(/^pts$/i);
+      const line = new Map(F && ti >= 0 ? F.body.map(b => [archKey(String(b[ti]).replace(/\*+/g, "")), b]) : []);
+      const sm = L ? uxSeasonMoves(L.s) : null, rec = lgRec(r.g.comp);
+      const cwc = r.tier === 1 ? +rec?.cwc || 0 : 0, cws = r.tier === 1 ? +rec?.cws || 0 : 0;
+      return (
+        <section key={r.g.comp} className="ux-nlg-p">
+          {head(r.g.comp, r.g.name, L?.s)}
+          <div className="ux-nlg-scroll"><table className="ux-tbl ux-nlg-t">
+            <colgroup><col style={{ width: 34 }} /><col /><col style={{ width: 40 }} /><col style={{ width: 38 }} /><col style={{ width: 90 }} /><col style={{ width: 44 }} /></colgroup>
+            <thead><tr><th>#</th><th>Club</th><th className="ux-n">GD</th><th className="ux-n">Pts</th><th>Form</th><th className="ux-c">OVR</th></tr></thead>
+            <tbody>{r.clubs.map(x => {
+              const k = archKey(x.t.name), p = x.pos, b = p != null ? line.get(k) : null;
+              const z = p == null ? null : r.tier === 1 && p === 1 ? "champ" : p <= cwc ? "cwc" : p <= cwc + cws ? "cws"
+                : sm?.move.get(k) || x.next || (sm?.zone.get(k) === "playoff" ? "playoff" : null);
+              const fm = p != null && L ? (uxClubRows(L.s, k) || []).filter(m => !m.cup).sort((a, c) => a.t - c.t).slice(-5) : [];
+              return (
+                <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? (z === "playoff" && sm?.playoff) || ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
+                  <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{p ?? (x.moved ? <span className={"ux-nlg-mv ux-" + x.moved} title={x.moved === "up" ? "Promoted" : "Relegated"}><UxArrow up={x.moved === "up"} /></span> : "–")}</td>
+                  <td>{clubCell(x.t)}</td>
+                  <td className="ux-n ux-dim" style={mono}>{b && gdJ >= 0 ? gdOf(b[gdJ]) : ""}</td>
+                  <td className="ux-n ux-strong" style={mono}>{b && ptsJ >= 0 ? b[ptsJ] : ""}</td>
+                  <td><span className="ux-nlg-form">{fm.map((m, i) => <i key={i} className={"ux-" + m.o}>{m.o.toUpperCase()}</i>)}</span></td>
+                  <td className="ux-c">{badge(x.t)}</td>
+                </tr>); })}</tbody>
+          </table></div>
+        </section>);
+    };
+    // A COLLEGE LEAGUE (DESIGN.md, The ANCC) is its conferences, two by two, each in its last season's order; its top two
+    // went to the playoff (collegeFormat), and the playoff's winner is on gold.
+    const confPanel = (r) => {
+      const cf = uxNatConfs(r, lasts); if (!cf) return tablePanel(r);
+      const { confs, text, ok } = cf, won = ok ? tournWinner(text) : null, wonKey = won ? archKey(won) : null, L = lasts.get(r.g.comp);
+      return (
+        <section key={r.g.comp} className="ux-nlg-p">
+          {head(r.g.comp, r.g.name, L?.s)}
+          <div className="ux-nlg-scroll ux-nlg-confs">{confs.map(c => (
+            <table key={c.name} className="ux-tbl ux-nlg-t">
+              <colgroup><col style={{ width: 30 }} /><col /><col style={{ width: 38 }} /><col style={{ width: 40 }} /></colgroup>
+              <thead><tr><th>#</th><th>{c.name}</th><th className="ux-n">GD</th><th className="ux-n">Pts</th></tr></thead>
+              <tbody>{c.clubs.map(x => {
+                const z = wonKey && archKey(x.t.name) === wonKey ? "champ" : x.pos != null && x.pos <= 2 ? "playoff" : null, cl = x.cl;
+                return (
+                  <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
+                    <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{x.pos ?? "–"}</td>
+                    <td>{clubCell(x.t)}</td>
+                    <td className="ux-n ux-dim" style={mono}>{cl && cl.gf != null && cl.ga != null ? gdOf(+cl.gf - +cl.ga) : ""}</td>
+                    <td className="ux-n ux-strong" style={mono}>{cl?.pts ?? ""}</td>
+                  </tr>); })}</tbody>
+            </table>))}</div>
+        </section>);
+    };
+    // Clubs in no league of the nation's: a list of the sides, strongest first.
+    const poolPanel = (p) => (
+      <section key={"p:" + p.name} className="ux-nlg-p">
+        <div className="ux-nlg-h"><div className="ux-nlg-hd"><span className="ux-nlg-name">{p.name}</span></div></div>
+        <div className="ux-nlg-scroll"><table className="ux-tbl ux-nlg-t">
+          <colgroup><col /><col style={{ width: 44 }} /></colgroup>
+          <thead><tr><th>Club</th><th className="ux-c">OVR</th></tr></thead>
+          <tbody>{[...p.clubs].sort((a, b) => (Number(b.skill) || 0) - (Number(a.skill) || 0)).map(t => (
+            <tr key={t.id} className="ux-link" onClick={() => openTeam(t)}><td>{clubCell(t)}</td><td className="ux-c">{badge(t)}</td></tr>))}</tbody>
+        </table></div>
+      </section>);
+    const panels = [...rows.map(r => ({ el: CONF_COMPS.has(r.g.comp) ? confPanel(r) : tablePanel(r), wide: CONF_COMPS.has(r.g.comp) })),
+                    ...pools.map(p => ({ el: poolPanel(p), wide: false }))];
+    const cols = panels.length <= 3 ? panels.map(x => x.wide ? "minmax(0, 1.18fr)" : "minmax(0, 1fr)").join(" ") : "repeat(3, minmax(0, 1fr))";
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <div className="ux-col">
           <section className="ux-panel ux-grow">
-            <div className="ux-pbody">
+            <div className="ux-pbody ux-nat-body">
               <div className={"ux-banner" + (photo ? "" : " ux-banner-kit")} style={{ ["--c1"]: c1, ["--c2"]: nt.secondaryColor || c1, color: ink }}>
                 {photo && <div className="ux-banner-photo"><StadiumImg name={st} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 0, border: "none" }} /></div>}
                 <div className="ux-banner-in">
@@ -19177,12 +19224,8 @@ export default function App() {
                         <LeagueCrest league={comp} size={30} /><b style={mono}>{ss.length}</b><span>{comp}</span></span>))}</div>)}
                 </div>
               </div>
-              <div className="ux-pyr" onMouseLeave={() => setPyrHover(null)}>
-                {rows.map(r => (CONF_COMPS.has(r.g.comp) && confRail(r)) || rail(r.g.comp, rowHead(r), r.clubs.map(x => club(x.t, x, r.tier === 1 && x.pos === 1))))}
-                {pools.map(p => rail("p:" + p.name, <span className="ux-pyr-name">{p.name}</span>, p.clubs.map(t => club(t, undefined, false))))}
-                {!n.clubs.length && <div className="ux-empty" style={{ textAlign: "center", marginTop: 18 }}>No Clubs</div>}
-                {pyrHover && <UxPop at={pyrHover}>{regTeamCard(pyrHover.t, pyrHover.px)}</UxPop>}
-              </div>
+              {n.clubs.length ? <div className="ux-nlg" style={{ gridTemplateColumns: cols }}>{panels.map(x => x.el)}</div>
+                : <div className="ux-empty" style={{ textAlign: "center", marginTop: 18 }}>No Clubs</div>}
             </div>
           </section>
         </div>
@@ -19876,14 +19919,14 @@ export default function App() {
       <button key={t.id} type="button" className="ux-btnreset ux-a ux-seat" title={t.name} onClick={(e) => { e.stopPropagation(); openTeam(t); }}>
         <TeamCrest team={t} size={16} /><SlideName text={t.name} /></button>);
     const hero = (r) => {
-      const tint = r.host?.primaryColor || "var(--ux-panel-3)", tint2 = r.host?.secondaryColor || tint;
+      const tint = r.host?.primaryColor || "var(--ux-panel-3)";
       const ten = [...r.clubs.map(t => [t, "Club"]), ...r.nts.map(t => [t, "National Team"])];
       return (
         <section className="ux-st-hero" style={{ "--st-tint": tint }}>
-          <div className="ux-st-glow" aria-hidden="true" style={{ backgroundImage: r.photo ? stadiumBg(r.name) : `linear-gradient(135deg, ${tint}, ${tint2})` }} />
+          <div className="ux-st-glow" aria-hidden="true" style={{ backgroundImage: r.photo ? stadiumBg(r.name) : groundBg(r.name, r.capN, r.host?.primaryColor, r.host?.secondaryColor, cityPop(r.city)) }} />
           <div className={"ux-st-card" + (r.photo ? " ux-st-ph" : "")} role={r.photo ? "button" : undefined} tabIndex={r.photo ? 0 : undefined}
             aria-label={r.photo ? r.name : undefined} onClick={() => open(r)} onKeyDown={(e) => { if (e.key === "Enter") open(r); }}
-            style={r.photo ? undefined : { backgroundImage: `linear-gradient(135deg, ${tint} 0 50%, ${tint2} 50% 100%)` }}>
+            style={r.photo ? undefined : { backgroundImage: groundBg(r.name, r.capN, r.host?.primaryColor, r.host?.secondaryColor, cityPop(r.city)) }}>
             {/* The photograph as a real image, so the card takes its own shape (every ground is 2000 x 400) instead of
                 cropping and stretching it to the window's (Moukden and Kirin, 15 October 2026). */}
             {r.photo && <StadiumImg name={r.name} style={{ borderRadius: 0, border: "none" }} />}
@@ -22268,7 +22311,7 @@ export default function App() {
             aria-label={"Swap " + r.name + " With The Side Below"} onClick={() => tSwapStandings(gi, ri)}>{uxIcon("swap", "ux-s")}</button>}</div></td>
         {[r.p, r.w, r.d, r.l, r.gf, r.ga].map((v, k) => <td key={k} className="ux-n" style={mono}>{v}</td>)}
         <td className="ux-n" style={mono}>{gd > 0 ? "+" + gd : gd}</td>
-        <td className={"ux-n ux-strong" + (ri === 0 ? " ux-lead" : "")} style={mono}><span className="ux-ptsv">{r.pts}</span></td>
+        <td className="ux-n ux-strong" style={mono}>{r.pts}</td>
         {form && <td>{(form[r.name] || []).length
           ? <div className="ux-form ux-form-in">{form[r.name].slice(-5).map((f, i) => <i key={i} className={"ux-" + String(f.r).toLowerCase()}>{f.r}</i>)}</div>
           : <span className="ux-dim">&#8211;</span>}</td>}
@@ -23176,6 +23219,23 @@ export default function App() {
     if (tg.bracket === "lb") return `Lower Bracket, Round ${(tg.ri || 0) + 1}${leg}`;
     return String(tKO?.rounds?.[tg.ri]?.name || "Knockout").replace(/(^|[\s-])\p{Ll}/gu, c => c.toUpperCase()) + leg;
   };
+  // THE FULL-TIME LINE'S COMPETITION (Moukden and Kirin, 1 December 2026): "/ Nichirin League One (banner) · 1936, Round 32",
+  // the competition as its long banner where it ships one, else its name, then the year and the round. A season's is the
+  // division or its cup; anything else the field it was loaded as, else the league or cup every side shares, else the save.
+  const lmCompOf = (tg) => {
+    const YR = /\b1[89]\d\d\b/, slot = tSlots.find(sl => sl.id === tActiveSlot)?.name || "";
+    const yr = (x) => (String(x || "").match(YR) || [""])[0], strip = (x) => String(x || "").replace(YR, " ").replace(/\s+/g, " ").trim();
+    let comp = "";
+    if (tSeason) { const g = tg?.type === "group" ? tGroups[tg.gi || 0] : null; comp = g ? g.league || g.name : tCupName; }
+    else if (tPresetName) comp = strip(tPresetName);
+    else {
+      const lgs = [...new Set(tournamentTeams.map(t => LG.now.get(t.group) || t.group))], cups = [...new Set(lgs.map(l => LEAGUE_CUPS[l] || null))];
+      comp = lgs.length === 1 ? lgs[0] : cups.length === 1 && cups[0] ? cups[0] : "";
+    }
+    comp = comp ? LG.now.get(comp) || comp : strip(slot) || "Tournament";
+    const round = tSeason && tg?.type === "group" ? `Round ${(tg.ri || 0) + 1}` : lmFixtureName(tg);
+    return { comp, art: nchArt(comp) || LINE_ART_OF[comp] || null, rest: [yr(tPresetName) || yr(slot), round].filter(Boolean).join(", ") };
+  };
   // The page bar's right end: what to do with a parked match, or the two ways to play this one.
   const renderUxMatchBar = () => {
     const m = lmParked();
@@ -23294,7 +23354,8 @@ export default function App() {
     };
     const banner = (
       <section className="ux-mban" aria-label="Fixture">
-        {gImg && <div className="ux-mban-photo" style={{ backgroundImage: stadiumBg(gImg) }} aria-hidden="true" />}
+        <div className="ux-mban-photo" aria-hidden="true" style={{ backgroundImage: gImg ? stadiumBg(gImg)
+          : groundBg(ground || "Neutral Ground", gCap, (gOwner?.primaryColor ? gOwner : hT)?.primaryColor, (gOwner?.primaryColor ? gOwner : hT)?.secondaryColor, cityPop(gCity)) }} />
         <div className="ux-mban-veil" aria-hidden="true" />
         {banSide(hT, "home")}
         <div className="ux-mban-mid">
@@ -24956,18 +25017,11 @@ export default function App() {
             const _vHost = m.s?.homeAdv === "away" ? m.aT : m.s?.homeAdv === "home" ? m.hT : null;
             const venueNat = _vHost ? (isIntlLeague(_vHost.league)
               ? _vHost.name : leagueNation(_vHost.league)?.name) : "";
-            // THE OLD SCOREBOARD'S GRADIENT, back where it belongs. Each side's own kit runs out from
-            // its own half and they meet in the middle, which is the only thing on this screen that
-            // says whose colours these are before you read a name. hClr2/aClr2 are the pre-swap kit
-            // colours with a clash resolved between the two halves themselves -- this IS the panel
-            // rather than text drawn on one, so it does not take the panel-contrast swap.
-            // SPLIT AT 50%, with a narrow ramp. The old 38/62 stops put a 24%-wide blend across the
-            // middle, and between two dark kits -- navy against black -- the whole ramp reads as one
-            // murky band, so the boundary looks like it lands wherever that band stops rather than
-            // under the score. A 6% ramp puts it where the score is, which is where it belongs.
-            // Full opacity: hClr2/aClr2 are already luminance-clamped, and the old scoreboard only
-            // dropped to 53% because it had a stadium photograph to show through.
-            const sbBg = `linear-gradient(90deg, ${hClr2} 0%, ${hClr2} 47%, ${aClr2} 53%, ${aClr2} 100%)`;
+            // A GROUND WITH NO PHOTOGRAPH is drawn (src/groundArt.js; Moukden and Kirin, 1 December 2026, the kit gradient being
+            // "too monotone"): seeded from its name, sized by its capacity, in the host's colours, else the home side's.
+            const _vKit = _vHost || m.hT;
+            const venueArt = groundBg(venue || "Neutral Ground", venueCap(_v.stadium || "") || STADIUM_META.get(venue.normalize("NFC"))?.cap,
+              _vKit?.primaryColor, _vKit?.secondaryColor, cityPop(_v.city));
             const teamName = { fontSize: 14, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase",
                                whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" };
             // The badge art is a 500px square with the crest inset a tenth top and bottom, so drawing
@@ -25308,9 +25362,8 @@ export default function App() {
               const hasPhoto = !!venue && hasStadiumImg(venue);
               // THE BANNER'S PARTS. Over the score, the competition and the round; under each side's name, its code, the
               // rating of its eleven and its shape, and its manager with his style (Moukden and Kirin, 10 October 2026).
-              const compLine = m.tourn
-                ? `${tSlots.find(sl => sl.id === tActiveSlot)?.name || "Tournament"} · ${lmFixtureName(m.tourn.target)}`
-                : m.agg ? "Friendly · Second Leg" : "Friendly";
+              const ftComp = m.tourn ? lmCompOf(m.tourn.target) : null;
+              const compLine = ftComp ? `${ftComp.comp} · ${ftComp.rest}` : m.agg ? "Friendly · Second Leg" : "Friendly";
               const ftCopy = () => {
                 if (ftShot) return;
                 const pic = new Promise((res, rej) => setFtShot({ res, rej, w: FT_W, h: FT_H }));
@@ -25376,13 +25429,17 @@ export default function App() {
                   <div className="ux-ft2-ban" style={{ height: BAN }}>
                     {/* The ground's photo, or the two kits, stop short of the banner's foot under a veil that is solid there:
                         painted to the foot they showed through its last, part-covered line of pixels as a seam. */}
-                    <div className="ux-ft2-ph" style={{ backgroundImage: hasPhoto ? stadiumBg(venue) : sbBg }} aria-hidden="true" />
+                    <div className="ux-ft2-ph" style={{ backgroundImage: hasPhoto ? stadiumBg(venue) : venueArt }} aria-hidden="true" />
                     <div className="ux-ft2-veil" aria-hidden="true" />
                     {side("home")}{side("away")}
                     <div className="ux-ft2-cmp">
-                      {m.tourn && (uiTheme === "nichirin" ? tArtOf(m.tourn.target) : uiTheme !== "default") && (
-                        <img src={themeArtSrc(uiTheme === "nichirin" ? tArtOf(m.tourn.target) : uiTheme, true)} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
-                      <i /><span className="ux-ft2-t">{compLine}</span></div>
+                      <i />
+                      {ftComp?.art ? <>
+                        <img src={themeArtSrc(ftComp.art, true)} alt={ftComp.comp}
+                             onError={(e) => { e.currentTarget.style.display = "none"; e.currentTarget.nextElementSibling.hidden = false; }} />
+                        <span className="ux-ft2-t" hidden>{ftComp.comp}</span>
+                        <span className="ux-ft2-t">{"· " + ftComp.rest}</span></>
+                        : <span className="ux-ft2-t">{compLine}</span>}</div>
                     <div className="ux-ft2-sco ux-ft2-t" style={{ top: NT, height: CAP(SCO), fontSize: SCO }}>
                       <span>{out.goals.home}</span><i /><span>{out.goals.away}</span></div>
                     <div className="ux-ft2-ftl ux-ft2-t" style={{ top: NT + CAP(SCO) + 20 }}>{["Full Time", ...xs].join("  ·  ")}</div>
@@ -26287,8 +26344,8 @@ export default function App() {
                     while a match is running. The numbers, the ratings and the momentum joined it on
                     10 October 2026. */}
                 <aside className="ux-lm-side">
-                  <div className={"ux-lm-ground" + (hasGroundPhoto ? " ux-lm-pic" : "")}>
-                    {hasGroundPhoto && <div className="ux-lm-photo" style={{ backgroundImage: stadiumBg(venue) }} aria-hidden="true" />}
+                  <div className="ux-lm-ground ux-lm-pic">
+                    <div className="ux-lm-photo" style={{ backgroundImage: hasGroundPhoto ? stadiumBg(venue) : venueArt }} aria-hidden="true" />
                     {/* THE THEME'S OWN BAND, over the ground the competition is played at. Theme-exclusive: the standard
                         theme has no file, and a theme shipping no match banner removes it on load failure. */}
                     {(uiTheme === "nichirin" ? tArtOf(m?.tourn?.target) : uiTheme !== "default") && (

@@ -535,11 +535,6 @@
 [data-theme="nichirin"] :is(.ux-btn, .ux-mini) { border-radius: 3px; }
 [data-theme="nichirin"] .ux-tie.ux-tie-f { border-color: color-mix(in srgb, var(--nch-c2) 60%, var(--chrome-border)); }
 [data-theme="nichirin"] .ux-ldr-v { font-family: var(--nch-show); font-weight: 800; font-size: 14px; background: var(--nch-corona); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* The leader's points in a ring of the corona, the number white in it. */
-[data-theme="nichirin"] .ux-tbl td.ux-lead .ux-ptsv { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 22px; margin: -4px -4px -4px 0;
-  border-radius: 50%; border: 1.5px solid transparent; color: #fff; line-height: 1;
-  background: linear-gradient(var(--chrome-panel), var(--chrome-panel)) padding-box,
-              conic-gradient(from 200deg, var(--nch-c3), var(--nch-c2), var(--nch-c0) 30%, var(--nch-c1) 38%, var(--nch-c2) 60%, var(--nch-c3) 85%, var(--nch-c3)) border-box; }
 /* The match: the sidebar in the ink behind a hairline, and the art over the ground's photo as Club World's sits. */
 [data-theme="nichirin"] .ux-lm-side { background: rgba(14, 12, 18, .98); border-left-color: var(--chrome-border); }
 [data-theme="nichirin"] .ux-lm-ground.ux-lm-pic .ux-lm-art { height: 38px; max-width: 90%; top: -2px; filter: none; }
