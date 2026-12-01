@@ -5,28 +5,32 @@ import { meHungarian } from "./assignment";
 
 export const FORMATIONS=["4-2-4","3-4-3","4-1-2-1-2","4-2-2-2","4-3-3","4-4-2","4-2-3-1","4-4-1-1","4-3-1-2","3-5-2","3-4-1-2","3-4-2-1","4-1-4-1","4-3-2-1","5-3-2","5-4-1"];
 
+// THE CENTRE FORWARD (user, 2 December 2026: "Too many AMs nowadays", split both ways, formation-based): a second
+// striker. CF takes one of every pair of strikers (the less attacking of the two, the first) and the attacking places
+// right behind a lone striker (4-4-1-1, 4-3-2-1, 3-4-2-1); a ten behind two strikers stays AM, and 4-2-3-1's wide
+// AMs are wingers.
 export const FORM_SPOS = {
-  "4-2-4":     ["GK","LB","CB","CB","RB","CM","CM","LW","ST","ST","RW"],
-  "4-4-2":     ["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"],
+  "4-2-4":     ["GK","LB","CB","CB","RB","CM","CM","LW","CF","ST","RW"],
+  "4-4-2":     ["GK","LB","CB","CB","RB","LM","CM","CM","RM","CF","ST"],
   "4-3-3":     ["GK","LB","CB","CB","RB","CM","CM","CM","LW","ST","RW"],
-  "4-2-3-1":   ["GK","LB","CB","CB","RB","DM","DM","AM","AM","AM","ST"],
+  "4-2-3-1":   ["GK","LB","CB","CB","RB","DM","DM","LW","AM","RW","ST"],
   "4-1-4-1":   ["GK","LB","CB","CB","RB","DM","LW","CM","CM","RW","ST"],
-  "4-1-2-1-2": ["GK","LB","CB","CB","RB","DM","CM","CM","AM","ST","ST"],
-  "4-3-2-1":   ["GK","LB","CB","CB","RB","CM","CM","CM","AM","AM","ST"],
+  "4-1-2-1-2": ["GK","LB","CB","CB","RB","DM","CM","CM","AM","CF","ST"],
+  "4-3-2-1":   ["GK","LB","CB","CB","RB","CM","CM","CM","CF","CF","ST"],
   "3-4-3":     ["GK","CB","CB","CB","LM","CM","CM","RM","LW","ST","RW"],
-  "3-5-2":     ["GK","CB","CB","CB","LWB","CM","CM","CM","RWB","ST","ST"],
-  "3-4-1-2":   ["GK","CB","CB","CB","LWB","CM","CM","RWB","AM","ST","ST"],
-  "5-3-2":     ["GK","LWB","CB","CB","CB","RWB","CM","CM","CM","ST","ST"],
-  "4-4-1-1":   ["GK","LB","CB","CB","RB","LM","CM","CM","RM","AM","ST"],
-  "4-2-2-2":   ["GK","LB","CB","CB","RB","DM","DM","AM","AM","ST","ST"],
-  "4-3-1-2":   ["GK","LB","CB","CB","RB","CM","CM","CM","AM","ST","ST"],
-  "3-4-2-1":   ["GK","CB","CB","CB","LWB","CM","CM","RWB","AM","AM","ST"],
+  "3-5-2":     ["GK","CB","CB","CB","LWB","CM","CM","CM","RWB","CF","ST"],
+  "3-4-1-2":   ["GK","CB","CB","CB","LWB","CM","CM","RWB","AM","CF","ST"],
+  "5-3-2":     ["GK","LWB","CB","CB","CB","RWB","CM","CM","CM","CF","ST"],
+  "4-4-1-1":   ["GK","LB","CB","CB","RB","LM","CM","CM","RM","CF","ST"],
+  "4-2-2-2":   ["GK","LB","CB","CB","RB","DM","DM","AM","AM","CF","ST"],
+  "4-3-1-2":   ["GK","LB","CB","CB","RB","CM","CM","CM","AM","CF","ST"],
+  "3-4-2-1":   ["GK","CB","CB","CB","LWB","CM","CM","RWB","CF","CF","ST"],
   "5-4-1":     ["GK","LWB","CB","CB","CB","RWB","LM","CM","CM","RM","ST"],
 };
 
 export function sposFor(fm) {
   if (FORM_SPOS[fm]) return FORM_SPOS[fm];
-  const d2=fm.split("-").map(Number); const s=["GK"]; const nd=d2[0]; if(nd<=3)for(let i=0;i<nd;i++)s.push("CB"); else{for(let i=0;i<nd;i++)s.push(i===0?"LB":i===nd-1?"RB":"CB");} for(let d=1;d<d2.length-1;d++){const isDeep=d===1&&d2.length>3;for(let i=0;i<d2[d];i++)s.push(isDeep?"DM":"CM");} const nf=d2[d2.length-1];if(nf===1)s.push("ST");else if(nf===2){s.push("ST","ST");}else{for(let i=0;i<nf;i++)s.push(i===0?"LW":i===nf-1?"RW":"ST");} return s;
+  const d2=fm.split("-").map(Number); const s=["GK"]; const nd=d2[0]; if(nd<=3)for(let i=0;i<nd;i++)s.push("CB"); else{for(let i=0;i<nd;i++)s.push(i===0?"LB":i===nd-1?"RB":"CB");} for(let d=1;d<d2.length-1;d++){const isDeep=d===1&&d2.length>3;for(let i=0;i<d2[d];i++)s.push(isDeep?"DM":"CM");} const nf=d2[d2.length-1];if(nf===1)s.push("ST");else if(nf===2){s.push("CF","ST");}else{for(let i=0;i<nf;i++)s.push(i===0?"LW":i===nf-1?"RW":"ST");} return s;
 }
 
 // HOW ATTACKING EACH SLOT IS (buildSquad's atkW), left to right within each line.

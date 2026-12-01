@@ -669,5 +669,5 @@ export const TRAIT_DOC = {
 export const POS_NAME = {
   GK: "Goalkeeper", LB: "Left Back", CB: "Centre Back", RB: "Right Back", LWB: "Left Wing Back", RWB: "Right Wing Back",
   DM: "Defensive Midfielder", CM: "Central Midfielder", AM: "Attacking Midfielder", LM: "Left Midfielder", RM: "Right Midfielder",
-  LW: "Left Winger", RW: "Right Winger", ST: "Striker",
+  LW: "Left Winger", RW: "Right Winger", CF: "Centre Forward", ST: "Striker",
 };

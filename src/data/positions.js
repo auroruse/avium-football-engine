@@ -7,13 +7,13 @@
 // Natural-position model: [line, side] -- line GK->DEF->WB->DM->MID->AM->FWD, side left/centre/right.
 // Side mismatches cost slightly more than line ones: a left back at right back is a worse ask
 // than a left back pushed to left midfield.
-export const POS_ROLE = { GK:[0,0], LB:[1,-1], CB:[1,0], RB:[1,1], LWB:[1.5,-1], RWB:[1.5,1], DM:[2,0], CM:[3,0], AM:[4,0], LM:[3,-1], RM:[3,1], LW:[4,-1], RW:[4,1], ST:[5,0] };
+export const POS_ROLE = { GK:[0,0], LB:[1,-1], CB:[1,0], RB:[1,1], LWB:[1.5,-1], RWB:[1.5,1], DM:[2,0], CM:[3,0], AM:[4,0], CF:[4.5,0], LM:[3,-1], RM:[3,1], LW:[4,-1], RW:[4,1], ST:[5,0] };
 // The positions in the order lists show them: the keeper, then up the pitch, left to right.
-export const POSITIONS = ["GK", "LB", "CB", "RB", "LWB", "RWB", "DM", "CM", "AM", "LM", "RM", "LW", "RW", "ST"];
+export const POSITIONS = ["GK", "LB", "CB", "RB", "LWB", "RWB", "DM", "CM", "AM", "LM", "RM", "LW", "RW", "CF", "ST"];
 // The broad groups a bench place takes (Moukden and Kirin, 11 October 2026: "Places keep a broad group"): a keeper, a
 // defender, a midfielder or a forward. Wing-backs defend; wingers attack.
 export const POS_GROUP = { GK: "GK", LB: "DEF", CB: "DEF", RB: "DEF", LWB: "DEF", RWB: "DEF", DM: "MID", CM: "MID", AM: "MID", LM: "MID", RM: "MID",
-                           LW: "FWD", RW: "FWD", ST: "FWD" };
+                           LW: "FWD", RW: "FWD", CF: "FWD", ST: "FWD" };
 export const GROUPS = ["GK", "DEF", "MID", "FWD"];
 export const GROUP_NAME = { GK: "Keeper", DEF: "Defender", MID: "Midfielder", FWD: "Forward" };
 const GROUP_POS = Object.fromEntries(GROUPS.map(g => [g, POSITIONS.filter(p => POS_GROUP[p] === g)]));
@@ -100,21 +100,23 @@ export function sortBench(squad, ovrOf, posOf) {
 // A bench place is a group (Moukden and Kirin, 13 October 2026: "if a player DEF for example is placed in MID there should
 // be an alert and OVR decrease"): a man of the group fills it at no cost, any other at the least that one of the group's
 // positions costs him, since the side turns to that place's man for that line.
+// CF (2 December 2026) was not measured: its row and column are the mean of AM's and ST's, one point to either of them.
 // POS_DROP BEGIN (test/posdrop.mjs write, weights measured, lab/positions2 run 38101243006 and lab/positions run 38098352381)
 export const POS_DROP = {
-  LB: {CB: 0, RB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, ST: 10},
-  CB: {LB: 0, RB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, ST: 10},
-  RB: {LB: 0, CB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, ST: 10},
-  LWB: {LB: 2, CB: 2, RB: 2, RWB: 0, DM: 1, CM: 1, AM: 2, LM: 2, RM: 2, LW: 2, RW: 2, ST: 6},
-  RWB: {LB: 2, CB: 2, RB: 2, LWB: 0, DM: 1, CM: 1, AM: 2, LM: 2, RM: 2, LW: 2, RW: 2, ST: 6},
-  DM: {LB: 3, CB: 3, RB: 3, LWB: 1, RWB: 1, CM: 0, AM: 1, LM: 1, RM: 1, LW: 2, RW: 2, ST: 5},
-  CM: {LB: 3, CB: 3, RB: 3, LWB: 1, RWB: 1, DM: 0, AM: 0, LM: 0, RM: 0, LW: 2, RW: 2, ST: 5},
-  AM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 1, CM: 1, LM: 1, RM: 1, LW: 2, RW: 2, ST: 4},
-  LM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 0, CM: 0, AM: 0, RM: 0, LW: 2, RW: 2, ST: 5},
-  RM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 0, CM: 0, AM: 0, LM: 0, LW: 2, RW: 2, ST: 5},
-  LW: {LB: 5, CB: 5, RB: 5, LWB: 3, RWB: 3, DM: 3, CM: 4, AM: 3, LM: 4, RM: 4, RW: 0, ST: 1},
-  RW: {LB: 5, CB: 5, RB: 5, LWB: 3, RWB: 3, DM: 3, CM: 4, AM: 3, LM: 4, RM: 4, LW: 0, ST: 1},
-  ST: {LB: 5, CB: 5, RB: 5, LWB: 4, RWB: 4, DM: 4, CM: 5, AM: 4, LM: 5, RM: 5, LW: 2, RW: 2},
+  LB: {CB: 0, RB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, CF: 7, ST: 10},
+  CB: {LB: 0, RB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, CF: 7, ST: 10},
+  RB: {LB: 0, CB: 0, LWB: 0, RWB: 0, DM: 3, CM: 3, AM: 3, LM: 3, RM: 3, LW: 3, RW: 3, CF: 7, ST: 10},
+  LWB: {LB: 2, CB: 2, RB: 2, RWB: 0, DM: 1, CM: 1, AM: 2, LM: 2, RM: 2, LW: 2, RW: 2, CF: 4, ST: 6},
+  RWB: {LB: 2, CB: 2, RB: 2, LWB: 0, DM: 1, CM: 1, AM: 2, LM: 2, RM: 2, LW: 2, RW: 2, CF: 4, ST: 6},
+  DM: {LB: 3, CB: 3, RB: 3, LWB: 1, RWB: 1, CM: 0, AM: 1, LM: 1, RM: 1, LW: 2, RW: 2, CF: 3, ST: 5},
+  CM: {LB: 3, CB: 3, RB: 3, LWB: 1, RWB: 1, DM: 0, AM: 0, LM: 0, RM: 0, LW: 2, RW: 2, CF: 3, ST: 5},
+  AM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 1, CM: 1, LM: 1, RM: 1, LW: 2, RW: 2, CF: 1, ST: 4},
+  LM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 0, CM: 0, AM: 0, RM: 0, LW: 2, RW: 2, CF: 3, ST: 5},
+  RM: {LB: 3, CB: 3, RB: 3, LWB: 2, RWB: 2, DM: 0, CM: 0, AM: 0, LM: 0, LW: 2, RW: 2, CF: 3, ST: 5},
+  LW: {LB: 5, CB: 5, RB: 5, LWB: 3, RWB: 3, DM: 3, CM: 4, AM: 3, LM: 4, RM: 4, RW: 0, CF: 2, ST: 1},
+  RW: {LB: 5, CB: 5, RB: 5, LWB: 3, RWB: 3, DM: 3, CM: 4, AM: 3, LM: 4, RM: 4, LW: 0, CF: 2, ST: 1},
+  CF: {LB: 4, CB: 4, RB: 4, LWB: 3, RWB: 3, DM: 3, CM: 3, AM: 1, LM: 3, RM: 3, LW: 2, RW: 2, ST: 1},
+  ST: {LB: 5, CB: 5, RB: 5, LWB: 4, RWB: 4, DM: 4, CM: 5, AM: 4, LM: 5, RM: 5, LW: 2, RW: 2, CF: 1},
 };
 // POS_DROP END
 export const posDrop = (own, place) => {

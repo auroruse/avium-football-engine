@@ -135,6 +135,9 @@ export function mindRoles(s, side) {
   const live = ps.filter(p => p && !p.off);
   const by = (k) => live.filter(p => sposOf(p) === k);
   const cbs = by("CB"), dms = by("DM"), sts = by("ST");
+  // A centre forward in the front line (a pair's second striker, atkW 36 and up) partners the striker; one behind a
+  // lone striker (4-4-1-1, 4-3-2-1, 3-4-2-1) is the ten he was before he had a place of his own.
+  const upFront = (p) => (p.atkW ?? 40) >= 36, cfs = by("CF").filter(upFront);
   const backThree = cbs.length >= 3;
   // The better of two men sharing a job gets the creative half of it.
   const better = (a, b) => (a.ovr0 ?? a.ovr ?? 70) >= (b.ovr0 ?? b.ovr ?? 70);
@@ -188,8 +191,16 @@ export function mindRoles(s, side) {
       r = fam === "pos" || fam === "wide" ? "w_wide"
         : fam === "bus" || fam === "catenaccio" ? "w_def"
         : fam === "bal" ? "w" : "w_inside";
+    } else if (sp === "CF") {
+      // THE CENTRE FORWARD (2 December 2026): the lesser of a pair of strikers, or the central ten behind a lone one,
+      // played as each was before he had a place of his own.
+      if (upFront(p)) r = fam === "pos" || fam === "flair" ? "am_shadow" : "st_poach";
+      else r = fam === "pos" || fam === "flair" || fam === "zona" ? "am_play"
+             : fam === "press" || fam === "counter" || fam === "direct" || fam === "vert" ? "am_shadow" : "am";
     } else if (sp === "ST") {
-      if (sts.length < 2) r = fam === "pos" || fam === "flair" ? "st_false9" : fam === "vert" ? "st_complete"
+      if (cfs.length && sts.length < 2) r = fam === "wide" || fam === "direct" || fam === "bus" || fam === "catenaccio" || fam === "block" ? "st_target"
+                                          : fam === "press" ? "st_press" : "st_complete";
+      else if (sts.length < 2) r = fam === "pos" || fam === "flair" ? "st_false9" : fam === "vert" ? "st_complete"
                             : fam === "press" ? "st_press" : fam === "wide" || fam === "direct" || fam === "bus" || fam === "catenaccio" || fam === "block" ? "st_target"
                             : fam === "counter" ? "st_poach" : "st";
       else {

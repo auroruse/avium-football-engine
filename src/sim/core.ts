@@ -172,7 +172,7 @@ export const FIT_WEAK = 0.5, FIT_SPAN = 0.5;
 export const FIT_POS_XY = { GK:[0,0], CB:[1,0], LB:[1,-1], RB:[1,1], DEF:[1,0],
                      LWB:[2,-1], RWB:[2,1], DM:[2,0],
                      CM:[3,0], LM:[3,-1], RM:[3,1], MID:[3,0],
-                     AM:[4,0], LW:[4,-1], RW:[4,1],
+                     AM:[4,0], LW:[4,-1], RW:[4,1], CF:[4.5,0],
                      ST:[5,0], FWD:[5,0] };
 
 export const FIT_OOP_DEPTH = 4, FIT_OOP_SIDE = 3, FIT_OOP_GK = 25;
@@ -208,6 +208,7 @@ export const FIT_ROLE_W = {
   DM:  { cmid: 0.80, def: 0.40 },
   CM:  { cmid: 1.00 },
   AM:  { cmid: 0.85, fwd: 0.30 },
+  CF:  { fwd: 0.85, cmid: 0.30 },              // a second striker: mostly a forward, a little of a ten
   ST:  { fwd: 1.00 },
   GK:  { gk: 1.00 },
   // Squads carrying only a broad pos rather than a specific one. Deliberately blunt: an unspecified

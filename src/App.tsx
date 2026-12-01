@@ -3158,7 +3158,7 @@ const fmtMin = (min, add) => `${min ?? 0}${add ? "+" + add : ""}'`;
 // are added or drafted"). A club squad still carrying sixteen (a form kept from before) is filled out with open places.
 const SQUAD_PLACES = 22;
 const padSq = (sq) => { const out = Array.isArray(sq) ? [...sq] : []; while (out.length < SQUAD_PLACES) out.push(null); return out; };
-const POS_SPECIFIC = ["GK","LB","CB","RB","LWB","RWB","DM","CM","AM","LM","RM","LW","RW","ST"];
+const POS_SPECIFIC = ["GK","LB","CB","RB","LWB","RWB","DM","CM","AM","LM","RM","LW","RW","CF","ST"];
 // A squad's positions come from slot index + formation, so changing formation without reordering
 // silently reassigns roles (a RB becomes a third CB, a winger becomes a CM). Reorder the XI so each
 // player lands in the slot closest to their natural position. Greedy seed + 2-opt; optimal at n=11.
@@ -3694,10 +3694,10 @@ function UxSidePick({ label, value, groups, onPick, placeholder = "Search", cls,
       </div></>)}
   </>);
 }
-// THE FOURTEEN POSITIONS on a player's Positions pitch (attacking upward), as a share of its width and of its length:
-// the keeper, the back four, the wing-backs and the holding midfielder, the midfield four, the three behind the striker.
+// THE FIFTEEN POSITIONS on a player's Positions pitch (attacking upward), as a share of its width and of its length:
+// the keeper, the back four, the wing-backs and the holding midfielder, the midfield four, the three behind the striker, the centre forward off him.
 const UX_POS_XY = { GK: [50, 87], LB: [16, 72], CB: [50, 75], RB: [84, 72], LWB: [14, 57], DM: [50, 60], RWB: [86, 57],
-  LM: [16, 42], CM: [50, 44], RM: [84, 42], LW: [18, 25], AM: [50, 28], RW: [82, 25], ST: [50, 11] };
+  LM: [16, 42], CM: [50, 44], RM: [84, 42], LW: [18, 25], AM: [50, 31], RW: [82, 25], CF: [50, 20], ST: [50, 9] };
 const UX_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // A date of birth the way people write one: 4 April 1910.
 const uxDate = (iso) => { const [y, m, d] = String(iso).split("-").map(Number); return `${d} ${UX_MONTHS[m - 1]} ${y}`; };
@@ -4764,7 +4764,7 @@ const ui = { fontFamily: "var(--chrome-font)" };
 const lbl = { display: "block", fontSize: 11, fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--chrome-muted)", marginBottom: 6, ...ui };
 const inp = { background: "var(--chrome-panel)", border: "1px solid var(--chrome-border)", borderRadius: 6, padding: "8px 12px", fontSize: 13, color: "var(--ui-text)", outline: "none", fontFamily: "inherit" };
 const addBtn = { background: "transparent", border: "1px solid var(--chrome-border)", borderRadius: 6, padding: "5px 14px", fontSize: 11, color: "var(--chrome-muted)", cursor: "pointer", fontFamily: "var(--chrome-font)", fontWeight: 500, letterSpacing: "0.08em" };
-const POS_CLR = {GK:"var(--ui-warn)",DEF:"var(--ui-info)",MID:"var(--ui-ok)",FWD:"var(--ui-attack)",CB:"var(--ui-info)",LB:"var(--ui-info)",RB:"var(--ui-info)",LWB:"var(--ui-info)",RWB:"var(--ui-info)",DM:"var(--ui-ok)",CM:"var(--ui-ok)",AM:"var(--ui-ok)",LM:"var(--ui-ok)",RM:"var(--ui-ok)",LW:"var(--ui-attack)",RW:"var(--ui-attack)",ST:"var(--ui-attack)"};
+const POS_CLR = {GK:"var(--ui-warn)",DEF:"var(--ui-info)",MID:"var(--ui-ok)",FWD:"var(--ui-attack)",CB:"var(--ui-info)",LB:"var(--ui-info)",RB:"var(--ui-info)",LWB:"var(--ui-info)",RWB:"var(--ui-info)",DM:"var(--ui-ok)",CM:"var(--ui-ok)",AM:"var(--ui-ok)",LM:"var(--ui-ok)",RM:"var(--ui-ok)",LW:"var(--ui-attack)",RW:"var(--ui-attack)",CF:"var(--ui-attack)",ST:"var(--ui-attack)"};
 // The pitch as seen from behind your own goal. Real one-point perspective, not a squash: at depth d
 // everything scales by s = 1/(1+K·d) and the ground plane's screen height follows the same s, so the
 // touchlines stay straight, the far half compresses the way a lens compresses it, and every line on
@@ -5896,7 +5896,7 @@ function uniqueSlotName(slots, base) {
   let i = 2; while (taken.has(`${base} ${i}`)) i++;
   return `${base} ${i}`;
 }
-const POS_GROUP = {CB:"DEF",LB:"DEF",RB:"DEF",LWB:"DEF",RWB:"DEF",DM:"MID",CM:"MID",AM:"MID",LM:"MID",RM:"MID",LW:"FWD",RW:"FWD",ST:"FWD"};
+const POS_GROUP = {CB:"DEF",LB:"DEF",RB:"DEF",LWB:"DEF",RWB:"DEF",DM:"MID",CM:"MID",AM:"MID",LM:"MID",RM:"MID",LW:"FWD",RW:"FWD",CF:"FWD",ST:"FWD"};
 // POS_GROUP gives a position ONE band, and for most positions that is right. It is wrong wherever
 // a formation puts a position in a different line from the one its name implies: a 3-5-2 plays its
 // wing-backs in midfield while a 5-3-2 plays the same job at the back, and a 4-1-4-1 plays its wide
@@ -5954,7 +5954,7 @@ const XI_EDGES = [["DM", "CM", 1], ["CM", "AM", 1],
                   ["LB", "LWB", 1], ["LWB", "LM", 1], ["LM", "LW", 1],
                   ["RB", "RWB", 1], ["RWB", "RM", 1], ["RM", "RW", 1],
                   ["LB", "CB", 2], ["RB", "CB", 2],
-                  ["AM", "LM", 1], ["AM", "RM", 1]];
+                  ["AM", "LM", 1], ["AM", "RM", 1], ["AM", "CF", 1], ["CF", "ST", 1]];
 // Cheapest path, precomputed once. Fourteen nodes, so the search does not need to be clever.
 // Unreachable is absent, which reads as Infinity below.
 const XI_STEPS = (() => {
@@ -6016,7 +6016,7 @@ function buildPlayerIndex(teams) {
       else { if (!e.clubs.some(c => c.name === t.name)) e.clubs.push({ name: t.name, code: t.code || abbr(t.name, t.code), league: t.league }); if (!e.nationality) { const nc = p.nat || t.nat || LEAGUE_NAT[t.league]; e.nationality = resNat(nc); e.natCode = nc; } e.clubSkill = Math.max(e.clubSkill, t.skill || 0); }
     });
   });
-  const posOrd = ["GK","LWB","LB","CB","RB","RWB","DM","LM","CM","RM","AM","LW","ST","RW"];
+  const posOrd = ["GK","LWB","LB","CB","RB","RWB","DM","LM","CM","RM","AM","LW","CF","ST","RW"];
   const arr = [...byName.values()];
   // Both slots count. A man his country plays at left-back and his club plays at centre-back has
   // shown he plays both, and taking only the club row threw the other half away: Skjarnland's own
@@ -6344,7 +6344,7 @@ const UxCaret = ({ up = false }) => (
   <svg className={"ux-crt" + (up ? " ux-crt-up" : "")} viewBox="0 0 10 6" aria-hidden="true"><path d="M1.2 1.2L5 4.8l3.8-3.6" /></svg>);
 // A SIDE'S STRENGTH BY LINE: its eleven by line at the ratings they play their places at (src/data/positions.js ovrAt), the
 // keeper counted in DEF, and its bench at full. Play Match's strength comparison and the Teams page both read it.
-const UX_LINES = [["ATT", /^(LW|RW|ST|FWD)$/], ["MID", /^(DM|CM|AM|LM|RM|MID)$/], ["DEF", /^(GK|CB|LB|RB|LWB|RWB|DEF)$/]];
+const UX_LINES = [["ATT", /^(LW|RW|CF|ST|FWD)$/], ["MID", /^(DM|CM|AM|LM|RM|MID)$/], ["DEF", /^(GK|CB|LB|RB|LWB|RWB|DEF)$/]];
 const uxLinesOf = (xi, bench, skill) => {
   const at = (p) => (p.own?.length && p.spos ? ovrAt(p.ovr ?? skill ?? 0, p.own, p.spos) : p.ovr ?? skill ?? 0);
   const o = {};
@@ -18498,7 +18498,7 @@ export default function App() {
       </table>); }
     // What a man loses out of his own positions, for some common moves (src/data/positions.js POS_DROP), read live.
     if (k === "posdrop") { const moves = [["CM", "DM"], ["CM", "AM"], ["LB", "RB"], ["LW", "RW"], ["CB", "LB"], ["LB", "LM"], ["LM", "LB"], ["CB", "DM"],
-        ["DM", "CB"], ["AM", "ST"], ["ST", "AM"], ["LW", "ST"], ["CM", "CB"], ["CB", "ST"], ["ST", "CB"]];
+        ["DM", "CB"], ["AM", "ST"], ["ST", "AM"], ["CF", "ST"], ["AM", "CF"], ["LW", "ST"], ["CM", "CB"], ["CB", "ST"], ["ST", "CB"]];
       return (
       <table className="ux-doc-tbl ux-doc-sm">
         <colgroup><col style={{ width: 160 }} /><col /></colgroup>
@@ -18508,7 +18508,7 @@ export default function App() {
       </table>); }
     // THE POSITIONS, where each stands on a pitch in its line's colour, with their names beside it.
     if (k === "positions") { const at = { GK: [34, 97], LB: [9, 81], CB: [34, 84], RB: [59, 81], LWB: [8, 67], RWB: [60, 67], DM: [34, 69], CM: [34, 53],
-        LM: [8, 51], RM: [60, 51], AM: [34, 37], LW: [9, 25], RW: [59, 25], ST: [34, 14] };
+        LM: [8, 51], RM: [60, 51], AM: [34, 38], LW: [9, 25], RW: [59, 25], CF: [34, 26], ST: [34, 14] };
       return (
       <div className="ux-doc-pos">
         {docPitch(Object.entries(at).map(([p, [x, y]]) => <g key={p}><rect x={x - 6.5} y={y - 4} width="13" height="8" style={{ fill: POS_CLR[p] }} /><text x={x} y={y + 1.7} textAnchor="middle" style={mono}>{p}</text></g>))}
