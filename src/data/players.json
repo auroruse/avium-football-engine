@@ -2362,7 +2362,7 @@
 {"id":"p2405","name":"Wendell OBERKAMPF","nat":"PON","ovr":73,"born":"1907-01-30","pos":["LM"],"badges":["trickster:1"],"played":1936},
 {"id":"p2406","name":"Álvaro CARVALHO","nat":"ASK","ovr":76,"born":"1912-09-26","pos":["CM"],"badges":["interceptor:1","tackler"],"played":1936},
 {"id":"p2407","name":"Guillaume PENHOËT","nat":"ARV","ovr":76,"born":"1908-01-22","pos":["CM"],"badges":["interceptor:1","blocker:1"],"played":1936},
-{"id":"p2408","name":"Martim DUARTE","nat":"ASK","ovr":81,"born":"1911-10-21","pos":["RM"],"badges":["incisive:1","crosser","disguise:1"],"played":1936},
+{"id":"p2408","name":"Martim DUARTE","nat":"ASK","ovr":81,"born":"1911-10-21","pos":["RM","RW"],"badges":["incisive:1","crosser","disguise:1"]},
 {"id":"p2409","name":"Sōta AKUTAGAWA","nat":"NCH","ovr":83,"born":"1907-07-28","pos":["ST"],"badges":["finisher:2","quickstep:1"],"played":1936},
 {"id":"p2410","name":"Will SAXBY","nat":"ELV","ovr":74,"born":"1903-12-09","pos":["GK"],"badges":["shotstopper"]},
 {"id":"p2411","name":"Sonny HORWICH","nat":"ELV","ovr":74,"born":"1906-02-23","pos":["CB"],"badges":["aerial","losesman"],"played":1936},
