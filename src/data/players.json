@@ -1134,7 +1134,7 @@
 {"id":"p1155","name":"Louis WEARDALE","nat":"ELV","ovr":75,"born":"1911-12-28","pos":["DM"],"badges":["drives:2"],"played":1936},
 {"id":"p1156","name":"Kieran FROST","nat":"ELV","ovr":77,"born":"1908-11-15","pos":["CM","AM"],"badges":["poacher:2"],"played":1936},
 {"id":"p1157","name":"Harvey PAYNE","nat":"ELV","ovr":76,"born":"1909-08-04","pos":["CM","AM"],"badges":["finisher:1","longshot:1","ontherun:1","greedy:1"],"played":1936},
-{"id":"p1158","name":"Nathan BASS","nat":"ELV","ovr":78,"born":"1905-01-15","pos":["AM"],"badges":["vision:1","disguise:1"],"played":1936},
+{"id":"p1158","name":"Nathan BASS","nat":"ELV","ovr":78,"born":"1905-01-15","pos":["AM","RW"],"badges":["vision:1","disguise:1"]},
 {"id":"p1159","name":"Arnold BJARNFREÐSSON","nat":"ELV","ovr":78,"born":"1912-01-06","pos":["ST"],"badges":["aerial:1","strong:1"],"played":1936},
 {"id":"p1160","name":"Aleksi JÄRVELÄINEN","nat":"KAR","ovr":80,"born":"1911-04-06","pos":["GK"],"badges":["shotstopper","strongwrists:3","flaps:1"],"played":1936},
 {"id":"p1161","name":"Began ANDERSEN","nat":"KAR","ovr":75,"born":"1901-09-18","pos":["LB"],"badges":["composed:2","tempo:1","outoflegs:1"],"played":1936},
