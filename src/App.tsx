@@ -20471,24 +20471,39 @@ export default function App() {
     // The league's average of each line, the same season.
     const mates = Object.keys(BOOKS.clubs).filter(x => BOOKS.clubs[x].league === lg).map(x => seasonsOf(finIdx.get(x) || [], x).find(s => s.season === last.season)).filter(Boolean);
     const avg = (f) => (mates.length ? mates.reduce((a, s) => a + f(s), 0) / mates.length : 0);
+    // ONE WAGES LINE (user, 2 December 2026: "Merge managers and player wages here"): the manager's pay goes in with the
+    // players', on the chart and in the accounts; the books keep the two apart.
+    const COSTS = FIN_COSTS.filter(x => x !== "staff"), lineOf = (L, x) => (x === "wages" ? (L?.wages || 0) + (L?.staff || 0) : L?.[x] || 0);
     let run = 0;
     const fall = [...FIN_INCOME.map(x => { const v = last.lines[x] || 0, r = { k: x, name: FIN_SHORT[x], base: run, v, lab: finM(v) }; run += v; return r; }),
-      ...FIN_COSTS.map(x => { const v = last.lines[x] || 0; run -= v; return { k: x, name: FIN_SHORT[x], base: Math.max(run, 0), v, lab: finM(-v) }; }),
+      ...COSTS.map(x => { const v = lineOf(last.lines, x); run -= v; return { k: x, name: FIN_SHORT[x], base: Math.max(run, 0), v, lab: finM(-v) }; }),
       { k: "result", name: "Result", base: 0, v: Math.abs(last.result), lab: finM(last.result, true) }];
     const yt = finTicks(last.income * 1.06);
-    const row = (x, cost) => { const v = last.lines[x] || 0, a = avg(s => s.lines[x] || 0), nx = next?.lines[x] || 0, dv = v - a; return (
-      <tr key={x}><td><i className="ux-fin-sw" style={{ background: FIN_CLR[x] }} />{FIN_LINE[x]}</td>
+    const row = (x, cost) => { const v = lineOf(last.lines, x), a = avg(s => lineOf(s.lines, x)), nx = lineOf(next?.lines, x), dv = v - a; return (
+      <tr key={x}><td><i className="ux-fin-sw" style={{ background: FIN_CLR[x] }} />{x === "wages" ? "Wages" : FIN_LINE[x]}</td>
         <td className="ux-n" style={mono}>{finM(cost ? -v : v)}</td><td className="ux-n ux-dim" style={mono}>{Math.round(100 * v / (last.income || 1))}%</td>
         <td className="ux-n ux-dim" style={mono}>{finM(cost ? -a : a)}</td>
         <td className="ux-n" style={{ ...mono, color: (cost ? dv <= 0 : dv >= 0) ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(cost ? -dv : dv, true)}</td>
         <td className="ux-n ux-sep" style={mono}>{finM(cost ? -nx : nx)}</td></tr>); };
-    // An overheads part (FIN_OPS): a season closed before the parts were kept has only its total, so its part is a dash.
-    const sub = (p) => { const v = last.ops ? last.ops[p] || 0 : null, ms = mates.filter(s => s.ops), a = ms.length ? ms.reduce((t, s) => t + (s.ops[p] || 0), 0) / ms.length : null, nx = next?.ops?.[p], dash = <span className="ux-dim">&#8211;</span>; return (
-      <tr key={"ops:" + p} className="ux-fin-sub"><td>{FIN_OPS_NAME[p]}</td>
-        <td className="ux-n" style={mono}>{v == null ? dash : finM(-v)}</td><td className="ux-n ux-dim" style={mono}>{v == null ? "" : Math.round(100 * v / (last.income || 1)) + "%"}</td>
-        <td className="ux-n" style={mono}>{a == null ? dash : finM(-a)}</td>
-        <td className="ux-n" style={{ ...mono, color: v != null && a != null ? (v <= a ? "var(--ux-win)" : "var(--ux-loss)") : undefined }}>{v != null && a != null ? finM(a - v, true) : dash}</td>
-        <td className="ux-n ux-sep" style={mono}>{nx == null ? dash : finM(-nx)}</td></tr>); };
+    // A LINE'S PARTS (user, 2 December 2026: "add breakdown for prize money, make overhead breakdown more clear"): under
+    // their line, each part's figure and, in the % column, its share of the line. A season closed before the parts were
+    // kept has only its total, so its own columns stay empty and the split is next season's.
+    const subRow = (key, label, v, a, nx, parent, cost) => { const share = v != null ? v / (parent.v || 1) : nx != null ? nx / (parent.nx || 1) : null; return (
+      <tr key={key} className="ux-fin-sub"><td>{label}</td>
+        <td className="ux-n" style={mono}>{v == null ? "" : finM(cost ? -v : v)}</td>
+        <td className="ux-n ux-dim" style={mono} title={share == null ? undefined : "Share Of The Line"}>{share == null ? "" : Math.round(100 * share) + "%"}</td>
+        <td className="ux-n" style={mono}>{a == null ? "" : finM(cost ? -a : a)}</td>
+        <td className="ux-n" style={{ ...mono, color: v != null && a != null ? ((cost ? v <= a : v >= a) ? "var(--ux-win)" : "var(--ux-loss)") : undefined }}>{v != null && a != null ? finM(cost ? a - v : v - a, true) : ""}</td>
+        <td className="ux-n ux-sep" style={mono}>{nx == null ? "" : finM(cost ? -nx : nx)}</td></tr>); };
+    const sub = (p) => { const ms = mates.filter(s => s.ops);
+      return subRow("ops:" + p, FIN_OPS_NAME[p], last.ops ? last.ops[p] || 0 : null, ms.length ? ms.reduce((t, s) => t + (s.ops[p] || 0), 0) / ms.length : null,
+        next?.ops?.[p] ?? null, { v: last.lines.ops || 0, nx: next?.lines?.ops || 0 }, true); };
+    // Prize money: the league's share by finishing place, then each cup run's pay, as the books work them out (books.json).
+    const cupPay = (d?.runs || []).reduce((a, r) => a + (r.pay || 0), 0), prizeNx = next?.lines?.prize ?? null, prizeP = { v: last.lines.prize || 0, nx: prizeNx || 0 };
+    const prizeSubs = !d || prizeNx == null ? [] : [
+      subRow("prize:league", <span className="ux-tc"><LeagueCrest league={d.league || lg} size={14} />{`${d.league || lg} (${ordinal(d.place)} Of ${d.of})`}</span>, null, null, Math.max(0, prizeNx - cupPay), prizeP, false),
+      ...(d.runs || []).map((r, i) => subRow("prize:" + i, <span className="ux-tc"><LeagueCrest league={PSTATS_COMP[r.comp] || r.comp} size={14} />{`${PSTATS_COMP[r.comp] || r.comp} (${r.reach})`}</span>,
+        null, null, r.pay || 0, prizeP, false))];
     const aInc = avg(s => s.income), aCost = avg(s => s.costs);
     const men = c.men.map(id => ({ id, r: recNow(id), wage: finWage(id, k) || 0 })).filter(m => m.r).sort((a, b) => b.wage - a.wage), wmax = Math.max(1, ...men.map(m => m.wage));
     const mgr = idOf(c.team?.manager) ? mgrNow(idOf(c.team.manager)) : null;
@@ -20548,11 +20563,11 @@ export default function App() {
               <tbody>
                 <tr className="ux-fin-tot"><td>Income</td><td className="ux-n" style={mono}>{finM(last.income)}</td><td /><td className="ux-n" style={mono}>{finM(aInc)}</td>
                   <td className="ux-n" style={{ ...mono, color: last.income >= aInc ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.income - aInc, true)}</td><td className="ux-n" style={mono}>{finM(next.income)}</td></tr>
-                {FIN_INCOME.map(x => row(x, false))}
+                {FIN_INCOME.map(x => x === "prize" ? <Fragment key={x}>{row(x, false)}{prizeSubs}</Fragment> : row(x, false))}
                 <tr className="ux-fin-tot"><td>Costs</td><td className="ux-n" style={mono}>{finM(-last.costs)}</td><td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.costs / (last.income || 1))}%</td>
                   <td className="ux-n" style={mono}>{finM(-aCost)}</td><td className="ux-n" style={{ ...mono, color: last.costs <= aCost ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(aCost - last.costs, true)}</td>
                   <td className="ux-n" style={mono}>{finM(-next.costs)}</td></tr>
-                {FIN_COSTS.map(x => x === "ops" ? <Fragment key={x}>{row(x, true)}{FIN_OPS.map(sub)}</Fragment> : row(x, true))}
+                {COSTS.map(x => x === "ops" ? <Fragment key={x}>{row(x, true)}{FIN_OPS.map(sub)}</Fragment> : row(x, true))}
                 <tr className="ux-fin-res"><td>Result</td><td className="ux-n" style={{ ...mono, color: last.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)" }}>{finM(last.result, true)}</td>
                   <td className="ux-n ux-dim" style={mono}>{Math.round(100 * last.result / (last.income || 1))}%</td><td className="ux-n" style={mono}>{finM(aInc - aCost, true)}</td>
                   <td className="ux-n" style={mono}>{finM(last.result - (aInc - aCost), true)}</td>
