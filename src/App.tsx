@@ -2939,6 +2939,7 @@ function assistPlayer(rng, players, scorer, delta, overridePosW) {
 // first word's initial is kept).
 function abbrevName(raw) {
   const { name, ovr } = parseOvr(raw);
+  const nk = nickOf(name); if (nk) return (ovr != null ? "(" + ovr + ") " : "") + nk;
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return raw;
   if (/^\p{L}\.$/u.test(words[0])) return raw;
@@ -2953,7 +2954,24 @@ function abbrevName(raw) {
   const initial = normalWords.length ? normalWords[0][0].toUpperCase() + ". " : "";
   return prefix + initial + capsWords.map(titleCaseWord).join(" ");
 }
-function fullDisplayName(raw) {
+// NICKNAMES ARE DISPLAY ONLY (user, 2 December 2026: "NICKNAME SHOULD BE DISPLAY ONLY. HE KEEPS HIS FULL NAME OTHERWISE").
+// A man's record name is his full name, the name the archive, his history, his portrait and every sheet know him by; a
+// nickname (the record's `nick`) is only what is shown. NICK maps his full name, folded, to the nickname; NICK_FULL and
+// NICK_KEY map the nickname back, so a key or a picture asked for by the shown name still finds him (setNicks, from the
+// records as they stand).
+const foldRaw = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const NICK = new Map(), NICK_FULL = new Map(), NICK_KEY = new Map();
+function setNicks(players) {
+  NICK.clear(); NICK_FULL.clear(); NICK_KEY.clear();
+  for (const p of players || []) if (p?.nick && p.name) {
+    const full = plainName(p.name);
+    NICK.set(foldRaw(full), p.nick); NICK_FULL.set(foldRaw(p.nick), full); NICK_KEY.set(foldRaw(p.nick), foldRaw(full));
+  }
+}
+const nickOf = (raw) => NICK.get(foldRaw(plainName(raw))) || null;
+setNicks(RECORDS_BASE.players);
+function fullDisplayName(raw) { const n = plainName(raw); return NICK.get(foldRaw(n)) || n; }
+function plainName(raw) {
   const { name } = parseOvr(raw);
   return name.trim().split(/\s+/).filter(Boolean).map(w => {
     const isC = /\p{L}/u.test(w) && w === w.toUpperCase() && w !== w.toLowerCase();
@@ -3051,7 +3069,7 @@ const FORMER_BY_NAME = Object.fromEntries(Object.entries(FORMER_TEAMS).map(([c, 
 const sideNameIn = (t, s) => (t?.as ? t.as[String(s.id).replace(/\.(tsv|md|hist)$/i, "")] || null : t?.name);
 const PSTATS_CLR = { G: "var(--ui-attack)", A: "var(--ui-style-tikitaka)", RTG: "var(--chrome-brand)",
                      CC: "var(--ui-ok)", DC: "var(--ui-info)", SV: "var(--ui-warn)" };
-const pFold = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const pFold = (s) => { const f = foldRaw(s); return NICK_KEY.get(f) || f; };
 // Which preset league a record belongs to: the league with the most clubs named in it, by
 // code (the TSV's TEAM column) or by name (a report's fixtures and tables). Two clubs is the
 // floor, so a stray code cannot claim a season. A code is not unique across leagues, which is
@@ -3898,32 +3916,31 @@ function UxFace({ name }) {
 // A PERSON'S NAME TYPED IN TWO PARTS (src/data/schema.js personName): the given name, and the surname as it is spelled;
 // the record's name is made from them, so its capitals cannot come out wrong. `onName` gets { name, surname } as it is
 // typed (name "" while it will not do), or, with `commit`, once both boxes are left, only when it changed.
-// A PLAYER'S NICKNAME (user, 2 December 2026: "the NICKNAME should be the optional field. Every nicknamed player needs a
-// full name"): with `nicked`, a third box. The two boxes are always his full name; a nickname typed in the third becomes
-// the record's name in capitals (QUICO), the full name going to `full` ("Quim CASALS"). onName gets { name, surname, full }.
-function UxPersonName({ name, surname, full = null, nicked = false, onName, commit = false, disabled = false, autoFocus = false, small = false }) {
-  const from = (n, sp, fl) => { if (nicked && fl) { const x = splitName(fl); return { g: x.given, s: surnameFromCaps(x.caps), k: fullDisplayName(n || "") }; }
-    const x = splitName(n || ""); return { g: x.given, s: sp || surnameFromCaps(x.caps), k: "" }; };
-  const [v, setV] = useState(() => from(name, surname, full));
-  const sent = useRef((name || "") + "|" + (full || "")), box = useRef(null);
-  useEffect(() => { const now = (name || "") + "|" + (full || ""); if (now !== sent.current) { sent.current = now; setV(from(name, surname, full)); } }, [name, surname, full]);
+// A PLAYER'S NICKNAME (user, 2 December 2026: "NICKNAME SHOULD BE DISPLAY ONLY. HE KEEPS HIS FULL NAME OTHERWISE"): with
+// `nicked`, a third box beside his name. The two boxes are his name as ever; a nickname typed in the third is only what is
+// shown (`nick`, one word). onName gets { name, surname } and, with `nicked`, nick.
+function UxPersonName({ name, surname, nick = null, nicked = false, onName, commit = false, disabled = false, autoFocus = false, small = false }) {
+  const from = (n, sp, nk) => { const x = splitName(n || ""); return { g: x.given, s: sp || surnameFromCaps(x.caps), k: nk || "" }; };
+  const [v, setV] = useState(() => from(name, surname, nick));
+  const sent = useRef((name || "") + "|" + (nick || "")), box = useRef(null);
+  useEffect(() => { const now = (name || "") + "|" + (nick || ""); if (now !== sent.current) { sent.current = now; setV(from(name, surname, nick)); } }, [name, surname, nick]);
   const read = (x) => {
-    if (!x.g && !x.s && !x.k) return { name: "", surname: null, full: null, problem: null };
+    if (!x.g && !x.s && !x.k) return { name: "", surname: null, nick: null, problem: null };
     const q = personName(x.g, x.s), k = cleanText(x.k || "");
-    if (!nicked || !k) return { ...q, full: null, problem: q.problem || (nicked && q.name && !x.g ? "a one-word name is a nickname: put it under Nickname" : null) };
-    if (q.problem) return { ...q, full: null };
-    if (!x.g) return { name: null, surname: null, full: null, problem: "a full name needs a given name" };
+    if (q.problem) return { ...q, nick: null };
+    if (nicked && !x.g) return { name: null, surname: null, nick: null, problem: "his full name: given name and surname" };
+    if (!nicked || !k) return { ...q, nick: null };
     const nk = personName("", k);
-    if (nk.problem) return { name: null, surname: null, full: null, problem: nk.problem };
-    if (/\s/.test(nk.name)) return { name: null, surname: null, full: null, problem: "a nickname is one word" };
-    return { name: nk.name, surname: null, full: q.name, problem: null };
+    if (nk.problem) return { name: null, surname: null, nick: null, problem: nk.problem };
+    if (/\s/.test(nk.name)) return { name: null, surname: null, nick: null, problem: "a nickname is one word" };
+    return { ...q, nick: plainName(nk.name) };
   };
   const p = read(v);
-  const out = (q) => ({ name: q.problem ? "" : q.name, surname: q.surname || null, ...(nicked ? { full: q.problem ? null : q.full || null } : null) });
-  const put = (nv) => { setV(nv); if (commit) return; const o = out(read(nv)); sent.current = o.name + "|" + (o.full || ""); onName(o); };
+  const out = (q) => ({ name: q.problem ? "" : q.name, surname: q.surname || null, ...(nicked ? { nick: q.problem ? null : q.nick || null } : null) });
+  const put = (nv) => { setV(nv); if (commit) return; const o = out(read(nv)); sent.current = o.name + "|" + (o.nick || ""); onName(o); };
   const leave = (e) => { if (!commit || box.current?.contains(e.relatedTarget)) return;
-    if (!p.problem && p.name && (p.name !== name || (p.surname || null) !== (surname || null) || (nicked && (p.full || null) !== (full || null)))) {
-      const o = out(p); sent.current = o.name + "|" + (o.full || ""); onName(o); } };
+    if (!p.problem && p.name && (p.name !== name || (p.surname || null) !== (surname || null) || (nicked && (p.nick || null) !== (nick || null)))) {
+      const o = out(p); sent.current = o.name + "|" + (o.nick || ""); onName(o); } };
   const key = (e) => { if (commit && e.key === "Enter") e.currentTarget.blur(); };
   const cls = (small ? "ux-many-in" : "ux-ed-in") + (p.problem && (v.s || v.k) ? " ux-need" : "");
   return (
@@ -6165,7 +6182,7 @@ const presetCell = (p) => {
 };
 // ═══ GOAL VISUALIZATIONS ═════════════════════════════════════════════════════
 const NAME_PFX = new Set(["van","de","del","di","da","dos","das","von","den","der","le","la","el","al","bin","ibn"]);
-const shortName = (n) => { const p = String(n||"").trim().split(/\s+/); if (p.length <= 1) return n; if (p.length === 2 && NAME_PFX.has(p[0].toLowerCase())) return n; for (let i = 1; i < p.length; i++) { if (!NAME_PFX.has(p[i].toLowerCase())) { let s = i; while (s > 1 && NAME_PFX.has(p[s-1].toLowerCase())) s--; return p.slice(s).join(" "); } } return p[p.length-1]; };
+const shortName = (n) => { const nk = nickOf(n); if (nk) return nk; const p = String(n||"").trim().split(/\s+/); if (p.length <= 1) return n; if (p.length === 2 && NAME_PFX.has(p[0].toLowerCase())) return n; for (let i = 1; i < p.length; i++) { if (!NAME_PFX.has(p[i].toLowerCase())) { let s = i; while (s > 1 && NAME_PFX.has(p[s-1].toLowerCase())) s--; return p.slice(s).join(" "); } } return p[p.length-1]; };
 // A goal caption is "Full Name" or "Full Name (Assist Full Name)" or "Full Name (OG)". The replay
 // inset is a third of the pitch wide and two full names do not fit in it -- the feed beside it still
 // carries them in full, so surnames here lose nothing. (OG) is a tag rather than a name and passes
@@ -6233,8 +6250,8 @@ const shotName = (n) => {
 // the SERVER root rather than the app's, and every portrait 404s wherever the app is not at the
 // domain root. Same reason TeamCrest and the league badges are written this way.
 const shotChain = (name) => {
-  const b = shotName(name);
-  return [...new Set([b.normalize("NFC"), b.normalize("NFD")])]
+  const full = NICK_FULL.get(foldRaw(name)), names = full ? [shotName(full), shotName(name)] : [shotName(name)];
+  return [...new Set(names.flatMap(b => [b.normalize("NFC"), b.normalize("NFD")]))]
     .map((n) => `${import.meta.env.BASE_URL}${WORLD}/players/${encodeURIComponent(n)}.png`)   // his own universe's picture; the blank one below is nobody's
     .concat(`${import.meta.env.BASE_URL}avium/players/placeholder.jpg`);
 };
@@ -10673,7 +10690,7 @@ export default function App() {
   };
   // TRANSFERS. Where each man is now (the records with the cart over them), the position he plays (for placing a
   // signing), and the squad moves themselves (src/data/squads.js): a starter leaving is replaced from his side's bench.
-  const curRecs = useMemo(() => applyDraft(recBase, draft), [recBase, draft]);
+  const curRecs = useMemo(() => { const r = applyDraft(recBase, draft); setNicks(r.players); return r; }, [recBase, draft]);
   // Who is hidden, and whether this person sees them (DESIGN.md, The ANCC): the men at a college, from all but the overseer.
   // THE COLLEGE DRAFT (DESIGN.md, The ANCC, The draft): the drafts as the server keeps them (src/data/drafts.json), the one
   // being run, and the clubs in it this editor picks for. Its board is the Editor's Draft page, for the overseer and the
@@ -14976,7 +14993,7 @@ export default function App() {
         <div className="ux-ed-body ux-ed-two">
           {uxPanel("Player", null, (
             <dl className="ux-ed-dl" key={"f:" + id}>
-              {fact("Name", shownName(p), <UxPersonName name={p.name} surname={p.surname} full={p.full} nicked commit onName={setP} />)}
+              {fact("Name", shownName(p), <UxPersonName name={p.name} surname={p.surname} nick={p.nick} nicked commit onName={setP} />)}
               {fact("Nationality", natOptions.name.get(p.nat) || p.nat,
                 <UxSidePick label="Nationality" value={p.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k !== p.nat && setP({ nat: it.k })} />)}
               {fact("Date Of Birth", p.born ? <span style={mono}>{uxDate(p.born)}</span> : "–", <input className="ux-ed-in" type="date" defaultValue={p.born || ""} aria-label="Date Of Birth"
@@ -15208,7 +15225,7 @@ export default function App() {
           <div className="ux-ed-form">
             <dl className="ux-ed-dl">
               {field("Name", k === "teams" ? <input className="ux-ed-in" placeholder="Club Name" value={f.name || ""} onChange={e => upd({ name: e.target.value })} />
-                : <UxPersonName name={f.name} surname={f.surname} full={f.full} nicked onName={upd} />)}
+                : <UxPersonName name={f.name} surname={f.surname} nick={f.nick} nicked onName={upd} />)}
               {k !== "teams" && field("Nationality", <UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(overseer || k === "players", k === "managers" ? mgrNations(scope) : undefined)} placeholder="Search Nations" onPick={it => upd({ nat: it.k })} />)}
               {k !== "teams" && field("Date Of Birth", edBornAge(f.born, f.age, upd, k === "managers" ? 90 : 60))}
               {k === "players" && field("Position", sel("Position", f.pos, Object.keys(POS_NAME).map(c => [c, `${c} ${POS_NAME[c]}`]), v => upd({ pos: v })))}
@@ -15611,7 +15628,7 @@ export default function App() {
           <div className="ux-ed-np">
             <div className="ux-ed-lh">{np.at != null ? "Edit New Player" : "New Player"}</div>
             <dl className="ux-ed-dl ux-ed-dl-n ux-ed-npdl">
-              {field("Name", <UxPersonName name={np.name} surname={np.surname} full={np.full} nicked onName={setNp} />)}
+              {field("Name", <UxPersonName name={np.name} surname={np.surname} nick={np.nick} nicked onName={setNp} />)}
               {field("Position", <span className="ux-pick ux-ed-sel"><Sel aria-label="Position" value={np.pos || ""} onChange={e => setNp({ pos: e.target.value })}>
                 <option value="">Choose</option>{Object.keys(POS_NAME).map(x => <option key={x} value={x}>{x} {POS_NAME[x]}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</span>)}
               {field("Second", <span className="ux-pick ux-ed-sel"><Sel aria-label="Second Position" value={np.pos2 || ""} onChange={e => setNp({ pos2: e.target.value })}>
@@ -17005,7 +17022,7 @@ export default function App() {
         {none && <option value="">{none}</option>}{POSITIONS.filter(c => c !== skip).map(c => <option key={c} value={c}>{c}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</label>);
     return (
       <div className="ux-uce-nf">
-        <label className="ux-uce-f" onKeyDown={e => { if (e.key === "Enter" && ready) { onAdd(man); setUcNew(null); } }}><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} full={f.full} nicked onName={upd} /></label>
+        <label className="ux-uce-f" onKeyDown={e => { if (e.key === "Enter" && ready) { onAdd(man); setUcNew(null); } }}><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} nick={f.nick} nicked onName={upd} /></label>
         <div className="ux-uce-f2">
           <label className="ux-uce-f"><span>Position</span>{posSel("Position", f.pos, v => upd({ pos: v, ...(f.pos2 === v ? { pos2: "" } : null) }))}</label>
           <label className="ux-uce-f"><span>Second Position</span>{posSel("Second Position", f.pos2, v => upd({ pos2: v }), "None", f.pos)}</label></div>
@@ -17561,7 +17578,7 @@ export default function App() {
         <div className="ux-col">
           {uxPanel("Record", null, (
             <div className="ux-np-rec">
-              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} full={f.full} nicked onName={upd} /></label>
+              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName autoFocus name={f.name} surname={f.surname} nick={f.nick} nicked onName={upd} /></label>
               <div className="ux-uce-f"><span>Nationality</span><UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => upd({ nat: it.k })} /></div>
               <div className="ux-uce-f"><span>Born</span><span className="ux-uce-age">
                 <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={f.born || ""} onChange={e => upd({ born: e.target.value || "", bornSet: true })} />
@@ -18218,7 +18235,7 @@ export default function App() {
         {up && <button type="button" className="ux-btnreset ux-pb-up" onClick={() => openTeam(up)}><TeamCrest team={up} size={18} />{up.name}{uxIcon("fwd", "ux-s")}</button>}
         <h1>{uxPl.disp}</h1>
         {/* A man known by one word carries his whole name beside it (src/data/draft.js, full). */}
-        {uxPl.rec?.full && <span className="ux-pb-full">({fullDisplayName(uxPl.rec.full)})</span>}</>);
+        {uxPl.rec?.nick && <span className="ux-pb-full">({plainName(uxPl.rec.name)})</span>}</>);
       [["overview", "Overview"], ["history", "History"]].forEach(([id, label]) => tabs.push(pageTab(id, label, cur === id, () => setReg(r => ({ ...r, tab: id === "history" ? "history" : null })))));
       right = (<>
         {uxPl.hofRow && <span className="ux-chip ux-hof">Hall Of Fame <span style={mono}>{uxPl.hofRow.inducted}</span></span>}
@@ -19633,7 +19650,7 @@ export default function App() {
               record, positions, and traits"): the record over the positions here, the traits the whole column beside them. */}
           {ed && uxPanel("Record", null, (
             <div className="ux-np-rec">
-              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName key={"pn" + rid} disabled={!overseer} name={R.name} surname={R.surname} full={R.full} nicked commit onName={putP} /></label>
+              <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName key={"pn" + rid} disabled={!overseer} name={R.name} surname={R.surname} nick={R.nick} nicked commit onName={putP} /></label>
               <div className="ux-uce-f"><span>Nationality</span>{overseer ? <UxSidePick label="Nationality" value={R.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k && it.k !== R.nat && putP({ nat: it.k })} />
                 : <span className="ux-uce-ro">{natOptions.name.get(R.nat) || R.nat}{edLock}</span>}</div>
               <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />

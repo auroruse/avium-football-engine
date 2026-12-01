@@ -20,7 +20,7 @@ const KINDS = {
   // pos is kept only for a man on no team (the position he last played, for whoever signs him); retired takes a man
   // out of play for good while his record stays. born is his date of birth, "YYYY-MM-DD" (src/data/icclock.js ages it);
   // grad the year a college player's course ends (src/data/colleges.js).
-  players: { fields: ["name", "surname", "full", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
+  players: { fields: ["name", "surname", "nick", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
   managers: { fields: ["name", "surname", "nat", "born", "style", "ovr"], key: (r) => r.id, label: (r) => r.name },
   // timeWasting is the one tactic a side keeps of its own; group and file move a club into another league, and removed
   // takes a club out of the records (both the overseer's; its men and manager go free, its seasons stay in the archive).
@@ -36,7 +36,7 @@ export const idOf = (v) => v && typeof v === "object" && "id" in v ? v.id : v;
 // A field as compared: badges in table order, a squad or a manager as the people it names, positions as a list.
 const norm = (f, v) => f === "badges" ? badgeOrder(v) : f === "squad" ? (v || []).map(s => idOf(s) ?? null)
   : f === "manager" ? idOf(v) ?? null : f === "retired" || f === "removed" ? !!v : f === "pos" ? (Array.isArray(v) ? (v.length ? v : null) : posList(v).length ? posList(v) : null)
-  : f === "born" || f === "cup" || f === "grad" || f === "surname" || f === "full" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
+  : f === "born" || f === "cup" || f === "grad" || f === "surname" || f === "nick" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
 // A squad kept at sixteen in a cart from before clubs had twenty-two places is the same squad with six open ones.
 const padTo = (x, n) => { const out = [...x]; while (out.length < n) out.push(null); return out; };
 const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(f, b), n = Math.max(x.length, y.length);
@@ -46,8 +46,8 @@ const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(
 // One player (or manager) record in the records' own key order; born, grad, pos, badges and retired only when they say
 // something.
 // surname is the spelling of a surname its capitals do not give back (src/data/schema.js personName).
-// full is the whole name of a man the game knows by one word (user, 1 December 2026: Quico, "Full name: Quim Casals").
-export const playerRecord = (r) => ({ id: r.id, name: r.name, ...(r.surname ? { surname: r.surname } : null), ...(r.full ? { full: r.full } : null), nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
+// nick is a nickname, only ever shown; the name stays his full name (user, 2 December 2026: Quim CASALS, shown as Quico).
+export const playerRecord = (r) => ({ id: r.id, name: r.name, ...(r.surname ? { surname: r.surname } : null), ...(r.nick ? { nick: r.nick } : null), nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
   // His universe (src/data/worlds.js), kept through every edit; no patch can set it.
   ...(r.world === "arterra" ? { world: "arterra" } : null),
   ...(gradOk(r.grad) ? { grad: r.grad } : null),

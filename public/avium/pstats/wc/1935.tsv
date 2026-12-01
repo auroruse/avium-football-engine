@@ -1,5 +1,5 @@
 #	PLAYER	POS	TEAM	GP	ST	MIN	G		#	PLAYER	POS	TEAM	GP	ST	MIN	A		#	PLAYER	POS	TEAM	GP	ST	MIN	RTG		#	PLAYER	POS	TEAM	GP	ST	MIN	CC		#	PLAYER	POS	TEAM	GP	ST	MIN	DC		#	PLAYER	POS	TEAM	GP	ST	MIN	S
-1	Valentino Zaccagni	FWD	VIC	7	7	630	12		1	Marcello La Barca	MID	VIC	7	7	428	7		1	Quico	MID	ASK	3	3	182	8.4		1	Grzegorz Brzęczyszczykiewicz	FWD	COR	7	7	420	22		1	Joris Van Antwerp	DEF	ALE	7	7	507	38		1	Matthias Noack	GK	ALE	7	7	630	44
+1	Valentino Zaccagni	FWD	VIC	7	7	630	12		1	Marcello La Barca	MID	VIC	7	7	428	7		1	Joaquim Casals	MID	ASK	3	3	182	8.4		1	Grzegorz Brzęczyszczykiewicz	FWD	COR	7	7	420	22		1	Joris Van Antwerp	DEF	ALE	7	7	507	38		1	Matthias Noack	GK	ALE	7	7	630	44
 2	Ganzorig Erdene	FWD	NCH	7	7	427	6		2	Durí Karí	MID	NIR	5	5	353	4		2	Sofiane Mansouri	FWD	CNM	3	3	200	8.4		2	Marcello La Barca	MID	VIC	7	7	428	21		2	Bogumił Cieślak	DEF	COR	7	7	630	32		2	Vahid Lorestani	GK	VAR	5	5	450	30
 3	Grzegorz Brzęczyszczykiewicz	FWD	COR	7	7	420	5		3	Domenico Vivaldi	DEF	VIC	7	7	624	4		3	Themistoklis Zervas	MID	AST	4	4	283	8.1		3	Shō Itoshi	MID	NCH	7	7	472	17		3	Makoto Kishima	MID	NCH	7	7	597	30		3	Massimo Visconti	GK	VIC	7	7	630	26
 4	Hjalmar Lindström	FWD	SKJ	4	4	306	3		4	Sofiane Mansouri	FWD	CNM	3	3	200	3		4	Gvidas Rimkevičius	DEF	LVO	3	3	238	8.0		4	Sofiane Mansouri	FWD	CNM	3	3	200	17		4	Peter Baláž	DEF	COR	7	7	595	29		4	Dural Tanumura	GK	NKI	4	4	360	23
@@ -101,7 +101,7 @@
 																		100	Yerucham Lehrer	MID	SHI	3	3	185	7.1		100	Kamron Chancellor	MID	HOL	3	3	160	4		100	Tomás Uzcátegui	DEF	HOL	3	3	208	10
 																		101	Robert Berthold	MID	LVO	3	3	209	7.1		101	Anoup Ptahmose	MID	KMT	3	3	197	4		101	Wade Boone	DEF	HOL	3	3	270	10
 																		102	Ravid Biton	MID	SHI	3	3	194	7.1		102	Patrick Stumpfegger	MID	PON	3	3	218	4		102	Leonardo Urdaneta	DEF	HOL	3	3	270	10
-																		103	Pishoy Djehuty	DEF	KMT	3	3	270	7.1		103	Quico	MID	ASK	3	3	182	4		103	Oriol Montagut	DEF	ASK	3	3	270	10
+																		103	Pishoy Djehuty	DEF	KMT	3	3	270	7.1		103	Joaquim Casals	MID	ASK	3	3	182	4		103	Oriol Montagut	DEF	ASK	3	3	270	10
 																		104	Heliodoro Medina	DEF	MSK	3	3	270	7.1		104	Orkun Çeti̇n	MID	SEL	3	3	166	4		104	Aristeidis Georgiou	DEF	AST	4	4	360	10
 																		105	Hor Senedjem	DEF	KMT	3	3	270	7.1		105	Lennart Sommar	MID	SKJ	4	0	71	4		105	Arman Dosmukhamed	DEF	PER	4	2	276	10
 																		106	Liam Bopp	DEF	PON	3	3	270	7.1		106	Spyridon Lykoudis	MID	AST	4	0	63	4		106	Lev Gusev	DEF	PER	5	5	450	10
@@ -126,7 +126,7 @@
 																		125	Alton Begay	DEF	ESU	2	2	180	7.0		125	Efraín Arenas	DEF	AUR	3	3	270	3		125	Kacper Dembiński	FWD	COR	7	7	482	8
 																		126	Nathaniel Vitale	DEF	ESU	2	1	139	7.0		126	Emiliano Luna	MID	AUR	3	0	82	3		126	Youssef Valverde	MID	MSK	3	3	171	8
 																		127	Erdem Polat	DEF	SEL	2	1	119	7.0		127	Uriel Mazor	MID	SHI	3	0	65	3		127	Kamron Chancellor	MID	HOL	3	3	160	8
-																		128	Xavier Cienfuegos	GK	ASK	3	3	270	7.0		128	Yishai Galili	MID	SHI	3	1	159	3		128	Quico	MID	ASK	3	3	182	8
+																		128	Xavier Cienfuegos	GK	ASK	3	3	270	7.0		128	Yishai Galili	MID	SHI	3	1	159	3		128	Joaquim Casals	MID	ASK	3	3	182	8
 																		129	Colibyr Burhtun	MID	EIV	3	2	162	7.0		129	Torbjørn Kvamme	MID	SKJ	4	0	134	3		129	Lisandro Rivas	MID	AUR	3	3	202	8
 																		130	Simphiwe Chabalala	MID	ASP	3	3	176	7.0		130	Iilmari Torjalasten	MID	KAR	4	0	180	3		130	Junichiro Tarugara	MID	NKI	4	4	298	8
 																		131	Dale Landry	MID	HOL	3	2	232	7.0		131	Bagus Hartono	MID	CAH	4	4	330	3		131	Federico Cardinale	MID	VIC	7	7	501	8

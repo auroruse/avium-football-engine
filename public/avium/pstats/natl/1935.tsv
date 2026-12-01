@@ -4,7 +4,7 @@
 3	Miłosz Zawadzki	FWD	COR	10	10	688	7		3	Denis Kuznetsov	FWD	RUD	7	7	630	7		3	Ivo Haldane	MID	ELV	6	6	540	8.3		3	Kuzma Zvezdinsky	MID	RUD	7	7	630	28		3	Bogumił Cieślak	DEF	COR	10	10	881	47		3	Marek Kováč	GK	COR	10	10	900	29
 4	Ealdwig Read	FWD	EIV	5	5	338	5		4	Huy Lam Đặng	MID	GAI	4	4	340	5		4	Merkurios Kudanbes	DEF	NDH	3	3	241	8.2		4	Bartosz Jastrzębski	MID	COR	10	10	868	28		4	Zbigniew Lewandowski	DEF	COR	10	10	900	43		4	Yang Chen	GK	FUR	4	4	360	28
 5	Valery Polyakov	FWD	GIA	5	5	396	5		5	Pau Puigcorbé	FWD	ASK	7	7	499	5		5	Kaiwi Kanakaole	GK	AED	3	3	270	8.1		5	Miltiadis Galanis	FWD	AST	5	5	365	24		5	Kenshirō Unagami	DEF	NCH	7	7	630	42		5	Nikolaos Papadopoulos	GK	AST	5	5	450	28
-6	Harry Caine	FWD	ELV	6	6	353	5		6	Quico	MID	ASK	7	7	487	5		6	Kannan Kurup	FWD	CAH	4	4	263	8.1		6	Raffaele Lucchese	FWD	VIC	6	6	498	24		6	Hugo Saint-Laurent	DEF	ARV	7	7	630	40		6	Fabien Blanchet	GK	ARV	7	7	630	28
+6	Harry Caine	FWD	ELV	6	6	353	5		6	Joaquim Casals	MID	ASK	7	7	487	5		6	Kannan Kurup	FWD	CAH	4	4	263	8.1		6	Raffaele Lucchese	FWD	VIC	6	6	498	24		6	Hugo Saint-Laurent	DEF	ARV	7	7	630	40		6	Fabien Blanchet	GK	ARV	7	7	630	28
 7	Raffaele Lucchese	FWD	VIC	6	6	498	5		7	Luca Higashiyama	MID	NCH	7	7	368	5		7	Jadarian Royce	MID	ESU	5	5	271	8.1		7	Miłosz Zawadzki	FWD	COR	10	10	688	24		7	Timur Oorzhak	DEF	RUD	7	7	543	40		7	Herman Kogoya	GK	ASG	3	3	270	27
 8	Hjalmar Lindström	FWD	SKJ	7	7	397	5		8	Daru Jafari	MID	VAR	4	4	268	4		8	Kamron Chancellor	MID	HOL	6	6	538	8.1		8	Kamron Chancellor	MID	HOL	6	6	538	22		8	Peter Baláž	DEF	COR	10	10	900	40		8	Magnus Andersson	GK	SKJ	7	7	630	23
 9	Karel Černý	FWD	RUD	7	7	522	5		9	Youssef Valverde	MID	MSK	4	4	269	4		9	Denis Kuznetsov	FWD	RUD	7	7	630	8.0		9	Grzegorz Brzęczyszczykiewicz	FWD	COR	10	10	828	22		9	Kamron Chancellor	MID	HOL	6	6	538	38		9	Kaiwi Kanakaole	GK	AED	3	3	270	21
@@ -24,10 +24,10 @@
 23	Daulat Siregar	FWD	CAH	4	4	299	3		23	Kamal Bodhipal	MID	NSH	5	5	386	3		23	Alimjan Turghun	FWD	PER	4	4	200	7.7		23	Chenguang Pei	MID	GUA	5	5	363	15		23	Vsevolod Krestovsky	DEF	RUD	7	7	516	27		23	Kliment Tchaikovsky	GK	GIA	5	5	450	17
 24	Gilad Dahan	FWD	SHI	4	4	360	3		24	Chenguang Pei	MID	GUA	5	5	363	3		24	Miltiadis Galanis	FWD	AST	5	5	365	7.7		24	Ioannes Sedhom	MID	NDH	3	3	185	14		24	Ivo Haldane	MID	ELV	6	6	540	26		24	Duol Akol	GK	SSA	2	2	180	16
 25	Zemin Mao	FWD	FUR	4	4	242	3		25	Kalle Räikkönen	DEF	KAR	5	5	378	3		25	Valery Polyakov	FWD	GIA	5	5	396	7.7		25	Yavuz Koç	MID	SEL	4	4	255	14		25	Parviz Tahmasb	DEF	VAR	4	4	342	26		25	Basem Shenouda	GK	NDH	3	3	270	16
-26	Sepideh Shakibaii	FWD	VAR	4	4	250	3		26	Hiraya Halili	MID	SGD	5	5	405	3		26	Quico	MID	ASK	7	7	487	7.7		26	Fedor Zhakupov	MID	PER	5	5	420	14		26	Eskandar Dehghan	DEF	VAR	4	4	276	26		26	Gareth Tipene	GK	ANH	3	3	270	16
+26	Sepideh Shakibaii	FWD	VAR	4	4	250	3		26	Hiraya Halili	MID	SGD	5	5	405	3		26	Joaquim Casals	MID	ASK	7	7	487	7.7		26	Fedor Zhakupov	MID	PER	5	5	420	14		26	Eskandar Dehghan	DEF	VAR	4	4	276	26		26	Gareth Tipene	GK	ANH	3	3	270	16
 27	Beonetun Hocere	MID	EIV	5	5	450	3		27	Elan Umali	MID	SGD	5	0	98	3		27	Olander Strandberg	DEF	SKJ	7	7	508	7.7		27	Ilya Morozov	MID	GIA	5	5	324	14		27	Elliot Farnsworth	DEF	ESU	5	5	425	26		27	Bibhuti Mohapatra	GK	ENR	3	3	270	16
 28	Iraklis Christodoulou	FWD	AST	5	5	400	3		28	Makisig Liwanag	MID	SGD	5	5	352	3		28	Gijs Dreesens	MID	ALE	3	3	197	7.6		28	Ricardo Sherman	MID	HOL	6	6	355	14		28	Sergei Smirnov	DEF	RUD	7	7	474	26		28	Sigeweard Strood	GK	EIV	5	5	450	16
-29	Qiubai Dugu	FWD	GUA	5	5	339	3		29	Jadarian Royce	MID	ESU	5	5	271	3		29	Keigo Ikeda	DEF	NKI	3	3	270	7.6		29	Quico	MID	ASK	7	7	487	14		29	Warrik Wirandaru	DEF	NKI	3	3	270	25		29	Callum Calhoun	GK	HOL	6	6	540	16
+29	Qiubai Dugu	FWD	GUA	5	5	339	3		29	Jadarian Royce	MID	ESU	5	5	271	3		29	Keigo Ikeda	DEF	NKI	3	3	270	7.6		29	Joaquim Casals	MID	ASK	7	7	487	14		29	Warrik Wirandaru	DEF	NKI	3	3	270	25		29	Callum Calhoun	GK	HOL	6	6	540	16
 30	Kasper Kaljurand	MID	KAR	5	5	284	3		30	Volkmar Scherer	FWD	PON	6	0	233	3		30	Basem Shenouda	GK	NDH	3	3	270	7.6		30	Kacper Dembiński	FWD	COR	10	10	639	14		30	Liam Bopp	DEF	PON	7	7	572	25		30	Saša Radović	GK	TUR	3	3	270	15
 31	Jao Macaraeg	FWD	SGD	5	5	350	3		31	James Smith	DEF	ELV	6	6	392	3		31	Orkun Çeti̇n	MID	SEL	4	4	234	7.6		31	Made Djelantik	FWD	CAH	4	4	271	13		31	Gen Fija	DEF	NCH	7	7	525	25		31	Prasert Bùi	GK	GAI	4	4	360	15
 32	Fedor Frolov	FWD	PER	5	5	378	3		32	Yeray Bengoetxea	MID	ASK	7	7	498	3		32	Thạch Lam Trương	MID	GAI	4	4	271	7.6		32	Siegmund Stracke	FWD	PON	6	6	350	13		32	Wilhelm Giesel	FWD	PON	7	7	630	24		32	Amaru Calfuqueo	GK	AKG	4	4	360	15
@@ -82,7 +82,7 @@
 81	Yuri Bogdanov	MID	GIA	1	0	14	1		81	Segev Even-Khen	MID	SHI	4	4	294	1		81	Zemin Mao	FWD	FUR	4	4	242	7.3		81	Masaru Jakamarra	FWD	NKI	3	3	212	7		81	Kiyoshi Murandin	MID	NKI	3	3	160	17
 82	Neçirvan Barzani	FWD	ADV	2	2	168	1		82	Themistoklis Zervas	MID	AST	4	4	260	1		82	Yonatan Cohen	GK	SHI	4	4	360	7.3		82	Alimjan Turghun	FWD	PER	4	4	200	7		82	Earl Tomlinson	MID	HOL	6	6	540	17
 83	Aluk Enam	FWD	AAD	2	0	51	1		83	Oriol Cabestany	DEF	ARV	4	0	141	1		83	Alceste Derocles	DEF	CNM	4	4	330	7.3		83	Hervé Thibodeau	FWD	ARV	6	0	295	7		83	Jean-Pierre Susilovic	MID	ARV	7	7	503	17
-84	Rubel Munshi	FWD	AWB	2	0	56	1		84	Jocelyn Teissier	MID	ARV	4	0	132	1		84	Aandeg Debaasige	GK	ATA	4	4	360	7.3		84	Hjalmar Lindström	FWD	SKJ	7	7	397	7		84	Quico	MID	ASK	7	7	487	17
+84	Rubel Munshi	FWD	AWB	2	0	56	1		84	Jocelyn Teissier	MID	ARV	4	0	132	1		84	Aandeg Debaasige	GK	ATA	4	4	360	7.3		84	Hjalmar Lindström	FWD	SKJ	7	7	397	7		84	Joaquim Casals	MID	ASK	7	7	487	17
 85	Iqbal Kazi	FWD	AWB	2	0	37	1		85	Berat Çankaya	MID	SEL	4	0	95	1		85	Parviz Tahmasb	DEF	VAR	4	4	342	7.3		85	Hülegü Il-Khan	MID	AXE	2	2	180	6		85	Māui Te Rauparaha	DEF	ANH	3	3	245	17
 86	Palash Bhuiyan	FWD	AWB	2	2	132	1		86	Serhat Di̇lbaz	MID	SEL	4	4	337	1		86	Ouahid Benali	DEF	CNM	4	4	330	7.3		86	Péter Szabó	MID	TUR	3	3	154	6		86	Vĩnh Phúc Đoàn	DEF	GAI	4	4	331	17
 87	Mikko Niskanen	DEF	KAR	2	0	72	1		87	Mingzhe Xiong	DEF	FUR	4	4	360	1		87	Vahid Lorestani	GK	VAR	4	4	360	7.3		87	Kolthe Harkhuf	MID	KMT	3	3	202	6		87	Touraj Hayaii	DEF	VAR	4	4	360	17

@@ -2,7 +2,7 @@
 1	Sarapamon Nakhtmin	FWD	KMT	4	5		1	Makisig Liwanag	MID	SGD	5	4		1	Sepideh Shakibaii	MID	VAR	4	8.6		1	Matías Salcedo	FWD	ASK	7	17		1	Elliot Farnsworth	DEF	ESU	7	29		1	Maximilian Mollenhauer	GK	PON	7	38
 2	Matías Salcedo	FWD	ASK	7	5		2	Sixten Karlsson	MID	SKJ	5	4		2	Sarapamon Nakhtmin	FWD	KMT	4	8.3		2	Trent Hawthorne	FWD	ESU	7	15		2	Tadhana Batumbakal	DEF	SGD	5	26		2	Jakub Svoboda	GK	MIR	4	25
 3	Sudhir Chakraborty	FWD	NSH	5	4		3	Dominic Winslow	FWD	ESU	7	4		3	Tatsuki Akagawa	FWD	NSH	5	8.3		3	Tatsuki Akagawa	FWD	NSH	5	14		3	Khagendra Mitra	DEF	NSH	5	26		3	Massimo Visconti	GK	VIC	4	25
-4	Tatsuki Akagawa	FWD	NSH	5	4		4	Quico	MID	ASK	7	4		4	Matías Salcedo	FWD	ASK	7	8.3		4	Taiga Bashira	FWD	NCH	7	14		4	Filippo Castiglione	DEF	VIC	4	24		4	Nikolaos Papadopoulos	GK	AST	3	24
+4	Tatsuki Akagawa	FWD	NSH	5	4		4	Joaquim Casals	MID	ASK	7	4		4	Matías Salcedo	FWD	ASK	7	8.3		4	Taiga Bashira	FWD	NCH	7	14		4	Filippo Castiglione	DEF	VIC	4	24		4	Nikolaos Papadopoulos	GK	AST	3	24
 5	Leon Vogel	FWD	ESU	7	4		5	Augustin Aragonés	FWD	ASK	7	4		5	Péter Szabó	MID	TUR	4	8.2		5	Dominic Winslow	FWD	ESU	7	14		5	Kōzō Fujise	DEF	NCH	7	24		5	Arun Pal	GK	NSH	5	24
 6	Guowei Sun	FWD	GUA	3	3		6	Matías Salcedo	FWD	ASK	7	4		6	Kent Forsberg	MID	SKJ	5	8.2		6	Leon Vogel	FWD	ESU	7	14		6	Sagip Gatmaitan	DEF	SGD	5	21		6	Spencer Jackson	GK	ESU	7	23
 7	Karel Černý	FWD	MIR	4	3		7	Chenguang Pei	FWD	GUA	3	3		7	Ohttola Sillaste	DEF	KAR	3	8.1		7	Kenichi Mitsui	FWD	NCH	7	14		7	Anirban Goswami	DEF	NSH	5	21		7	Eisuke Sato	GK	NCH	7	23
@@ -21,7 +21,7 @@
 20	Ohttola Sillaste	DEF	KAR	3	2		20	Kazuyoshi Hiranuma	DEF	NCH	6	3		20	Erik Sundqvist	MID	SKJ	5	7.8		20	Luca Higashiyama	MID	NCH	7	9		20	Khagen Basumatary	DEF	GUP	3	17		20	Miklós Nagy	GK	TUR	4	10
 21	Harry Caine	FWD	ELV	3	2		21	Volkmar Scherer	FWD	PON	6	3		21	Puso Kalaw	MID	SGD	5	7.8		21	Raffaele Lucchese	FWD	VIC	4	9		21	Andrea Ferrari	DEF	VIC	4	17		21	Xavier Cienfuegos	GK	ASK	6	10
 22	Diedrich Fassbender	MID	PON	3	2		22	Jadarian Royce	MID	ESU	7	3		22	Sudhir Chakraborty	FWD	NSH	5	7.8		22	Pedram Nazeri	FWD	VAR	5	9		22	Brock Fairweather	DEF	ESU	7	17		22	Hamza Benali	GK	CNM	2	9
-23	Kamron Chancellor	MID	HOL	3	2		23	Trent Hawthorne	FWD	ESU	7	3		23	Quico	MID	ASK	7	7.8		23	Niall Kinsella	FWD	SKJ	5	9		23	Tianyu Gu	MID	FUR	3	16		23	Yang Chen	GK	FUR	2	9
+23	Kamron Chancellor	MID	HOL	3	2		23	Trent Hawthorne	FWD	ESU	7	3		23	Joaquim Casals	MID	ASK	7	7.8		23	Niall Kinsella	FWD	SKJ	5	9		23	Tianyu Gu	MID	FUR	3	16		23	Yang Chen	GK	FUR	2	9
 24	Simón Arismendi	FWD	HOL	3	2		24	Makoto Kishima	MID	NCH	7	3		24	Comlan Gbanou	GK	VAN	2	7.7		24	Siegmund Stracke	FWD	PON	7	9		24	Péter Szabó	MID	TUR	4	16		24	Shenoute Nebamun	GK	KMT	4	9
 25	Svatopluk Veselý	MID	MIR	4	2		25	Taiga Bashira	FWD	NCH	7	3		25	Paavo Seppälä	DEF	KAR	3	7.7		25	Wilhelm Giesel	FWD	PON	7	9		25	Gyan Hansda	MID	ENR	4	16		25	Magnus Andersson	GK	SKJ	5	9
 26	Raffaele Lucchese	FWD	VIC	4	2		26	August Rittenhouse	MID	PON	7	3		26	Alton Begay	DEF	ESU	7	7.7		26	Simphiwe Chabalala	MID	ASP	4	8		26	Siavash Mehrian	MID	VAR	5	16		26	Ivan Dolgorukiy	GK	RUD	3	8
@@ -32,7 +32,7 @@
 31	Pisenti Ramose	MID	KMT	4	2		31	András Arató	FWD	TUR	2	2		31	Kōzō Fujise	DEF	NCH	7	7.6		31	Rodion Prokhorov	MID	RUD	3	8		31	Hoàng Ly Ngô	MID	GAI	3	14		31	Rafael Rosario	GK	AUR	2	5
 32	Péter Szabó	MID	TUR	4	2		32	Ánselmo Fernandez	MID	AUR	2	2		32	Hengbo Liu	DEF	FUR	2	7.5		32	Makisig Liwanag	MID	SGD	5	8		32	Simphiwe Chabalala	MID	ASP	4	14		32	Aleksi Järveläinen	GK	KAR	3	5
 33	Attila Hegedűs	FWD	TUR	4	2		33	Sohrab Bozorgi	DEF	VAR	2	2		33	Amarjyoti Bhuyan	FWD	GUP	2	7.5		33	Rui Ōe	MID	NCH	7	8		33	Yeray Bengoetxea	MID	ASK	7	14		33	Léon Renard	GK	CNM	1.0	4
-34	Julian Patrick	MID	ENR	4	2		34	Anton Friedeberg	MID	ALE	2	2		34	Juvenal Vera	FWD	AUR	2	7.5		34	Quico	MID	ASK	7	8		34	Sergei Smirnov	DEF	RUD	3	14		34	Frigyes Papp	GK	GUP	1.0	4
+34	Julian Patrick	MID	ENR	4	2		34	Anton Friedeberg	MID	ALE	2	2		34	Juvenal Vera	FWD	AUR	2	7.5		34	Joaquim Casals	MID	ASK	7	8		34	Sergei Smirnov	DEF	RUD	3	14		34	Frigyes Papp	GK	GUP	1.0	4
 35	Kidlat Ilagan	MID	SGD	5	2		35	Lingyun Hao	MID	GUA	3	2		35	Eruera Waititi	FWD	ANH	3	7.5		35	Pavel Sokolov	FWD	RUD	3	8		35	Matvei Popov	DEF	RUD	3	14		35	Ceferino Acosta	GK	AUR	1.0	4
 36	Ashkan Mahdavi	MID	VAR	5	2		36	Bo Yan	MID	GUA	3	2		36	Jabulani Dlamini	GK	ASP	4	7.5		36	Volkmar Scherer	FWD	PON	6	8		36	Azad Doski	DEF	ADV	3	14		36	Rui Deng	GK	FUR	1.0	2
 37	Pedram Nazeri	FWD	VAR	5	2		37	Lakhdar Meziane	FWD	CNM	3	2		37	Attila Hegedűs	FWD	TUR	4	7.5		37	Chenguang Pei	FWD	GUA	3	8		37	Junwei Shen	DEF	FUR	3	14		37	Unai Izagirre	GK	ASK	2.0	2
@@ -45,7 +45,7 @@
 44	Jadarian Royce	MID	ESU	7	2		44	Tamer Khalil	MID	ADV	3	2		44	Kemar Browner	MID	HOL	2	7.4		44	Iraklis Christodoulou	FWD	AST	3	7		44	Oriol Montagut	DEF	ASK	7	14
 45	Makoto Kishima	MID	NCH	7	2		45	Wesley Wetherby	DEF	ELV	3	2		45	Hemanta Saikia	MID	GUP	2	7.4		45	Severino Guzmán	FWD	AUR	3	7		45	Rodrigo Alvarenga	DEF	ASK	7	14
 46	Takeru Mikado	MID	NCH	7	2		46	Onnophre Panehsy	DEF	KMT	3	2		46	Lisandro Rivas	MID	AUR	2	7.4		46	Sarapamon Nakhtmin	FWD	KMT	4	7		46	Niall Kinsella	FWD	SKJ	5	13
-47	Quico	MID	ASK	7	2		47	Miltiadis Galanis	FWD	AST	3	2		47	Alceste Derocles	DEF	CNM	2	7.4		47	Pau Puigcorbé	FWD	ASK	7	7		47	Kenji Nagase	FWD	NSH	5	13
+47	Joaquim Casals	MID	ASK	7	2		47	Miltiadis Galanis	FWD	AST	3	2		47	Alceste Derocles	DEF	CNM	2	7.4		47	Pau Puigcorbé	FWD	ASK	7	7		47	Kenji Nagase	FWD	NSH	5	13
 48	Augustin Aragonés	FWD	ASK	7	2		48	Iraklis Christodoulou	FWD	AST	3	2		48	Yaqub Ghattas	MID	ADV	3	7.4		48	Tibor Horváth	MID	MIR	4	6		48	Dominic Winslow	FWD	ESU	7	13
 49	Gaku Ibusuki	FWD	NCH	1	1		49	Huy Lam Đặng	MID	GAI	3	2		49	Thomas Hargreaves	MID	ELV	3	7.4		49	Lebogang Du Phiri	MID	ASP	4	6		49	Lebogang Du Phiri	MID	ASP	4	12
 50	Cory Gallegos	MID	HOL	1	1		50	Vũ Lương Huỳnh	MID	GAI	3	1		50	Diedrich Fassbender	MID	PON	3	7.4		50	Elijah Tanner	MID	SAL	4	6		50	Kolthe Harkhuf	MID	KMT	4	12
@@ -130,7 +130,7 @@
 129	Olander Strandberg	DEF	SKJ	5	1									129	August Rittenhouse	MID	PON	7	7.2		129	Daru Jafari	MID	VAR	5	3		129	Makisig Liwanag	MID	SGD	5	9
 130	Erik Sundqvist	MID	SKJ	5	1									130	Conan Neitzel	MID	PON	7	7.2		130	Sanat Barua	MID	NSH	5	3		130	Takeru Mikado	MID	NCH	7	9
 131	Phani Kyaithang	DEF	NSH	5	1									131	Alejandro Varga	DEF	ASK	7	7.2		131	Fethi Kateb	MID	CNM	2	3		131	Patrick Stumpfegger	MID	PON	7	9
-132	Kenji Nagase	FWD	NSH	5	1									132	Brock Fairweather	DEF	ESU	7	7.2		132	Kuzma Zvezdinsky	MID	RUD	3	3		132	Quico	MID	ASK	7	9
+132	Kenji Nagase	FWD	NSH	5	1									132	Brock Fairweather	DEF	ESU	7	7.2		132	Kuzma Zvezdinsky	MID	RUD	3	3		132	Joaquim Casals	MID	ASK	7	9
 133	Amiya Majumdar	MID	NSH	5	1									133	Cyrus Winslow	FWD	SAL	2	7.1		133	Thomas Hargreaves	MID	ELV	3	3		133	Attila Hegedűs	FWD	TUR	4	9
 134	Rocco De Luca	MID	ESU	6	1									134	Gideon Colter	FWD	SAL	2	7.1		134	Odysseas Katsaros	MID	AST	3	3		134	Ganzorig Erdene	FWD	NCH	5	9
 135	Wyatt Bradford	MID	ESU	6	1									135	Nilotpal Konwar	DEF	GUP	2	7.1		135	Dionysios Vlahos	MID	AST	3	3		135	Sudhir Chakraborty	FWD	NSH	5	9

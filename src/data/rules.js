@@ -118,7 +118,7 @@ const tierOk = (v) => Number.isInteger(v) && v >= 0 && v <= 5;
 const cupOk = (v, leagues) => text(v, 50) && !(leagues || []).some(l => l.name.toLowerCase() === v.toLowerCase());
 const isNew = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 // A new man's surname spelling, when its capitals do not give it back (src/data/schema.js personName).
-const sur = (m) => ({ ...(typeof m?.surname === "string" && m.surname ? { surname: m.surname } : null), ...(typeof m?.full === "string" && m.full ? { full: m.full } : null) });
+const sur = (m) => ({ ...(typeof m?.surname === "string" && m.surname ? { surname: m.surname } : null), ...(typeof m?.nick === "string" && m.nick ? { nick: m.nick } : null) });
 // A player's positions as a record keeps them: one or two real positions, each once.
 const posOk = (v) => { const raw = Array.isArray(v) ? v : typeof v === "string" && v ? v.split("/") : [];
   return raw.length >= 1 && raw.length <= 2 && posList(raw).length === raw.length; };
@@ -128,7 +128,7 @@ function valueProblems(rec, next, changes) {
     const bad = (what) => out.push(`${c.name}: ${what}`);
     if (c.kind === "players" || c.kind === "managers") {
       if (c.field === "name" && !text(c.to, 60)) bad("not a usable name");
-      else if (c.field === "name" || c.field === "full") { const r = next[c.kind].find(x => x.id === c.id), why = personProblem(r || { name: c.to }); if (why) bad(why); }
+      else if (c.field === "name" || c.field === "nick") { const r = next[c.kind].find(x => x.id === c.id), why = personProblem(r || { name: c.to }); if (why) bad(why); }
       if (c.field === "ovr" && !rating(c.to)) bad("a rating is a whole number from 25 to 99");
       if (c.field === "nat" && !nationCode(c.to)) bad("not a nationality");
       if (c.field === "born" && c.to != null && !birthDateOk(c.to, undefined, manWorld(rec[c.kind].find(r => r.id === c.id)))) bad("a date of birth is a real date, for a man at least 14");

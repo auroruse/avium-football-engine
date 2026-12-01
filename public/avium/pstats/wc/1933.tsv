@@ -60,7 +60,7 @@
 59	András Arató	FWD	TUR	3	1		59	Maniek Hanke	MID	SYL	4	1		59	Rosendo Zapatero	FWD	AUR	5	7.4		59	Taiga Bashira	MID	NCH	3	5		59	Roman Stepanov	DEF	GIA	5	13
 60	Sitiveni Seruvakula	DEF	ANB	3	1		60	Ambroz Jonderenko	MID	SYL	4	1		60	Thanh Bạc Văn	DEF	GAI	5	7.4		60	Kamron Chancellor	MID	HOL	3	5		60	Tử Khoa Hoàng	DEF	GAI	5	13
 61	Ignat Baranov	DEF	PER	3	1		61	Stacho Buchta	FWD	SYL	4	1		61	Renzo Agbayani	GK	SGD	7	7.4		61	Junichiro Tarugara	MID	NKI	3	5		61	Kamon Arthit	DEF	GAI	5	13
-62	Makar Kulikov	MID	PER	3	1		62	Ewald Pluta	MID	SYL	4	1		62	Gustaf Tuominen	FWD	KAR	7	7.4		62	Quico	MID	ASK	4	5		62	Lakan Dimayuga	DEF	SGD	7	13
+62	Makar Kulikov	MID	PER	3	1		62	Ewald Pluta	MID	SYL	4	1		62	Gustaf Tuominen	FWD	KAR	7	7.4		62	Joaquim Casals	MID	ASK	4	5		62	Lakan Dimayuga	DEF	SGD	7	13
 63	Alois Steiner	DEF	AED	3	1		63	Epaminondas Mavromatis	MID	AST	4	1		63	Petr Procházka	FWD	ALE	7	7.4		63	Hoàng Ly Ngô	MID	GAI	5	5		63	Florian Gruber	DEF	ALE	7	13
 64	Pono Nainoa	MID	AED	3	1		64	Grigorios Grivas	DEF	AST	4	1		64	Tadhana Batumbakal	DEF	SGD	7	7.4		64	Lauri Purvalainen	MID	KAR	6	5		64	Napolioni Tikoisuva	MID	ANB	2	12
 65	Raffaele Lucchese	FWD	VIC	3	1		65	Wahyu Wibowo	MID	CAH	4	1		65	Kemar Browner	MID	HOL	2	7.3		65	Guillaume Chardon	MID	ARV	3	5		65	Virgil Brooks	MID	CAL	2	12
@@ -73,14 +73,14 @@
 72	Otton Muc	DEF	SYL	4	1		72	Otar Tvalchrelidze	DEF	KHE	4	1		72	Dionysios Vlahos	MID	AST	4	7.3		72	Sabin Madius	MID	CAH	4	5		72	Kiyoshi Murandin	MID	NKI	3	12
 73	Krystek Widera	MID	SYL	4	1		73	Rashad Verdiyev	MID	KHE	4	1		73	Yeray Bengoetxea	MID	ASK	4	7.3		73	Platon Denisov	FWD	PER	3	5		73	Reinhold Von Ungern	MID	LVO	3	12
 74	Kleanthis Paleologos	DEF	AST	4	1		74	Liang Wu	DEF	FUR	4	1		74	Telmo Candeias	MID	ASK	4	7.3		74	Fedor Frolov	FWD	PER	3	5		74	Friedrich Meyer	MID	LVO	3	11
-75	Aristeidis Georgiou	DEF	AST	4	1		75	Xiang Qian	DEF	FUR	4	1		75	Quico	MID	ASK	4	7.3		75	Grzegorz Brzęczyszczykiewicz	FWD	COR	3	5		75	Quỳnh Hữu Kim	MID	GAI	3	11
+75	Aristeidis Georgiou	DEF	AST	4	1		75	Xiang Qian	DEF	FUR	4	1		75	Joaquim Casals	MID	ASK	4	7.3		75	Grzegorz Brzęczyszczykiewicz	FWD	COR	3	5		75	Quỳnh Hữu Kim	MID	GAI	3	11
 76	Yuri Bogdanov	MID	GIA	4	1		76	Qiang Zhu	MID	FUR	4	1		76	Wyatt Bradford	MID	ESU	5	7.3		76	Hjalmar Lindström	FWD	SKJ	4	5		76	Kendrick Nakai	MID	CAL	3	11
 77	Linus Kitingan	DEF	CAH	4	1		77	Fengqi Lu	MID	FUR	4	1		77	Olegario Pérez	MID	AUR	5	7.3		77	Jesus Halconero	FWD	ASK	4	5		77	Ravid Biton	MID	SHI	3	11
 78	Kannan Kurup	FWD	CAH	4	1		78	Roman Stepanov	DEF	GIA	5	1		78	Josefa Gonelevu	GK	ANB	2	7.2		78	Gilad Dahan	FWD	SHI	4	5		78	Daan Mulder	MID	AED	3	11
 79	Oriol Montagut	DEF	ASK	4	1		79	Maxim Fedorov	DEF	GIA	5	1		79	Alejandro Varga	DEF	ASK	2	7.2		79	Valery Polyakov	FWD	GIA	5	5		79	Ola Naone	MID	AED	3	11
 80	Telmo Candeias	MID	ASK	4	1		80	Nikolai Lebedev	MID	GIA	5	1		80	Leonardo Urdaneta	DEF	HOL	3	7.2		80	Atilano Garza	FWD	AUR	5	5		80	Szymon Kowalczyk	MID	COR	3	11
 81	Jesus Halconero	FWD	ASK	4	1		81	Tolib Rahimov	MID	GIA	5	1		81	Stepan Andreev	DEF	PER	3	7.2		81	Sorin Stan	FWD	SLY	7	5		81	Radosław Gołębiowski	MID	COR	3	11
-82	Quico	MID	ASK	4	1		82	Octavian Văduva	FWD	SLY	5	1		82	Filippo Castiglione	DEF	VIC	3	7.2		82	Masaru Jakamarra	FWD	NKI	2	5		82	Sanat Barua	MID	NSH	3	11
+82	Joaquim Casals	MID	ASK	4	1		82	Octavian Văduva	FWD	SLY	5	1		82	Filippo Castiglione	DEF	VIC	3	7.2		82	Masaru Jakamarra	FWD	NKI	2	5		82	Sanat Barua	MID	NSH	3	11
 83	Segev Even-Khen	MID	SHI	4	1		83	Hoàng Ly Ngô	MID	GAI	5	1		83	Jomo Mocoéna	DEF	ASP	3	7.2		83	Vilmos Szilágyi	FWD	TUR	3	5		83	Amiya Majumdar	MID	NSH	3	11
 84	Maoz Shaked	MID	SHI	4	1		84	Nguyên Nhân Lý	MID	GAI	5	1		84	Enhle Khumalo	DEF	ASP	3	7.2		84	Nemanja Petrovic	FWD	KAR	3	5		84	Cristian Costanza	MID	AUR	3	11
 85	Sevak Ohanian	MID	KHE	4	1		85	Philip Klein	DEF	ESU	5	1		85	Domenico Vivaldi	DEF	VIC	3	7.2		85	Silvio Caruso	FWD	ESU	4	5		85	Sixten Karlsson	MID	SKJ	4	11
@@ -169,7 +169,7 @@
 														168	Raffaele Lucchese	FWD	VIC	3	7.0		168	Jadarian Royce	MID	CAL	3	2		168	Sabin Madius	MID	CAH	4	6
 														169	Tanvir Howlader	FWD	NSH	3	7.0		169	Silas Davis	MID	CAL	3	2		169	Eliezer Bansa	MID	CAH	4	6
 														170	Sepideh Shakibaii	FWD	VAR	3	7.0		170	Attila Hegedűs	MID	TUR	3	2		170	Yeray Bengoetxea	MID	ASK	4	6
-														171	Ashkan Mahdavi	FWD	VAR	3	7.0		171	Imre Kárpáti	MID	TUR	3	2		171	Quico	MID	ASK	4	6
+														171	Ashkan Mahdavi	FWD	VAR	3	7.0		171	Imre Kárpáti	MID	TUR	3	2		171	Joaquim Casals	MID	ASK	4	6
 														172	Shō Itoshi	FWD	NCH	3	7.0		172	Péter Szabó	MID	TUR	3	2		172	Segev Even-Khen	MID	SHI	4	6
 														173	Niall Kinsella	FWD	SKJ	4	7.0		173	Ola Naone	MID	AED	3	2		173	Eren Peretz	MID	SHI	4	6
 														174	Zemin Mao	FWD	FUR	4	7.0		174	Pono Nainoa	MID	AED	3	2		174	Ural Yusupov	MID	GIA	5	6

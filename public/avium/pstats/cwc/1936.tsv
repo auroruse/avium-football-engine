@@ -3,7 +3,7 @@
 2	Amaru Apaza Huanca	FWD	QWU	8	8	703	10		2	Léon Mazet	MID	HAN	12	12	1065	6		2	Amaru Apaza Huanca	FWD	QWU	8	8	703	7.9		2	Ricardo Sherman	MID	SSK	13	13	1044	37		2	William Levice	MID	SSK	13	13	1042	61		2	Nikolaos Papadopoulos	GK	VIR	10	10	900	45
 3	Hjalmar Lindström	FWD	OT	8	7	578	9		3	Ricardo Sherman	MID	SSK	13	13	1044	6		3	Nabil Ouazzani	MID	OM	8	8	665	7.9		3	Sepideh Shakibaii	MID	DYM	12	12	1038	36		3	Cooper Saint John	DEF	SSK	13	12	921	60		3	Misael Copeland	GK	BIX	10	10	900	40
 4	Yoru Shirase	FWD	DYM	12	12	1080	9		4	Luca Higashiyama	MID	VIR	10	10	817	5		4	Hjalmar Lindström	FWD	OT	8	7	578	7.8		4	Spencer Chadwick	MID	SHE	6	6	540	35		4	Léon Mazet	MID	HAN	12	12	1065	57		4	Dural Tanumura	GK	SSK	13	13	1170	38
-5	Tanvir Howlader	MID	SSK	13	13	1128	8		5	Sepideh Shakibaii	MID	DYM	12	12	1038	5		5	Luca Higashiyama	MID	VIR	10	10	817	7.8		5	Quico	MID	E02	6	6	536	32		5	Dario Moretti	DEF	BIX	10	10	881	56		5	Magnus Andersson	GK	CSR	6	6	540	37
+5	Tanvir Howlader	MID	SSK	13	13	1128	8		5	Sepideh Shakibaii	MID	DYM	12	12	1038	5		5	Luca Higashiyama	MID	VIR	10	10	817	7.8		5	Joaquim Casals	MID	E02	6	6	536	32		5	Dario Moretti	DEF	BIX	10	10	881	56		5	Magnus Andersson	GK	CSR	6	6	540	37
 6	Ricardo Sherman	MID	SSK	13	13	1044	7		6	Dominic Winslow	FWD	INT	6	6	511	4		6	Peter Selhorst	FWD	BIX	10	10	856	7.7		6	Kuzma Zvezdinsky	MID	ARM	10	10	894	31		6	Mîm Nuldubân	DEF	SSK	13	12	1066	56		6	Massimo Visconti	GK	TOT	8	8	720	36
 7	Alvaro Small	MID	PAS	13	13	1083	7		7	Sinchi Rulqa	MID	QWU	8	8	684	4		7	Kuzma Zvezdinsky	MID	ARM	10	10	894	7.7		7	Luca Higashiyama	MID	VIR	10	10	817	30		7	Inti Mamani Quri	MID	QWU	8	8	602	55		7	Hanzō Onigawara	GK	QWU	8	8	720	35
 8	Octave Étienne	FWD	OM	8	8	659	6		8	Côme Delacroix	MID	LUT	8	8	720	4		8	Yoru Shirase	FWD	DYM	12	12	1080	7.6		8	Raffaele Lucchese	FWD	DYM	12	10	913	28		8	Elliot Farnsworth	DEF	OT	8	8	720	53		8	Kliment Tchaikovsky	GK	BRT	6	6	540	33
@@ -15,7 +15,7 @@
 14	Pacha Pelka	FWD	FKQ	6	6	424	4		14	Raffaele Lucchese	FWD	DYM	12	10	913	4		14	Sōta Akutagawa	MID	BIX	10	9	830	7.5		14	Djeferson Béliveau	MID	STM	8	8	720	22		14	Narra Catacutan	DEF	HAN	12	12	1080	51		14	Aleksi Järveläinen	GK	KUI	6	6	540	29
 15	Horace Peshlakai	FWD	SHE	6	6	470	4		15	Wilhelm Giesel	FWD	SSK	13	13	1096	4		15	Andrés Tarazona	MID	CA	10	10	856	7.5		15	Hiro Oshiro	MID	DYM	10	10	854	22		15	Immanuel Hasenkamp	MID	DYM	12	10	924	51		15	Ferencz Tóth	GK	TTK	6	6	540	28
 16	Rosendo Zapatero	FWD	LUT	8	8	707	4		16	Eneko Berasategi	FWD	PAS	13	13	1119	4		16	Emiliano Luna	MID	INT	6	6	433	7.4		16	Vilmos Szilágyi	FWD	HAN	12	12	901	22		16	Émile D'Artagnan	DEF	LUT	8	8	720	48		16	Marvin Oppenheimer	GK	E02	6	6	540	28
-17	Grzegorz Brzęczyszczykiewicz	FWD	LUT	8	8	715	4		17	Quico	MID	E02	6	6	536	3		17	Péter Szabó	FWD	SPK	6	6	521	7.4		17	Dominic Winslow	FWD	INT	6	6	511	21		17	Luca Higashiyama	MID	VIR	10	10	817	47		17	Fabien Blanchet	GK	LUT	8	8	720	27
+17	Grzegorz Brzęczyszczykiewicz	FWD	LUT	8	8	715	4		17	Joaquim Casals	MID	E02	6	6	536	3		17	Péter Szabó	FWD	SPK	6	6	521	7.4		17	Dominic Winslow	FWD	INT	6	6	511	21		17	Luca Higashiyama	MID	VIR	10	10	817	47		17	Fabien Blanchet	GK	LUT	8	8	720	27
 18	Harry Caine	FWD	TOT	8	8	720	4		18	Tupaq Qaykuri	MID	FKQ	6	6	501	3		18	Heng Kong	DEF	SHE	6	6	526	7.4		18	Sinchi Rulqa	MID	QWU	8	8	684	21		18	Sepideh Shakibaii	MID	DYM	12	12	1038	46		18	Aleix Fontcuberta	GK	FCB	8	8	720	27
 19	Finn Sutton	MID	STM	8	4	480	4		19	Spencer Chadwick	MID	SHE	6	6	540	3		19	Wade Boone	DEF	RC	6	5	479	7.4		19	Martim Duarte	MID	BIX	10	10	873	21		19	Emrys Lockwood	DEF	SSK	13	13	1163	46		19	Granta Grandham	GK	FKQ	6	6	540	26
 20	Nabil Ouazzani	MID	OM	8	8	665	4		20	Grzegorz Brzęczyszczykiewicz	FWD	LUT	8	8	715	3		20	Sergei Smirnov	DEF	OM	8	7	643	7.4		20	Côme Delacroix	MID	LUT	8	8	720	19		20	Ibai Urrutia	DEF	CA	10	10	900	43		20	Spencer Jackson	GK	OT	7	7	630	26
@@ -66,9 +66,9 @@
 65	Aristides Pimentel	FWD	CA	10	4	434	2		65	Anton Hersch	MID	ZUR	6	6	540	1		65	Marvin Oppenheimer	GK	E02	6	6	540	7.1		65	Greger Klintberg	MID	AVK	6	6	477	10		65	Nawi Powaq	DEF	QWU	8	8	720	31
 66	Severin Weyermann	FWD	ARM	10	1	299	2		66	Emil Lehner	FWD	INT	6	6	399	1		66	Chris Weimann	DEF	E02	6	6	540	7.1		66	Stacho Buchta	FWD	FCB	6	6	497	10		66	Côme Delacroix	MID	LUT	8	8	720	31
 67	Shō Itoshi	FWD	ARM	10	9	601	2		67	Traugott Reinhardt	MID	INT	6	5	412	1		67	Sascha Van Middlesworth	DEF	E02	6	6	483	7.1		67	Ealdræd Hæþ	MID	RC	6	6	494	10		67	Duarte Magalhães	DEF	CA	10	10	900	31
-68	Léon Mazet	MID	HAN	12	12	1065	2		68	Emiliano Luna	MID	INT	6	6	433	1		68	Quico	MID	E02	6	6	536	7.1		68	Marin Chassagne	MID	ULT	6	6	511	10		68	Efraín Arenas	DEF	DYM	12	12	1048	31
+68	Léon Mazet	MID	HAN	12	12	1065	2		68	Emiliano Luna	MID	INT	6	6	433	1		68	Joaquim Casals	MID	E02	6	6	536	7.1		68	Marin Chassagne	MID	ULT	6	6	511	10		68	Efraín Arenas	DEF	DYM	12	12	1048	31
 69	Thaddeus Van Horn	MID	DYM	12	12	829	2		69	Lajos Nagy	MID	TTK	6	6	518	1		69	Melquíades Porzuna	GK	RC	6	6	540	7.1		69	Vincent Tremblay	MID	ULT	6	6	499	10		69	Nicasio Aranguren	MID	SSK	13	13	1074	31
-70	Sepideh Shakibaii	MID	DYM	12	12	1038	2		70	István Magvasi	FWD	TTK	6	6	540	1		70	Konsta Yrjölä	DEF	AFK	6	6	540	7.1		70	Tadros Amenemhat	MID	BRT	6	6	522	10		70	Quico	MID	E02	6	6	536	30
+70	Sepideh Shakibaii	MID	DYM	12	12	1038	2		70	István Magvasi	FWD	TTK	6	6	540	1		70	Konsta Yrjölä	DEF	AFK	6	6	540	7.1		70	Tadros Amenemhat	MID	BRT	6	6	522	10		70	Joaquim Casals	MID	E02	6	6	536	30
 71	Nicasio Aranguren	MID	SSK	13	13	1074	2		71	Valter Fehér	FWD	TTK	6	6	401	1		71	Paavo Seppälä	DEF	AFK	6	5	479	7.1		71	Ayato Hachikawa	MID	TOT	8	7	556	10		71	Alilang Calamba	DEF	BRT	6	6	522	30
 72	Itsuki Toguchi	MID	ARM	3	3	167	1		72	Florian Van Can	FWD	SPK	6	6	521	1		72	Themistoklis Varvoglis	DEF	AFK	6	5	381	7.1		72	Kenji Nagase	FWD	OT	8	7	545	10		72	Vasco Trindade	DEF	CA	10	10	900	30
 73	Wiebe Simons	MID	E02	5	0	72	1		73	Nuno Gouveia	MID	SPK	6	6	404	1		73	Théophile Anquetil	MID	ULT	6	5	413	7.1		73	Octave Étienne	FWD	OM	8	8	659	10		73	Leon Bierhals	MID	HAN	12	11	877	30

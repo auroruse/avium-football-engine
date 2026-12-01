@@ -18,9 +18,9 @@
 17	Augustin Aragonés	FWD	MNC	10	4		17	Tymon Dziedzic	MID	UKA	5	3		17	August Rittenhouse	MID	VIR	10	7.6		17	Ezequiel Mulholland	MID	ISS	12	18		17	Dietmar Ebner	DEF	VEY	8	30		17	Eisuke Sato	GK	NAG	8	27
 18	Ezequiel Mulholland	MID	ISS	12	4		18	Mehran Shahi	MID	SKH	5	3		18	Themistoklis Zervas	MID	VIR	10	7.6		18	Hiro Oshiro	MID	DYM	14	18		18	Francisco Alameda	DEF	MNC	10	30		18	Joavnna Gaup	GK	TOY	8	27
 19	Masaru Jakamarra	FWD	ISS	12	4		19	Daru Jafari	MID	MRJ	6	3		19	Léon Mazet	MID	DYM	14	7.6		19	Stijn Boelens	MID	ARM	14	18		19	Hugo Saint-Laurent	DEF	LUT	10	30		19	Chahrokh Nassirian	GK	DGD	6	26
-20	Quico	MID	SPK	12	4		20	Nikolai Tormotoff	FWD	RSR	6	3		20	Yoshikazu Takanen	DEF	DYM	14	7.6		20	Kazuyoshi Hiranuma	MID	SPK	12	17		20	Quico	MID	SPK	12	29		20	Rudy Gizinski	GK	CSR	6	26
+20	Joaquim Casals	MID	SPK	12	4		20	Nikolai Tormotoff	FWD	RSR	6	3		20	Yoshikazu Takanen	DEF	DYM	14	7.6		20	Kazuyoshi Hiranuma	MID	SPK	12	17		20	Joaquim Casals	MID	SPK	12	29		20	Rudy Gizinski	GK	CSR	6	26
 21	Yoshikazu Takanen	DEF	DYM	14	4		21	Namsarai Ayusheev	MID	CSR	6	3		21	Conrad Bauer	MID	LEI	8	7.5		21	Luca Higashiyama	MID	VIR	10	17		21	Friedemann Nuremburg	DEF	ZUR	6	28		21	Pietro Borromeo	GK	STM	6	26
-22	Rui Ōe	MID	DYM	14	4		22	Joan Xirau	MID	INT	6	3		22	Quico	MID	SPK	12	7.5		22	Kuzma Zvezdinsky	MID	ARM	14	17		22	Pascal Mendel	DEF	ZUR	6	28		22	Ceferino Acosta	GK	GAE	8	26
+22	Rui Ōe	MID	DYM	14	4		22	Joan Xirau	MID	INT	6	3		22	Joaquim Casals	MID	SPK	12	7.5		22	Kuzma Zvezdinsky	MID	ARM	14	17		22	Pascal Mendel	DEF	ZUR	6	28		22	Ceferino Acosta	GK	GAE	8	26
 23	Kuzma Zvezdinsky	MID	ARM	14	4		23	Victor Tvedt	MID	STM	6	3		23	Ezequiel Mulholland	MID	ISS	12	7.5		23	Léon Mazet	MID	DYM	14	16		23	Tetsuya Mibu	DEF	NAG	8	28		23	Rafael Rosario	GK	INT	6	25
 24	Ewald Pluta	MID	CSR	6	3		24	Shervin Shojaii	DEF	DAN	6	3		24	Ivan Dolgorukiy	GK	UKA	6	7.4		24	Made Djelantik	FWD	LEI	8	16		24	Olof Sjöberg	DEF	ISS	12	28		24	Massimo Visconti	GK	TOT	6	25
 25	Joan Xirau	MID	INT	6	3		25	Claude Lemaitre	MID	OT	6	3		25	Raphael Jung	FWD	ZUR	6	7.4		25	Rémi Gauthier	FWD	NAG	8	16		25	Timur Oorzhak	DEF	DYM	12	28		25	Augustin Sorg	GK	ZUR	6	24
@@ -43,7 +43,7 @@
 42	Themistoklis Zervas	MID	VIR	10	3		42	Arthur Kohlberg	MID	SPK	8	2		42	Timur Oorzhak	DEF	DYM	12	7.4		42	Simphiwe Chabalala	MID	SPK	9	13		42	Pekka Sihvonen	DEF	SYV	8	25
 43	Dylan Evans	MID	VIR	10	3		43	Onni Pitkänen	MID	TOY	8	2		43	Taiga Bashira	FWD	DYM	14	7.4		43	Themistoklis Zervas	MID	VIR	10	13		43	Federico Soberon	DEF	NAG	8	25
 44	Mathijs Holleman	MID	MNC	10	3		44	Hiromu Furuhashi	FWD	DYM	9	2		44	Florian Van Can	FWD	ARM	14	7.4		44	Dylan Evans	MID	VIR	10	13		44	Giacomo Constantino	DEF	GAE	8	25
-45	Yōhei Takigawa	FWD	SPK	10	3		45	Leon Vogel	FWD	WIN	10	2		45	Kenichi Mitsui	FWD	DYM	14	7.4		45	Quico	MID	SPK	12	13		45	Joris Van Antwerp	DEF	WIN	10	25
+45	Yōhei Takigawa	FWD	SPK	10	3		45	Leon Vogel	FWD	WIN	10	2		45	Kenichi Mitsui	FWD	DYM	14	7.4		45	Joaquim Casals	MID	SPK	12	13		45	Joris Van Antwerp	DEF	WIN	10	25
 46	Rosendo Zapatero	FWD	LUT	10	3		46	Pau Puigcorbé	FWD	WIN	10	2		46	Adrien Beausoleil	MID	TOY	3	7.3		46	Severino Guzmán	FWD	STM	6	13		46	Hadrien Deschamps	DEF	WIN	10	25
 47	Yeray Bengoetxea	MID	ISS	12	3		47	Miltiadis Galanis	FWD	VIR	10	2		47	Kasperi Karinen	GK	RSR	6	7.3		47	Henrik Kristianson	FWD	SYV	8	13		47	Cameron Lyons	DEF	MNC	10	25
 48	Timur Oorzhak	DEF	DYM	12	3		48	Gabriel Beauchêne	MID	MNC	10	2		48	Julian Bosblooms	MID	SHE	6	7.3		48	Yngvar Gustavsonn	FWD	SYV	8	13		48	Jean-Pierre Taillardat	DEF	LUT	10	25
@@ -55,7 +55,7 @@
 54	Marcel Metsa	DEF	RSR	6	2		54	Ezequiel Mulholland	MID	ISS	12	2		54	Alton Begay	MID	OT	6	7.3		54	Ánselmo Fernandez	MID	LEI	8	12		54	Desmond Benally	MID	LEI	8	23
 55	Krystek Widera	FWD	CSR	6	2		55	Trent Hawthorne	FWD	ISS	12	2		55	Albert Pottaslainen	MID	RSR	6	7.3		55	Hajime Morimoto	MID	TOY	8	12		55	Simphiwe Chabalala	MID	SPK	9	23
 56	Nikan Mehrāzar	FWD	DAN	6	2		56	Kōtarō Unno	FWD	ISS	12	2		56	Silas Davis	MID	NAG	8	7.3		56	Valentino Zaccagni	MID	LUT	10	12		56	Ezequiel Mulholland	MID	ISS	12	23
-57	Donovan Centurione	FWD	OT	6	2		57	Quico	MID	SPK	12	2		57	Magnus Beltz	MID	VEY	8	7.3		57	Kamon Arthit	FWD	GAE	8	12		57	Jakub Dvořák	MID	ARM	13	23
+57	Donovan Centurione	FWD	OT	6	2		57	Joaquim Casals	MID	SPK	12	2		57	Magnus Beltz	MID	VEY	8	7.3		57	Kamon Arthit	FWD	GAE	8	12		57	Jakub Dvořák	MID	ARM	13	23
 58	Federico Cardinale	MID	OM	6	2		58	Kazuyoshi Hiranuma	MID	SPK	12	2		58	Pedram Nazeri	MID	TOY	8	7.3		58	Gaku Ibusuki	FWD	ISS	12	12		58	Rui Ōe	MID	DYM	14	23
 59	Đại Đông Nguyễn	FWD	OM	6	2		59	Nuno Gouveia	FWD	SPK	12	2		59	Leon Bierhals	MID	HAN	8	7.3		59	Đại Đông Nguyễn	FWD	OM	6	12		59	Léon Mazet	MID	DYM	14	23
 60	Anton Hersch	MID	ZUR	6	2		60	Albin Lundqvist	MID	SPK	12	2		60	Orkun Çeti̇n	MID	NAG	8	7.3		60	Valery Polyakov	FWD	UKA	6	12		60	Olli Aaskruus	DEF	MRJ	6	23
