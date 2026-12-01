@@ -33,7 +33,7 @@ writeFileSync(ENTRY, `export * from ${JSON.stringify(join(ROOT, "src/data/positi
   + `export { dumpRecords } from ${JSON.stringify(join(ROOT, "src/data/draft.js"))};\n`
   + `export { bestSquad } from ${JSON.stringify(join(ROOT, "src/data/squads.js"))};\n`);
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [ENTRY, "--bundle", "--format=esm", "--platform=node", `--outfile=${OUT}`, "--log-level=error"]);
-const { ovrAt, posDrop, posFitCost, posList, fitsPlace, slotLabels, sposFor, meHungarian, dumpRecords, bestSquad } = await import(pathToFileURL(OUT).href);
+const { ovrAt, posDrop, posFitCost, posList, fitsPlace, sortBench, slotLabels, sposFor, meHungarian, dumpRecords, bestSquad } = await import(pathToFileURL(OUT).href);
 
 const read = (f) => JSON.parse(readFileSync(join(ROOT, "src/data", f), "utf8"));
 const players = new Map(read("players.json").map(p => [p.id, p]));
@@ -78,7 +78,8 @@ function select(t) {
   const labels = slotLabels(sposFor, t.formation, n, false).slice(11);
   const bScore = (i, v) => (fitsPlace(own(v), labels[i]) ? 1e6 : 0) + at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + tie(v);
   const bench = assign(labels, short(labels, left, bScore), bScore);
-  return [...xi, ...bench, ...Array(Math.max(0, n - 11 - bench.length)).fill(null)].slice(0, n);
+  // Benches have no places since 2 December 2026: the men picked stand in line order, strongest first in each line.
+  return sortBench([...xi, ...bench, ...Array(Math.max(0, n - 11 - bench.length)).fill(null)].slice(0, n), ovr, own);
 }
 
 //   node test/lineups.mjs ovr [write]  every side's OVR column worked out again from its eleven

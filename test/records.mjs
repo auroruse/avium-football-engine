@@ -164,11 +164,11 @@ else if (cmd === "export") {
   // Every club's bench into line order, strongest first in each line (src/data/squads.js sortBench).
   const R0 = records(), P0 = new Map(R0.players.map(p => [p.id, p])), id = (v) => (typeof v === "string" ? v : v?.id);
   let n = 0;
-  for (const t of R0.teams) { if (["AVIUM", "ARTERRA"].includes(t.file) || !Array.isArray(t.squad)) continue;
+  for (const t of R0.teams) { if (!Array.isArray(t.squad)) continue;
     const sq = sortBench(t.squad, (v) => P0.get(id(v))?.ovr, (v) => P0.get(id(v))?.pos);
     if (JSON.stringify(sq) !== JSON.stringify(t.squad)) { t.squad = sq; n++; } }
   if (n) writeFileSync(join(DATA, "teams.json"), dumpRecords(R0.teams));
-  console.log(`${n} club benches put in line order`);
+  console.log(`${n} benches put in line order`);
 } else if (cmd === "check") {
   const S = sheetsFromRecords(records());
   let bad = 0;
@@ -195,10 +195,10 @@ else if (cmd === "export") {
     if (!raw.length || raw.length > 2 || posList(raw).length !== raw.length) { bad++; if (bad < 40) console.log(`${r.name} (${r.id}) has positions ${JSON.stringify(r.pos)}`); } }
   // A club's bench in line order, strongest first in each line (src/data/squads.js sortBench; user, 2 December 2026).
   let odd = 0;
-  for (const t of T) { if (NATIONAL.has(t.file)) continue;
+  for (const t of T) {
     const sq = t.squad.map(v => (typeof v === "string" ? v : v?.id) || null);
     if (JSON.stringify(sortBench(sq, (id) => byId.get(id)?.ovr, (id) => byId.get(id)?.pos)) !== JSON.stringify(sq)) odd++; }
-  if (odd) console.log(`${odd} club benches out of line order (node test/records.mjs bench)`);
+  if (odd) console.log(`${odd} benches out of line order (node test/records.mjs bench)`);
   // The records' shape (src/data/schema.js): every name and place as the rulebook keeps them, every side's rating its eleven's.
   const all = records(), natW = nationWorlds(all.teams);
   const shape = recordProblems({ ...all, leagues: L }, { teamKey: (t) => t.id || t.file + "|" + t.code, worldOf: (t) => teamWorld(t, natW) });

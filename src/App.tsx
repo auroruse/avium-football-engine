@@ -3199,7 +3199,8 @@ function refitLineup(squad, formation) {
   return slotOf.map(i => group[i]);
   };
   // A club's eleven-man bench keeps its places as they are, as its five always did: its first five are fixed, not a mirror.
-  return [...order(xi), ...(bench.length === 11 && !bench.some(p => p.clubBench) ? order(bench) : bench)];
+  // Benches have no places since 2 December 2026, club or country: a new shape leaves them as they stand.
+  return [...order(xi), ...bench];
 }
 
 // A FORMATION CHANGE, COMPLETE. refitLineup only reorders the men into the new slots; the squad is
@@ -10637,7 +10638,7 @@ export default function App() {
   // club: a club's squad, whose bench keeps its old five first (src/data/positions.js); a national side's mirrors its eleven.
   // A club's bench places are all SUB, any man in any of them, in line order (user, 2 December 2026).
   const slotLabels = (formation, n, club = false) => { const xi = sposFor(formation), g = xi.map(p => GROUP_OF[p] || "MID");
-    return [...xi, ...(club ? Array(Math.max(0, n - 11)).fill(SUB) : n <= 16 ? CLUB_BENCH : g)].slice(0, n); };
+    return [...xi, ...Array(Math.max(0, n - 11)).fill(SUB)].slice(0, n); };
   const teamLabels = (t) => slotLabels(String(t.formation).trim(), t.squad.length, !isNational(t));
   // A SIDE'S BENCH IN ITS PLACES, the open ones as well (Moukden and Kirin, 12 October 2026: "Vacant spots should be shown",
   // in the squad views and never in a match): each man at the place he was named in, an open place as { vacant, lab }

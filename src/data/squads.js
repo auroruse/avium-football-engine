@@ -89,7 +89,7 @@ export function bestSquad(squad, labels, ovrOf, posOf, club = true) {
   const xi = assign(xiPos, men, (i, v) => natural(v, xiPos[i]) + at(v, xiPos[i]) * 1000 - posFitCost(own(v), xiPos[i]) * 10 + (sq[i] === v ? 1 : 0));
   const left = men.filter(v => !xi.includes(v));
   let bench;
-  if (club && openBench(labels)) {
+  if (openBench(labels)) {
     return sortBench([...xi, ...left, ...Array(Math.max(0, n - 11 - left.length)).fill(null)].slice(0, n), ovrOf, own);
   } else if (club) {
     // Men of a place's group in it, strongest first, a man staying out of a place he does not fit wherever he can.

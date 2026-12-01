@@ -75,11 +75,11 @@ export const clubBench = (groups) => { const g = [...CLUB_BENCH, ...clubBenchRes
 // GK-DEF-MID-FWD order, by OVR within each"): every club bench place is SUB, which any man fills at no cost, and the
 // substitutes stand in line order, strongest first in each line (src/data/squads.js sortBench). CLUB_BENCH and clubBench
 // stay for the engine (src/sim/core.ts buildSquad), whose substitutions go by each man's own positions. A national
-// side's bench still mirrors its eleven.
+// side's bench is the same (user, 2 December 2026: "I thought we had free benches? Bud."): it no longer mirrors its eleven.
 export const SUB = "SUB";
 export const slotLabels = (sposFor, formation, n, club = false) => {
   const xi = sposFor(String(formation || "4-3-3").trim()), groups = xi.map(p => POS_GROUP[p] || "MID");
-  return [...xi, ...(club ? Array(Math.max(0, n - 11)).fill(SUB) : n <= 16 ? CLUB_BENCH : groups)].slice(0, n);
+  return [...xi, ...Array(Math.max(0, n - 11)).fill(SUB)].slice(0, n);
 };
 
 // A CLUB'S BENCH IN LINE ORDER (user, 2 December 2026): its places are all SUB (src/data/positions.js slotLabels), and its
