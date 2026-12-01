@@ -18626,11 +18626,9 @@ export default function App() {
   // ════ HOME ════
   const renderUxHome = () => {
     const q = pFold(uxNatQ.trim());
-    // Ordered by the newest AFA ranking (Moukden and Kirin, 24 November 2026), a side it leaves out after the rest by
-    // OVR; Arterra has no ranking, so all by OVR.
-    const afaList = AFA_HERE[AFA_YEAR_LIST[AFA_YEAR_LIST.length - 1]] || [], afaAt = new Map(afaList.map(([c], i) => [c, i]));
+    // Ordered by OVR (Moukden and Kirin, 2 December 2026; by the newest AFA ranking from 24 November until then).
     const list = regNations.filter(n => n.world === world)
-      .sort((a, b) => (afaAt.get(a.code) ?? 1e9) - (afaAt.get(b.code) ?? 1e9) || (Number(b.nt.skill) || 0) - (Number(a.nt.skill) || 0) || a.nt.name.localeCompare(b.nt.name));
+      .sort((a, b) => (Number(b.nt.skill) || 0) - (Number(a.nt.skill) || 0) || a.nt.name.localeCompare(b.nt.name));
     const rankOf = new Map(list.map((n, i) => [n.code, i + 1]));
     const shown = q ? list.filter(n => pFold(n.nt.name).includes(q) || pFold(n.code).includes(q)) : list;
     const conf = (nt) => String(nt.conference || CONF_BY_CODE.get(nt.code) || "").replace(/ Conference$/, "");
@@ -18648,7 +18646,9 @@ export default function App() {
                 {shown.map(n => (
                   <button key={n.code} type="button" className={"ux-btnreset ux-lrow" + (n.code === uxMyCode ? " ux-me" : "")} onClick={() => openNation(n.code)}>
                     <span className="ux-rk">{rankOf.get(n.code)}</span><TeamCrest team={n.nt} size={20} />
-                    <span className="ux-nm">{n.nt.name}</span><span className="ux-lmeta">{conf(n.nt)}</span>{uxBadge(n.nt.skill)}
+                    <span className="ux-nm">{n.nt.name}</span>
+                    {/* The conference as its crest alone (user, 2 December 2026); its name on hover. */}
+                    {conf(n.nt) && <span className="ux-lmeta" title={conf(n.nt)}><LeagueCrest league={confLabel(conf(n.nt))} size={16} /></span>}{uxBadge(n.nt.skill)}
                   </button>))}
                 {!shown.length && <div className="ux-empty">No Matches</div>}
               </div>
