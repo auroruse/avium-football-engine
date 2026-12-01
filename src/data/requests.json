@@ -32,5 +32,39 @@
   "locks": [
    "p:p0771"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-12-01T14:28:37.022Z",
+  "approved": [],
+  "id": "46fcb3f9",
+  "kind": "deal",
+  "team": "t0163",
+  "teamName": "Kajuunia Pines",
+  "sides": [
+   "t0163",
+   "t0018"
+  ],
+  "names": {
+   "t0163": "Kajuunia Pines",
+   "t0018": "1. SC Nürbrecht 1888"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0281",
+    "to": "t0163",
+    "fee": 1796000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0018": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0281"
+  ]
  }
 ]
