@@ -3016,6 +3016,19 @@ const pstatsYear = (yy) => (+yy >= 50 ? 1800 : 1900) + +yy;
 // Club World Cup, as a summer tournament does, and as the 1934 refresh made its changes (1 December 2026, "make sure
 // everything makes sense chronologically"); before, it sorted among the leagues by name.
 const PSTATS_KIND = { wc: 0, western: 0.5, eastern: 0.6, eufa: 1.5, vafc: 1.5, pfa: 1.5, conseaf: 1.5, cwc: 2, cws: 2.5, natl: 3 };
+// WHAT AN INJURY IS CALLED on screen (user, 2 December 2026: "Lower Leg Fracture", and "use more common names for stuff
+// like ACL tears, MCL"): the name a football reader knows it by, in Title Case. The engine's own table (config.ts
+// ME_INJURY) keeps its part and label for the match feed; anything not named here is its part and label, capitalised.
+const INJ_NAME = { "ham-strain": "Hamstring Strain", "ham-tear": "Torn Hamstring", "quad-strain": "Quad Strain", "thigh-dead": "Dead Leg",
+  "knee-mcl": "MCL Sprain", "knee-bruise": "Bruised Knee", "knee-cart": "Torn Meniscus", "knee-acl": "ACL Tear",
+  "ank-sprain": "Sprained Ankle", "ank-lig": "Ankle Ligament Tear", "ank-frac": "Broken Ankle",
+  "calf-strain": "Calf Strain", "ach-tend": "Achilles Tendinitis", "ach-rupt": "Ruptured Achilles", "leg-frac": "Broken Leg",
+  "groin-strain": "Groin Strain", "add-tear": "Torn Adductor", "hip-imp": "Hip Impingement",
+  "foot-bruise": "Bruised Foot", "foot-sprain": "Foot Sprain", "meta-frac": "Broken Metatarsal",
+  "concussion": "Concussion", "head-cut": "Head Wound", "face-frac": "Broken Cheekbone",
+  "back-strain": "Back Strain", "rib-bruise": "Bruised Ribs", "rib-frac": "Broken Ribs",
+  "sh-sprain": "Shoulder Sprain", "sh-disloc": "Dislocated Shoulder", "clav-frac": "Broken Collarbone" };
+const injName = (sev, part) => INJ_NAME[sev?.id] || String((part || sev?.part || "") + " " + (sev?.label || "")).trim().replace(/(^|\s)\S/g, c => c.toUpperCase());
 const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Slytlia has a badge and a record but no preset row yet, so it is a former side by the same
 // mechanism until it gets one. THO and LEC left when the records they appeared in were renamed. The sides retconned out
@@ -9173,7 +9186,7 @@ export default function App() {
       for (const r of sn.long || []) {
         const sev = ME_INJURY.find(v => v.id === r.sev), span = longSpan(sev, place, r.at, r.id || r.name + "|" + r.team);
         if (!span) continue;
-        const e = { ...r, label: sev.part[0].toUpperCase() + sev.part.slice(1) + " " + sev.label, span, place, comp: sn.comp, season: sn.season };
+        const e = { ...r, label: injName(sev), span, place, comp: sn.comp, season: sn.season };
         const keep = (M, k) => { const o = M.get(k); if (!o || o.span.to < span.to) M.set(k, e); };
         if (r.id) keep(byId, r.id);
         keep(byName, r.name.toLowerCase());
@@ -20098,10 +20111,13 @@ export default function App() {
     const S = (key, label, cls, text, title) => uxSortTh(uxTmSort, setUxTmSort, key, label, cls, text, title);
     // Each column at the width its widest entry and its heading (with the sort arrow) measured in the browser (11 October
     // 2026); the side's name takes whatever is left, and below the sum the list scrolls inside itself rather than cutting
-    // names short.
-    const COLS = nt ? [36, null, 80, 44, 44, 44, 44, 60, 154, 120, 86, 64] : fin ? [40, null, 66, 194, 106, 100, 124, 150, 96, 100, 64]
-      : [40, null, 66, 194, 44, 44, 44, 44, 60, 110, 120, 86, 64];
-    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + (nt ? 210 : 214);
+    // names short. The three lists line up (user, 1 December 2026: "Squad/finances column widths should match wherever
+    // possible. Clubs / NT whenever possible"): the same rank, name and value columns, a club's Nation and League as wide
+    // as a national side's Conference, and the squad columns and the money columns each 590 wide, so nothing moves when
+    // the view changes. The money columns were cut to the widest figure the books hold (Fanbase 2,600,961).
+    const SQUAD = [44, 44, 44, 44, 60, 148, 120, 86], MONEY = [90, 90, 124, 96, 90, 100];
+    const COLS = [40, null, ...(nt ? [260] : [66, 194]), ...(fin ? MONEY : SQUAD), 64];
+    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 214;
     const setView = (v) => { if ((v === "nt") === nt) return; setUxTmView(v); setUxTmNat(""); setUxTmLg(""); setUxTmPick(null);
       uxTmTop.current = 0; if (uxTmBox.current) uxTmBox.current.scrollTop = 0; };
     const dash = <span className="ux-dim">&#8211;</span>;
@@ -20147,7 +20163,7 @@ export default function App() {
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><div className="ux-tc"><TeamCrest team={r.t} size={18} />
                     <button type="button" className="ux-btnreset ux-a ux-nm ux-tm-nm" onClick={(e) => { e.stopPropagation(); openTeam(r.t); }}><SlideName text={r.t.name} /></button></div></td>
-                  {nt ? <td>{r.conf || dash}</td> : <>
+                  {nt ? <td title={r.conf || undefined}>{r.conf ? <div className="ux-tc"><LeagueCrest league={confLabel(r.conf)} size={16} /><span>{r.conf.replace(/ Conference$/, "")}</span></div> : dash}</td> : <>
                     <td title={r.natT?.name || r.natCode}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.natCode || "–"}</b></div></td>
                     <td title={r.t.league}><div className="ux-tc"><LeagueCrest league={r.t.league} size={16} /><span><SlideName text={r.t.league} /></span></div></td></>}
                   {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
@@ -25800,7 +25816,7 @@ export default function App() {
                 for (const sd of ["home", "away"]) for (const q of [...(m.s.players[sd] || []), ...(m.s.subbedOff?.[sd] || [])]) {
                   const nm = q.fullName || q.name;
                   if (q.inj) { const sev = ME_INJURY.find(v => v.id === q.injSev), j = (out.injured?.[sd] || []).find(e => (e.full || e.name) === nm);
-                    inj.push({ sd, min: j?.min ?? 0, add: j?.add || 0, who: sn(nm, q.name), dx: sev ? tcase(`${q.injPart || sev.part} ${sev.label}`) : "Injured",
+                    inj.push({ sd, min: j?.min ?? 0, add: j?.add || 0, who: sn(nm, q.name), dx: sev ? injName(sev, q.injPart) : "Injured",
                                len: sev?.long ? "ROS" : q.injLen ? `${q.injLen} ${q.injLen === 1 ? "Game" : "Games"}` : sev ? `${sev.dur[0]}–${sev.dur[1]} Games` : "", dbt: false }); }
                   else if (q.hurt) inj.push({ sd, min: q.hurtMin ?? 0, add: q.hurtAdd || 0, who: sn(nm, q.name), dx: q.hurtDx || "Hurt", len: "Doubtful", dbt: true });
                 }
