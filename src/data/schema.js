@@ -86,8 +86,17 @@ export function personProblem(r) {
   if (!caps) return "the surname goes in capitals";
   if (!PERSON_CHARS.test(n) || WORD_START.test(n)) return "letters only in a name";
   if (given && given.split(" ").some(w => allCaps(w) && !/^\p{L}\.$/u.test(w))) return "the given name has a word in capitals";
-  if (r.full != null && (typeof r.full !== "string" || !r.full || r.full !== cleanPerson(r.full) || r.full.length > NAME_MAX || !PERSON_CHARS.test(r.full) || WORD_START.test(r.full)))
-    return "the full name has letters only";
+  // A NICKNAME NEEDS A FULL NAME (user, 2 December 2026: "for nicknames, the NICKNAME should be the optional field. Every
+  // nicknamed player needs a full name"). A man known by one word (QUICO) is that word's nickname, and `full` is his
+  // name, "Given SURNAME" like any other ("Quim CASALS").
+  if (!given && !r.full) return "a one-word name is a nickname: give his full name too";
+  if (r.full != null) {
+    if (typeof r.full !== "string" || !r.full || r.full !== cleanPerson(r.full) || r.full.length > NAME_MAX || !PERSON_CHARS.test(r.full) || WORD_START.test(r.full))
+      return "the full name has letters only";
+    const f = splitName(r.full);
+    if (!f.given || !f.caps) return "a full name is a given name and a surname";
+    if (given) return "only a nickname takes a full name";
+  }
   if (r.surname != null) {
     if (typeof r.surname !== "string" || upperName(r.surname) !== caps) return "the surname's spelling does not match its capitals";
     if (r.surname === surnameFromCaps(caps)) return "the surname's spelling is kept only when the capitals do not give it";

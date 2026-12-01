@@ -20,7 +20,7 @@ const KINDS = {
   // pos is kept only for a man on no team (the position he last played, for whoever signs him); retired takes a man
   // out of play for good while his record stays. born is his date of birth, "YYYY-MM-DD" (src/data/icclock.js ages it);
   // grad the year a college player's course ends (src/data/colleges.js).
-  players: { fields: ["name", "surname", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
+  players: { fields: ["name", "surname", "full", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
   managers: { fields: ["name", "surname", "nat", "born", "style", "ovr"], key: (r) => r.id, label: (r) => r.name },
   // timeWasting is the one tactic a side keeps of its own; group and file move a club into another league, and removed
   // takes a club out of the records (both the overseer's; its men and manager go free, its seasons stay in the archive).
@@ -36,7 +36,7 @@ export const idOf = (v) => v && typeof v === "object" && "id" in v ? v.id : v;
 // A field as compared: badges in table order, a squad or a manager as the people it names, positions as a list.
 const norm = (f, v) => f === "badges" ? badgeOrder(v) : f === "squad" ? (v || []).map(s => idOf(s) ?? null)
   : f === "manager" ? idOf(v) ?? null : f === "retired" || f === "removed" ? !!v : f === "pos" ? (Array.isArray(v) ? (v.length ? v : null) : posList(v).length ? posList(v) : null)
-  : f === "born" || f === "cup" || f === "grad" || f === "surname" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
+  : f === "born" || f === "cup" || f === "grad" || f === "surname" || f === "full" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
 // A squad kept at sixteen in a cart from before clubs had twenty-two places is the same squad with six open ones.
 const padTo = (x, n) => { const out = [...x]; while (out.length < n) out.push(null); return out; };
 const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(f, b), n = Math.max(x.length, y.length);
