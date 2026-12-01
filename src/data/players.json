@@ -1050,7 +1050,7 @@
 {"id":"p1071","name":"Brock FAIRWEATHER","nat":"ESU","ovr":77,"born":"1902-05-24","pos":["CB"],"badges":["disciplined:1","deadball","longball","ballwatcher:1"],"played":1936},
 {"id":"p1072","name":"Jadarian ROYCE","nat":"ESU","ovr":88,"born":"1911-01-26","pos":["CM"],"badges":["firsttouch:2","drawsfoul:2"],"played":1936},
 {"id":"p1073","name":"Rocco DE LUCA","nat":"ESU","ovr":80,"born":"1907-08-16","pos":["CM"],"badges":["longshot:1","deadball","longball"]},
-{"id":"p1074","name":"Trent HAWTHORNE","nat":"ESU","ovr":92,"born":"1904-06-14","pos":["ST","RW"],"badges":["finisher:3","vision:2","incisive:1"]},
+{"id":"p1074","name":"Trent HAWTHORNE","nat":"ESU","ovr":92,"born":"1904-06-14","pos":["ST","LW"],"badges":["finisher:3","vision:2","incisive:1"]},
 {"id":"p1075","name":"Horace PESHLAKAI","nat":"ESU","ovr":85,"born":"1910-07-24","pos":["ST"],"badges":["longshot","drawsfoul:1","poacher:2","greedy:1"],"played":1936},
 {"id":"p1076","name":"Leon VOGEL","nat":"ESU","ovr":80,"born":"1909-12-21","pos":["RW"],"badges":["longshot:1","deadball","poacher:1"],"played":1936},
 {"id":"p1077","name":"Parker TURNER","nat":"ESU","ovr":77,"born":"1907-05-10","pos":["GK"],"badges":["shotstopper","safehands:1"],"played":1936},
