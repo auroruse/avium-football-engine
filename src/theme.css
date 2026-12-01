@@ -3,25 +3,47 @@
    match events, W/D/L). Default values below match the app's original hardcoded
    palette exactly, so [data-theme] absent/unknown renders identically to before
    this file existed. */
-/* Digits render from JetBrains Mono everywhere, without every call site having to opt in.
-   unicode-range limits this face to 0-9, so the browser pulls digits from here and falls
-   through to the proportional font for every other glyph. Punctuation is deliberately NOT
-   included — a mono comma or full stop mid-sentence reads as a typo. */
+/* Digits render from Barlow everywhere, without every call site having to opt in (Moukden and Kirin, 1 December 2026:
+   "drop JetBrains everywhere", Barlow's figures in its place). unicode-range limits this face to 0-9, so the browser pulls
+   digits from here and falls through to Neue Montreal for every other glyph, and since this face holds no space the line's
+   metrics, and so its baseline, stay Neue Montreal's: a figure and the word beside it share one line. Barlow's figures are
+   Neue Montreal's height (710 against 705 units) and narrower than JetBrains Mono's; its line box is given Neue Montreal's
+   exactly, so a run of digits never makes a line taller. They are tabular only with tnum on, which html sets below and
+   every `font` shorthand that resets it sets again. Punctuation is deliberately NOT included: a comma or full stop from
+   another face mid-sentence reads as a typo. */
 @font-face {
   font-family: 'AviumNumerals';
-  src: local('JetBrains Mono'), local('JetBrainsMono-Regular'), local('JetBrains Mono Regular'),
-       local('Fira Code'), local('FiraCode-Regular'), local('SFMono-Regular'), local('Menlo');
+  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5ynghnQ.woff2') format('woff2');
+  font-weight: 400;
   unicode-range: U+0030-0039;
+  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
   font-display: swap;
 }
 @font-face {
   font-family: 'AviumNumerals';
-  src: local('JetBrains Mono Bold'), local('JetBrainsMono-Bold'), local('Fira Code Bold'),
-       local('FiraCode-Bold'), local('Menlo Bold');
+  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3_-gs51ostz0rdg.woff2') format('woff2');
+  font-weight: 500;
   unicode-range: U+0030-0039;
+  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AviumNumerals';
+  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s51ostz0rdg.woff2') format('woff2');
+  font-weight: 600;
+  unicode-range: U+0030-0039;
+  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AviumNumerals';
+  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3t-4s51ostz0rdg.woff2') format('woff2');
   font-weight: 700;
+  unicode-range: U+0030-0039;
+  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
   font-display: swap;
 }
+html { font-variant-numeric: tabular-nums; }
 
 /* Neue Montreal, the app's face (Pangram Pangram, free personal-use licence; the app goes only to ACU sportswriters
    and is not sold). Bundled so every copy renders it: until 30 November 2026 nothing shipped it, and the app drew in

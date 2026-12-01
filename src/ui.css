@@ -352,8 +352,9 @@
 /* What the banner is: the national side, and its conference. */
 .ux-banner-kick { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .ux-banner-kick i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-.ux-banner-name { font: 700 40px/1 var(--ux-f-title); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
-.ux-banner-row { display: flex; align-items: center; gap: 16px; }
+.ux-banner-name { font: 700 40px/1 var(--ux-f-title); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  text-box: trim-both cap alphabetic; }   /* its box is its capitals, so the badge beside it centres on them (1 December 2026) */
+.ux-banner-row { display: flex; align-items: center; gap: 16px; margin: 8px 0 4px; }   /* the 40 px line the name's trim gave back */
 .ux-banner-sub { font-size: 13px; opacity: .82; white-space: nowrap; }
 /* Along the foot: how the side stands, on a dark strip so it reads over any colour, and its honours at the right. */
 .ux-banner-foot { position: absolute; left: 28px; right: 20px; bottom: 18px; display: flex; align-items: flex-end; gap: 24px; }
@@ -1389,12 +1390,12 @@ tr.ux-vac { cursor: default; }
 .ux-lm-h::before { content: ""; flex: none; width: 4px; height: 12px; background: var(--ux-accent); transform: skewX(-20deg); }
 .ux-lm-h::after { content: ""; flex: 1; height: 1px; background: var(--ux-line); }
 .ux-ls-poss { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; height: 15px;
-  font: 700 11px/1 'JetBrains Mono', 'Fira Code', monospace; }
+  font: 700 11px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-ls-poss > span:last-child { text-align: right; }
 .ux-ls-l { text-align: center; font-family: var(--chrome-font); font-size: 8.5px; font-weight: 400; letter-spacing: .07em; text-transform: uppercase; color: var(--chrome-muted); }
 .ux-ls-pbar { display: flex; height: 5px; margin: 3px 0 5px; border-radius: 3px; overflow: hidden; }
 .ux-ls-row { display: flex; align-items: center; font-size: 11px; }
-.ux-ls-cards { display: inline-flex; align-items: center; gap: 3px; font: 700 11px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-ls-cards { display: inline-flex; align-items: center; gap: 3px; font: 700 11px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-ls-cards i { display: inline-block; width: 6px; height: 9px; border-radius: 1px; }
 .ux-ls-cards i + i { margin-left: 3px; }
 .ux-mom-box { position: relative; padding-left: 30px; }
@@ -1406,12 +1407,12 @@ tr.ux-vac { cursor: default; }
 /* Full Time's momentum chart, one height whatever the window (App.tsx, MomentumChart and MOM_H). */
 .ux-ftmom { flex: none; position: relative; }
 .ux-ftmom > svg { position: absolute; inset: 0; display: block; overflow: visible; }
-.ux-ftmom-min { font: 700 10px 'JetBrains Mono', 'Fira Code', monospace; fill: var(--ui-text); }
+.ux-ftmom-min { font: 700 10px var(--chrome-font); font-variant-numeric: tabular-nums; fill: var(--ui-text); }
 .ux-lm-tp { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 10px 6px 8px;
   background: var(--ux-panel-2); box-shadow: inset 3px 0 0 var(--ux-tp-c, var(--ux-accent)); }
 .ux-lm-tp-t { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
 .ux-lm-tp-m { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 10.5px; color: var(--ux-text-3); white-space: nowrap; }
-.ux-lm-tp-m b { font: 700 10px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-lm-tp-m b { font: 700 10px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-lm-tp-m b + b { color: var(--ux-text-2); }
 .ux-lm-tp-r { font: 700 26px/1 var(--ux-f-title); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .ux-lm-ctl { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 12px; border-top: 1px solid var(--ux-line); background: var(--ux-bar); }
@@ -1435,7 +1436,7 @@ tr.ux-vac { cursor: default; }
 /* The speeds, one strip of square cells: the one in force lit in the text colour, the strip cut like a plate at its end. */
 .ux-lm-speed .ux-seg { display: flex; flex: 1; flex-wrap: nowrap; gap: 1px; padding: 0; border-radius: 0; background: var(--ux-line);
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
-.ux-lm-speed .ux-seg button { flex: 1; height: 28px; padding: 0; border-radius: 0; background: var(--ux-panel-3); font: 600 12px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-lm-speed .ux-seg button { flex: 1; height: 28px; padding: 0; border-radius: 0; background: var(--ux-panel-3); font: 600 12px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-lm-speed .ux-seg button:last-child { padding-right: 6px; }
 .ux-lm-speed .ux-seg button.ux-on { background: var(--ux-text); color: var(--ux-bg); }
 .ux-lm-speed .ux-seg button:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--ux-accent); }
@@ -1452,11 +1453,11 @@ tr.ux-vac { cursor: default; }
 .ux-lr-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 4px 26px; align-items: center; gap: 5px; height: 20px; font-size: 11.5px; }
 .ux-lr-row:nth-child(odd) { background: color-mix(in srgb, var(--ux-panel-2) 70%, transparent); }
 .ux-lr-row.ux-off { opacity: .45; }
-.ux-lr-pos { padding-left: 2px; font: 700 9px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-lr-pos { padding-left: 2px; font: 700 9px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 /* The legs he has left, a gauge beside the rating filled from the bottom. */
 .ux-lr-st { display: flex; flex-direction: column; justify-content: flex-end; height: 12px; background: var(--ux-panel-3); }
 .ux-lr-st i { display: block; width: 100%; }
-.ux-lr-rt { text-align: right; padding-right: 3px; font: 700 11px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-lr-rt { text-align: right; padding-right: 3px; font: 700 11px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-lr-card { display: inline-block; width: 5px; height: 7px; margin-left: 4px; background: var(--ui-warn); vertical-align: middle; }
 .ux-lr-card.ux-red { background: var(--ui-danger); }
 /* The panels over the pitch: the scorebug stays above them. */
@@ -1500,12 +1501,12 @@ tr.ux-vac { cursor: default; }
 .ux-sub-pos { display: flex; align-items: center; min-width: 0; }
 .ux-sub-pos .ux-oopm { margin-left: 3px; }
 .ux-sub-ci { display: inline-flex; align-items: center; }
-.ux-sub-d { font: 700 9px/1 'JetBrains Mono', 'Fira Code', monospace; text-align: right; }
+.ux-sub-d { font: 700 9px/1 var(--chrome-font); font-variant-numeric: tabular-nums; text-align: right; }
 .ux-sub-d.ux-up { color: var(--ui-ok); }
 .ux-sub-d.ux-down { color: var(--ui-danger); }
 .ux-sub-st { height: 4px; border-radius: 2px; background: var(--ux-panel-3); overflow: hidden; }
 .ux-sub-st i { display: block; height: 100%; }
-.ux-sub-pc { font: 9.5px/1 'JetBrains Mono', 'Fira Code', monospace; color: var(--ux-text-3); text-align: right; }
+.ux-sub-pc { font: 9.5px/1 var(--chrome-font); font-variant-numeric: tabular-nums; color: var(--ux-text-3); text-align: right; }
 .ux-tac-row { display: flex; align-items: center; gap: 12px; min-height: 32px; }
 .ux-tac-l { flex: none; width: 66px; font-size: 11.5px; color: var(--ux-text-2); }
 /* THE TACTICS PANEL: one table of two columns, a cell a row a side, so every row stands level with its partner (App.tsx).
@@ -1531,7 +1532,7 @@ tr.ux-vac { cursor: default; }
 .ux-tc-mk { display: grid; grid-template-columns: minmax(0, 190px) 40px; align-items: center; gap: 10px; width: 100%; }
 /* How tight the marking plan is, 0 to 100, set to the right of its own fixed column so the figures line up. */
 .ux-tc-lvl { text-align: right; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--ux-text-2); }
-.ux-tc-pos { flex: none; font: 700 9.5px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-tc-pos { flex: none; font: 700 9.5px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-tc-bar { display: inline-block; width: 56px; height: 4px; background: var(--ux-panel-3); }
 .ux-tc-bar i { display: block; height: 100%; }
 .ux-tc-push { position: relative; display: inline-block; width: 96px; height: 6px; background: var(--ux-panel-3); }
@@ -1638,7 +1639,7 @@ tr.ux-vac { cursor: default; }
 .ux-ft2-row.ux-ch > span:nth-child(3) { text-align: left; }
 .ux-ft2-row > span { min-width: 0; text-align: center; }
 .ux-ft2-row.ux-sat { opacity: .45; }
-.ux-ft2-p { text-align: left !important; padding-left: 4px; font: 700 9.5px/1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-ft2-p { text-align: left !important; padding-left: 4px; font: 700 9.5px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-ft2-n { display: flex; align-items: center; gap: 4px; text-align: left !important; white-space: nowrap; overflow: hidden; }
 .ux-ft2-nm { min-width: 0; overflow: hidden; }
 .ux-ft2-star { flex: none; width: 11px; height: 11px; fill: var(--ux-gold); }
@@ -1650,9 +1651,9 @@ tr.ux-vac { cursor: default; }
 .ux-injw > svg { flex: none; width: 12px; height: 12px; }
 .ux-injw b { flex: 1; min-width: 0; }
 .ux-injw > span { flex: none; color: var(--ux-text-2); }
-.ux-ft2-k, .ux-ft2-z { font: 400 11.5px/1 'JetBrains Mono', 'Fira Code', monospace; } .ux-ft2-z { color: var(--ux-line-2); } .ux-ft2-k.ux-b { font-weight: 700; }
-.ux-ft2-rt { font: 700 12px/1 'JetBrains Mono', 'Fira Code', monospace; }
-.ux-ft2-tm { display: flex; flex-direction: column; align-items: flex-end; padding-right: 3px; font: 600 10px/1.1 'JetBrains Mono', 'Fira Code', monospace; }
+.ux-ft2-k, .ux-ft2-z { font: 400 11.5px/1 var(--chrome-font); font-variant-numeric: tabular-nums; } .ux-ft2-z { color: var(--ux-line-2); } .ux-ft2-k.ux-b { font-weight: 700; }
+.ux-ft2-rt { font: 700 12px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
+.ux-ft2-tm { display: flex; flex-direction: column; align-items: flex-end; padding-right: 3px; font: 600 10px/1.1 var(--chrome-font); font-variant-numeric: tabular-nums; }
 .ux-ft2-tm .ux-up { color: var(--ui-ok); } .ux-ft2-tm .ux-down { color: var(--ui-danger); }
 .ux-ft2-rule { display: flex; align-items: center; } .ux-ft2-rule::before { content: ""; flex: 1; height: 1px; background: var(--ux-line); }
 .ux-ft2-num { position: relative; min-width: 0; }
@@ -1663,7 +1664,7 @@ tr.ux-vac { cursor: default; }
 .ux-ft2-pb { display: flex; gap: 2px; height: 6px; } .ux-ft2-pb i { display: block; height: 100%; }
 .ux-ft2-two { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .ux-ft2-st { display: grid; grid-template-columns: 40px 1fr 96px 1fr 40px; align-items: center; gap: 6px; }
-.ux-ft2-v { font: 400 12px/1 'JetBrains Mono', 'Fira Code', monospace; color: var(--ux-text-3); } .ux-ft2-v.ux-r { text-align: right; } .ux-ft2-v.ux-on { font-weight: 700; }
+.ux-ft2-v { font: 400 12px/1 var(--chrome-font); font-variant-numeric: tabular-nums; color: var(--ux-text-3); } .ux-ft2-v.ux-r { text-align: right; } .ux-ft2-v.ux-on { font-weight: 700; }
 .ux-ft2-l { text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: var(--ux-text-3); white-space: nowrap; }
 .ux-ft2-rc { display: flex; align-items: center; justify-content: center; }
 .ux-ft2-b { display: flex; height: 6px; } .ux-ft2-b.ux-l { justify-content: flex-end; } .ux-ft2-b i { display: block; height: 100%; background: var(--ux-line-2); }
@@ -1764,7 +1765,7 @@ tr.ux-vac { cursor: default; }
 .ux-gate h1 { margin: 0; position: relative; font: 700 20px/1 'Barlow Condensed', var(--chrome-font); letter-spacing: .04em; text-transform: uppercase; }
 .ux-gate h1::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 1px; background: var(--chrome-brand); }
 .ux-gate p { margin: 0; max-width: 420px; font-size: 13px; line-height: 1.6; color: color-mix(in srgb, var(--chrome-muted) 60%, var(--ui-text)); }
-.ux-gate p b { font: 600 13px 'JetBrains Mono', 'Fira Code', monospace; color: color-mix(in srgb, var(--chrome-brand) 70%, #ffffff); }
+.ux-gate p b { font: 600 13px var(--chrome-font); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--chrome-brand) 70%, #ffffff); }
 
 /* ── Documentation (DESIGN.md) ───────────────────────────────────────────────────────────────── */
 /* A page a topic: its sections down the left, lit as they are read, and the page in one panel, the prose held to a
@@ -2101,7 +2102,7 @@ th .ux-crt { margin-left: .4em; }
 /* A rating only the overseer sees, a college man's (DESIGN.md, The ANCC): a dashed ring just off the badge. */
 .ux-hid { outline: 1.5px dashed var(--ux-text-2); outline-offset: 1.5px; }
 .ux-oopm { display: inline-flex; align-items: center; gap: 2px; margin-left: 5px; vertical-align: middle; color: var(--ux-loss);
-  font: 700 10px/1 'JetBrains Mono', 'Fira Code', monospace; white-space: nowrap; }
+  font: 700 10px/1 var(--chrome-font); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ux-oopm.ux-oopm-xs { margin-left: 4px; gap: 1px; font-size: 8px; }
 .ux-oopm.ux-oopm-xs .ux-warn-i { width: 1.05em; height: 1.05em; }
 .ux-oopm.ux-oopm-xs > span { display: inline-flex; align-items: center; }
@@ -3114,7 +3115,7 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-uce-forp { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
 .ux-uce-pacts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--ux-line); background: color-mix(in srgb, var(--ux-accent) 6%, transparent); }
 .ux-uce-sm { height: 24px; padding: 0 8px; font-size: 11px; gap: 4px; }
-.ux-uce-p2 { margin-left: 6px; font: 600 10px "JetBrains Mono", "Fira Code", monospace; opacity: .8; }
+.ux-uce-p2 { margin-left: 6px; font: 600 10px var(--chrome-font); font-variant-numeric: tabular-nums; opacity: .8; }
 .ux-uce-pool tbody tr .ux-btn { opacity: .55; }
 .ux-uce-pool tbody tr:hover .ux-btn { opacity: 1; border-color: var(--ux-accent); color: var(--ux-text); }
 .ux-uce-pool .ux-a { text-align: left; min-width: 0; }
@@ -3155,7 +3156,7 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-body.ux-np .ux-col:last-child .ux-np-rec { grid-template-columns: 1fr; }
 /* many: the pasted list, the table to put right */
 .ux-many-l { grid-template-columns: 1fr; }
-.ux-many-ta { width: 100%; min-height: 260px; resize: vertical; font: 12px/1.7 "JetBrains Mono", "Fira Code", monospace; padding: 8px 10px; }
+.ux-many-ta { width: 100%; min-height: 260px; resize: vertical; font: 12px/1.7 var(--chrome-font); font-variant-numeric: tabular-nums; padding: 8px 10px; }
 .ux-many-in { width: 100%; height: 26px; padding: 0 6px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ux-text); font-size: 12px; font-weight: 600; }
 .ux-many-in:hover, .ux-many-in:focus { border-color: var(--ux-line-2); background: var(--ux-panel-2); }
 .ux-many-num { width: 46px; text-align: center; }
@@ -3443,9 +3444,11 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
    Each division a column under the banner, all on one screen; a table longer than its column scrolls inside it. Every
    row's parts sit on one centre line: the crest, the name, the figures, the form chips and the badge. */
 .ux-nat-body { display: flex; flex-direction: column; overflow: hidden; }
-.ux-nlg { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; padding: 12px; }
+.ux-nlg { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 8px 10px; }
+.ux-nlg-row { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 10px; }
+.ux-nlg-cell { flex: none; display: flex; min-width: 0; min-height: 0; } .ux-nlg-cell > .ux-nlg-p { flex: 1; min-width: 0; }
 .ux-nlg-p { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--ux-panel); border: 1px solid var(--ux-line); border-radius: 3px; }
-.ux-nlg-h { flex: none; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-bottom: 1px solid var(--ux-line); }
+.ux-nlg-h { flex: none; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 12px; border-bottom: 1px solid var(--ux-line); }
 .ux-nlg-h > img, .ux-nlg-h > svg { flex: none; display: block; }
 .ux-nlg-hd { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
 .ux-nlg-name { font-size: 14px; font-weight: 700; line-height: 16px; color: var(--ux-text); }
@@ -3455,20 +3458,20 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-nlg-mvp:not(:disabled):hover b { color: var(--ux-text); }
 .ux-nlg-star { display: block; flex: none; width: 13px; height: 13px; fill: var(--ux-gold); }
 .ux-nlg-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ux-line-2) transparent; }
-.ux-nlg-t th { height: 20px; font-size: 10.5px; }
-.ux-nlg-t td { height: 17px; line-height: 17px; vertical-align: middle; }
+.ux-nlg-t th { height: 18px; font-size: 10.5px; }
+.ux-nlg-t td { height: 16px; line-height: 16px; vertical-align: middle; }
 .ux-nlg-t th:first-child, .ux-nlg-t td:first-child { padding-left: 10px; }
-.ux-nlg-club { display: flex; align-items: center; gap: 8px; min-width: 0; height: 17px; }
+.ux-nlg-club { display: flex; align-items: center; gap: 7px; min-width: 0; height: 16px; }
 .ux-nlg-club > img, .ux-nlg-club > svg { display: block; flex: none; }
-.ux-nlg-form { display: flex; align-items: center; gap: 2px; height: 17px; }
+.ux-nlg-form { display: flex; align-items: center; gap: 2px; height: 16px; }
 .ux-nlg-form i { display: block; width: 14px; height: 13px; border-radius: 2px; font-size: 8.5px; font-weight: 700; line-height: 13px; text-align: center; font-style: normal; }
 .ux-nlg-form .ux-w { background: var(--ux-win-bg); color: var(--ux-win); }
 .ux-nlg-form .ux-d { background: var(--ux-draw-bg); color: var(--ux-draw); }
 .ux-nlg-form .ux-l { background: var(--ux-loss-bg); color: var(--ux-loss); }
-.ux-nlg-mv { display: inline-flex; align-items: center; height: 17px; vertical-align: top; }
+.ux-nlg-mv { display: inline-flex; align-items: center; height: 16px; vertical-align: top; }
 .ux-nlg-mv.ux-up { color: var(--ux-up); } .ux-nlg-mv.ux-down { color: var(--ux-down); }
-.ux-nlg-confs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
-.ux-nlg-confs > table:nth-child(odd) { border-right: 1px solid var(--ux-line); }
-.ux-nlg-confs > table:nth-child(n+3) { border-top: 1px solid var(--ux-line); }
+/* Conferences in a grid of any size: the 1 px gaps show the line behind them as the rules between. */
+.ux-nlg-confs { display: grid; gap: 1px; align-content: start; background: var(--ux-line); }
+.ux-nlg-confs > table { background: var(--ux-panel); }
 .ux-tbl tbody tr.ux-z-cwc td:first-child { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ux-gold) 70%, #b06a1a); }
 .ux-tbl tbody tr.ux-z-cws td:first-child { box-shadow: inset 3px 0 0 #aab6c8; }

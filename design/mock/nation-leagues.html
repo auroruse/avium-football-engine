@@ -6,7 +6,8 @@
   --gold:#e2b441; --cwc:#d9a73a; --cws:#aab6c8; --up:#3fb26b; --down:#e2384d; --po:#5b8def; }
 * { box-sizing: border-box; } body { margin:0; background:var(--bg); color:var(--text); font: 12px/1.25 NM, sans-serif; width:1440px; }
 .top { display:block; width:1440px; } .wrap { padding: 0 10px 10px; }
-.mono, td.n, th.n { font-family: 'JetBrains Mono','Fira Code',monospace; font-variant-numeric: tabular-nums; }
+@font-face { font-family: Fig; src: url(https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5ynghnQ.woff2); unicode-range: U+0030-0039; }
+.mono, td.n, th.n { font-family: Fig, NM, sans-serif; font-variant-numeric: tabular-nums; }
 .grid { display:grid; grid-template-columns: 1fr 1fr 1.18fr; gap: 12px; margin-top: 12px; align-items: stretch; }
 .lg { background: var(--panel); border:1px solid var(--line); border-radius:3px; }
 .lg.col { grid-column: 1 / -1; }

@@ -1337,7 +1337,9 @@ Three faces, each with one job.
 Every label is in Title Case, every word capitalised, the way FM writes them: panel titles, tabs, buttons, column heads,
 field names, placeholders ("Search Nations", "Most Goal Contributions", "Time Wasting"). Names keep their own spelling.
 
-Every digit in running text and tables comes from JetBrains Mono, so columns of figures line up. Nothing else: seven
+Every digit in running text and tables comes from Barlow's tabular figures (the AviumNumerals face, digits only), so
+columns of figures line up and a figure sits on the same line as the word beside it; the user dropped JetBrains Mono on
+1 December 2026. Nothing else: seven
 sizes is the whole scale, and a size off it is a bug.
 
 ### Space and layout
@@ -2150,7 +2152,7 @@ draft; under them each club's fees paid and received. Clubs ranks by net spend. 
 - A player's page gives his wage beside his value.
 
 Charts are drawn with Recharts (the user: "you can find react component libraries online for data display"), in the
-app's own colours and type: no library tooltip, legend or animation, the figures in JetBrains Mono, a line's colour the
+app's own colours and type: no library tooltip, legend or animation, the figures in Barlow, a line's colour the
 same on every screen.
 
 **Not in it** (asked, not picked): instalments, sell-on shares, result bonuses, a wage ceiling, signing-on fees, a budget

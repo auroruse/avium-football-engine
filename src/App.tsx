@@ -3771,6 +3771,79 @@ const uxYearOf = (s) => Math.floor(uxWhen(s) / 10);
 // one.
 const UX_COMP_ABBR = { allskyarnskan: "ALS", natl: "NL", western: "WCQ", eastern: "WCQ" };
 const uxCompAbbr = (s) => { const d = String(s?.id || "").split("/")[0]; return UX_COMP_ABBR[d] || d.toUpperCase(); };
+// A NATION'S LEAGUES, LAID OUT BY WHAT THEY HOLD (Moukden and Kirin, 1 December 2026: "Make sure it adjust automatically
+// dynamic for new leagues / different formats, so that we don't have to do UI every time a new league is added"). Each
+// panel says what it needs: how many tables stand side by side in it, the fixed columns of each, the names that must
+// show whole and its title. NlgLayout measures those names in the page's own face, then places the panels: in one row
+// where they fit, the form chips (a table's optional column) wherever the row has room for them, a new row only when
+// they cannot all stand abreast, the row's spare width shared out but no panel past half again what it needs, and the
+// rows splitting the height, a table longer than its panel scrolling inside it.
+const NLG_TBL = { pos: 30, gd: 38, pts: 36, form: 82, ovr: 46 };     // a division's columns, px
+const NLG_CONF = { pos: 30, gd: 38, pts: 38 };                     // a conference's
+const NLG_CLUB = 12 + 14 + 7 + 6;                                   // the club cell's padding, crest and gap, and a margin
+const NLG_GAP = 10, NLG_GROW = 1.5;
+let nlgCanvas = null;
+const nlgTextW = (text, font) => {
+  if (typeof document === "undefined") return String(text).length * 7;
+  nlgCanvas ||= document.createElement("canvas");
+  const g = nlgCanvas.getContext("2d"); g.font = font; return g.measureText(String(text)).width;
+};
+// What a panel needs, with its optional column or without: its tables side by side and the 1 px rules between them, or
+// its title line, whichever is wider, and its own border.
+const nlgNeed = (it, slim, face) => {
+  const name = Math.max(0, ...it.names.map(n => nlgTextW(n, "400 12px " + face)));
+  const table = it.fixed + (slim ? 0 : it.opt || 0) + NLG_CLUB + name;
+  const title = 12 + 26 + 10 + nlgTextW(it.title, "700 14px " + face) + 12;
+  return Math.ceil(Math.max(it.across * table + (it.across - 1), title)) + 2;
+};
+function nlgPlace(W, items, face) {
+  const need = items.map(it => ({ full: nlgNeed(it, false, face), slim: nlgNeed(it, true, face) }));
+  const rows = [];
+  for (let i = 0, used = 0; i < items.length; i++) {
+    const row = rows[rows.length - 1], w = need[i].slim;
+    if (row && used + NLG_GAP + w <= W) { row.push(i); used += NLG_GAP + w; } else { rows.push([i]); used = w; }
+  }
+  return rows.map(row => {
+    const room = W - NLG_GAP * (row.length - 1), cell = row.map(i => ({ i, slim: true, w: need[i].slim }));
+    let spare = room - cell.reduce((a, c) => a + c.w, 0);
+    // The optional column wherever it fits, the panel that gains least first, so as many as can keep theirs.
+    for (const c of [...cell].sort((a, b) => (need[a.i].full - need[a.i].slim) - (need[b.i].full - need[b.i].slim))) {
+      const d = need[c.i].full - need[c.i].slim;
+      if (d <= spare) { c.slim = false; c.w += d; spare -= d; }
+    }
+    // The rest shared in proportion to need, no panel past NLG_GROW of it; what is left over centres the row.
+    for (let k = 0; k < 4 && spare > 0.5; k++) {
+      const open = cell.filter(c => c.w < need[c.i].full * NLG_GROW - 0.5), sum = open.reduce((a, c) => a + c.w, 0);
+      if (!sum) break;
+      let given = 0;
+      for (const c of open) { const add = Math.min(spare * c.w / sum, need[c.i].full * NLG_GROW - c.w); c.w += add; given += add; }
+      spare -= given;
+    }
+    return cell;
+  });
+}
+function NlgLayout({ items }) {
+  const ref = useRef(null);
+  const [box, setBox] = useState({ w: 0, face: "sans-serif" });
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const read = () => setBox(b => { const w = el.clientWidth - 20, face = getComputedStyle(el).fontFamily || "sans-serif";
+      return b.w === w && b.face === face ? b : { w, face }; });
+    read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read); ro.observe(el);
+    // The face can arrive after the first measure: measure again once it has.
+    document.fonts?.ready?.then(read);
+    return () => ro.disconnect();
+  }, []);
+  const rows = box.w > 0 ? nlgPlace(box.w, items, box.face) : [];
+  return (
+    <div ref={ref} className="ux-nlg">
+      {rows.map((row, r) => (
+        <div key={r} className="ux-nlg-row">{row.map(c => (
+          <div key={items[c.i].key} className="ux-nlg-cell" style={{ width: Math.floor(c.w) }}>{items[c.i].render(c.slim)}</div>))}</div>))}
+    </div>);
+}
 // A PLAYER'S PORTRAIT CUT OUT FOR A BANNER: his own picture (public/avium/players, transparent behind him) standing on the
 // banner's foot, or with none on file a drawn head and shoulders in the banner's own ink, since the app's placeholder is a
 // disc on white made for the round tokens. Keyed on the name where it is drawn, so the next man starts at his own picture.
@@ -4597,7 +4670,7 @@ function statsReverse(next, diffsSets) {
 }
 
 // ═══ UI STYLES ═══════════════════════════════════════════════════════════════
-const mono = { fontFamily: "'JetBrains Mono','Fira Code',monospace", fontVariantNumeric: "tabular-nums" };
+const mono = { fontFamily: "var(--chrome-font)", fontVariantNumeric: "tabular-nums" };
 // EVERY rating wears its badge. This used to be split: the squad columns got a block and everywhere
 // else got coloured digits, so the same 86 looked like two different things depending on which
 // screen you were on. `text` is for the few places that print a decimal on purpose -- the badge
@@ -4645,7 +4718,7 @@ function RcBadge({ n, theme, k = 1 }) {
     const g = cv.getContext("2d"); if (!g) return;
     const H = 15, GAP = 9;
     const LBL = "600 9px var(--chrome-font), system-ui, sans-serif";
-    const VAL = "700 10px 'JetBrains Mono','Fira Code',monospace";
+    const VAL = "700 10px AviumNumerals, 'Neue Montreal', sans-serif";
     const label = "PLAYED LIVE", val = "\u00D7" + n;
     // Measured first, because setting canvas.width to fit the text is also what wipes the context
     // state -- so the fonts have to be set again afterwards or everything draws in 10px sans.
@@ -6659,9 +6732,6 @@ const APP_CSS = `
 .squad-compact table { height: 100%; }
 .squad-compact tr.sq-div { height: 1px; }
 
-/* Neue Montreal is bundled (the @font-face blocks in theme.css). JetBrains Mono is not: it still comes off a CDN and
-   the app falls back to the system's mono wherever it cannot reach one. */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
 /* The window fits the app, not the other way round: .app-body is drawn at MIN_APP_WIDTH and zoomed
    to the window. zoom rather than transform:scale, because it reflows — text stays crisp and
@@ -6678,7 +6748,7 @@ const APP_CSS = `
 }
 td,th{vertical-align:middle;}
 html,body{overflow:hidden;}
-body{font-family:'AviumNumerals','Neue Montreal','Inter','Helvetica Neue',sans-serif;}
+body{font-family:'AviumNumerals','Neue Montreal','Inter','Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums;}
 ::selection{background:var(--chrome-brand-44);color:var(--ui-text);}
 ::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-track{background:transparent;}
@@ -9391,7 +9461,7 @@ export default function App() {
     const svgH = pd * 2 + titleH + rowsOfBlocks.reduce((s, r) => s + Math.max(...r.map(bh)), 0) + (rowsOfBlocks.length - 1) * gapY;
     let s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + svgW + '" height="' + svgH + '" style="background:var(--chrome-bg)">';
     s += '<style>text{font-family:' + fontStack + ';fill:var(--chrome-muted);font-size:11px}.n{fill:var(--ui-text)}.w{fill:var(--ui-text);font-weight:700}'
-      + '.sc{font-family:JetBrains Mono,monospace;font-size:11px;fill:var(--ui-text);text-anchor:middle}.t{fill:var(--ui-text);font-size:20px;font-weight:700}'
+      + '.sc{font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;fill:var(--ui-text);text-anchor:middle}.t{fill:var(--ui-text);font-size:20px;font-weight:700}'
       + '.h{fill:var(--chrome-brand);font-size:10px;font-weight:700;letter-spacing:1.2px}.g{font-size:9px;font-weight:700;fill:var(--chrome-muted)}'
       + '.x{font-size:8px;font-weight:700;fill:var(--ui-attack)}</style>';
     s += '<text x="' + pd + '" y="' + (pd + 22) + '" class="t">' + esc(fxTitle) + '</text>';
@@ -9434,7 +9504,7 @@ export default function App() {
     });
     s += '</svg>';
     s = inlineVars(s);
-    downloadSvgPng(s, `${fxTitle} Fixtures.png`, [...fontStack.split(","), "JetBrains Mono"]);
+    downloadSvgPng(s, `${fxTitle} Fixtures.png`, [...fontStack.split(","), "AviumNumerals"]);
   };
   const exportBracket = () => {
     const ko = tKO; if (!ko?.rounds?.length) return;
@@ -9493,9 +9563,9 @@ export default function App() {
         s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+aCls+'>'+anT+'</text>';
         const legColW = 18, aggColW = 24, penColW = m.result.pen ? 26 : 0;
         const rightEdge = x+cW-6, aggEnd = rightEdge-penColW, l2End = aggEnd-aggColW, l1End = l2End-legColW;
-        const legText = (val, xEnd, yy) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:JetBrains Mono,monospace;fill:var(--chrome-muted)">'+val+'</text>'; };
-        const aggText = (val, xEnd, yy, cls) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:JetBrains Mono,monospace"'+cls+'>'+val+'</text>'; };
-        const penText = (val, yy) => { if (!m.result.pen) return; s += '<text x="'+rightEdge+'" y="'+yy+'" text-anchor="end" style="font-family:JetBrains Mono,monospace;font-size:8px;fill:var(--ui-attack)">('+val+')</text>'; };
+        const legText = (val, xEnd, yy) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;fill:var(--chrome-muted)">'+val+'</text>'; };
+        const aggText = (val, xEnd, yy, cls) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+cls+'>'+val+'</text>'; };
+        const penText = (val, yy) => { if (!m.result.pen) return; s += '<text x="'+rightEdge+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;font-size:8px;fill:var(--ui-attack)">('+val+')</text>'; };
         legText(l1h, l1End, y+19);
         legText(l2h, l2End, y+19);
         aggText(ah, aggEnd, y+19, hCls);
@@ -9512,10 +9582,10 @@ export default function App() {
         const as2 = m.result?(isPart?m.result.leg1.away:m.result.ftAway+(m.result.et?.away||0)):"";
         s += '<text x="'+(x+6)+'" y="'+(y+19)+'"'+(w===m.home?' class="w"':'')+'>'+ hnT+'</text>';
         let hsc = String(hs); if(m.result?.pen) hsc += ' ('+m.result.pen.home+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+19)+'" text-anchor="end" style="font-family:JetBrains Mono,monospace"'+(w===m.home?' class="w"':'')+'>'+hsc+'</text>';
+        s += '<text x="'+(x+cW-6)+'" y="'+(y+19)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.home?' class="w"':'')+'>'+hsc+'</text>';
         s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+(w===m.away?' class="w"':'')+'>'+ anT+'</text>';
         let asc = String(as2); if(m.result?.pen) asc += ' ('+m.result.pen.away+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+37)+'" text-anchor="end" style="font-family:JetBrains Mono,monospace"'+(w===m.away?' class="w"':'')+'>'+asc+'</text>';
+        s += '<text x="'+(x+cW-6)+'" y="'+(y+37)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.away?' class="w"':'')+'>'+asc+'</text>';
         const lbl = m.result && !isPart ? (m.result.pen ? "PENS" : m.result.et ? "AET" : null) : null;
         const lblClr = m.result?.pen ? "var(--ui-attack)" : "var(--chrome-muted)";
         const scoreW2 = String(m.result?.pen ? asc : hsc).length * 6 + 16;
@@ -9579,7 +9649,7 @@ export default function App() {
     if (prevR) lines(prevR, cx, prevRN, "right");
     s+='</svg>';
     s = inlineVars(s);
-    downloadSvgPng(s, "bracket.png", [...fontStack.split(","), "JetBrains Mono"]);
+    downloadSvgPng(s, "bracket.png", [...fontStack.split(","), "AviumNumerals"]);
   };
   const exportDEBracket = () => {
     const ko = tKO; if (!ko?.rounds?.length || !ko.losers) return;
@@ -9631,9 +9701,9 @@ export default function App() {
         s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+aCls+'>'+anT+'</text>';
         const legColW = 18, aggColW = 24, penColW = m.result.pen ? 26 : 0;
         const rightEdge = x+cW-6, aggEnd = rightEdge-penColW, l2End = aggEnd-aggColW, l1End = l2End-legColW;
-        const legText = (val, xEnd, yy) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:JetBrains Mono,monospace;fill:var(--chrome-muted)">'+val+'</text>'; };
-        const aggText = (val, xEnd, yy, cls) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:JetBrains Mono,monospace"'+cls+'>'+val+'</text>'; };
-        const penText = (val, yy) => { if (!m.result.pen) return; s += '<text x="'+rightEdge+'" y="'+yy+'" text-anchor="end" style="font-family:JetBrains Mono,monospace;font-size:8px;fill:var(--ui-attack)">('+val+')</text>'; };
+        const legText = (val, xEnd, yy) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;fill:var(--chrome-muted)">'+val+'</text>'; };
+        const aggText = (val, xEnd, yy, cls) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+cls+'>'+val+'</text>'; };
+        const penText = (val, yy) => { if (!m.result.pen) return; s += '<text x="'+rightEdge+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;font-size:8px;fill:var(--ui-attack)">('+val+')</text>'; };
         legText(l1h, l1End, y+19); legText(l2h, l2End, y+19); aggText(ah, aggEnd, y+19, hCls); penText(m.result.pen?.home, y+19);
         legText(l1a, l1End, y+37); legText(l2a, l2End, y+37); aggText(aa, aggEnd, y+37, aCls); penText(m.result.pen?.away, y+37);
         const lbl = m.result.pen ? "PENS" : m.result.et ? "AET" : (m.result.awayGoalsRule && ah===aa) ? "AG" : null;
@@ -9643,10 +9713,10 @@ export default function App() {
         const as2 = m.result?(isPart?m.result.leg1.away:m.result.ftAway+(m.result.et?.away||0)):"";
         s += '<text x="'+(x+6)+'" y="'+(y+19)+'"'+(w===m.home?' class="w"':'')+'>'+ hnT+'</text>';
         let hsc = String(hs); if(m.result?.pen) hsc += ' ('+m.result.pen.home+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+19)+'" text-anchor="end" style="font-family:JetBrains Mono,monospace"'+(w===m.home?' class="w"':'')+'>'+hsc+'</text>';
+        s += '<text x="'+(x+cW-6)+'" y="'+(y+19)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.home?' class="w"':'')+'>'+hsc+'</text>';
         s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+(w===m.away?' class="w"':'')+'>'+ anT+'</text>';
         let asc = String(as2); if(m.result?.pen) asc += ' ('+m.result.pen.away+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+37)+'" text-anchor="end" style="font-family:JetBrains Mono,monospace"'+(w===m.away?' class="w"':'')+'>'+asc+'</text>';
+        s += '<text x="'+(x+cW-6)+'" y="'+(y+37)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.away?' class="w"':'')+'>'+asc+'</text>';
         const lbl = m.result && !isPart ? (m.result.pen ? "PENS" : m.result.et ? "AET" : null) : null;
         const scoreW2 = String(m.result?.pen ? asc : hsc).length * 6 + 16;
         addLabel(lbl, m.result?.pen ? "var(--ui-attack)" : "var(--chrome-muted)", x+cW-6-scoreW2, winnerIsHome ? y+19 : y+37);
@@ -9744,7 +9814,7 @@ export default function App() {
     renderSection(lbRounds, lbTopY + 16, lbH, "var(--chrome-border)", 1, "var(--chrome-muted)", lbConnTypes, (m, ri) => ri === 0 ? _xd(m) : m.bye, true);
     s += '</svg>';
     s = inlineVars(s);
-    downloadSvgPng(s, "de-bracket.png", [...fontStack.split(","), "JetBrains Mono"]);
+    downloadSvgPng(s, "de-bracket.png", [...fontStack.split(","), "AviumNumerals"]);
   };
 
   // ─── TOURNAMENT ───
@@ -19120,11 +19190,12 @@ export default function App() {
           </div>
         </div>);
     };
-    // The rating badge at the row's height: the small one's face on a 14 px line, so it sits in a 17 px row with room.
+    // The rating badge at the row's height: the small one's face on a 14 px line, so it sits in a 16 px row with room.
     const badge = (t) => <span style={{ ...ovrBlock(t.skill, "sm"), ...mono, padding: "0 4px", lineHeight: "14px", verticalAlign: "middle" }}>{showOvr(t.skill)}</span>;
     const clubCell = (t) => <div className="ux-nlg-club"><TeamCrest team={t} size={14} /><SlideName text={t.name} /></div>;
     const gdOf = (v) => { const d = Number(String(v ?? "").replace(/[^\d-]/g, "")); return v == null || v === "" || !isFinite(d) ? "" : d > 0 ? "+" + d : String(d); };
-    const tablePanel = (r) => {
+    // `slim`: the layout found no room for the form chips beside this table's names (NlgLayout).
+    const tablePanel = (r, slim) => {
       const L = lasts.get(r.g.comp), R = L ? uxRep(L.s) : null, F = R?.final || null;
       const col = (re) => F ? F.head.findIndex(h => re.test(String(h).trim())) : -1;
       const ti = col(/^(team|club)$/i), gdJ = col(/^gd$/i), ptsJ = col(/^pts$/i);
@@ -19132,42 +19203,43 @@ export default function App() {
       const sm = L ? uxSeasonMoves(L.s) : null, rec = lgRec(r.g.comp);
       const cwc = r.tier === 1 ? +rec?.cwc || 0 : 0, cws = r.tier === 1 ? +rec?.cws || 0 : 0;
       return (
-        <section key={r.g.comp} className="ux-nlg-p">
+        <section className="ux-nlg-p">
           {head(r.g.comp, r.g.name, L?.s)}
           <div className="ux-nlg-scroll"><table className="ux-tbl ux-nlg-t">
-            <colgroup><col style={{ width: 34 }} /><col /><col style={{ width: 40 }} /><col style={{ width: 38 }} /><col style={{ width: 90 }} /><col style={{ width: 44 }} /></colgroup>
-            <thead><tr><th>#</th><th>Club</th><th className="ux-n">GD</th><th className="ux-n">Pts</th><th>Form</th><th className="ux-c">OVR</th></tr></thead>
+            <colgroup><col style={{ width: NLG_TBL.pos }} /><col /><col style={{ width: NLG_TBL.gd }} /><col style={{ width: NLG_TBL.pts }} />{!slim && <col style={{ width: NLG_TBL.form }} />}<col style={{ width: NLG_TBL.ovr }} /></colgroup>
+            <thead><tr><th>#</th><th>Club</th><th className="ux-n">GD</th><th className="ux-n">Pts</th>{!slim && <th>Form</th>}<th className="ux-c">OVR</th></tr></thead>
             <tbody>{r.clubs.map(x => {
               const k = archKey(x.t.name), p = x.pos, b = p != null ? line.get(k) : null;
               const z = p == null ? null : r.tier === 1 && p === 1 ? "champ" : p <= cwc ? "cwc" : p <= cwc + cws ? "cws"
                 : sm?.move.get(k) || x.next || (sm?.zone.get(k) === "playoff" ? "playoff" : null);
-              const fm = p != null && L ? (uxClubRows(L.s, k) || []).filter(m => !m.cup).sort((a, c) => a.t - c.t).slice(-5) : [];
+              const fm = !slim && p != null && L ? (uxClubRows(L.s, k) || []).filter(m => !m.cup).sort((a, c) => a.t - c.t).slice(-5) : [];
               return (
                 <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? (z === "playoff" && sm?.playoff) || ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
                   <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{p ?? (x.moved ? <span className={"ux-nlg-mv ux-" + x.moved} title={x.moved === "up" ? "Promoted" : "Relegated"}><UxArrow up={x.moved === "up"} /></span> : "–")}</td>
                   <td>{clubCell(x.t)}</td>
                   <td className="ux-n ux-dim" style={mono}>{b && gdJ >= 0 ? gdOf(b[gdJ]) : ""}</td>
                   <td className="ux-n ux-strong" style={mono}>{b && ptsJ >= 0 ? b[ptsJ] : ""}</td>
-                  <td><span className="ux-nlg-form">{fm.map((m, i) => <i key={i} className={"ux-" + m.o}>{m.o.toUpperCase()}</i>)}</span></td>
+                  {!slim && <td><span className="ux-nlg-form">{fm.map((m, i) => <i key={i} className={"ux-" + m.o}>{m.o.toUpperCase()}</i>)}</span></td>}
                   <td className="ux-c">{badge(x.t)}</td>
                 </tr>); })}</tbody>
           </table></div>
         </section>);
     };
-    // A COLLEGE LEAGUE (DESIGN.md, The ANCC) is its conferences, two by two, each in its last season's order; its top two
-    // went to the playoff (collegeFormat), and the playoff's winner is on gold.
-    const confPanel = (r) => {
-      const cf = uxNatConfs(r, lasts); if (!cf) return tablePanel(r);
+    // A COLLEGE LEAGUE (DESIGN.md, The ANCC) is its conferences side by side, `across` to a row, each in its last season's
+    // order; the places its format sends to the playoff (collegeFormat) are marked, and the playoff's winner is on gold.
+    const confsAcross = (k) => k <= 3 ? k : Math.ceil(k / 2);
+    const confPanel = (r, cf) => {
       const { confs, text, ok } = cf, won = ok ? tournWinner(text) : null, wonKey = won ? archKey(won) : null, L = lasts.get(r.g.comp);
+      const adv = collegeFormat(confs.length).advPerGroup;
       return (
-        <section key={r.g.comp} className="ux-nlg-p">
+        <section className="ux-nlg-p">
           {head(r.g.comp, r.g.name, L?.s)}
-          <div className="ux-nlg-scroll ux-nlg-confs">{confs.map(c => (
+          <div className="ux-nlg-scroll"><div className="ux-nlg-confs" style={{ gridTemplateColumns: `repeat(${confsAcross(confs.length)}, minmax(0, 1fr))` }}>{confs.map(c => (
             <table key={c.name} className="ux-tbl ux-nlg-t">
-              <colgroup><col style={{ width: 30 }} /><col /><col style={{ width: 38 }} /><col style={{ width: 40 }} /></colgroup>
+              <colgroup><col style={{ width: NLG_CONF.pos }} /><col /><col style={{ width: NLG_CONF.gd }} /><col style={{ width: NLG_CONF.pts }} /></colgroup>
               <thead><tr><th>#</th><th>{c.name}</th><th className="ux-n">GD</th><th className="ux-n">Pts</th></tr></thead>
               <tbody>{c.clubs.map(x => {
-                const z = wonKey && archKey(x.t.name) === wonKey ? "champ" : x.pos != null && x.pos <= 2 ? "playoff" : null, cl = x.cl;
+                const z = wonKey && archKey(x.t.name) === wonKey ? "champ" : x.pos != null && x.pos <= adv ? "playoff" : null, cl = x.cl;
                 return (
                   <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
                     <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{x.pos ?? "–"}</td>
@@ -19175,23 +19247,31 @@ export default function App() {
                     <td className="ux-n ux-dim" style={mono}>{cl && cl.gf != null && cl.ga != null ? gdOf(+cl.gf - +cl.ga) : ""}</td>
                     <td className="ux-n ux-strong" style={mono}>{cl?.pts ?? ""}</td>
                   </tr>); })}</tbody>
-            </table>))}</div>
+            </table>))}</div></div>
         </section>);
     };
     // Clubs in no league of the nation's: a list of the sides, strongest first.
     const poolPanel = (p) => (
-      <section key={"p:" + p.name} className="ux-nlg-p">
+      <section className="ux-nlg-p">
         <div className="ux-nlg-h"><div className="ux-nlg-hd"><span className="ux-nlg-name">{p.name}</span></div></div>
         <div className="ux-nlg-scroll"><table className="ux-tbl ux-nlg-t">
-          <colgroup><col /><col style={{ width: 44 }} /></colgroup>
+          <colgroup><col /><col style={{ width: NLG_TBL.ovr }} /></colgroup>
           <thead><tr><th>Club</th><th className="ux-c">OVR</th></tr></thead>
           <tbody>{[...p.clubs].sort((a, b) => (Number(b.skill) || 0) - (Number(a.skill) || 0)).map(t => (
             <tr key={t.id} className="ux-link" onClick={() => openTeam(t)}><td>{clubCell(t)}</td><td className="ux-c">{badge(t)}</td></tr>))}</tbody>
         </table></div>
       </section>);
-    const panels = [...rows.map(r => ({ el: CONF_COMPS.has(r.g.comp) ? confPanel(r) : tablePanel(r), wide: CONF_COMPS.has(r.g.comp) })),
-                    ...pools.map(p => ({ el: poolPanel(p), wide: false }))];
-    const cols = panels.length <= 3 ? panels.map(x => x.wide ? "minmax(0, 1.18fr)" : "minmax(0, 1fr)").join(" ") : "repeat(3, minmax(0, 1fr))";
+    // Each panel's needs for NlgLayout: a division one table with the form chips optional, a college league its
+    // conferences `across` to a row, the clubs in no league a list.
+    const names = (ts) => ts.map(t => t.name);
+    const panels = [
+      ...rows.map(r => { const cf = CONF_COMPS.has(r.g.comp) ? uxNatConfs(r, lasts) : null;
+        return cf
+          ? { key: r.g.comp, title: r.g.name, across: confsAcross(cf.confs.length), fixed: NLG_CONF.pos + NLG_CONF.gd + NLG_CONF.pts,
+              names: [...names(cf.confs.flatMap(c => c.clubs.map(x => x.t))), ...cf.confs.map(c => c.name)], render: () => confPanel(r, cf) }
+          : { key: r.g.comp, title: r.g.name, across: 1, fixed: NLG_TBL.pos + NLG_TBL.gd + NLG_TBL.pts + NLG_TBL.ovr, opt: NLG_TBL.form,
+              names: names(r.clubs.map(x => x.t)), render: (slim) => tablePanel(r, slim) }; }),
+      ...pools.map(p => ({ key: "p:" + p.name, title: p.name, across: 1, fixed: NLG_TBL.ovr, names: names(p.clubs), render: () => poolPanel(p) }))];
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <div className="ux-col">
@@ -19226,7 +19306,7 @@ export default function App() {
                         <LeagueCrest league={comp} size={30} /><b style={mono}>{ss.length}</b><span>{comp}</span></span>))}</div>)}
                 </div>
               </div>
-              {n.clubs.length ? <div className="ux-nlg" style={{ gridTemplateColumns: cols }}>{panels.map(x => x.el)}</div>
+              {n.clubs.length ? <NlgLayout items={panels} />
                 : <div className="ux-empty" style={{ textAlign: "center", marginTop: 18 }}>No Clubs</div>}
             </div>
           </section>
@@ -20348,7 +20428,7 @@ export default function App() {
   // ════ FINANCES (DESIGN.md, Finances and fees; Moukden and Kirin, 28 November 2026) ════
   // A CLUB'S FINANCES, its third page: one sidebar (Balance, Following, Ground), the latest closed season's books as a
   // waterfall over the accounts, and its wages man by man over the fees of its deals.
-  const finTick = { fill: "var(--ux-text-3)", fontSize: 11, fontFamily: "JetBrains Mono, AviumNumerals, Menlo, monospace" };
+  const finTick = { fill: "var(--ux-text-3)", fontSize: 11, fontFamily: "AviumNumerals, 'Neue Montreal', sans-serif" };
   const finTicks = (max, n = 4) => { const raw = Math.max(max, 1) / n, p10 = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * p10).find(x => x >= raw);
     return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step); };
   const finAxis = (v) => (v ? "$" + (v >= 1e6 ? Math.round(v / 1e6) + "M" : Math.round(v / 1e3) + "K") : "0");
@@ -20425,7 +20505,7 @@ export default function App() {
                 <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
                 <Bar dataKey="v" stackId="w" isAnimationActive={false} radius={2}>
                   {fall.map(r => <Cell key={r.k} fill={r.k === "result" ? (last.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)") : FIN_CLR[r.k]} />)}
-                  <LabelList dataKey="lab" position="top" fill="var(--ux-text)" fontSize={12} fontWeight={600} fontFamily="JetBrains Mono, AviumNumerals, Menlo, monospace" />
+                  <LabelList dataKey="lab" position="top" fill="var(--ux-text)" fontSize={12} fontWeight={600} fontFamily="AviumNumerals, 'Neue Montreal', sans-serif" />
                 </Bar>
               </BarChart></ResponsiveContainer></div>
           </section>
@@ -25416,7 +25496,7 @@ export default function App() {
                   return [...by.values()].map(([w, ms]) => [w, ms.join(", ")]); };
                 const scorers = (sd) => { const L = scorerLines(sd), n = L.length; if (!n) return null;
                   const rows = Math.min(n, 4), nc = Math.ceil(n / rows);
-                  const est = Math.max(...L.map(([w, ms]) => ftTextW(w, "700 12.5px 'Neue Montreal', Inter, sans-serif") + ftTextW(ms, "400 11.5px 'JetBrains Mono', monospace") + 7));
+                  const est = Math.max(...L.map(([w, ms]) => ftTextW(w, "700 12.5px 'Neue Montreal', Inter, sans-serif") + ftTextW(ms, "400 11.5px AviumNumerals, 'Neue Montreal', sans-serif") + 7));
                   const cw = Math.floor(Math.min((CX - 40) / nc, Math.max(120, est + 22)));
                   return Array.from({ length: nc }, (_, c) => (
                     <div key={sd + c} className={"ux-ft2-sl" + (sd === "home" ? " ux-hm" : "")}
