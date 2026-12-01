@@ -76,7 +76,15 @@ const pstatsManifest = () => ({
   },
 })
 
+// THE BUILD'S STAMP (user, 2 December 2026: "I'm so sick and tired of seeing cached pages that don't refresh until I clear
+// browser cache"). GitHub Pages lets a browser keep any file ten minutes, the page included, and an old page runs the old
+// code. version.json names the commit this build was made from; the page asks for it past every cache (src/main.tsx).
+const buildStamp = () => ({
+  name: 'build-stamp',
+  generateBundle() { this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ sha: process.env.VITE_BUILT_SHA || '' }) }) },
+})
+
 export default defineConfig({
-  plugins: [react(), stadiumManifest(), pstatsManifest()],
+  plugins: [react(), stadiumManifest(), pstatsManifest(), buildStamp()],
   base: './',
 })

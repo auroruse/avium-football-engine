@@ -127,9 +127,7 @@ const DEEP_BLOCK = ["counterattack", "cholismo", "zonamista", "catenaccio", "par
 function meStrikerFor(s, side, read) {
   const ps = s.players?.[side] || [];
   const sts = ps.map((p, i) => [p, i]).filter(([p]) => p && !p.bench && ((p.spos || "").split("/")[0] === "ST"));
-  // A centre forward in the front line (atkW 36 and up) makes it a pair, as two strikers did before he had a place.
-  const cfUp = ps.some(p => p && !p.bench && (p.spos || "").split("/")[0] === "CF" && (p.atkW ?? 40) >= 36);
-  if (sts.length !== 1 || cfUp) return;
+  if (sts.length !== 1) return;
   const role = HIGH_LINE.includes(read) ? "st_poach" : DEEP_BLOCK.includes(read) ? "st_target" : null;
   if (role) (s.plan[side].roles = s.plan[side].roles || {})[sts[0][1]] = role;
 }
@@ -140,7 +138,7 @@ function meStrikerFor(s, side, read) {
 // line's worth (a centre-half in a winger's slot is nearly four). Positions sit on the grid fitEffOvr charges a
 // man out of position on (sim/core FIT_POS_XY): depth is the expensive axis, side the cheaper one.
 const POS_XY = { GK: [0, 0], CB: [1, 0], LB: [1, -1], RB: [1, 1], DEF: [1, 0], LWB: [2, -1], RWB: [2, 1], DM: [2, 0],
-                 CM: [3, 0], LM: [3, -1], RM: [3, 1], MID: [3, 0], AM: [4, 0], LW: [4, -1], RW: [4, 1], CF: [4.5, 0], ST: [5, 0], FWD: [5, 0] };
+                 CM: [3, 0], LM: [3, -1], RM: [3, 1], MID: [3, 0], AM: [4, 0], LW: [4, -1], RW: [4, 1], ST: [5, 0], FWD: [5, 0] };
 const posCost = (a, b) => { const A = POS_XY[a], B = POS_XY[b]; return A && B ? Math.abs(A[0] - B[0]) + 0.75 * Math.abs(A[1] - B[1]) : 0; };
 const SLOT_GRP = (f) => { const d = f.split("-").map(Number), g = ["GK"];
   for (let i = 0; i < d[0]; i++) g.push("DEF");
@@ -194,7 +192,7 @@ function meApplyXI(s, side, b) {
 // A poorer manager names the wrong man more often (ME_THREAT.read*), and puts it right at half time only.
 export const ME_THREAT = {
   // Where he plays: nothing off a striker, a little off a wide man or a ten, more off a midfielder. Nobody else is read.
-  posW: { ST: 0, FWD: 0, CF: -1, LW: -3, RW: -3, AM: -3, LM: -6, RM: -6, CM: -8, MID: -8 },
+  posW: { ST: 0, FWD: 0, LW: -3, RW: -3, AM: -3, LM: -6, RM: -6, CM: -8, MID: -8 },
   traitW: { finisher: 2, poacher: 2, longshot: 1.5, aerial: 1, rapid: 1, greedy: 0.5 },   // points a level
   goalW: 14, goalFrom: 0.3, goalApps: 3,   // points for each goal a match above goalFrom, once he has played goalApps
   vsW: 4,                                  // points for each goal he scored against this side the last time they met
@@ -203,7 +201,7 @@ export const ME_THREAT = {
   readLo: 0.6, readSkill: 0.4,             // chance a manager of no ability names the right man, and what the best adds
   markW: { tightmarker: 2, disciplined: 1, strong: 0.5, losesman: -2 },   // what makes a marker, points a level
   // Who plays where he does, in the order a manager looks.
-  marker: { ST: ["CB"], FWD: ["CB"], CF: ["CB", "DM"], LW: ["RB", "RWB", "CB"], RW: ["LB", "LWB", "CB"], LM: ["RB", "RWB", "RM", "CB"],
+  marker: { ST: ["CB"], FWD: ["CB"], LW: ["RB", "RWB", "CB"], RW: ["LB", "LWB", "CB"], LM: ["RB", "RWB", "RM", "CB"],
             RM: ["LB", "LWB", "LM", "CB"], AM: ["DM", "CM", "CB"], CM: ["DM", "CM"], MID: ["DM", "CM"] },
 };
 const placeOf = (p) => String(p?.spos || p?.pos || "").split("/")[0];

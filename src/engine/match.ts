@@ -1577,7 +1577,7 @@ function meDuelHooks(s, rng, out) {
 // contest each other; a lone striker has no peers and gets no role. Falls back on the band when a
 // sheet carries no specific position.
 const ROLE_BAND = { GK: "GK", CB: "CB", LB: "FB", RB: "FB", LWB: "FB", RWB: "FB", DM: "DM",
-                    CM: "CM", LM: "CM", RM: "CM", AM: "AM", LW: "W", RW: "W", CF: "ST", ST: "ST" };
+                    CM: "CM", LM: "CM", RM: "CM", AM: "AM", LW: "W", RW: "W", ST: "ST" };
 const roleBandOf = (p) => ROLE_BAND[(p.spos || "").split("/")[0]]
                        || ({ DEF: "CB", MID: "CM", FWD: "ST", GK: "GK" })[p.pos] || "CM";
 const roleClamp01 = (x) => Math.max(0, Math.min(1, x));

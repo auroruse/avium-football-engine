@@ -11,6 +11,8 @@
 import { useEffect, useRef, useState } from "react";
 
 type World = "avium" | "arterra";
+// The build this shell is, on each frame's address, so a frame is never an older page than the shell (src/main.tsx).
+const BUILD = String(import.meta.env.VITE_BUILT_SHA || "").slice(0, 8);
 const WORLDS: World[] = ["avium", "arterra"];
 const NAME: Record<World, string> = { avium: "Avium", arterra: "Arterra" };
 const KEY = "avium-universe", SESSION_KEY = "avium-session";
@@ -94,7 +96,7 @@ export default function Shell() {
   return (<>
     {loaded.map(w => (
       <iframe key={w} ref={el => { frames.current[w] = el; }} title={`${NAME[w]} Football Engine`}
-        src={`${window.location.pathname}?universe=${w}${first.current[w] || HOME[w]}`}
+        src={`${window.location.pathname}?universe=${w}${BUILD ? `&v=${BUILD}` : ""}${first.current[w] || HOME[w]}`}
         allow="fullscreen; clipboard-read; clipboard-write" allowFullScreen
         onLoad={() => { say(w, { type: "active", on: w === activeRef.current }); if (w === activeRef.current) { try { frames.current[w]?.contentWindow?.focus(); } catch {} } }}
         // The copy not on screen keeps its size, so nothing in it lays out again on the way back; it is only unseen.
