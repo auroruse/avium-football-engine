@@ -185,20 +185,14 @@ else if (cmd === "export") {
   // The leagues (src/data/leagues.js): a club's league is its nation's and its `group`; a club in no league (a nation's
   // name on the mixed sheet) has none.
   const L = load("leagues.json"), T = records().teams, AV = new Map(T.filter(t => t.file === "AVIUM").map(t => [t.code, t.name.trim()]));
-  const has = new Set(L.map(l => l.nation + "|" + l.name));
+  const has = new Set(L.flatMap(l => (l.nations?.length ? l.nations : [l.nation]).map(c => c + "|" + l.name)));
   for (const t of T) { if (NATIONAL.has(t.file) || !t.group || (t.file === "MISC" && AV.get(t.nation) === t.group)) continue;
     if (!has.has(t.nation + "|" + t.group)) { bad++; console.log(`${t.name.trim()} plays in ${t.group}, which has no league record`); } }
-  for (const l of L) if (!T.some(t => t.nation === l.nation && t.group === l.name)) { bad++; console.log(`${l.name} has no clubs`); }
+  for (const l of L) if (!l.ended && !T.some(t => (l.nations?.length ? l.nations : [l.nation]).includes(t.nation) && t.group === l.name)) { bad++; console.log(`${l.name} has no clubs`); }
   // Positions (src/data/positions.js): every player one or two of his own, and every club bench place a man of its group.
   const P = records().players, byId = new Map(P.map(r => [r.id, r]));
   for (const r of P) { const raw = Array.isArray(r.pos) ? r.pos : [];
     if (!raw.length || raw.length > 2 || posList(raw).length !== raw.length) { bad++; if (bad < 40) console.log(`${r.name} (${r.id}) has positions ${JSON.stringify(r.pos)}`); } }
-  // A club's bench in line order, strongest first in each line (src/data/squads.js sortBench; user, 2 December 2026).
-  let odd = 0;
-  for (const t of T) {
-    const sq = t.squad.map(v => (typeof v === "string" ? v : v?.id) || null);
-    if (JSON.stringify(sortBench(sq, (id) => byId.get(id)?.ovr, (id) => byId.get(id)?.pos)) !== JSON.stringify(sq)) odd++; }
-  if (odd) console.log(`${odd} benches out of line order (node test/records.mjs bench)`);
   // The records' shape (src/data/schema.js): every name and place as the rulebook keeps them, every side's rating its eleven's.
   const all = records(), natW = nationWorlds(all.teams);
   const shape = recordProblems({ ...all, leagues: L }, { teamKey: (t) => t.id || t.file + "|" + t.code, worldOf: (t) => teamWorld(t, natW) });

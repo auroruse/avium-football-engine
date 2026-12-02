@@ -68,6 +68,11 @@ export function seasonZones(f, colors) {
 //     over `relPlayoffLegs` legs (one or two), the lower division's side at home first.
 //   conference final: a league of conferences (`final` names it) has its conference winners meet once, the better
 //     record at home.
+//   the Corona (the Superliga Coronarum, 2 December 2026, "make it novel and interesting"; the user chose "Corona Eight"):
+//     a league of two conferences with `corona` places each sends its top `corona` into one knockout across the
+//     conferences, each conference's first against the other's last place in it (E4 v W1, W3 v E2, W4 v E1, E3 v W2, so
+//     the two winners can meet only in the final), every round over two legs with the higher seed at home second, and
+//     a one-match final.
 // A spec is plain data and goes in the save with the division (g.post); the bracket is drawn from the final tables. ──
 export function postSpecs(divs) {
   const out = (divs || []).map(() => null), n = (v) => Math.max(0, Math.round(+v || 0));
@@ -78,7 +83,9 @@ export function postSpecs(divs) {
   });
   const leagues = [...new Set((divs || []).filter(d => d.league).map(d => d.league))];
   for (const L of leagues) { const gs = divs.map((d, i) => (d.league === L ? i : -1)).filter(i => i >= 0);
-    if (gs.length >= 2 && divs[gs[0]].rec?.final !== null) out[gs[0]] = { kind: "final", gi: gs[0], name: divs[gs[0]].rec?.final || "Conference Final", groups: gs, legs: 1 }; }
+    const c = n(divs[gs[0]].rec?.corona);
+    if (gs.length === 2 && c >= 2 && (c & (c - 1)) === 0) out[gs[0]] = { kind: "final", gi: gs[0], name: divs[gs[0]].rec?.final || "Corona", groups: gs, legs: 2, corona: c, k: 2 * c - 1 };
+    else if (gs.length >= 2 && divs[gs[0]].rec?.final !== null) out[gs[0]] = { kind: "final", gi: gs[0], name: divs[gs[0]].rec?.final || "Conference Final", groups: gs, legs: 1 }; }
   return out;
 }
 const ROUND_NAMES = { 1: "Final", 2: "Semi-finals", 4: "Quarter-finals", 8: "Round of 16" };
@@ -103,6 +110,14 @@ export function postBuild(spec, groups) {
     const top = up.slice(up.length - spec.down - spec.k, up.length - spec.down), bot = lo.slice(spec.lowerUp, spec.lowerUp + spec.k);
     if (!top.length || top.length !== bot.length) return null;
     return [{ name: "Final", matches: top.map((t, i) => tie(bot[bot.length - 1 - i], t)) }]; }
+  if (spec.kind === "final" && spec.corona) {
+    const [a, b] = spec.groups.map(tbl), c = spec.corona; if (!a || !b || a.length < c || b.length < c) return null;
+    // Seeds across: a's 1st v b's last, b's 2nd v a's next-to-last, and the same mirrored, so that 1 v 1 is only a final.
+    // The lower seed is named first and so plays at home first; the higher seed has the second leg at home.
+    const first = []; for (let i = 0; i < c / 2; i++) first.push(tie(i % 2 ? a[c - 1 - i] : b[c - 1 - i], i % 2 ? b[i] : a[i]));
+    for (let i = 0; i < c / 2; i++) first.push(tie(i % 2 ? b[c - 1 - i] : a[c - 1 - i], i % 2 ? a[i] : b[i]));
+    const rs = rounds(first); rs.forEach((r, i) => { r.legs = i === rs.length - 1 ? 1 : 2; });
+    return rs; }
   if (spec.kind === "final") { const w = spec.groups.map(gi => { const t = tbl(gi); return t ? { t: t[0], row: groups[gi].standings[0] } : null; });
     if (w.some(x => !x?.t)) return null;
     w.sort((a, b) => (b.row.pts - a.row.pts) || ((b.row.gf - b.row.ga) - (a.row.gf - a.row.ga)) || (b.row.gf - a.row.gf));

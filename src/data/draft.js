@@ -11,7 +11,7 @@
 // A league (src/data/leagues.js) is patched by its ID too, and a new name is carried onto every one of its clubs.
 import { badgeOrder } from "./badges.js";
 import { gradOk } from "./colleges.js";
-import { leagueRecord } from "./leagues.js";
+import { leagueNations, leagueRecord } from "./leagues.js";
 import { posList } from "./positions.js";
 import { teamOvr } from "./schema.js";
 
@@ -87,7 +87,7 @@ export function applyDraft(rec, draft) {
   const moved = new Map();
   const leagues = [...(rec.leagues || []).map(l => { const p = ls[l.id]; if (!p) return l;
     const n = { ...l, ...Object.fromEntries(KINDS.leagues.fields.filter(f => f in p).map(f => [f, p[f]])) };
-    if (n.name !== l.name) { moved.set(l.nation + "|" + l.name, n.name); n.formerly = [...(l.formerly || []), l.name].filter(x => x !== n.name); }
+    if (n.name !== l.name) { for (const c of leagueNations(l)) moved.set(c + "|" + l.name, n.name); n.formerly = [...(l.formerly || []), l.name].filter(x => x !== n.name); }
     return leagueRecord(n); }), ...(add.leagues || [])];
   const players = [...rec.players.map(r => ps[r.id] ? playerRecord({ ...r, ...ps[r.id] }) : r), ...(add.players || [])];
   // A side's rating is its eleven's (src/data/schema.js teamOvr), worked out again whenever its men or their ratings move.

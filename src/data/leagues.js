@@ -18,13 +18,17 @@
 // playoff crosses them, each { name, clubs: [team IDs] }. A college league (`college`, src/data/colleges.js) is the
 // overseer's to mark. One league record in the file's own key order; up, down, playoff, cwc, cws, listed, formerly, college and conferences
 // only when they say something; legs, cupLegs and cupFixed only when they differ from what is assumed.
-export const leagueRecord = (l) => ({ id: l.id, name: l.name, nation: l.nation, tier: l.tier, cup: l.cup || null,
+// A league whose clubs have all gone into another (`ended`, its last season; the Championnat Arvernois and the Primera
+// División, 1936), a league of two nations (`nations`, the first its `nation`), a final for its conferences (`final`), and the Corona
+// (`corona`, the places each conference sends to it; src/data/season.js postSpecs) are kept as they are.
+export const leagueRecord = (l) => ({ id: l.id, name: l.name, nation: l.nation, ...(l.nations?.length ? { nations: [...l.nations] } : null), tier: l.tier, cup: l.cup || null,
   ...(l.up ? { up: l.up } : null), ...(l.down ? { down: l.down } : null), ...(l.playoff ? { playoff: l.playoff } : null),
   ...(l.cwc ? { cwc: l.cwc } : null), ...(l.cws ? { cws: l.cws } : null),
   ...(l.legs && l.legs !== 2 ? { legs: l.legs } : null), ...(l.cupLegs === 2 ? { cupLegs: 2 } : null), ...(l.cupFixed ? { cupFixed: true } : null),
   ...(l.listed ? { listed: true } : null), ...(l.formerly?.length ? { formerly: l.formerly } : null),
   ...(l.college ? { college: true } : null), ...(l.filed ? { filed: l.filed } : null),
-  ...(l.conferences?.length ? { conferences: l.conferences.map(c => ({ name: c.name, clubs: [...(c.clubs || [])] })) } : null) });
+  ...(l.ended ? { ended: l.ended } : null), ...(l.final !== undefined ? { final: l.final } : null), ...(l.corona ? { corona: l.corona } : null),
+  ...(l.conferences?.length ? { conferences: l.conferences.map(c => ({ ...c, name: c.name, clubs: [...(c.clubs || [])] })) } : null) });
 
 // What is wrong with a league's conferences, or null: two to eight, each a name of its own and clubs of the league
 // (`clubIds`, its clubs' team IDs), no club in two.
@@ -64,6 +68,11 @@ export function leagueMaps(leagues) {
   }
   return { tier, cup, nation, now, first, former, listed, up, down };
 }
+
+// The nations a league is played in: its own, or every one a league of two nations names (the Superliga Coronarum).
+export const leagueNations = (l) => (l?.nations?.length ? l.nations : [l?.nation]);
+// Whether a club (`nation`, `group`) plays in a league.
+export const clubInLeague = (l, t) => t.group === l.name && leagueNations(l).includes(t.nation);
 
 // Whether a name is free for a league: no league carries it now or carried it before, but the one being renamed.
 export const leagueNameFree = (leagues, name, self) => { const f = String(name || "").trim().toLowerCase();

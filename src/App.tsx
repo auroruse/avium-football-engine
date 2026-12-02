@@ -1265,7 +1265,7 @@ function allocRandom(teams, ng, format, legs) {
 // divisions are one NCH — that is the point of keying off LEAGUE_NAT rather than the league.
 // A national team separates on its confederation. A team with neither key can never conflict,
 // and every group stays open to it.
-const drawNationKey = (t) => isIntlLeague(t.league) ? null : (LEAGUE_NAT[t.league] || t.league || null);
+const drawNationKey = (t) => isIntlLeague(t.league) ? null : (t.nat || LEAGUE_NAT[t.league] || t.league || null);   // a club's own nation first: a league can span two
 const drawConfKey = (t) => t.conference || CONF_BY_CODE.get(t.code) || null;
 // Frozen: this is spread as the default for every rule set, so its pins object is shared by every
 // config that never set one. Freezing turns an in-place edit into a throw instead of a leak.
@@ -3033,6 +3033,9 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       // Winners-only stubs and generated historical seasons carry no boards for
                       // detection to read, so the historical league folders are named outright.
                       ao: "Alemannische Oberliga", "2ao": "2. Alemannische Oberliga", "3l": "3. Liga", "1aa": "1. Alemannische Amateursliga", ca: "Championnat Arvernois",
+                      // Askurias's league until 1936: its clubs went into the Superliga Coronarum, so detection would file
+                      // its seasons under the new league.
+                      pd: "Primera División",
                       epl: "Elvesterian Premier League",
                       // Antiqa: the league of two conferences, and its three cups (the national one and each conference's).
                       apl: "Antiqan Premier League", anc: "Antiqan National Cup", ncup: "Northern Cup", scup: "Southern Cup",
@@ -3560,6 +3563,12 @@ function LeagueCrest({ league, alts, size = 20, style }) {
 // division needs no edit here. Nichirin One and Two both map to NCH, which is what the draw's
 // nation separation keys on.
 const LEAGUE_NAT = Object.fromEntries(PRESET_CLUBS.map(t => [t.league === MISC_LEAGUE ? t.comp : t.league, t.nat]).filter(([k]) => k));
+// A league of two nations (the Superliga Coronarum, Askurias and Arverne, 2 December 2026) belongs to the first its record
+// names, and is listed under each (LEAGUE_NATS). A league whose clubs have all gone elsewhere (the Championnat Arvernois
+// and the Primera División, merged into it) keeps the nation its record names, so its seasons stay that nation's.
+for (const l of RECORDS.leagues || []) if (l.nations?.length || !LEAGUE_NAT[l.name]) LEAGUE_NAT[l.name] = l.nation;
+const LEAGUE_NATS = new Map((RECORDS.leagues || []).filter(l => l.nations?.length).map(l => [l.name, l.nations]));
+const leagueIn = (l, code) => (LEAGUE_NATS.get(l) || [LEAGUE_NAT[l]]).includes(code);
 // THE REGISTRY'S SECTIONS AND PAGES (rebuilt around nations, 8 Oct 2026; the pages are in App's Registry block).
 const REG_HOME = { sec: "nations", nation: null, team: null, tab: null };
 // The AFA ranking's years, oldest first, and the one an address names (else the newest).
@@ -3846,7 +3855,7 @@ const uxCompAbbr = (s) => { const d = String(s?.id || "").split("/")[0]; return 
 // they cannot all stand abreast, the row's spare width shared out but no panel past half again what it needs, and the
 // rows splitting the height, a table longer than its panel scrolling inside it.
 const NLG_TBL = { pos: 30, gd: 38, pts: 36, form: 82, ovr: 46 };     // a division's columns, px
-const NLG_CONF = { pos: 30, gd: 38, pts: 38 };                     // a conference's
+const NLG_CONF = { pos: 30, gd: 38, pts: 38, ovr: 46 };            // a conference's
 const NLG_CLUB = 12 + 14 + 7 + 6;                                   // the club cell's padding, crest and gap, and a margin
 const NLG_GAP = 10, NLG_GROW = 1.5;
 let nlgCanvas = null;
@@ -11406,7 +11415,7 @@ export default function App() {
     const conf = !cup && g.league ? tGroups.filter(x => x.league === g.league) : null, fin = conf ? conf.find(x => x.post?.rounds && x.post.spec.kind === "final") : null;
     const fko = fin ? { rounds: fin.post.rounds } : null;
     if (kind === "md") {
-      const md = conf ? buildSeasonMd({ title: name, groups: conf, ko: fko, tiebreakers: tConfig.tiebreakers, koLegs: 1, stages: ["Conferences", "Playoff"] })
+      const md = conf ? buildSeasonMd({ title: name, groups: conf, ko: fko, tiebreakers: tConfig.tiebreakers, koLegs: fin?.post.spec.legs || 1, stages: ["Conferences", "Playoff"] })
         : buildSeasonMd({ title: name, groups: cup ? [] : [g], ko: cup ? tKO : null, tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: null });
       const extra = cup || conf ? "" : tPostMd(+which);
       dlText(`${name}.md`, extra ? md.replace(/\n*$/, "\n\n---\n\n") + extra.trim() + "\n" : md, "text/markdown;charset=utf-8");
@@ -12468,7 +12477,7 @@ export default function App() {
           const out = tOutNow(ng, ko);
           decrementBans(new Set(todo.flatMap(([m]) => [m.home.name, m.away.name])));
           const stam = tConfig.staminaCarry ? psRead() : null;
-          const jobs = todo.map(([m, mi]) => tPostJob(m, P.spec.legs, out, stam, ng, ko, jobSeed(baseSeed, `p_${gi}_${ri}_${mi}`), ri === P.rounds.length - 1));
+          const jobs = todo.map(([m, mi]) => tPostJob(m, rd.legs || P.spec.legs, out, stam, ng, ko, jobSeed(baseSeed, `p_${gi}_${ri}_${mi}`), ri === P.rounds.length - 1));
           const res = await simPool.run(jobs, prog.tick); prog.add(jobs.length);
           todo.forEach(([m], i) => { m.result = res[i]; tPostAccum(m, out); });
         }
@@ -13391,6 +13400,9 @@ export default function App() {
         if (!gs.has(name)) gs.set(name, { name, real: REAL_LEAGUES.includes(c.league), comp: c.league === MISC_LEAGUE ? null : c.league, clubs: [] });
         gs.get(name).clubs.push(c);
       }
+      // A league of two nations is listed under both, whole: every club of it, whichever nation's it is.
+      for (const [lg, nats] of LEAGUE_NATS) if (nats.includes(n.code))
+        gs.set(lg, { name: lg, real: true, comp: lg, clubs: teams.filter(t => !isIntlLeague(t.league) && t.league === lg) });
       n.groups = [...gs.values()].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
       for (const g of n.groups) g.clubs.sort((a, b) => (Number(b.skill) || 0) - (Number(a.skill) || 0) || a.name.localeCompare(b.name));
       n.leagues = n.groups.filter(g => g.real).length;
@@ -13463,7 +13475,7 @@ export default function App() {
   const regRecordComps = (t) => {
     if (!t) return [];
     if (isIntlLeague(t.league)) return [...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS];
-    const nat = nationCodeOf(t), lgs = Object.keys(LEAGUE_NAT).filter(l => LEAGUE_NAT[l] === nat);
+    const nat = nationCodeOf(t), lgs = Object.keys(LEAGUE_NAT).filter(l => leagueIn(l, nat));
     return [...new Set([...lgs, ...lgs.map(l => LEAGUE_CUPS[l]).filter(Boolean), ...(t.league === MISC_LEAGUE ? [MISC_LEAGUE] : []), "Club World Cup", "Club World Shield"])];
   };
   // The reports the open page reads, fetched together once and kept with the rest. A team's History and Honours read
@@ -13523,7 +13535,7 @@ export default function App() {
     if (reg.sec !== "nations") return [];
     // A nation's overview reads its leagues and cups (the pyramid, the champions) and the international calendar (its
     // record and honours); the front page reads the World Cup and the Club World Cup for their bands.
-    const natComps = (code) => { const lgs = Object.keys(LEAGUE_NAT).filter(l => LEAGUE_NAT[l] === code);
+    const natComps = (code) => { const lgs = Object.keys(LEAGUE_NAT).filter(l => leagueIn(l, code));
       return [...lgs, ...lgs.map(l => LEAGUE_CUPS[l]).filter(Boolean), ...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS]; };
     const overview = !!regTeamObj;
     const comps = regTeamObj ? (reg.tab === "history" || reg.tab === "honours" || overview ? regRecordComps(regTeamObj) : [])
@@ -14098,7 +14110,7 @@ export default function App() {
     } else {
       const lgOf = (t) => (t.league === MISC_LEAGUE ? t.comp : t.league), now = new Set(teams.filter(t => lgOf(t) === s.comp).map(t => archKey(t.name)));
       if (now.size === keys.length && keys.every(k => now.has(k))) {
-        const tiers = Object.keys(LEAGUE_NAT).filter(l => LEAGUE_NAT[l] === nat && uxKindOf(l) === "league" && !COLLEGE_COMPS.has(l)).map(l => leagueTier(l) || 1);
+        const tiers = Object.keys(LEAGUE_NAT).filter(l => leagueIn(l, nat) && uxKindOf(l) === "league" && !COLLEGE_COMPS.has(l)).map(l => leagueTier(l) || 1);
         const ties = (R?.extra || []).map(x => playoffTie(x.body)).filter(Boolean).map(x => ({ win: archKey(x.win), lose: archKey(x.lose) }));
         move = seasonMoves(keys, { up: LG.up.get(s.comp), down: LG.down.get(s.comp) }, ties, tiers.some(n => n < T), tiers.some(n => n > T));
       } else for (const k of keys) { const t = teamByArch.get(k); if (!t || isIntlLeague(t.league) || uxNatOf(lgOf(t)) !== nat) continue;
@@ -14817,7 +14829,7 @@ export default function App() {
     const clubs = new Map();
     for (const t of curRecs.teams) if (!isNational(t) && t.group) { const k = t.nation + "|" + t.group; clubs.set(k, [...(clubs.get(k) || []), t]); }
     return (curRecs.leagues || []).filter(l => overseer || clubNations(scope).includes(l.nation))
-      .map(l => ({ ...l, key: l.id, clubs: clubs.get(l.nation + "|" + l.name) || [] }));
+      .map(l => ({ ...l, key: l.id, clubs: (l.nations?.length ? l.nations : [l.nation]).flatMap(c => clubs.get(c + "|" + l.name) || []) }));
   }, [curRecs, overseer, scope]);
   // The men on the rail: the editor's nation's players and everyone at their sides; anyone for the overseer.
   const edMen = useMemo(() => {
@@ -19327,7 +19339,8 @@ export default function App() {
     const confs = lg.conferences.map(c => ({ name: c.name, clubs: (c.clubs || []).map(id => byName.get(nameOf.get(id))).filter(Boolean)
       .map(t => { const cl = ok ? confLine(text, archKey(t.name)) : null;
         return { t, cl, pos: cl?.pos ?? null, was: cl ? { comp: r.g.comp, pos: cl.pos, of: cl.of, season: L.s.season } : null }; })
-      .sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0)) }));
+      // With no season played yet (the Superliga Coronarum's first), alphabetical.
+      .sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (L ? (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0) : a.t.name.localeCompare(b.t.name))) }));
     return { confs, text, ok };
   };
   // Every club the nation page shows, top division first, each row left to right, then the pools.
@@ -19406,8 +19419,8 @@ export default function App() {
                 <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? (z === "playoff" && sm?.playoff) || ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
                   <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{p ?? (x.moved ? <span className={"ux-nlg-mv ux-" + x.moved} title={x.moved === "up" ? "Promoted" : "Relegated"}><UxArrow up={x.moved === "up"} /></span> : "–")}</td>
                   <td>{clubCell(x.t)}</td>
-                  <td className="ux-n ux-dim" style={mono}>{b && gdJ >= 0 ? gdOf(b[gdJ]) : ""}</td>
-                  <td className="ux-n ux-strong" style={mono}>{b && ptsJ >= 0 ? b[ptsJ] : ""}</td>
+                  <td className="ux-n ux-dim" style={mono}>{b && gdJ >= 0 ? gdOf(b[gdJ]) || "–" : "–"}</td>
+                  <td className={"ux-n " + (b && ptsJ >= 0 ? "ux-strong" : "ux-dim")} style={mono}>{b && ptsJ >= 0 ? b[ptsJ] : "–"}</td>
                   {!slim && <td><span className="ux-nlg-form">{fm.map((m, i) => <i key={i} className={"ux-" + m.o}>{m.o.toUpperCase()}</i>)}</span></td>}
                   <td className="ux-c">{badge(x.t)}</td>
                 </tr>); })}</tbody>
@@ -19419,22 +19432,24 @@ export default function App() {
     const confsAcross = (k) => k <= 3 ? k : Math.ceil(k / 2);
     const confPanel = (r, cf) => {
       const { confs, text, ok } = cf, won = ok ? tournWinner(text) : null, wonKey = won ? archKey(won) : null, L = lasts.get(r.g.comp);
-      const adv = collegeFormat(confs.length).advPerGroup;
+      const adv = +lgRec(r.g.comp)?.corona || collegeFormat(confs.length).advPerGroup;
+      const ovr = !COLLEGE_COMPS.has(r.g.comp);   // a college side's rating is never shown   // the Superliga's Corona takes its top four
       return (
         <section className="ux-nlg-p">
           {head(r.g.comp, r.g.name, L?.s)}
           <div className="ux-nlg-scroll"><div className="ux-nlg-confs" style={{ gridTemplateColumns: `repeat(${confsAcross(confs.length)}, minmax(0, 1fr))` }}>{confs.map(c => (
             <table key={c.name} className="ux-tbl ux-nlg-t">
-              <colgroup><col style={{ width: NLG_CONF.pos }} /><col /><col style={{ width: NLG_CONF.gd }} /><col style={{ width: NLG_CONF.pts }} /></colgroup>
-              <thead><tr><th>#</th><th>{c.name}</th><th className="ux-n">GD</th><th className="ux-n">Pts</th></tr></thead>
+              <colgroup><col style={{ width: NLG_CONF.pos }} /><col /><col style={{ width: NLG_CONF.gd }} /><col style={{ width: NLG_CONF.pts }} />{ovr && <col style={{ width: NLG_CONF.ovr }} />}</colgroup>
+              <thead><tr><th>#</th><th>{c.name}</th><th className="ux-n">GD</th><th className="ux-n">Pts</th>{ovr && <th className="ux-c">OVR</th>}</tr></thead>
               <tbody>{c.clubs.map(x => {
                 const z = wonKey && archKey(x.t.name) === wonKey ? "champ" : x.pos != null && x.pos <= adv ? "playoff" : null, cl = x.cl;
                 return (
                   <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
                     <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{x.pos ?? "–"}</td>
                     <td>{clubCell(x.t)}</td>
-                    <td className="ux-n ux-dim" style={mono}>{cl && cl.gf != null && cl.ga != null ? gdOf(+cl.gf - +cl.ga) : ""}</td>
-                    <td className="ux-n ux-strong" style={mono}>{cl?.pts ?? ""}</td>
+                    <td className="ux-n ux-dim" style={mono}>{cl && cl.gf != null && cl.ga != null ? gdOf(+cl.gf - +cl.ga) : "–"}</td>
+                    <td className={"ux-n " + (cl?.pts != null ? "ux-strong" : "ux-dim")} style={mono}>{cl?.pts ?? "–"}</td>
+                    {ovr && <td className="ux-c">{badge(x.t)}</td>}
                   </tr>); })}</tbody>
             </table>))}</div></div>
         </section>);
@@ -19456,7 +19471,7 @@ export default function App() {
     const panels = [
       ...rows.map(r => { const cf = CONF_COMPS.has(r.g.comp) ? uxNatConfs(r, lasts) : null;
         return cf
-          ? { key: r.g.comp, title: r.g.name, across: confsAcross(cf.confs.length), fixed: NLG_CONF.pos + NLG_CONF.gd + NLG_CONF.pts,
+          ? { key: r.g.comp, title: r.g.name, across: confsAcross(cf.confs.length), fixed: NLG_CONF.pos + NLG_CONF.gd + NLG_CONF.pts + (COLLEGE_COMPS.has(r.g.comp) ? 0 : NLG_CONF.ovr),
               names: [...names(cf.confs.flatMap(c => c.clubs.map(x => x.t))), ...cf.confs.map(c => c.name)], render: () => confPanel(r, cf) }
           : { key: r.g.comp, title: r.g.name, across: 1, fixed: NLG_TBL.pos + NLG_TBL.gd + NLG_TBL.pts + NLG_TBL.ovr, opt: NLG_TBL.form,
               names: names(r.clubs.map(x => x.t)), render: (slim) => tablePanel(r, slim) }; }),
@@ -22219,11 +22234,13 @@ export default function App() {
   // of its own, named for its top division.
   const tSeasonPresets = useMemo(() => {
     const by = new Map(), per = new Map();
-    for (const l of curRecs.leagues || []) { if (l.college || !(l.tier > 0)) continue;
+    // A league with no clubs left (merged into another, like the Primera División) makes no season.
+    const live = new Set(worldTeams.map(railLeague));
+    for (const l of curRecs.leagues || []) { if (l.college || !(l.tier > 0) || !live.has(l.name)) continue;
       const k = l.nation + "|" + (l.cup || ""); if (!by.has(k)) { by.set(k, []); per.set(l.nation, (per.get(l.nation) || 0) + 1); } by.get(k).push(l); }
     return [...by].map(([key, ls]) => { const code = key.split("|")[0], names = new Set(ls.map(l => l.name)), nt = regNationBy.get(code)?.nt || null;
       ls.sort((a, b) => a.tier - b.tier);
-      return { key, code, nt, label: (per.get(code) > 1 ? null : nt?.name) || ls[0].name, top: ls[0].name, cup: ls[0].cup || "", leagues: ls,
+      return { key, code, nt, label: (per.get(code) > 1 || ls[0].nations?.length ? null : nt?.name) || ls[0].name, top: ls[0].name, cup: ls[0].cup || "", leagues: ls,
         ids: worldTeams.filter(t => names.has(railLeague(t))).map(t => t.id) }; })
       .filter(p => p.ids.length >= 2).sort((a, b) => a.label.localeCompare(b.label));
   }, [curRecs, worldTeams, regNationBy]);

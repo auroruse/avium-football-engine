@@ -18,7 +18,7 @@ import { STYLE_LBL } from "./styles.js";
 import { POS_ROLE, fitsPlace, posFitCost, posList } from "./positions.js";
 import { FORMATIONS } from "../engine/formations.ts";
 import { birthDateOk } from "./icclock.js";
-import { conferencesProblem, leagueNameFree, leagueRecord } from "./leagues.js";
+import { clubInLeague, conferencesProblem, leagueNameFree, leagueRecord } from "./leagues.js";
 import { badgeOrder, traitsProblem } from "./badges.js";
 import { gradOk } from "./colleges.js";
 import { pickName } from "./collegedraft.js";
@@ -773,7 +773,7 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
   if (!errors.length && rec.leagues?.length) { const nx = applyDraft(rec, live), byK = new Map(nx.teams.map(t => [teamKey(t), t])), pB = new Map(nx.players.map(p => [p.id, p]));
     for (const m of tradeMoves(rec, nx)) { const t = m.kind === "player" && m.to ? byK.get(m.to) : null, p = t && pB.get(m.id);
       if (!p?.played || isNational(t) || t.file === "MISC") continue;
-      const f = nx.leagues.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0;
+      const f = nx.leagues.find(l => clubInLeague(l, t))?.filed || 0;
       if (p.played > f) errors.push(`${p.name} has played ${p.played}: ${t.name.trim()}'s league has not filed it`); } }
   if (errors.length) return { ...none, errors: [...new Set(errors)] };
   return { scope, errors: [], apply: draftSizeOf(live) ? live : null, requests, money: monies };

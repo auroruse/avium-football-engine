@@ -1,8 +1,8 @@
 [
 {"id":"l0001","name":"Alemannische Oberliga","nation":"ALE","tier":1,"cup":"AFV-Pokal","down":3,"cwc":4,"cws":2,"filed":1936},
 {"id":"l0002","name":"2. Alemannische Oberliga","nation":"ALE","tier":2,"cup":"AFV-Pokal","up":3,"down":3,"filed":1936},
-{"id":"l0003","name":"Championnat Arvernois","nation":"ARV","tier":1,"cup":null,"cwc":2,"cws":2,"filed":1936},
-{"id":"l0004","name":"Primera División","nation":"ASK","tier":1,"cup":null,"cwc":2,"cws":2,"filed":1936},
+{"id":"l0003","name":"Championnat Arvernois","nation":"ARV","tier":1,"cup":null,"cwc":2,"cws":2,"filed":1936,"ended":1936},
+{"id":"l0004","name":"Primera División","nation":"ASK","tier":1,"cup":null,"cwc":2,"cws":2,"filed":1936,"ended":1936},
 {"id":"l0005","name":"Elvesterian Premier League","nation":"ELV","tier":1,"cup":null,"cwc":4,"cws":2,"filed":1936},
 {"id":"l0006","name":"Karjanian Premier League","nation":"KAR","tier":1,"cup":"Karjanian Cup","down":2,"cwc":2,"cws":4,"filed":1936},
 {"id":"l0007","name":"Karjanian Secondary League","nation":"KAR","tier":2,"cup":"Karjanian Cup","up":2,"down":1,"filed":1936},
@@ -24,5 +24,6 @@
 {"id":"l0023","name":"3. Liga","nation":"ALE","tier":3,"cup":"AFV-Pokal","up":3,"down":3,"listed":true,"filed":1936},
 {"id":"l0024","name":"1. Alemannische Amateursliga","nation":"ALE","tier":4,"cup":"AFV-Pokal","up":3,"listed":true,"filed":1936},
 {"id":"l0025","name":"Antiqan Premier League","nation":"ANT","tier":1,"cup":"Antiqan National Cup","listed":true,"final":"National Champion Playoff","conferences":[{"name":"Hanan Tantanakuy","cup":"Northern Cup","cws":1,"clubs":["t0400","t0401","t0402","t0403","t0404","t0405","t0406","t0407"]},{"name":"Uray Tantanakuy","cup":"Southern Cup","cwc":2,"cws":1,"clubs":["t0408","t0409","t0410","t0411","t0412","t0413","t0414","t0415"]}],"cwc":2,"cws":3,"filed":1936},
-{"id":"l0027","name":"Division d'Onor","nation":"CRS","tier":1,"cup":null,"legs":4,"listed":true,"cwc":1,"cws":2,"filed":1936}
+{"id":"l0027","name":"Division d'Onor","nation":"CRS","tier":1,"cup":null,"legs":4,"listed":true,"cwc":1,"cws":2,"filed":1936},
+{"id":"l0028","name":"Superliga Coronarum","nation":"ASK","nations":["ASK","ARV"],"tier":1,"cup":null,"listed":true,"final":"Corona Final","corona":4,"conferences":[{"name":"Occidens","cwc":2,"cws":2,"clubs":["t0055","t0056","t0421","t0058","t0059","t0060","t0057","t0425","t0424","t0422","t0423","t0426","t0061","t0062","t0427"]},{"name":"Oriens","cwc":2,"cws":2,"clubs":["t0045","t0050","t0428","t0049","t0047","t0435","t0429","t0054","t0433","t0431","t0052","t0430","t0434","t0053","t0432"]}],"cwc":4,"cws":4,"filed":1936}
 ]
