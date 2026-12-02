@@ -1,41 +1,36 @@
 [
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-12-01T14:28:37.022Z",
+  "at": "2026-12-02T15:04:24.884Z",
   "approved": [],
-  "id": "46fcb3f9",
+  "id": "49b3bf43",
   "kind": "deal",
   "team": "t0163",
   "teamName": "Kajuunia Pines",
   "sides": [
    "t0163",
-   "t0018"
+   "t0233"
   ],
   "names": {
    "t0163": "Kajuunia Pines",
-   "t0018": "1. SC Nürbrecht 1888"
+   "t0233": "Manshu Tetsudō Harushige"
   },
   "moves": [
    {
     "kind": "player",
-    "id": "p0281",
+    "id": "p3422",
     "to": "t0163",
-    "fee": 1796000
+    "fee": 1836000
    }
   ],
   "rounds": 1,
   "needs": {
-   "t0018": [
-    "mrrv533-creator"
+   "t0233": [
+    "auroruse"
    ]
   },
   "locks": [
-   "p:p0281"
-  ],
-  "declined": {
-   "by": "mrrv533-creator",
-   "at": "2026-12-02T14:54:44.916Z",
-   "note": ""
-  }
+   "p:p3422"
+  ]
  }
 ]
