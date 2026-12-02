@@ -8,11 +8,11 @@
 7	Léon Mazet	MID	DYM	37	18		7	Yoru Shirase	FWD	SPK	38	11		7	Kōzō Fujise	DEF	SPK	38	7.3
 8	Rui Ōe	MID	DYM	38	16		8	Denis Kuznetsov	FWD	SPK	38	11		8	Kenichi Mitsui	FWD	DYM	38	7.1
 9	Tomer Mizrahi	FWD	VAL	38	16		9	Tōgo Tanioka	FWD	SHZ	38	11		9	Masaru Jakamarra	FWD	SSK	38	7.1
-10	Takeru Mikado	MID	SPK	38	14		10	Pedram Nazeri	FWD	TOY	38	11		10	Shō Itoshi	FWD	SPK	38	7.1
+10	Takeru Mikado	MID	SPK	38	14		10	Pedram Nazeri	FWD	TB	38	11		10	Shō Itoshi	FWD	SPK	38	7.1
 11	Denis Kuznetsov	FWD	SPK	38	14		11	Luca Higashiyama	MID	VIR	38	11		11	Joaquim Casals	MID	SPK	38	7.1
 12	Tōgo Tanioka	FWD	SHZ	38	14		12	Ignac Jonderko	FWD	SSK	36	10		12	Makoto Kishima	MID	SSK	38	7.1
 13	Ngor Thon	FWD	NAG	38	14		13	Trent Hawthorne	FWD	ISS	38	10		13	Yeray Bengoetxea	MID	ISS	38	7.1
-14	Hajime Morimoto	FWD	TOY	38	14		14	Makoto Kishima	MID	SSK	38	10		14	Taiga Bashira	MID	ISS	38	7.1
+14	Hajime Morimoto	FWD	TB	38	14		14	Makoto Kishima	MID	SSK	38	10		14	Taiga Bashira	MID	ISS	38	7.1
 15	Rémi Gauthier	FWD	NIK	38	13		15	Farid Panganiban	MID	AYA	38	10		15	Hiro Oshiro	MID	DYM	38	7.1
 16	Bartosz Jastrzębski	FWD	SHZ	38	13		16	Anton Orlov	FWD	FCH	38	10		16	Denis Kuznetsov	FWD	SPK	38	7.0
 17	Anton Orlov	FWD	FCH	38	12		17	Filippo Castiglione	DEF	SPK	38	10		17	Ganzorig Erdene	FWD	ORU	38	7.0
@@ -26,7 +26,7 @@
 25	Ambroz Jonderenko	MID	RYO	36	8		25	Makisig Liwanag	MID	AYA	37	7		25	Daigo Takanashi	DEF	SPK	38	7.0
 26	Taiga Bashira	MID	ISS	38	8		26	Toma Piecha	FWD	SEN	37	7		26	Genma Nishigawa	DEF	VIR	38	7.0
 27	Joaquim Casals	MID	SPK	38	8		27	Kenichi Mitsui	FWD	DYM	38	7		27	Gen Fija	DEF	AYA	38	7.0
-28	Pedram Nazeri	FWD	TOY	38	8		28	Jerzy Wiśniewski	DEF	VAL	38	7		28	Shin Segawa	DEF	SSK	38	7.0
+28	Pedram Nazeri	FWD	TB	38	8		28	Jerzy Wiśniewski	DEF	VAL	38	7		28	Shin Segawa	DEF	SSK	38	7.0
 29	Ewald Pluta	MID	RYO	38	7		29	Gen Fija	DEF	AYA	38	7		29	Ignac Jonderko	FWD	SSK	36	6.9
 30	Muzaffer Doğan	FWD	SUM	38	7		30	Anta Ginting	MID	AYA	38	7		30	Gijs Dreesens	MID	DYM	36	6.9
 31	Orkun Çeti̇n	MID	NAG	38	7		31	Kazuyoshi Hiranuma	DEF	SPK	38	7		31	Dural Tanumura	GK	SSK	37	6.9
@@ -42,7 +42,7 @@
 41	Takamasa Hida	DEF	VIR	38	4		41	Andrea Ferrari	DEF	MAK	38	4		41	Levente Kovács	DEF	VIR	38	6.9
 42	Kenneth Haugland	MID	VIR	38	4		42	Bence Zsolnay	MID	KOS	38	4		42	Kai Ouyang	GK	SUM	38	6.9
 43	Timur Oorzhak	DEF	DYM	37	3		43	Daigo Takanashi	DEF	SPK	38	4		43	Jerzy Wiśniewski	DEF	VAL	38	6.9
-44	Makisig Liwanag	MID	AYA	37	3		44	Hajime Morimoto	FWD	TOY	38	4		44	Andrea Ferrari	DEF	MAK	38	6.9
+44	Makisig Liwanag	MID	AYA	37	3		44	Hajime Morimoto	FWD	TB	38	4		44	Andrea Ferrari	DEF	MAK	38	6.9
 45	Drake Kessler	MID	NIK	38	3		45	Kōhei Gushiken	MID	AYA	24	3		45	Takahiro Mikami	GK	RYO	38	6.9
 46	Jerzy Wiśniewski	DEF	VAL	38	3		46	Duol Akol	MID	FCH	36	3		46	Emil Hansen	DEF	FCH	38	6.9
 47	Attila Hegedűs	MID	SEN	38	3		47	Mateusz Kowalski	MID	SEN	36	3		47	Liang Wu	DEF	SUM	38	6.9
@@ -65,10 +65,10 @@
 							64	Heng Kong	MID	SUM	38	2		64	Toma Piecha	FWD	SEN	37	6.7
 							65	Takeo Kinoshita	MID	RYO	25	1		65	Tōgo Tanioka	FWD	SHZ	38	6.7
 							66	Minoru Andō	DEF	NIK	31	1		66	Tibor Horváth	FWD	MAK	38	6.7
-							67	Matvei Popov	DEF	RYO	38	1		67	Hajime Morimoto	FWD	TOY	38	6.7
+							67	Matvei Popov	DEF	RYO	38	1		67	Hajime Morimoto	FWD	TB	38	6.7
 							68	Maniek Goj	DEF	KOS	38	1		68	Rémi Gauthier	FWD	NIK	38	6.7
 														69	Bartosz Jastrzębski	FWD	SHZ	38	6.7
-														70	Pedram Nazeri	FWD	TOY	38	6.7
+														70	Pedram Nazeri	FWD	TB	38	6.7
 														71	Attila Hegedűs	MID	SEN	38	6.7
 														72	Bence Zsolnay	MID	KOS	38	6.7
 														73	Ambroz Jonderenko	MID	RYO	36	6.6

@@ -1,7 +1,7 @@
 // THE BOOKS (src/data/finance.js; DESIGN.md, Finances and fees). Closes a season's books into the ledger and prints them.
 //
 //   node test/finance.mjs                 every league and the richest and poorest clubs, as the books would close today
-//   node test/finance.mjs club SPK TOY    those clubs, line by line, with where each is followed
+//   node test/finance.mjs club SPK TB    those clubs, line by line, with where each is followed
 //   node test/finance.mjs close           every league season on file and not yet closed goes into the ledger
 //                                         (public/avium/pstats/finance.tsv), the app's copy of the books (src/data/books.json)
 //                                         is written, and the loans those seasons end are marked due (src/data/loans.json).

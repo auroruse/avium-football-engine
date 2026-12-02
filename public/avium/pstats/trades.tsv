@@ -24,12 +24,12 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 5	1935	2026-10-13T12:59:52.682Z	player	p1213	Orlando CORREA	RB	75	21	4400000	t0223	AC Shirasagi	t0204	Viridia Shikisen	auroruse	
 5	1935	2026-10-13T12:59:52.682Z	player	p3426	Ryōsuke TSUGAWA	ST	75	24	6900000	t0223	AC Shirasagi	t0204	Viridia Shikisen	auroruse	
 6	1935	2026-10-13T13:01:28.024Z	player	p1117	Alvaro SMALL	CM/AM	76	21	6500000	t0223	AC Shirasagi	t0206	Imperial Sports Society	auroruse	
-7	1935	2026-10-13T13:02:22.365Z	player	p3415	Adrien BEAUSOLEIL	CM	74	25	3000000	t0222	Toyama Thunderbolts	t0223	AC Shirasagi	auroruse	
-7	1935	2026-10-13T13:02:22.365Z	player	p3418	Eisaku INUBUSE	LB/RB	74	26	2600000	t0222	Toyama Thunderbolts	t0223	AC Shirasagi	auroruse	
-7	1935	2026-10-13T13:02:22.365Z	player	p3420	Shōgo TOGASHI	LW	72	30	1300000	t0222	Toyama Thunderbolts	t0223	AC Shirasagi	auroruse	
-7	1935	2026-10-13T13:02:22.365Z	player	p3245	Wolfram EBERHARDT	CB	77	26	5800000	t0223	AC Shirasagi	t0222	Toyama Thunderbolts	auroruse	
-7	1935	2026-10-13T13:02:22.365Z	player	p1635	William LEVICE	CM	81	21	26000000	t0223	AC Shirasagi	t0222	Toyama Thunderbolts	auroruse	
-7	1935	2026-10-13T13:02:22.365Z	player	p1482	Pradip CHOWDHURY	ST/AM	74	24	4200000	t0223	AC Shirasagi	t0222	Toyama Thunderbolts	auroruse	
+7	1935	2026-10-13T13:02:22.365Z	player	p3415	Adrien BEAUSOLEIL	CM	74	25	3000000	t0222	Esshū Thunderbolts	t0223	AC Shirasagi	auroruse	
+7	1935	2026-10-13T13:02:22.365Z	player	p3418	Eisaku INUBUSE	LB/RB	74	26	2600000	t0222	Esshū Thunderbolts	t0223	AC Shirasagi	auroruse	
+7	1935	2026-10-13T13:02:22.365Z	player	p3420	Shōgo TOGASHI	LW	72	30	1300000	t0222	Esshū Thunderbolts	t0223	AC Shirasagi	auroruse	
+7	1935	2026-10-13T13:02:22.365Z	player	p3245	Wolfram EBERHARDT	CB	77	26	5800000	t0223	AC Shirasagi	t0222	Esshū Thunderbolts	auroruse	
+7	1935	2026-10-13T13:02:22.365Z	player	p1635	William LEVICE	CM	81	21	26000000	t0223	AC Shirasagi	t0222	Esshū Thunderbolts	auroruse	
+7	1935	2026-10-13T13:02:22.365Z	player	p1482	Pradip CHOWDHURY	ST/AM	74	24	4200000	t0223	AC Shirasagi	t0222	Esshū Thunderbolts	auroruse	
 8	1935	2026-10-13T13:06:57.468Z	player	p1224	Kakha KVERNADZE	LM/CM	86	28	47000000	t0212	AFC Makinohara	t0204	Viridia Shikisen	auroruse	
 9	1935	2026-10-13T13:28:39.198Z	player	p0056	Gijs DREESENS	CM/AM	91	20	180000000	t0004	Fortuna Hammersburg 01	t0007	Sparta Amberdam	auroruse	
 9	1935	2026-10-13T13:28:39.198Z	player	p0111	Remme THORSEN	CM	72	29	1500000	t0007	Sparta Amberdam	t0004	Fortuna Hammersburg 01	auroruse	
@@ -507,11 +507,11 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 403	1936	2026-11-26T09:32:44.290Z	player	p1340	Harahær HEELS	AM	73	31	1300000			t0221	Kannushi	auroruse	
 404	1936	2026-11-26T09:32:44.290Z	player	p5681	Kenta AKUTAGAWA	DM	73	22	2300000			t0221	Kannushi	auroruse	
 405	1936	2026-11-26T09:32:44.290Z	player	p5815	Reece KELLY	ST	73	22	2700000			t0221	Kannushi	auroruse	
-406	1936	2026-11-26T09:32:44.290Z	player	p5182	Daniel KORP	RWB	72	22	1500000			t0222	Toyama Thunderbolts	auroruse	
-407	1936	2026-11-26T09:32:44.290Z	player	p1533	Kaiyuan SU	CB	70	24	870000			t0222	Toyama Thunderbolts	auroruse	
-408	1936	2026-11-26T09:32:44.290Z	player	p1719	Mlungisi NDLOVU	CB	70	18	1100000			t0222	Toyama Thunderbolts	auroruse	
-409	1936	2026-11-26T09:32:44.290Z	player	p5464	Patrik PELTONEN	ST	72	22	2100000			t0222	Toyama Thunderbolts	auroruse	
-410	1936	2026-11-26T09:32:44.290Z	player	p1462	Yopie RUNTUWENE	RW	72	27	1800000			t0222	Toyama Thunderbolts	auroruse	
+406	1936	2026-11-26T09:32:44.290Z	player	p5182	Daniel KORP	RWB	72	22	1500000			t0222	Esshū Thunderbolts	auroruse	
+407	1936	2026-11-26T09:32:44.290Z	player	p1533	Kaiyuan SU	CB	70	24	870000			t0222	Esshū Thunderbolts	auroruse	
+408	1936	2026-11-26T09:32:44.290Z	player	p1719	Mlungisi NDLOVU	CB	70	18	1100000			t0222	Esshū Thunderbolts	auroruse	
+409	1936	2026-11-26T09:32:44.290Z	player	p5464	Patrik PELTONEN	ST	72	22	2100000			t0222	Esshū Thunderbolts	auroruse	
+410	1936	2026-11-26T09:32:44.290Z	player	p1462	Yopie RUNTUWENE	RW	72	27	1800000			t0222	Esshū Thunderbolts	auroruse	
 411	1936	2026-11-26T09:32:44.290Z	player	p5721	Masakado NARITA	LB	70	22	920000			t0223	AC Shirasagi	auroruse	
 412	1936	2026-11-26T09:32:44.290Z	player	p1622	Yuan LI	CB	68	32	270000			t0223	AC Shirasagi	auroruse	
 413	1936	2026-11-26T09:32:44.290Z	player	p1642	Josiah HALLOWAY	CB	68	24	630000			t0223	AC Shirasagi	auroruse	
@@ -676,7 +676,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 544	1936	2026-11-28T18:09:37.187Z	player	p3295	Niklas WEIDMANN	CB	79	29	7500000	t0211	Locomotive Fūchumachi	t0244	Daikei Petrolero	auroruse	8000000
 545	1936	2026-11-28T18:09:37.187Z	player	p3259	Johan DE RIDDER	LWB/CB	79	29	7500000	t0207	Tsukumo Shinkeisei	t0209	Shizuku Athletic	auroruse	7500000
 546	1936	2026-11-28T18:09:37.187Z	player	p3296	Tatsunori NIJIGAHARA	RB	79	30	6400000	t0211	Locomotive Fūchumachi	t0210	Ayanami Sei-Hachiman	auroruse	7000000
-547	1936	2026-11-28T18:09:37.187Z	player	p3414	Katsumi ENOKIDA	CM	80	30	11000000	t0222	Toyama Thunderbolts	t0218	Nikaidō Izumiya	auroruse	7000000
+547	1936	2026-11-28T18:09:37.187Z	player	p3414	Katsumi ENOKIDA	CM	80	30	11000000	t0222	Esshū Thunderbolts	t0218	Nikaidō Izumiya	auroruse	7000000
 548	1936	2026-11-28T18:09:37.187Z	player	p1675	Eren PERETZ	CM/CB	78	29	6200000	t0228	Manshu Yusen Ryōgaku	t0205	Dynamo Mizuhara	auroruse	6500000
 549	1936	2026-11-28T18:09:37.187Z	player	p3246	Daichi KOMABA	DM	78	30	6000000	t0210	Ayanami Sei-Hachiman	t0226	Inter Chukyo	auroruse	6000000
 550	1936	2026-11-28T18:09:37.187Z	player	p1381	Warrik WIRANDARU	LB/CB	78	26	7500000	t0209	Shizuku Athletic	t0203	Spartak Kanagawa	auroruse	6000000
@@ -696,7 +696,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 564	1936	2026-11-28T18:09:37.187Z	player	p3254	Keigo MACHIDA	RB	76	27	4400000	t0206	Imperial Sports Society	t0226	Inter Chukyo	auroruse	3800000
 565	1936	2026-11-28T18:09:37.187Z	player	p3337	Thibault VERSCHUEREN	ST	76	30	4700000	t0214	Kamabuchi Carnifex	t0229	Zenit Heitanmachi	auroruse	3700000
 566	1936	2026-11-28T18:09:37.187Z	player	p5538	Tjaard SORG	CM	75	22	5000000	t0204	Viridia Shikisen	t0224	Sumerajima SIPG	auroruse	3500000
-567	1936	2026-11-28T18:09:37.187Z	player	p5388	Muramasa NAGASONE	DM	74	21	3300000	t0236	Kochōrin Hyakuyonjū	t0222	Toyama Thunderbolts	auroruse	3000000
+567	1936	2026-11-28T18:09:37.187Z	player	p5388	Muramasa NAGASONE	DM	74	21	3300000	t0236	Kochōrin Hyakuyonjū	t0222	Esshū Thunderbolts	auroruse	3000000
 568	1936	2026-11-28T18:09:37.187Z	player	p1274	Johann PEUKERT	CM	76	31	2700000	t0234	Shiome Matsuumi	t0233	Manshu Tetsudō Harushige	auroruse	2900000
 569	1936	2026-11-28T18:09:37.187Z	player	p3256	Rhys WARWICK	CM	76	31	2700000	t0223	AC Shirasagi	t0233	Manshu Tetsudō Harushige	auroruse	2800000
 569	1936	2026-11-28T18:09:37.187Z	player	p3422	Miro HEIKKINEN	AM/CM	73	34	600000	t0223	AC Shirasagi	t0233	Manshu Tetsudō Harushige	auroruse	500000
@@ -706,7 +706,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 573	1936	2026-11-28T18:09:37.187Z	player	p3320	Shōhei KABURAGI	RW	75	31	2400000	t0213	Takarazuka Kaigun	t0241	SC Rapid Ōtase	auroruse	2400000
 574	1936	2026-11-28T18:09:37.187Z	player	p3535	Michiya ŌKUBO	ST	71	27	1800000	t0232	Nishijin	t0210	Ayanami Sei-Hachiman	auroruse	2400000
 575	1936	2026-11-28T18:09:37.187Z	player	p1135	Antonio MARGHERITI	CM	75	31	2300000	t0207	Tsukumo Shinkeisei	t0232	Nishijin	auroruse	2300000
-576	1936	2026-11-28T18:09:37.187Z	player	p3416	Arkady VSEVOLOZHSKY	RW/AM	76	31	3500000	t0222	Toyama Thunderbolts	t0245	Tohanto Naginomiya	auroruse	1800000
+576	1936	2026-11-28T18:09:37.187Z	player	p3416	Arkady VSEVOLOZHSKY	RW/AM	76	31	3500000	t0222	Esshū Thunderbolts	t0245	Tohanto Naginomiya	auroruse	1800000
 577	1936	2026-11-28T18:09:37.187Z	player	p1106	Kemar BROWNER	CM/DM	78	33	2300000	t0203	Spartak Kanagawa	t0246	Chūkyō Kōbusho	auroruse	1800000
 578	1936	2026-11-28T18:09:37.187Z	player	p1458	Sabin MADIUS	CM	72	25	2200000	t0211	Locomotive Fūchumachi	t0236	Kochōrin Hyakuyonjū	auroruse	1600000
 579	1936	2026-11-28T18:09:37.187Z	player	p3379	Sōta KURIBAYASHI	GK	77	33	2300000	t0219	Ashihara FC	t0239	IFK Korihama	auroruse	1500000
@@ -728,7 +728,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 595	1936	2026-11-28T18:09:37.187Z	player	p3381	Bjarke LINDQVIST	CB	73	33	700000	t0219	Ashihara FC	t0240	Tōhara Colliers	auroruse	500000
 596	1936	2026-11-28T18:09:37.187Z	player	p1063	Arthur KOHLBERG	RB	77	38	300000	t0212	AFC Makinohara	t0213	Takarazuka Kaigun	auroruse	400000
 597	1936	2026-11-28T18:09:37.187Z	player	p1279	Muzaffer DOĞAN	CB	78	39	500000	t0220	Kōshū Sentinels	t0241	SC Rapid Ōtase	auroruse	400000
-598	1936	2026-11-28T18:09:37.187Z	player	p1533	Kaiyuan SU	CB	70	24	1200000	t0222	Toyama Thunderbolts	t0226	Inter Chukyo	auroruse	300000
+598	1936	2026-11-28T18:09:37.187Z	player	p1533	Kaiyuan SU	CB	70	24	1200000	t0222	Esshū Thunderbolts	t0226	Inter Chukyo	auroruse	300000
 599	1936	2026-11-28T18:09:37.187Z	player	p1394	Sadao GARABIN	CM	68	33	300000	t0221	Kannushi			auroruse	
 600	1936	2026-11-28T18:09:37.187Z	player	p1654	Jangir BARWARI	CB	71	24	1500000	t0221	Kannushi			auroruse	
 601	1936	2026-11-28T18:09:37.187Z	player	p5789	Teppei MORIMOTO	CB/RB	71	22	1600000	t0221	Kannushi			auroruse	
@@ -805,18 +805,18 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 672	1936	2026-11-28T18:42:09.694Z	player	p5434	Yasuo TESHIGAWARA	GK	72	22	1200000			t0219	Ashihara FC	auroruse	
 673	1936	2026-11-28T18:42:09.694Z	player	p1519	Mina KHUFUANKH	AM	70	25	1100000			t0223	AC Shirasagi	auroruse	
 674	1936	2026-11-28T18:42:09.694Z	player	p5684	Toshio MIZUCHI	AM/CM	71	22	1500000			t0224	Sumerajima SIPG	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p3262	Ryland NASH	CM/ST	76	26	5100000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p1046	Makoto KISHIMA	CM/DM	85	30	30000000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p3260	Rainer PIETACH	CB	78	25	7500000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p1481	Yoshio HANAZAWA	AM/LW	76	22	6900000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p3266	Noriyuki KIRIYAMA	ST	80	21	23000000	t0207	Tsukumo Shinkeisei	t0222	Toyama Thunderbolts	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p3412	Kalle VUORIJÄRVI	RB	73	27	2200000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p3413	Issei KUNIEDA	LW	75	31	2800000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
-675	1936	2026-11-28T18:44:56.004Z	player	p1635	William LEVICE	CM	86	22	71000000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	20000000
-675	1936	2026-11-28T18:44:56.004Z	player	p3417	Sōma KIRISHIMA	ST/RW	79	31	7300000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
-675	1936	2026-11-28T18:47:21.294Z	player	p1632	Cooper SAINT JOHN	LB/CB	79	24	9400000	t0222	Toyama Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	15000000
+675	1936	2026-11-28T18:44:56.004Z	player	p3262	Ryland NASH	CM/ST	76	26	5100000	t0207	Tsukumo Shinkeisei	t0222	Esshū Thunderbolts	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p1046	Makoto KISHIMA	CM/DM	85	30	30000000	t0207	Tsukumo Shinkeisei	t0222	Esshū Thunderbolts	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p3260	Rainer PIETACH	CB	78	25	7500000	t0207	Tsukumo Shinkeisei	t0222	Esshū Thunderbolts	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p1481	Yoshio HANAZAWA	AM/LW	76	22	6900000	t0207	Tsukumo Shinkeisei	t0222	Esshū Thunderbolts	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p3266	Noriyuki KIRIYAMA	ST	80	21	23000000	t0207	Tsukumo Shinkeisei	t0222	Esshū Thunderbolts	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p3412	Kalle VUORIJÄRVI	RB	73	27	2200000	t0222	Esshū Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p3413	Issei KUNIEDA	LW	75	31	2800000	t0222	Esshū Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+675	1936	2026-11-28T18:44:56.004Z	player	p1635	William LEVICE	CM	86	22	71000000	t0222	Esshū Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	20000000
+675	1936	2026-11-28T18:44:56.004Z	player	p3417	Sōma KIRISHIMA	ST/RW	79	31	7300000	t0222	Esshū Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	
+675	1936	2026-11-28T18:47:21.294Z	player	p1632	Cooper SAINT JOHN	LB/CB	79	24	9400000	t0222	Esshū Thunderbolts	t0207	Tsukumo Shinkeisei	auroruse	15000000
 676	1936	2026-11-28T18:46:08.480Z	player	p5430	Kagetsuna YUGAMI	ST	74	22	4700000	t0207	Tsukumo Shinkeisei			auroruse	
-677	1936	2026-11-28T18:46:56.194Z	player	p1381	Warrik WIRANDARU	LB/CB	78	26	7500000	t0203	Spartak Kanagawa	t0222	Toyama Thunderbolts	auroruse	10000000
+677	1936	2026-11-28T18:46:56.194Z	player	p1381	Warrik WIRANDARU	LB/CB	78	26	7500000	t0203	Spartak Kanagawa	t0222	Esshū Thunderbolts	auroruse	10000000
 678	1936	2026-11-28T18:51:18.458Z	player	p5199	Yūta HIGUCHI	AM	74	22	4300000	t0205	Dynamo Mizuhara			auroruse	
 679	1936	2026-11-28T18:53:57.871Z	player	p3535	Michiya ŌKUBO	ST	71	27	2100000	t0216	Satsuno Nightingales	t0220	Kōshū Sentinels	auroruse	
 679	1936	2026-11-28T18:53:57.871Z	player	p2367	Cael PRICE	ST	76	28	6200000	t0220	Kōshū Sentinels	t0216	Satsuno Nightingales	auroruse	6000000
@@ -872,11 +872,11 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 707	1936	2026-11-28T23:09:18.830Z	player	p0023	Kiyoshi MURANDIN	DM/CM	78	29	8700000	t0002	Alemannia Haneburg 1900	t0056	Atletico Olisibona	mrrv533-creator	8700000
 708	1936	2026-11-28T23:09:47.371Z	player	p0036	Wade BOONE	CB	81	28	25600000	t0003	SpVgg Leinenfeld	t0061	Real Castavera	mrrv533-creator	25600000
 709	1936	2026-11-28T23:10:13.046Z	player	p0201	Hartwin SCHWARZ	RWB	79	23	21300000	t0013	HFC Zürmark	t0061	Real Castavera	mrrv533-creator	21300000
-710	1936	2026-11-28T23:12:07.647Z	player	p3266	Noriyuki KIRIYAMA	ST	80	21	33100000	t0222	Toyama Thunderbolts	t0130	Broomwich Albion	auroruse	33100000
+710	1936	2026-11-28T23:12:07.647Z	player	p3266	Noriyuki KIRIYAMA	ST	80	21	33100000	t0222	Esshū Thunderbolts	t0130	Broomwich Albion	auroruse	33100000
 711	1936	2026-11-28T23:12:29.867Z	player	p2732	Idō WATANABE	ST	72	30	4500000	t0161	Laatokka JK	t0286	Āzādī Rāhgozar	GeneralVarah	4500000
 711	1936	2026-11-28T23:12:29.867Z	player	p1170	Voptá HENDÁ	ST/RW	81	30	34600000	t0286	Āzādī Rāhgozar	t0161	Laatokka JK	GeneralVarah	45600000
-712	1936	2026-11-28T23:12:41.295Z	player	p1076	Leon VOGEL	RW	85	26	51700000	t0124	Winscor FC	t0222	Toyama Thunderbolts	auroruse	51700000
-713	1936	2026-11-28T23:13:31.163Z	player	p2373	Anton FRIEDEBERG	CM	80	29	22000000	t0132	Tyneside United	t0222	Toyama Thunderbolts	auroruse	22000000
+712	1936	2026-11-28T23:12:41.295Z	player	p1076	Leon VOGEL	RW	85	26	51700000	t0124	Winscor FC	t0222	Esshū Thunderbolts	auroruse	51700000
+713	1936	2026-11-28T23:13:31.163Z	player	p2373	Anton FRIEDEBERG	CM	80	29	22000000	t0132	Tyneside United	t0222	Esshū Thunderbolts	auroruse	22000000
 714	1936	2026-11-28T23:15:28.670Z	player	p5482	Ælfnoð HAILEYE	LM/LB	75	22	10700000	t0219	Ashihara FC	t0006	Veynacher SC	auroruse	10700000
 715	1936	2026-11-28T23:15:49.021Z	player	p1057	Itsuki TOGUCHI	AM/CM	80	23	26800000	t0124	Winscor FC	t0001	Arminia Berelstein	auroruse	26800000
 716	1936	2026-11-28T23:16:18.073Z	player	p3257	Keiran STANDISH	AM/RW	77	29	12900000	t0045	Stade Lutècienne	t0002	Alemannia Haneburg 1900	auroruse	12900000
@@ -1147,7 +1147,7 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 865	1936	2026-11-29T15:57:18.779Z	player	p5394	Eljas AROLA	CB	76	22	13800000	t0154	Åulot FK	t0017	TSV 1912 Sturnheim	zezelandnationstates-hash	14200000
 866	1936	2026-11-29T15:58:37.821Z	player	p2748	Into SAARIKOSKI	ST	75	31	7400000	t0162	Surtuja JK	t0410	FK Yuchayurqu	cornafiable	9000000
 866	1936	2026-11-29T15:58:37.821Z	player	p6874	Sayri KILLA	ST	71	29	4300000	t0410	FK Yuchayurqu	t0162	Surtuja JK	cornafiable	5300000
-867	1936	2026-11-29T16:02:07.597Z	pick	ancc-1936:29	Pick 29, 1936 ANCC Draft				8600000	t0222	Toyama Thunderbolts	t0173	KHY Palloseura	auroruse	10000000
+867	1936	2026-11-29T16:02:07.597Z	pick	ancc-1936:29	Pick 29, 1936 ANCC Draft				8600000	t0222	Esshū Thunderbolts	t0173	KHY Palloseura	auroruse	10000000
 868	1936	2026-11-29T16:02:44.396Z	player	p3249	Seishirō AMANE	RB	78	25	16200000	t0205	Dynamo Mizuhara	t0001	Arminia Berelstein	auroruse	16500000
 869	1936	2026-11-29T16:02:57.490Z	player	p1288	Volkan ARSLAN	GK	78	24	16200000	t0206	Imperial Sports Society	t0006	Veynacher SC	auroruse	17000000
 870	1936	2026-11-29T16:03:17.628Z	player	p5177	Kutay KARTACA	RM	77	22	16200000	t0203	Spartak Kanagawa	t0010	Eintracht Eisenfeld	auroruse	17000000

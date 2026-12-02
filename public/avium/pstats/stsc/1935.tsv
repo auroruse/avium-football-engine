@@ -12,7 +12,7 @@
 11	Yoru Shirase	FWD	DYM	4	4	331	3		11	Godfrey Plantagenet	DEF	NSJ	6	6	441	3		11	Shōji Araki	DEF	TOH	1	1	90	8.2		11	Levi Nez	FWD	SUM	2	2	134	9		11	Johan De Ridder	DEF	SSK	5	5	450	17		11	Unai Izagirre	GK	KAM	2	2	180	8
 12	Tanvir Howlader	FWD	SSK	5	5	364	3		12	Yasuo Kambara	MID	KCH	1	1	63	2		12	Genzō Toyama	MID	TOH	1	1	90	8.1		12	Daulat Siregar	FWD	FCH	2	2	161	9		12	Shin Segawa	DEF	SSK	5	5	371	17		12	Kenzō Fujinami	GK	KOS	3	3	270	8
 13	Kenji Nagase	FWD	SSK	5	5	373	3		13	Isao Katayama	FWD	KCH	1	1	80	2		13	Guowei Sun	FWD	BGE	2	2	130	8.1		13	Radosław Gołębiowski	FWD	KOS	2	0	95	9		13	Denis Kuznetsov	MID	SPK	4	4	360	16		13	Masayuki Tobimatsu	GK	HAR	1	1	90	7
-14	Shun'ichi Tamba	FWD	NSJ	6	0	168	3		14	Serhat Di̇lbaz	MID	TOY	1	1	90	2		14	Shōya Munakata	FWD	SUM	2	2	133	8.1		14	Kenji Nagase	FWD	SSK	5	5	373	9		14	Keigo Machida	DEF	ISS	3	3	270	16		14	Basem Shenouda	GK	SHZ	1	1	90	7
+14	Shun'ichi Tamba	FWD	NSJ	6	0	168	3		14	Serhat Di̇lbaz	MID	TB	1	1	90	2		14	Shōya Munakata	FWD	SUM	2	2	133	8.1		14	Kenji Nagase	FWD	SSK	5	5	373	9		14	Keigo Machida	DEF	ISS	3	3	270	16		14	Basem Shenouda	GK	SHZ	1	1	90	7
 15	Kaspar Eichendorff	FWD	BGE	2	2	162	2		15	Jatin Sudatta	MID	MAT	1	0	21	2		15	Daichi Komatsubara	MID	SHZ	1	1	90	8.0		15	Yerrin Chindura	MID	ISS	3	3	236	8		15	Ricardo Sherman	MID	SSK	5	5	393	15		15	Haruki Edagawa	GK	SUM	2	2	180	7
 16	Tsutomu Arisaka	FWD	HEI	2	0	48	2		16	Nuno Carvalhido	DEF	UNT	1	0	26	2		16	Rachid Ouédraogo	DEF	KAM	2	2	180	8.0		16	Raffaele Lucchese	MID	ISS	3	3	259	8		16	Wyatt Bradford	DEF	NAG	3	3	270	15		16	Toma Shimabukuro	GK	AYA	3	3	270	7
 17	Séamus Ó'Duinnín	FWD	MAT	2	2	170	2		17	Naohiro Tōjō	DEF	THT	1	1	90	2		17	Yūya Tachikawa	GK	RYO	2	2	180	8.0		17	Kiyoshi Wadatsumi	MID	NSJ	6	6	511	8		17	Rui Ōe	MID	DYM	4	4	360	14		17	Nobuyoshi Takeshita	GK	KCH	1	1	90	7
@@ -28,16 +28,16 @@
 27	Sudhir Chakraborty	MID	TAK	2	2	162	2		27	Susumu Uehara	DEF	MAT	2	0	58	2		27	Vladimír Králik	DEF	MAK	1	1	90	7.8		27	Genki Toba	MID	IFK	2	2	180	6		27	Timur Oorzhak	DEF	DYM	4	4	360	13		27	Bilan Terauchi	GK	IFK	2	2	180	5
 28	Arnold Bjarnfreðsson	FWD	TAK	2	2	150	2		28	Cengiz Altinok	FWD	IZM	2	2	138	2		28	Levi Nez	FWD	SUM	2	2	134	7.8		28	Íker Olabarría	MID	ISS	3	3	270	6		28	Tadashi Unno	DEF	NSJ	6	6	540	13		28	Dānilo Pavlović	GK	SEN	2	2	180	5
 29	Yoshitaka Nabeshima	MID	KOS	3	3	214	2		29	Phani Kyaithang	MID	IFK	2	2	180	2		29	Shōhei Kazama	DEF	RYO	2	2	180	7.8		29	Marcello La Barca	MID	SPK	4	4	360	6		29	Huy Lam Đặng	MID	AYA	3	3	270	12		29	Semyon Volkov	GK	TAK	2	2	180	5
-30	Stacho Buchta	FWD	NAG	3	3	208	2		30	Itsuki Tsukahara	MID	IFK	2	2	180	2		30	Basem Shenouda	GK	SHZ	1	1	90	7.7		30	Sōma Kirishima	FWD	TOY	1	1	61	6		30	Mattheus Brinkhof	MID	NSJ	6	6	535	12		30	Ryūnosuke Chimura	GK	MAK	1	1	90	4
+30	Stacho Buchta	FWD	NAG	3	3	208	2		30	Itsuki Tsukahara	MID	IFK	2	2	180	2		30	Basem Shenouda	GK	SHZ	1	1	90	7.7		30	Sōma Kirishima	FWD	TB	1	1	61	6		30	Mattheus Brinkhof	MID	NSJ	6	6	535	12		30	Ryūnosuke Chimura	GK	MAK	1	1	90	4
 31	Walter Thurmund III	MID	DYM	4	4	360	2		31	Kōhei Sahara	FWD	IFK	2	2	154	2		31	Konrad Steinbach	DEF	HAR	1	1	90	7.7		31	Erlend Mikkelsen	FWD	SHZ	1	0	38	5		31	Merkurios Kudanbes	DEF	ASH	2	2	161	12		31	Akihisa Kubo	GK	FCH	2	2	180	4
 32	Hiro Oshiro	FWD	DYM	4	0	106	2		32	Shōgo Higashiyama	MID	SEN	2	2	165	2		32	Tsuyoshi Nakaoki	DEF	UNT	1	1	90	7.7		32	Robert Schlösser	FWD	SAT	1	1	90	5		32	Naoya Kurihara	DEF	CHU	3	3	258	12		32	Eisuke Sato	GK	NAG	3	3	270	4
 33	Sepideh Shakibaii	MID	DYM	4	4	319	2		33	Goshi Suganuma	DEF	ASH	2	2	180	2		33	Hiroki Tsugawa	DEF	DAI	1	1	90	7.7		33	Bhupen Narishita	FWD	SEN	2	0	66	5		33	Haruto Tobishima	DEF	NAG	3	3	270	12		33	Kōhei Morisaki	GK	MRG	1	1	90	3
-34	Mattheus Brinkhof	MID	NSJ	6	6	535	2		34	Tatsunori Nijigahara	DEF	FCH	2	2	152	2		34	Began Andersen	DEF	SHZ	1	1	90	7.7		34	Ákos Tolvaj	FWD	SEN	2	2	138	5		34	Teppei Motohashi	DEF	DYM	4	4	360	12		34	Piers Skoronsky	GK	TOY	1	1	90	3
+34	Mattheus Brinkhof	MID	NSJ	6	6	535	2		34	Tatsunori Nijigahara	DEF	FCH	2	2	152	2		34	Began Andersen	DEF	SHZ	1	1	90	7.7		34	Ákos Tolvaj	FWD	SEN	2	2	138	5		34	Teppei Motohashi	DEF	DYM	4	4	360	12		34	Piers Skoronsky	GK	TB	1	1	90	3
 35	Sakuji Morooka	FWD	KCH	1	1	90	1		35	Selçuk Demirci	MID	FCH	2	2	180	2		35	Hengbo Liu	DEF	SUM	2	2	180	7.7		35	Bürgedei Dashnyam	FWD	ORU	2	2	180	5		35	Alarico Canavese	MID	CHU	3	3	224	11		35	Anselm Vogelweide	GK	HKR	1	1	90	3
 36	Isao Katayama	FWD	KCH	1	1	80	1		36	Daulat Siregar	FWD	FCH	2	2	161	2		36	Trent Hawthorne	FWD	ISS	3	3	190	7.7		36	Ganzorig Erdene	FWD	ORU	2	2	123	5		36	Hayk Khitaryan	MID	SHM	1	1	90	11		36	Toshiyuki Ōgaki	GK	DAI	1	1	90	3
 37	Norio Kameda	FWD	HAR	1	1	53	1		37	Baldomero Quintana	FWD	FCH	2	2	153	1		37	Yoru Shirase	FWD	DYM	4	4	331	7.7		37	Sarapamon Nakhtmin	FWD	KAM	2	2	160	5		37	Sodnomdarjaa Batkhürel	DEF	ORU	2	2	180	11		37	Parnell Chee	GK	NIK	1	1	90	3
 38	Ruggero Valsecchi	MID	HAR	1	1	59	1		38	Sodnomdarjaa Batkhürel	DEF	ORU	2	2	180	1		38	Masayuki Tobimatsu	GK	HAR	1	1	90	7.6		38	Rintarō Ichinohe	FWD	CHU	3	3	270	5		38	Tsuyoshi Tsukimori	DEF	AYA	3	3	270	11		38	Korbinian Eckert	GK	SHR	1	1	90	3
-39	Katsumi Enokida	MID	TOY	1	1	71	1		39	Bürgedei Dashnyam	FWD	ORU	2	2	180	1		39	Serhat Di̇lbaz	MID	TOY	1	1	90	7.6		39	Yoru Shirase	FWD	DYM	4	4	331	5		39	Muzaffer Doğan	DEF	KOS	3	3	270	11		39	Sōta Kuribayashi	GK	ASH	2	2	180	3
+39	Katsumi Enokida	MID	TB	1	1	71	1		39	Bürgedei Dashnyam	FWD	ORU	2	2	180	1		39	Serhat Di̇lbaz	MID	TB	1	1	90	7.6		39	Yoru Shirase	FWD	DYM	4	4	331	5		39	Muzaffer Doğan	DEF	KOS	3	3	270	11		39	Sōta Kuribayashi	GK	ASH	2	2	180	3
 40	Anders Lundvik	FWD	OTA	1	1	90	1		40	Tömörbaatar Ganzorig	DEF	ORU	2	2	150	1		40	Teruki Ōnoda	MID	SHM	1	1	90	7.6		40	Tanvir Howlader	FWD	SSK	5	5	364	5		40	Tatsuhiko Minagawa	DEF	KOS	3	3	270	11		40	Nikolaos Papadopoulos	GK	VIR	2	2	180	3
 41	Kanji Shirahama	FWD	TOH	1	1	42	1		41	Rachid Ouédraogo	DEF	KAM	2	2	180	1		41	Szymon Kowalczyk	MID	VAL	2	2	180	7.6		41	Shin Segawa	DEF	SSK	5	5	371	4		41	Phani Kyaithang	MID	IFK	2	2	180	10		41	Tomoharu Yasue	GK	TOH	1	1	90	2
 42	Kō Asakura	FWD	MOT	1	1	57	1		42	Themistoklis Zervas	MID	VIR	2	2	180	1		42	Phani Kyaithang	MID	IFK	2	2	180	7.6		42	Tomoyuki Akizuki	DEF	NSJ	6	6	540	4		42	Ippei Sawaki	MID	KOS	3	3	270	10		42	Yūgo Arashiyama	GK	SAT	1	1	90	2
@@ -88,7 +88,7 @@
 87	Makoto Kishima	MID	SSK	5	5	450	1											87	Kiyoshi Torigoe	MID	ISS	3	3	208	7.3		87	Godfrey Plantagenet	DEF	NSJ	6	6	441	3		87	Oliveer Pohjonen	DEF	ASH	2	2	180	8
 																		88	Lokendra Bahadur	MID	KOS	3	3	161	7.3		88	Vilgot Sundkvist	MID	MRG	1	1	90	3		88	Erdem Polat	DEF	KAN	2	2	180	8
 																		89	Jordan Stanford	GK	SPK	4	4	360	7.3		89	Hiroyasu Ōkuma	MID	KOB	1	1	90	3		89	Diego Montenegro	DEF	CHU	3	3	239	8
-																		90	Baluk Ndembwe	GK	NSJ	6	6	540	7.3		90	Serhat Di̇lbaz	MID	TOY	1	1	90	3		90	Kōzō Fujise	DEF	DYM	4	4	333	8
+																		90	Baluk Ndembwe	GK	NSJ	6	6	540	7.3		90	Serhat Di̇lbaz	MID	TB	1	1	90	3		90	Kōzō Fujise	DEF	DYM	4	4	333	8
 																		91	Kaoru Nishimori	MID	MOT	1	1	90	7.2		91	Hiroyuki Mashiba	MID	MOT	1	1	90	3		91	Stacho Buchta	FWD	NAG	3	3	208	7
 																		92	Yoshifumi Aramaki	MID	DAI	1	1	90	7.2		92	Aatos Niemelä	MID	UNT	1	1	90	3		92	Kenji Nagase	FWD	SSK	5	5	373	7
 																		93	Fumiya Habiro	FWD	IFK	2	2	156	7.2		93	Wolfram Dachstein	MID	HKR	1	1	83	3		93	Nurettin Bozok	MID	TOH	1	1	90	7
@@ -126,7 +126,7 @@
 																		125	Miro Heikkinen	MID	SHR	1	1	90	7.1		125	Gergő Tóth	DEF	SSK	5	5	450	2		125	Sudhir Chakraborty	MID	TAK	2	2	162	6
 																		126	Eito Dōmeki	MID	MAK	1	1	90	7.1		126	Hayato Kirino	DEF	NSJ	6	6	540	2		126	Walter Thurmund III	MID	DYM	4	4	360	6
 																		127	Fritz Doberstein	DEF	HAR	1	1	90	7.1		127	Yasuo Kambara	MID	KCH	1	1	63	2		127	Shōta Nagahama	DEF	KCH	1	1	90	6
-																		128	Kalle Vuorijärvi	DEF	TOY	1	1	90	7.1		128	Tetsuo Yanagihara	MID	KCH	1	1	90	2		128	Keigo Ikeda	DEF	SHR	1	1	90	6
+																		128	Kalle Vuorijärvi	DEF	TB	1	1	90	7.1		128	Tetsuo Yanagihara	MID	KCH	1	1	90	2		128	Keigo Ikeda	DEF	SHR	1	1	90	6
 																		129	Hiroaki Mashimo	DEF	OTA	1	1	90	7.1		129	Sakuji Morooka	FWD	KCH	1	1	90	2		129	Carmelo Bienvenida	DEF	SHR	1	1	90	6
 																		130	Rui Mascarenhinho	DEF	THT	1	1	90	7.1		130	Kamon Arthit	FWD	MRG	1	1	67	2		130	Kaspar Eichendorff	FWD	BGE	2	2	162	5
 																		131	Shōta Nagahama	DEF	KCH	1	1	90	7.1		131	Duarte Monfortinho	MID	KOB	1	1	90	2		131	Sadao Higuchi	FWD	NSJ	6	6	406	5
@@ -134,9 +134,9 @@
 																		133	Hidenobu Sakamaki	DEF	HKR	1	1	90	7.1		133	Takumi Ōiwa	MID	HAR	1	1	90	2		133	Vladimír Králik	DEF	MAK	1	1	90	5
 																		134	Ilmari Heikkilä	DEF	DAI	1	1	90	7.1		134	Shigeo Yabuki	MID	HAR	1	0	37	2		134	Genzō Ariyoshi	DEF	BGE	2	2	180	5
 																		135	Diedrich Fassbender	MID	SUM	2	2	180	7.1		135	Norio Kameda	FWD	HAR	1	1	53	2		135	Naguib Sharawi	DEF	BGE	2	2	148	5
-																		136	Shōgo Yasutomi	MID	HAK	2	2	168	7.1		136	Issei Kunieda	MID	TOY	1	1	90	2		136	Bence Zsolnay	DEF	SUM	2	2	144	5
-																		137	Yūji Tsukamoto	DEF	IZM	2	2	180	7.1		137	Hamad Zahrani	FWD	TOY	1	0	29	2		137	Diedrich Fassbender	MID	SUM	2	2	180	5
-																		138	Leofric Swindell	DEF	IFK	2	2	151	7.1		138	Arkady Vsevolozhsky	MID	TOY	1	1	81	2		138	Yëría Kaché	MID	SUM	2	2	180	5
+																		136	Shōgo Yasutomi	MID	HAK	2	2	168	7.1		136	Issei Kunieda	MID	TB	1	1	90	2		136	Bence Zsolnay	DEF	SUM	2	2	144	5
+																		137	Yūji Tsukamoto	DEF	IZM	2	2	180	7.1		137	Hamad Zahrani	FWD	TB	1	0	29	2		137	Diedrich Fassbender	MID	SUM	2	2	180	5
+																		138	Leofric Swindell	DEF	IFK	2	2	151	7.1		138	Arkady Vsevolozhsky	MID	TB	1	1	81	2		138	Yëría Kaché	MID	SUM	2	2	180	5
 																		139	Oliveer Pohjonen	DEF	ASH	2	2	180	7.1		139	Yoshinori Tsujimoto	MID	OTA	1	0	30	2		139	Naoto Soejima	DEF	RYO	2	2	162	5
 																		140	Cory Gallegos	DEF	VAL	2	2	180	7.1		140	Akio Hamaoka	FWD	OTA	1	1	90	2		140	Michio Maruoka	DEF	RYO	2	2	153	5
 																		141	Miika Kyllönen	DEF	SUM	2	2	180	7.1		141	Masashi Tokunaga	MID	OTA	1	1	60	2		141	Yūsuke Shiota	DEF	MAT	2	2	152	5
@@ -183,10 +183,10 @@
 																		182	Umberto Bellarmino	MID	NAG	3	3	270	7.0		182	Genzō Ariyoshi	DEF	BGE	2	2	180	1		182	Yoshitaka Nabeshima	MID	KOS	3	3	214	4
 																		183	Naoto Umenokōji	DEF	ISS	3	3	270	7.0		183	Cory Gallegos	DEF	VAL	2	2	180	1		183	Florian Van Can	FWD	SPK	4	4	240	4
 																		184	Federico Soberon	DEF	NAG	3	3	270	7.0		184	Hengbo Liu	DEF	SUM	2	2	180	1		184	Fritz Doberstein	DEF	HAR	1	1	90	4
-																		185	Magnus Andersson	GK	DYM	4	4	360	7.0		185	Yoshinori Kakizaki	DEF	HEI	2	2	180	1		185	Biret-Ánde Sara	DEF	TOY	1	1	90	4
-																		186	Walter Thurmund III	MID	DYM	4	4	360	7.0		186	Eero Lahtinen	DEF	HEI	2	2	151	1		186	Kalle Vuorijärvi	DEF	TOY	1	1	90	4
-																		187	Kazuyoshi Hiranuma	DEF	SPK	4	4	360	7.0		187	Shōhei Kazama	DEF	RYO	2	2	180	1		187	Katsumi Enokida	MID	TOY	1	1	71	4
-																		188	Teppei Motohashi	DEF	DYM	4	4	360	7.0		188	Yūsuke Shiota	DEF	MAT	2	2	152	1		188	Arkady Vsevolozhsky	MID	TOY	1	1	81	4
+																		185	Magnus Andersson	GK	DYM	4	4	360	7.0		185	Yoshinori Kakizaki	DEF	HEI	2	2	180	1		185	Biret-Ánde Sara	DEF	TB	1	1	90	4
+																		186	Walter Thurmund III	MID	DYM	4	4	360	7.0		186	Eero Lahtinen	DEF	HEI	2	2	151	1		186	Kalle Vuorijärvi	DEF	TB	1	1	90	4
+																		187	Kazuyoshi Hiranuma	DEF	SPK	4	4	360	7.0		187	Shōhei Kazama	DEF	RYO	2	2	180	1		187	Katsumi Enokida	MID	TB	1	1	71	4
+																		188	Teppei Motohashi	DEF	DYM	4	4	360	7.0		188	Yūsuke Shiota	DEF	MAT	2	2	152	1		188	Arkady Vsevolozhsky	MID	TB	1	1	81	4
 																		189	Kenji Nagase	FWD	SSK	5	5	373	7.0		189	Yoshito Naganuma	DEF	HAK	2	2	180	1		189	Masashi Tokunaga	MID	OTA	1	1	60	4
 																		190	Domenico Vivaldi	DEF	SSK	5	5	421	7.0		190	Goshi Suganuma	DEF	ASH	2	2	180	1		190	Torbjörn Halldén	DEF	TOH	1	1	90	4
 																		191	Motoharu Sasaoka	DEF	NSJ	6	6	540	7.0		191	Tatsunori Nijigahara	DEF	FCH	2	2	152	1		191	Masaru Niinuma	DEF	MOT	1	1	90	4
@@ -201,7 +201,7 @@
 																		200	Matvei Popov	DEF	SHM	1	1	90	6.9		200	Tadashi Unno	DEF	NSJ	6	6	540	1		200	Nobuaki Shimomura	DEF	IZM	2	2	180	4
 																		201	Yūto Shiranui	DEF	SHZ	1	1	90	6.9		201	Kunio Shirakawa	DEF	KOB	1	1	81	1		201	Nyandu Makaranga	DEF	HAK	2	2	131	4
 																		202	Linus Kitingan	DEF	SAT	1	1	90	6.9		202	Fritz Doberstein	DEF	HAR	1	1	90	1		202	Bjarke Lindqvist	DEF	ASH	2	2	180	4
-																		203	Ákos Tolvaj	FWD	SEN	2	2	138	6.9		203	Cooper Saint John	DEF	TOY	1	1	90	1		203	Tomoki Iwabuchi	MID	ASH	2	2	180	4
+																		203	Ákos Tolvaj	FWD	SEN	2	2	138	6.9		203	Cooper Saint John	DEF	TB	1	1	90	1		203	Tomoki Iwabuchi	MID	ASH	2	2	180	4
 																		204	Ryōga Ikarashi	FWD	FCH	2	2	161	6.9		204	Kōhei Itagaki	DEF	OTA	1	1	90	1		204	Tatsunori Nijigahara	DEF	FCH	2	2	152	4
 																		205	Bürgedei Dashnyam	FWD	ORU	2	2	180	6.9		205	Kenzō Fujikawa	DEF	MOT	1	1	90	1		205	Arslanbaatar Ganbold	MID	ORU	2	2	180	4
 																		206	Kōtarō Unno	FWD	KAM	2	2	143	6.9		206	Hidenobu Sakamaki	DEF	HKR	1	1	90	1		206	Zsolt Harmathy	MID	KAM	2	2	180	4
@@ -217,7 +217,7 @@
 																		216	Bence Zsolnay	DEF	SUM	2	2	144	6.9		216	Yūsuke Konparu	MID	BGE	2	2	129	1		216	Yūdai Kainuma	DEF	MRG	1	1	90	3
 																		217	Nobuaki Shimomura	DEF	IZM	2	2	180	6.9		217	Panting Jugah	DEF	VAL	2	2	180	1		217	Masaaki Horigome	DEF	KOB	1	1	90	3
 																		218	Kōsuke Matoba	DEF	HAK	2	2	139	6.9		218	Miika Kyllönen	DEF	SUM	2	2	180	1		218	Shōhei Kanehara	MID	HAR	1	1	90	3
-																		219	Yūdai Tōjō	DEF	FCH	2	2	180	6.9		219	Yëría Kaché	MID	SUM	2	2	180	1		219	Cooper Saint John	DEF	TOY	1	1	90	3
+																		219	Yūdai Tōjō	DEF	FCH	2	2	180	6.9		219	Yëría Kaché	MID	SUM	2	2	180	1		219	Cooper Saint John	DEF	TB	1	1	90	3
 																		220	Perceval Lamarque	DEF	CHU	3	3	270	6.9		220	Aubrey Pendragon	MID	HEI	2	2	160	1		220	Kōhei Itagaki	DEF	OTA	1	1	90	3
 																		221	Haruto Tobishima	DEF	NAG	3	3	270	6.9		221	Ferran Bastida	MID	HEI	2	2	125	1		221	Shigeyoshi Hotta	DEF	OTA	1	1	90	3
 																		222	Sixten Karlsson	MID	SPK	4	4	360	6.9		222	Naoto Soejima	DEF	RYO	2	2	162	1		222	Ryōsuke Kanai	MID	OTA	1	1	90	3
@@ -229,7 +229,7 @@
 																		228	Alfie Stokesley	MID	SAT	1	1	90	6.8		228	Johann Peukert	MID	MAT	2	2	180	1		228	Cesare Montaldo	MID	UNT	1	1	90	3
 																		229	Tarran Nyaruguru	DEF	MRG	1	1	90	6.8		229	Minoru Andō	MID	MAT	2	2	180	1		229	Yoshihiro Takamura	DEF	HKR	1	1	75	3
 																		230	Yūichi Abekawa	DEF	HAR	1	1	90	6.8		230	Ryōta Miyazawa	MID	MAT	2	2	159	1		230	Wolfram Dachstein	MID	HKR	1	1	83	3
-																		231	Akseli Ruotsalainen	DEF	TOY	1	1	90	6.8		231	Nobuaki Shimomura	DEF	IZM	2	2	180	1		231	Ilmari Heikkilä	DEF	DAI	1	1	90	3
+																		231	Akseli Ruotsalainen	DEF	TB	1	1	90	6.8		231	Nobuaki Shimomura	DEF	IZM	2	2	180	1		231	Ilmari Heikkilä	DEF	DAI	1	1	90	3
 																		232	Sadatoshi Fukumori	DEF	THT	1	1	90	6.8		232	Léandre Courtemanche	DEF	IZM	2	2	159	1		232	Yoshifumi Aramaki	MID	DAI	1	1	90	3
 																		233	Keigo Ikeda	DEF	SHR	1	1	90	6.8		233	Shigenori Isobe	MID	IZM	2	2	167	1		233	Tolga Baykurt	FWD	DAI	1	1	78	3
 																		234	Ren Ikegami	GK	BGE	2	2	180	6.8		234	Itsuki Tsukahara	MID	IFK	2	2	180	1		234	Lingyun Hao	DEF	SHR	1	0	35	3
@@ -272,7 +272,7 @@
 																		271	Osman Karabağ	MID	THT	1	1	90	6.7											271	Sadanobu Kiriyama	MID	KOB	1	1	90	2
 																		272	Katsuhiko Iwao	DEF	KCH	1	1	90	6.7											272	Tsunehisa Matsuoka	MID	KOB	1	1	61	2
 																		273	Yūdai Kainuma	DEF	MRG	1	1	90	6.7											273	Kiyoharu Shinozuka	MID	HAR	1	1	90	2
-																		274	Biret-Ánde Sara	DEF	TOY	1	1	90	6.7											274	Susumu Shiina	MID	TOH	1	0	53	2
+																		274	Biret-Ánde Sara	DEF	TB	1	1	90	6.7											274	Susumu Shiina	MID	TOH	1	0	53	2
 																		275	Takeshi Onishi	DEF	OTA	1	1	90	6.7											275	Toshiharu Nagaoka	FWD	TOH	1	1	48	2
 																		276	Sarp Sayda	DEF	NIK	1	1	90	6.7											276	Kenzō Fujikawa	DEF	MOT	1	1	90	2
 																		277	Tetsuya Okajima	FWD	HAK	2	2	151	6.7											277	Kō Asakura	FWD	MOT	1	1	57	2
@@ -291,13 +291,13 @@
 																		290	Nobuo Takeshima	FWD	KOB	1	1	90	6.6											290	Amiya Majumdar	MID	VAL	2	2	164	2
 																		291	Rúben Guerreiro	FWD	MAK	1	1	90	6.6											291	Hiroaki Tomioka	MID	RYO	2	2	180	2
 																		292	Kōhei Morisaki	GK	MRG	1	1	90	6.6											292	Takeshi Ubukata	MID	RYO	2	2	180	2
-																		293	Piers Skoronsky	GK	TOY	1	1	90	6.6											293	Jun'ichi Teraoka	FWD	RYO	2	0	42	2
+																		293	Piers Skoronsky	GK	TB	1	1	90	6.6											293	Jun'ichi Teraoka	FWD	RYO	2	0	42	2
 																		294	Tomoharu Yasue	GK	TOH	1	1	90	6.6											294	Itsuki Goto	FWD	RYO	2	2	156	2
 																		295	Ryūnosuke Chimura	GK	MAK	1	1	90	6.6											295	Johann Peukert	MID	MAT	2	2	180	2
 																		296	Takeo Shimojō	MID	KCH	1	1	90	6.6											296	Tomoki Kameyama	DEF	MAT	2	2	133	2
 																		297	Tetsuo Yanagihara	MID	KCH	1	1	90	6.6											297	Ryōta Miyazawa	MID	MAT	2	2	159	2
-																		298	Issei Kunieda	MID	TOY	1	1	90	6.6											298	Naoharu Kidokoro	MID	IZM	2	2	180	2
-																		299	Adrien Beausoleil	MID	TOY	1	1	90	6.6											299	Kanji Ōtomo	FWD	IZM	2	2	180	2
+																		298	Issei Kunieda	MID	TB	1	1	90	6.6											298	Naoharu Kidokoro	MID	IZM	2	2	180	2
+																		299	Adrien Beausoleil	MID	TB	1	1	90	6.6											299	Kanji Ōtomo	FWD	IZM	2	2	180	2
 																		300	Naohisa Tsuchiya	MID	TOH	1	1	90	6.6											300	Takeshi Horinouchi	FWD	IZM	2	2	114	2
 																		301	Kiyonori Tsujii	MID	DAI	1	1	90	6.6											301	Tsutomu Misawa	MID	HAK	2	2	180	2
 																		302	Nobuki Hayashida	MID	THT	1	1	90	6.6											302	Kazuma Shiomi	MID	HAK	2	2	180	2
@@ -356,7 +356,7 @@
 																		355	Osamu Fuchigami	MID	HKR	1	1	90	6.4											355	Erlend Mikkelsen	FWD	SHZ	1	0	38	1
 																		356	Shūgo Irabu	MID	SHM	1	1	90	6.4											356	Kakha Kvernadze	MID	MAK	1	1	80	1
 																		357	Yūshin Takamura	MID	MAK	1	1	90	6.4											357	Zvonimir Pašalić	MID	SAT	1	1	90	1
-																		358	Cooper Saint John	DEF	TOY	1	1	90	6.4											358	Alfie Stokesley	MID	SAT	1	1	90	1
+																		358	Cooper Saint John	DEF	TB	1	1	90	6.4											358	Alfie Stokesley	MID	SAT	1	1	90	1
 																		359	Hirotaka Misumi	DEF	UNT	1	1	90	6.4											359	Sōshi Nagumo	MID	SAT	1	1	90	1
 																		360	Shunsuke Arikawa	DEF	HKR	1	1	90	6.4											360	Guowei Sun	FWD	BGE	2	2	130	1
 																		361	Erik Záhorský	DEF	NIK	1	1	90	6.4											361	Laurenz Reinhart	FWD	VAL	2	2	145	1
@@ -396,10 +396,10 @@
 																		395	Kōhei Sahara	FWD	IFK	2	2	154	6.3											395	Tarō Mashiko	FWD	HAR	1	0	44	1
 																		396	Bjarke Lindqvist	DEF	ASH	2	2	180	6.3											396	Yasunori Ōtake	FWD	HAR	1	1	46	1
 																		397	Hajime Natsukawa	FWD	CHU	3	0	113	6.3											397	Ruggero Valsecchi	MID	HAR	1	1	59	1
-																		398	Akiyoshi Fujinami	MID	KOB	1	1	90	6.2											398	Akseli Ruotsalainen	DEF	TOY	1	1	90	1
-																		399	Nuno Teixeirinha	MID	MOT	1	1	90	6.2											399	Serhat Di̇lbaz	MID	TOY	1	1	90	1
-																		400	Tomonori Kushida	MID	HKR	1	1	90	6.2											400	Issei Kunieda	MID	TOY	1	1	90	1
-																		401	Tadashi Anegawa	GK	KOB	1	1	90	6.2											401	Adrien Beausoleil	MID	TOY	1	1	90	1
+																		398	Akiyoshi Fujinami	MID	KOB	1	1	90	6.2											398	Akseli Ruotsalainen	DEF	TB	1	1	90	1
+																		399	Nuno Teixeirinha	MID	MOT	1	1	90	6.2											399	Serhat Di̇lbaz	MID	TB	1	1	90	1
+																		400	Tomonori Kushida	MID	HKR	1	1	90	6.2											400	Issei Kunieda	MID	TB	1	1	90	1
+																		401	Tadashi Anegawa	GK	KOB	1	1	90	6.2											401	Adrien Beausoleil	MID	TB	1	1	90	1
 																		402	Miron Zalesky	DEF	UNT	1	1	90	6.2											402	Tomonori Wakiya	DEF	RYO	1	0	35	1
 																		403	Nyilan Shikishima	FWD	RYO	2	2	156	6.2											403	Yoshinori Tsujimoto	MID	OTA	1	0	30	1
 																		404	Yasuhiro Narukawa	MID	VAL	2	2	180	6.2											404	Nobuo Shindō	FWD	OTA	1	0	10	1
@@ -443,9 +443,9 @@
 																		442	Isao Katayama	FWD	KCH	1	1	80	8.1											442	Yasuhiro Narukawa	MID	VAL	2	2	180	1
 																		443	Kanji Shirahama	FWD	TOH	1	1	42	8.1											443	Tatsuya Kurokawa	FWD	SUM	2	0	47	1
 																		444	Anirban Goswami	DEF	SHR	1	1	55	8.0											444	Shōya Munakata	FWD	SUM	2	2	133	1
-																		445	Katsumi Enokida	MID	TOY	1	1	71	7.9											445	Daichi Mutō	MID	HEI	2	0	73	1
+																		445	Katsumi Enokida	MID	TB	1	1	71	7.9											445	Daichi Mutō	MID	HEI	2	0	73	1
 																		446	Norio Kameda	FWD	HAR	1	1	53	7.8											446	Hiroshi Tsubaki	FWD	MAT	2	0	27	1
-																		447	Sōma Kirishima	FWD	TOY	1	1	61	7.6											447	Ippolito Serravalle	FWD	IZM	2	0	74	1
+																		447	Sōma Kirishima	FWD	TB	1	1	61	7.6											447	Ippolito Serravalle	FWD	IZM	2	0	74	1
 																		448	Nuno Carvalhido	DEF	UNT	1	0	26	7.6											448	Kōta Miyabe	FWD	IZM	2	0	47	1
 																		449	Ruggero Valsecchi	MID	HAR	1	1	59	7.5											449	Cengiz Altinok	FWD	IZM	2	2	138	1
 																		450	Tsutomu Arisaka	FWD	HEI	2	0	48	7.5											450	Kōhei Sahara	FWD	IFK	2	2	154	1
@@ -543,8 +543,8 @@
 																		542	Masanori Hirose	DEF	KCH	1	0	18	6.6
 																		543	Norihisa Kameda	DEF	KOB	1	0	20	6.6
 																		544	Bayu Hartawan	MID	HEI	2	0	51	6.6
-																		545	Eisaku Inubuse	MID	TOY	1	0	19	6.6
-																		546	Shōgo Togashi	MID	TOY	1	0	9	6.6
+																		545	Eisaku Inubuse	MID	TB	1	0	19	6.6
+																		546	Shōgo Togashi	MID	TB	1	0	9	6.6
 																		547	Tomonori Wakiya	DEF	RYO	1	0	35	6.6
 																		548	Bahadır Özdemi̇r	MID	HAK	2	0	61	6.6
 																		549	Nikola Vranješ	DEF	SEN	1	0	48	6.6
@@ -568,7 +568,7 @@
 																		567	Akito Namiki	FWD	MRG	1	0	15	6.5
 																		568	Ryūhei Kuriyama	FWD	MRG	1	1	75	6.5
 																		569	Tatsuya Kurokawa	FWD	SUM	2	0	47	6.5
-																		570	Hamad Zahrani	FWD	TOY	1	0	29	6.5
+																		570	Hamad Zahrani	FWD	TB	1	0	29	6.5
 																		571	Yūzō Sakatani	FWD	MOT	1	0	48	6.5
 																		572	Baluk Cheraga	FWD	IFK	2	0	18	6.5
 																		573	Kōdai Misonoo	FWD	FCH	2	0	55	6.5
@@ -627,7 +627,7 @@
 																		626	Pavel Sokolov	FWD	NIK	1	1	81	6.1
 																		627	Niall Kinsella	FWD	NIK	1	1	60	6.0
 																		628	Rasmus Karlssen	FWD	SHM	1	1	50	6.0
-																		629	Arkady Vsevolozhsky	MID	TOY	1	1	81	6.0
+																		629	Arkady Vsevolozhsky	MID	TB	1	1	81	6.0
 																		630	Yūdai Kanesaka	FWD	UNT	1	1	55	5.8
 																		631	Michio Hasuike	DEF	HKR	1	1	66	5.8
 																		632	Takanobu Arima	MID	THT	1	1	48	5.6

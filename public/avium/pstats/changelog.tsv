@@ -27,7 +27,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1933	World Cup	Alton Begay	CAL	DEF	81	82
 1933	World Cup	Takeru Mikado	NCH	MID	82	81
 1933	nl1	Rúben Guerreiro	MAK	MID	74	75
-1933	nl1	Kalle Vuorijärvi	TOY	DEF	75	76
+1933	nl1	Kalle Vuorijärvi	TB	DEF	75	76
 1933	nl1	Basem Shenouda	SHZ	GK	78	79
 1933	nl1	Ryōga Ikarashi	FCH	FWD	77	78
 1933	nl1	Trent Hawthorne	ISS	FWD	90	91
@@ -37,7 +37,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1933	nl1	August Rittenhouse	VIR	MID	81	82
 1933	nl1	Nuno Gouveia	SPK	MID	76	77
 1933	nl1	Jacinto Valencia	ISS	DEF	75	76
-1933	nl1	Akseli Ruotsalainen	TOY	DEF	75	76
+1933	nl1	Akseli Ruotsalainen	TB	DEF	75	76
 1933	nl1	Dānilo Pavlović	SEN	GK	73	74
 1933	nl1	Lingyun Hao	NIK	DEF	73	74
 1933	nl1	Rikuto Funabashi	SEN	MID	70	71
@@ -46,7 +46,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1933	nl1	Shōya Munakata	SSK	MID	78	76
 1933	nl1	Yeray Bengoetxea	ISS	MID	85	84
 1933	nl1	Makoto Kishima	SSK	MID	82	80
-1933	nl1	Konsta Yrjölä	TOY	DEF	83	82
+1933	nl1	Konsta Yrjölä	TB	DEF	83	82
 1933	nl1	Neçirvan Barzani	SSK	FWD	82	81
 1933	nl1	Tömörbaatar Ganzorig	ORU	DEF	78	77
 1933	nl1	Levi Nez	BGE	FWD	76	75
@@ -122,7 +122,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Umberto Bellarmino	NAG	MID	75	76
 1934	nl1	Devante Rowley	SUM	FWD	74	75
 1934	nl1	Heng Kong	SUM	DEF	76	77
-1934	nl1	Pêr Lostanlen	TOY	MID	74	75
+1934	nl1	Pêr Lostanlen	TB	MID	74	75
 1934	nl1	Sōshi Nagumo	SAT	MID	74	75
 1934	nl1	Shōhei Kaburagi	TAK	MID	74	75
 1934	nl1	Sōta Kuribayashi	ASH	GK	73	74
@@ -139,7 +139,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Miklós Nagy	ISS	GK	85	81
 1934	nl1	Unai Izagirre	KAM	GK	78	74
 1934	nl1	Nikolaos Papadopoulos	VIR	GK	81	78
-1934	nl1	Shōgo Togashi	TOY	FWD	75	72
+1934	nl1	Shōgo Togashi	TB	FWD	75	72
 1934	nl1	Bhupen Narishita	SEN	FWD	73	70
 1934	nl1	Péter Szabó	SPK	MID	91	90
 1934	nl1	Jordan Stanford	SPK	GK	84	82
@@ -150,11 +150,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Robert Schlösser	FCH	FWD	78	76
 1934	nl1	Yōhei Takigawa	SPK	FWD	77	75
 1934	nl1	Shōya Munakata	SUM	MID	76	74
-1934	nl1	Biret-Ánde Sara	TOY	DEF	75	73
-1934	nl1	Kalle Vuorijärvi	TOY	DEF	76	74
+1934	nl1	Biret-Ánde Sara	TB	DEF	75	73
+1934	nl1	Kalle Vuorijärvi	TB	DEF	76	74
 1934	nl1	Fumito Katagiri	NAG	FWD	75	73
 1934	nl1	Tibor Fazékas	AYA	MID	74	72
-1934	nl1	Adrien Beausoleil	TOY	MID	74	72
+1934	nl1	Adrien Beausoleil	TB	MID	74	72
 1934	nl1	Kylian Lefranc	FCH	MID	73	71
 1934	nl1	Takanori Kajiwara	ISS	MID	74	72
 1934	nl1	Fengqi Lu	SAT	MID	73	71
@@ -165,7 +165,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Gijs Dreesens	DYM	MID	87	86
 1934	nl1	Genma Nishigawa	VIR	DEF	81	80
 1934	nl1	Kiyoshi Murandin	SPK	DEF	82	81
-1934	nl1	Konsta Yrjölä	TOY	DEF	82	81
+1934	nl1	Konsta Yrjölä	TB	DEF	82	81
 1934	nl1	Olof Sjöberg	ISS	DEF	81	80
 1934	nl1	Arthur Kohlberg	SPK	DEF	80	79
 1934	nl1	Takamasa Hida	KAM	MID	80	79
@@ -181,7 +181,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Sélim Bouziane	SAT	DEF	77	76
 1934	nl1	Sōma Kirizuka	MAK	MID	77	76
 1934	nl1	Tamer Khalil	VIR	MID	78	77
-1934	nl1	Akseli Ruotsalainen	TOY	DEF	76	75
+1934	nl1	Akseli Ruotsalainen	TB	DEF	76	75
 1934	nl1	Chinbat Oyuunbileg	ORU	DEF	76	75
 1934	nl1	Kyōsuke Komine	ISS	FWD	75	74
 1934	nl1	Ryland Nash	DYM	FWD	76	75
@@ -190,7 +190,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl1	Miro Heikkinen	SEN	MID	75	74
 1934	nl1	Zolbayar Byambadorj	ORU	DEF	75	74
 1934	nl1	Bence Zsolnay	SUM	DEF	74	73
-1934	nl1	Issei Kunieda	TOY	MID	73	72
+1934	nl1	Issei Kunieda	TB	MID	73	72
 1934	nl1	Iñigo Arrizabalaga	KAM	DEF	74	73
 1934	nl1	Kazuma Mabuse	SHM	MID	74	73
 1934	nl1	Kengo Okitsu	DYM	MID	75	74
@@ -641,7 +641,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1934	nl2	Muzaffer Doğan	KOS	DEF	74	76
 1934	nl2	Keigo Ikeda	SHR	DEF	73	75
 1934	nl2	Anirban Goswami	SHR	DEF	71	72
-1934	nl1	Adrien Beausoleil	TOY	MID	72	73
+1934	nl1	Adrien Beausoleil	TB	MID	72	73
 1934	nl1	Asahi Nishioka	ASH	FWD	75	76
 1934	nl1	Eito Dōmeki	MAK	MID	74	76
 1934	nl1	Fionn Larraghy	ASH	MID	72	73
@@ -3505,7 +3505,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	nl1	Lakan Dimayuga	SHM	DEF	75	73
 1935	nl1	Ashim Bhattacharya	SHM	GK	75	76
 1935	nl1	Matvei Popov	SHM	DEF	72	71
-1935	nl1	William Levice	TOY	MID	80	81
+1935	nl1	William Levice	TB	MID	80	81
 1935	nl1	Korbinian Eckert	SHR	GK	77	78
 1935	nl1	Alvaro Small	ISS	MID	76	77
 1935	nl1	Ned Stowmarsh	SHR	MID	74	75
@@ -3769,18 +3769,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1935	nl2	Mamoru Kikkawa	TOH	MID	71	69
 1935	nl2	Ilkka Virtasalo	TOH	DEF	70	71
 1935	nl2	Shōji Araki	TOH	DEF	71	72
-1935	nl2	Sōma Kirishima	TOY	FWD	77	76
-1935	nl2	Katsumi Enokida	TOY	MID	77	78
-1935	nl2	Cooper Saint John	TOY	DEF	77	78
-1935	nl2	Serhat Di̇lbaz	TOY	MID	76	77
-1935	nl2	Akseli Ruotsalainen	TOY	DEF	75	74
-1935	nl2	Arkady Vsevolozhsky	TOY	MID	73	74
-1935	nl2	Biret-Ánde Sara	TOY	DEF	73	74
+1935	nl2	Sōma Kirishima	TB	FWD	77	76
+1935	nl2	Katsumi Enokida	TB	MID	77	78
+1935	nl2	Cooper Saint John	TB	DEF	77	78
+1935	nl2	Serhat Di̇lbaz	TB	MID	76	77
+1935	nl2	Akseli Ruotsalainen	TB	DEF	75	74
+1935	nl2	Arkady Vsevolozhsky	TB	MID	73	74
+1935	nl2	Biret-Ánde Sara	TB	DEF	73	74
 1935	nl2	Adrien Beausoleil	SHR	MID	73	74
-1935	nl2	Issei Kunieda	TOY	MID	72	73
+1935	nl2	Issei Kunieda	TB	MID	72	73
 1935	nl2	Shōgo Togashi	SHR	MID	72	71
-1935	nl2	Hamad Zahrani	TOY	MID	71	70
-1935	nl2	Hiroto Nakatsuka	TOY	MID	70	67
+1935	nl2	Hamad Zahrani	TB	MID	71	70
+1935	nl2	Hiroto Nakatsuka	TB	MID	70	67
 1935	nl2	Aatos Niemelä	UNT	MID	77	76
 1935	nl2	Yūdai Kanesaka	UNT	FWD	72	71
 1935	nl2	Nobuo Kasahara	UNT	FWD	71	70
@@ -4633,17 +4633,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH
 1936	nl1	Miika Kyllönen	SUM	DEF	72	71
 1936	nl1	Wahyu Wibowo	SUM	MID	70	69
 1936	nl1	Diedrich Fassbender	SUM	MID	74	71
-1936	nl1	William Levice	TOY	MID	82	84
-1936	nl1	Shōtoku Ikaruga	TOY	FWD	76	77
-1936	nl1	Sōma Kirishima	TOY	MID	76	77
-1936	nl1	Wolfram Eberhardt	TOY	DEF	75	76
-1936	nl1	Akseli Ruotsalainen	TOY	DEF	74	73
-1936	nl1	Daniel Korp	TOY	DEF	71	70
-1936	nl1	Hamad Zahrani	TOY	MID	70	69
-1936	nl1	Piers Skoronsky	TOY	GK	78	77
-1936	nl1	Serhat Di̇lbaz	TOY	MID	77	76
-1936	nl1	Hiroto Nakatsuka	TOY	DEF	67	65
-1936	nl1	Kalle Vuorijärvi	TOY	DEF	74	72
+1936	nl1	William Levice	TB	MID	82	84
+1936	nl1	Shōtoku Ikaruga	TB	FWD	76	77
+1936	nl1	Sōma Kirishima	TB	MID	76	77
+1936	nl1	Wolfram Eberhardt	TB	DEF	75	76
+1936	nl1	Akseli Ruotsalainen	TB	DEF	74	73
+1936	nl1	Daniel Korp	TB	DEF	71	70
+1936	nl1	Hamad Zahrani	TB	MID	70	69
+1936	nl1	Piers Skoronsky	TB	GK	78	77
+1936	nl1	Serhat Di̇lbaz	TB	MID	77	76
+1936	nl1	Hiroto Nakatsuka	TB	DEF	67	65
+1936	nl1	Kalle Vuorijärvi	TB	DEF	74	72
 1936	nl1	Gen Jingūji	VIR	DEF	73	74
 1936	nl1	Luca Higashiyama	VIR	MID	90	91
 1936	nl1	Orlando Correa	VIR	DEF	74	75

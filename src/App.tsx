@@ -166,6 +166,10 @@ const LG = leagueMaps(RECORDS.leagues);
 // THE COLLEGE LEAGUES (DESIGN.md, The ANCC) by every name they have gone by. A season of one is conference tables and a
 // playoff: the archive reads it as a tournament where that is the right reading, and nobody goes up or down from it.
 const COLLEGE_COMPS = new Set(RECORDS.leagues.filter(l => l.college).flatMap(l => [l.name, ...(l.formerly || [])]));
+// THE COLLEGE LEAGUE BY ITS SHORT NAME (user, 2 December 2026: "Can ANCC be displayed as just ANCC instead of the full name
+// in places where it'd be cut off"): in a table cell, a card's line, a list row, a nation's table head. Page titles and
+// headings keep the full name.
+const lgShort = (name) => (COLLEGE_COMPS.has(name) ? "ANCC" : name);
 // A league played as conferences, the college's or not (the Antiqan Premier League, 28 November 2026: "structure it like
 // the ANCC league wise"): its season file is the ANCC's shape and the pyramid shows its conferences.
 const CONF_COMPS = new Set(RECORDS.leagues.filter(l => l.conferences?.length).flatMap(l => [l.name, ...(l.formerly || [])]));
@@ -13645,7 +13649,7 @@ export default function App() {
         <div className="ux-card-id">
           <span className="ux-card-name ux-still"><SlideName text={t.name} /></span>
           <span className="ux-card-sub">{isNT ? (conf && <><LeagueCrest league={confLabel(conf)} size={14} />{conf.replace(/ Conference$/, "")}</>)
-            : <><LeagueCrest league={t.league} size={14} />{clubGroup(t)}</>}</span>
+            : <><LeagueCrest league={t.league} size={14} />{lgShort(clubGroup(t))}</>}</span>
         </div>
         <dl>
           {place && (
@@ -13912,7 +13916,7 @@ export default function App() {
             <tr key={s.id} style={{ background: i % 2 ? "transparent" : "var(--chrome-bg-08)" }}>
               <td style={{ ...tdCell, ...mono }}>{s.hist ? s.season : regLink(s.season, () => openSeasonPage(s))}</td>
               <td style={tdCell}><span style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}><LeagueCrest league={s.comp} size={18} />
-                <span style={{ minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.comp}</span></span></td>
+                <span style={{ minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lgShort(s.comp)}</span></span></td>
               <td style={{ ...tdCell, fontWeight: top ? 700 : 500, color: top ? "var(--ui-warn)" : "var(--ui-text)" }}>
                 {res.league ? <>{ord(res.pos)}<span style={{ fontWeight: 400, color: "var(--chrome-muted)", marginLeft: 6 }}>of {res.of}</span>{top && " · Champions"}</> : res.stage}</td>
               {["p", "w", "d", "l", "gf", "ga", "pts"].map(k => <td key={k} style={{ ...tdCell, textAlign: "center", ...mono, color: k === "pts" ? "var(--ui-text)" : "var(--chrome-muted)", fontWeight: k === "pts" ? 700 : 400 }}>{res[k] ?? ""}</td>)}
@@ -18762,7 +18766,7 @@ export default function App() {
               <div className="ux-kv"><dt>Manager</dt><dd>{uxMgrLink(my.manager)}{my.mgmt != null && <span style={{ ...ovrBlock(my.mgmt, true), ...mono }}>{showOvr(my.mgmt)}</span>}</dd></div>
               <div className="ux-kv"><dt>Style</dt><dd>{uxStyleName(my.style)}<span className="ux-sub" style={mono}>{my.formation || "4-3-3"}</span></dd></div>
               {stripVenue(my.stadium) && <div className="ux-kv"><dt>Ground</dt><dd>{stripVenue(my.stadium)}<span className="ux-sub" style={mono}>{venueCap(my.stadium) || ""}</span></dd></div>}
-              {held.length > 0 && <div className="ux-kv"><dt>Holds</dt><dd>{held.map(s => <span key={s.id} className="ux-tc"><LeagueCrest league={s.comp} size={16} /><span>{s.comp}</span></span>)}</dd></div>}
+              {held.length > 0 && <div className="ux-kv"><dt>Holds</dt><dd>{held.map(s => <span key={s.id} className="ux-tc"><LeagueCrest league={s.comp} size={16} /><span>{lgShort(s.comp)}</span></span>)}</dd></div>}
             </dl></>))}
           {uxPanel("Leaders", uxYears.length > 0 && uxYear != null && uxPick("Season", uxYear, uxYears.map(([y]) => [y, uxSeasonLabel(y)]), (v) => setUxLeadYear(+v)), (
             <div className="ux-pbody">
@@ -18783,7 +18787,7 @@ export default function App() {
               <tbody>{uxTitles.map(s => { const w = winnerOfSeason(s), wt = w ? teamByArch.get(archKey(w)) : null;
                 return (
                 <tr key={s.id} className="ux-link" onClick={() => openSeasonPage(s)}>
-                  <td><div className="ux-tc"><LeagueCrest league={s.comp} size={16} /><span>{s.comp}</span></div></td>
+                  <td title={s.comp}><div className="ux-tc"><LeagueCrest league={s.comp} size={16} /><span>{lgShort(s.comp)}</span></div></td>
                   <td className="ux-dim" style={mono}>{s.season}</td>
                   <td>{w ? <div className="ux-tc">{wt && <TeamCrest team={wt} size={16} />}<span>{w}</span></div> : <span className="ux-dim">&#8211;</span>}</td>
                 </tr>); })}</tbody></table></div>))}
@@ -19078,7 +19082,7 @@ export default function App() {
               <colgroup><col /><col style={{ width: 40 }} /><col style={{ width: 54 }} /></colgroup>
               <thead><tr><th>Competition</th><th className="ux-n">Won</th><th className="ux-n">Last</th></tr></thead>
               <tbody>{titles.map(([comp, ss2]) => (
-                <tr key={comp}><td><div className="ux-tc"><LeagueCrest league={comp} size={16} /><span>{comp}</span></div></td>
+                <tr key={comp}><td title={comp}><div className="ux-tc"><LeagueCrest league={comp} size={16} /><span>{lgShort(comp)}</span></div></td>
                   <td className="ux-n ux-strong" style={{ ...mono, color: "var(--ux-gold)" }}>{ss2.length}</td><td className="ux-n ux-dim" style={mono}>{ss2[0].season}</td></tr>))}
                 {!titles.length && <tr><td colSpan={3} className="ux-dim">{regLoading ? "Loading" : "None"}</td></tr>}</tbody>
             </table></div>), true)}
@@ -19185,7 +19189,7 @@ export default function App() {
                 return (
                 <tr key={r.y}>
                   <td className="ux-dim" style={mono}>{uxSeasonLabel(r.y)}</td>
-                  <td>{L ? <div className="ux-tc"><LeagueCrest league={L.s.comp} size={16} /><span className="ux-hist-lg">{seasonLink(L, (res?.college && res.conf) || L.s.comp)}</span></div> : <span className="ux-dim">&#8211;</span>}</td>
+                  <td>{L ? <div className="ux-tc"><LeagueCrest league={L.s.comp} size={16} /><span className="ux-hist-lg">{seasonLink(L, (res?.college && res.conf) || lgShort(L.s.comp))}</span></div> : <span className="ux-dim">&#8211;</span>}</td>
                   <td>{res ? (
                     <div className="ux-posc">
                       <b className={won ? "ux-gold" : undefined} style={mono}>{res.league ? ordinal(res.pos) : res.stage === "Winner" ? "1st" : uxStage(res.stage)}</b>
@@ -19209,7 +19213,7 @@ export default function App() {
             <div className="ux-pbody">{titles.map(([comp, ss]) => (
               <div key={comp} className="ux-hrow">
                 <LeagueCrest league={comp} size={28} />
-                <div className="ux-hrow-t"><b>{comp}</b>
+                <div className="ux-hrow-t"><b title={comp}>{lgShort(comp)}</b>
                   <div className="ux-hrow-yrs" style={mono}>{ss.map(s => <Fragment key={s.id}>{s.hist ? <span>{uxSeasonName(s)}</span>
                     : <button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(s)}>{uxSeasonName(s)}</button>}</Fragment>)}</div></div>
                 <span className="ux-hrow-n">{ss.length}</span>
@@ -19241,10 +19245,17 @@ export default function App() {
     }));
     const rows = tiers.map(g => {
       const tier = leagueTier(g.comp) || 1, L = lasts.get(g.comp), G = going.get(g.comp);
-      const clubs = g.clubs.map(t => { const was = placeOf(t);
+      // THE TABLE AS IT FINISHED (user, 2 December 2026: "The nation page tables should still show the current tables but
+      // the pro/rel clubs should be put in their new leagues now"): a division with a last table shows that table's clubs,
+      // each wherever it plays now, the ones that went up or down marked; a club in no table of the nation's comes after.
+      // A division's next season, once filed, is its last table and carries its new clubs.
+      const byTable = !!L?.names?.length && !COLLEGE_COMPS.has(g.comp) && !CONF_COMPS.has(g.comp);
+      const lgNow = (t) => (t.league === MISC_LEAGUE ? t.comp : t.league);
+      const pool = byTable ? [...L.names.map(k => teamByArch.get(k)).filter(t => t && !isIntlLeague(t.league)), ...g.clubs.filter(t => !placeOf(t))] : g.clubs;
+      const clubs = pool.map(t => { const was = placeOf(t), now = lgNow(t);
         return { t, was, pos: was && was.comp === g.comp ? was.pos : null,
                  moved: was && was.comp !== g.comp && was.season === L?.s?.season ? (was.tier > tier ? "up" : "down") : null,
-                 next: G?.get(archKey(t.name)) || null }; })
+                 next: G?.get(archKey(t.name)) || (byTable && now !== g.comp && was?.comp === g.comp ? ((leagueTier(now) || 1) < tier ? "up" : "down") : null) }; })
         // Who came down first (in the order they finished above), then who stayed, then who came up, then the rest.
         .map(x => ({ ...x, band: x.moved === "down" ? 0 : x.pos != null ? 1 : x.moved === "up" ? 2 : 3 }))
         .sort((a, b) => a.band - b.band || (a.was?.pos ?? 999) - (b.was?.pos ?? 999) || (Number(b.t.skill) || 0) - (Number(a.t.skill) || 0));
@@ -19304,8 +19315,8 @@ export default function App() {
           <LeagueCrest league={comp} size={26} />
           <div className="ux-nlg-hd">
             {uxArcBy.has(comp) || lgOfComp(comp)
-              ? <button type="button" className="ux-btnreset ux-nlg-name ux-a" onClick={() => openComp(comp)}>{name}</button>
-              : <span className="ux-nlg-name">{name}</span>}
+              ? <button type="button" className="ux-btnreset ux-nlg-name ux-a" onClick={() => openComp(comp)}>{lgShort(name)}</button>
+              : <span className="ux-nlg-name">{lgShort(name)}</span>}
             {m && (
               <button type="button" className="ux-btnreset ux-nlg-mvp" disabled={!go} onClick={() => go && openPlayer(m.player)} title={"MVP " + s.season}>
                 <svg className="ux-nlg-star" viewBox="0 0 24 24" aria-label="MVP" role="img"><title>MVP</title>
@@ -19428,7 +19439,7 @@ export default function App() {
                   {titles.length > 0 && (
                     <div className="ux-honours">{titles.map(([comp, ss]) => (
                       <span key={comp} className="ux-hon" title={ss.map(s => s.season).join(", ")}>
-                        <LeagueCrest league={comp} size={30} /><b style={mono}>{ss.length}</b><span>{comp}</span></span>))}</div>)}
+                        <LeagueCrest league={comp} size={30} /><b style={mono}>{ss.length}</b><span>{lgShort(comp)}</span></span>))}</div>)}
                 </div>
               </div>
               {n.clubs.length ? <NlgLayout items={panels} />
@@ -19794,7 +19805,7 @@ export default function App() {
               <div className="ux-pbody ux-hon-list">{honours.map(([comp, ss]) => (
                 <div key={comp} className="ux-hrow">
                   <LeagueCrest league={comp} size={28} />
-                  <div className="ux-hrow-t"><b>{comp}</b>
+                  <div className="ux-hrow-t"><b title={comp}>{lgShort(comp)}</b>
                     <div className="ux-hrow-yrs" style={mono}>{ss.map(s => <Fragment key={s.id}>{!uxCanOpenSeason(s) ? <span>{uxSeasonName(s)}</span>
                       : <button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(s)}>{uxSeasonName(s)}</button>}</Fragment>)}</div></div>
                   <span className="ux-hrow-n">{ss.length}</span>
@@ -20086,7 +20097,7 @@ export default function App() {
           <div className="ux-roles">{sides.map(t => (
             <button key={t.id} type="button" className="ux-btnreset ux-role" onClick={() => openTeam(t)}>
               <TeamCrest team={t} size={20} />
-              <span className="ux-role-t"><b>{t.name}</b><span>{isIntlLeague(t.league) ? "National Team" : t.league}</span></span>
+              <span className="ux-role-t"><b>{t.name}</b><span>{isIntlLeague(t.league) ? "National Team" : lgShort(t.league)}</span></span>
             </button>))}</div>))}
         {(rec?.club.p > 0 || rec?.nt.p > 0) && uxPanel("Career", null, (
           <div className="ux-pbody ux-fit"><table className="ux-tbl">
@@ -20367,7 +20378,7 @@ export default function App() {
           <div className="ux-tmc-head">
             <div className="ux-tmc-crest"><TeamCrest team={t} size={62} /></div>
             <div className="ux-plc-id">
-              <span className="ux-plc-first">{nt ? "National Team" + (r.conf ? " · " + r.conf : "") : t.league}</span>
+              <span className="ux-plc-first">{nt ? "National Team" + (r.conf ? " · " + r.conf : "") : lgShort(t.league)}</span>
               <span className="ux-plc-last">{t.name}</span>
               {!nt && natT && <div className="ux-plc-crests">
                 <button type="button" className="ux-btnreset" aria-label={natT.name} title={natT.name} onClick={(e) => { e.stopPropagation(); openTeam(natT); }}><TeamCrest team={natT} size={30} /></button>
@@ -20431,7 +20442,7 @@ export default function App() {
             <colgroup><col /><col style={{ width: 40 }} /><col style={{ width: 54 }} /></colgroup>
             <thead><tr><th>Competition</th><th className="ux-n">Won</th><th className="ux-n">Last</th></tr></thead>
             <tbody>{titles.map(([comp, ss2]) => (
-              <tr key={comp}><td><div className="ux-tc"><LeagueCrest league={comp} size={16} /><span>{comp}</span></div></td>
+              <tr key={comp}><td title={comp}><div className="ux-tc"><LeagueCrest league={comp} size={16} /><span>{lgShort(comp)}</span></div></td>
                 <td className="ux-n ux-strong" style={{ ...mono, color: "var(--ux-gold)" }}>{ss2.length}</td><td className="ux-n ux-dim" style={mono}>{ss2[0].season}</td></tr>))}</tbody>
           </table></div>))}
       </div>);
@@ -21236,7 +21247,7 @@ export default function App() {
                   {rkRank(i)}
                   <td className="ux-n" style={mono}>{coeffMove(list, prev, name, i)}</td>
                   {rkName(byName.get(name), name, titles)}
-                  <td>{lg ? <div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lg}</button></div> : rkDash}</td>
+                  <td>{lg ? <div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lgShort(lg)}</button></div> : rkDash}</td>
                   <td className="ux-n ux-strong" style={mono}>{pts}</td>
                   {rkDelta(d)}
                   {rkRecCells(P, W, D, L, gd)}
@@ -21268,7 +21279,7 @@ export default function App() {
                 <tr key={lg}>
                   {rkRank(i)}
                   <td className="ux-n" style={mono}>{coeffMove(list, prev, lg, i)}</td>
-                  <td><div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lg}</button></div></td>
+                  <td><div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lgShort(lg)}</button></div></td>
                   <td>{n ? <div className="ux-tc"><TeamCrest team={n} size={16} /><span>{n.name}</span></div> : rkDash}</td>
                   <td className="ux-n ux-strong" style={mono}>{sc ?? rkDash}</td>
                   {rkDelta(d)}
@@ -21449,7 +21460,7 @@ export default function App() {
                 return (
                   <tr key={s.id} className="ux-link" onClick={() => openSeasonPage(s)}>
                     <td className="ux-dim" style={mono}>{uxSeasonName(s)}</td>
-                    <td><div className="ux-tc"><LeagueCrest league={s.comp} size={16} /><span>{s.comp}</span></div></td>
+                    <td title={s.comp}><div className="ux-tc"><LeagueCrest league={s.comp} size={16} /><span>{lgShort(s.comp)}</span></div></td>
                     <td className="ux-c">{uxFin(ra, a < b)}</td><td className="ux-c">{uxFin(rb, b < a)}</td>
                   </tr>); })}
               {!shared.length && <tr><td colSpan={4} className="ux-dim">{regLoading ? "Loading" : "None On File"}</td></tr>}
@@ -22593,7 +22604,7 @@ export default function App() {
     const pre = tActivePreset;
     const blocks = pre ? Object.keys(pre.groups).map(l => { const want = new Set(pre.groups[l].map(n => n.normalize("NFC")));
         return [l, pre.names?.[l] || "Group " + l, null, tournamentTeams.filter(t => want.has((t.name || "").normalize("NFC")))]; })
-      : groupByLeague(tournamentTeams).filter(Boolean).map(([lg, ts]) => [lg, IS_CONFERENCE.has(lg) ? confLabel(lg) : lg, <LeagueCrest league={lg} size={14} />, ts]);
+      : groupByLeague(tournamentTeams).filter(Boolean).map(([lg, ts]) => [lg, IS_CONFERENCE.has(lg) ? confLabel(lg) : lgShort(lg), <LeagueCrest league={lg} size={14} />, ts]);
     return (
       <div className="ux-body ux-tseason">
         {uxPanel("Format", null, (
@@ -23673,7 +23684,7 @@ export default function App() {
       const id = (
         <div key="i" className="ux-mban-id">
           <div className="ux-mban-nm">{away ? <>{dice}{name}</> : <>{name}{dice}</>}</div>
-          {t && <div className="ux-mban-sub">{away ? <><span>{lg}</span><LeagueCrest league={lg} size={16} /></> : <><LeagueCrest league={lg} size={16} /><span>{lg}</span></>}</div>}
+          {t && <div className="ux-mban-sub">{away ? <><span>{lgShort(lg)}</span><LeagueCrest league={lg} size={16} /></> : <><LeagueCrest league={lg} size={16} /><span>{lgShort(lg)}</span></>}</div>}
           {t && <div className="ux-mban-mgr">
             <span className="ux-mban-mface" aria-hidden="true"><PlayerShot name={t.manager || ""} size="100%" /></span>
             <span className="ux-mban-mname">{uxMgrLink(t.manager)}</span>
@@ -23871,7 +23882,7 @@ export default function App() {
     <div className="ux-pbody">{honours.map(([comp, ss]) => (
       <div key={comp} className="ux-hrow">
         <LeagueCrest league={comp} size={28} />
-        <div className="ux-hrow-t"><b>{comp}</b>
+        <div className="ux-hrow-t"><b title={comp}>{lgShort(comp)}</b>
           <div className="ux-hrow-yrs" style={mono}>{ss.map(x => <Fragment key={x.id}>{!uxCanOpenSeason(x) ? <span>{uxSeasonName(x)}</span>
             : <button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(x)}>{uxSeasonName(x)}</button>}</Fragment>)}</div></div>
         <span className="ux-hrow-n">{ss.length}</span>
@@ -23886,7 +23897,7 @@ export default function App() {
     const side = (t, small) => (
       <div className="ux-tc">{t.former ? <span className="ux-crest-gap" /> : <TeamCrest team={t} size={small ? 16 : 24} />}
         {small ? <b className="ux-code" style={mono}>{t.code}</b>
-          : <span><b>{t.name}</b><small className="ux-dim">{isIntlLeague(t.league) ? "National Team" : t.league}</small></span>}</div>);
+          : <span><b>{t.name}</b><small className="ux-dim">{isIntlLeague(t.league) ? "National Team" : lgShort(t.league)}</small></span>}</div>);
     const finish = (x) => { const r = x.res; if (!r) return none;
       if (r.league) return <span className="ux-posc"><b className={r.pos === 1 ? "ux-gold" : undefined} style={mono}>{ordinal(r.pos)}</b>{r.of && <span className="ux-dim" style={mono}>/{r.of}</span>}</span>;
       let st = r.stage; if (/^final$/i.test(st)) { const w = winnerOfSeason(x.s); if (w) st = archKey(w) === archKey(x.t.name) ? "Winner" : "Runner-up"; }
@@ -24032,7 +24043,7 @@ export default function App() {
                   {[["P", "Played"], ["W", "Won"], ["D", "Drawn"], ["L", "Lost"], ["GF", "Goals For"], ["GA", "Goals Against"]].map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}<th>Form</th></tr></thead>
                 <tbody>{sideRows.map(x => (
                   <tr key={x.t.id} className="ux-link ux-tall" onClick={() => openTeam(x.t)}>
-                    <td><div className="ux-tc"><TeamCrest team={x.t} size={24} /><span><b>{x.t.name}</b><small className="ux-dim">{x.isNT ? "National Team" : x.t.league}</small></span></div></td>
+                    <td><div className="ux-tc"><TeamCrest team={x.t} size={24} /><span><b>{x.t.name}</b><small className="ux-dim">{x.isNT ? "National Team" : lgShort(x.t.league)}</small></span></div></td>
                     <td className="ux-c">{uxBadge(x.t.skill)}</td>
                     <td>{x.isNT ? (x.afa ? <>{ordinal(x.afa)} <span className="ux-dim">AFA Rankings</span></> : <span className="ux-dim">&#8211;</span>)
                       : x.res?.league ? <>{ordinal(x.res.pos)} <span className="ux-dim" style={mono}>{uxSeasonName(x.s)}</span></> : <span className="ux-dim">&#8211;</span>}</td>
@@ -24093,7 +24104,7 @@ export default function App() {
                 <tr key={i} className={first && i > 0 ? "ux-yr" : undefined}>
                   <td className="ux-dim" style={mono}>{first ? uxSeasonLabel(x.y) : ""}</td>
                   <td><div className="ux-tc">{x.pure ? <span className="ux-crest-gap" style={{ width: 16 }} /> : <LeagueCrest league={comp} size={16} />}
-                    {uxCanOpenSeason(x.s) ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(x.s)}>{comp}</button></span> : <span>{comp}</span>}</div></td>
+                    {uxCanOpenSeason(x.s) ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(x.s)}>{lgShort(comp)}</button></span> : <span>{lgShort(comp)}</span>}</div></td>
                   <td>{x.side ? <div className="ux-tc"><TeamCrest team={x.side} size={16} /><span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(x.side)}>{x.side.name}</button></span></div>
                     : <span className="ux-dim">{formerName(x.team)}</span>}</td>
                   {x.s ? <>{num(x.gp)}{num(x.G)}{num(x.A)}{num(x.CC)}{num(x.DC)}{num(x.SV)}
