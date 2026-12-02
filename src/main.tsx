@@ -35,7 +35,21 @@ const check = async () => {
 }
 check()
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check() })
-if (new URLSearchParams(window.location.search).has('universe'))
+// A COPY'S OWN ADDRESS OPENED ON ITS OWN (a frame's address, a link to one) goes back through the shell, because only the
+// shell fits the page to the screen (src/Shell.tsx, One layout on every screen). The universe is carried over in the shell's
+// own terms: Arterra's addresses say ?world=arterra, and a session coming back from signing in leaves the universe to the
+// one remembered, set here.
+const params = new URLSearchParams(window.location.search)
+if (params.has('universe') && !inFrame) {
+  const w = params.get('universe') === 'arterra' ? 'arterra' : 'avium'
+  let h = window.location.hash
+  if (h.includes('avium_session=') || h === '' || h === '#' || h === '#/') {
+    try { localStorage.setItem('avium-universe', w) } catch {}
+  } else if (w === 'arterra' && !/[?&]world=arterra\b/.test(h)) h += (h.includes('?') ? '&' : '?') + 'world=arterra'
+  params.delete('universe')
+  const q = params.toString()
+  window.location.replace(`${window.location.pathname}${q ? `?${q}` : ''}${h}`)
+} else if (params.has('universe'))
   live().then((d) => { (globalThis as any).__aviumLive = d; return import('./App') })
     .then(({ default: App }) => root.render(<React.StrictMode><App /></React.StrictMode>))
 else

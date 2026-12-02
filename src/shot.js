@@ -92,6 +92,8 @@ export async function shotBlob(el, { width, height, scale = 1, rootStyle = {}, v
   for (const at of document.documentElement.attributes) if (at.name.startsWith("data-")) root.setAttribute(at.name, at.value);
   for (const p of INHERITED) root.style.setProperty(p, ps.getPropertyValue(p));
   for (let i = 0; i < es.length; i++) if (es[i].startsWith("--")) root.style.setProperty(es[i], es.getPropertyValue(es[i]));
+  // A picture has nothing behind it for the glass to show (App.tsx, LIQUID GLASS), so its panels are drawn solid.
+  for (const k of ["--ux-glass", "--ux-glass-pop", "--ux-cover"]) root.style.setProperty(k, "var(--chrome-panel)");
   for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
   root.style.width = width + "px"; root.style.height = height + "px"; root.style.overflow = "hidden";
   if (background) root.style.background = background;

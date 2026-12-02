@@ -14,6 +14,19 @@ Football Manager 27's interface. The match engine is untouched.
 editors and readers. A screen is judged against FM27's Portal: it uses the whole window, it has two levels of
 navigation, and every panel answers one question.
 
+### Principles
+
+Set by Moukden and Kirin, 2 December 2026.
+
+- Labels, headings and buttons use the plain term a football reader already knows. No invented labels, no headings
+  that dress something up, no stock AI phrasing.
+- Prose written for someone to read and understand (documentation, notes, tooltips, empty states, errors) goes through
+  the humanizer skill and the clean-user-facing-text skill every time it is written or changed.
+- Similar pages line up with each other wherever they can. A column in one list keeps the width of the same column in
+  another, and a header, figure or row sits where it sits on its sibling page.
+- Everything aligns neatly: text, figures, icons, crests, chips and controls share edges and baselines, and nothing sits
+  off its neighbour.
+
 ### Sections (the top bar)
 
 Registry · Competitions, and **Play match** as the one primary button on the right, where FM27 has Continue. Registry was
@@ -38,9 +51,10 @@ day:
 - **Its own time.** Arterra's dates are its own counter's (`src/data/icclock.js`: 28 July 2026 was 1 January 2043, four
   times as fast, 365-day years). Ages and dates of birth in Arterra are read on it.
 - **Its own accent.** The same layout and the same wordmark (the same day: "you dont need a custom title"), with the
-  accent its badge's green and the champion's gold its badge's gold (`src/theme.css`, `[data-universe="arterra"]`;
-  "Accent should be yellow or green from Arterra's badge"). The colour themes are Avium's tournaments', so Arterra
-  has no theme menu.
+  accent its badge's green and the champion's gold its badge's gold ("Accent should be yellow or green from Arterra's
+  badge"). Since 2 December 2026 that is the Radiant theme, Arterra's default; Arterra's theme menu has the Standard
+  themes (Radiant first, then Ignis), and the Special themes, Avium's competitions, stay Avium's. Each universe keeps its
+  own choice.
 - **The switch is in Settings**, a Universe row with both names (the same day: "The switch can be in settings"). The app
   opens in the universe last used, Avium the first time, and an address opens in its own universe (`?world=arterra` on
   Arterra's).
@@ -1345,8 +1359,10 @@ sizes is the whole scale, and a size off it is a bug.
 ### Space and layout
 
 - 4px base. Steps: 4, 8, 12, 16, 24, 32.
-- **The window is the canvas.** Top bar 48px, page bar 36px, and the body fills the rest. No fixed design box, no zoom:
-  a bigger window shows more, never the same thing larger.
+- **One layout on every screen.** The page is laid out for a 1512 by 829 window, the one it is built and checked in,
+  and a smaller screen shows it scaled down (`src/Shell.tsx`; Moukden and Kirin, 2 December 2026, after an iPad squashed
+  and clipped it). A bigger screen is never scaled up: it gets the room. A window of another shape gives its spare length
+  to the layout. Top bar 48px, page bar 36px, and the body fills the rest.
 - The body is a grid of panels with a 12px gutter and 12px gaps. The page never scrolls; a panel scrolls inside itself.
 - Columns are sized by what they hold. A list column is 300 to 340px, a side rail 260 to 300px, tables and pictures share
   the rest. Under 1280px wide the side rail moves under the other columns and the page scrolls.
@@ -1359,7 +1375,15 @@ sizes is the whole scale, and a size off it is a bug.
 
 ### Shape
 
-- Panels: radius 8px, a 1px `--line` border, no shadow.
+- Panels: radius 8px, a 1px `--line` border, no shadow. They are see-through (Moukden and Kirin, 2 December 2026): the
+  panel's colour at 58% with nothing drawn behind it, so the background shows through. Menus, dialogs and tooltips are
+  frosted at 86% so what they cover never reads through. The editor's sheet and the live match stay solid.
+- Every box laid over a picture is liquid glass: a banner's facts and honours, a ground's tenants, a player's facts, the
+  match banner's venue switch and buttons. The picture behind bends toward the middle along every edge, its colours split
+  a little there, under a light rim (the recipe of rdev/liquid-glass-react; App.tsx, LIQUID GLASS). The bend shows in
+  Chrome and Edge; Safari and Firefox get frosted glass.
+  Liquid glass on the panels was tried and taken out the same day: over the plain dark ground it showed nothing and slowed
+  every page.
 - Chips and badges: radius 4px. Buttons: radius 6px.
 - Only floating menus and hover cards carry a shadow.
 - Lists never show the browser's own markers.
@@ -1568,7 +1592,7 @@ do.
 
 No grids of identical cards. No gradient wash per item. No captions beside a panel title, and no descriptions that
 explain a panel. No heading
-over every group. No emoji. No fixed canvas or zoom. No font size off the scale, and no hex in a screen. No drop shadows
+over every group. No emoji. No font size off the scale, and no hex in a screen. No drop shadows
 on panels, no hover lift. No panel without a question to answer.
 
 ## 6. Build

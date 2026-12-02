@@ -35,6 +35,24 @@ const worldOfHash = (h: string): World | null => {
   const qi = h.indexOf("?");
   return qi >= 0 && new URLSearchParams(h.slice(qi + 1)).get("world") === "arterra" ? "arterra" : "avium";
 };
+// ONE LAYOUT ON EVERY SCREEN (user, 2 December 2026: "It needs to fit to all screen sizes consistently", after an iPad
+// Air squashed and clipped it). Every screen is drawn for a 1512x829 window, the one it is built and checked in. So the
+// frame is given a window of that shape at least, and shown scaled down to a smaller one, the same page as on that window.
+// A bigger screen is never scaled up: it gets the room instead, as it always had. Scaling up drew the page 1512 wide on
+// every big screen, which pushed the team and player lists into scrolling sideways (user, the same day). Scaling the frame rather than zooming the page inside it keeps every
+// coordinate the app works out true, because the frame is a window of its own and the browser maps the pointer into it.
+// The longer side spare (a taller window than 1512x829's shape, or a wider one) goes to the layout, never to bars.
+// Left at its real size, so the Wrong Window Shape gate inside meets it: a window held upright, a phone (a touch screen
+// whose short side is under 600), and one so small the page would be under half size.
+const DESIGN_W = 1512, DESIGN_H = 829, MIN_SCALE = 0.5;
+type Fit = { s: number; w: number; h: number } | null;
+const fitOf = (): Fit => {
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  const phone = window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+  const s = Math.min(1, vw / DESIGN_W, vh / DESIGN_H);
+  if (!vw || !vh || phone || vw < vh || s < MIN_SCALE) return null;
+  return { s, w: Math.ceil(vw / s), h: Math.ceil(vh / s) };
+};
 const remembered = (): World => { try { return localStorage.getItem(KEY) === "arterra" ? "arterra" : "avium"; } catch { return "avium"; } };
 
 export default function Shell() {
@@ -47,6 +65,13 @@ export default function Shell() {
   const at = useRef<Record<World, string>>({ avium: HOME.avium, arterra: HOME.arterra, [boot.current.world]: boot.current.hash } as Record<World, string>);
   const first = useRef<Partial<Record<World, string>>>({ [boot.current.world]: boot.current.hash });
   const activeRef = useRef(active); activeRef.current = active;
+  const [fit, setFit] = useState<Fit>(fitOf);
+  useEffect(() => {
+    const on = () => setFit(f => { const n = fitOf(); return f && n && f.s === n.s && f.w === n.w && f.h === n.h ? f : n; });
+    on();
+    window.addEventListener("resize", on); window.addEventListener("orientationchange", on);
+    return () => { window.removeEventListener("resize", on); window.removeEventListener("orientationchange", on); };
+  }, []);
   const say = (w: World, m: object) => { try { frames.current[w]?.contentWindow?.postMessage({ afe: true, ...m }, window.location.origin); } catch {} };
 
   const show = (w: World) => {
@@ -100,7 +125,8 @@ export default function Shell() {
         allow="fullscreen; clipboard-read; clipboard-write" allowFullScreen
         onLoad={() => { say(w, { type: "active", on: w === activeRef.current }); if (w === activeRef.current) { try { frames.current[w]?.contentWindow?.focus(); } catch {} } }}
         // The copy not on screen keeps its size, so nothing in it lays out again on the way back; it is only unseen.
-        style={{ position: "fixed", inset: 0, width: "100%", height: "100%", border: 0, display: "block",
+        style={{ position: "fixed", left: 0, top: 0, border: 0, display: "block",
+                 ...(fit ? { width: fit.w, height: fit.h, transform: `scale(${fit.s})`, transformOrigin: "0 0" } : { width: "100%", height: "100%" }),
                  visibility: w === active ? "visible" : "hidden", pointerEvents: w === active ? "auto" : "none", zIndex: w === active ? 1 : 0 }} />))}
   </>);
 }

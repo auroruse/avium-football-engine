@@ -8,13 +8,26 @@
   --ux-bar: var(--chrome-bg2);
   --ux-pagebar: var(--chrome-bg3);
   --ux-panel: var(--chrome-panel);
-  --ux-panel-2: color-mix(in srgb, var(--chrome-panel) 80%, var(--chrome-border));
-  --ux-panel-3: color-mix(in srgb, var(--chrome-panel) 60%, var(--chrome-border));
+  /* See-through panels (Moukden and Kirin, 2 December 2026: "revert the panels to something that makes the background
+     visible"). The panel's own colour, let through, with nothing drawn behind it: --ux-glass is a panel, --ux-glass-pop a menu or a
+     dialog over other things (thicker, so what is under it never reads through), --ux-cover anything that rows scroll under,
+     --ux-inset a box inside a panel. --ux-panel stays the solid colour, for strokes and for the sheet. The two raised
+     shades are laid over whatever they sit on, so they lift glass and solid alike; --ux-solid-2 and -3 are them as before. */
+  --ux-glass: color-mix(in srgb, var(--chrome-panel) 58%, transparent);
+  --ux-glass-pop: color-mix(in srgb, var(--chrome-panel) 86%, transparent);
+  --ux-cover: color-mix(in srgb, var(--chrome-panel) 92%, transparent);
+  --ux-inset: color-mix(in srgb, var(--chrome-panel) 34%, transparent);
+  --ux-solid-2: color-mix(in srgb, var(--chrome-panel) 80%, var(--chrome-border));
+  --ux-solid-3: color-mix(in srgb, var(--chrome-panel) 60%, var(--chrome-border));
+  --ux-panel-2: color-mix(in srgb, var(--chrome-border) 20%, transparent);
+  --ux-panel-3: color-mix(in srgb, var(--chrome-border) 40%, transparent);
   --ux-line: var(--chrome-border);
   --ux-line-2: color-mix(in srgb, var(--chrome-border) 90%, #ffffff);
   --ux-text: var(--ui-text);
-  --ux-text-2: color-mix(in srgb, var(--chrome-muted) 60%, var(--ui-text));
-  --ux-text-3: var(--chrome-muted);
+  /* Both quieter shades lifted toward the text (Moukden and Kirin, 2 December 2026), so a label still reads on a see-through
+     panel over a bright part of a theme's ground. */
+  --ux-text-2: color-mix(in srgb, var(--chrome-muted) 35%, var(--ui-text));
+  --ux-text-3: color-mix(in srgb, var(--chrome-muted) 60%, var(--ui-text));
   --ux-accent: var(--chrome-brand);
   --ux-accent-ink: color-mix(in srgb, var(--chrome-brand) 70%, #ffffff);
   --ux-win: var(--ui-form-w);     --ux-win-bg: var(--ui-form-w-bg);
@@ -125,8 +138,13 @@
 .ux-legacy { height: 100%; overflow: hidden; padding: 12px 18px 0; }
 .ux-body { display: grid; grid-template-rows: minmax(0, 1fr); gap: 12px; padding: 12px; height: 100%; min-height: 0; overflow: hidden; }
 .ux-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
-.ux-panel { background: var(--ux-panel); border: 1px solid var(--ux-line); border-radius: 8px; display: flex; flex-direction: column; min-height: 0;
+.ux-panel { background: var(--ux-glass); border: 1px solid var(--ux-line); border-radius: 8px; display: flex; flex-direction: column; min-height: 0;
   overflow: hidden; flex-shrink: 0; }
+/* Menus, dialogs, tooltips and toasts: frosted, thick enough that what they cover never reads through. */
+.ux-hits, .ux-menu, .ux-sp-menu, .ux-toast, .ux-drop, .ux-tcard, .ux-tr-ofl, .ux-tr-dlg, .ux-dr-dlg, .ux-uce-fill, .ux-bh, .ux-trl-tip {
+  background: var(--ux-glass-pop) !important; -webkit-backdrop-filter: blur(20px) saturate(165%); backdrop-filter: blur(20px) saturate(165%); }
+/* The editor's sheet stays solid: its columns and rows are pinned and slide under each other. */
+.ux-sh-tbl { --ux-panel-2: var(--ux-solid-2); --ux-panel-3: var(--ux-solid-3); }
 .ux-panel.ux-grow { flex: 1 1 0; }
 .ux-ph { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; flex-shrink: 0; }
 .ux-pt { margin: 0; font: 700 14px/1 var(--ux-f-title); letter-spacing: .04em; text-transform: uppercase; color: var(--ux-text); position: relative;
@@ -147,7 +165,7 @@
 /* ── Tables ───────────────────────────────────────────────────────────────────────────────────── */
 .ux-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .ux-tbl th { height: 24px; padding: 0 6px; font-size: 11px; font-weight: 500; color: var(--ux-text-3); text-align: left; position: sticky; top: 0;
-  background: var(--ux-panel); z-index: 1; white-space: nowrap; }
+  background: var(--ux-cover); z-index: 1; white-space: nowrap; }
 .ux-tbl td { height: 24px; padding: 0 6px; font-size: 12px; white-space: nowrap; overflow: hidden; }
 .ux-tbl th:first-child, .ux-tbl td:first-child { padding-left: 12px; }
 .ux-tbl th:last-child, .ux-tbl td:last-child { padding-right: 12px; }
@@ -159,7 +177,7 @@
 .ux-tbl .ux-n { text-align: right; } .ux-tbl .ux-c { text-align: center; }
 .ux-dim { color: var(--ux-text-3); }
 .ux-strong { font-weight: 700; }
-.ux-tbl tr.ux-sep td { height: 7px; padding: 0; background: var(--ux-panel) !important; border-top: 1px solid var(--ux-line); }
+.ux-tbl tr.ux-sep td { height: 7px; padding: 0; background: transparent !important; border-top: 1px solid var(--ux-line); }
 .ux-tc { display: flex; align-items: center; gap: 8px; min-width: 0; }
 /* A name too long for its cell fades out at the edge; nothing ends in an ellipsis. The fade sits on a span that fills the
    cell, so a name that fits never reaches it. */
@@ -359,7 +377,28 @@
 .ux-banner-sub { font-size: 13px; opacity: .82; white-space: nowrap; }
 /* Along the foot: how the side stands, on a dark strip so it reads over any colour, and its honours at the right. */
 .ux-banner-foot { position: absolute; left: 28px; right: 20px; bottom: 18px; display: flex; align-items: flex-end; gap: 24px; }
-.ux-facts { display: flex; align-items: center; flex: none; box-sizing: border-box; height: 56px; margin: 0; padding: 0 2px; border-radius: 6px; background: rgba(6, 11, 20, .8); border: 1px solid rgba(255, 255, 255, .12); color: #fff; }
+.ux-facts { display: flex; align-items: center; flex: none; box-sizing: border-box; height: 56px; margin: 0; padding: 0 2px; border-radius: 6px; color: #fff; }
+/* LIQUID GLASS, ON EVERY BOX LAID OVER A PICTURE (Moukden and Kirin, 2 December 2026: "Can't we use glass panels for these
+   things?", then "also move the panels on the stadium list banner and other such elements over"): a banner's facts and
+   honours, a ground's tenants, a player's facts, the match banner's controls. The picture behind is blurred, darkened enough
+   for white type, bent toward the middle along every edge with its colours split a little there (App.tsx, LIQUID GLASS),
+   and ringed with a light rim. Each box takes the filter drawn for its height, so the bend is about the same size on all of
+   them. The bend shows in Chrome and Edge; Safari and Firefox get frosted glass instead, since Safari drops the whole rule
+   when a filter is named in it. The glass is drawn on the box itself: a layer behind it at z-index -1 drew no glass at all. */
+.ux-facts, .ux-hon, .ux-plb-facts, .ux-st-tn, .ux-mban-ctl .ux-seg, .ux-mban-ctl .ux-btn { position: relative; background: rgba(6, 11, 20, .3);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(6px) saturate(160%) brightness(.8); backdrop-filter: blur(6px) saturate(160%) brightness(.8); }
+.ux-facts, .ux-hon { border: 1px solid rgba(255, 255, 255, .14); }
+/* Where the bend is drawn the glass is clearer, so the picture can be seen bending through it. */
+.ux-refract .ux-facts, .ux-refract .ux-hon, .ux-refract .ux-st-tn { backdrop-filter: url(#ux-lens) blur(1.5px) saturate(160%) brightness(.8); }
+.ux-refract .ux-plb-facts { backdrop-filter: url(#ux-lens-tall) blur(1.5px) saturate(160%) brightness(.8); }
+.ux-refract .ux-mban-ctl .ux-seg, .ux-refract .ux-mban-ctl .ux-btn { backdrop-filter: url(#ux-lens-small) blur(1.5px) saturate(160%) brightness(.8); }
+.ux-facts::after, .ux-hon::after, .ux-plb-facts::after, .ux-st-tn::after, .ux-mban-ctl .ux-seg::after, .ux-mban-ctl .ux-btn::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .35) 33%, rgba(255, 255, 255, .6) 66%, rgba(255, 255, 255, .05) 100%);
+  mix-blend-mode: overlay; }
+/* The rim sits over a box's border; the two with no border keep it inside their edge. */
+.ux-st-tn::after, .ux-mban-ctl .ux-seg::after { inset: 0; }
 .ux-facts > div { padding: 0 16px; border-left: 1px solid rgba(255, 255, 255, .12); }
 .ux-facts > div:first-child { border-left: 0; }
 .ux-facts dt { font-size: 11px; color: rgba(255, 255, 255, .62); margin-bottom: 4px; white-space: nowrap; }
@@ -370,8 +409,8 @@
 .ux-facts-mv .ux-arw { margin-right: 0; }
 .ux-facts-mv.ux-up { color: var(--ux-win); } .ux-facts-mv.ux-down { color: var(--ux-loss); }
 .ux-honours { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; min-width: 0; }
-.ux-hon { display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 14px 0 10px; border-radius: 6px; background: rgba(6, 11, 20, .8);
-  border: 1px solid rgba(255, 255, 255, .12); color: #fff; font-size: 12px; white-space: nowrap; }
+.ux-hon { display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 14px 0 10px; border-radius: 6px;
+  color: #fff; font-size: 12px; white-space: nowrap; }
 .ux-hon b { font: 700 28px/1 var(--ux-f-title); color: var(--ux-gold); }
 .ux-pyr { position: relative; padding: 6px 24px 28px; }
 /* A band a division, as wide as its clubs need, so the divisions stack into a pyramid; each club on a tile. */
@@ -403,10 +442,10 @@
 .ux-pyr-card { position: absolute; z-index: 10; width: 300px; pointer-events: none; }
 
 /* ── A team at a glance: the map's and the pyramid's hover card ───────────────────────────────── */
-.ux-card { position: relative; width: 300px; background: var(--ux-panel); border: 1px solid var(--ux-line); border-radius: 10px; overflow: hidden;
+.ux-card { position: relative; width: 300px; background: var(--ux-glass); border: 1px solid var(--ux-line); border-radius: 10px; overflow: hidden;
   box-shadow: 0 14px 34px rgba(0, 0, 0, .5); color: var(--ux-text); }
 .ux-card-top { position: relative; height: 92px; background: linear-gradient(135deg, var(--k1) 0 56%, var(--k2) 56% 68%, var(--k1) 68% 100%); }
-.ux-card-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .04) 0%, rgba(0, 0, 0, .14) 55%, var(--ux-panel) 100%); }
+.ux-card-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .04) 0%, rgba(0, 0, 0, .14) 55%, var(--ux-glass) 100%); }
 .ux-card-rtg { position: absolute; top: 10px; right: 10px; z-index: 1; }
 .ux-card-crest { position: absolute; top: 58px; left: 14px; z-index: 1; display: block; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .55)); }
 .ux-card-id { display: flex; flex-direction: column; gap: 3px; min-height: 46px; padding: 6px 14px 8px 78px; }
@@ -457,7 +496,7 @@
 .ux-plb-crest:hover { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4)) brightness(1.12); }
 /* The four facts on a dark strip, so they read over any club's colours. */
 .ux-plb-facts { position: relative; z-index: 1; display: flex; align-items: stretch; flex: 1 1 auto; max-width: 880px; box-sizing: border-box; height: 88px; margin: 0 0 0 8px;
-  padding: 0 4px; border-radius: 6px; background: rgba(6, 11, 20, .8); border: 1px solid rgba(255, 255, 255, .12); color: #fff; }
+  padding: 0 4px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .12); color: #fff; }
 .ux-plb-facts > div { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 0 28px; border-left: 1px solid rgba(255, 255, 255, .12); }
 .ux-plb-facts > div:first-child { border-left: 0; }
 /* A manager's five facts sit closer. */
@@ -500,7 +539,7 @@
 /* Career's total on the panel's foot, below its rows however few they are. */
 .ux-tbl.ux-foot { flex: none; }
 .ux-tbl.ux-foot tr.ux-tot td { height: 32px; }
-.ux-tbl tbody tr.ux-tot td { font-weight: 700; border-top: 1px solid var(--ux-line); background: var(--ux-panel); }
+.ux-tbl tbody tr.ux-tot td { font-weight: 700; border-top: 1px solid var(--ux-line); background: transparent; }
 .ux-tbl tbody tr.ux-yr td { border-top: 1px solid var(--ux-line); }
 .ux-pbody.ux-hon-list { flex: none; max-height: 40vh; }
 .ux-chg { display: inline-flex; align-items: center; gap: 6px; }
@@ -538,8 +577,9 @@
 .ux-filters { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; flex-shrink: 0; border-bottom: 1px solid var(--ux-line); }
 .ux-filters .ux-search { width: 240px; min-width: 140px; background: var(--ux-panel-3); border-color: var(--ux-line-2); }
 .ux-filters .ux-pick { margin-left: 0; height: 30px; font-size: 12px; }
-/* Selects stop at 180px and the search gives way to 140px, so Players' row of six fits at 1440px wide. */
-.ux-filters .ux-pick select { height: 30px; max-width: 160px; }
+/* Each select is as wide as the choice it shows (Sel, fit; Moukden and Kirin, 2 December 2026), not its longest option, so
+   a row of them takes only the room its words need. A very long choice stops at 220px. */
+.ux-filters .ux-pick select { height: 30px; max-width: 220px; text-overflow: ellipsis; }
 .ux-fcount { margin-left: auto; font-size: 11px; color: var(--ux-text-3); white-space: nowrap; }
 /* A list's count beside its heading rather than at the end of its filters. */
 .ux-ph > .ux-fcount.ux-ph-count { margin-left: 0; }
@@ -748,7 +788,7 @@
 .ux-sp-menu .ux-search:focus-within { border-color: var(--ux-accent-ink); }
 .ux-sp-menu .ux-search input:focus-visible { outline: none; }
 .ux-sp-list { flex: 1 1 auto; min-height: 0; margin-top: 4px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ux-line-2) transparent; }
-.ux-sp-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; height: 24px; padding: 0 10px; background: var(--ux-panel);
+.ux-sp-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; height: 24px; padding: 0 10px; background: var(--ux-cover);
   font-size: 11px; font-weight: 600; color: var(--ux-text-2); }
 .ux-sp-list .ux-hit { height: 32px; padding: 0 10px; }
 .ux-sp-on { flex: 1 1 auto; min-width: 0; font-size: 13px; overflow: hidden; white-space: nowrap;
@@ -794,7 +834,7 @@
 .ux-ta { height: auto; width: 100%; padding: 6px 8px; resize: vertical; line-height: 1.5; }
 /* Fixtures: a heading row a round, in the title face. */
 .ux-tbl tr.ux-trow-h td { height: 30px; padding-top: 6px; font: 700 12px/1 var(--ux-f-title); letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ux-text-2); background: var(--ux-panel); border-top: 1px solid var(--ux-line); }
+  color: var(--ux-text-2); background: transparent; border-top: 1px solid var(--ux-line); }
 .ux-tbl tbody:first-of-type tr.ux-trow-h td { border-top: 0; }
 /* New Tournament: Format and Rules, Sides, and what they build. A label and its control a row; sections headed in the title face. */
 .ux-body.ux-tnew { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.8fr); align-items: start; }
@@ -1001,7 +1041,7 @@
 .ux-prow:nth-child(even) { background: var(--ux-panel-2); }
 .ux-prow:hover { background: var(--ux-panel-3); }
 .ux-prow:focus-visible { outline: 2px solid var(--ux-accent-ink); outline-offset: -2px; }
-.ux-prow.ux-on { background: color-mix(in srgb, var(--ux-accent) 20%, var(--ux-panel)); box-shadow: inset 3px 0 0 var(--ux-accent-ink); }
+.ux-prow.ux-on { background: color-mix(in srgb, var(--ux-accent) 20%, transparent); box-shadow: inset 3px 0 0 var(--ux-accent-ink); }
 .ux-prow-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ux-prow-t small { font-size: 11px; color: var(--ux-text-2); white-space: nowrap; overflow: hidden; -webkit-mask-image: var(--ux-fade); mask-image: var(--ux-fade); }
 .ux-tbl tbody tr.ux-off td { color: var(--ux-text-3); }
@@ -1046,12 +1086,12 @@
 .ux-mban-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 7px; }
 .ux-mban-l { justify-self: end; display: inline-flex; }
 .ux-mban-r { justify-self: start; display: inline-flex; }
-.ux-mban-ctl .ux-seg { margin-left: 0; background: rgba(0, 0, 0, .55); }
+.ux-mban-ctl .ux-seg { margin-left: 0; }
 .ux-mban-ctl .ux-seg button { color: rgba(255, 255, 255, .78); }
 .ux-mban-ctl .ux-seg button:hover { color: #fff; }
 .ux-mban-ctl .ux-seg button.ux-on { background: var(--ux-panel); color: var(--ux-text); }
-.ux-mban-ctl .ux-btn { border-color: rgba(255, 255, 255, .28); background: rgba(0, 0, 0, .45); color: #fff; }
-.ux-mban-ctl .ux-btn:hover:not(:disabled) { background: rgba(0, 0, 0, .65); }
+.ux-mban-ctl .ux-btn { border-color: rgba(255, 255, 255, .28); color: #fff; }
+.ux-mban-ctl .ux-btn:hover:not(:disabled) { background: rgba(0, 0, 0, .5); }
 .ux-sp.ux-sp-ground { width: auto; max-width: 440px; height: 24px; padding: 0 6px; gap: 6px; border-radius: 6px; background: none; color: #fff; font-size: 15px; font-weight: 600; }
 .ux-sp.ux-sp-ground:hover, .ux-sp.ux-sp-ground[aria-expanded="true"] { background: rgba(255, 255, 255, .1); color: #fff; }
 .ux-sp.ux-sp-ground .ux-sp-n { -webkit-mask-image: none; mask-image: none; }
@@ -1518,7 +1558,7 @@ tr.ux-vac { cursor: default; }
 /* THE TACTICS PANEL: one table of two columns, a cell a row a side, so every row stands level with its partner (App.tsx).
    Each column reads as one panel: the cells share its ground and side borders, its head and foot close it. */
 .ux-tc-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
-.ux-tc-cell { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; background: var(--ux-panel);
+.ux-tc-cell { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; background: var(--ux-inset);
   border-left: 1px solid var(--ux-line); border-right: 1px solid var(--ux-line); }
 .ux-tc-cell > * { flex: 1; }
 .ux-tc-cell.ux-tc-top { padding-top: 12px; border-top: 1px solid var(--ux-line); }
@@ -1680,7 +1720,7 @@ tr.ux-vac { cursor: default; }
 /* the goals */
 .ux-ft2-goals { flex: 1; min-height: 0; padding: 12px 24px 0; }
 .ux-ft2-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin: 6px auto 0; }
-.ux-ft2-gc { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 8px 11px; background: var(--ux-panel); box-sizing: border-box; }
+.ux-ft2-gc { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 8px 11px; background: var(--ux-inset); box-sizing: border-box; }
 .ux-ft2-gh { display: flex; align-items: center; gap: 9px; height: 22px; }
 .ux-ft2-gw { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; font-size: 12.5px; } .ux-ft2-ga { color: var(--ux-text-3); }
 .ux-ft2-gs { flex: none; font-weight: 700; font-size: 12px; }
@@ -1688,7 +1728,7 @@ tr.ux-vac { cursor: default; }
 .ux-ft2-ij { flex: none; min-height: 0; } .ux-ft2-ilist { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .ux-ft2-gp { position: relative; } .ux-ft2-gsc { position: absolute; left: 6px; bottom: 6px; padding: 3px 5px; background: rgba(0, 0, 0, .55); font-weight: 700; font-size: 11px; }
 .ux-ft2-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 14px; margin-top: 6px; }
-.ux-ft2-gx { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px 0 11px; background: var(--ux-panel); }
+.ux-ft2-gx { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px 0 11px; background: var(--ux-inset); }
 .ux-ft2-ib { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(0, 0, 0, .5); color: #fff; }
 .ux-ft2-ib:hover { background: #fff; border-color: #fff; color: #0b0d12; }
 .ux-ft2-ib:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
@@ -2831,9 +2871,9 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
   margin: 0; text-shadow: 0 0 1px #000, 0 0 3px rgba(0, 0, 0, .95), 0 2px 6px rgba(0, 0, 0, .85), 0 0 18px rgba(0, 0, 0, .6), 0 6px 40px rgba(0, 0, 0, .55); }
 .ux-st-ten { flex: none; display: flex; gap: 10px; }
 .ux-st-tn { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 10px; text-align: left; color: #fff;
-  background: rgba(6, 10, 18, .62); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 3px 0 0 var(--st-c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 3px 0 0 var(--st-c);
   transition: background var(--ux-fast); }
-.ux-st-tn:hover { background: rgba(6, 10, 18, .8); }
+.ux-st-tn:hover { background: rgba(6, 10, 18, .55); }
 .ux-st-tn > span { display: flex; flex-direction: column; gap: 3px; }
 .ux-st-tn i { font-style: normal; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
 .ux-st-tn b { font: 700 15px/1 var(--ux-f-title); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
@@ -3210,10 +3250,15 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
   background: var(--ux-panel-3, var(--chrome-bg2)); border: 1px solid var(--ux-line-2, var(--chrome-border)); color: var(--ux-text-2, var(--chrome-muted)); }
 .ux-sel-find:focus-within { border-color: var(--ux-accent-ink, var(--chrome-brand)); }
 .ux-sel-find input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--ux-text, var(--ui-text)); font: inherit; font-size: 13px; outline: none; }
-.ux-sel-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; height: 24px; padding: 0 10px;
-  background: var(--ux-panel, var(--chrome-panel)); font-size: 11px; font-weight: 600; color: var(--ux-text-2, var(--chrome-muted)); }
+/* A group's heading: capitals in the accent's ink over a rule, so the groups read apart at a glance (Moukden and Kirin,
+   2 December 2026: "make the headings / divider more obvious"). The first group has no rule above it. */
+.ux-sel-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; height: 28px; margin-top: 4px; padding: 2px 10px 0;
+  border-top: 1px solid var(--ux-line-2, var(--chrome-border)); background: var(--ux-panel, var(--chrome-panel)); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ux-accent-ink, var(--chrome-brand)); }
+.ux-sel-list > div:first-child > .ux-sel-h { margin-top: 0; border-top: 0; }
 .ux-sel-o { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
 .ux-sel-o > span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ux-sel-ic { flex: none; display: block; width: 18px; height: 18px; object-fit: contain; }
 .ux-sel-o.ux-on { background: var(--ux-panel-3, var(--chrome-bg2)); }
 .ux-sel-o.ux-cur { font-weight: 600; }
 .ux-sel-o.ux-off { opacity: .4; cursor: default; }
@@ -3452,11 +3497,19 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 /* ── A nation's leagues and clubs (Moukden and Kirin, 1 December 2026; design/mock/nation-leagues.html) ──────────────────
    Each division a column under the banner, all on one screen; a table longer than its column scrolls inside it. Every
    row's parts sit on one centre line: the crest, the name, the figures, the form chips and the badge. */
+/* The page ends where its last table does, so the background shows below it (Moukden and Kirin, 2 December 2026: "these
+   boxes should stop after they're finished"). Each panel is as tall as its own table; only a window too short for one
+   holds it to the window, and it scrolls inside. */
+.ux-panel.ux-nat-panel { flex: 0 1 auto; min-height: 0; }
+/* Every box down to the tables is sized by what it holds (flex-basis auto), never from nothing (flex: 1 is a basis of 0):
+   in a box as tall as its content, Chrome measured a basis-0 table short of its last border and the page's bottom padding,
+   and the panel cut them off. They still give way, and scroll, when the window is too short. */
+.ux-panel.ux-nat-panel > .ux-pbody { flex: 1 1 auto; }
 .ux-nat-body { display: flex; flex-direction: column; overflow: hidden; }
-.ux-nlg { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 8px 10px; }
-.ux-nlg-row { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 10px; }
-.ux-nlg-cell { flex: none; display: flex; min-width: 0; min-height: 0; } .ux-nlg-cell > .ux-nlg-p { flex: 1; min-width: 0; }
-.ux-nlg-p { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--ux-panel); border: 1px solid var(--ux-line); border-radius: 3px; }
+.ux-nlg { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 8px 10px; }
+.ux-nlg-row { flex: 0 1 auto; min-height: 0; display: flex; align-items: flex-start; justify-content: center; gap: 10px; }
+.ux-nlg-cell { flex: none; display: flex; min-width: 0; min-height: 0; max-height: 100%; } .ux-nlg-cell > .ux-nlg-p { flex: 1; min-width: 0; }
+.ux-nlg-p { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--ux-inset); border: 1px solid var(--ux-line); border-radius: 3px; }
 .ux-nlg-h { flex: none; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 12px; border-bottom: 1px solid var(--ux-line); }
 .ux-nlg-h > img, .ux-nlg-h > svg { flex: none; display: block; }
 .ux-nlg-hd { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
@@ -3466,7 +3519,7 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-nlg-mvp > img, .ux-nlg-mvp > svg { display: block; flex: none; }
 .ux-nlg-mvp:not(:disabled):hover b { color: var(--ux-text); }
 .ux-nlg-star { display: block; flex: none; width: 13px; height: 13px; fill: var(--ux-gold); }
-.ux-nlg-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ux-line-2) transparent; }
+.ux-nlg-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ux-line-2) transparent; }
 .ux-nlg-t th { height: 18px; font-size: 10.5px; }
 .ux-nlg-t td { height: 16px; line-height: 16px; vertical-align: middle; }
 .ux-nlg-t th:first-child, .ux-nlg-t td:first-child { padding-left: 10px; }
@@ -3480,7 +3533,8 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-nlg-mv { display: inline-flex; align-items: center; height: 16px; vertical-align: top; }
 .ux-nlg-mv.ux-up { color: var(--ux-up); } .ux-nlg-mv.ux-down { color: var(--ux-down); }
 /* Conferences in a grid of any size: the 1 px gaps show the line behind them as the rules between. */
-.ux-nlg-confs { display: grid; gap: 1px; align-content: start; background: var(--ux-line); }
-.ux-nlg-confs > table { background: var(--ux-panel); }
+.ux-nlg-confs { display: grid; gap: 0; align-content: start; overflow: hidden; }
+/* The lines between conferences are each table's own right and bottom edge; the grid's clip takes the outer ones off. */
+.ux-nlg-confs > table { box-shadow: 1px 0 0 var(--ux-line), 0 1px 0 var(--ux-line); }
 .ux-tbl tbody tr.ux-z-cwc td:first-child { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ux-gold) 70%, #b06a1a); }
 .ux-tbl tbody tr.ux-z-cws td:first-child { box-shadow: inset 3px 0 0 #aab6c8; }

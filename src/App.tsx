@@ -2187,10 +2187,24 @@ function buildKnockoutRandom(teams, hasTP, rng) {
 // a find/replace pass over the finished SVG string right before each Blob is created.
 // Theme ids are the banner filenames in public/avium/banners. null is a rule in the picker, not a theme.
 // The five World Cup themes (1932 to 1936) were removed on 1 December 2026 to make way for a Nichirin theme.
-const UI_THEMES = [["default", "Standard"], null,
-                   ["cwc", "Club World Cup"], ["cws", "Club World Shield"], null,
-                   ["nichirin", "Nichirin"]];
-const UI_THEME_IDS = new Set(UI_THEMES.filter(Boolean).map(t => t[0]));
+// THE THEMES IN TWO GROUPS (Moukden and Kirin, 2 December 2026): Standard, a ground and colours only (theme.css), and Special,
+// a competition's dress, each led by that competition's badge. Ignis is the standard theme, id "default"; Nisshoku (the
+// eclipse) is Nichirin's, id "nichirin", led by NL1's badge. [id, label, badge's competition].
+// Arterra has the Standard themes too, Radiant first and its default (its own badge), Ignis second; the Special themes are
+// Avium's competitions and stay Avium's (Moukden and Kirin, 2 December 2026). Each universe keeps its own choice.
+const UI_THEME_STD = [["firmament", "Firmament"], ["signal-fire", "Signal Fire"], ["meridian", "Meridian"], ["phosphor", "Phosphor"]];
+const UI_THEME_GROUPS = ARTERRA
+  ? [["Standard", [["radiant", "Radiant"], ["default", "Ignis"], ...UI_THEME_STD]]]
+  : [["Standard", [["default", "Ignis"], ["radiant", "Radiant"], ...UI_THEME_STD]],
+     ["Special", [["cwc", "Club World Cup", "Club World Cup"], ["cws", "Club World Shield", "Club World Shield"], ["nichirin", "Nisshoku", "Nichirin League One"]]]];
+const UI_THEME_DEFAULT = ARTERRA ? "radiant" : "default";
+const UI_THEMES = UI_THEME_GROUPS.flatMap(([, list]) => list);
+const themeOptions = () => UI_THEME_GROUPS.map(([g, list]) => (
+  <optgroup key={g} label={g}>{list.map(([id, label, comp]) => (
+    <option key={id} value={id} data-icon={comp ? `${import.meta.env.BASE_URL}avium/leagues/${encodeURIComponent(comp)}.png` : undefined}>{label}</option>))}</optgroup>));
+// The themes that carry match art of their own (public/avium/banners); Nichirin's follows the competition (tArtOf).
+const THEME_ART = new Set(["cwc", "cws"]);
+const UI_THEME_IDS = new Set(UI_THEMES.map(t => t[0]));
 // Themes whose stacked art is too tall to read in the full-time banner's 28 px strip ship a one-line copy, <id>-line.png.
 const THEME_LINE_ART = new Set(["cwc", "cws", "nl1", "nl2", "stsc", "ancc"]);
 // THE NICHIRIN THEME (Moukden and Kirin, 1 December 2026) replaced the NL1, NL2 and Shogun Cup themes, and draws its match art
@@ -2273,6 +2287,11 @@ const downloadSvgPng = async (svg, name, families) => {
 function chromeExportColors(uiTheme) {
   if (uiTheme === "nichirin") return { panel: "#121016", border: "#2a2430", muted: "#9a98a6", brand: "#ba0028" };
   if (uiTheme === "cwc" || uiTheme === "cws") return { panel: "#0a1450", border: "#233282", muted: "#a3b1dd", brand: uiTheme === "cwc" ? "#d6a034" : "#b8c4d8" };
+  if (uiTheme === "radiant") return { panel: "#0a2a20", border: "#1a4a3a", muted: "#a8c8b6", brand: "#007c58" };
+  if (uiTheme === "firmament") return { panel: "#0a2558", border: "#1d4f9c", muted: "#9fb4d8", brand: "#4fa3b8" };
+  if (uiTheme === "signal-fire") return { panel: "#2a0b30", border: "#4a1450", muted: "#c3a6c8", brand: "#f4a060" };
+  if (uiTheme === "meridian") return { panel: "#141a33", border: "#33416b", muted: "#a6afcc", brand: "#c8102e" };
+  if (uiTheme === "phosphor") return { panel: "#0c3a2c", border: "#1d5a46", muted: "#9cc4b4", brand: "#1aa860" };
   return { panel: "#141c2b", border: "#2a3a50", muted: "#7889a0", brand: "#e4002b" };
 }
 // ═══ PARSE ═══════════════════════════════════════════════════════════════════
@@ -6770,6 +6789,40 @@ const MIN_WINDOW_W = Math.ceil(MIN_APP_WIDTH * MIN_ZOOM) + APP_PAD_X * 2;
 // Shouldn't be able to happen"). A phone on its side is 844 to 932 wide, past MIN_WINDOW_W, and only portrait was gated. A
 // touch screen whose short side is under 600px is a phone (the smallest tablet held sideways is 744 tall), so it gets the gate
 // too; a tablet held sideways and any desktop window, however short, still get the app.
+// LIQUID GLASS (Moukden and Kirin, 2 December 2026), on the boxes laid over pictures only (ui.css, LIQUID GLASS, ON EVERY
+// BOX LAID OVER A PICTURE). On the panels it was tried first and taken out the same day ("shit performance but no
+// actual change"): behind them is the plain dark ground, which bends and blurs into itself, and every repaint ran the
+// filter over the whole of every panel. The recipe is rdev/liquid-glass-react's: the picture behind is pulled toward the
+// middle along the edges by a displacement map, split into red, green and blue a little apart there so the edge fringes
+// like a lens, and blurred lightly. Its component centres itself on its spot, measures its size once and sets its own
+// type, so the recipe is drawn here as one filter the boxes share.
+// The map is stretched to each box, so the bend grows with the box: one filter per height keeps it about the same size on
+// all of them. The boxes are much longer than they are high, so the map bends far less across than down.
+// Only Chrome and Edge draw a filter on what is behind an element; Safari drops the whole rule when one is named, and
+// Firefox ignores it. So the filter is named only where it is drawn (ux-refract on the page), and elsewhere the boxes are
+// frosted instead.
+const LENS_MAP = "data:image/svg+xml," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' preserveAspectRatio='none'><defs>" +
+  "<linearGradient id='x'><stop offset='0' stop-color='#8a0000'/><stop offset='.04' stop-color='#800000'/><stop offset='.96' stop-color='#800000'/><stop offset='1' stop-color='#760000'/></linearGradient>" +
+  "<linearGradient id='y' x2='0' y2='1'><stop offset='0' stop-color='#0000ff'/><stop offset='.3' stop-color='#000080'/><stop offset='.7' stop-color='#000080'/><stop offset='1' stop-color='#000000'/></linearGradient>" +
+  "</defs><rect width='400' height='400' fill='url(#x)'/><rect width='400' height='400' fill='url(#y)' style='mix-blend-mode:screen'/></svg>");
+// Each filter's bend, as a share of the box: the 56px facts and honours and a ground's tenants, a player's 88px facts, and
+// the match banner's 26px switch and buttons.
+const LENSES = [["ux-lens", -1], ["ux-lens-tall", -0.64], ["ux-lens-small", -0.6]], LENS_SPLIT = 0.15;
+const GlassFilter = () => (
+  <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+    {LENSES.map(([id, bend]) => (
+    <filter key={id} id={id} x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+      <feImage href={LENS_MAP} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="MAP" />
+      {[["R", "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", 1], ["G", "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0", 1 + LENS_SPLIT / 2],
+        ["B", "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0", 1 + LENS_SPLIT]].map(([c, m, k]) => [
+        <feDisplacementMap key={c + "d"} in="SourceGraphic" in2="MAP" scale={bend * k} xChannelSelector="R" yChannelSelector="B" result={c + "D"} />,
+        <feColorMatrix key={c + "m"} in={c + "D"} type="matrix" values={m} result={c} />])}
+      <feBlend in="G" in2="B" mode="screen" result="GB" />
+      <feBlend in="R" in2="GB" mode="screen" />
+    </filter>))}
+  </svg>);
+try { if (/\bChrome\/\d/.test(navigator.userAgent)) document.documentElement.classList.add("ux-refract"); } catch {}
 const APP_CSS = `
 /* A data-tip is named on hover by the warm tooltip (UxTips). The CSS tooltip that came before it drew a second box at
    once, beside every one; only the positioning it gave its element is kept. */
@@ -7713,8 +7766,8 @@ function AtlasMap({ pins, card, onOpen, focus, radius = 10, ver = ATLAS_HERE.til
 }
 export default function App() {
   const [tab, setTab] = useState("leagues");
-  const [uiTheme, setUiTheme] = useState(() => { if (!THEMES_ENABLED) return "default"; try { const v = localStorage.getItem("avium-theme"); return UI_THEME_IDS.has(v) ? v : OLD_THEMES[v] || "default"; } catch { return "default"; } });
-  useEffect(() => { if (!THEMES_ENABLED) return; try { localStorage.setItem("avium-theme", uiTheme); } catch {} }, [uiTheme]);
+  const [uiTheme, setUiTheme] = useState(() => { if (!THEMES_ENABLED) return UI_THEME_DEFAULT; try { const v = localStorage.getItem(ukey("avium-theme")); return UI_THEME_IDS.has(v) ? v : (!ARTERRA && OLD_THEMES[v]) || UI_THEME_DEFAULT; } catch { return UI_THEME_DEFAULT; } });
+  useEffect(() => { if (!THEMES_ENABLED) return; try { localStorage.setItem(ukey("avium-theme"), uiTheme); } catch {} }, [uiTheme]);
   // THE UNIVERSE (the top of this file, WORLD): this copy of the app is one universe's, and holds nothing of the other.
   // Where the code below still asks which it is, this is the answer; the switch between them is the shell's (goUniverse).
   const arterraOn = ARTERRA;
@@ -7724,7 +7777,7 @@ export default function App() {
   // What both universes share in this browser, kept in step when the other copy changes it: the theme and who is signed in.
   useEffect(() => {
     const on = (e) => {
-      if (e.key === "avium-theme" && UI_THEME_IDS.has(e.newValue)) setUiTheme(e.newValue);
+      if (e.key === ukey("avium-theme") && UI_THEME_IDS.has(e.newValue)) setUiTheme(e.newValue);
       if (e.key === SESSION_KEY) { const s = readSession(); setSession(s); if (!s) setScope(VIEWER); }
       if (e.key === SCOPE_KEY && e.newValue) { try { const c = JSON.parse(e.newValue); if (c?.role) setScope(c); } catch {} }
       if (e.key === "avium-viewer-mode") setViewMode(e.newValue === "on");
@@ -18165,10 +18218,10 @@ export default function App() {
           {uxMenu === "settings" && (<>
             <div className="ux-scrim" onClick={() => setUxMenu(null)} />
             <div className="ux-menu" role="menu" aria-label="Settings" onKeyDown={e => { if (e.key === "Escape") setUxMenu(null); }}>
-              {THEMES_ENABLED && !ARTERRA && (
+              {THEMES_ENABLED && (
                 <label className="ux-menu-item">Theme
                   <Sel value={uiTheme} onChange={e => setUiTheme(e.target.value)}>
-                    {UI_THEMES.map((th, i) => th ? <option key={th[0]} value={th[0]}>{th[1]}</option> : <option key={"r" + i} disabled>{"─".repeat(14)}</option>)}
+                    {themeOptions()}
                   </Sel></label>)}
               <div className="ux-menu-item" role="group" aria-label="Universe">Universe
                 <span className="ux-seg">{WORLDS.map(([w, l]) => (
@@ -18658,7 +18711,7 @@ export default function App() {
       {body}
     </section>);
   const uxPick = (label, value, options, onChange) => (
-    <label className="ux-pick"><Sel aria-label={label} value={value} onChange={e => onChange(e.target.value)}>
+    <label className="ux-pick"><Sel fit aria-label={label} value={value} onChange={e => onChange(e.target.value)}>
       {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</label>);
   const uxSeasonLabel = (y) => String(y);
   const uxSeasonName = (s) => (!COMP_SCOPE[s.comp] && /^\d{4}$/.test(s.season) ? uxSeasonLabel(+s.season) : s.season);
@@ -19411,7 +19464,7 @@ export default function App() {
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <div className="ux-col">
-          <section className="ux-panel ux-grow">
+          <section className="ux-panel ux-nat-panel">
             <div className="ux-pbody ux-nat-body">
               <div className={"ux-banner" + (photo ? "" : " ux-banner-kit")} style={{ ["--c1"]: c1, ["--c2"]: nt.secondaryColor || c1, color: ink }}>
                 {photo && <div className="ux-banner-photo"><StadiumImg name={st} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 0, border: "none" }} /></div>}
@@ -19818,7 +19871,7 @@ export default function App() {
   // and the selected man's card down the right ════
   // A select with groups (an untitled group is the options before the first heading).
   const uxPickG = (label, value, groups, onChange) => (
-    <label className="ux-pick"><Sel aria-label={label} value={value} onChange={e => onChange(e.target.value)}>
+    <label className="ux-pick"><Sel fit aria-label={label} value={value} onChange={e => onChange(e.target.value)}>
       {groups.map(([g, opts], i) => g
         ? <optgroup key={g} label={g}>{opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</optgroup>
         : <Fragment key={"g" + i}>{opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Fragment>)}</Sel>{uxIcon("caret", "ux-xs")}</label>);
@@ -19873,8 +19926,10 @@ export default function App() {
     // with season whenever possible."): the same columns in both, OVR and Value included, the club taking what is left.
     // Career's Seasons sits between the club and OVR, so from OVR to Avg every column is in the same place in both.
     const career = view === "career", STATS = [48, 44, 44, 48, 48, 48];
-    const COLS = [40, 200, 88, 52, 80, null, ...(career ? [64] : []), 60, 84, ...STATS, 60, 60];
-    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 160;
+    // FIT AT 1512 (Moukden and Kirin, 2 December 2026): the name 160, Nat 68 (a crest and a code), Value 72 ($199.8M), and the
+    // club 110 before the list scrolls; a long name slides or fades instead of widening the list for everyone.
+    const COLS = [40, 160, 88, 52, 68, null, ...(career ? [64] : []), 60, 72, ...STATS, 60, 60];
+    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 110;
     const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
       S("club", "Club", null, true), ...(career ? [S("yrs", "Seasons", "ux-c")] : []), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"),
       ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
@@ -20238,9 +20293,12 @@ export default function App() {
     // possible. Clubs / NT whenever possible"): the same rank, name and value columns, a club's Nation and League as wide
     // as a national side's Conference, and the squad columns and the money columns each 590 wide, so nothing moves when
     // the view changes. The money columns were cut to the widest figure the books hold (Fanbase 2,600,961).
-    const SQUAD = [44, 44, 44, 44, 60, 148, 120, 86], MONEY = [90, 90, 124, 96, 90, 100];
+    // FIT AT 1512 (Moukden and Kirin, 2 December 2026: "Why does CITY get so much space?"): City cut from 148 to 104, the
+    // widest city (Ciudad de Aurora, 89px in the app's face) and its padding; the money columns cut to match at 546; and the
+    // club's name given 170 before the list scrolls, where the widest is 191 with its crest (a few outliers slide instead).
+    const SQUAD = [44, 44, 44, 44, 60, 104, 120, 86], MONEY = [84, 84, 116, 86, 84, 92];
     const COLS = [40, null, ...(nt ? [260] : [66, 194]), ...(fin ? MONEY : SQUAD), 64];
-    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 214;
+    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 170;
     const setView = (v) => { if ((v === "nt") === nt) return; setUxTmView(v); setUxTmNat(""); setUxTmLg(""); setUxTmPick(null);
       uxTmTop.current = 0; if (uxTmBox.current) uxTmBox.current.scrollTop = 0; };
     const dash = <span className="ux-dim">&#8211;</span>;
@@ -24127,8 +24185,9 @@ export default function App() {
   const uxPl = uxPlayerName ? uxPlayerData(uxPlayerName) : null;
 
   return (
-    <div data-theme={ARTERRA ? "default" : uiTheme} data-comp={ARTERRA ? undefined : tChromeComp()} data-universe={WORLD} className="app-root" style={{ ...ui, background: "var(--chrome-bg)", color: "var(--ui-text)", height: "100vh", padding: 0 }}>
+    <div data-theme={uiTheme} data-comp={ARTERRA ? undefined : tChromeComp()} data-universe={WORLD} className="app-root" style={{ ...ui, background: "var(--chrome-bg)", color: "var(--ui-text)", height: "100vh", padding: 0 }}>
       <style>{APP_CSS}</style>
+      <GlassFilter />
       <div className="width-gate ux-gate" role="alert">
         <img src={headerImg} alt="Avium Football Engine" />
         <h1>Wrong Window Shape</h1>
@@ -25003,11 +25062,10 @@ export default function App() {
             grew to its content, which on a page that cannot scroll meant a long enough squad pushed
             the export control off the bottom of the screen with no way to reach it. */}
         {tab === "utilities" && (<div style={{ height: ROSTER_PANEL_H, overflowY: "auto", scrollbarGutter: "stable", paddingRight: 4 }}>
-          {THEMES_ENABLED && !ARTERRA && (<><div style={{ ...panelHead, marginBottom: 8 }}><PanelTitle>Theme</PanelTitle></div>
+          {THEMES_ENABLED && (<><div style={{ ...panelHead, marginBottom: 8 }}><PanelTitle>Theme</PanelTitle></div>
           <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
             <Sel value={uiTheme} onChange={e => setUiTheme(e.target.value)} style={{ ...inp, flex: 1 }}>
-              {UI_THEMES.map((t, i) => t ? <option key={t[0]} value={t[0]}>{t[1]}</option>
-                                          : <option key={`r${i}`} disabled>{"\u2500".repeat(18)}</option>)}
+              {themeOptions()}
             </Sel>
           </div></>)}
           {/* The Abstract Match Engine panel was here -- the last way into that simulation from
@@ -26691,7 +26749,7 @@ export default function App() {
                     <div className="ux-lm-photo" style={{ backgroundImage: hasGroundPhoto ? stadiumBg(venue) : venueArt }} aria-hidden="true" />
                     {/* THE THEME'S OWN BAND, over the ground the competition is played at. Theme-exclusive: the standard
                         theme has no file, and a theme shipping no match banner removes it on load failure. */}
-                    {(uiTheme === "nichirin" ? tArtOf(m?.tourn?.target) : uiTheme !== "default") && (
+                    {(uiTheme === "nichirin" ? tArtOf(m?.tourn?.target) : THEME_ART.has(uiTheme)) && (
                       <img className="ux-lm-art" src={themeArtSrc(uiTheme === "nichirin" ? tArtOf(m?.tourn?.target) : uiTheme, false)} alt=""
                            onError={(e) => { e.currentTarget.style.display = "none"; }} />)}
                     <div className="ux-lm-venue">

@@ -9,24 +9,38 @@
 // search bars. The registry filters at least"); the select counts as still focused while it is, so a Sheet cell does
 // not close under it. A pick is written to the select and announced with a real change event, so onChange reads
 // e.target.value as it always has.
-import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 const fold = (x) => String(x).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const readOpts = (s) => [...s.options].map((o) => ({ v: o.value, l: o.textContent, g: o.parentElement?.tagName === "OPTGROUP" ? o.parentElement.label : null,
+// An option may carry a picture in front of its words (data-icon, a URL): the theme picker's competition badges.
+const readOpts = (s) => [...s.options].map((o) => ({ v: o.value, l: o.textContent, ic: o.dataset.icon || null, g: o.parentElement?.tagName === "OPTGROUP" ? o.parentElement.label : null,
   off: o.disabled || !!o.parentElement?.disabled || o.hidden }));
 const setValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-const ROW = 30, HEAD = 24, FIND_OVER = 10, FIND_H = 38;
+const ROW = 30, HEAD = 32, FIND_OVER = 10, FIND_H = 38;
 
-export const Sel = forwardRef(function Sel({ onMouseDown, onKeyDown, onBlur, onTouchStart, onTouchEnd, children, ...rest }, ref) {
+// fit: the select is as wide as the choice it shows, measured in its own face, rather than its longest option (Moukden and
+// Kirin, 2 December 2026: "make the button sizes adjust automatically"). Measured again when the choice or the face changes.
+let measure = null;
+const fitWidth = (s) => {
+  const o = s.options[s.selectedIndex]; if (!o) return;
+  const cs = getComputedStyle(s);
+  measure = measure || document.createElement("canvas").getContext("2d");
+  measure.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const w = measure.measureText(o.textContent || "").width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+    + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+  s.style.width = Math.ceil(w + 2) + "px";
+};
+export const Sel = forwardRef(function Sel({ onMouseDown, onKeyDown, onBlur, onTouchStart, onTouchEnd, children, fit, ...rest }, ref) {
   const el = useRef(null), menu = useRef(null), inp = useRef(null), touch = useRef(null), showRef = useRef(null), openedAt = useRef(0);
   const [m, setM] = useState(null);                        // open: { opts, at, hi, q }
   const close = () => setM(null);
-  // where the list stands: under the whole field (a select styled inside a .ux-pick is narrower than the box drawn round
+  // A short list (ten or fewer, no search box) is shown whole whenever the window has the room, never scrolled (Moukden and
+// Kirin, 2 December 2026, of the theme picker). Where the list stands: under the whole field (a select styled inside a .ux-pick is narrower than the box drawn round
   // it), or over it when the window's foot is nearer
   const place = (s, opts) => {
     const r = (s.closest(".ux-pick") || s).getBoundingClientRect(), heads = new Set(opts.map(o => o.g).filter(Boolean)).size, find = opts.length > FIND_OVER;
-    const want = Math.min(find ? 380 : 330, opts.length * ROW + heads * HEAD + 10 + (find ? FIND_H : 0)), below = window.innerHeight - r.bottom - 10, above = r.top - 10;
+    const want = find ? Math.min(380, opts.length * ROW + heads * HEAD + 10 + FIND_H) : opts.length * ROW + heads * HEAD + 10, below = window.innerHeight - r.bottom - 10, above = r.top - 10;
     const width = Math.min(340, Math.max(r.width, find ? 220 : 150)), left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8));
     const down = below >= Math.min(want, 200) || below >= above;
     return { left, minWidth: width, maxHeight: Math.max(120, Math.min(want, down ? below : above)), ...(down ? { top: r.bottom + 4 } : { bottom: window.innerHeight - r.top + 4 }) };
@@ -38,6 +52,12 @@ export const Sel = forwardRef(function Sel({ onMouseDown, onKeyDown, onBlur, onT
     openedAt.current = performance.now(); setM({ opts, at, hi: Math.max(0, cur), q: "", find: opts.length > FIND_OVER });
   };
   showRef.current = show;
+  useLayoutEffect(() => {
+    const s = el.current; if (!fit || !s) return;
+    fitWidth(s);
+    let live = true; document.fonts?.ready?.then(() => { if (live && el.current) fitWidth(el.current); });
+    return () => { live = false; };
+  });
   const setRef = useCallback((node) => {
     el.current = node;
     if (node) node.showPicker = () => showRef.current();      // the Sheet's editors open their list as they appear
@@ -122,6 +142,7 @@ export const Sel = forwardRef(function Sel({ onMouseDown, onKeyDown, onBlur, onT
             <div role="option" aria-selected={o.v === val} aria-disabled={o.off || undefined} data-hi={i === m.hi ? "1" : undefined}
               className={"ux-sel-o" + (i === m.hi ? " ux-on" : "") + (o.v === val ? " ux-cur" : "") + (o.off ? " ux-off" : "")}
               onMouseEnter={() => setM(x => (x ? { ...x, hi: i } : x))} onClick={() => pick(o)}>
+              {o.ic && <img className="ux-sel-ic" src={o.ic} alt="" width="18" height="18" />}
               <span>{o.l}</span>
               {o.v === val && <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>}
             </div>

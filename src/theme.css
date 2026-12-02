@@ -270,27 +270,6 @@ html { font-variant-numeric: tabular-nums; }
   --ui-zone-none: #8892a6;
 }
 
-/* ── ARTERRA'S OWN ACCENT (src/data/worlds.js; DESIGN.md, The two universes) ─────────────────────
-   The copy of the app that is Arterra's wears the two colours of Arterra's badge wherever Avium's wears its brand: the
-   badge's green as the accent, its gold where a champion is named, so nobody mistakes which universe is on screen.
-   On the root with its universe, which outranks a theme's own rule. */
-.app-root[data-universe="arterra"] {
-  --chrome-brand: #007c58;
-  --chrome-brand-11: #007c5811;
-  --chrome-brand-14: #007c5814;
-  --chrome-brand-1a: #007c581a;
-  --chrome-brand-20: #007c5820;
-  --chrome-brand-22: #007c5822;
-  --chrome-brand-33: #007c5833;
-  --chrome-brand-44: #007c5844;
-  --chrome-brand-66: #007c5866;
-  --chrome-brand-88: #007c5888;
-  --chrome-gold: #fad354;
-  --chrome-gold-11: #fad35411;
-  --chrome-gold-22: #fad35422;
-  --chrome-gold-44: #fad35444;
-  --chrome-gold-66: #fad35466;
-}
 
 /* ── THE CLUB WORLD CUP AND THE CLUB WORLD SHIELD (Moukden and Kirin, 30 November 2026) ─────────────────────────────────
    The 1936 posters' look (Avium Season Preview: build_qualifiers.py, build_covers.py) on the app: a navy sky with the
@@ -547,7 +526,7 @@ html { font-variant-numeric: tabular-nums; }
 [data-theme="nichirin"] .ux-app { background: var(--nch-ground) right top / cover no-repeat, var(--chrome-bg); }
 [data-theme="nichirin"] .ux-topbar { background: rgba(7, 6, 10, .8); }
 [data-theme="nichirin"] .ux-pagebar { background: rgba(7, 6, 10, .55); }
-[data-theme="nichirin"] .ux-panel { border-radius: 3px; border-color: var(--chrome-border); background: rgba(18, 16, 22, .92); box-shadow: none; }
+[data-theme="nichirin"] .ux-panel { border-radius: 3px; border-color: var(--chrome-border); background: var(--ux-glass); box-shadow: none; }
 [data-theme="nichirin"] :is(.ux-pt, .ux-pb-title h1) { background: var(--nch-corona); -webkit-background-clip: text; background-clip: text; color: transparent; }
 [data-theme="nichirin"] .ux-pt { font-family: var(--nch-show); font-weight: 800; font-size: 12px; letter-spacing: .06em; }
 [data-theme="nichirin"] :is(.ux-grp-h, .ux-lm-h) { color: var(--nch-c1); }
@@ -561,3 +540,222 @@ html { font-variant-numeric: tabular-nums; }
 [data-theme="nichirin"] .ux-lm-side { background: rgba(14, 12, 18, .98); border-left-color: var(--chrome-border); }
 [data-theme="nichirin"] .ux-lm-ground.ux-lm-pic .ux-lm-art { height: 38px; max-width: 90%; top: -2px; filter: none; }
 [data-theme="nichirin"] .ux-lm-art { filter: none; }
+
+/* ── THE STANDARD THEMES: IGNIS, RADIANT AND THE CONFEDERATIONS (Moukden and Kirin, 2 December 2026: "implement as themes, with
+   appropriate accents and such, Ignis keeping the standard"; the grounds by the Nichirin session, design/conf-themes.py).
+   Purely cosmetic: a ground and the chrome's colours, and nothing else; no match art, no face, no competition follows them.
+   Each ground is drawn like Nichirin's: its subject off the top right, the left and the bottom kept quiet for the content.
+   Radiant is Arterra's badge (its gold ring and sphinx wing, its green and gold) and Arterra's default; it replaces the
+   green and gold Arterra's copy used to force over every theme, so each Standard theme keeps its own accent there too. The colours are each confederation's badge's (public/avium/leagues): Firmament the EUFA's lapis, teal and gold (Evria),
+   Signal Fire the VAFC's plum and beacon orange (Valtheria), Meridian CONSEAF's navy and red (Elysia), Phosphor the PFA's
+   deep sea green and lime (Pelagonia). The panels are the app's own see-through ones in each theme's colour. Where white
+   on the accent falls under 4.5:1 the accent's ink is the ground's dark instead. */
+[data-theme="radiant"] {
+  --chrome-bg: #021710;
+  --chrome-bg-08: #02171008;
+  --chrome-bg-dd: #021710dd;
+  --chrome-bg2: #010f0a;
+  --chrome-bg3: #05201a;
+  --chrome-panel: #0a2a20;
+  --chrome-panel-08: #0a2a2008;
+  --chrome-panel-66: #0a2a2066;
+  --chrome-border: #1a4a3a;
+  --chrome-border-33: #1a4a3a33;
+  --chrome-border-66: #1a4a3a66;
+  --chrome-border-88: #1a4a3a88;
+  --chrome-muted: #a8c8b6;
+  --chrome-muted-22: #a8c8b622;
+  --chrome-muted-33: #a8c8b633;
+  --chrome-muted-44: #a8c8b644;
+  --chrome-muted-66: #a8c8b666;
+  --chrome-muted-80: #a8c8b680;
+  --chrome-muted-88: #a8c8b688;
+  --chrome-brand: #007c58;
+  --chrome-brand-11: #007c5811;
+  --chrome-brand-14: #007c5814;
+  --chrome-brand-1a: #007c581a;
+  --chrome-brand-20: #007c5820;
+  --chrome-brand-22: #007c5822;
+  --chrome-brand-33: #007c5833;
+  --chrome-brand-44: #007c5844;
+  --chrome-brand-66: #007c5866;
+  --chrome-brand-88: #007c5888;
+  --chrome-gold: #fad354;
+  --chrome-gold-11: #fad35411;
+  --chrome-gold-22: #fad35422;
+  --chrome-gold-44: #fad35444;
+  --chrome-gold-66: #fad35466;
+  --chrome-champion-glow: #1f1c08;
+  --ui-on-accent: #ffffff;
+  --ui-on-accent-cc: #ffffffcc;
+  --theme-ground: url('./themes/radiant.svg');
+}
+[data-theme="firmament"] {
+  --chrome-bg: #04060c;
+  --chrome-bg-08: #04060c08;
+  --chrome-bg-dd: #04060cdd;
+  --chrome-bg2: #03050a;
+  --chrome-bg3: #070b16;
+  --chrome-panel: #0a2558;
+  --chrome-panel-08: #0a255808;
+  --chrome-panel-66: #0a255866;
+  --chrome-border: #1d4f9c;
+  --chrome-border-33: #1d4f9c33;
+  --chrome-border-66: #1d4f9c66;
+  --chrome-border-88: #1d4f9c88;
+  --chrome-muted: #9fb4d8;
+  --chrome-muted-22: #9fb4d822;
+  --chrome-muted-33: #9fb4d833;
+  --chrome-muted-44: #9fb4d844;
+  --chrome-muted-66: #9fb4d866;
+  --chrome-muted-80: #9fb4d880;
+  --chrome-muted-88: #9fb4d888;
+  --chrome-brand: #4fa3b8;
+  --chrome-brand-11: #4fa3b811;
+  --chrome-brand-14: #4fa3b814;
+  --chrome-brand-1a: #4fa3b81a;
+  --chrome-brand-20: #4fa3b820;
+  --chrome-brand-22: #4fa3b822;
+  --chrome-brand-33: #4fa3b833;
+  --chrome-brand-44: #4fa3b844;
+  --chrome-brand-66: #4fa3b866;
+  --chrome-brand-88: #4fa3b888;
+  --chrome-gold: #ffd27a;
+  --chrome-gold-11: #ffd27a11;
+  --chrome-gold-22: #ffd27a22;
+  --chrome-gold-44: #ffd27a44;
+  --chrome-gold-66: #ffd27a66;
+  --chrome-champion-glow: #1c1a0a;
+  --ui-on-accent: #04060c;
+  --ui-on-accent-cc: #04060ccc;
+  --theme-ground: url('./themes/firmament.svg');
+}
+[data-theme="signal-fire"] {
+  --chrome-bg: #0c0310;
+  --chrome-bg-08: #0c031008;
+  --chrome-bg-dd: #0c0310dd;
+  --chrome-bg2: #08020b;
+  --chrome-bg3: #140619;
+  --chrome-panel: #2a0b30;
+  --chrome-panel-08: #2a0b3008;
+  --chrome-panel-66: #2a0b3066;
+  --chrome-border: #4a1450;
+  --chrome-border-33: #4a145033;
+  --chrome-border-66: #4a145066;
+  --chrome-border-88: #4a145088;
+  --chrome-muted: #c3a6c8;
+  --chrome-muted-22: #c3a6c822;
+  --chrome-muted-33: #c3a6c833;
+  --chrome-muted-44: #c3a6c844;
+  --chrome-muted-66: #c3a6c866;
+  --chrome-muted-80: #c3a6c880;
+  --chrome-muted-88: #c3a6c888;
+  --chrome-brand: #f4a060;
+  --chrome-brand-11: #f4a06011;
+  --chrome-brand-14: #f4a06014;
+  --chrome-brand-1a: #f4a0601a;
+  --chrome-brand-20: #f4a06020;
+  --chrome-brand-22: #f4a06022;
+  --chrome-brand-33: #f4a06033;
+  --chrome-brand-44: #f4a06044;
+  --chrome-brand-66: #f4a06066;
+  --chrome-brand-88: #f4a06088;
+  --chrome-gold: #ffb070;
+  --chrome-gold-11: #ffb07011;
+  --chrome-gold-22: #ffb07022;
+  --chrome-gold-44: #ffb07044;
+  --chrome-gold-66: #ffb07066;
+  --chrome-champion-glow: #2a0e10;
+  --ui-on-accent: #0c0310;
+  --ui-on-accent-cc: #0c0310cc;
+  --theme-ground: url('./themes/signal-fire.svg');
+}
+[data-theme="meridian"] {
+  --chrome-bg: #05060e;
+  --chrome-bg-08: #05060e08;
+  --chrome-bg-dd: #05060edd;
+  --chrome-bg2: #03040a;
+  --chrome-bg3: #0a0c18;
+  --chrome-panel: #141a33;
+  --chrome-panel-08: #141a3308;
+  --chrome-panel-66: #141a3366;
+  --chrome-border: #33416b;
+  --chrome-border-33: #33416b33;
+  --chrome-border-66: #33416b66;
+  --chrome-border-88: #33416b88;
+  --chrome-muted: #a6afcc;
+  --chrome-muted-22: #a6afcc22;
+  --chrome-muted-33: #a6afcc33;
+  --chrome-muted-44: #a6afcc44;
+  --chrome-muted-66: #a6afcc66;
+  --chrome-muted-80: #a6afcc80;
+  --chrome-muted-88: #a6afcc88;
+  --chrome-brand: #c8102e;
+  --chrome-brand-11: #c8102e11;
+  --chrome-brand-14: #c8102e14;
+  --chrome-brand-1a: #c8102e1a;
+  --chrome-brand-20: #c8102e20;
+  --chrome-brand-22: #c8102e22;
+  --chrome-brand-33: #c8102e33;
+  --chrome-brand-44: #c8102e44;
+  --chrome-brand-66: #c8102e66;
+  --chrome-brand-88: #c8102e88;
+  --chrome-gold: #f7c4b4;
+  --chrome-gold-11: #f7c4b411;
+  --chrome-gold-22: #f7c4b422;
+  --chrome-gold-44: #f7c4b444;
+  --chrome-gold-66: #f7c4b466;
+  --chrome-champion-glow: #2a0a12;
+  --ui-on-accent: #ffffff;
+  --ui-on-accent-cc: #ffffffcc;
+  --theme-ground: url('./themes/meridian.svg');
+}
+[data-theme="phosphor"] {
+  --chrome-bg: #03100d;
+  --chrome-bg-08: #03100d08;
+  --chrome-bg-dd: #03100ddd;
+  --chrome-bg2: #020b09;
+  --chrome-bg3: #061814;
+  --chrome-panel: #0c3a2c;
+  --chrome-panel-08: #0c3a2c08;
+  --chrome-panel-66: #0c3a2c66;
+  --chrome-border: #1d5a46;
+  --chrome-border-33: #1d5a4633;
+  --chrome-border-66: #1d5a4666;
+  --chrome-border-88: #1d5a4688;
+  --chrome-muted: #9cc4b4;
+  --chrome-muted-22: #9cc4b422;
+  --chrome-muted-33: #9cc4b433;
+  --chrome-muted-44: #9cc4b444;
+  --chrome-muted-66: #9cc4b466;
+  --chrome-muted-80: #9cc4b480;
+  --chrome-muted-88: #9cc4b488;
+  --chrome-brand: #1aa860;
+  --chrome-brand-11: #1aa86011;
+  --chrome-brand-14: #1aa86014;
+  --chrome-brand-1a: #1aa8601a;
+  --chrome-brand-20: #1aa86020;
+  --chrome-brand-22: #1aa86022;
+  --chrome-brand-33: #1aa86033;
+  --chrome-brand-44: #1aa86044;
+  --chrome-brand-66: #1aa86066;
+  --chrome-brand-88: #1aa86088;
+  --chrome-gold: #a8e08a;
+  --chrome-gold-11: #a8e08a11;
+  --chrome-gold-22: #a8e08a22;
+  --chrome-gold-44: #a8e08a44;
+  --chrome-gold-66: #a8e08a66;
+  --chrome-champion-glow: #0e2a12;
+  --ui-on-accent: #03100d;
+  --ui-on-accent-cc: #03100dcc;
+  --theme-ground: url('./themes/phosphor.svg');
+}
+/* Ignis is the standard theme with its ground (Ignis Prime, Avium's star, and Umbra Magna beside it): the chrome's colours are
+   the standard's, untouched. Arterra has these themes too, Radiant its default (App.tsx, UI_THEME_GROUPS). */
+[data-theme="default"] { --theme-ground: url('./themes/ignis.svg'); }
+:is([data-theme="default"], [data-theme="radiant"], [data-theme="firmament"], [data-theme="signal-fire"], [data-theme="meridian"], [data-theme="phosphor"]) .ux-app {
+  background: var(--theme-ground) right top / cover no-repeat, var(--chrome-bg); }
+:is([data-theme="default"], [data-theme="radiant"], [data-theme="firmament"], [data-theme="signal-fire"], [data-theme="meridian"], [data-theme="phosphor"]) .ux-topbar {
+  background: color-mix(in srgb, var(--chrome-bg2) 80%, transparent); }
+:is([data-theme="default"], [data-theme="radiant"], [data-theme="firmament"], [data-theme="signal-fire"], [data-theme="meridian"], [data-theme="phosphor"]) .ux-pagebar {
+  background: color-mix(in srgb, var(--chrome-bg3) 55%, transparent); }
