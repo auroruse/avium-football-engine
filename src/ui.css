@@ -959,8 +959,6 @@
 .ux-tpool .ux-tbl th:first-child, .ux-tpool .ux-tbl td:first-child { padding-left: 6px; }
 .ux-tie.ux-tie-f { border-color: color-mix(in srgb, var(--ux-gold) 45%, var(--ux-line)); }
 .ux-tie-f .ux-tie-s.ux-won { color: var(--ux-gold); }
-.ux-brk-lbl { margin: 10px 12px 4px; }
-.ux-brk.ux-brk-de { min-height: 0; }
 .ux-ldr-v.ux-ldr-t { font-size: 12px; font-weight: 500; color: var(--ux-text-2); }
 .ux-ldr .ux-gold { color: var(--ux-gold); font-weight: 600; }
 /* A tournament's Overview and Rules give the side column more of the window than a competition does, so the fixtures beside
@@ -974,6 +972,24 @@
 .ux-brk.ux-tbrk .ux-brk-col { min-width: 160px; }
 .ux-brk-ties.ux-brk-fin { justify-content: center; gap: 6px; }
 .ux-brk-h.ux-brk-sub { margin-top: 14px; }
+/* A double elimination's half, whole: --n ties in its tallest column share the panel's height, a row never under 17px or
+   over 26px; a column never under 78px, and under 140px it names sides by code. */
+.ux-pbody.ux-brk-box { container-type: size; }
+.ux-brk.ux-brk-fit { --r: clamp(17px, calc((100cqh - 36px - var(--n) * 3px - (var(--n) - 1) * 4px) / (var(--n) * 2)), 26px);
+  height: 100%; min-height: min-content; min-width: min-content; justify-content: center; gap: 8px; padding-bottom: 10px; }
+.ux-brk-fit .ux-brk-col { min-width: 78px; max-width: 230px; container-type: inline-size; }
+.ux-brk-fit .ux-brk-h { white-space: nowrap; }
+.ux-brk-fit .ux-brk-ties { gap: 4px; }
+.ux-brk-fit .ux-tie { flex: none; }
+.ux-brk-fit .ux-tie-s { grid-template-columns: 14px minmax(0, 1fr) auto auto; column-gap: 5px; height: var(--r); padding: 0 6px; font-size: 11.5px; }
+.ux-tie.ux-tie-nil { visibility: hidden; }
+.ux-brk-fit .ux-tie-nm { display: none; }
+/* A code is never faded: only a name too long for its column is. */
+.ux-brk-fit .ux-fx { -webkit-mask-image: none; mask-image: none; }
+@container (min-width: 140px) { .ux-brk-fit .ux-tie-nm { display: inline; } .ux-brk-fit .ux-tie-cd { display: none; }
+  .ux-brk-fit .ux-fx { -webkit-mask-image: var(--ux-fade); mask-image: var(--ux-fade); } }
+/* The upper bracket's middle: its final level with the two semi-finals, the grand final under it. */
+.ux-brk-fit .ux-brk-mid .ux-brk-ties { display: grid; grid-template-rows: 1fr auto 1fr; grid-template-columns: minmax(0, 1fr); }
 /* A refusal or a failed save: a note in the corner until it is clicked away. */
 .ux-toast { position: fixed; right: 16px; bottom: 16px; z-index: 90; max-width: 440px; padding: 10px 14px; border-radius: 8px; background: var(--ux-panel);
   border: 1px solid color-mix(in srgb, var(--ux-loss) 55%, var(--ux-line)); color: var(--ux-text); font-size: 12px; line-height: 1.45;

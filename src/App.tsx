@@ -10045,6 +10045,7 @@ export default function App() {
   const [tPsComp, setTPsComp] = useState("");            // a season's Player Stats: "" every competition, a division's index, or "cup"
   const [tSetupTab, setTSetupTab] = useState("");         // New Tournament: the stage whose settings are shown
   const [tSidesTab, setTSidesTab] = useState(null);       // a Custom Tournament's Sides: "picked", "league", or null to follow the count
+  const [tBrkHalf, setTBrkHalf] = useState("upper");     // a double elimination's Overview: the half of the bracket shown
   const [tCompPick, setTCompPick] = useState("0");        // a season's Overview: the division shown, or "cup"
   const [tSidesQ, setTSidesQ] = useState("");
   const [tDelArm, setTDelArm] = useState(null);           // the result whose Delete has been clicked once
@@ -22822,7 +22823,7 @@ export default function App() {
     </>);
   };
   // A knockout tie's line in the bracket: crest, name, the legs in small, the score, a shoot-out's in brackets.
-  const uxTTieSide = (m, home) => {
+  const uxTTieSide = (m, home, fit) => {
     const t = home ? m.home : m.away, r = m.result, w = r && !r.partial ? koWinner(m) : null;
     let g = null, legs = null, pen = null;
     if (r) {
@@ -22833,8 +22834,9 @@ export default function App() {
     }
     return (
       <div className={"ux-tie-s" + (t && w === t ? " ux-won" : "")}>
-        {t ? <TeamCrest team={t} size={16} /> : <span />}
-        <span className="ux-fx">{t ? t.name : m.bye ? "Bye" : "TBD"}</span>
+        {t ? <TeamCrest team={t} size={fit ? 14 : 16} /> : <span />}
+        {fit && t ? <span className="ux-fx" title={t.name}><span className="ux-tie-nm">{t.name}</span><span className="ux-tie-cd">{abbr(t.name, t.code)}</span></span>
+          : <span className="ux-fx">{t ? t.name : m.bye ? "Bye" : "TBD"}</span>}
         {legs ? <small style={mono}>{legs.join(" ")}</small> : <span />}
         <b style={mono}>{g ?? ""}{pen != null && <small> ({pen})</small>}</b>
       </div>);
@@ -22854,15 +22856,34 @@ export default function App() {
           <div className="ux-brk-ties ux-brk-fin">{tie(wb[wb.length - 1].matches[0], true)}
             {ko.thirdPlace && <><div className="ux-brk-h ux-brk-sub">Third Place</div>{tie(ko.thirdPlace)}</>}</div></div>
       </div></div>);
+    // A DOUBLE ELIMINATION, ONE HALF AT A TIME AND WHOLE (Moukden and Kirin, 2 December 2026: "either show all of the upper
+    // bracket or all of the lower bracket, with a toggle. For screenshots. For smaller devices make it scrollable"). The
+    // rows shrink to the panel's height; the upper bracket runs in from both sides to its final, so its first round is
+    // half as tall; a column too narrow for names shows codes. Past the smallest row and column, the panel scrolls.
     const reset = ko.reset && (ko.reset.home || ko.reset.away);
-    return (
-      <div className="ux-pbody">
-        <div className="ux-grp-h ux-brk-lbl">Upper Bracket</div>
-        <div className="ux-brk ux-brk-de">{wb.map((r, i) => col(uxTitle(r.name), r.matches, "w" + i))}
-          {ko.grandFinal && col("Grand Final", [ko.grandFinal], "gf", !reset)}{reset && col("Reset Match", [ko.reset], "rs", true)}</div>
-        <div className="ux-grp-h ux-brk-lbl">Lower Bracket</div>
-        <div className="ux-brk ux-brk-de">{ko.losers.filter(r => r.matches.some(m => m.home || m.away || m.result)).map((r, i) => col(uxTitle(r.name), r.matches, "l" + i))}</div>
-      </div>);
+    const fitTie = (m, key, fin, nil) => (
+      <div key={key} className={"ux-tie" + (fin ? " ux-tie-f" : "") + (nil ? " ux-tie-nil" : "")}>{uxTTieSide(m, true, true)}{uxTTieSide(m, false, true)}</div>);
+    const fitCol = (title, matches, key, nil) => (
+      <div key={key} className="ux-brk-col"><div className="ux-brk-h">{title}</div>
+        <div className="ux-brk-ties">{matches.map((m, i) => fitTie(m, i, false, nil(m, i)))}</div></div>);
+    const fitBox = (n, cols) => <div className="ux-pbody ux-brk-box"><div className="ux-brk ux-brk-fit" style={{ "--n": Math.max(2, n) }}>{cols}</div></div>;
+    if (tBrkHalf === "lower") {
+      // A first-round tie fed by a bye is never played; it keeps its place, unseen, so the columns stay level.
+      const w0 = wb[0].matches, nil = (ri) => (m, i) => !!m.bye || (ri === 0 && !!(w0[i]?.bye || w0[w0.length - 1 - i]?.bye));
+      const rds = ko.losers.map((r, ri) => ({ r, ri })).filter(({ r, ri }) => !r.matches.every(nil(ri)));
+      return fitBox(Math.max(...rds.map(({ r }) => r.matches.length)),
+        rds.map(({ r, ri }) => fitCol(uxTitle(r.name).replace(/^LB /, ""), r.matches, "l" + ri, nil(ri))));
+    }
+    const early = wb.slice(0, -1), last = wb[wb.length - 1], bye = (m) => !!m.bye;
+    const side = (k) => early.map((r, i) => { const h = r.matches.length / 2; return fitCol(uxTitle(r.name), r.matches.slice(k * h, (k + 1) * h), k + "w" + i, bye); });
+    return fitBox((early[0]?.matches.length || 2) / 2, <>
+      {side(0)}
+      <div className="ux-brk-col ux-brk-mid"><div className="ux-brk-h">{uxTitle(last.name)}</div>
+        <div className="ux-brk-ties"><span />{fitTie(last.matches[0], "f")}
+          <div>{ko.grandFinal && <><div className="ux-brk-h ux-brk-sub">Grand Final</div>{fitTie(ko.grandFinal, "gf", !reset)}</>}
+            {reset && <><div className="ux-brk-h ux-brk-sub">Reset Match</div>{fitTie(ko.reset, "rs", true)}</>}</div></div></div>
+      {side(1).reverse()}
+    </>);
   };
   // A knockout score the way every score in the app is written: a shoot-out a P, extra time without one AET; two legs on
   // aggregate with each leg on hover, a tie settled on away goals AG, and a first leg alone marked L1.
@@ -23116,7 +23137,9 @@ export default function App() {
     return (
       <div className="ux-body ux-tsplit ux-tsplit-n">
         <section className="ux-panel ux-grow">
-          <div className="ux-ph"><h2 className="ux-pt">{isKO ? (tKO.losers ? "Double Elimination" : tConfig.stages?.[1] || "Knockout") : tGroups.length === 1 ? "League" : tConfig.stages?.[0] || "Group Stage"}</h2></div>
+          <div className="ux-ph"><h2 className="ux-pt">{isKO ? (tKO.losers ? "Double Elimination" : tConfig.stages?.[1] || "Knockout") : tGroups.length === 1 ? "League" : tConfig.stages?.[0] || "Group Stage"}</h2>
+            {isKO && tKO.losers && <div className="ux-seg" role="group" aria-label="Bracket">{[["upper", "Upper"], ["lower", "Lower"]].map(([v, l]) => (
+              <button key={v} type="button" className={"ux-btnreset" + (tBrkHalf === v ? " ux-on" : "")} aria-pressed={tBrkHalf === v} onClick={() => setTBrkHalf(v)}>{l}</button>))}</div>}</div>
           {isKO ? uxTBracket() : uxTGroupsView()}
         </section>
         <div className="ux-col">
