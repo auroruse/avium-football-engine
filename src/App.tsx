@@ -2827,16 +2827,19 @@ const HID_TIP = "Hidden From Everyone But You";
 // than copied, so editing one can never leave the other behind. Two separate scales meant an 86 was
 // blue as text and cyan as a block, and the low end was flat grey where a bad match rating is red.
 const ovrHex = (v) => ratingColor((Number(v) || 0) / 10);
-// METAL. Six tiers, and the tier is the thing the reader is actually reading -- a continuous colour
+// METAL. Nine tiers, and the tier is the thing the reader is actually reading -- a continuous colour
 // ramp made 84 and 85 near-identical when they sit on opposite sides of the only line that matters.
 // Each is a struck badge rather than a flat fill: hi is the lit edge, mid the face, lo the shadow
 // the sheen runs through. ink is fixed per tier rather than derived from luminance, because a
 // gradient has no one luminance to derive from -- the middle of gold is dark and its edges are not.
-// The ladder is materials the whole way up: copper, silver, gold, emerald, ruby, and then something
-// that is not a material at all. Platinum is the obvious rung above gold and it is the one thing
-// that cannot go here -- it is a grey, silver already owns grey down at 65, and at badge size a 70
-// and an 82 would have read as the same thing. So above gold it leaves the metals entirely, which
-// is also what makes those three tiers feel earned rather than merely next.
+// The ladder is metals to gold and stones above it: iron, copper, silver, gold, then emerald, sapphire, ruby,
+// amethyst, and then something that is not a material at all. Platinum is the obvious rung above gold and it is the one
+// thing that cannot go here -- it is a grey, silver already owns grey, and at badge size the two would read as one.
+// NINE BANDS, CUT WHERE THE PLAYERS ARE (the user, 2 December 2026: "players of different levels are clearly
+// separated"). After the recalibration half the game sits between 69 and 74 at four hundred-odd men a point, so the
+// middle runs in threes (70-72, 73-75, 76-78, 79-81) and the ends run wide, where a point moves almost nobody. The top
+// stays rare: on the club books Amethyst is 23 men and Iridescent 10. Each tier differs from both neighbours in hue or,
+// for iron and silver, in lightness, so no two adjacent badges can be taken for each other.
 // THE LABEL IS ALWAYS WHITE, which is a constraint on the metal rather than on the label: gold and
 // silver were pale enough that white text disappeared into their lit edge, so both faces are struck
 // darker here than the metal they are named after. A badge you cannot read is not a badge.
@@ -2846,11 +2849,16 @@ const OVR_METAL = [
   // gradient, which is the brightest part of the chip and the only part that can fail: a true
   // amethyst highlight like #c9a0f0 carries white at 2.15:1. This edge is 3.35:1 and the face
   // beneath it 9.02:1, which with the text shadow reads cleanly at eight and a half pixels.
-  { min: 85, hi: "#a878d0", mid: "#5d3096", lo: "#240d3c", name: "Amethyst" },
-  { min: 80, hi: "#55dfa0", mid: "#127a4a", lo: "#05361f", name: "Emerald" },
-  { min: 75, hi: "#f2d067", mid: "#b5860f", lo: "#5f4405", name: "Gold" },
-  { min: 65, hi: "#cdd5dd", mid: "#8b949c", lo: "#4d555c", name: "Silver" },
-  { min: -Infinity, hi: "#e0a071", mid: "#a05f2c", lo: "#4f2a12", name: "Copper" },
+  { min: 86, hi: "#a878d0", mid: "#5d3096", lo: "#240d3c", name: "Amethyst" },
+  { min: 82, hi: "#f07a8c", mid: "#a8172f", lo: "#43050f", name: "Ruby" },
+  { min: 79, hi: "#6cb2f5", mid: "#1d5bb0", lo: "#08224a", name: "Sapphire" },
+  { min: 76, hi: "#55dfa0", mid: "#127a4a", lo: "#05361f", name: "Emerald" },
+  { min: 73, hi: "#f2d067", mid: "#b5860f", lo: "#5f4405", name: "Gold" },
+  { min: 70, hi: "#cdd5dd", mid: "#808a93", lo: "#444c53", name: "Silver" },
+  { min: 65, hi: "#e0a071", mid: "#a05f2c", lo: "#4f2a12", name: "Copper" },
+  // IRON, the floor: dark enough that silver above it is unmistakable, with a cool lit edge so it still reads as struck
+  // metal rather than a disabled button.
+  { min: -Infinity, hi: "#8d949b", mid: "#4a5057", lo: "#1e2125", name: "Iron" },
 ];
 const OVR_INK = "#ffffff", OVR_TSHADOW = "0 1px 2px rgba(0,0,0,0.5)";
 // NINETY AND UP. Two layers, and the ORDER IS THE WHOLE TRICK: CSS paints the first listed on top,

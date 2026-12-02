@@ -1315,8 +1315,8 @@ in `design/ui.css`; nothing in a screen names a hex.
 | `--cont` | #4a7ab5 | continental places |
 | `--playoff` | #4a7ab5 | a league's playoff places |
 
-Ratings keep the app's own two scales: the metal tiers for a rating badge (copper, silver, gold, emerald, amethyst,
-iridescent) and the match-rating colours for a performance.
+Ratings keep the app's own two scales: the metal tiers for a rating badge (iron under 65, copper 65-69, silver 70-72,
+gold 73-75, emerald 76-78, sapphire 79-81, ruby 82-85, amethyst 86-89, iridescent 90 and up) and the match-rating colours for a performance.
 
 Measured contrast on `--panel`: text 17.1:1, text-2 9.2:1, text-3 4.8:1, accent-ink 5.7:1. `--accent` and `--down` are
 never small text: white on `--accent` measures 4.9:1, and a fall is written in `--loss`.
