@@ -3438,6 +3438,9 @@ const LB_OF_SLUG = Object.fromEntries(Object.entries(LB_SLUG).map(([k, v]) => [v
 const LEAGUE_CUPS = Object.fromEntries(LG.cup);                // off each league's record (src/data/leagues.json)
 // Each universe has its own calendar. Arterra's is the Arterra Cup alone, every nation's field.
 const WORLD_CUP = ARTERRA ? "Arterra Cup" : "World Cup";
+// The World Cup's hosts by edition. From 1931 each has its mark at public/avium/hosts/<year>.png.
+const WC_HOSTS = { 1931: "Hollosend", 1932: "Alemannia", 1933: "Nichirin", 1934: "E.S.U.", 1935: "Skjarnland", 1936: "Cortesia" };
+const WC_MARKS_FROM = 1931;
 const INTL_COMPS = ARTERRA ? [{ name: "Arterra Cup", scope: "intl" }] : [
   { name: "World Cup", scope: "intl" },
   { name: "Nations League", scope: "intl" },
@@ -21571,14 +21574,16 @@ export default function App() {
   // ── A competition: Overview ──
   const renderUxComp = (c) => {
     const league = c.kind === "league" && !c.college, rows = c.seasons.slice().reverse().map(s => ({ s, sum: uxArcSum(s) })), tally = uxArcTally(c);
-    const COLS = league ? [76, 200, 52, 200, 64, 200, 170] : [76, 200, 72, 200, 200, 170];
+    // The World Cup's first column names each edition by its host, mark first.
+    const hosted = c.seasons[0]?.comp === "World Cup";
+    const COLS = league ? [76, 200, 52, 200, 64, 200, 170] : [hosted ? 180 : 76, 200, 72, 200, 200, 170];
     const mgrOf = (s, nm) => { const t = uxArcT(nm); return t && uxYearOf(s) >= TRACKED_FROM ? uxMgrAt(t, s) : null; };
     return (
       <div className="ux-body ux-split">
         {uxPanel("Roll Of Honour", null, (
           <div className="ux-pbody"><table className="ux-tbl">
             <colgroup>{COLS.map((w, i) => <col key={i} style={{ width: w }} />)}</colgroup>
-            <thead><tr><th>Season</th><th>{league ? "Champions" : "Winner"}</th>
+            <thead><tr><th>{hosted ? "Host" : "Season"}</th><th>{league ? "Champions" : "Winner"}</th>
               {league ? <><th className="ux-n">Pts</th><th className="ux-sep">Runner-Up</th><th className="ux-n">Margin</th></>
                       : <><th className="ux-c">Final</th><th>Runner-Up</th></>}
               <th className="ux-sep">Top Scorer</th><th>Manager</th></tr></thead>
@@ -21586,7 +21591,12 @@ export default function App() {
               {rows.map(({ s, sum }) => { const m = sum?.champ ? mgrOf(s, sum.champ) : null;
                 return (
                   <tr key={s.id} className={s.hist ? undefined : "ux-link"} onClick={() => !s.hist && openSeasonPage(s)}>
-                    <td className="ux-dim" style={mono}>{uxSeasonName(s)}</td>
+                    {!hosted ? <td className="ux-dim" style={mono}>{uxSeasonName(s)}</td> : (
+                    <td title={WC_HOSTS[s.season]}><div className="ux-tc">
+                      <i className="ux-hostmark">{WC_HOSTS[s.season] && +s.season >= WC_MARKS_FROM && <img src={`${import.meta.env.BASE_URL}avium/hosts/${s.season}.png`} alt="" />}</i>
+                      <b className="ux-dim" style={mono}>{uxSeasonName(s)}</b>
+                      <span>{WC_HOSTS[s.season]}</span>
+                    </div></td>)}
                     <td>{uxArcSide(sum?.champ, true)}</td>
                     {league ? (<>
                       <td className="ux-n ux-strong" style={mono}>{sum?.pts ?? <span className="ux-dim">&#8211;</span>}</td>

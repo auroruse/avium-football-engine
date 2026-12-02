@@ -179,6 +179,9 @@
 .ux-strong { font-weight: 700; }
 .ux-tbl tr.ux-sep td { height: 7px; padding: 0; background: transparent !important; border-top: 1px solid var(--ux-line); }
 .ux-tc { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ux-hostmark { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 20px; }
+.ux-hostmark img { max-width: 28px; max-height: 20px; }
+.ux-tc > b.ux-dim { flex: none; font-weight: 400; }
 /* A name too long for its cell fades out at the edge; nothing ends in an ellipsis. The fade sits on a span that fills the
    cell, so a name that fits never reaches it. */
 .ux-tc > span, .ux-fx { flex: 1 1 auto; min-width: 0; display: block; overflow: hidden; white-space: nowrap; -webkit-mask-image: var(--ux-fade); mask-image: var(--ux-fade); }
