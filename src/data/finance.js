@@ -91,6 +91,10 @@ export const F = {
   // Success is followed the length of the nation: a club reaches every city of it as weight x NATION x (1 - e^(-glory /
   // NATION_G)) on top of its regional reach, where glory is its honours counted without the part history keeps.
   NATION: 0.1, NATION_G: 3,
+  // A town's own club: whatever league it plays in, the people of its city follow it first (the user, 2 December 2026:
+  // "Cities' home club should have a bigger share of their fanbase"). In its own city a club's reach gains HOME_LOCAL x
+  // weight^HOME_POW on top, so a small club holds its town against a famous one down the road, and a big club its city more.
+  HOME_LOCAL: 3, HOME_POW: 0.25,
   // Deals: what a club gives against what it gets between one person's own clubs; a draft pick's worth, first to last.
   BAND: [0.5, 2], PICK_CURVE: [[1, 35e6], [5, 25e6], [10, 20e6], [20, 14e6], [30, 8e6], [44, 6e6], [88, 4e6]],
 };
@@ -247,9 +251,12 @@ export function seasonBooks(rec, cities, arc) {
   for (const t of clubs) { const c = cityOf(t); if (c && c.lat != null) (byNation.get(c.code) || byNation.set(c.code, []).get(c.code)).push(t); }
   for (const [code, list] of byNation) for (const j of cities) {
     if (j.code !== code || j.lat == null || !j.pop) continue;
-    const reach = list.map(t => { const f = fame.get(teamKey(t)); return f.weight * (Math.exp(-km(cityOf(t), j) / F.REACH_KM) + f.nation); }), sum = reach.reduce((a, x) => a + x, 0);
+    const reach = list.map(t => { const f = fame.get(teamKey(t)); return f.weight * (Math.exp(-km(cityOf(t), j) / F.REACH_KM) + f.nation)
+      + (cityOf(t) === j ? F.HOME_LOCAL * Math.pow(f.weight, F.HOME_POW) : 0); }), sum = reach.reduce((a, x) => a + x, 0);
     if (!(sum > 0)) continue;
-    const follow = F.FOLLOW_MIN + (F.FOLLOW_MAX - F.FOLLOW_MIN) * (1 - Math.exp(-sum / F.FOLLOW_W));
+    // How many follow is set by the clubs' weights alone: the home pull splits a city's football differently, never grows it.
+    const wsum = list.reduce((a, t) => { const f = fame.get(teamKey(t)); return a + f.weight * (Math.exp(-km(cityOf(t), j) / F.REACH_KM) + f.nation); }, 0);
+    const follow = F.FOLLOW_MIN + (F.FOLLOW_MAX - F.FOLLOW_MIN) * (1 - Math.exp(-wsum / F.FOLLOW_W));
     list.forEach((t, i) => { const f = fans.get(teamKey(t)), at = cityOf(t), away = !!(at.land && j.land && at.land !== j.land);
       const n = j.pop * follow * reach[i] / sum * (away ? F.OVERSEAS : 1);
       f.total += n; if (cityOf(t) === j) { f.home = n; f.share = reach[i] / sum; f.follow = follow; }
