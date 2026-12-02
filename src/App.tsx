@@ -3596,7 +3596,7 @@ const uxH2hKindOf = (c) => ((COMP_SCOPE[c] && COMP_SCOPE[c] !== "clubs") || ARCH
 const uxStageRank = (st) => {
   const s = String(st || "");
   let m;
-  if (/^winner$/i.test(s)) return 1; if (/^runner-?up$/i.test(s)) return 2; if (/^third$/i.test(s)) return 3; if (/^fourth$/i.test(s)) return 4;
+  if (/^winner$/i.test(s) || /^qualified$/i.test(s)) return 1; if (/^qualified via/i.test(s)) return 1.5; if (/^runner-?up$/i.test(s)) return 2; if (/^third$/i.test(s)) return 3; if (/^fourth$/i.test(s)) return 4;
   if (/semi/i.test(s)) return 4.5; if (/quarter/i.test(s)) return 8; if ((m = s.match(/round\s+of\s+(\d+)/i))) return +m[1];
   if ((m = s.match(/^LB\s+Round\s+(\d+)/i))) return 64 - +m[1]; if (/group|conference/i.test(s)) return 100;
   return 90;
@@ -3828,6 +3828,7 @@ const uxStage = (st) => {
   const s = String(st || "").trim();
   let m;
   if (/^winner$/i.test(s)) return "Winner";
+  if (/^qualified via playoff$/i.test(s)) return "Qualified (Playoff)";
   if (/^runner-?up$/i.test(s)) return "Runner-Up";
   if (/^third$/i.test(s)) return "Third Place";
   if (/^fourth$/i.test(s)) return "Fourth Place";
@@ -4135,7 +4136,29 @@ function archResult(text, name) {
   const cl = confLine(text, key);
   if (cl) return { league: true, college: true, ...cl, stage: last && !/conference/i.test(last.h2) ? stageOf(last) : "Conference stage" };
   if (!last) return null;
+  // WORLD CUP QUALIFYING (user, 2 December 2026: "WCQ playoffs is worse than "group stage" bro. Why doesn't it say
+  // qualified? Playoffs is an extra round for lower finishers"). The top of the table goes through and the next band plays
+  // a playoff, so how far a side got is not what it did: a playoff it won is Qualified Via Playoff, one it lost is the
+  // Playoff, and a side placed above everybody who had to play one went straight through, Qualified.
+  if (/^#\s.*qualif/im.test(String(text || ""))) { const q = qualOf(); if (q) return { stage: q }; }
   return { stage: stageOf(last) };
+  function qualOf() {
+    let a = "", b = ""; const table = [], po = [];
+    for (const L of String(text || "").replace(/\r\n/g, "\n").split("\n")) {
+      const m = L.match(/^(#{2,4})\s+(.*?)\s*$/);
+      if (m) { if (m[1].length === 2) { a = m[2]; b = ""; } else b = m[2]; continue; }
+      if (!L.trim().startsWith("|")) continue;
+      const cs = L.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
+      if (/group/i.test(a) && /final table/i.test(b) && /^\d+$/.test(cs[0])) table.push({ pos: +cs[0], key: archKey(cs[1].replace(/\*/g, "")) });
+      if (/play-?off/i.test(b) && /\svs\.?\s/i.test(cs[0])) for (const sd of cs[0].split(/\s+vs\.?\s+/i)) po.push({ key: archKey(sd.replace(/\*/g, "")), won: /^\*\*.*\*\*$/.test(sd.trim()) });
+    }
+    if (!po.length) return null;
+    const mine = po.find(x => x.key === key);
+    if (mine) return mine.won ? "Qualified Via Playoff" : "Playoff";
+    // (...and so did a side inside the playoff places that never had to play one: through already, as Cortesia were in 1936.)
+    const band = table.filter(r => po.some(x => x.key === r.key)).map(r => r.pos), row = table.find(r => r.key === key);
+    return row && row.pos <= Math.max(...band) ? "Qualified" : null;
+  }
   function stageOf(x) {
     let stated = false;
     for (const [lab, st] of MEDALS) { const n = reportMedal(text, lab); if (n) stated = true; if (n && archKey(n) === key) return st; }
@@ -19943,10 +19966,10 @@ export default function App() {
     const career = view === "career", STATS = [48, 44, 44, 48, 48, 48];
     // FIT AT 1512 (Moukden and Kirin, 2 December 2026): the name 160, Nat 68 (a crest and a code), Value 72 ($199.8M), and the
     // club 110 before the list scrolls; a long name slides or fades instead of widening the list for everyone.
-    const COLS = [40, 160, 88, 52, 68, null, ...(career ? [64] : []), 60, 72, ...STATS, 60, 60];
+    const COLS = [40, 160, 88, 52, 68, null, 60, 72, ...STATS, 60, 60];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 110;
     const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
-      S("club", "Club", null, true), ...(career ? [S("yrs", "Seasons", "ux-c")] : []), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"),
+      S("club", "Club", null, true), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"),
       ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
         .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
       S("avg", "Avg", "ux-n", false, career ? "Career Average Rating" : "Average Rating"),
@@ -19961,7 +19984,6 @@ export default function App() {
           {uxNum(r.f?.age, "ux-c")}
           <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.p.natCode || "–"}</b></div></td>
           {view === "season" ? side(r.se?.club || null, "") : side(r.clubT, r.p.hof ? "Retired" : "Free Agent")}
-          {career && uxNum(r.yrs || null, "ux-c")}
           <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
           <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
           {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
@@ -20058,7 +20080,7 @@ export default function App() {
         </section>
         {roles.length > 0 && uxPanel("Roles", null, <>{oops.length > 0 && uxOopList(oops, pos)}{uxRolesList(roles)}</>)}
         {yr.gp > 0 && uxPanel("Season " + uxSeasonLabel(ny), null, uxStrip([["GP", yr.gp], ["G", yr.G], ["A", yr.A], ["Avg", yv, yc]]))}
-        {c && c.gp > 0 && uxPanel("Career", null, uxStrip([["Seasons", r.yrs], ["GP", c.gp], ["G", c.G], ["A", c.A], ["Avg", cv, cc]]))}
+        {c && c.gp > 0 && uxPanel("Career", null, uxStrip([["GP", c.gp], ["G", c.G], ["A", c.A], ["Avg", cv, cc]]))}
         {traits.length > 0 && uxPanel("Traits", null, (
           <div className="ux-tchips">{traits.map(id => (
             <span key={id} className="ux-tchip" data-trait={id}><BadgeIcon id={id} size={22} />{badgeOf(id).name}</span>))}</div>))}
