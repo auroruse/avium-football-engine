@@ -204,25 +204,42 @@ export function seasonBooks(rec, cities, arc) {
   const capOf = (t) => num((String(t.stadium || "").match(/\(([\d,]+)\)\s*$/) || [])[1]) || null;
   const pBy = new Map(rec.players.map(p => [p.id, p])), mBy = new Map(rec.managers.map(m => [m.id, m]));
   const key = (t) => nameKey(t.name), byName = new Map(clubs.map(t => [key(t), t]));
+  const voteOf = (s, f) => { const votes = new Map(); for (const r of s.rows) { const t = byName.get(r.key); if (t) votes.set(f(t).name, (votes.get(f(t).name) || 0) + 1); }
+    return [...votes].sort((a, b) => b[1] - a[1])[0]?.[0]; };
+  // THE LEAGUE A MERGER ENDED (user, 2 December 2026, the Superliga Coronarum's books: "its clubs prize money need to point to
+  // CA / PD right now, not this. it'll happen next year"). Until a league made of others (`nations`) has a season of its own on
+  // file, a club of it is booked in the league of its nation it replaced (`ended`, that league's last season): its table, its
+  // place, its pot. Read as the merged league, both old tables were one league's seasons and only the newest was read, so
+  // half its clubs had no place and the other half split a thirty-club pot seven ways. A club new with the merger joins its
+  // nation's old league at the place its rating gives it.
+  const natsOf = (l) => (l?.nations?.length ? l.nations : [l?.nation]), endedLgs = (rec.leagues || []).filter(l => l.ended);
+  const ownYear = new Map(); for (const s of arc.tables) { const n = voteOf(s, lg); if (n) ownYear.set(n, Math.max(ownYear.get(n) || 0, s.year)); }
+  const was = (t) => { const l = lg(t); if (l.ended || natsOf(l).length < 2) return null;
+    const e = endedLgs.find(x => x.nation === t.nation && x.name !== l.name && natsOf(l).includes(x.nation));
+    return e && !((ownYear.get(l.name) || 0) > e.ended) ? e : null; };
+  const bl = (t) => was(t) || lg(t);
+
+  // Whose season a table is: the league most of its clubs play in now. Each league's seasons, newest first.
+  const seasons = new Map();
+  for (const s of arc.tables) {
+    const name = voteOf(s, bl); if (!name) continue;
+    s.league = name; (seasons.get(name) || seasons.set(name, []).get(name)).push(s);
+  }
+  for (const a of seasons.values()) a.sort((x, y) => y.year - x.year);
 
   // Each league: its clubs, their average rating, its nation's market, its pull and pot.
-  const byLeague = new Map(); for (const t of clubs) (byLeague.get(lg(t).name) || byLeague.set(lg(t).name, []).get(lg(t).name)).push(t);
+  const byLeague = new Map(); for (const t of clubs) (byLeague.get(bl(t).name) || byLeague.set(bl(t).name, []).get(bl(t).name)).push(t);
   const markets = [...new Set(clubs.map(t => t.nation))].map(n => market.get(n) || 0).filter(Boolean).sort((a, b) => a - b);
   const marketRef = markets[markets.length >> 1] || 1, pcs = (cities || []).map(c => c.pc).filter(Boolean).sort((a, b) => a - b), pcRef = pcs[pcs.length >> 1] || 1;
   const L = new Map();
-  for (const [name, list] of byLeague) {
+  for (const [name, list0] of byLeague) {
+    // (An ended league is weighed on the clubs that played its last season, not the ones new with the merger.)
+    const last = lgOf.get(name)?.ended ? (seasons.get(name) || [])[0] : null;
+    const kept = last ? list0.filter(t => last.rows.some(r => r.key === key(t))) : [], list = kept.length ? kept : list0;
     const l = lgOf.get(name) || { name, tier: 1 }, q = list.reduce((a, t) => a + +t.ovr, 0) / list.length, m = market.get(list[0].nation) || marketRef;
     const pull = byTier(F.TIER, l) * Math.pow(2, (q - F.QUAL_AT) / F.QUAL_STEP) * Math.pow(m / marketRef, F.MARKET_POW);
     L.set(name, { name, tier: tierOf(l), nation: list[0].nation, clubs: list.length, quality: q, pull, pot: F.POT * pull * list.length / 20 });
   }
-  // Whose season a table is: the league most of its clubs play in now. Each league's seasons, newest first.
-  const seasons = new Map();
-  for (const s of arc.tables) {
-    const votes = new Map(); for (const r of s.rows) { const t = byName.get(r.key); if (t) votes.set(lg(t).name, (votes.get(lg(t).name) || 0) + 1); }
-    const name = [...votes].sort((a, b) => b[1] - a[1])[0]?.[0]; if (!name) continue;
-    s.league = name; (seasons.get(name) || seasons.set(name, []).get(name)).push(s);
-  }
-  for (const a of seasons.values()) a.sort((x, y) => y.year - x.year);
   const placesOf = (t) => arc.tables.filter(s => s.league && s.rows.some(r => r.key === key(t))).sort((a, b) => b.year - a.year)
     .map(s => ({ year: s.year, tier: tierOf(lgOf.get(s.league)), n: s.rows.length, pos: s.rows.find(r => r.key === key(t)).pos }));
 
@@ -270,7 +287,7 @@ export function seasonBooks(rec, cities, arc) {
 
   const out = [];
   for (const t of clubs) {
-    const l = L.get(lg(t).name), city = cityOf(t), fan = fans.get(teamKey(t)), f = fame.get(teamKey(t));
+    const l = L.get(bl(t).name), city = cityOf(t), fan = fans.get(teamKey(t)), f = fame.get(teamKey(t));
     const following = fan.total || (city?.pop || 20000) * F.FOLLOW_MIN, wealth = (city?.pc || pcRef) / pcRef;
     // The season: the league's newest on file, the club at its place in it; else a standard year at the place its rating gives it.
     const rank = [...byLeague.get(l.name)].sort((a, b) => +b.ovr - +a.ovr).findIndex(x => x === t) + 1;
