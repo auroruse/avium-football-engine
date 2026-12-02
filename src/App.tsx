@@ -14249,6 +14249,50 @@ export default function App() {
     for (const a of tot.values()) a.RTG = a.rg ? a.rs / a.rg : null;
     return tot;
   }, [uxScreen, pstats, uxPsY, uxClubOf]);
+  // WAVG, THE WEIGHTED AVERAGE (user, 2 December 2026: "a weighted average rating, for a future version of the Ballon d'Or,
+  // that actually tells you the best player in the world instead of statpadders in lower leagues"). A league season counts
+  // as what it predicts against the best opposition: every man who played a full league season and a cross-league
+  // competition the same year (the Club World Cup and Shield, the World Cup, its qualifiers, the Nations League) keeps only
+  // part of his lead over his league's average there, half in the strongest league and a third in a league of 70, and the
+  // weaker the league the lower its level. Those games themselves count as played, at half as much again per minute; a
+  // domestic cup at half, on its entrants' strength. A short season is drawn toward his line's average by 900 minutes of
+  // it. Strength is a side's best eleven's mean OVR, a league's the mean of its clubs, as the fit read them.
+  const uxWAvg = useMemo(() => {
+    if (uxScreen !== "players" || !pstats) return null;
+    const lg = new Map();
+    for (const t of teams) {
+      if (!t || isIntlLeague(t.league) || collegeNames.has(t.league) || COLLEGE_COMPS.has(t.league) || worldOf(t) !== world) continue;
+      const o = (t.squad || []).filter(Boolean).map(p => p.ovr).filter(Number.isFinite).sort((a, b) => b - a).slice(0, 11);
+      if (!o.length) continue;
+      const a = lg.get(t.league) || { n: 0, s: 0 }; a.n++; a.s += o.reduce((x, y) => x + y, 0) / o.length; lg.set(t.league, a);
+    }
+    const cups = new Map();
+    for (const [l, c] of [...Object.entries(LEAGUE_CUPS), ...[...CONF_CUPS].map(([c, l]) => [l, c])]) {
+      const a = lg.get(l); if (!a) continue; const b = cups.get(c) || { n: 0, s: 0 }; b.n += a.n; b.s += a.s; cups.set(c, b); }
+    // The fit, 2,103 men over 1933 to 1936: top-level rating = 6.902 + carry x (league rating - 6.7) + 0.0167 x (S - 78.5),
+    // carry = 0.522 + 0.0212 x (S - 78.5), never under 0.1.
+    const tle = (v, S) => 6.902 + Math.max(0.1, 0.522 + 0.0212 * (S - 78.5)) * (v - 6.7) + 0.0167 * (S - 78.5);
+    const build = (seasons) => {
+      const acc = new Map();
+      for (const s of seasons) for (const e of (s.boards?.RTG || [])) {
+        const min = e.min || e.gp * 80; if (!min || !e.v) continue;
+        let v, w;
+        if (COMP_SCOPE[s.comp]) { v = e.v; w = 1.5 * min; }
+        else { const c = cups.get(s.comp), a = c || lg.get(s.comp); if (!a) continue; v = tle(e.v, a.s / a.n); w = (c ? 0.5 : 1) * min; }
+        const k = pFold(e.player), x = acc.get(k) || { num: 0, w: 0, min: 0, bands: {} };
+        x.num += v * w; x.w += w; x.min += min; x.bands[e.pos] = (x.bands[e.pos] || 0) + min; acc.set(k, x);
+      }
+      const band = (x) => Object.entries(x.bands).sort((p, q) => q[1] - p[1])[0]?.[0];
+      const pri = {};
+      for (const x of acc.values()) if (x.min >= 900) { const b = band(x), p = pri[b] || (pri[b] = { s: 0, n: 0 }); p.s += x.num / x.w; p.n++; }
+      const all = Object.values(pri).reduce((a, p) => ({ s: a.s + p.s, n: a.n + p.n }), { s: 0, n: 0 }), mean = all.n ? all.s / all.n : 6.8;
+      const out = new Map();
+      for (const [k, x] of acc) { const p = pri[band(x)], m = p ? p.s / p.n : mean; out.set(k, { v: (x.num + 900 * m) / (x.w + 900), min: x.min }); }
+      return out;
+    };
+    const career = build(pstats.seasons), maxMin = Math.max(0, ...[...career.values()].map(x => x.min));
+    return { year: build(pstats.seasons.filter(s => uxYearOf(s) === uxPsY)), career, careerMin: Math.max(900, Math.ceil(maxMin / 6)) };
+  }, [uxScreen, pstats, uxPsY, teams, world, collegeNames]);
   // The Season view's bar for an average rating, the way Leaders sets it.
   const uxPsMinGp = useMemo(() => uxRtgMinOf([...uxPsSeason.values()].map(a => a.rg)), [uxPsSeason]);
   // The rows: the world's players, or the Hall of Fame's when the Club filter asks for it, filtered and then sorted. A
@@ -14281,7 +14325,8 @@ export default function App() {
       if (view === "season" && !se) continue;
       const clubT = p.clubs[0] ? teamByName.get(p.clubs[0].name) || null
         : p.hof?.club ? teams.find(t => t.code === p.hof.club && !isIntlLeague(t.league)) || null : null;
-      out.push({ p, nm, disp, key, f, se, c, clubT, natT: p.natCode ? natTeamByCode.get(p.natCode) || null : null,
+      const w = (view === "season" ? uxWAvg?.year : uxWAvg?.career)?.get(key) || null;
+      out.push({ p, nm, disp, key, f, se, c, w, clubT, natT: p.natCode ? natTeamByCode.get(p.natCode) || null : null,
                  yrs: c ? new Set(c.seasons.map(x => uxYearOf(x.s))).size : 0 });
     }
     // A MAN HIDDEN AT A COLLEGE TAKES NO PART IN THE SORT (Moukden and Kirin, 29 November 2026: "Make sort not work at all
@@ -14295,12 +14340,15 @@ export default function App() {
     const { k, asc } = uxPsSort, dir = asc ? 1 : -1;
     const fig = (r) => (view === "season" ? r.se : r.c);
     const ok = (r) => (view === "season" ? (r.se?.rg || 0) >= uxPsMinGp : (r.c?.rg || 0) >= careerRtg.minGp) ? 1 : 0;
+    const wOk = (r) => (r.w?.min || 0) >= (view === "season" ? 900 : uxWAvg?.careerMin ?? 900) ? 1 : 0;
     const val = (r) => k === "name" ? r.disp : k === "pos" ? String(r.p.pos || "").split("/")[0] : k === "age" ? r.f?.age
       : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (view === "season" ? r.se?.club : r.clubT)?.name || null
       : k === "ovr" ? (r.f ? r.f.ovr : r.p.ovr) : k === "value" ? r.f?.value : k === "yrs" ? r.yrs : k === "avg" ? fig(r)?.RTG ?? null
+      : k === "wavg" ? r.w?.v ?? null
       : k === "gp" ? fig(r)?.gp : fig(r)?.[k];
     out.sort((a, b) => {
       if (k === "avg") { const d = ok(b) - ok(a); if (d) return d; }
+      if (k === "wavg") { const d = wOk(b) - wOk(a); if (d) return d; }
       const va = val(a), vb = val(b), na = va == null || va === "", nb = vb == null || vb === "";
       const ro = (r) => (r.f ? r.f.ovr : r.p.ovr) || 0;
       if (na || nb) return na === nb ? ro(b) - ro(a) : na ? 1 : -1;
@@ -14309,7 +14357,7 @@ export default function App() {
     });
     return hidden.length ? out.concat(hidden) : out;
   }, [uxScreen, pstats, playerIndex, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
-      uxPsFacts, uxPsSeason, uxPsMinGp, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
+      uxPsFacts, uxPsSeason, uxPsMinGp, uxWAvg, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
   // A new list starts at its top; coming back to the page (Back from a player) finds it where it was left.
   useEffect(() => { if (uxPsBox.current) uxPsBox.current.scrollTop = 0; setUxPsTop(0); },
     [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsView, uxPsY, uxPsSort, world]);
@@ -19814,13 +19862,14 @@ export default function App() {
     // with season whenever possible."): the same columns in both, OVR and Value included, the club taking what is left.
     // Career's Seasons sits between the club and OVR, so from OVR to Avg every column is in the same place in both.
     const career = view === "career", STATS = [48, 44, 44, 48, 48, 48];
-    const COLS = [40, 200, 88, 52, 80, null, ...(career ? [64] : []), 60, 84, ...STATS, 60];
+    const COLS = [40, 200, 88, 52, 80, null, ...(career ? [64] : []), 60, 84, ...STATS, 60, 60];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 160;
     const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
       S("club", "Club", null, true), ...(career ? [S("yrs", "Seasons", "ux-c")] : []), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"),
       ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
         .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
-      S("avg", "Avg", "ux-n", false, career ? "Career Average Rating" : "Average Rating")];
+      S("avg", "Avg", "ux-n", false, career ? "Career Average Rating" : "Average Rating"),
+      S("wavg", "WAvg", "ux-n", false, "Weighted Average Rating: league form as it predicts against the best opposition")];
     const row = (r, i) => {
       const fg = view === "season" ? r.se : r.c;
       return (
@@ -19836,6 +19885,7 @@ export default function App() {
           <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
           {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
           {uxAvgTd(fg?.RTG ?? null, career ? (fg?.rg || 0) >= careerRtg.minGp : (fg?.rg || 0) >= uxPsMinGp)}
+          {uxAvgTd(r.w?.v ?? null, (r.w?.min || 0) >= (career ? uxWAvg?.careerMin ?? 900 : 900))}
         </tr>);
     };
     return (
