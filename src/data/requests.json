@@ -1,41 +1,36 @@
 [
  {
   "by": "zezelandnationstates-hash",
-  "at": "2026-12-02T15:04:24.884Z",
+  "at": "2026-12-02T15:12:36.080Z",
   "approved": [],
-  "id": "49b3bf43",
+  "id": "ddf6e9a0",
   "kind": "deal",
   "team": "t0163",
   "teamName": "Kajuunia Pines",
   "sides": [
    "t0163",
-   "t0233"
+   "t0268"
   ],
   "names": {
    "t0163": "Kajuunia Pines",
-   "t0233": "Manshu Tetsudō Harushige"
+   "t0268": "Kirfjord FK"
   },
   "moves": [
    {
     "kind": "player",
-    "id": "p3422",
+    "id": "p4049",
     "to": "t0163",
-    "fee": 1836000
+    "fee": 760000
    }
   ],
   "rounds": 1,
   "needs": {
-   "t0233": [
-    "auroruse"
+   "t0268": [
+    "SwiftorArrow"
    ]
   },
   "locks": [
-   "p:p3422"
-  ],
-  "declined": {
-   "by": "auroruse",
-   "at": "2026-12-02T15:08:27.711Z",
-   "note": ""
-  }
+   "p:p4049"
+  ]
  }
 ]
