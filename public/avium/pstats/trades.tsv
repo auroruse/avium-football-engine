@@ -1453,3 +1453,14 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1001	1936	2026-12-02T00:29:35.552Z	player	p5813	Manabu CHIDA	CM	71	21	3700000			t0236	Kochōrin Hyakuyonjū	auroruse	
 1001	1936	2026-12-02T00:29:35.552Z	player	p5150	Kazuo SAWAMURADA	CB	71	21	3700000			t0236	Kochōrin Hyakuyonjū	auroruse	
 1001	1936	2026-12-02T00:29:35.552Z	player	p1467	Khagendra MITRA	RB	70	33	930000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1002	1936	2026-12-02T00:30:25.747Z	player	p3287	Anton KAASIK	DM/CM	74	30	4400000	t0210	Ayanami Sei-Hachiman	t0236	Kochōrin Hyakuyonjū	auroruse	2000000
+1002	1936	2026-12-02T00:30:25.747Z	player	p5745	Yūya HIGUCHI	CM	71	21	4800000	t0236	Kochōrin Hyakuyonjū	t0210	Ayanami Sei-Hachiman	auroruse	
+1003	1936	2026-12-02T00:31:00.043Z	player	p2457	Yakov SOROKIN	CM	74	30	6300000	t0139	Myhailfborough FC	t0236	Kochōrin Hyakuyonjū	auroruse	2000000
+1003	1936	2026-12-02T00:31:00.043Z	player	p5813	Manabu CHIDA	CM	71	21	4300000	t0236	Kochōrin Hyakuyonjū	t0139	Myhailfborough FC	auroruse	
+1004	1936	2026-12-02T00:32:52.068Z	player	p3651	Nurettin BOZOK	CM	69	31	1400000	t0240	Tōhara Colliers			auroruse	
+1004	1936	2026-12-02T00:32:52.068Z	player	p3658	Kōichi ŌTANI	CM	68	31	1200000	t0240	Tōhara Colliers			auroruse	
+1004	1936	2026-12-02T00:32:52.068Z	player	p5590	Katsuya KASUGA	LB	72	21	5000000			t0240	Tōhara Colliers	auroruse	
+1004	1936	2026-12-02T00:32:52.068Z	player	p5659	Obadiah PENDLETON	CM/DM	71	21	3700000			t0240	Tōhara Colliers	auroruse	
+1004	1936	2026-12-02T00:32:52.068Z	player	p6498	Umzar AZANULBIZAR	CB	71	27	3800000			t0240	Tōhara Colliers	auroruse	
+1004	1936	2026-12-02T00:32:52.068Z	player	p6827	Qhilla QHAWAK	CM	71	25	3700000			t0240	Tōhara Colliers	auroruse	
+1005	1936	2026-12-02T00:34:13.810Z	player	p7362	Yukimura IKAZUCHI	AM/CM	78	22	21100000	t0125	Toteham Lilywhite	t0240	Tōhara Colliers	auroruse	24000000
