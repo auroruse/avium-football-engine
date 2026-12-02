@@ -24118,7 +24118,7 @@ export default function App() {
                   {[["P", "Played"], ["W", "Won"], ["D", "Drawn"], ["L", "Lost"], ["GF", "Goals For"], ["GA", "Goals Against"]].map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}<th>Form</th></tr></thead>
                 <tbody>{sideRows.map(x => (
                   <tr key={x.t.id} className="ux-link ux-tall" onClick={() => openTeam(x.t)}>
-                    <td><div className="ux-tc"><TeamCrest team={x.t} size={24} /><span><b>{x.t.name}</b><small className="ux-dim">{x.isNT ? "National Team" : lgShort(x.t.league)}</small></span></div></td>
+                    <td title={x.t.name}><div className="ux-tc"><TeamCrest team={x.t} size={24} /><span><b className="ux-code" style={mono}>{x.t.code}</b><small className="ux-dim">{x.isNT ? "NT" : "Club"}</small></span></div></td>
                     <td className="ux-c">{uxBadge(x.t.skill)}</td>
                     <td>{x.isNT ? (x.afa ? <>{ordinal(x.afa)} <span className="ux-dim">AFA Rankings</span></> : <span className="ux-dim">&#8211;</span>)
                       : x.res?.league ? <>{ordinal(x.res.pos)} <span className="ux-dim" style={mono}>{uxSeasonName(x.s)}</span></> : <span className="ux-dim">&#8211;</span>}</td>

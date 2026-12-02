@@ -22,6 +22,9 @@ export const TRACKED_FROM = 1932;
 const SEP_1934 = "wc/1935";           // the sheets' 6 September 2026 moves
 const EARLY_1935 = "after:wc/1935";   // their 2, 5 and 9 October 2026 moves
 const CLOSE_1936 = "after:cwc/1936"; // the 1936 close-season review: boards sacked and hired (2 December 2026)
+// The moves of 25 and 26 November 2026 (the Nichirin League's managers, Elvester's Gallican and Winscor, two ANCC sides),
+// made before any 1936 club season was filed, fall at 1936; Kalaraava's of 29 November at the first season filed after it.
+const NOV_1936 = "1936";
 
 export const MANAGER_HISTORY = [
   // National sides.
@@ -60,19 +63,26 @@ export const MANAGER_HISTORY = [
   // Clubs.
   { former: { key: "CSB", code: "CSB", name: "CSKA Bramytolne" }, spells: [["m0163", "1932"]] },            // Skoryk; club removed 8 November 2026
   { side: "t0142", name: "Winscor Chaplains", spells: [["m0086", "1932"], ["m0117", SEP_1934]] },        // Khan; Rogan
-  { side: "t0203", name: "Spartak Kanagawa", spells: [["m0061", "1932"], ["m0168", EARLY_1935]] },       // Tatara; Vogelsang
-  { side: "t0205", name: "Dynamo Mizuhara", spells: [["m0194", "1932"], ["m0170", EARLY_1935]] },        // Zarubin; Onogi
+  { side: "t0203", name: "Spartak Kanagawa", spells: [["m0061", "1932"], ["m0168", EARLY_1935], ["m0059", NOV_1936]] },       // Tatara; Vogelsang; Kanno
+  { side: "t0205", name: "Dynamo Mizuhara", spells: [["m0194", "1932"], ["m0170", EARLY_1935], ["m0244", NOV_1936]] },        // Zarubin; Onogi; Alferinho
   { side: "t0206", name: "Imperial Sports Society", spells: [["m0244", "1932"], ["m0171", EARLY_1935]] }, // Alferinho; Kirisaki
   { side: "t0209", name: "Shizuku Athletic", spells: [["m0069", "1932"], ["m0086", SEP_1934]] },         // Argyros; Khan
-  { side: "t0234", name: "Shiome Matsuumi", spells: [["m0096", "1932"], ["m0069", SEP_1934]] },          // Sonobe; Argyros
-  { side: "t0221", name: "Kannushi", spells: [["m0170", "1932"], ["m0178", EARLY_1935]] },               // Onogi; Kon Genjiro
-  { side: "t0131", name: "Gallican FC", spells: [["m0168", "1932"], ["m0109", EARLY_1935]] },            // Vogelsang; Aretaechevarria
-  { side: "t0213", name: "Takarazuka Kaigun", spells: [["m0068", "1932"], ["m0061", EARLY_1935]] },      // von Schöning; Tatara
-  { side: "t0223", name: "AC Shirasagi", spells: [["m0093", "1932"], ["m0068", EARLY_1935]] },           // Horie; von Schöning
-  { side: "t0235", name: "Metallurg Motohora", spells: [["m0247", "1932"], ["m0093", EARLY_1935]] },     // Ōkōchi; Horie
+  { side: "t0234", name: "Shiome Matsuumi", spells: [["m0096", "1932"], ["m0069", SEP_1934], ["m0367", NOV_1936]] },          // Sonobe; Argyros; Izumida
+  { side: "t0221", name: "Kannushi", spells: [["m0170", "1932"], ["m0178", EARLY_1935], ["m0168", NOV_1936]] },               // Onogi; Kon Genjiro; Vogelsang
+  { side: "t0131", name: "Gallican FC", spells: [["m0168", "1932"], ["m0109", EARLY_1935], ["m0113", NOV_1936]] },            // Vogelsang; Aretaechevarria; Faust
+  { side: "t0213", name: "Takarazuka Kaigun", spells: [["m0068", "1932"], ["m0061", EARLY_1935], ["m0360", NOV_1936]] },      // von Schöning; Tatara; Hasebe
+  { side: "t0223", name: "AC Shirasagi", spells: [["m0093", "1932"], ["m0068", EARLY_1935], ["m0363", NOV_1936]] },           // Horie; von Schöning; Utsunomiya
+  { side: "t0235", name: "Metallurg Motohora", spells: [["m0247", "1932"], ["m0093", EARLY_1935], ["m0368", NOV_1936]] },     // Ōkōchi; Horie; Kajiwara
   { side: "t0243", name: "Concordia Hakata", spells: [["m0246", "1932"], ["m0194", EARLY_1935]] },       // Takahata; Zarubin
   { side: "t0364", name: "Zoryansk Rangers", spells: [["m0096", EARLY_1935]] },                       // Sonobe, from Shiome Matsuumi
   { side: "t0353", name: "Svyatogorsk Spearmen", spells: [["m0247", EARLY_1935]] },                   // Ōkōchi, from Metallurg Motohora
+  { side: "t0220", name: "Kōshū Sentinels", spells: [["m0079", "1932"], ["m0246", NOV_1936]] },          // Todoroki; Takahata
+  { side: "t0124", name: "Winscor FC", spells: [["m0066", "1932"], ["m0109", NOV_1936]] },               // Ardiles; Aretaechevarria
+  { side: "t0214", name: "Kamabuchi Carnifex", spells: [["m0175", "1932"], ["m0066", NOV_1936]] },       // Bastida; Ardiles
+  { side: "t0334", name: "Ōtase Threshers", spells: [["m0288", "1932"], ["m0061", NOV_1936]] },          // Kumagai; Tatara
+  { side: "t0346", name: "Western Black Grizzlies", spells: [["m0300", "1932"], ["m0069", NOV_1936]] },  // Bowie; Argyros
+  { side: "t0158", name: "Kalaraava JK", spells: [["m0126", "1932"], ["m0068", "cws/1936"]] },           // Erdős; von Schöning
+  { side: "t0417", name: "Tolosa FC", spells: [["m0170", "1937"]] },                                  // Onogi, at a club founded 25 November 2026
   // The 1936 close-season review (2 December 2026): boards sacked managers who clearly fell short, and the jobs they
   // left were filled from the free list, by poaching, or with a new man; each poached side hired in turn.
   { side: "t0128", name: "Prestune-Chicheham", spells: [["m0062", "1932"], ["m0077", CLOSE_1936]] },
