@@ -13,6 +13,7 @@
 // A side may not end with more men than places, or with two managers: `need` says which side must pick who makes way.
 // `h` judges squads as rules.js does: h.labels(team), h.fit(own, label), h.ovr(id), h.pos(id).
 import { applyDraft, draftWith, idOf, teamKey } from "./draft.js";
+import { clubInLeague } from "./leagues.js";
 import { pickName } from "./collegedraft.js";
 import { arrangeBench, bestSquad } from "./squads.js";
 import { fitsPlace, posList } from "./positions.js";
@@ -47,7 +48,7 @@ export function dealPlan(rec, draft, deal, h) {
   // Only between leagues at the same point of the calendar (Moukden and Kirin, 29 November 2026): a league's record carries
   // `filed`, the last season it filed, and a club of a league that has played the season deals with no club of one that has
   // not, so nobody plays the same season twice.
-  const filedOf = (t) => next.leagues?.find(l => l.name === t.group && l.nation === t.nation)?.filed || 0;
+  const filedOf = (t) => next.leagues?.find(l => clubInLeague(l, t))?.filed || 0;   // (a league of two nations: either)
   // A Miscellaneous Aviumite club (the MISC sheet: Viciliana, Rudania and the rest) plays no league season, so it keeps no
   // calendar and deals with anyone.
   const cal = sides.filter(t => t.file !== "MISC");
