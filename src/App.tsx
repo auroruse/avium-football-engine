@@ -25886,11 +25886,15 @@ export default function App() {
                 const bare = { home: false, away: false }, NF = "700 12.5px 'Neue Montreal', Inter, sans-serif";
                 const same = (a, b) => a.min === b.min && (a.add || 0) === (b.add || 0);
                 const itemW = (e, i, all) => (i && !same(e, all[i - 1]) ? PW + 8 : 0) + 8 + 12 + (bare[e.side] ? 0 : 6 + ftTextW(e.who, NF));
-                let placed = [];
+                // (A label that fits nowhere is placed FIRST on the next try, before the side loses its names: the last event of
+                // a match sits at the right edge turned back, covering the stem of the one before it in every lane, and that
+                // alone left a side of six events with no names at all; user, 2 December 2026: "Nothing on Paulsen's side of
+                // the timeline is named?")
+                let placed = []; const first = new Set();
                 for (let tries = 0; tries < 60; tries++) {
                   placed = []; let stuck = null;
                   const order = groups.map(g => { const w = PW + g.items.reduce((a, e, i, all) => a + itemW(e, i, all), 0) + 4; return { g, w, flip: g.x - 20 + w > TW - 4 }; })
-                    .sort((p, q) => (Number(p.flip) - Number(q.flip)) || (q.g.x - p.g.x));
+                    .sort((p, q) => (Number(first.has(q.g)) - Number(first.has(p.g))) || (Number(p.flip) - Number(q.flip)) || (q.g.x - p.g.x));
                   for (const { g, w, flip } of order) {
                     const lo = flip ? g.x + 20 - w : g.x - 20, hi = lo + w;
                     const breaks = (k2) => placed.some(p => p.sd === g.sd && ((p.k === k2 && lo < p.hi + 10 && hi > p.lo - 10)
@@ -25900,6 +25904,7 @@ export default function App() {
                     placed.push({ ...g, flip, lo, hi, k: k2 });
                   }
                   if (!stuck) break;
+                  if (!first.has(stuck)) { first.add(stuck); continue; }
                   if (!bare[stuck.sd]) { bare[stuck.sd] = true; continue; }
                   const mine = groups.filter(q => q.sd === stuck.sd).sort((p, q) => p.x - q.x), at = mine.indexOf(stuck), into = at > 0 ? mine[at - 1] : mine[at + 1];
                   if (!into) break;
