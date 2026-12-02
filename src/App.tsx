@@ -2196,17 +2196,17 @@ const UI_THEME_STD = [["firmament", "Firmament"], ["signal-fire", "Signal Fire"]
 const UI_THEME_GROUPS = ARTERRA
   ? [["Standard", [["radiant", "Radiant"], ["default", "Ignis"], ...UI_THEME_STD]]]
   : [["Standard", [["default", "Ignis"], ["radiant", "Radiant"], ...UI_THEME_STD]],
-     ["Special", [["cwc", "Club World Cup", "Club World Cup"], ["cws", "Club World Shield", "Club World Shield"], ["nichirin", "Nisshoku", "Nichirin League One"]]]];
+     ["Special", [["cwc", "Club World Cup", "Club World Cup"], ["cws", "Club World Shield", "Club World Shield"], ["natl", "Nations League", "Nations League"], ["nichirin", "Nisshoku", "Nichirin League One"]]]];
 const UI_THEME_DEFAULT = ARTERRA ? "radiant" : "default";
 const UI_THEMES = UI_THEME_GROUPS.flatMap(([, list]) => list);
 const themeOptions = () => UI_THEME_GROUPS.map(([g, list]) => (
   <optgroup key={g} label={g}>{list.map(([id, label, comp]) => (
     <option key={id} value={id} data-icon={comp ? `${import.meta.env.BASE_URL}avium/leagues/${encodeURIComponent(comp)}.png` : undefined}>{label}</option>))}</optgroup>));
 // The themes that carry match art of their own (public/avium/banners); Nichirin's follows the competition (tArtOf).
-const THEME_ART = new Set(["cwc", "cws"]);
+const THEME_ART = new Set(["cwc", "cws", "natl"]);
 const UI_THEME_IDS = new Set(UI_THEMES.map(t => t[0]));
 // Themes whose stacked art is too tall to read in the full-time banner's 28 px strip ship a one-line copy, <id>-line.png.
-const THEME_LINE_ART = new Set(["cwc", "cws", "nl1", "nl2", "stsc", "ancc"]);
+const THEME_LINE_ART = new Set(["cwc", "cws", "natl", "nl1", "nl2", "stsc", "ancc"]);
 // THE NICHIRIN THEME (Moukden and Kirin, 1 December 2026) replaced the NL1, NL2 and Shogun Cup themes, and draws its match art
 // by the competition being played: "The in-game league logos should only apply during Nichirin seasons (changing automatically
 // based on game; NL2 playoffs must count as NL2), and the ANCC during ANCC tournaments." Anything else has no band. Its chrome
@@ -2216,7 +2216,7 @@ const nchArt = (name) => (name ? NCH_ART[LG.now.get(name) || name] || null : nul
 const OLD_THEMES = { nl1: "nichirin", nl2: "nichirin", stsc: "nichirin" };
 // A theme's match art: <id>.png stacked, <id>-line.png where it ships one.
 // The competitions outside the Nichirin set that ship a long banner, for the full-time line.
-const LINE_ART_OF = { "Club World Cup": "cwc", "Club World Shield": "cws" };
+const LINE_ART_OF = { "Club World Cup": "cwc", "Club World Shield": "cws", "Nations League": "natl" };
 const themeArtSrc = (id, line) => `${import.meta.env.BASE_URL}avium/banners/${id}${line && THEME_LINE_ART.has(id) ? "-line" : ""}.png`;
 // A var() that survives into a standalone .svg is invalid at computed-value time, and an invalid
 // fill falls back to black — which is exactly how the winner names and TBD exported black while
@@ -2287,6 +2287,7 @@ const downloadSvgPng = async (svg, name, families) => {
 function chromeExportColors(uiTheme) {
   if (uiTheme === "nichirin") return { panel: "#121016", border: "#2a2430", muted: "#9a98a6", brand: "#ba0028" };
   if (uiTheme === "cwc" || uiTheme === "cws") return { panel: "#0a1450", border: "#233282", muted: "#a3b1dd", brand: uiTheme === "cwc" ? "#d6a034" : "#b8c4d8" };
+  if (uiTheme === "natl") return { panel: "#1b1f29", border: "#343b4b", muted: "#aab1c0", brand: "#f6a26b" };
   if (uiTheme === "radiant") return { panel: "#0a2a20", border: "#1a4a3a", muted: "#a8c8b6", brand: "#007c58" };
   if (uiTheme === "firmament") return { panel: "#0a2558", border: "#1d4f9c", muted: "#9fb4d8", brand: "#4fa3b8" };
   if (uiTheme === "signal-fire") return { panel: "#2a0b30", border: "#4a1450", muted: "#c3a6c8", brand: "#f4a060" };
@@ -7106,6 +7107,8 @@ const T_PRESETS = {
   // HA"): the Nations League's double elimination of one-leg ties, the weaker side at home in every one, and the grand final at
   // a neutral ground. No reset match, as in 1934, when the lower bracket's winner beat the upper's in a single grand final.
   nl1935: { label: "1935 Nations League", field: true, config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: false, koGFNeutral: true } },
+  // THE 1936 NATIONS LEAGUE: the 1935 format, over the sixty national sides of the 1936 qualifiers.
+  nl1936: { label: "1936 Nations League", field: true, config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: false, koGFNeutral: true } },
 };
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -9574,7 +9577,7 @@ export default function App() {
   // index, and the picture is its rounds alone under its name. Anything else (a click) is the whole tournament.
   const exportFixtures = async (which) => {
     const div = typeof which === "number" ? tGroups[which] : null, fxGroups = div ? [div] : tGroups, fxTitle = div ? div.name : tSlotName();
-    const fontStack = uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
+    const fontStack = uiTheme === "natl" ? "Nations League Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
     const blocks = [], many = fxGroups.length > 1, seen = (m) => m && !m.bye && (m.home || m.away);
     const nGR = Math.max(0, ...fxGroups.map(g => g.schedule.length));
     for (let ri = 0; ri < nGR; ri++) {
@@ -9663,7 +9666,7 @@ export default function App() {
     // Drawn as a standalone .svg image and saved as a PNG (downloadSvgPng), outside the app's DOM,
     // so CSS custom properties from theme.css never resolve here — needs the literal
     // font name baked in at generation time instead of var(--chrome-font).
-    const fontStack = uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
+    const fontStack = uiTheme === "natl" ? "Nations League Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
     const nR = ko.rounds.length;
     let firstReal = 0;
     for (let ri = 0; ri < nR - 1; ri++) { if (ko.rounds[ri].matches.some(m => !m.bye)) { firstReal = ri; break; } }
@@ -9805,7 +9808,7 @@ export default function App() {
   };
   const exportDEBracket = () => {
     const ko = tKO; if (!ko?.rounds?.length || !ko.losers) return;
-    const fontStack = uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
+    const fontStack = uiTheme === "natl" ? "Nations League Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
     const nR = ko.rounds.length;
     let wbFirst = 0;
     for (let ri = 0; ri < nR; ri++) { if (ko.rounds[ri].matches.some(m => !m.bye)) { wbFirst = ri; break; } }
