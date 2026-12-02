@@ -48,7 +48,9 @@ if (cmd === "close") {
   const rows = parseLedger(text(FINANCE_FILE)), known = booksSet(rec), bad = [];
   for (const r of rows) { if (!LINE_NAME[r.line]) bad.push(`unknown line ${r.line}`); if (!known.has(r.team)) bad.push(`${r.club} (${r.team}) has no books`);
     if (!Number.isFinite(r.amount) || !r.season) bad.push(`a bad row for ${r.club}`); }
-  const fees = sum(rows.filter(r => r.line === "fee" || r.line === "cash"), r => r.amount);
+  // A man bought from outside the records (BY "market", 2 December 2026: NPC clubs spending their balances on new men)
+  // has nobody on the other side, so his fee is left out of the sum.
+  const fees = sum(rows.filter(r => (r.line === "fee" || r.line === "cash") && r.by !== "market"), r => r.amount);
   if (Math.abs(fees) > 0.5) bad.push(`fees and cash do not add up to nothing: ${fees}`);
   console.log(bad.length ? [...new Set(bad)].join("\n") : `ledger: ${rows.length} rows, ${balancesOf(rows).size} clubs, fees and cash net to nothing`);
   process.exit(bad.length ? 1 : 0);
