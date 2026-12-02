@@ -121,7 +121,7 @@ function meGkPlan(s, sp, out) {
   else { const r3 = spRnd(sp, 203); mode = r3 < CFG.gkSplitP ? "split" : r3 < CFG.gkSplitP + CFG.gkPivotP ? "pivot" : "fb"; }
   const near = sp.y < ME_HALF_W ? -1 : 1, wing = spRnd(sp, 204) < 0.65 ? near : -near;
   const long = mode === "channel" || mode === "target", [a, b] = CFG.gkTBy[long ? "long" : "short"];
-  return { press, mode, wing, long, minT: Math.round(a + (b - a) * spRnd(sp, 205)), recv: [], want: [], short: [] };
+  return { press, mode, wing, long, minT: Math.round(a + (b - a) * spRnd(sp, 205)), recv: [], short: [] };
 }
 
 /** Begin a set piece: place the ball, pick a taker, and hand every man a job. */
@@ -787,15 +787,7 @@ export function meSPReady(s) {
   // short one is that it goes before the other side has set -- waiting on ten outfielders to trot
   // onto their marks is what made every goal kick in the match look identical. He needs to be at the
   // ball and nothing else; the shape can arrive around him or not.
-  // ...but a planned one (meGkPlan) waits for the men it is for, as far as the ordinary cap: a centre-back is not yet at
-  // the corner of the box, the target man is not yet up.
-  if (sp.kind === "goalkick") {
-    if (Math.hypot(taker.x - sp.x, taker.y - sp.y) >= CFG.spTakerTol * 2.5) return false;
-    if (sp.gk && sp.t <= (sp.maxT ?? CFG.spMaxTBy.goalkick ?? CFG.spMaxT))
-      for (const j of sp.gk.want) { const q = s.players[sp.side][j];
-        if (q && !q.off && Math.hypot(q.x - (q._tx ?? q.x), q.y - (q._ty ?? q.y)) > CFG.spTol) return false; }
-    return true;
-  }
+  if (sp.kind === "goalkick") return Math.hypot(taker.x - sp.x, taker.y - sp.y) < CFG.spTakerTol * 2.5;
   const struck = sp.kind === "corner" || sp.kind === "freekick" || sp.kind === "penalty";
   // Second phase: he has started his run-up, and it is struck the moment he reaches the ball.
   // (Fourteen slices from when the run-up began, not from the ordinary cap: a restart that waits past that cap, a

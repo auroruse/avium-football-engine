@@ -1595,8 +1595,8 @@ export function mindSetPiece(s) {
   if (kind === "corner") spCorner(s, sp, atk, def);
   else if (kind === "freekick" && Math.abs(meGoalX(atk) - sp.x) < CFG.spShootRange + 6) spBox(s, sp, atk, def, 3);
   else if (kind === "throw") spThrow(s, sp, atk);
-  else if (gk && !sp.quick) { gk.recv = []; gk.want = []; gk.short = [];
-    if (gk.long) spLong(s, sp, atk, gk); else spShort(s, sp, atk, gk);
+  else if (gk && !sp.quick) { gk.recv = []; gk.short = [];
+    spGkShape(s, sp, atk, gk); if (gk.long) spLong(s, sp, atk, gk);
     if (gk.press === "press") spGkPress(s, sp, atk, def, gk); }
   else if (kind === "goalkick" && !gk && (stratOf(s, atk).gkDist || 0) > 0) spLong(s, sp, atk, null);
   // The keepers, as the first brain places them (setpiece.ts then sets the defending one for the kick).
@@ -1734,48 +1734,63 @@ function spLong(s, sp, atk, gk) {
   const side = gk ? gk.wing : big.y < ME_HALF_W ? -1 : 1;
   let ly = ME_HALF_W + side * (6 + jit(0, 2)), lx = 60 + jit(1, 3);
   setTarget(big, xAt(atk, lx), ly, 1); big._duty = "box"; big._closing = true;
-  if (gk) { gk.want.push(us.indexOf(big)); if (gk.mode === "target") gk.recv.push(us.indexOf(big)); }
+  if (gk) { big._eff = MT.effRun; if (gk.mode === "target") gk.recv.push(us.indexOf(big)); }
   if (gk?.mode === "channel") {
     const cy = ME_HALF_W + side * (ME_HALF_W - CFG.gkChanY - jit(2, 2)), cx = CFG.gkChanD + jit(3, 3);
     const run = us.filter(p => p && p !== big && !p.off && p.pos !== "GK" && p.pos !== "DEF")
                   .sort((a, b) => Math.hypot(a.x - xAt(atk, cx), a.y - cy) - Math.hypot(b.x - xAt(atk, cx), b.y - cy))[0];
     if (run) { setTarget(run, xAt(atk, cx), cy, 1); run._duty = "width"; run._closing = true;
-      const k = us.indexOf(run); gk.recv.push(k); gk.want.push(k); ly = (ly + cy) / 2; lx = cx - 2; }
+      run._eff = MT.effRun; gk.recv.push(us.indexOf(run)); ly = (ly + cy) / 2; lx = cx - 2; }
   }
   const mids = us.filter(p => p && p !== big && !p.off && p.pos === "MID" && !(gk && gk.recv.includes(us.indexOf(p))))
                  .sort((a, b) => Math.hypot(a.x - xAt(atk, lx - 4), a.y - ly) - Math.hypot(b.x - xAt(atk, lx - 4), b.y - ly)).slice(0, 2);
   mids.forEach((p, k) => { setTarget(p, xAt(atk, lx - 8 + jit(4 + k, 2)), ly + (k ? 8 : -8), 1); p._duty = "support"; p._closing = true;
-    if (gk) gk.want.push(us.indexOf(p)); });
+    if (gk) p._eff = MT.effRun; });
 }
 
-// A SHORT GOAL KICK (setpiece.ts meGkPlan): the two most central defenders split, to the corners of the box when the ball
-// is for them (split) and a little narrower and higher when it is not; the deepest midfielder drops between them, deeper
-// when it is for him (pivot); the full-backs push on, nearer when the ball is for one of them (fb). Each spot is rolled a
-// little off the restart's seed, so no two goal kicks line up the same.
-function spShort(s, sp, atk, gk) {
+// THE GOAL KICK'S SHAPE (setpiece.ts meGkPlan), every planned one, short or long. Left to the open-play shape with its
+// deep line held at thirteen metres, the whole back line stood across the six-yard box and its wide men on the byline,
+// and the midfield at halfway: thirty-five metres with nobody in them (user, 2 December 2026: "Goal kicks......").
+// SHORT: the two most central defenders split, to the corners of the box when the ball is for them (split) and a little
+// narrower and higher when it is not; a third centre-back holds the middle in front of the keeper; the deepest
+// midfielder drops between them, deeper when it is for him (pivot); the full-backs push on wide, nearer when the ball is
+// for one of them (fb); the next two midfielders come into the half-spaces behind them. LONG: the back line pushes up
+// to squeeze the second ball (spLong puts the men where it lands). Each spot is rolled a little off the restart's
+// seed, so no two goal kicks line up the same, and every man placed runs there: the kick does not wait for him.
+function spGkShape(s, sp, atk, gk) {
   const us = s.players[atk], jit = (k, a) => (spRnd(sp, 210 + k) * 2 - 1) * a, ix = (p) => us.indexOf(p);
   const out = us.filter(p => p && !p.off && p.pos !== "GK" && us.indexOf(p) !== sp.ti);
   const wOf = (p) => Math.abs((p._bw0 ?? p.y) - ME_HALF_W);
   const defs = out.filter(p => p.pos === "DEF").sort((a, b) => wOf(a) - wOf(b));
-  const cbs = defs.slice(0, 2).sort((a, b) => (a._bw0 ?? a.y) - (b._bw0 ?? b.y));
   const fbs = defs.length >= 4 ? defs.slice(-2) : [];
-  const piv = out.filter(p => p.pos === "MID").sort((a, b) => (a._bd0 ?? 50) - (b._bd0 ?? 50))[0];
-  const split = gk.mode === "split";
-  cbs.forEach((p, k) => {
-    const d = (split ? CFG.gkSplitD : CFG.gkTightD) + jit(k, CFG.gkJitD), w = (split ? CFG.gkSplitY : CFG.gkTightY) + jit(2 + k, CFG.gkJitY);
-    setTarget(p, xAt(atk, d), ME_HALF_W + (k ? 1 : -1) * w, 1); p._duty = "show"; p._closing = true;
-    gk.want.push(ix(p)); gk.short.push(ix(p)); if (split) gk.recv.push(ix(p));
+  const cen = defs.slice(0, defs.length - fbs.length).sort((a, b) => (a._bw0 ?? a.y) - (b._bw0 ?? b.y));
+  // (A man far from his spot sprints to it: the kick does not wait, and at a run a full-back from the byline was still on
+  // his way when it was struck.)
+  const put = (p, d, y, duty) => { const x = xAt(atk, d); setTarget(p, x, y, 1); p._duty = duty; p._closing = true;
+    p._eff = Math.hypot(p.x - x, p.y - y) > 8 ? MT.effSprint : MT.effRun; };
+  const split = gk.mode === "split", long = gk.long;
+  cen.forEach((p, k) => {
+    const n = cen.length, mid = n % 2 === 1 && k === (n - 1) / 2, sg = k < (n - 1) / 2 ? -1 : 1;
+    const d = (long ? CFG.gkLongCbD + (mid ? -4 : 0) : mid ? CFG.gkTightD - 2 : split ? CFG.gkSplitD : CFG.gkTightD) + jit(k, CFG.gkJitD);
+    const w = mid ? jit(12 + k, 2) : (long ? CFG.gkLongCbY : split ? CFG.gkSplitY : CFG.gkTightY) + jit(2 + k, CFG.gkJitY);
+    put(p, d, ME_HALF_W + sg * w, "show");
+    if (!long) { gk.short.push(ix(p)); if (split && !mid) gk.recv.push(ix(p)); }
   });
-  if (piv) {
-    setTarget(piv, xAt(atk, CFG.gkPivotD + (gk.mode === "pivot" ? -2 : 3) + jit(4, CFG.gkJitD)), ME_HALF_W + jit(5, 4), 1);
-    piv._duty = "show"; piv._closing = true; gk.want.push(ix(piv)); gk.short.push(ix(piv)); if (gk.mode === "pivot") gk.recv.push(ix(piv));
-  }
   fbs.forEach((p, k) => {
     const sideY = (p._bw0 ?? p.y) < ME_HALF_W ? -1 : 1, mine = gk.mode === "fb" && sideY === gk.wing;
-    const d = CFG.gkFbD + (mine ? -3 : 4) + jit(6 + k, CFG.gkJitD * 2), w = ME_HALF_W - CFG.gkFbY - jit(8 + k, 2);
-    setTarget(p, xAt(atk, d), ME_HALF_W + sideY * w, 1); p._duty = "width"; p._closing = true;
-    gk.want.push(ix(p)); if (mine) gk.recv.push(ix(p));
+    const d = long ? CFG.gkLongFbD + jit(6 + k, 3) : CFG.gkFbD + (mine ? -3 : 4) + jit(6 + k, CFG.gkJitD * 2);
+    const w = ME_HALF_W - (long ? CFG.gkLongFbY : CFG.gkFbY) - jit(8 + k, 2);
+    put(p, d, ME_HALF_W + sideY * w, "width"); if (mine) gk.recv.push(ix(p));
   });
+  if (long) return;
+  const mids = out.filter(p => p.pos === "MID").sort((a, b) => (a._bd0 ?? 50) - (b._bd0 ?? 50));
+  const piv = mids[0];
+  if (piv) {
+    put(piv, CFG.gkPivotD + (gk.mode === "pivot" ? -2 : 3) + jit(4, CFG.gkJitD), ME_HALF_W + jit(5, 4), "show");
+    gk.short.push(ix(piv)); if (gk.mode === "pivot") gk.recv.push(ix(piv));
+  }
+  mids.slice(1, 3).sort((a, b) => (a._bw0 ?? a.y) - (b._bw0 ?? b.y)).forEach((p, k) =>
+    put(p, CFG.gkMidD + jit(14 + k, 3), ME_HALF_W + (k ? 1 : -1) * (CFG.gkMidY + jit(16 + k, 3)), "support"));
 }
 
 // THEIR PRESS ON IT (gk.press "press"): their most advanced men go onto the men showing short, the nearest to each, a

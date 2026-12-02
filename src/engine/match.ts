@@ -3034,6 +3034,16 @@ export function meTick(s, rng, out) {
                          * (mp.passPending && mp.passPending.side !== sd && Math.abs(q.x - meGoalX(meOther(sd))) < CFG.gkBoxR && Math.abs(q.y - ME_HALF_W) < CFG.boxHalfW ? CFG.boxCutK * (1 + (meBadgeFx(q).boxCut ?? 0)) : 1)
                          * (mp.passPending && mp.passPending.side !== sd && mp.passPending.byP ? 1 - (meBadgeFx(mp.passPending.byP).disguise ?? 0) : 1))
               * (1 - (rcvPass ? Math.max(0, fast - CFG.rcvFast0) : fast) * CFG.fastDodge);
+        // A LOOSE BALL IS THERE TO BE TAKEN (user, 2 December 2026: "Receivers will just jockey alongside or in front of the
+        // ball sometimes instead of just getting it? Same goes for defenders sometimes"). The poke above is a man stretching
+        // across somebody else's pass; a ball nobody has and nobody has played is not that, and the man going for it takes
+        // it at a stride's reach like anybody receiving. Traced on three fixtures, the man sent for a slow loose ball spent
+        // a third of his time near it between the poke (0.3-0.65 m by his reading of the game) and a stride, arriving on
+        // it by easing in and never close enough. Everybody gets it, so the race for the ball is still who is nearer.
+        // ...and so is a pass that has died (under passDeadV): the men running beside one at its own pace, a metre off it,
+        // were still only allowed the poke, and ran with it for two seconds and more while it rolled on.
+        if (mp.idx < 0 && !mp.shot && (!mp.passPending || Math.hypot(mp.bvx, mp.bvy) < CFG.passDeadV))
+          r = Math.max(r, CFG.reach * (1 - fast * CFG.fastDodge));
         // Blocking a shot is the same reach as everything else. A separate, larger blocking radius
         // had a defender sweeping a 3.1 m corridor -- five times his own body -- so a crowded box
         // absorbed almost everything struck into it.
@@ -3805,6 +3815,10 @@ export function meTick(s, rng, out) {
           // deflection so the assist walk reads through it, unless it was a block, which really does
           // end a move.
           mp.lastSide = bs; meKickedBy(mp, bs, bi, !wasBlockSlow); mp.bpass = null;
+          // ...and HE MAY GO STRAIGHT BACK FOR IT, as a keeper may for his own parry (gkParryLock). The lock that stops a man
+          // re-winning his own kick held him off it for three slices, so he ran alongside the ball he had just failed to
+          // control while somebody else came for it: traced, a third of the time a man sent for a loose ball spent near it.
+          mp.kickBy[0].t = mp.tick - CFG.kickLock + CFG.missLock;
           mp._loose = mp.tick; mp._looseWhy = "miscontrol";
           mp.bvx = ft.vx; mp.bvy = ft.vy; mp.bvz = mp.bz > CFG.ballR + 0.05 ? Math.min(0, mp.bvz) * 0.3 : 0;
           meBallPredict(mp);

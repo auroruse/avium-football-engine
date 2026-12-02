@@ -660,9 +660,12 @@ foulAggr: 0.25,
   // channel, gkChanY from the touchline.
   gkSplitD: 10.5, gkSplitY: 16.5, gkTightD: 13, gkTightY: 11, gkPivotD: 18, gkFbD: 22, gkFbY: 5, gkJitD: 2, gkJitY: 1.5,
   gkChanD: 63, gkChanY: 11,
+  // The rest of a short one's shape: the next two midfielders in the half-spaces, gkMidY off the middle. A long one's back
+  // line, pushed up for the second ball: its centre-backs gkLongCbD out and gkLongCbY off the middle, its full-backs.
+  gkMidD: 32, gkMidY: 12, gkLongCbD: 26, gkLongCbY: 11, gkLongFbD: 34, gkLongFbY: 8,
   // How long it takes, in slices, rolled between the two: a short one goes when the shape is there, a long one waits for
   // the big men to get up the pitch. (The old fixed wait was 25, 37.5 displayed seconds, every time.)
-  gkTBy: { short: [12, 22], long: [18, 30] },
+  gkTBy: { short: [16, 26], long: [20, 30] },
   // The keeper's lean toward the ball his side planned: on his value, like gkDistW, so a planned man who is marked
   // still loses to one who is free.
   gkPlanW: 0.03,
@@ -3310,7 +3313,7 @@ gkDiveV: 2.9,
   // A keeper going for a loose ball throws himself at it inside gkBurstR (the dive's burst, match.ts).
   gkBurstR: 3,
   // Slices a keeper is kept off the ball he has just parried (everybody else: kickLock).
-  gkParryLock: 1,
+  gkParryLock: 1, missLock: 1, passDeadV: 7,
   // Set for where their man will take a pass: fully when it is gkRefMs0 away, not at all gkRefMs1 later.
   // Near his line no further outside the post than gkPostOut, gkSideK a metre wider for each metre out past
   // gkOutShot. Going back more than gkBackRun for a dropping ball he runs at gkBackV of his pace.
