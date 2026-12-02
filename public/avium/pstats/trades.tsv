@@ -1413,3 +1413,43 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 994	1936	2026-12-01T23:12:04.955Z	player	p1656	Lakhdar HAMIDI	CM/LM	82	29	28600000	t0194	Legio Augusta	t0045	Stade Lutècienne	auroruse	38000000
 995	1936	2026-12-01T23:12:55.326Z	player	p0766	Tristan FABRON	CM	75	28	9200000	t0045	Stade Lutècienne	t0125	Toteham Lilywhite	auroruse	
 995	1936	2026-12-01T23:12:55.326Z	player	p3238	Karl HAUSCHKA	RB	78	28	16100000	t0125	Toteham Lilywhite	t0045	Stade Lutècienne	auroruse	7000000
+996	1936	2026-12-02T00:25:11.991Z	player	p5156	Tarō NARUKAWA	ST	67	22	2400000	t0234	Shiome Matsuumi			auroruse	
+996	1936	2026-12-02T00:25:11.991Z	player	p5390	Gerard MRZYGŁÓD	GK	73	21	5400000			t0234	Shiome Matsuumi	auroruse	
+996	1936	2026-12-02T00:25:11.991Z	player	p5820	Haruo TADA	LWB	73	21	5600000			t0234	Shiome Matsuumi	auroruse	
+996	1936	2026-12-02T00:25:11.991Z	player	p5285	Kazunori OKUDA	DM	73	21	5700000			t0234	Shiome Matsuumi	auroruse	
+996	1936	2026-12-02T00:25:11.991Z	player	p7294	Sebastiu VALCARI	LW	75	22	10200000			t0234	Shiome Matsuumi	auroruse	
+996	1936	2026-12-02T00:25:11.991Z	player	p7304	Denis MARCEK	AM/CM	74	23	7900000			t0234	Shiome Matsuumi	auroruse	
+996	1936	2026-12-02T00:25:11.991Z	player	p4330	Farhad ADELSTEIN	ST	72	27	6100000			t0234	Shiome Matsuumi	auroruse	
+997	1936	2026-12-02T00:25:11.991Z	player	p3659	Michio TAKENAKA	ST	69	29	2400000	t0240	Tōhara Colliers			auroruse	
+997	1936	2026-12-02T00:25:11.991Z	player	p5365	Fumihiko TAKAGI	ST	73	21	7100000			t0240	Tōhara Colliers	auroruse	
+998	1936	2026-12-02T00:25:58.349Z	player	p3565	Kazuya TSUCHIYAMA	GK	67	29	1600000	t0234	Shiome Matsuumi			auroruse	
+998	1936	2026-12-02T00:25:58.349Z	player	p1483	Jatin SUDATTA	AM/LW	67	31	1200000	t0234	Shiome Matsuumi			auroruse	
+998	1936	2026-12-02T00:25:58.349Z	player	p0808	Conan NEITZEL	AM/CM	72	32	1700000			t0234	Shiome Matsuumi	auroruse	
+998	1936	2026-12-02T00:25:58.349Z	player	p7305	Viktor BELCANU	RW	73	25	6100000			t0234	Shiome Matsuumi	auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p3678	Shinnosuke HIBINO	CB	67	34	680000	t0242	Moriguchi Muraglia			auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p3677	Tatsuya OKUYAMA	LWB	66	35	320000	t0242	Moriguchi Muraglia			auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p1391	Takeo KINOSHITA	CB	66	34	540000	t0242	Moriguchi Muraglia			auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p1397	Shinji TADAYAMA	CM/AM	67	32	730000	t0242	Moriguchi Muraglia			auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p5530	Sakuji YUKIMURA	RW	73	21	8000000	t0242	Moriguchi Muraglia			auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p5437	Kōsaku NODA	LWB	72	21	4800000			t0242	Moriguchi Muraglia	auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p5547	Ryōhei ICHIHARA	CB	72	21	4800000			t0242	Moriguchi Muraglia	auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p5722	Keigo UJIIE	CB	72	21	4600000			t0242	Moriguchi Muraglia	auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p5725	Ryōsuke KIYOHARA	CM	72	21	4700000			t0242	Moriguchi Muraglia	auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p7303	Florinu CAZARI	CM	73	21	6400000			t0242	Moriguchi Muraglia	auroruse	
+999	1936	2026-12-02T00:27:17.855Z	player	p5618	Kamron ARISMENDI	ST/LW	71	22	4600000			t0242	Moriguchi Muraglia	auroruse	
+1000	1936	2026-12-02T00:28:12.112Z	player	p3750	Toshio ARAMAKI	CM	68	28	1900000	t0246	Chūkyō Kōbusho			auroruse	
+1000	1936	2026-12-02T00:28:12.112Z	player	p7299	Andreu SOLVANI	CB	73	21	6100000			t0246	Chūkyō Kōbusho	auroruse	
+1000	1936	2026-12-02T00:28:12.112Z	player	p6690	Ch'illka KUNTUR	CM	72	31	2400000			t0246	Chūkyō Kōbusho	auroruse	
+1000	1936	2026-12-02T00:28:12.112Z	player	p5132	Atsumu KUWATA	CM	71	21	3400000			t0246	Chūkyō Kōbusho	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p3595	Kōji NAKAHIRA	GK	69	36	440000	t0236	Kochōrin Hyakuyonjū			auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p3590	Takeo SHIMOJŌ	CM	70	31	1900000	t0236	Kochōrin Hyakuyonjū			auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p3591	Yasuo KAMBARA	CM	67	31	1200000	t0236	Kochōrin Hyakuyonjū			auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p3597	Yoshiaki TSUZUKI	CM	65	36	210000	t0236	Kochōrin Hyakuyonjū			auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p3598	Masanori HIROSE	CM	64	36	160000	t0236	Kochōrin Hyakuyonjū			auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p7297	Emil VARDELIS	GK	73	30	3800000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p5501	Yoshiaki HORIBE	LB	72	21	5000000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p5338	Katsumi FUJISHIRO	CM	71	21	3900000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p5745	Yūya HIGUCHI	CM	71	21	4200000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p5813	Manabu CHIDA	CM	71	21	3700000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p5150	Kazuo SAWAMURADA	CB	71	21	3700000			t0236	Kochōrin Hyakuyonjū	auroruse	
+1001	1936	2026-12-02T00:29:35.552Z	player	p1467	Khagendra MITRA	RB	70	33	930000			t0236	Kochōrin Hyakuyonjū	auroruse	
