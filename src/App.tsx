@@ -7107,8 +7107,9 @@ const T_PRESETS = {
   // HA"): the Nations League's double elimination of one-leg ties, the weaker side at home in every one, and the grand final at
   // a neutral ground. No reset match, as in 1934, when the lower bracket's winner beat the upper's in a single grand final.
   nl1935: { label: "1935 Nations League", field: true, config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: false, koGFNeutral: true } },
-  // THE 1936 NATIONS LEAGUE: the 1935 format, over the sixty national sides of the 1936 qualifiers.
-  nl1936: { label: "1936 Nations League", field: true, config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: false, koGFNeutral: true } },
+  // THE 1936 NATIONS LEAGUE: the 1935 format over every national side, 62. koByes is the order of claim on the byes (the
+  // holders, then the World Cup's top four): the bye screen opens with as many of the first of them ticked as the field leaves.
+  nl1936: { label: "1936 Nations League", field: true, config: { koByes: ["Askurias", "Vicily", "Cortesia", "E.S.U.", "Karjania"], mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: false, koGFNeutral: true } },
 };
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -7854,7 +7855,7 @@ export default function App() {
     // loading the Shield does not also mean remembering to pick its format from the other menu.
     const fmt = p.config || (p.format && !T_PRESETS[p.format]?.divider ? T_PRESETS[p.format]?.config : null);
     setTConfig(c => {
-      const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, ...fmt } : {}) };
+      const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, koByes: null, ...fmt } : {}) };
       // A preset that names its groups fixes the allocation as well as the field.
       if (p.groups && !missing.length) { next.numGroups = Object.keys(p.groups).length; next.allocMode = "preset"; }
       else if (next.allocMode === "preset") next.allocMode = "seed";
@@ -11632,7 +11633,7 @@ export default function App() {
       let n2=1; while(n2<genTeams.length)n2*=2; const nb=n2-genTeams.length;
       if (nb > 0 && tConfig.koByeMode === "manual") {
         const sorted = [...genTeams].sort((a,b) => b.skill - a.skill);
-        setTByeManual({ pool: sorted, numByes: nb, selected: [], hasTP, onConfirm: "single" });
+        setTByeManual({ pool: sorted, numByes: nb, selected: (tConfig.koByes || []).map(n => sorted.find(t => t.name === n)).filter(Boolean).slice(0, nb), hasTP, onConfirm: "single" });
         setTPhase("ko_byes"); setLoading(false); return;
       }
       const km = tConfig.koAllocMode;
@@ -22305,7 +22306,7 @@ export default function App() {
   };
   const pickFormat = (id) => {
     setTPresetName(""); setPresetMsg(""); setTSetupTab("");
-    setTConfig(c => ({ ...c, stages: null, preQualified: [], koFirstOnly: false, ...T_PRESETS[id].config, setup: "custom", setupPick: id }));
+    setTConfig(c => ({ ...c, stages: null, preQualified: [], koFirstOnly: false, koByes: null, ...T_PRESETS[id].config, setup: "custom", setupPick: id }));
   };
   const tBackToNew = () => { if (tKind !== "custom") { setTournamentTeamIds([]); setTPresetName(""); setPresetMsg(""); }
     setTConfig(c => ({ ...c, setup: "new", setupPick: null })); };
