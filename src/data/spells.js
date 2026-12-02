@@ -21,6 +21,7 @@
 export const TRACKED_FROM = 1932;
 const SEP_1934 = "wc/1935";           // the sheets' 6 September 2026 moves
 const EARLY_1935 = "after:wc/1935";   // their 2, 5 and 9 October 2026 moves
+const CLOSE_1936 = "after:cwc/1936"; // the 1936 close-season review: boards sacked and hired (2 December 2026)
 
 export const MANAGER_HISTORY = [
   // National sides.
@@ -72,4 +73,25 @@ export const MANAGER_HISTORY = [
   { side: "t0243", name: "Concordia Hakata", spells: [["m0246", "1932"], ["m0194", EARLY_1935]] },       // Takahata; Zarubin
   { side: "t0364", name: "Zoryansk Rangers", spells: [["m0096", EARLY_1935]] },                       // Sonobe, from Shiome Matsuumi
   { side: "t0353", name: "Svyatogorsk Spearmen", spells: [["m0247", EARLY_1935]] },                   // Ōkōchi, from Metallurg Motohora
+  // The 1936 close-season review (2 December 2026): boards sacked managers who clearly fell short, and the jobs they
+  // left were filled from the free list, by poaching, or with a new man; each poached side hired in turn.
+  { side: "t0128", name: "Prestune-Chicheham", spells: [["m0062", "1932"], ["m0077", CLOSE_1936]] },
+  { side: "t0211", name: "Locomotive Fūchumachi", spells: [["m0173", "1932"], ["m0174", CLOSE_1936]] },
+  { side: "t0105", name: "Marskapia", spells: [["m0374", "1932"], ["m0175", CLOSE_1936]] },
+  { side: "t0136", name: "Westend FC", spells: [["m0112", "1932"], ["m0082", CLOSE_1936]] },
+  { side: "t0216", name: "Satsuno Nightingales", spells: [["m0095", "1932"], ["m0183", CLOSE_1936]] },
+  { side: "t0134", name: "Estone Mansion", spells: [["m0077", "1932"], ["m0095", CLOSE_1936]] },
+  { side: "t0059", name: "Deportivo Velazquita", spells: [["m0055", "1932"], ["m0374", CLOSE_1936]] },
+  { side: "t0138", name: "Piswitch Town", spells: [["m0074", "1932"], ["m0356", CLOSE_1936]] },
+  { side: "t0212", name: "AFC Makinohara", spells: [["m0174", "1932"], ["m0166", CLOSE_1936]] },
+  { side: "t0049", name: "RC Carnelune", spells: [["m0045", "1932"], ["m0062", CLOSE_1936]] },
+  { side: "t0227", name: "Dai-Ichi Sen'ninhara", spells: [["m0082", "1932"], ["m0105", CLOSE_1936]] },
+  { side: "t0052", name: "ARF Brulignon", spells: [["m0048", "1932"], ["m0375", CLOSE_1936]] },
+  { side: "t0200", name: "CSKA Radagorsk", spells: [["m0166", "1932"], ["m0045", CLOSE_1936]] },
+  { side: "t0245", name: "Tohanto Naginomiya", spells: [["m0196", "1932"], ["m0167", CLOSE_1936]] },
+  { side: "t0201", name: "Uralmash Kamengrad", spells: [["m0105", "1932"], ["m0074", CLOSE_1936]] },
+  { side: "t0228", name: "Manshu Yusen Ryōgaku", spells: [["m0183", "1932"], ["m0165", CLOSE_1936]] },
+  { side: "t0202", name: "Krylia Rudanii Kuybyshev", spells: [["m0167", "1932"], ["m0188", CLOSE_1936]] },
+  { side: "t0199", name: "Beining Zhonghang", spells: [["m0165", "1932"], ["m0300", CLOSE_1936]] },
+  { side: "t0110", name: "Kienam", spells: [["m0093", "1932"], ["m0178", CLOSE_1936]] },
 ];

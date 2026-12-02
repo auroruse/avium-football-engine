@@ -91,10 +91,13 @@ export const F = {
   // Success is followed the length of the nation: a club reaches every city of it as weight x NATION x (1 - e^(-glory /
   // NATION_G)) on top of its regional reach, where glory is its honours counted without the part history keeps.
   NATION: 0.1, NATION_G: 3,
-  // A town's own club: whatever league it plays in, the people of its city follow it first (the user, 2 December 2026:
-  // "Cities' home club should have a bigger share of their fanbase"). In its own city a club's reach gains HOME_LOCAL x
-  // weight^HOME_POW on top, so a small club holds its town against a famous one down the road, and a big club its city more.
-  HOME_LOCAL: 3, HOME_POW: 0.25,
+  // THE CLUB YOU CAN GO AND WATCH (the user, 2 December 2026: "Cities' home club should have a bigger share of their
+  // fanbase", then "if you're the only club in a city, at least more than half of the city's fans should be following
+  // you ... clubs provide PHYSICAL football to cities and towns near them without"). On top of its fame, a club pulls
+  // weight^LOCAL_POW times HOME in its own city, so a small club holds its town against a famous one down the road, and
+  // times REGION fading over REGION_KM everywhere, so the towns around it with no club of their own follow it before a
+  // distant giant.
+  HOME: 20, REGION: 12, REGION_KM: 40, LOCAL_POW: 0.1,
   // Deals: what a club gives against what it gets between one person's own clubs; a draft pick's worth, first to last.
   BAND: [0.5, 2], PICK_CURVE: [[1, 35e6], [5, 25e6], [10, 20e6], [20, 14e6], [30, 8e6], [44, 6e6], [88, 4e6]],
 };
@@ -252,7 +255,8 @@ export function seasonBooks(rec, cities, arc) {
   for (const [code, list] of byNation) for (const j of cities) {
     if (j.code !== code || j.lat == null || !j.pop) continue;
     const reach = list.map(t => { const f = fame.get(teamKey(t)); return f.weight * (Math.exp(-km(cityOf(t), j) / F.REACH_KM) + f.nation)
-      + (cityOf(t) === j ? F.HOME_LOCAL * Math.pow(f.weight, F.HOME_POW) : 0); }), sum = reach.reduce((a, x) => a + x, 0);
+      + Math.pow(f.weight, F.LOCAL_POW) * ((cityOf(t) === j ? F.HOME : 0) + F.REGION * Math.exp(-km(cityOf(t), j) / F.REGION_KM)); }),
+      sum = reach.reduce((a, x) => a + x, 0);
     if (!(sum > 0)) continue;
     // How many follow is set by the clubs' weights alone: the home pull splits a city's football differently, never grows it.
     const wsum = list.reduce((a, t) => { const f = fame.get(teamKey(t)); return a + f.weight * (Math.exp(-km(cityOf(t), j) / F.REACH_KM) + f.nation); }, 0);

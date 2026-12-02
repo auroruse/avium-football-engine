@@ -19959,7 +19959,10 @@ export default function App() {
       <td className={cls} title={t?.name}>
         <div className="ux-tc">{t ? <button type="button" className="ux-btnreset ux-a ux-seat" onClick={(e) => { e.stopPropagation(); openTeam(t); }}><TeamCrest team={t} size={16} /><SlideName text={t.name} /></button>
           : <span className="ux-dim">–</span>}</div></td>);
-    const COLS = [40, 182, 44, 64, 118, 52, 72, 64, 128, 116];
+    // Lined up with the players list where the two share a column (user, 2 December 2026): #, the name, Age, Nat and OVR
+    // take the players' widths; Club and National Team split what is left, and never drop under 140 each.
+    const COLS = [40, 200, 52, 80, 118, 60, 72, 64, null, null];
+    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 280;
     // A win rate: white once he has the matches for it to count, grey below that; the record it is off on hover.
     const winTd = (x, w) => (
       <td className="ux-n" style={mono} title={x?.p ? `Played ${x.p}, Won ${x.w}, Drawn ${x.d}, Lost ${x.l}` : undefined}>
@@ -19978,7 +19981,7 @@ export default function App() {
           <div className="ux-pbody ux-ps" ref={uxMgBox} tabIndex={0} aria-label="Managers"
             onKeyDown={(e) => uxRowKeys(e, rows, pick, r => setUxMgPick(r.m.id), r => openManager(r.m), uxMgBox.current)}
             onScroll={() => { uxMgTop.current = uxMgBox.current?.scrollTop || 0; }}>
-            <table className="ux-tbl ux-mgt">
+            <table className="ux-tbl ux-mgt" style={{ minWidth: minW }}>
               <colgroup>{COLS.map((w, i) => <col key={i} style={{ width: w }} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", "Manager", null, true)}{S("age", "Age", "ux-c")}{S("nat", "Nat", null, true, "Nationality")}{S("style", "Style", null, true)}
                 {S("ovr", "OVR", "ux-c")}{S("cwin", "Club Win %", "ux-n", false, "Club Win Rate")}{S("nwin", "NT Win %", "ux-n", false, "National Team Win Rate")}

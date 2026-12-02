@@ -1496,3 +1496,33 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1020	1936	2026-12-02T00:47:07.380Z	player	p2399	Isaac PENDRIDGE	DM	74	26	7500000	t0134	Estone Mansion	t0238	Fortuna Hakkōran	auroruse	9000000
 1021	1936	2026-12-02T00:47:44.852Z	player	p2364	Fraser GIBBS	GK	75	29	8100000	t0131	Gallican FC	t0238	Fortuna Hakkōran	auroruse	10000000
 1021	1936	2026-12-02T00:47:44.852Z	player	p3616	Anselm VOGELWEIDE	GK	70	31	1900000	t0238	Fortuna Hakkōran			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0062	John HOLLOSEND		81	48		t0128	Prestune-Chicheham			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0077	Beltrán CALDERÓN		79	47		t0134	Estone Mansion	t0128	Prestune-Chicheham	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0173	Hellmuth HALBACH		77	49		t0211	Locomotive Fūchumachi			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0174	Akinobu HAZAMA		79	53		t0212	AFC Makinohara	t0211	Locomotive Fūchumachi	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0374	Fabianu ANDRADINU		77	49		t0105	Marskapia			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0175	Aureliano BASTIDA		76	49				t0105	Marskapia	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0112	Rafael MONTEIRO		77	45		t0136	Westend FC			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0082	Yoshiharu KANAMORI		77	47		t0227	Dai-Ichi Sen'ninhara	t0136	Westend FC	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0095	Tadashi YATABE		76	52		t0216	Satsuno Nightingales			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0183	Hidetoshi KAWABE		73	65		t0228	Manshu Yusen Ryōgaku	t0216	Satsuno Nightingales	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0095	Tadashi YATABE		76	52				t0134	Estone Mansion	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0055	Ferran BALAGUER		73	41		t0059	Deportivo Velazquita			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0374	Fabianu ANDRADINU		77	49				t0059	Deportivo Velazquita	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0074	Nikolaj VESTERGAARD		76	56		t0138	Piswitch Town			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0356	Qhapaq WAYNA		77	63				t0138	Piswitch Town	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0166	Arseny STROGANOV		74	45		t0200	CSKA Radagorsk	t0212	AFC Makinohara	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0045	Baudouin SULEIMAN		76	49		t0049	RC Carnelune			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0062	John HOLLOSEND		81	48				t0049	RC Carnelune	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0105	Rodion ROSTISLAVOVICH		73	53		t0201	Uralmash Kamengrad	t0227	Dai-Ichi Sen'ninhara	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0048	Yanis BELKACEM		75	47		t0052	ARF Brulignon			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0375	Aurèle VAUQUELIN		75	47				t0052	ARF Brulignon	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0045	Baudouin SULEIMAN		76	49				t0200	CSKA Radagorsk	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0196	Chōji KANESHIRO		70	45		t0245	Tohanto Naginomiya			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0167	Innokenty BEZUKHOV		71	39		t0202	Krylia Rudanii Kuybyshev	t0245	Tohanto Naginomiya	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0074	Nikolaj VESTERGAARD		76	56				t0201	Uralmash Kamengrad	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0165	Weiming RAO		71	44		t0199	Beining Zhonghang	t0228	Manshu Yusen Ryōgaku	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0188	Cahit ERGÜDER		72	52				t0202	Krylia Rudanii Kuybyshev	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0300	Jedediah BOWIE		71	49				t0199	Beining Zhonghang	auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0093	Motoharu HORIE		74	46		t0110	Kienam			auroruse	
+1022	1936	2026-12-02T01:29:12.103Z	manager	m0178	Kon GENJIRO		74	60				t0110	Kienam	auroruse	
