@@ -19,7 +19,7 @@
 import { meCoachSt, CFG, ME_DT, ME_HOME_ADV, ME_PAT_MAP, NO_INSTRUCTIONS, meZone } from "../config";
 import { meAtkW, meAttrs, meBadgeFx, meGkSkill, meMind, mePassBadge, meTech, meSpeed, meShootAt, meLsFade } from "../attributes";
 import { meKeeper, ME_HALF_W, PITCH_L, PITCH_W, meDanger, meDir, meGoalX, meGroundT, meLaneBlock, meOffsideLine,
-         meOther, mePassRisk, mePressure, meShotGeom, meThruCover, meTimeToBallMs, meVal, meValHere } from "../geometry";
+         meOther, mePassCut, mePassRisk, mePressure, meShotGeom, meThruCover, meTimeToBallMs, meVal, meValHere } from "../geometry";
 import { GOAL_HALF_W, meGroundMaxD, meLoftT } from "../ball";
 import { meLeadFeet, meMeetGround, meMeetLoft, mePassExecD } from "../pass";
 import { meTouchNear } from "../touch";
@@ -311,6 +311,14 @@ export function mindDecide(v, side, i, dwell, noCarry, ft) {
            * (CFG.rcvPosLo + meTech(meAttrs(q).position) * CFG.rcvPosW);
     const loft = c.high ? { T: c.tb, z1: c.zEnd ?? CFG.ballR } : null;
     const risk = mePassRisk(s, side, p.x, p.y, aimX, aimY, c.high ? d / c.tb : 0, c.high, c.va, loft) * (c.high ? CFG.riskHigh : 1);
+    // HE DOES NOT PLAY IT INTO A MAN (user, 2 December 2026: "Some (elite) players are passing the ball into OBVIOUS
+    // interceptions"). The belief above barely moved for a ball a defender reached first (a certain cut-out still read
+    // half a chance), and for the best readers the "on" rules then played it at once. A ball an opponent he can see gets
+    // his leg to before it arrives (mePassCut) is not on his menu; how close a race he will still try is his reading of
+    // the game: the best refuse even a dead heat, the least aware try one a defender wins by cutVetoHi. Closed down, out
+    // of time, or crossing into the box, he plays what he can. Set by reasoning, not measured.
+    if (!noCarry && press < MT.surePress && c.k !== "cross"
+        && mePassCut(s, side, p.x, p.y, aimX, aimY, c.high ? d / c.tb : 0, c.high, c.va, loft) > MT.cutVetoLo + (MT.cutVetoHi - MT.cutVetoLo) * (1 - aw)) return;
     const okRisk = 1 - risk * CFG.riskW;
     const tBall = c.tb * 1000;
     const late = meTimeToBallMs(q, aimX, aimY, meSpeed(meAttrs(q), q.stamina), CFG.rcvLag) - tBall;
@@ -895,7 +903,7 @@ export function mindRestart(s, sp, onOpt) {
   const a = meAttrs(p), dir = meDir(side), mind = meMind(p);
   const st = s.strategy?.[side] || {};
   const here = meVal(side, sp.x, sp.y), passTech = meTech(a.pass);
-  const longGK = kind === "goalkick" && (st.gkDist || 0) > 0;
+  const longGK = kind === "goalkick" && (sp.gk ? sp.gk.long : (st.gkDist || 0) > 0);
   const maxD = kind === "throw" ? CFG.throwMax : kind === "goalkick" ? 65 : CFG.spMaxBall;
   const miss = CFG.judgeErr * (1 - mind);
   const me = mindIx(side, ti), seed = sp.seed | 0;
@@ -947,6 +955,9 @@ export function mindRestart(s, sp, onOpt) {
     let val = vAim + CFG.keep + fwd * CFG.fwdPull;
     // The goal kick instruction, as it prices the keeper's ball in open play.
     if (kind === "goalkick") val += (d > CFG.gkLongD ? 1 : -1) * (st.gkDist || 0) * CFG.gkDistW;
+    // ...and the plan his side set up for this one (setpiece.ts meGkPlan): a lean, so a planned man who is marked still
+    // loses to one who is free -- the keeper choosing by the press.
+    if (kind === "goalkick" && sp.gk?.recv?.includes(j)) val += CFG.gkPlanW;
     const giveUp = Math.max(0, here - vAim) * CFG.surrender;
     const sc0 = ok * (val - giveUp) - (1 - ok) * CFG.loss * (0.35 + meDanger(meOther(side), ax, ay));
     const sc = sc0 + tri(me, seed, 5000 + j, 0) * miss;

@@ -257,7 +257,7 @@ export function meOffsideLine(s, side) {
 // most of a second before he is at full speed in a new direction falls out of the model -- a man
 // running away from the ball is now genuinely further from it than one standing still.
 import { CFG, ME_DT } from "./config";
-import { meAerial, meAttrs, meDefQ, meSpeed } from "./attributes";
+import { meAerial, meAttrs, meDefQ, meSpeed, meTech } from "./attributes";
 // PRESSURE AS THE MEN APPLYING IT MAKE IT (attributes.ts meDefQ): mePressure with each man counted for what he is. What a
 // strike, a touch and a shot are hurried by. The decision's own read of pressure stays the count of bodies (mePressure):
 // a man sees that he is being closed down, not how good the man doing it is.
@@ -399,6 +399,45 @@ export function mePassRisk(s, side, x0, y0, x1, y1, speed, high, va, loft) {
     if (margin > -CFG.riskLateMs) risk = Math.max(risk, Math.min(1, (margin + CFG.riskLateMs) / CFG.riskSpanMs));
   }
   return risk;
+}
+
+// THE BALL A DEFENDER GETS TO FIRST (user, 2 December 2026: "Some (elite) players are passing the ball into OBVIOUS
+// interceptions"). mePassRisk races each man to the one point of the lane square to him, and a man a few metres off the
+// lane does better further down it, where the ball is still coming at him and his run has barely grown; nor does it give
+// him the leg he puts out (match.ts, cutReach), so a man standing four or five metres off the middle of a fourteen-metre
+// ball was priced a third of a second late and stepped in. This is the race the pitch runs: every opponent, from his
+// foot on the line to just past the target, to the nearest point of the ball's path his leg reaches, and the best
+// margin any of them has, in ms (positive: he is there first). It is kept apart from mePassRisk so the fitted belief
+// (passCal*) reads what it was fitted on; the decision uses this only to refuse a ball (mind/decide.ts, cutVeto).
+const ME_CUT_F = [0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1.0, 1.06];
+export function mePassCut(s, side, x0, y0, x1, y1, speed, high, va, loft) {
+  const opp = s.players[side === "home" ? "away" : "home"];
+  const dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1, L = Math.sqrt(L2);
+  const vz0 = loft ? (loft.z1 - CFG.ballR) / loft.T + 4.905 * loft.T : 0;
+  let best = -Infinity;
+  for (const q of opp) {
+    if (!q || q.off) continue;
+    const foot = ((q.x - x0) * dx + (q.y - y0) * dy) / L2;
+    if (foot <= 0.04 || foot > 1.3) continue;                 // behind the passer, or well past the target
+    const vmaxQ = meSpeed(meAttrs(q), q.stamina) * (q.pos === "GK" ? CFG.gkScramble : 1);
+    const reach = CFG.bodyR + CFG.cutReach * (CFG.cutAntLo + meTech(meAttrs(q).position) * CFG.cutAntW);
+    for (const f0 of [foot, ...ME_CUT_F]) {
+      if (f0 < foot - 1e-6 || f0 > 1.06) continue;
+      const t = Math.min(1.06, f0), px = x0 + dx * t, py = y0 + dy * t;
+      if (loft) {
+        const tau = loft.T * Math.min(1, t);
+        const z = CFG.ballR + vz0 * tau - 4.905 * tau * tau;
+        if (z > (q.pos === "GK" ? CFG.gkHigh : meAerial(meAttrs(q), CFG))) continue;
+      }
+      // He only has to get his leg to the path: the point is pulled toward him by his reach, never past it.
+      const ox = q.x - px, oy = q.y - py, od = Math.hypot(ox, oy), pull = Math.min(reach, od);
+      const tx = od > 1e-6 ? px + ox / od * pull : px, ty = od > 1e-6 ? py + oy / od * pull : py;
+      const tBall = high ? (loft ? loft.T * t : L * t / Math.max(1, speed)) * 1000 : meGroundT(L, L * t, va) * 1000;
+      const m = tBall - meTimeToBallMs(q, tx, ty, vmaxQ);
+      if (m > best) best = m;
+    }
+  }
+  return best;
 }
 
 export function meClosest(ps, x, y) {

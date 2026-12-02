@@ -10,8 +10,8 @@
 // play resumes when the men who matter are actually set. Then it is DELIVERED -- a corner is a
 // cross, a goal kick is a punt or a pass out, a free kick near goal can be struck at goal. None of
 // that is the ordinary decision code, because none of it is ordinary play.
-import { CFG, ME_DT } from "./config";
-import { meAerial, meAttrs, meBadgeFx, meGkSkill } from "./attributes";
+import { CFG, ME_DT, meMinute } from "./config";
+import { meAerial, meAttrs, meBadgeFx, meGkSkill, meTech } from "./attributes";
 import { ME_HALF_W, ME_SIDES, PITCH_L, PITCH_W, meDir, meGoalX, meKeeper, meKeeperIx, meOther, meShotGeom } from "./geometry";
 import { meFkStrike, meKickBall, meLoftT, meShootBall } from "./ball";
 import { mePlanSave } from "./keeper";
@@ -92,6 +92,36 @@ function spotFor(s, kind, side) {
   if (kind === "penalty") return [gx - dir * 11, ME_HALF_W];       // twelve yards, dead centre
   if (kind === "throw") return [clampX(mp.bx), mp.by < ME_HALF_W ? 0.3 : PITCH_W - 0.3];
   return [clampX(mp.bx), clampY(mp.by)];             // free kick: where the offence was
+}
+
+// THE GOAL KICK'S PLAN (user, 2 December 2026: "Goal kicks are very rigid and boring"). Rolled once, off the restart's
+// own seed, so a replay repeats it: how the other side answers it (press, mid or sit, by their pressingLOE and the
+// score late on), then what we do (split centre-backs, a dropping pivot, out to a full-back, long onto the target man
+// or into a channel: by gkDist, their answer, the keeper's passing and the score late on), the wing it favours, and how
+// long it takes. mind/team.ts places both sides to it; mind/decide.ts mindRestart leans the keeper toward it.
+function meGkPlan(s, sp, out) {
+  const atk = sp.side, def = meOther(atk), sa = s.strategy?.[atk] || {}, sd = s.strategy?.[def] || {};
+  const late = meMinute(s.mePos.tick) >= CFG.gkLateMin;
+  const lead = (out?.goals?.[atk] ?? 0) - (out?.goals?.[def] ?? 0);
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pl = sd.pressingLOE || 0;
+  let wP = cl(CFG.gkPress0 + CFG.gkPressK * pl, 0.02, 0.9), wS = cl(CFG.gkSit0 - CFG.gkSitK * pl, 0.02, 0.9);
+  if (late && lead > 0) wP += CFG.gkLateShift;          // they are behind: they come for it
+  if (late && lead < 0) wS += CFG.gkLateShift;          // they are ahead: they sit
+  const wM = Math.max(0.05, 1 - wP - wS), r = spRnd(sp, 200) * (wP + wS + wM);
+  const press = r < wP ? "press" : r < wP + wM ? "mid" : "sit";
+  const gk = s.players[atk][sp.ti];
+  let lng = CFG.gkLong0 + CFG.gkLongK * (sa.gkDist || 0);
+  if (press === "press") lng += CFG.gkLongPress * (1 - (gk ? meTech(meAttrs(gk).pass) : 0.5));
+  if (press === "sit") lng -= CFG.gkLongSit;
+  if (late && lead < 0) lng += CFG.gkLongChase;
+  lng = cl(lng, 0.03, 0.97);
+  let mode;
+  if (spRnd(sp, 201) < lng) mode = spRnd(sp, 202) < CFG.gkChannelP ? "channel" : "target";
+  else { const r3 = spRnd(sp, 203); mode = r3 < CFG.gkSplitP ? "split" : r3 < CFG.gkSplitP + CFG.gkPivotP ? "pivot" : "fb"; }
+  const near = sp.y < ME_HALF_W ? -1 : 1, wing = spRnd(sp, 204) < 0.65 ? near : -near;
+  const long = mode === "channel" || mode === "target", [a, b] = CFG.gkTBy[long ? "long" : "short"];
+  return { press, mode, wing, long, minT: Math.round(a + (b - a) * spRnd(sp, 205)), recv: [], want: [], short: [] };
 }
 
 /** Begin a set piece: place the ball, pick a taker, and hand every man a job. */
@@ -231,6 +261,8 @@ export function meSPBegin(s, kind, side, out) {
   if (kind === "freekick" && !quick && meFkWallN(meGoalX(side), x, y)) mp.sp.maxT = CFG.spFkWallMaxT;
   // Which routine this one is. Three of each, so a corner is not the same corner every time.
   mp.sp.v = Math.floor(spRnd(mp.sp, 0) * 3);
+  // A goal kick has a plan, and the other side an answer to it (meGkPlan). A long one is never rolled out quickly.
+  if (kind === "goalkick") { mp.sp.gk = meGkPlan(s, mp.sp, out); if (mp.sp.gk.long) mp.sp.quick = 0; }
   // ...and it is still FETCHED. Quick used to mean the ball blinked onto the spot, which was fine
   // while only free kicks could be quick -- spotFor puts a free kick where the ball already is, so
   // there was nothing to move. A goal kick's spot is the six-yard box and the ball is behind the
@@ -755,7 +787,15 @@ export function meSPReady(s) {
   // short one is that it goes before the other side has set -- waiting on ten outfielders to trot
   // onto their marks is what made every goal kick in the match look identical. He needs to be at the
   // ball and nothing else; the shape can arrive around him or not.
-  if (sp.kind === "goalkick") return Math.hypot(taker.x - sp.x, taker.y - sp.y) < CFG.spTakerTol * 2.5;
+  // ...but a planned one (meGkPlan) waits for the men it is for, as far as the ordinary cap: a centre-back is not yet at
+  // the corner of the box, the target man is not yet up.
+  if (sp.kind === "goalkick") {
+    if (Math.hypot(taker.x - sp.x, taker.y - sp.y) >= CFG.spTakerTol * 2.5) return false;
+    if (sp.gk && sp.t <= (sp.maxT ?? CFG.spMaxTBy.goalkick ?? CFG.spMaxT))
+      for (const j of sp.gk.want) { const q = s.players[sp.side][j];
+        if (q && !q.off && Math.hypot(q.x - (q._tx ?? q.x), q.y - (q._ty ?? q.y)) > CFG.spTol) return false; }
+    return true;
+  }
   const struck = sp.kind === "corner" || sp.kind === "freekick" || sp.kind === "penalty";
   // Second phase: he has started his run-up, and it is struck the moment he reaches the ball.
   // (Fourteen slices from when the run-up began, not from the ordinary cap: a restart that waits past that cap, a
@@ -1078,7 +1118,7 @@ export function meSPTake(s, rng, out, meBallTo, meEvt, meKickedBy, pick) {
   let tx = priced ? priced.ax : q ? (aerial ? (q._rx ?? q.x) : q.x)
          : sp.kind === "throw" ? sp.x + dir * 6 : sp.x + dir * (sp.kind === "goalkick" ? 55 : 35),
       ty = priced ? priced.ay : q ? (aerial ? (q._ry ?? q.y) : q.y)
-         : sp.kind === "throw" ? sp.y + inw * 3 : ME_HALF_W;
+         : sp.kind === "throw" ? sp.y + inw * 3 : sp.kind === "goalkick" && sp.gk ? ME_HALF_W + sp.gk.wing * (ME_HALF_W - CFG.gkChanY) : ME_HALF_W;
   tx = Math.max(1, Math.min(PITCH_L - 1, tx)); ty = Math.max(1, Math.min(PITCH_W - 1, ty));
   // A CORNER IS FLIGHTED TO HIS HEAD, NOT HIS FEET: solved to arrive at crossZ where his run ends
   // (meLoftFor), which turns the reception into the aerial duel a corner actually is. It used to be
@@ -1094,7 +1134,7 @@ export function meSPTake(s, rng, out, meBallTo, meEvt, meKickedBy, pick) {
   if (globalThis.__prov) mp._spLast = { k: longThrow ? "longthrow" : sp.kind, t: mp.tick, side, d: Math.hypot(meGoalX(side) - sp.x, ME_HALF_W - sp.y) };
   // ...and a throw-in is THROWN. It was struck along the ground like a pass.
   const high = priced ? priced.high : sp.kind === "corner" || sp.kind === "throw" || !q
-    || (sp.kind === "goalkick" && ((s.strategy?.[side]?.gkDist || 0) > 0 || Math.hypot(tx - sp.x, ty - sp.y) > CFG.loftD))
+    || (sp.kind === "goalkick" && ((sp.gk ? sp.gk.long : (s.strategy?.[side]?.gkDist || 0) > 0) || Math.hypot(tx - sp.x, ty - sp.y) > CFG.loftD))
     || (sp.kind === "freekick" && Math.hypot(tx - sp.x, ty - sp.y) > 24);
   // NO SET-PIECE DELIVERY IS COMMENTARY. A throw, a goal kick, a corner swung in and a free kick
   // played on came to nineteen lines a match between them -- restarts, not events. Whatever comes of

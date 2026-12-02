@@ -5482,8 +5482,8 @@ export const meFxMake = (s, raw, memo) => {
     else if (e.k === "tackle") { const d = Math.hypot(e.x1 - e.x0, e.y1 - e.y0) || 1, dx = (e.x1 - e.x0) / d, dy = (e.y1 - e.y0) / d, slide = !!e.f;
       // The man who went in, as the engine names him (match.ts, the duel's record); an older record has only where.
       const q = e.tq != null && e.tq % 11 >= 0 ? e.tq : Math.max(near("home", e.x0, e.y0, 0.5), near("away", e.x0, e.y0, 0.5));
-      out.push({ k: "tackle", x: e.x0, y: e.y0, x1: e.x1, y1: e.y1, dx, dy, q, f: slide ? 1 : 0 });
-      if (slide) out.push({ k: "scuff", x: e.x0 - dx * 0.5, y: e.y0 - dy * 0.5, x1: e.x1 + dx * 0.4, y1: e.y1 + dy * 0.4 }); }
+      // No mark in the grass after a slide (user, 2 December 2026: "Just remove slide marks").
+      out.push({ k: "tackle", x: e.x0, y: e.y0, x1: e.x1, y1: e.y1, dx, dy, q, f: slide ? 1 : 0 }); }
     else if (e.k === "foul") out.push({ k: "foul", x: e.x0, y: e.y0 });
     else if (e.k === "block") { const o = memo._fxShot; let dx = o ? e.x0 - o[0] : (e.side === "home" ? 1 : -1), dy = o ? e.y0 - o[1] : 0; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
       out.push({ k: "block", x: e.x0, y: e.y0, dx, dy, q: near(oth(e.side), e.x0, e.y0, 1.8) }); }

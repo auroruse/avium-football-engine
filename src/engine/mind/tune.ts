@@ -53,6 +53,9 @@ export const MT = {
   occDepth: 7.0,       // m...
   refineR: 4.5,        // m he will drift off his cell to find a lane the passer can see
   refineEvery: 3,      // slices between re-solving it
+  laneMoveT: 4,        // slices he runs (effRun, no easing) into a new lane he has found
+  chkOut: 3,           // slices a check goes away at a run...
+  chkBack: 4,          // ...and comes back short at a sprint
   restGapBuild: 9,     // m behind the ball the rest defence sits, in build-up...
   restGapProg: 17,     // ...in progression...
   restGapFinal: 24,    // ...and in the final third
@@ -120,6 +123,8 @@ export const MT = {
   pressStand: 1.8,     // m off the man the first presser settles at, goal-side
   pressShade: 1.4,     // m he leans across to sit in the lane he is shutting
   pressKeep: 1.30,     // a new first presser has to be this much quicker to take the job over
+  pressKeepBox: 1.10,  // ...near our goal with the ball central (tightD, boxDangerY), where the ball comes first
+  thrPressOffBox: 0.3, // ...and the share of thrPressOff the threat's marker still pays there to leave his man for the ball
   coverBack: 7.5,      // m behind the presser the cover man sits, on the line to goal
   coverR: 5,           // m from the carrier a team-mate, level or goal-side, covers the man on the ball: he stops delaying
   // TRIED AND DROPPED together (7 Oct 2026, 240 fixtures a style against the even mix, paired with the run before):
@@ -234,6 +239,8 @@ export const MT = {
   sureMin: 0.35,       // and the least sure even that ball may be
   squareK: 0.8,        // of his own shot's worth per point of chance, for the pass to a man with a better one
   squareRecv: 0.5,     // how much of the pressure on a man about to shoot first time still counts
+  cutVetoLo: -40,      // ms: a ball an opponent reaches this close behind it is refused by the most aware (mePassCut)...
+  cutVetoHi: 150,      // ...and only one he wins by this much by the least aware
   onP: 0.80,           // how sure a forward ball has to be to be "on" for the most aware...
   onPaw: 0.10,         // ...and how much surer for the least
   onFwd: 6,            // m forward it has to go

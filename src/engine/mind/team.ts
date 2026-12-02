@@ -28,6 +28,7 @@ import { ME_HALF_W, ME_SIDES, PITCH_L, PITCH_W, meDanger, meDir, meGoalX, meInte
          meOther, mePressure, meTimeToBallMs } from "../geometry";
 import { meCarrierPos, meKeeperPos } from "../brain";
 import { MT } from "./tune";
+import { spRnd } from "../setpiece";
 import { ROLES, mindRoles } from "./roles";
 import { angDiff, mindAware, mindRand, mindSenseInit } from "./perceive";
 import { mindCarrier, mindJockey } from "./duel";
@@ -245,8 +246,10 @@ export function mindTick(s, rng, out) {
       const run = q._run === "behind" && q._goT != null && (q._runT ?? 0) > 0 ? mp.tick - q._goT : 99;
       const hit = q._thruT != null ? mp.tick - q._thruT : 99;
       if (run >= MT.jumpHi && hit >= MT.jumpHitHi) continue;
+      const presser = s.players[meOther(side)][M.p1[meOther(side)]];
       for (const o of s.players[meOther(side)]) {
-        if (!o || o.off || o.pos === "GK" || Math.hypot(o.x - q.x, o.y - q.y) > MT.jumpR) continue;
+        // The man on the ball's presser is not slowed by somebody else's run: he is not watching the runner.
+        if (!o || o.off || o.pos === "GK" || o === presser || Math.hypot(o.x - q.x, o.y - q.y) > MT.jumpR) continue;
         // (TIGHT MARKER, badge: sooner. LOSES HIS MAN, a flaw: later.)
         // (VOCAL, badge: a talker within MT.callerR of him has already told him of the runner; MT.callTight of his call.)
         let told = 0;
@@ -486,12 +489,14 @@ function mindAttack(s, side) {
         const sc = refineScore(s, side, p, carrier, cx, cy) - Math.hypot(ox, oy) * MT.refineR * 0.045;
         if (first || sc > best + (ox === p._rdx0 && oy === p._rdy0 ? -0.04 : 0)) { best = sc; bdx = ox; bdy = oy; first = false; }
       }
+      // A new lane is gone into, not drifted toward: eased at a third a slice and jogged, the marker reached it first.
+      if (p._rdx !== undefined && (bdx !== p._rdx || bdy !== p._rdy)) p._laneT = MT.laneMoveT;
       p._rdx0 = bdx; p._rdy0 = bdy;
       p._rdx = bdx; p._rdy = bdy;
     }
     const ty = clamp(c.y + (p._rdy || 0) * MT.refineR, 1.5, PITCH_W - 1.5);
     const td = Math.min(c.d + (p._rdx || 0) * MT.refineR, g.off - (c.r.ln[phi] === "attack" ? MT.attackOff : 1.5));
-    setTarget(p, xAt(side, td), ty, 0.35);
+    setTarget(p, xAt(side, td), ty, (p._laneT ?? 0) > 0 ? 1 : 0.35);
     p._duty = c.r.rest >= 0.7 ? "hold" : c.r.lane[phi] === "wide" ? "width" : "support";
     p._closing = false;
     // GETTING FREE. A man with somebody on his back, in range of the passer, does not stand and wait to
@@ -501,13 +506,16 @@ function mindAttack(s, side) {
     if (!p._chk && carrier && c.r.rest < 0.9 && !c.edge && (mp.tick + c.i) % 2 === 0) {
       const dc = Math.hypot(p.x - carrier.x, p.y - carrier.y);
       if (dc > 7 && dc < 26 && roomAt(s, side, p.x, p.y) < 2.6
-          && mindRand(M) < 0.16 * (0.5 + mindAware(p)) * (0.6 + 0.6 * drill)) p._chk = { t: 4 };
+          && mindRand(M) < 0.16 * (0.5 + mindAware(p)) * (0.6 + 0.6 * drill)) p._chk = { t: MT.chkOut + MT.chkBack };
     }
+    // (2 December 2026: two slices out and two back never came back. A reversal costs him most of his acceleration, so
+    // after four slices he was still drifting away and the check ended a couple of metres further from the passer. He
+    // now goes chkOut slices at a run and comes back chkBack at a sprint, and he has to show for it.)
     if (p._chk) {
       const ux = p.x - carrier.x, uy = p.y - carrier.y, ul = Math.hypot(ux, uy) || 1;
-      if (p._chk.t > 2) setTarget(p, p.x + ux / ul * 2.6, p.y + uy / ul * 2.6, 1);
-      else setTarget(p, p.x - ux / ul * 4.5, p.y - uy / ul * 4.5, 1);
-      p._eff = MT.effSprint; p._closing = true; p._duty = "show";
+      if (p._chk.t > MT.chkBack) { setTarget(p, p.x + ux / ul * 2.6, p.y + uy / ul * 2.6, 1); p._eff = MT.effRun; }
+      else { setTarget(p, p.x - ux / ul * 4.5, p.y - uy / ul * 4.5, 1); p._eff = MT.effSprint; }
+      p._closing = true; p._duty = "show";
       continue;
     }
     // How hard he works to get there: a counter is run at, a build-up is walked into.
@@ -515,6 +523,7 @@ function mindAttack(s, side) {
     let eff = dist > 14 ? 0.85 : dist > 6 ? 0.72 : MT.effJog;
     if (ph === "counter" && c.r.rest < 0.7) eff = Math.max(eff, dist > 4 ? 0.95 : 0.7);
     if (ph === "build") eff = Math.min(eff, 0.7);
+    if ((p._laneT ?? 0) > 0) { p._laneT--; eff = Math.max(eff, MT.effRun); }
     p._eff = eff * (0.86 + 0.14 * mindAware(p));
   }
   // ---- THE TRIANGLE ----
@@ -1169,25 +1178,40 @@ function mindDefend(s, side) {
   let p1 = -1, p2 = -1;
   const pressing = carrier && !mp.held && (ph === "press" || ph === "cpress"
     || depthOf(side, carrier.x) < L + len + 4 || ph === "recover");
+  // Last slice's runner-tracking is cleared BEFORE the press is chosen. It used to be cleared after, so whoever had
+  // followed a runner last slice could not press this one, and as the nearest back-liner he was handed the runner again:
+  // a centre-back once on a runner was locked out of the ball for as long as anyone ran near him, and a ball played to
+  // that runner found his own marker barred from stepping to him (user, 2 December 2026: "Seen so many defenders leave
+  // the dude with the ball unmarked near the box to go mark someone else on a run").
+  for (const i of zone) us[i]._trk2 = false;
+  // BALL FIRST near our goal: with the man on the ball inside tightD and central, the press goes to whoever can get
+  // goal-side of him soonest, whatever his role or zone, and a runner is passed to the next man (the tracking below
+  // skips the presser). Further out the shape decides who goes, as before. Set by reasoning, not measured.
+  const ballFirst = !!carrier && depthOf(side, carrier.x) < MT.tightD && Math.abs(carrier.y - ME_HALF_W) < MT.boxDangerY;
   if (pressing) {
     const cxp = carrier.x, cyp = carrier.y;
+    const gx = cxp - dir * MT.pressStand;                              // the goal-side spot he has to reach
     let bestC = Infinity, cur = M.p1[side], curC = Infinity;
     for (const i of zone) {
       const p = us[i];
-      if ((p._run && p._runT > 0) || p._trk2 || (p._beat ?? 0) > 0) continue;
+      if ((p._run && p._runT > 0) || (p._beat ?? 0) > 0) continue;
       const vmax = meSpeed(meAttrs(p), p.stamina);
-      const t = meTimeToBallMs(p, cxp, cyp, vmax);
-      // His job, his zone: a man pressing out of his zone leaves a hole; the back line only steps out
-      // for a man in its own zone.
-      const zoneD = Math.hypot((p._zx ?? p.x) - cxp, (p._zy ?? p.y) - cyp);
-      const isBack = (p._dr ?? 0.5) < 0.15;
-      const backPen = isBack && depthOf(side, cxp) > L + 9 ? 2500 : 0;
-      let c = t * (1.15 - 0.35 * ((p._role2 || ROLES.cm).press)) + Math.max(0, zoneD - 12 - (meBadgeFx(p).chase ?? 0)) * 55 + backPen;
-      if (i === tmi && tIn) c = carrier === them[tj] ? c * (1 - MT.thrPressOn * tl) : c + MT.thrPressOff * tl;   // THE THREAT: his man first
+      let c;
+      if (ballFirst) c = meTimeToBallMs(p, gx, cyp, vmax);
+      else {
+        const t = meTimeToBallMs(p, cxp, cyp, vmax);
+        // His job, his zone: a man pressing out of his zone leaves a hole; the back line only steps out
+        // for a man in its own zone.
+        const zoneD = Math.hypot((p._zx ?? p.x) - cxp, (p._zy ?? p.y) - cyp);
+        const isBack = (p._dr ?? 0.5) < 0.15;
+        const backPen = isBack && depthOf(side, cxp) > L + 9 ? 2500 : 0;
+        c = t * (1.15 - 0.35 * ((p._role2 || ROLES.cm).press)) + Math.max(0, zoneD - 12 - (meBadgeFx(p).chase ?? 0)) * 55 + backPen;
+      }
+      if (i === tmi && tIn) c = carrier === them[tj] ? c * (1 - MT.thrPressOn * tl) : c + MT.thrPressOff * tl * (ballFirst ? MT.thrPressOffBox : 1);   // THE THREAT: his man first
       if (i === cur) curC = c;
       if (c < bestC) { bestC = c; p1 = i; }
     }
-    if (cur >= 0 && curC < Infinity && !(bestC * MT.pressKeep < curC)) p1 = cur;
+    if (cur >= 0 && curC < Infinity && !(bestC * (ballFirst ? MT.pressKeepBox : MT.pressKeep) < curC)) p1 = cur;
   }
   M.p1[side] = p1;
   // TRIGGERS: what tells a side to go now. His back to our goal, a heavy touch, a ball that went
@@ -1220,7 +1244,6 @@ function mindDefend(s, side) {
              || (vq > 4.2 && qd < L + 6) || (qd < L - 1.5 && bD < MT.boxDefD);
     if (run && qd < L + 14) behindRunners.push(j);
   }
-  for (const i of zone) us[i]._trk2 = false;
   for (const j of behindRunners) {
     const q = them[j];
     if (j === tj && tMark) { if (tmi !== p1) { us[tmi]._trk2 = true; us[tmi]._mk2 = j; } continue; }   // THE THREAT: his marker goes with him
@@ -1559,7 +1582,11 @@ export function mindSetPiece(s) {
   for (const side of ME_SIDES) mindRoster(s, side);
   const bD = depthOf(atk, sp.x);
   M.ph[atk].ph = kind === "goalkick" ? "build" : bD < MT.buildTo ? "build" : bD < MT.finalFrom ? "progress" : "final";
-  M.ph[def].ph = kind === "goalkick" && depthOf(def, sp.x) > engageD(stratOf(s, def), shortOf(s, def)) ? "press" : "block";
+  // A goal kick's plan carries the other side's answer (setpiece.ts meGkPlan): their press setting could not reach a ball
+  // ninety-nine metres from their goal, so every value of it from nought up answered a goal kick the same way.
+  const gk = kind === "goalkick" ? sp.gk : null;
+  M.ph[def].ph = gk ? (gk.press === "sit" ? "block" : "press")
+    : kind === "goalkick" && depthOf(def, sp.x) > engageD(stratOf(s, def), shortOf(s, def)) ? "press" : "block";
   M.spDeep = kind === "goalkick" ? 13 : null;
   mindAttack(s, atk);
   mindDefend(s, def);
@@ -1568,7 +1595,10 @@ export function mindSetPiece(s) {
   if (kind === "corner") spCorner(s, sp, atk, def);
   else if (kind === "freekick" && Math.abs(meGoalX(atk) - sp.x) < CFG.spShootRange + 6) spBox(s, sp, atk, def, 3);
   else if (kind === "throw") spThrow(s, sp, atk);
-  else if (kind === "goalkick" && (stratOf(s, atk).gkDist || 0) > 0) spLong(s, sp, atk);
+  else if (gk && !sp.quick) { gk.recv = []; gk.want = []; gk.short = [];
+    if (gk.long) spLong(s, sp, atk, gk); else spShort(s, sp, atk, gk);
+    if (gk.press === "press") spGkPress(s, sp, atk, def, gk); }
+  else if (kind === "goalkick" && !gk && (stratOf(s, atk).gkDist || 0) > 0) spLong(s, sp, atk, null);
   // The keepers, as the first brain places them (setpiece.ts then sets the defending one for the kick).
   for (const side of ME_SIDES) {
     const ps = s.players[side];
@@ -1694,15 +1724,73 @@ function spThrow(s, sp, atk) {
   });
 }
 
-// A LONG GOAL KICK: the big man where it will land, two round him for the knock-down, a runner beyond.
-function spLong(s, sp, atk) {
-  const us = s.players[atk];
+// A LONG GOAL KICK: the big man where it will land, two round him for the knock-down, a runner beyond. With a plan
+// (setpiece.ts meGkPlan) it goes to the wing the plan favours, and into the CHANNEL a wide man runs to, gkChanY off the
+// touchline, with the big man inside him for the flick-on; where each stands is rolled a little off the restart's seed.
+function spLong(s, sp, atk, gk) {
+  const us = s.players[atk], jit = (k, a) => gk ? (spRnd(sp, 220 + k) * 2 - 1) * a : 0;
   const big = us.filter(p => p && !p.off && p.pos !== "GK" && p.pos !== "DEF").sort((a, b) => aerialOf(b) - aerialOf(a))[0];
   if (!big) return;
-  const ly = ME_HALF_W + (big.y < ME_HALF_W ? -6 : 6);
-  setTarget(big, xAt(atk, 60), ly, 1); big._duty = "box"; big._closing = true;
-  const mids = us.filter(p => p && p !== big && !p.off && p.pos === "MID").sort((a, b) => Math.hypot(a.x - xAt(atk, 56), a.y - ly) - Math.hypot(b.x - xAt(atk, 56), b.y - ly)).slice(0, 2);
-  mids.forEach((p, k) => { setTarget(p, xAt(atk, 52), ly + (k ? 8 : -8), 1); p._duty = "support"; p._closing = true; });
+  const side = gk ? gk.wing : big.y < ME_HALF_W ? -1 : 1;
+  let ly = ME_HALF_W + side * (6 + jit(0, 2)), lx = 60 + jit(1, 3);
+  setTarget(big, xAt(atk, lx), ly, 1); big._duty = "box"; big._closing = true;
+  if (gk) { gk.want.push(us.indexOf(big)); if (gk.mode === "target") gk.recv.push(us.indexOf(big)); }
+  if (gk?.mode === "channel") {
+    const cy = ME_HALF_W + side * (ME_HALF_W - CFG.gkChanY - jit(2, 2)), cx = CFG.gkChanD + jit(3, 3);
+    const run = us.filter(p => p && p !== big && !p.off && p.pos !== "GK" && p.pos !== "DEF")
+                  .sort((a, b) => Math.hypot(a.x - xAt(atk, cx), a.y - cy) - Math.hypot(b.x - xAt(atk, cx), b.y - cy))[0];
+    if (run) { setTarget(run, xAt(atk, cx), cy, 1); run._duty = "width"; run._closing = true;
+      const k = us.indexOf(run); gk.recv.push(k); gk.want.push(k); ly = (ly + cy) / 2; lx = cx - 2; }
+  }
+  const mids = us.filter(p => p && p !== big && !p.off && p.pos === "MID" && !(gk && gk.recv.includes(us.indexOf(p))))
+                 .sort((a, b) => Math.hypot(a.x - xAt(atk, lx - 4), a.y - ly) - Math.hypot(b.x - xAt(atk, lx - 4), b.y - ly)).slice(0, 2);
+  mids.forEach((p, k) => { setTarget(p, xAt(atk, lx - 8 + jit(4 + k, 2)), ly + (k ? 8 : -8), 1); p._duty = "support"; p._closing = true;
+    if (gk) gk.want.push(us.indexOf(p)); });
+}
+
+// A SHORT GOAL KICK (setpiece.ts meGkPlan): the two most central defenders split, to the corners of the box when the ball
+// is for them (split) and a little narrower and higher when it is not; the deepest midfielder drops between them, deeper
+// when it is for him (pivot); the full-backs push on, nearer when the ball is for one of them (fb). Each spot is rolled a
+// little off the restart's seed, so no two goal kicks line up the same.
+function spShort(s, sp, atk, gk) {
+  const us = s.players[atk], jit = (k, a) => (spRnd(sp, 210 + k) * 2 - 1) * a, ix = (p) => us.indexOf(p);
+  const out = us.filter(p => p && !p.off && p.pos !== "GK" && us.indexOf(p) !== sp.ti);
+  const wOf = (p) => Math.abs((p._bw0 ?? p.y) - ME_HALF_W);
+  const defs = out.filter(p => p.pos === "DEF").sort((a, b) => wOf(a) - wOf(b));
+  const cbs = defs.slice(0, 2).sort((a, b) => (a._bw0 ?? a.y) - (b._bw0 ?? b.y));
+  const fbs = defs.length >= 4 ? defs.slice(-2) : [];
+  const piv = out.filter(p => p.pos === "MID").sort((a, b) => (a._bd0 ?? 50) - (b._bd0 ?? 50))[0];
+  const split = gk.mode === "split";
+  cbs.forEach((p, k) => {
+    const d = (split ? CFG.gkSplitD : CFG.gkTightD) + jit(k, CFG.gkJitD), w = (split ? CFG.gkSplitY : CFG.gkTightY) + jit(2 + k, CFG.gkJitY);
+    setTarget(p, xAt(atk, d), ME_HALF_W + (k ? 1 : -1) * w, 1); p._duty = "show"; p._closing = true;
+    gk.want.push(ix(p)); gk.short.push(ix(p)); if (split) gk.recv.push(ix(p));
+  });
+  if (piv) {
+    setTarget(piv, xAt(atk, CFG.gkPivotD + (gk.mode === "pivot" ? -2 : 3) + jit(4, CFG.gkJitD)), ME_HALF_W + jit(5, 4), 1);
+    piv._duty = "show"; piv._closing = true; gk.want.push(ix(piv)); gk.short.push(ix(piv)); if (gk.mode === "pivot") gk.recv.push(ix(piv));
+  }
+  fbs.forEach((p, k) => {
+    const sideY = (p._bw0 ?? p.y) < ME_HALF_W ? -1 : 1, mine = gk.mode === "fb" && sideY === gk.wing;
+    const d = CFG.gkFbD + (mine ? -3 : 4) + jit(6 + k, CFG.gkJitD * 2), w = ME_HALF_W - CFG.gkFbY - jit(8 + k, 2);
+    setTarget(p, xAt(atk, d), ME_HALF_W + sideY * w, 1); p._duty = "width"; p._closing = true;
+    gk.want.push(ix(p)); if (mine) gk.recv.push(ix(p));
+  });
+}
+
+// THEIR PRESS ON IT (gk.press "press"): their most advanced men go onto the men showing short, the nearest to each, a
+// couple of metres off him on his far side from the ball; the law keeps them out of the area (setpiece.ts meSPShape).
+function spGkPress(s, sp, atk, def, gk) {
+  const them = s.players[atk], us = s.players[def], dir = meDir(atk);
+  const tg = gk.short.map(j => them[j]).filter(q => q && !q.off);
+  const fr = us.filter(p => p && !p.off && p.pos !== "GK").sort((a, b) => (b._bd0 ?? 50) - (a._bd0 ?? 50)).slice(0, Math.min(3, tg.length));
+  const free = [...fr];
+  for (const q of tg) {
+    if (!free.length) break;
+    free.sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y));
+    const p = free.shift();
+    setTarget(p, q.x + dir * 2.5, q.y + (q.y < ME_HALF_W ? 1 : -1) * 1.2, 1); p._duty = "press"; p._closing = true;
+  }
 }
 
 // A dead ball: every run of the open play before it is over.

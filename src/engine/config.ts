@@ -642,6 +642,30 @@ foulAggr: 0.25,
   // he is really choosing between is playing out and going long -- which is exactly what the gkDist
   // instruction says. It was declared in the strategy object and read by nothing in this engine.
   gkRollD: 24, gkRollOk: 1.16, gkLongD: 32, gkDistW: 0.014,
+  // THE GOAL KICK'S PLAN (setpiece.ts meGkPlan; user, 2 December 2026: "Goal kicks are very rigid and boring"). Every
+  // goal kick was the same: the same line-up by formation slot, the same 25-slice wait, the keeper's one best ball, and the
+  // other side's press setting unable to reach a ball 99 m from their goal. Now each is rolled off the restart's own seed.
+  // Their answer first: press (front men onto the men showing), mid (their block up, nobody sent) or sit. gkPress0 plus
+  // gkPressK per step of their pressingLOE is the weight of press, gkSit0 less gkSitK per step that of sit; mid is the
+  // rest. Late on (gkLateMin) a side behind presses and a side ahead sits, by gkLateShift.
+  gkPress0: 0.25, gkPressK: 0.18, gkSit0: 0.25, gkSitK: 0.10, gkLateMin: 75, gkLateShift: 0.3,
+  // Then ours: the share that goes long is gkLong0 plus gkLongK per step of gkDist, more against a press (gkLongPress,
+  // less the keeper's passing) and chasing late (gkLongChase), less against a side that sits (gkLongSit). A long one
+  // goes into the channel gkChannelP of the time, else onto the target man. A short one splits the centre-backs (gkSplitP),
+  // drops a midfielder between them (gkPivotP), or goes out to a full-back (the rest).
+  gkLong0: 0.30, gkLongK: 0.40, gkLongPress: 0.25, gkLongSit: 0.12, gkLongChase: 0.25, gkChannelP: 0.45,
+  gkSplitP: 0.45, gkPivotP: 0.25,
+  // Where they stand (m from our goal, m off the middle, and how far each is rolled either way): the split centre-backs
+  // at the corners of the box, the narrower pair when they are not the ball, the pivot, the full-backs; the long ball's
+  // channel, gkChanY from the touchline.
+  gkSplitD: 10.5, gkSplitY: 16.5, gkTightD: 13, gkTightY: 11, gkPivotD: 18, gkFbD: 22, gkFbY: 5, gkJitD: 2, gkJitY: 1.5,
+  gkChanD: 63, gkChanY: 11,
+  // How long it takes, in slices, rolled between the two: a short one goes when the shape is there, a long one waits for
+  // the big men to get up the pitch. (The old fixed wait was 25, 37.5 displayed seconds, every time.)
+  gkTBy: { short: [12, 22], long: [18, 30] },
+  // The keeper's lean toward the ball his side planned: on his value, like gkDistW, so a planned man who is marked
+  // still loses to one who is free.
+  gkPlanW: 0.03,
   // THE FOUL. foulR is how near a challenge has to be to be one at all; foulBase is the chance per
   // slice that a man already that close goes through him. It is then multiplied by how fast he came
   // in (foulPace, per m/s of closing speed), reduced by how good a tackler he is (foulSkill: a
@@ -1730,7 +1754,9 @@ tkBeatT: 14, tkBeatSpd: 0.55,
   drAng0: 0.05, drAngTech: 0.5, drW0: 0.08, drWTech: 0.8,
   // MEETING THE BALL. The man it is played to stopped dead a stride short and let it come; he now
   // walks into it at recvMeetV, quicker by recvMeetPress with a man on him.
-  recvMeetV: 1.5, recvMeetPress: 1.0,
+  // (2 December 2026, by reasoning: 1.5 and 1.0 had him strolling into a ball a defender was closing on. Pressure is
+  // now also the race: urgency full when their best man reaches the ball as soon as he does, none recvRaceMs behind.)
+  recvMeetV: 2.0, recvMeetPress: 2.0, recvRaceMs: 600,
   // A ball to his feet he cannot make in time is still his to stretch for (pass.ts meMeetAir): the point of its path
   // inside recvStretchT s he comes nearest to, if that is within recvStretch m beyond his reach.
   recvStretch: 2.5, recvStretchT: 1.5,

@@ -469,7 +469,12 @@ export function meMove(s, rng) {
         if (bd > 0.05 && (mp.bvx * bdx + mp.bvy * bdy) < 0) {        // it is still coming to him
           let nearO = Infinity;
           for (const z of s.players[meOther(side)]) if (!z.off) nearO = Math.min(nearO, Math.hypot(z.x - p.x, z.y - p.y));
-          meet = CFG.recvMeetV + CFG.recvMeetPress * Math.max(0, Math.min(1, 1 - (nearO - 1) / 3));
+          // ...and "a man on him" is also the man who gets to its path first, wherever he stands (user, 2 December 2026:
+          // "Players aren't adjusting their position very well to receive the ball"): judged by the nearest body alone, a
+          // defender coming across from four metres left him strolling into it while he was beaten to it.
+          const race = mp.ttbBest[meOther(side)] - (p._ttbMs ?? 0);
+          const urge = Math.max(Math.max(0, Math.min(1, 1 - (nearO - 1) / 3)), Math.max(0, Math.min(1, 1 - race / CFG.recvRaceMs)));
+          meet = CFG.recvMeetV + CFG.recvMeetPress * urge;
           tx = mp.bx; ty = mp.by; dx = bdx; dy = bdy; d = bd;
         }
       }
@@ -1227,6 +1232,7 @@ export function meDead(s, kind, side, ticks, out) {
   // now the readiness test's own (setpiece.ts meSPReady: nobody in the area or within ten metres, the taker on his
   // mark) with spPenMinT as the floor. A shootout's kick keeps its own ceremony.
   if (kind === "penalty" && !mp._pk) mp.sp.minT0 = CFG.spPenMinT;
+  if (kind === "goalkick" && mp.sp.gk) mp.sp.minT0 = Math.max(CFG.spMinT, mp.sp.gk.minT);   // the plan's own wait (meGkPlan)
   mp.sp.minT = mp.sp.quick ? CFG.spMinT : mp.sp.minT0;
   // The ball has to be on the spot before anybody can strike it. minT is only known here, after
   // meSPBegin has already sized the fetch, so this is where the two are reconciled.
@@ -4025,7 +4031,9 @@ export function meTick(s, rng, out) {
         if (!airPred && rcv && q.pos !== "GK" && ppC && ppC.side === sd && ppC.sx !== undefined && (!ppC.high || ppC.pr) && !ppC.thru) {
           const qa = meAttrs(q);
           const rd = CFG.ttbChangeMs * (1 - (qa.position / 99 - 0.5) * CFG.ttbAnticip) * CFG.rcvLag / 1000;
-          const gm = meMeetAir(q, mp, vmax, Math.max(0, rd - (ppC.t + 1) * ME_DT), CFG.recvAirZ, 0, CFG.reach,
+          // (Planned with the stride he takes a pass at, rcvReach, as the contact below gives him: planned on the standing
+          // reach he ran further up the line than the ball needed, 2 December 2026.)
+          const gm = meMeetAir(q, mp, vmax, Math.max(0, rd - (ppC.t + 1) * ME_DT), CFG.recvAirZ, 0, CFG.rcvReach,
                                q._airMt === mp.tick - 1 && q._airPp === ppC ? { x: q._icx, y: q._icy } : null, true, CFG.recvStretch);
           if (gm) { ic = gm; q._airMt = mp.tick; meAirPp(q, ppC); }
         }
