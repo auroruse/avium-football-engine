@@ -19,9 +19,14 @@ const live = (): Promise<unknown> => {
 }
 // NEVER AN OLD PAGE (user, 2 December 2026: "I'm so sick and tired of seeing cached pages that don't refresh until I clear
 // browser cache bro"). GitHub Pages lets a browser keep the page itself ten minutes, and an old page runs old code. So the
-// page asks for the newest build's stamp (version.json, past every cache) when it opens and whenever the tab is shown
-// again, and when a newer build is out it loads again at an address of that build's own, which no cache has seen. The
-// shell gives each universe's frame an address of its own build too (src/Shell.tsx), so only the top page ever asks.
+// page asks for the newest build's stamp (version.json, past every cache) when it opens, and when a newer build is out it
+// loads again at an address of that build's own, which no cache has seen. The shell gives each universe's frame an
+// address of its own build too (src/Shell.tsx), so only the top page ever asks.
+// ...WHEN IT OPENS, NOT WHENEVER THE TAB COMES BACK (user, 2 December 2026: "Page greys out then comes back every time
+// there's a change ... it should update when I refresh for stuff like that, and automatically for instant stuff like
+// players"). Every registry save commits to main and the site rebuilds, so asking each time the tab was shown again reloaded
+// the whole page after every save anybody made. A new build now waits for a refresh; the records themselves still come in
+// as they change, without one (the App's live poll, src/data/live.js).
 const inFrame = (() => { try { return window.parent !== window } catch { return true } })()
 const check = async () => {
   if (!/^[0-9a-f]{40}$/.test(BUILT) || inFrame) return
@@ -34,7 +39,6 @@ const check = async () => {
   window.location.replace(`${window.location.pathname}?${q}${window.location.hash}`)
 }
 check()
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check() })
 // A COPY'S OWN ADDRESS OPENED ON ITS OWN (a frame's address, a link to one) goes back through the shell, because only the
 // shell fits the page to the screen (src/Shell.tsx, One layout on every screen). The universe is carried over in the shell's
 // own terms: Arterra's addresses say ?world=arterra, and a session coming back from signing in leaves the universe to the
