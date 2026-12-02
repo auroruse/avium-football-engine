@@ -9,7 +9,7 @@
 import os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ENG = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ENG, "..", "Avium Season Preview")); sys.argv = sys.argv[:1]
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops
 import build_lockups as bl
 
 FS = 400                                                     # drawn large, scaled once
@@ -57,18 +57,14 @@ def ramp(w, h):
     return row.resize((w, h))
 
 
-def outlined(art, r, text_from):
-    """White outline r px with an ink keyline inside it. The lettering (right of text_from) takes half of both inside its
-    counters, which the full width would close."""
+def outlined(art, r):
+    """White outline r px with an ink keyline inside it, the same width round every edge, inside the letters as out."""
     k = max(1, round(r * .3)); pad = r + k + 2
     a = Image.new("L", (art.width + 2 * pad, art.height + 2 * pad), 0)
     a.paste(art.getchannel("A").point(lambda v: 255 if v > 90 else 0), (pad, pad))
-    inner = a.point(lambda v: 0 if v else 255); ImageDraw.floodfill(inner, (0, 0), 0)
-    ImageDraw.Draw(inner).rectangle([0, 0, pad + text_from - 1, a.height], fill=0)
     out = Image.new("RGBA", a.size, (255, 255, 255, 0))
-    for colour, wide, thin in (((255, 255, 255), r + k, max(2, r // 2) + 1), (INK, k, 1)):
-        g = ImageChops.lighter(ImageChops.subtract(bl.grow(a, wide), inner), ImageChops.multiply(bl.grow(a, thin), inner))
-        layer = Image.new("RGBA", a.size, colour + (0,)); layer.putalpha(g); out.alpha_composite(layer)
+    for colour, wide in (((255, 255, 255), r + k), (INK, k)):
+        layer = Image.new("RGBA", a.size, colour + (0,)); layer.putalpha(bl.grow(a, wide)); out.alpha_composite(layer)
     out.alpha_composite(art, (pad, pad))
     return out.crop(out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
 
@@ -88,7 +84,7 @@ def build(name, lines, step, gap):
     o = OUT[name]; k = max(1, round(o["r"] * .3)); inside = o["h"] - 2 * (o["r"] + k)
     f = inside / art.height
     small = art.resize((round(art.width * f), inside), Image.LANCZOS)
-    out = outlined(small, o["r"], round((tx - gap / 2) * f))
+    out = outlined(small, o["r"])
     p = os.path.join(ENG, "public", "avium", "banners", name + ".png"); out.save(p); print(name, out.size)
 
 
