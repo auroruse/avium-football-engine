@@ -1,0 +1,416 @@
+<!doctype html>
+<!-- THE NATIONS LEAGUE GROUND (2 December 2026). The trophy modelled in 3D and ray-marched in a fragment shader, lit by sixteen
+     beams in the logo's four colours that converge on its crossing, with two great ribbons twisting in from the bottom left as
+     the tallest pair. 1440x900 at 2x, the trophy off the right, its light falling left toward the content.
+     Render: design/nations-league/render.sh -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block;width:1440px;height:900px}</style></head>
+<body><canvas id="c" width="2880" height="1800"></canvas>
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+out vec4 outc;
+uniform vec2 uTile;
+uniform highp sampler2D uRib;                // ribbon paths, one row each: screen x, y, camera depth, arc length to the ball
+uniform vec4 uRibP[12];                      // per ribbon: world half-width far out, twist period, twist phase, colour shift
+uniform vec2 uRibT[12];                      // per ribbon: its whole arc length, and the arc where the wrap begins
+const float SC = 2.0;                       // canvas pixels per layout pixel
+const vec2 PP = vec2(1150.0, 548.0);        // principal point: where the trophy's axis falls, layout px
+const float FL = 1680.0;                    // focal length, layout px
+const float DIST = 16.4, CAMY = 3.0, YAW = -0.42;
+const vec3 GC = vec3(0.0, 3.8, 0.0);        // centre of the logo's gradient
+const vec3 BALL = vec3(0.0, 6.12, 0.0);     // where the ribbons meet
+
+// The logo's four colours, outward from the white core.
+const vec3 C_CORE  = vec3(0.86, 0.94, 0.97);
+const vec3 C_TEAL  = vec3(0.255, 0.600, 0.706);
+const vec3 C_CORAL = vec3(0.851, 0.361, 0.373);
+const vec3 C_PEACH = vec3(0.965, 0.635, 0.420);
+const vec3 C_GREEN = vec3(0.176, 0.733, 0.408);
+
+vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+
+vec3 ramp(float d){            // the logo's radial ramp, by distance from its core, in trophy units
+  vec3 c = mix(C_CORE, C_TEAL, smoothstep(0.15, 0.9, d));
+  c = mix(c, C_CORAL, smoothstep(0.9, 1.75, d));
+  c = mix(c, C_PEACH, smoothstep(1.75, 2.6, d));
+  c = mix(c, C_GREEN, smoothstep(2.7, 3.9, d));
+  return c;
+}
+vec3 band(float i){            // beam colours in the logo's order, cycling
+  int k = int(mod(i, 4.0));
+  return k == 0 ? C_GREEN : k == 1 ? C_PEACH : k == 2 ? C_CORAL : C_TEAL;
+}
+
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+
+// ── the strands ─────────────────────────────────────────────────────────────────────────────────────────────
+// Each strand is a swept ellipse along a curve that is a graph over height h: a half turn of helix below the crossing, then a
+// flat loop in the trophy's plane up to a prong cut square at the top. Keyframes read off the logo, one unit = 100 logo px.
+const int NK = 11;
+const float KH[NK] = float[](1.30, 1.70, 2.40, 3.20, 3.80, 4.60, 5.50, 6.20, 6.90, 7.35, 7.75);
+const float KR[NK] = float[](0.26, 0.26, 0.27, 0.30, 0.60, 0.86, 1.07, 1.00, 0.53, 0.36, 0.29);
+const float KA[NK] = float[](0.30, 0.26, 0.25, 0.22, 0.24, 0.26, 0.28, 0.30, 0.25, 0.13, 0.03);
+const float KB[NK] = float[](0.24, 0.21, 0.19, 0.17, 0.16, 0.15, 0.12, 0.11, 0.10, 0.09, 0.07);
+const float HTOP = 7.62;
+
+float slope(const float K[NK], int k){             // tangent per unit height, so the curve is smooth across unequal spans
+  int a = max(k-1, 0), b = min(k+1, NK-1);
+  return (K[b] - K[a]) / (KH[b] - KH[a]);
+}
+float herm(const float K[NK], int i, float t, float dh){
+  float t2 = t*t, t3 = t2*t;
+  return (2.0*t3-3.0*t2+1.0)*K[i] + (t3-2.0*t2+t)*dh*slope(K, i) + (-2.0*t3+3.0*t2)*K[i+1] + (t3-t2)*dh*slope(K, i+1);
+}
+vec3 keys(float h){            // (R, a, b) at height h, a cubic Hermite through the keyframes
+  h = clamp(h, KH[0], KH[NK-1]);
+  int i = 0;
+  for (int k = 0; k < NK-1; k++) if (h >= KH[k]) i = k;
+  i = min(i, NK-2);
+  float dh = KH[i+1] - KH[i], t = (h - KH[i]) / dh;
+  return vec3(herm(KR, i, t, dh), herm(KA, i, t, dh), herm(KB, i, t, dh));
+}
+float theta(float h, float ph){ return 3.14159265 * (1.0 - smoothstep(1.45, 4.65, h)) + ph; }
+vec3 curve(float h, float ph){
+  float r = keys(h).x, th = theta(h, ph);
+  return vec3(r * cos(th), h, r * sin(th));
+}
+
+// distance to one strand; ph = 0 for the strand that rises from the left in front, PI for the other
+float sdVesica(vec2 p, float a, float b){   // a lens: half-width a along x, half-thickness b along y, sharp edges
+  float r = (a*a + b*b) / (2.0*b), d = r - b;
+  p = abs(p.yx);
+  return ((p.y - a) * d > p.x * a) ? length(p - vec2(0.0, a)) : length(p - vec2(-d, 0.0)) - r;
+}
+vec2 strand(vec3 p, float ph){
+  float h = clamp(p.y, 1.3, HTOP), best = 1e9;
+  for (int i = -14; i <= 14; i++) {                // coarse search, so Newton starts in the right basin
+    float hh = clamp(p.y + float(i) * 0.07, 1.3, HTOP);
+    vec3 q = curve(hh, ph) - p; float dd = dot(q, q);
+    if (dd < best) { best = dd; h = hh; }
+  }
+  for (int it = 0; it < 8; it++) {               // Newton on |p - c(h)|^2
+    vec3 c = curve(h, ph), cp = curve(h + 0.01, ph), cm = curve(h - 0.01, ph);
+    vec3 d1 = (cp - cm) / 0.02, d2 = (cp - 2.0*c + cm) / 0.0001;
+    vec3 q = c - p;
+    float g = dot(q, d1), H = dot(d1, d1) + dot(q, d2);
+    h = clamp(h - g / max(H, 0.2), 1.3, HTOP);
+  }
+  vec3 c = curve(h, ph);
+  vec3 T = normalize(curve(h + 0.01, ph) - curve(h - 0.01, ph));
+  float th = theta(h, ph);
+  vec3 rad = vec3(cos(th), 0.0, sin(th));
+  vec3 N = normalize(rad - dot(rad, T) * T), B = cross(T, N);
+  vec3 kab = keys(h);
+  vec3 q = p - c;
+  float u = dot(q, N), v = dot(q, B), w = dot(q, T);
+  float bl = smoothstep(4.2, 5.4, h);            // round below, a blade with keen edges in the loops above
+  float dR = length(vec2(u / kab.y, v / kab.z)) - 1.0;
+  dR *= min(kab.y, kab.z);
+  float bv = kab.z * 0.8 + 0.02;
+  float dV = sdVesica(vec2(u, v), max(kab.y + 0.02, bv + 0.01), bv) - 0.02;   // a lens needs its width past its thickness
+  float d = mix(dR, dV, bl);
+  if (h <= 1.3001) d = max(d, abs(w) - 0.03);   // only the root end is open; the top is cut below
+  d = max(d, p.y - HTOP);                        // the prong is cut square at the top, as in the logo
+  return vec2(d, h);
+}
+
+float sdRBox(vec3 p, vec3 b, float r){ vec3 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r; }
+float sdRCyl(vec3 p, float ra, float hh, float r){
+  vec2 d = vec2(length(p.xz) - ra + r, abs(p.y) - hh + r); return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - r; }
+
+// material ids: 1 strands and ball (the ramp), 2 cap, 3 plinth, 4 neck
+vec2 map(vec3 p){
+  vec2 r = vec2(1e9, 0.0);
+  if (length(p.xz) < 2.2 && p.y > 1.2) {
+    float a = strand(p, 0.0).x, b = strand(p, 3.14159265).x;
+    r = vec2(min(a, b), 1.0);
+  }
+  float ball = length(p - vec3(0.0, 6.12, 0.0)) - 0.42;
+  if (ball < r.x) r = vec2(ball, 1.0);
+  float cap = sdRCyl(p - vec3(0.0, 1.43, 0.0), 1.12, 0.13, 0.11);
+  if (cap < r.x) r = vec2(cap, 2.0);
+  float neck = sdRCyl(p - vec3(0.0, 1.24, 0.0), 0.86, 0.08, 0.02);
+  if (neck < r.x) r = vec2(neck, 4.0);
+  float pl = sdRBox(p - vec3(0.0, 0.575, 0.0), vec3(1.43, 0.575, 1.05), 0.05);
+  if (pl < r.x) r = vec2(pl, 3.0);
+  return r;
+}
+vec3 nrm(vec3 p){
+  const vec2 e = vec2(0.0015, 0.0);
+  return normalize(vec3(map(p+e.xyy).x - map(p-e.xyy).x, map(p+e.yxy).x - map(p-e.yxy).x, map(p+e.yyx).x - map(p-e.yyx).x));
+}
+float shadow(vec3 ro, vec3 rd){
+  float res = 1.0, t = 0.03;
+  for (int i = 0; i < 48; i++) { float h = map(ro + rd*t).x; res = min(res, 10.0*h/t); t += clamp(h, 0.02, 0.4); if (res < 0.002 || t > 9.0) break; }
+  return clamp(res, 0.0, 1.0);
+}
+float ao(vec3 p, vec3 n){
+  float o = 0.0, s = 1.0;
+  for (int i = 1; i <= 5; i++) { float h = 0.04 * float(i) * float(i); o += (h - map(p + n*h).x) * s; s *= 0.6; }
+  return clamp(1.0 - 1.6*o, 0.0, 1.0);
+}
+
+// ── camera ──────────────────────────────────────────────────────────────────────────────────────────────────
+vec3 camPos(){ return vec3(sin(YAW)*DIST, CAMY, cos(YAW)*DIST); }
+mat3 camBasis(){
+  vec3 f = normalize(vec3(-sin(YAW), 0.0, -cos(YAW))), r = normalize(cross(f, vec3(0,1,0))), u = cross(r, f);
+  return mat3(r, u, f);
+}
+vec2 project(vec3 w){            // world to layout px
+  mat3 B = camBasis(); vec3 q = w - camPos();
+  vec3 c = vec3(dot(q, B[0]), dot(q, B[1]), dot(q, B[2]));
+  return vec2(PP.x + FL * c.x / c.z, PP.y - FL * c.y / c.z);
+}
+
+// ── the ribbons ─────────────────────────────────────────────────────────────────────────────────────────────
+// Every beam is a pair of ribbons twisting round each other, the trophy's strands at the scale of the frame. Each follows a 3D
+// spiral (built in the script below): in from all round the frame, then a turn or more round the trophy itself, passing in
+// front of it and behind it, and up into the ball. Each tapers and tightens toward the ball and runs the logo's ramp inward:
+// green far out, peach, coral, teal, white where they meet. Drawn in screen space from the projected path; the depth along
+// the path decides whether a stretch passes in front of the trophy or behind it.
+const int NR = 10, NS = 220;
+
+float ribW(float sArc, vec4 rp, vec2 rt){     // world half-width: slim round the trophy, full out in the frame
+  if (sArc < rt.y) return mix(0.025, 0.15, pow(sArc / rt.y, 0.8));
+  return mix(0.15, rp.x, pow(clamp((sArc - rt.y) / (rt.x - rt.y) * 2.2, 0.0, 1.0), 0.7));
+}
+vec3 ribShade(float off, float sArc, float sF, float z, vec4 rp, vec2 rt, out float bodyMask){
+  float px1 = FL / z;                                   // layout px per world unit at this depth
+  float W = ribW(sArc, rp, rt) * px1;
+  float inWrap = 1.0 - smoothstep(rt.y * 0.9, rt.y * 1.1, sArc);
+  float amp = W * mix(1.0, 1.3, inWrap);
+  float fade = 1.0 - smoothstep(0.6, 1.0, abs(off) / (W * 2.3 + 4.0));   // the halo dies before the search reach does
+  vec3 acc = vec3(0.0); bodyMask = 0.0;
+  for (int k = 0; k < 2; k++) {
+    float psi = sArc / rp.y * 6.2831853 + float(k) * 3.14159265 + rp.z;
+    float fac = cos(psi);
+    float w = max(W * (0.25 + 0.75 * abs(fac)), 0.6);
+    float x = (off - amp * sin(psi)) / w;
+    float body = smoothstep(1.0, 0.8, abs(x));
+    float edge = exp(-pow((abs(x) - 0.9) * 6.0, 2.0));
+    float glow = exp(-x*x * 0.3) * 0.16;
+    vec3 col = lin(ramp(0.2 + sF * 4.7 + rp.w));
+    float lum = (0.3 + 0.7 * (fac * 0.5 + 0.5)) * (0.5 + 1.1 * exp(-sF * 6.0)) * mix(1.0, 0.75, inWrap);
+    float sheen = 0.62 + 0.38 * sin(sArc * 3.0 + x * 1.3);
+    acc += col * (body * 0.5 * sheen + edge * 0.85 + glow) * lum * fade;
+    bodyMask = max(bodyMask, body * (0.5 + 0.5 * max(fac, 0.0)));
+  }
+  return acc;
+}
+
+// Sums every pass of every ribbon near px, split by depth against the trophy at zt: front passes go over it, back ones under.
+// A pass is a local minimum of the distance along the path, so two passes of one ribbon never merge into one.
+void ribbons(vec2 px, float zt, out vec3 back, out vec3 front, out float frontMask){
+  back = vec3(0.0); front = vec3(0.0); frontMask = 0.0;
+  for (int r = 0; r < NR; r++) {
+    vec4 rp = uRibP[r]; vec2 rt = uRibT[r];
+    float d2 = 1e9, d1 = 1e9, o1 = 0.0, s1 = 0.0, z1 = 1.0, re1 = 0.0;
+    vec4 a = texelFetch(uRib, ivec2(0, r), 0);
+    for (int i = 1; i <= NS; i++) {
+      float d = 1e9, o = 0.0, sa = 0.0, za = 1.0, reach = 0.0;
+      vec4 b = a;
+      if (i < NS) {
+        b = texelFetch(uRib, ivec2(i, r), 0);
+        vec2 e = b.xy - a.xy; float L2 = max(dot(e, e), 1e-4);
+        float h = dot(px - a.xy, e) / L2, hc = clamp(h, 0.0, 1.0);
+        vec2 q = a.xy + e * hc;
+        d = length(px - q);
+        o = dot(px - q, normalize(vec2(-e.y, e.x)));
+        sa = mix(a.w, b.w, hc); za = mix(a.z, b.z, hc);
+        reach = ribW(sa, rp, rt) * (FL / za) * 2.3 + 4.0;
+        if (i == NS - 1 && h > 1.0) d = 1e9;              // nothing beyond the ball
+      }
+      if (d1 < re1 && d1 <= d2 && d1 < d) {                // the previous segment was a pass's nearest point
+        float m; vec3 c = ribShade(o1, s1, s1 / rt.x, z1, rp, rt, m);
+        if (z1 < zt) { front += c; frontMask = max(frontMask, m); } else back += c;
+      }
+      d2 = d1; d1 = d; o1 = o; s1 = sa; z1 = za; re1 = reach;
+      a = b;
+    }
+  }
+}
+
+vec3 dust(vec2 px, vec2 P){
+  vec2 g = floor(px / 9.0); float h = hash(g);
+  if (h < 0.986) return vec3(0.0);
+  vec2 c = (g + vec2(hash(g + 1.7), hash(g + 4.1))) * 9.0;
+  float s = exp(-dot(px - c, px - c) / 1.2);
+  float near = exp(-length(px - P) / 520.0);
+  return vec3(0.9, 0.95, 1.0) * s * (0.25 + 1.4 * near) * hash(g + 9.0);
+}
+
+vec3 env(vec3 rd){               // what the metal reflects: a dark room, a cool softbox above-left, the beams and the core behind
+  vec3 c = vec3(0.006, 0.007, 0.012) + vec3(0.05, 0.055, 0.07) * smoothstep(-0.1, 1.0, rd.y);
+  vec3 L = normalize(vec3(-0.55, 0.75, 0.6));
+  float k = max(dot(rd, L), 0.0);
+  c += vec3(0.85, 0.92, 1.0) * (pow(k, 10.0) * 0.9 + pow(k, 120.0) * 5.0);
+  float az = atan(rd.x, -rd.z), el = rd.y;
+  for (int i = 0; i < 10; i++) {
+    float fi = float(i);
+    float a0 = -2.9 + fi * 0.62;
+    float s = exp(-pow((az - a0) / 0.09, 2.0)) * smoothstep(-0.5, 0.4, el);
+    c += lin(band(fi)) * s * 1.3;
+  }
+  c += vec3(0.9, 0.95, 1.0) * (pow(max(-rd.z, 0.0), 5.0) * 0.8 + pow(max(-rd.z, 0.0), 60.0) * 4.0);
+  c += vec3(0.6, 0.7, 0.8) * pow(max(rd.x, 0.0), 8.0) * 0.5;     // a strip light on the right for the far edges
+  return c;
+}
+
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
+
+vec4 trophy(vec2 px, out float zc){   // returns lit colour and coverage, and the hit's camera depth
+  mat3 B = camBasis(); vec3 ro = camPos();
+  vec3 rd = normalize(B[0] * (px.x - PP.x) + B[1] * (PP.y - px.y) + B[2] * FL);
+  // bounding cylinder r 2.3, y -0.1..8.0
+  float t = 9.0; bool hit = false; vec2 m;
+  for (int i = 0; i < 220; i++) {
+    vec3 p = ro + rd * t; m = map(p);
+    if (m.x < 0.0004 * t) { hit = true; break; }
+    t += m.x * 0.7;
+    if (t > 26.0) break;
+  }
+  zc = 1e9;
+  if (!hit) return vec4(0.0);
+  zc = t * dot(rd, B[2]);
+  vec3 p = ro + rd * t, n = nrm(p), v = -rd;
+  float d = length(p - GC);
+  vec3 alb = lin(ramp(d));
+  if (m.y == 4.0) alb *= 0.25;
+  float kd = m.y == 3.0 ? 0.28 : 0.55;                  // the plinth reads as metal, less as paint
+  vec3 L1 = normalize(vec3(-0.55, 0.75, 0.6));            // key: cool white, high and front-left
+  vec3 L2 = normalize(vec3(0.15, 0.45, -1.0));            // the core behind the ball, for the rims
+  vec3 L3 = normalize(vec3(-1.0, -0.15, 0.2));            // a low fill from the beams on the left
+  float sh = shadow(p + n * 0.01, L1), oc = ao(p, n);
+  float nv = max(dot(n, v), 0.0);
+  float dif = max(dot(n, L1), 0.0) * sh;
+  vec3 hv = normalize(L1 + v);
+  float spec = pow(max(dot(n, hv), 0.0), 220.0) * sh;
+  float sat = pow(max(dot(n, hv), 0.0), 18.0) * sh;
+  vec3 F = alb + (1.0 - alb) * pow(1.0 - nv, 5.0);        // metal: its colour is its reflection
+  float cc = 0.04 + 0.96 * pow(1.0 - nv, 5.0);            // the clear coat over it
+  vec3 rf = reflect(rd, n);
+  vec3 refl = env(rf), reflB = env(normalize(rf + n * 0.35)); // sharp and a blurred lobe, for a satin read
+  float rim = pow(1.0 - nv, 3.0) * max(dot(n, L2) * 0.5 + 0.5, 0.0);
+  vec3 col = alb * (0.03 + kd * dif + 0.18 * max(dot(n, L3), 0.0) * lin(C_TEAL) * 2.0) * oc;
+  col += F * (reflB * 0.75 + refl * 0.35) * oc;
+  col += refl * cc * 0.7 * oc;
+  col += alb * sat * 0.9 + vec3(1.0) * spec * 3.0;
+  col += mix(alb, vec3(1.0), 0.35) * rim * 1.4;
+  col += lin(C_CORE) * exp(-d * d / 0.3) * 0.55;          // the white heart of the logo, glowing at the crossing
+  return vec4(col, 1.0);
+}
+
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  vec2 px = vec2(fc.x, 1800.0 - fc.y) / SC;               // layout px, origin top left
+  vec2 P = project(BALL);
+  // the ground
+  vec3 col = mix(vec3(0.0035, 0.004, 0.008), vec3(0.010, 0.012, 0.020), smoothstep(1300.0, 0.0, length(px - P)));
+      float rr = length(px - P);
+  col += lin(C_CORE) * (exp(-rr / 55.0) * 2.0 + exp(-rr / 180.0) * 0.22 + exp(-rr / 600.0) * 0.012);
+  // the trophy, 4 samples where it might be
+  vec3 tc = vec3(0.0); float cov = 0.0, zt = 1e9;
+  if (px.x > PP.x - 330.0 && px.x < PP.x + 330.0) {
+    vec2 o[4] = vec2[](vec2(0.125, 0.375), vec2(0.375, -0.125), vec2(-0.125, -0.375), vec2(-0.375, 0.125));
+    for (int s = 0; s < 4; s++) { float z; vec4 r = trophy(px + o[s] / SC, z); tc += r.rgb; cov += r.a; zt = min(zt, z); }
+    tc /= 4.0; cov /= 4.0;
+  }
+  vec3 rb, rf; float fm;
+  ribbons(px, zt, rb, rf, fm);
+  col += rb + dust(px, P) * clamp(dot(rb + rf, vec3(3.0)), 0.0, 1.0);
+  col = col * (1.0 - cov) + tc;
+  col = col * (1.0 - 0.3 * fm * cov) + rf * mix(1.0, 0.7, cov);               // the stretches that pass in front of the trophy
+  // vignette, as the rest of the set
+  vec2 uv = px / vec2(1440.0, 900.0);
+  col *= mix(1.0, 0.55, smoothstep(0.45, 1.0, length((px - P + vec2(80.0, -160.0)) / 1500.0)));
+  col = aces(col * 1.05);
+  col = pow(col, vec3(1.0/2.2));
+  col += (hash(fc + uTile) - 0.5) / 255.0;                // dither against banding
+  outc = vec4(col, 1.0);
+}
+</script>
+<script>
+const cv = document.getElementById('c'), gl = cv.getContext('webgl2', {preserveDrawingBuffer: true, antialias: false});
+const vs = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+  if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { document.title = 'ERR ' + gl.getShaderInfoLog(o); throw 0; } return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(pr); gl.useProgram(pr);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+// ── the ribbon paths ──
+// Each ribbon comes in from beyond the frame on a 2D curve (behind everything), meets the trophy at one side of its silhouette,
+// and from there is a 3D helix: round the trophy, in front of it and behind it, rising, and finally in to the ball between the
+// prongs. Every helix turns the same way round.
+const FL = 1680, DIST = 16.4, CAMY = 3.0, YAW = -0.42, PPX = 1150, PPY = 548, NR = 10, NS = 220, NA = 70;
+const cam = [Math.sin(YAW)*DIST, CAMY, Math.cos(YAW)*DIST], fw = [-Math.sin(YAW), 0, -Math.cos(YAW)];
+const rt = [-fw[2], 0, fw[0]], up = [rt[1]*fw[2]-rt[2]*fw[1], rt[2]*fw[0]-rt[0]*fw[2], rt[0]*fw[1]-rt[1]*fw[0]];
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+function proj(w){ const q = [w[0]-cam[0], w[1]-cam[1], w[2]-cam[2]]; const z = dot(q, fw);
+  return [PPX + FL*dot(q, rt)/z, PPY - FL*dot(q, up)/z, z]; }
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const ease = t => t*t*(3 - 2*t), lerp = (a, b, t) => a + (b - a) * t;
+const PHC = Math.atan2(cam[2], cam[0]);                    // the camera's bearing round the trophy
+const BALL = proj([0, 6.12, 0]);
+const data = new Float32Array(NS * NR * 4), prm = new Float32Array(NR * 4), tot = new Float32Array(NR * 2);
+for (let r = 0; r < NR; r++) {
+  // where it starts: off the frame, all round the ball, the first from the bottom left
+  const ang = 2.45 + r * 2 * Math.PI / NR + (rnd() - 0.5) * 0.3;
+  const S = [BALL[0] + Math.cos(ang) * 1800, BALL[1] + Math.sin(ang) * 1800];
+  // the helix: from the silhouette side nearer its start, rising round the trophy into the ball
+  const leftSide = S[0] < BALL[0] + 200;
+  const phS = PHC + (leftSide ? 1 : -1) * Math.PI / 2;
+  const phEnd = 1.5 * Math.PI + ((r % 3) - 1) * 0.15;       // between the prongs and from behind, so the ball hides the end
+  let turn = phEnd - phS; turn = ((turn % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+  while (turn < 0.75 * 2 * Math.PI) turn += 2 * Math.PI;
+  while (turn > 1.4 * 2 * Math.PI) turn -= 2 * Math.PI;
+  const rw = 2.0 + rnd() * 1.1, yw = 0.3 + rnd() * 3.4;
+  const H = [];
+  const NH = NS - NA;
+  for (let i = 0; i < NH; i++) {
+    const t = i / (NH - 1);
+    let rho, y;
+    if (t < 0.84) { const u = t / 0.84; rho = lerp(rw, rw * 0.85, u); y = lerp(yw, 5.6, ease(u)); }
+    else { const u = ease((t - 0.84) / 0.16); rho = lerp(rw * 0.85, 0, u); y = lerp(5.6, 6.12, u); }
+    const ph = phS + turn * (t < 0.84 ? 0.92 * t / 0.84 : 0.92 + 0.08 * (t - 0.84) / 0.16);
+    H.push([rho * Math.cos(ph), y, rho * Math.sin(ph)]);
+  }
+  const HP = H.map(proj);
+  // the approach: a quadratic from S that arrives along the helix's own direction
+  const W0 = HP[0], tx = HP[1][0] - W0[0], ty = HP[1][1] - W0[1], tl = Math.hypot(tx, ty);
+  const Lc = 0.5 * Math.hypot(S[0] - W0[0], S[1] - W0[1]);
+  const C = [W0[0] - tx / tl * Lc, W0[1] - ty / tl * Lc];
+  const pts = [];
+  for (let i = 0; i < NA; i++) {
+    const t = i / NA, a = [lerp(S[0], C[0], t), lerp(S[1], C[1], t)], b = [lerp(C[0], W0[0], t), lerp(C[1], W0[1], t)];
+    pts.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t), W0[2] + 0.5, true]);
+  }
+  for (let i = 0; i < NH; i++) pts.push([HP[i][0], HP[i][1], HP[i][2], false, H[i]]);
+  const arc = new Array(NS).fill(0);                       // arc length to the ball, in world units
+  for (let i = NS - 2; i >= 0; i--) {
+    const a = pts[i], b = pts[i+1];
+    arc[i] = arc[i+1] + (a[4] && b[4] ? Math.hypot(a[4][0]-b[4][0], a[4][1]-b[4][1], a[4][2]-b[4][2])
+                                     : Math.hypot(a[0]-b[0], a[1]-b[1]) * a[2] / FL);
+  }
+  for (let i = 0; i < NS; i++) data.set([pts[i][0], pts[i][1], pts[i][2], arc[i]], (r * NS + i) * 4);
+  tot[r * 2] = arc[0]; tot[r * 2 + 1] = arc[NA];
+  prm.set([r === 0 ? 0.8 : 0.4 + rnd() * 0.3, 7.0 + rnd() * 3.0, rnd() * 6.28, (rnd() - 0.5) * 1.1], r * 4);
+}
+gl.uniform2fv(gl.getUniformLocation(pr, 'uRibT'), tot);
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, NS, NR, 0, gl.RGBA, gl.FLOAT, data);
+gl.uniform1i(gl.getUniformLocation(pr, 'uRib'), 0);
+gl.uniform4fv(gl.getUniformLocation(pr, 'uRibP'), prm);
+gl.enable(gl.SCISSOR_TEST);
+const TW = 360, TH = 300;                                  // tiles, so no single draw runs long enough to trip the GPU watchdog
+for (let y = 0; y < 1800; y += TH) for (let x = 0; x < 2880; x += TW) {
+  gl.scissor(x, y, TW, TH); gl.uniform2f(gl.getUniformLocation(pr, 'uTile'), x, y);
+  gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+}
+document.title = 'done';
+</script></body></html>
