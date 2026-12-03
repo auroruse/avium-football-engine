@@ -119,5 +119,45 @@
    "p:p0771",
    "p:p3268"
   ]
+ },
+ {
+  "by": "cornafiable",
+  "at": "2026-12-03T19:45:37.871Z",
+  "approved": [],
+  "id": "8f5b5258",
+  "kind": "deal",
+  "team": "t0413",
+  "teamName": "FK Piqwa Hukllachasqa",
+  "sides": [
+   "t0413",
+   "t0225"
+  ],
+  "names": {
+   "t0413": "FK Piqwa Hukllachasqa",
+   "t0225": "Bankoku Genkai"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1653",
+    "to": "t0413",
+    "fee": 13000000
+   },
+   {
+    "kind": "player",
+    "id": "p6718",
+    "to": null
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0225": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p1653",
+   "p:p6718"
+  ]
  }
 ]
