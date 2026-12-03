@@ -1585,3 +1585,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1050	1936	2026-12-03T19:37:04.835Z	player	p6869	Qhantay SIYA	ST	70	32	1500000	t0402	Chaqalay HFK	t0415	Pamananqa Llaqta	cornafiable	1500000
 1051	1936	2026-12-03T19:38:23.444Z	manager	m0304	Đức Long NGÔ HOÀNG		74	47		t0413	FK Piqwa Hukllachasqa			cornafiable	
 1051	1936	2026-12-03T19:38:23.444Z	manager	m0112	Rafael MONTEIRO		77	44				t0413	FK Piqwa Hukllachasqa	cornafiable	
+1052	1936	2026-12-03T19:43:13.455Z	player	p6849	Qhuyay QURIMA	ST	73	23	7500000	t0413	FK Piqwa Hukllachasqa	t0415	Pamananqa Llaqta	cornafiable	7500000
+1052	1936	2026-12-03T19:43:13.455Z	player	p6869	Qhantay SIYA	ST	70	32	1500000	t0415	Pamananqa Llaqta	t0413	FK Piqwa Hukllachasqa	cornafiable	1500000
