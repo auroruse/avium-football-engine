@@ -7704,5 +7704,7 @@
 {"id":"p7771","name":"Koko WARICHIKA","nat":"ANT","ovr":76,"born":"1913-01-08","pos":["CB"],"badges":["manon:1","closesdown:1"]},
 {"id":"p7772","name":"Indi ANCHASKA","nat":"ANT","ovr":76,"born":"1915-07-01","pos":["CM","DM"],"badges":["composed","shouldercheck:1"]},
 {"id":"p7773","name":"Wura QAWAKURIKI","nat":"ANT","ovr":76,"born":"1918-10-14","pos":["RM","RW"],"badges":["drawsfoul:1","ridestackles:1"]},
-{"id":"p7774","name":"Kucho KAYAK","nat":"ANT","ovr":76,"born":"1913-03-04","pos":["LWB","LM"],"badges":["rapid:1","closesdown:1"]}
+{"id":"p7774","name":"Kucho KAYAK","nat":"ANT","ovr":76,"born":"1913-03-04","pos":["LWB","LM"],"badges":["rapid:1","closesdown:1"]},
+{"id":"p7775","name":"Wara WUCHASMI","nat":"ANT","ovr":73,"born":"1915-07-02","pos":["RWB","RB"],"badges":["lastditch:1"]},
+{"id":"p7776","name":"Wayri TACHASKA","nat":"ANT","ovr":73,"born":"1912-02-21","pos":["CM"],"badges":["tikitaka"]}
 ]
