@@ -1576,3 +1576,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1045	1936	2026-12-03T11:12:45.450Z	player	p7103	Gaston DELMAS	CM/DM	66	21	1900000	t0420	Estadi Olimpic de Pestelliére			vlxq2	
 1045	1936	2026-12-03T11:12:45.450Z	player	p3520	Takumi ŌSAWA	RW	70	27	3000000			t0420	Estadi Olimpic de Pestelliére	vlxq2	
 1046	1936	2026-12-03T11:13:00.742Z	player	p7069	Pau VIALA	ST	66	22	2100000	t0418	Cavares Olimpic			vlxq2	
+1047	1936	2026-12-03T17:50:43.331Z	manager	m0121	Siimo NEVALAINEN		76	45		t0149	Red Star Roudanjärvi			zezelandnationstates-hash	
+1047	1936	2026-12-03T17:50:43.331Z	manager	m0373	Alexis QUPIQI		77	39				t0149	Red Star Roudanjärvi	zezelandnationstates-hash	
