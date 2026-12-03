@@ -3992,6 +3992,8 @@ const confLabel = (c) => (!c ? null : /conference/i.test(c) ? c : c + " Conferen
 // off, accents folded. Reports keep the name a side played under, so a renamed club's older seasons stay under the old
 // name.
 const archKey = (s) => pFold(String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim());
+// The latest CWC and CWS winners, in the next CWC as holders (zonesOf, in the app).
+const HOLDERS_NOW = (() => { const ys = Object.keys(CWC_HOLDERS).map(Number); return new Set(ys.length ? (CWC_HOLDERS[Math.max(...ys)] || []).map(archKey) : []); })();
 // THE CLUBS A SEASON SENT ON (Moukden and Kirin, 3 December 2026: "Why dont past seasons with actual CWC/SWS seasons show
 // CWC and CWS spots as zones?", then "NL1 1934 has no CWC zone?? 1932 and 1933 just have bolding?"): a year's Club World Cup
 // and Shield sides, off their reports (CWC_FIELDS, test/coeff.mjs) and any field drawn but not yet played
@@ -7020,9 +7022,9 @@ const T_PRESETS = {
   league: { label: "League", config: { mode: "single", singleType: "groups", numGroups: 1, matchFormat: "roundRobin", rrLegs: 2, allocMode: "seed", homeAdvGroup: "first", homeAdvKO: "off", thirdPlace: false, koLegs: 1, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], advPerGroup: 1, numPots: 4, swissRounds: 5, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [{ anchor: "bottom", from: 1, to: 3, label: "Relegation", color: "#bf616a", type: "cosmetic" }] } },
   cup: { label: "Cup", config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "seed", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [] } },
   // CWC AND CWS QUALIFYING (Moukden and Kirin, 3 December 2026, "the UEFA system"): two-legged ties, seeded, the best seeds
-  // past any byes, played for a set number of rounds (koRounds), the last round's winners through. CWC Qualifying is two
-  // rounds of 11, the best five seeds past the first, CWS Qualifying one round of 11 (test/coeff.mjs, QUALIFYING).
-  qualifying: { label: "Qualifying Rounds", config: { mode: "single", singleType: "knockout", koLegs: 2, koRounds: 2, koAllocMode: "seed", homeAdvKO: "off", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [] } },
+  // past any byes, played for a set number of rounds (koRounds), the last round's winners through. CWC Qualifying is one
+  // round of 8, four through; there is no CWS Qualifying (test/coeff.mjs, QUALIFYING).
+  qualifying: { label: "Qualifying Rounds", config: { mode: "single", singleType: "knockout", koLegs: 2, koRounds: 1, koAllocMode: "seed", homeAdvKO: "off", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [] } },
   worldCup: { label: "Groups And Best Thirds", config: { mode: "double", singleType: "groups", numGroups: 12, matchFormat: "roundRobin", rrLegs: 1, allocMode: "draw", homeAdvGroup: "off", homeAdvKO: "off", thirdPlace: true, koLegs: 1, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], advPerGroup: 2, numPots: 4, swissRounds: 5, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 2, label: "Direct Qualification", color: "#5e9c6b", type: "advance" }, { anchor: "top", from: 3, to: 3, label: "Pool Qualification", color: "#4a7ab5", type: "best", bestCount: 8 }] } },
   clubWorldCup: { label: "Swiss And Playoff", config: { mode: "double", singleType: "groups", numGroups: 1, matchFormat: "swiss", rrLegs: 1, allocMode: "seed", homeAdvGroup: "off", homeAdvKO: "off", thirdPlace: false, koLegs: 2, koAwayGoals: false, koFormat: "single", homeAdvTeams: [], advPerGroup: 8, numPots: 4, swissRounds: 8, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'buchholz', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 8, label: "Direct Qualification", color: "#5e9c6b", type: "advance" }, { anchor: "top", from: 9, to: 24, label: "Playoff", color: "#4a7ab5", type: "advance" }] } },
   nationsLeague: { label: "Double Elimination", config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: true, koGFNeutral: false } },
@@ -11325,8 +11327,9 @@ export default function App() {
       const divs = seasonDivisions(genTeams, railLeague, curRecs.leagues), sf = seasonFmtOf(divs);
       setTConfig(c => ({ ...c, ...sf }));
       const grps = divs.map((d, i) => { const c = tDivCfg(d);
-        const g = { label: GL[i] || String(i + 1), name: d.name, teams: d.teams, schedule: [], standings: [], legs: c.legs, zones: seasonZones(i === 0 || d.league ? { ...c, up: 0, playoff: 0 } : c, T_SEASON_ZONE_COLORS),
-          ...(d.league ? { league: d.league } : null) };
+        const base = i === 0 || d.league ? { ...c, up: 0, playoff: 0 } : c;
+        const g = { label: GL[i] || String(i + 1), name: d.name, teams: d.teams, schedule: [], standings: [], legs: c.legs, zones: seasonZones(base, T_SEASON_ZONE_COLORS),
+          ...(d.league ? { league: d.league } : null), ...(d.rec?.odd ? { odd: d.rec.odd, places: base } : null) };
         initGroup(g, "roundRobin", c.legs); return g; });
       // Its postseason, off the records (src/data/season.js postSpecs): drawn once the tables it draws on are final.
       const pss = postSpecs(divs); grps.forEach((g, i) => { if (pss[i]) g.post = { spec: pss[i], rounds: null }; });
@@ -11610,7 +11613,30 @@ export default function App() {
   // A SEASON'S CALENDAR is what its divisions and its cup make it (src/data/season.js), so it is worked out, never kept.
   const seasonCalOf = (groups, ko) => seasonCalendar((groups || []).map(g => g.schedule.length),
     ko ? cupDates(ko.rounds.length, tConfig.koLegs === 2, !!tConfig.koFinalOneLeg, !!ko.thirdPlace) : []);
-  const zonesOf = (g) => g?.zones || qz;
+  // A conference's share of a league's places that do not divide (season.js, `odd`): the conference whose leader has the
+  // better record (points, then goal difference, then goals, a game) takes the next one, and so on down. Nothing extra
+  // before a ball is kicked.
+  const confRank = (g) => { const lead = (x) => { const rs = (x.standings || []).filter(r => r.p > 0); if (!rs.length) return null;
+      const k = (r) => [r.pts / r.p, (r.gf - r.ga) / r.p, r.gf / r.p]; return rs.map(k).sort((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2])[0]; };
+    const sib = (tGroups || []).filter(x => x.league === g.league).map(x => ({ x, k: lead(x) }));
+    if (sib.some(s => !s.k)) return Infinity;
+    sib.sort((a, b) => b.k[0] - a.k[0] || b.k[1] - a.k[1] || b.k[2] - a.k[2]); return sib.findIndex(s => s.x === g); };
+  const zonesOdd = (g) => { if (!g?.odd || !g.league) return g?.zones || qz;
+    const r = confRank(g), add = Object.fromEntries(Object.entries(g.odd).map(([k, v]) => [k, r < v ? (+g.places[k] || 0) + 1 : +g.places[k] || 0]));
+    return Object.keys(add).some(k => add[k] !== (+g.places[k] || 0)) ? seasonZones({ ...g.places, ...add }, T_SEASON_ZONE_COLORS) : g.zones; };
+  // THE HOLDERS in a season's table (test/coeff.mjs, QUALIFYING: "have CWC winner and CWS winner qualify for CWC next year
+  // automatically, and the tables should reflect this"): the latest CWC and CWS winners are in the next CWC whatever their
+  // place, so a table with CWC places passes over them and the clubs below take the places.
+  const zonesOf = (g) => { const zs = zonesOdd(g);
+    if (!tSeason || !HOLDERS_NOW.size || !zs?.some(z => z.anchor === "top" && z.label === "Club World Cup")) return zs;
+    const hs = new Set((g.standings || []).map((r, i) => (HOLDERS_NOW.has(archKey(r.name)) ? i + 1 : 0)).filter(Boolean));
+    if (!hs.size) return zs;
+    const tops = zs.filter(z => z.anchor === "top"), places = tops.flatMap(z => Array(z.to - z.from + 1).fill(z));
+    const hold = { anchor: "top", label: "Club World Cup, As Holders", color: T_SEASON_ZONE_COLORS.cwc, type: "cosmetic" }, at = [];
+    for (let p = 1, i = 0; i < places.length || p <= Math.max(...hs); p++) at.push(hs.has(p) ? hold : places[i++] || null);
+    const out = []; at.forEach((z, j) => { const last = out.at(-1);
+      if (z && last && last.src === z && last.to === j) last.to = j + 1; else if (z) out.push({ ...z, src: z, from: j + 1, to: j + 1 }); });
+    return [...out.map(({ src, ...z }) => z), ...zs.filter(z => z.anchor !== "top")]; };
   const tCal = useMemo(() => (tSeason && tPhase === "season" ? seasonCalOf(tGroups, tKO) : null), [tSeason, tPhase, tGroups, tKO, tConfig.koLegs, tConfig.koFinalOneLeg]);
   const tMdNow = useMemo(() => (tCal ? matchdayNow(tCal, tGroups, tKO) : -1), [tCal, tGroups, tKO]);
   // Which matches can be played now. A season plays its calendar in order: only the matchday it has reached is open.
@@ -17363,7 +17389,6 @@ export default function App() {
                 {cur.tier === 1 && num("CWC Places", cur.cwc || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cwc: v || null }))}
                 {cur.tier === 1 && num("CWC Qualifying", cur.cwcq || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cwcq: v || null }))}
                 {cur.tier === 1 && num("CWS Places", cur.cws || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cws: v || null }))}
-                {cur.tier === 1 && num("CWS Qualifying", cur.cwsq || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cwsq: v || null }))}
                 {cupHere && <label className="ux-uce-f"><span>Cup Ties</span>{uxPick("Cup Ties", String(cur.cupLegs || 1), [["1", "One Leg"], ["2", "Two Legs"]], v => set({ cupLegs: v === "2" ? 2 : null }))}</label>}
                 {cupHere && <label className="ux-uce-f"><span>Cup Rounds</span>{uxPick("Cup Rounds", cur.cupFixed ? "fixed" : "draw", [["draw", "Every Round Drawn"], ["fixed", "Fixed Bracket"]], v => set({ cupFixed: v === "fixed" ? true : null }))}</label>}
                 {head && !cupHere && <div className="ux-uce-f"><span>Cup</span><button type="button" className="ux-btnreset ux-a" onClick={() => openComp(head.name)}>Set On {head.name}</button></div>}
@@ -21111,11 +21136,11 @@ export default function App() {
         <div className="ux-col">
           {uxPanel(`League Coefficients ${y}`, null, (
             <div className="ux-pbody"><table className="ux-tbl">
-              {rkCols(RK.b, RK.b, RK.b, RK.b, RK.a, RK.b)}
+              {rkCols(RK.b, RK.b, RK.b, RK.a, RK.b)}
               <thead><tr><th className="ux-n">Rank</th><th className="ux-n">Move</th><th>League</th><th>Nation</th>
                 <th className="ux-n" title="Top Six, Plus Half As Much Again For Size">Score</th><th className="ux-n" title="Change Since The Year Before">+/-</th>
                 <th className="ux-n" title="Club World Cup Places Next Season">CWC</th><th className="ux-n" title="CWC Qualifying Places Next Season">CWC Q</th>
-                <th className="ux-n" title="Club World Shield Places Next Season">CWS</th><th className="ux-n" title="CWS Qualifying Places Next Season">CWS Q</th>
+                <th className="ux-n" title="Club World Shield Places Next Season">CWS</th>
                 <th className="ux-n" title="Mean Strength Of Its Six Best Clubs">Top Six</th><th className="ux-n" title="Clubs In The League">Clubs</th><th /></tr></thead>
               <tbody>{list.map(([lg, sc, t6, size, cwc, cws, cwcq, cwsq], i) => { const d = sc != null && was.get(lg) != null ? sc - was.get(lg) : null;
                 // A league of more than one nation (`nations`: the Superliga Coronarum, the Hellenican Championship) shows them all.
@@ -21132,7 +21157,6 @@ export default function App() {
                   <td className="ux-n" style={mono}>{cwc || rkDash}</td>
                   <td className="ux-n" style={mono}>{cwcq || rkDash}</td>
                   <td className="ux-n" style={mono}>{cws || rkDash}</td>
-                  <td className="ux-n" style={mono}>{cwsq || rkDash}</td>
                   <td className="ux-n" style={mono}>{t6 ?? rkDash}</td>
                   <td className="ux-n" style={mono}>{size ?? rkDash}</td><td />
                 </tr>); })}</tbody>

@@ -24,11 +24,15 @@ export function seasonDivisions(teams, leagueOf, recs) {
   const tierOf = (name) => { const t = rec.get(name)?.tier; return t > 0 ? t : 99; };
   // A LEAGUE OF CONFERENCES (the Antiqan Premier League, the user, 28 November 2026: "two conferences -> conference
   // championship ... structure it like the ANCC") is played as its conferences, a division each at the league's tier, its
-  // own places (cwc, cws, its cup) laid over the league's. `league` names the league they make up. A club in no
-  // conference (`t.rkey` is its record) plays in the first.
+  // own cup laid over the league's. `league` names the league they make up. A club in no conference (`t.rkey` is its
+  // record) plays in the first. The league's CWC and CWS places are shared out evenly ("should be split between Antiqa
+  // and Hanan equally, same with Oriens and stuff", 4 December 2026), and a place that does not divide (`odd`) goes to the
+  // conference whose leader has the better record ("Higher placed"; App.tsx, zonesOf).
   const split = (name, ts) => { const r = rec.get(name);
     if (!r?.conferences?.length) return [{ name, teams: ts, rec: r || null, tier: tierOf(name) }];
-    const confs = r.conferences.map(c => ({ name: c.name, teams: [], rec: { ...r, ...c, cup: r.cup, confCup: c.cup || null, clubs: undefined, conferences: undefined, league: r.name }, tier: tierOf(name), league: r.name }));
+    const nC = r.conferences.length, KS = ["cwc", "cws", "cwcq", "cwsq"];
+    const share = Object.fromEntries(KS.map(k => [k, Math.floor((+r[k] || 0) / nC)])), odd = Object.fromEntries(KS.map(k => [k, (+r[k] || 0) % nC]).filter(([, v]) => v));
+    const confs = r.conferences.map(c => ({ name: c.name, teams: [], rec: { ...r, ...c, ...share, odd: Object.keys(odd).length ? odd : null, cup: r.cup, confCup: c.cup || null, clubs: undefined, conferences: undefined, league: r.name }, tier: tierOf(name), league: r.name }));
     for (const t of ts) (confs.find(c => r.conferences[confs.indexOf(c)].clubs?.includes(t.rkey)) || confs[0]).teams.push(t);
     return confs.filter(c => c.teams.length); };
   return [...by].flatMap(([name, ts]) => split(name, ts))

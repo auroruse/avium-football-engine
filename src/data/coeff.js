@@ -7,7 +7,7 @@
 // LEAGUE_COEFF[year]: every top division with CWC and CWS places, strongest first: [league, score (its six best clubs'
 // mean strength, plus size), that mean, clubs (null
 // for a nation with no league), CWC places, CWS places, CWC Qualifying places, CWS Qualifying places], each the season
-// after (a league of the overseer's own clubs, from 1936, fixed: 2/2/1/0, or its own). CWC_FIELDS[year]:
+// after (a league of the overseer's own clubs, from 1936, fixed: 2/2/0/0, or its own). CWC_FIELDS[year]:
 // every side of that year's Club World Cup and Club World Shield, off the reports. CWC_HOLDERS[year]: that year's Club World Cup and Club World Shield winners, in the next year's Club World Cup.
 // A year is added when it closes; COEFF_YEARS are the years shown.
 export const COEFF_YEARS = [1935,1936];
@@ -783,21 +783,21 @@ export const LEAGUE_COEFF = {
     ["Giathkik Premier League",824,836,15,1,2,0,0],
     ["Hagbia Haleumi Hashiboniti",684,788,8,1,2,0,0]],
   1936: [
-    ["Nichirin League One",1493,1431,20,4,1,0,1],
-    ["Superliga Coronarum",1457,1264,30,2,2,1,0],
-    ["Elvesterian Premier League",1366,1304,20,2,2,1,0],
-    ["Alemannische Oberliga",1328,1293,18,4,1,0,1],
-    ["Hellenican Championship",1287,1225,20,2,2,1,0],
-    ["Karjanian Premier League",1217,1207,16,4,1,0,1],
+    ["Nichirin League One",1493,1431,20,4,2,0,0],
+    ["Superliga Coronarum",1457,1264,30,2,2,0,0],
+    ["Elvesterian Premier League",1366,1304,20,2,2,0,0],
+    ["Alemannische Oberliga",1328,1293,18,4,2,0,0],
+    ["Hellenican Championship",1287,1225,20,2,2,0,0],
+    ["Karjanian Premier League",1217,1207,16,4,2,0,0],
     ["Antiqan Premier League",1213,1203,16,2,2,1,0],
     ["Allskyärnskan",1114,1104,16,1,2,1,0],
     ["Liga-ye Mellī",1055,1098,12,1,2,1,0],
     ["Division d'Onor",1054,1162,7,1,2,1,0],
-    ["Turulországi Felsőliga",1014,1005,16,1,1,1,1],
-    ["Rudanian First League",929,1090,null,1,1,0,1],
-    ["Livländische Liga",856,899,12,1,1,1,1],
-    ["Giathkik Premier League",856,859,15,0,0,1,1],
-    ["Hagbia Haleumi Hashiboniti",770,865,8,0,0,1,1]],
+    ["Turulországi Felsőliga",1014,1005,16,1,2,1,0],
+    ["Rudanian First League",929,1090,null,1,2,0,0],
+    ["Livländische Liga",856,899,12,1,2,1,0],
+    ["Giathkik Premier League",856,859,15,0,1,1,0],
+    ["Hagbia Haleumi Hashiboniti",770,865,8,0,1,1,0]],
 };
 export const CWC_FIELDS = {
   1900: {"cwc":["Arminia Berelstein","CSKA Radagorsk","Dynamo Mizuhara","FC Barcino","Gallican FC","Inter Mantova","Locomotive Fūchumachi","Olimpia Trinacria","Roudanjärvi JK","Sparta Amberdam","Stade Lutècienne","Toteham Lilywhite","Union Nowgorod","Uralmash Kamengrad","VfB Veynach","Winscor FC"]},

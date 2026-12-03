@@ -43,13 +43,13 @@
 // Qualifying: Can't we do the UEFA system? Bracket with multiple clubs qualifying. Also have CWC winner and CWS winner
 // qualify for CWC next year automatically"). From the 1936 table on (the 1937 competitions), each rung of QLADDER gives a
 // league its direct CWC places, its places in CWC Qualifying, its direct CWS places and its places in CWS Qualifying, in
-// that order down its table. The CWC is the two holders, 26 direct and the 4 that come through CWC Qualifying's two rounds;
-// that round's second-round losers go into the CWS, its first-round losers into CWS Qualifying, whose one round sends 8 to
-// the CWS beside its 20 direct and the 4 dropped. A holder is taken out of its league's places, and the clubs below it move
+// that order down its table. The CWC is the two holders, 26 direct and the 4 that come through CWC Qualifying's one round
+// of 8; its losers go into the CWS beside its 28 direct. There is no CWS Qualifying ("No CWS qualifying round", 4 December
+// 2026: with 64 clubs entered for two fields of 32 it could only have shortened the Shield), so its places are direct ones. A holder is taken out of its league's places, and the clubs below it move
 // up into them. A league of the overseer's own clubs (`npc`: the Superliga Coronarum, the Elvesterian Premier League and the
 // Hellenican Championship) holds NPC_PLACES whatever its rank ("hold Superliga, EPL, and Hellenican to a static 2 CWC and
-// 2 CWS direct each. Recalc from there", 3 December 2026, after "Drop EPL weight too so player leagues get more weight"),
-// and the players' leagues take the rest of the ladder in rank order, the NPC leagues passed over.
+// 2 CWS direct each. Recalc from there", 3 December 2026, after "Drop EPL weight too so player leagues get more weight";
+// their CWC Qualifying place dropped on 4 December), and the players' leagues take the rest of the ladder in rank order, the NPC leagues passed over.
 //
 // The tables are worked from 1932 and shown from 1935 (SHOWN; "Only from 1935"): the early years have few leagues with
 // match results, and every club starts on today's squad, so they stand on squads they did not have yet. The year before
@@ -79,13 +79,13 @@ const CUPS = new Set(["stsc", "kc", "jym", "afv", "anc", "ncup", "scup"]);
 // The CWC and CWS places, best league first (Moukden and Kirin, 1 December 2026).
 const LADDER = [[4, 2], [4, 2], [4, 2], [2, 4], [2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [2, 1], [1, 2], [1, 2], [1, 2], [1, 1], [1, 1], [1, 1]];
 // From 1936: [CWC, CWS, CWC Qualifying, CWS Qualifying] by the players' leagues' rank, the last rung repeated for any
-// league beyond; with the NPC leagues' fixed places, 26, 20, 11 and 8. The top three: "NL1 and ALE should have 4 CWC,
-// 1 CWS, 1 CWS Q. Not fixed, jsut fix your distribution for that" (3 December 2026). CWC Qualifying is then 12 clubs, the
-// best seeds past the first round; CWS Qualifying its first-round losers and the leagues' 8, the best seeds past. The
-// Rudanian First League is an NPC league held to 1/1/0/1 ("Keep Rudania to 1 CWC 1 CWS 1 CWS Q. It's also an NPC league").
-const QFROM = 1936, QLADDER = [...Array(3).fill([4, 1, 0, 1]), [2, 2, 1, 0], ...Array(3).fill([1, 2, 1, 0]), ...Array(2).fill([1, 1, 1, 1]), [0, 0, 1, 1]];
-const NPC_FIXED = { "Rudanian First League": [1, 1, 0, 1] }, NPC_LGS = new Set(leagues.filter(l => l.npc).map(l => l.name));
-const NPC_PLACES = [2, 2, 1, 0], npcPlaces = (g) => NPC_FIXED[g] || NPC_PLACES;
+// league beyond; with the NPC leagues' fixed places, 26, 28, 8 and 0. The top three: "NL1 and ALE should have 4 CWC,
+// 1 CWS, 1 CWS Q. Not fixed, jsut fix your distribution for that" (3 December 2026), the CWS Q place since made direct.
+// The Rudanian First League is an NPC league held to 1/1/0/1 ("Keep Rudania to 1 CWC 1 CWS 1 CWS Q. It's also an NPC
+// league"), its CWS Q likewise direct: 1/2/0/0.
+const QFROM = 1936, QLADDER = [...Array(3).fill([4, 2, 0, 0]), [2, 2, 1, 0], ...Array(3).fill([1, 2, 1, 0]), ...Array(2).fill([1, 2, 1, 0]), [0, 1, 1, 0]];
+const NPC_FIXED = { "Rudanian First League": [1, 2, 0, 0] }, NPC_LGS = new Set(leagues.filter(l => l.npc).map(l => l.name));
+const NPC_PLACES = [2, 2, 0, 0], npcPlaces = (g) => NPC_FIXED[g] || NPC_PLACES;
 const placesAt = (y, i) => (y >= QFROM ? QLADDER[Math.min(i, QLADDER.length - 1)] : [...(LADDER[i] || [0, 0]), 0, 0]);
 const PLACED = leagues.filter(l => (l.cwc || l.cws || l.cwcq || l.cwsq) && !l.ended).map(l => l.name);
 const SIZE = new Map(); for (const t of clubs) SIZE.set(t.group, (SIZE.get(t.group) || 0) + 1);
