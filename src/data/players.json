@@ -7699,5 +7699,7 @@
 {"id":"p7766","name":"Hippolyte RUFFIER","nat":"ARV","ovr":71,"born":"1905-06-04","pos":["AM","CM"],"badges":["composed","tempo:1","heavytouch:1"]},
 {"id":"p7767","name":"Maurice BURDIN","nat":"ARV","ovr":72,"born":"1905-10-20","pos":["DM"]},
 {"id":"p7768","name":"Albert ROCHAS","nat":"ARV","ovr":71,"born":"1907-08-09","pos":["LW","ST"],"badges":["longshot:1"]},
-{"id":"p7769","name":"Jean MICHALLET","nat":"ARV","ovr":72,"born":"1912-07-07","pos":["ST"],"badges":["squares:1"]}
+{"id":"p7769","name":"Jean MICHALLET","nat":"ARV","ovr":72,"born":"1912-07-07","pos":["ST"],"badges":["squares:1"]},
+{"id":"p7770","name":"Tuqa YAWARI","nat":"ANT","ovr":77,"born":"1918-11-03","pos":["ST","LW"],"badges":["rapid:1","trickster:1"]},
+{"id":"p7771","name":"Koko WARICHIKA","nat":"ANT","ovr":76,"born":"1913-01-08","pos":["CB"],"badges":["manon:1","closesdown:1"]}
 ]
