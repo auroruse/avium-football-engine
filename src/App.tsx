@@ -9050,8 +9050,10 @@ export default function App() {
     const at = (min) => Math.max(1, Math.min(T - 1, Math.round(Math.max(1, Math.min(M, +min || M)) * P)));
     const subs = (rs.subs || []).filter(x => x.on && x.off).map(x => ({ ...x, t: at(x.min) })).sort((x, y) => x.t - y.t);
     const goals = (rs.goals || []).filter(x => x.name).map(x => ({ ...x, mn: Math.max(1, Math.min(M, Math.round(+x.min || M))) })).sort((x, y) => x.mn - y.mn);
+    const sur = (v) => String(v || "").normalize("NFC").trim().split(/\s+/).pop().toLowerCase();
+    const is = (p, nm) => !!p && !!nm && (p.name === nm || p.fullName === nm || sur(p.fullName || p.name) === sur(nm));
     const subIn = (st, x, out) => {
-      const i = (st.players[x.side] || []).findIndex(p => p && p.name === x.off), j = (st.bench?.[x.side] || []).findIndex(p => p && p.name === x.on);
+      const i = (st.players[x.side] || []).findIndex(p => is(p, x.off)), j = (st.bench?.[x.side] || []).findIndex(p => is(p, x.on));
       if (i < 0 || j < 0) return null;
       const gone = st.players[x.side][i];
       if (!meSub(st, x.side, i, j, out)) return null;
@@ -9102,7 +9104,7 @@ export default function App() {
       for (const sd of ["home", "away"]) o.shots[sd] -= g.out.goals[sd] || 0;   // the run's own goals were shots that went in
     }
     const mm = m.mom = g?.mom ? { ...g.mom, g: [], gs: { home: 0, away: 0 } } : { b: Array.from({ length: M }, () => ({ h: 0, a: 0 })), g: [], xg: { home: 0, away: 0 }, gs: { home: 0, away: 0 } };
-    const C = ME_CFG, find = (sd, nm) => nm ? menOf(m.s, sd).find(p => p.name === nm) || null : null;
+    const C = ME_CFG, find = (sd, nm) => nm ? menOf(m.s, sd).find(p => is(p, nm)) || null : null;
     const feed = [];
     for (const x of goals) {
       const sd = x.side, p = find(sd, x.name), a = find(sd, x.assist);
@@ -9117,6 +9119,10 @@ export default function App() {
     }
     o.feed = [...(o.feed || []), ...feed].sort((x, y) => y.min - x.min);
     mm.gs = { home: o.goals.home, away: o.goals.away }; m.gH = o.goals.home; m.gA = o.goals.away;
+    // The restart is the kick-off after the last goal, taken by the side that conceded it.
+    if (goals.length) { const mp = m.s.mePos, ko = meOther(goals[goals.length - 1].side);
+      mp.bx = PITCH_L / 2; mp.by = ME_HALF_W; mp.bvx = 0; mp.bvy = 0; mp.bvz = 0; mp._bpx = mp.bx; mp._bpy = mp.by;
+      meDead(m.s, "kickoff", ko, 40, null); meSPShape(m.s); }
     // A rating named for this minute: the man's running total moved until the full-time reading of it, taken now, is that.
     for (const pin of rs.pins || []) {
       const p = find(pin.side, pin.name), want = +pin.r; if (!p || !(want >= 3 && want <= 10)) continue;
@@ -9128,8 +9134,24 @@ export default function App() {
       meRate(p, (lo + hi) / 2, "pin");
     }
   };
+  // THE ONE MATCH IT IS FOR (Moukden and Kirin, 3 December 2026: "we only need this feature for this match ... Set this"):
+  // the 1936 Nations League Grand Final, Vicily against Nichirin, as it stood when it was lost. By side code, so it lands on
+  // whichever end each side has.
+  const RESUME_NL36 = { min: 83,
+    goals: [{ team: "VIC", name: "Valentino Zaccagni", assist: "Raffaele Lucchese", min: 51 },
+            { team: "NCH", name: "Sōta Akutagawa", assist: "Ganzorig Erdene", min: 83 }],
+    subs: [{ team: "VIC", on: "Dario Moretti", off: "Attila D'Ambrosi", min: 63 }, { team: "VIC", on: "Umberto Bellarmino", off: "Valentino Zaccagni", min: 63 },
+           { team: "VIC", on: "Andrea Ferrari", off: "Fabio Marchisio", min: 74 }, { team: "VIC", on: "Valente Pantuso", off: "Domenico Vivaldi", min: 74 },
+           { team: "NCH", on: "Takeru Nakandakari", off: "Amgalanbaatar Sükh", min: 65 }, { team: "NCH", on: "Kazuki Fondo", off: "Kenshirō Unagami", min: 65 },
+           { team: "NCH", on: "Itsuki Minakata", off: "Arslanbaatar Ganbold", min: 68 }, { team: "NCH", on: "Homura Yagami", off: "Shō Itoshi", min: 63 },
+           { team: "NCH", on: "Sōta Akutagawa", off: "Makoto Kishima", min: 70 }],
+    pins: [{ team: "VIC", name: "Massimo Visconti", r: 7.8 }] };
+  const lmResumeOk = (h, a) => !!h && !!a && [h.code, a.code].sort().join() === "NCH,VIC";
   const meKick = () => { meStop(); meRef.current = meBuild();
-                         if (meRef.current && lmResume) meResumeAt(meRef.current, lmResume);
+                         { const mk = meRef.current;
+                           if (mk && lmResume && lmResumeOk(mk.hT, mk.aT)) {
+                             const sd = (c) => (mk.hT.code === c ? "home" : "away"), w = (x) => ({ ...x, side: sd(x.team) });
+                             meResumeAt(mk, { min: RESUME_NL36.min, goals: RESUME_NL36.goals.map(w), subs: RESUME_NL36.subs.map(w), pins: RESUME_NL36.pins.map(w) }); } }
                          if (meRef.current) { setMeView("live"); setMePanel(null); } setMeFrame(f => f + 1); };
   const meStep = (n) => {
     const m = meRef.current; if (!m) return;
@@ -24044,7 +24066,7 @@ export default function App() {
       <span className="ux-dim">-</span>
       {uxNumIn("First Leg, " + aT.name, lmStartScore[1], v => setLmStartScore(s => [s[0], Math.max(0, +v || 0)]), false, 99)}
       <span className="ux-fval" style={mono}>{aT.code}</span></>));
-    const rsOn = !m && hT && aT ? <div className="ux-ph-ctl">{uxTog("Resume From", !!lmResume, v => setLmResume(v ? { min: 85, goals: [], subs: [], pins: [] } : null))}</div> : null;
+    const rsOn = !m && lmResumeOk(hT, aT) ? <div className="ux-ph-ctl">{uxTog("Resume At 83\u2032", !!lmResume, v => setLmResume(v || null))}</div> : null;
     const rules = uxPanel("Rules", rsOn, (
       <div className="ux-fbody ux-mrules">{fx ? (<>
         {uxFRow("Result", fval(force ? "Extra Time And Penalties" : "Draw Allowed"))}
@@ -24058,46 +24080,7 @@ export default function App() {
           {lm2ndLeg && uxTog("Away Goals", lmAwayGoals, setLmAwayGoals)}</div>
         {lm2ndLeg && uxFRow("First Leg", firstLeg)}</>)}
       </div>), false, "m-rules");
-    // Resume From: a match lost mid-way started again at its minute (meResumeAt). Its goals (scorer, assist, minute), the
-    // changes already made (on, off, minute) and any rating to hold at that minute, each side's off its own sheet.
-    const rsMen = (side, which) => [...(which !== "bench" ? sh[side]?.xi || [] : []), ...(which !== "xi" ? sh[side]?.bench || [] : [])].filter(p => p && p.name);
-    const rsSel = (label, value, men, onChange, none) => (
-      <select className="ux-in" aria-label={label} value={value || ""} onChange={e => onChange(e.target.value)}>
-        {none && <option value="">{none}</option>}
-        {men.map(p => <option key={p.name} value={p.name}>{p.fullName || p.name}</option>)}</select>);
-    const rsList = (key, side, make, row) => {
-      const t = side === "home" ? hT : aT, all = lmResume?.[key] || [], mine = all.filter(x => x.side === side);
-      const put = (next) => setLmResume(r => ({ ...r, [key]: [...(r[key] || []).filter(x => x.side !== side), ...next] }));
-      const what = { goals: "Goals", subs: "Substitutions", pins: "Ratings" }[key];
-      return (<>
-        {uxFRow(`${t.code} ${what}`, uxNumIn(`${t.name} ${what}`, mine.length, v => { const n = Math.max(0, Math.min(key === "subs" ? 5 : 9, +v || 0));
-          put(Array.from({ length: n }, (_, i) => mine[i] || make())); }, false, 9))}
-        {mine.map((x, i) => uxFRow(`${t.code} ${what} ${i + 1}`, row(x, i, (patch) => put(mine.map((y, j) => (j === i ? { ...y, ...patch } : y))), t)))}
-      </>);
-    };
-    const rsMin = (label, v, set) => uxNumIn(label, v, set, !(+v >= 1 && +v <= 89), 89);
-    const rsBlock = (side) => (<>
-      {rsList("goals", side, () => ({ side, name: rsMen(side)[0]?.name || "", assist: "", min: lmResume?.min || 1 }), (x, i, set, t) => (<>
-        {rsSel(`${t.name} Goal ${i + 1} Scorer`, x.name, rsMen(side), v => set({ name: v }))}
-        {rsSel(`${t.name} Goal ${i + 1} Assist`, x.assist, rsMen(side), v => set({ assist: v }), "No Assist")}
-        {rsMin(`${t.name} Goal ${i + 1} Minute`, x.min, v => set({ min: v }))}</>))}
-      {rsList("subs", side, () => ({ side, on: rsMen(side, "bench")[0]?.name || "", off: rsMen(side, "xi")[0]?.name || "", min: 60 }), (x, i, set, t) => (<>
-        {rsSel(`${t.name} Substitution ${i + 1} On`, x.on, rsMen(side, "bench"), v => set({ on: v }))}
-        <span className="ux-dim">For</span>
-        {rsSel(`${t.name} Substitution ${i + 1} Off`, x.off, rsMen(side), v => set({ off: v }))}
-        {rsMin(`${t.name} Substitution ${i + 1} Minute`, x.min, v => set({ min: v }))}</>))}
-      {rsList("pins", side, () => ({ side, name: rsMen(side, "xi")[0]?.name || "", r: 7 }), (x, i, set, t) => (<>
-        {rsSel(`${t.name} Rating ${i + 1} Player`, x.name, rsMen(side), v => set({ name: v }))}
-        <input type="number" className="ux-in ux-in-num" aria-label={`${t.name} Rating ${i + 1}`} min={3} max={10} step={0.1} value={x.r}
-          onChange={e => set({ r: e.target.value === "" ? "" : +e.target.value })} /></>))}
-    </>);
-    // The switch sits in the Rules header, where it is always in sight; switched on, the panel takes Form and Head To Head's
-    // room and scrolls, since the column itself does not (the first version sat under Rules and was squeezed to its header).
-    const resume = rsOn && lmResume ? uxPanel("Resume From", null, (
-      <div className="ux-pbody"><div className="ux-fbody ux-mrules ux-mresume">
-        {uxFRow("Minute", rsMin("Resume Minute", lmResume.min, v => setLmResume(r => ({ ...r, min: v }))))}
-        {rsBlock("home")}{rsBlock("away")}
-      </div></div>), true, "m-resume") : null;
+    // The Grand Final's restart (RESUME_NL36), switched in the Rules header, and only for that pair.
     // A pitch column is as wide as a pitch the window's height allows, at a real pitch's widest (75 by 100 metres), so the
     // pitch fills its panel; the middle takes what is left.
     const PW = "minmax(0, calc((100vh - 280px) * 0.75 + 26px))";
@@ -24105,7 +24088,7 @@ export default function App() {
       <div className="ux-body ux-mbody" style={{ gridTemplateColumns: `${PW} minmax(300px, 1fr) ${PW}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
         {banner}
         <div className="ux-col">{sheet(hT, "home")}</div>
-        <div className="ux-col">{strength}{resume || <>{form}{h2h}</>}{rules}</div>
+        <div className="ux-col">{strength}{form}{h2h}{rules}</div>
         <div className="ux-col">{sheet(aT, "away")}</div>
       </div>);
   };
