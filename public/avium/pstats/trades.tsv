@@ -1580,3 +1580,8 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1047	1936	2026-12-03T17:50:43.331Z	manager	m0373	Alexis QUPIQI		77	39				t0149	Red Star Roudanjärvi	zezelandnationstates-hash	
 1048	1936	2026-12-03T19:33:03.906Z	player	p6740	Illari WIRAKOCHA	CB	68	30	1800000	t0415	Pamananqa Llaqta			cornafiable	
 1048	1936	2026-12-03T19:33:03.906Z	player	p6702	Suyana PUKA	LW	68	18	3000000	t0415	Pamananqa Llaqta			cornafiable	
+1049	1936	2026-12-03T19:35:41.845Z	player	p6732	Kusi WAMAN	CM	66	31	990000	t0414	Challwaq Runakuna Futbol			cornafiable	
+1049	1936	2026-12-03T19:35:41.845Z	player	p6743	Tikari ANTA CHASKA	CM	70	26	3600000	t0415	Pamananqa Llaqta	t0414	Challwaq Runakuna Futbol	cornafiable	3600000
+1050	1936	2026-12-03T19:37:04.835Z	player	p6869	Qhantay SIYA	ST	70	32	1500000	t0402	Chaqalay HFK	t0415	Pamananqa Llaqta	cornafiable	1500000
+1051	1936	2026-12-03T19:38:23.444Z	manager	m0304	Đức Long NGÔ HOÀNG		74	47		t0413	FK Piqwa Hukllachasqa			cornafiable	
+1051	1936	2026-12-03T19:38:23.444Z	manager	m0112	Rafael MONTEIRO		77	44				t0413	FK Piqwa Hukllachasqa	cornafiable	
