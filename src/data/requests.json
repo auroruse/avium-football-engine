@@ -1,1 +1,41 @@
-[]
+[
+ {
+  "by": "vlxq2",
+  "at": "2026-12-03T10:57:44.577Z",
+  "approved": [],
+  "id": "ad8d8a65",
+  "kind": "deal",
+  "team": "t0051",
+  "teamName": "Stade Bordigal",
+  "sides": [
+   "t0051",
+   "t0055"
+  ],
+  "names": {
+   "t0051": "Stade Bordigal",
+   "t0055": "Club Aviación"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1405",
+    "to": "t0051",
+    "fee": 8800000
+   },
+   {
+    "kind": "player",
+    "id": "p0853",
+    "to": "t0055",
+    "fee": 1800000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0055": []
+  },
+  "locks": [
+   "p:p1405",
+   "p:p0853"
+  ]
+ }
+]
