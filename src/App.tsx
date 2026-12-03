@@ -24044,7 +24044,8 @@ export default function App() {
       <span className="ux-dim">-</span>
       {uxNumIn("First Leg, " + aT.name, lmStartScore[1], v => setLmStartScore(s => [s[0], Math.max(0, +v || 0)]), false, 99)}
       <span className="ux-fval" style={mono}>{aT.code}</span></>));
-    const rules = uxPanel("Rules", null, (
+    const rsOn = !m && hT && aT ? <div className="ux-ph-ctl">{uxTog("Resume From", !!lmResume, v => setLmResume(v ? { min: 85, goals: [], subs: [], pins: [] } : null))}</div> : null;
+    const rules = uxPanel("Rules", rsOn, (
       <div className="ux-fbody ux-mrules">{fx ? (<>
         {uxFRow("Result", fval(force ? "Extra Time And Penalties" : "Draw Allowed"))}
         {uxFRow("Injuries", fval(inj ? "On" : "Off"))}
@@ -24090,11 +24091,13 @@ export default function App() {
         <input type="number" className="ux-in ux-in-num" aria-label={`${t.name} Rating ${i + 1}`} min={3} max={10} step={0.1} value={x.r}
           onChange={e => set({ r: e.target.value === "" ? "" : +e.target.value })} /></>))}
     </>);
-    const resume = !m && hT && aT ? uxPanel("Resume From", uxTog("Resume", !!lmResume, v => setLmResume(v ? { min: 85, goals: [], subs: [], pins: [] } : null)), lmResume ? (
-      <div className="ux-fbody ux-mrules ux-mresume">
+    // The switch sits in the Rules header, where it is always in sight; switched on, the panel takes Form and Head To Head's
+    // room and scrolls, since the column itself does not (the first version sat under Rules and was squeezed to its header).
+    const resume = rsOn && lmResume ? uxPanel("Resume From", null, (
+      <div className="ux-pbody"><div className="ux-fbody ux-mrules ux-mresume">
         {uxFRow("Minute", rsMin("Resume Minute", lmResume.min, v => setLmResume(r => ({ ...r, min: v }))))}
         {rsBlock("home")}{rsBlock("away")}
-      </div>) : null, false, "m-resume") : null;
+      </div></div>), true, "m-resume") : null;
     // A pitch column is as wide as a pitch the window's height allows, at a real pitch's widest (75 by 100 metres), so the
     // pitch fills its panel; the middle takes what is left.
     const PW = "minmax(0, calc((100vh - 280px) * 0.75 + 26px))";
@@ -24102,7 +24105,7 @@ export default function App() {
       <div className="ux-body ux-mbody" style={{ gridTemplateColumns: `${PW} minmax(300px, 1fr) ${PW}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
         {banner}
         <div className="ux-col">{sheet(hT, "home")}</div>
-        <div className="ux-col">{strength}{form}{h2h}{rules}{resume}</div>
+        <div className="ux-col">{strength}{resume || <>{form}{h2h}</>}{rules}</div>
         <div className="ux-col">{sheet(aT, "away")}</div>
       </div>);
   };
