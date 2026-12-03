@@ -5332,5 +5332,185 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-12-03T20:38:41.251Z	t0428	Red Star Lutèce	fee	10000000	p7639	auroruse
 1936	2026-12-03T20:38:58.827Z	t0214	Kamabuchi Carnifex	fee	-17000000	p5674	auroruse
 1936	2026-12-03T20:38:58.827Z	t0212	AFC Makinohara	fee	17000000	p5674	auroruse
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	gate	45754000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	prize	7198000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	commercial	14207000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	wages	-45656000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	staff	-978000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	ground	-5490000		books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	ops	-10066000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	ops	-4262000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	ops	-1400000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	ops	-2782000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0436	Panattenzese	ops	-2521000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	gate	61132000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	prize	10469000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	commercial	16523000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	wages	-59343000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	staff	-1151000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	ground	-7336000		books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	ops	-13449000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	ops	-4957000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	ops	-1662000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	ops	-3234000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0437	Mantua FC	ops	-2479000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	gate	15242000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	prize	3272000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	commercial	5515000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	wages	-23437000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	staff	-498000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	ground	-1829000		books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	ops	-3353000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	ops	-1655000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	ops	-1086000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	ops	-1385000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0438	Speranza Efricia	ops	-2492000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	gate	67325000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	prize	7852000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	commercial	14232000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	wages	-55611000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	staff	-674000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	ground	-8079000		books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	ops	-14812000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	ops	-4270000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	ops	-1453000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	ops	-2997000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0439	SSC Palatina	ops	-2409000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	gate	34148000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	prize	6543000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	commercial	11691000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	wages	-39981000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	staff	-627000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	ground	-4098000		books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	ops	-7513000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	ops	-3507000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	ops	-1348000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	ops	-2832000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0440	Taurasiana Calcio 1899	ops	-2531000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	gate	19555000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	prize	2617000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	commercial	6396000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	wages	-25678000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	staff	-404000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	ground	-2347000		books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	ops	-4302000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	ops	-1919000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	ops	-1034000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	ops	-2053000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0441	SC Brellino	ops	-1807000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	gate	23640000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	prize	1963000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	commercial	12184000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	wages	-28148000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	staff	-551000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	ground	-2837000		books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	ops	-5201000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	ops	-3655000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	ops	-982000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	ops	-3287000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0442	Concordia Zacrébba	ops	-1997000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	gate	33019000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	prize	5889000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	commercial	12662000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	wages	-40841000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	staff	-677000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	ground	-3962000		books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	ops	-7264000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	ops	-3799000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	ops	-1296000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	ops	-2348000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0443	İskendergücü	ops	-3445000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	gate	38847000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	prize	9815000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	commercial	20730000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	wages	-48660000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	staff	-1130000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	ground	-4662000		books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	ops	-8546000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	ops	-6219000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	ops	-1610000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	ops	-2428000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0444	Azmaşirspor	ops	-1992000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	gate	23134000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	prize	3926000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	commercial	10593000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	wages	-30584000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	staff	-426000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	ground	-2776000		books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	ops	-5089000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	ops	-3178000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	ops	-1139000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	ops	-2302000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0445	Gazi Aintab	ops	-4195000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	gate	25511000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	prize	5235000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	commercial	10950000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	wages	-33862000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	staff	-534000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	ground	-3061000		books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	ops	-5612000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	ops	-3285000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	ops	-1243000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	ops	-2323000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0446	Karaşarspor	ops	-2052000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	gate	8761000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	prize	1309000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	commercial	3642000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	wages	-18325000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	staff	-421000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	ground	-1051000		books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	ops	-1927000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	ops	-1093000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	ops	-929000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	ops	-1250000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0447	Yıldız Berytar	ops	-3361000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	gate	39084000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	prize	9161000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	commercial	21327000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	wages	-48416000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	staff	-937000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	ground	-4690000		books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	ops	-8598000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	ops	-6398000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	ops	-1557000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	ops	-2915000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0448	Aetós Aspadánas	ops	-1933000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	gate	38265000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	prize	4580000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	commercial	12061000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	wages	-36651000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	staff	-586000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	ground	-4592000		books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	ops	-8418000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	ops	-3618000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	ops	-1191000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	ops	-3416000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0449	Leontikós Melkártas	ops	-1746000	travel	books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	gate	10165000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	tv	10306000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	prize	654000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	commercial	3622000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	wages	-17551000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	staff	-363000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	ground	-1220000		books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	ops	-2236000	matchday	books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	ops	-1087000	selling	books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	ops	-877000	admin	books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	ops	-2238000	staff	books
+1936	2026-12-03T20:54:12.618Z	t0450	Galíni Odessoú	ops	-2002000	travel	books
 1936	2026-12-03T21:50:12.578Z	t0192	Olimpia Trinacria	fee	-4000000	p0006	auroruse
 1936	2026-12-03T21:50:12.578Z	t0056	Atletico Olisibona	fee	4000000	p0006	auroruse

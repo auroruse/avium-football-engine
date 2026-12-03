@@ -194,7 +194,7 @@ export function readArchive(files) {
 // its league, the season it is (the league's newest on file, or null for a standard year), its place, its following and
 // crowd, its eight lines (costs as positive figures), income, costs and result; a league with its pull, pot, income and
 // what it pays a weight of 1.
-export function seasonBooks(rec, cities, arc) {
+export function seasonBooks(rec, cities, arc, closed = null) {
   const clubs = bookClubs(rec), lgOf = new Map();
   for (const l of rec.leagues || []) { lgOf.set(l.name, l); for (const f of l.formerly || []) lgOf.set(f, l); }
   const lg = (t) => lgOf.get(t.group) || { name: t.group, tier: 1, nation: t.nation };
@@ -211,18 +211,23 @@ export function seasonBooks(rec, cities, arc) {
   // file, a club of it is booked in the league of its nation it replaced (`ended`, that league's last season): its table, its
   // place, its pot. Read as the merged league, both old tables were one league's seasons and only the newest was read, so
   // half its clubs had no place and the other half split a thirty-club pot seven ways. A club new with the merger joins its
-  // nation's old league at the place its rating gives it.
+  // nation's old league at the place its rating gives it. Once the ledger has closed that last season for the club (`closed`,
+  // its newest closed season; the user, 3 December 2026, the club season over: the Finance page "still shows Championnat
+  // Arvernois and Primera División"), the merger has happened and the club is booked in the league it plays in now; the old
+  // tables stay the ended league's seasons, never the merged league's.
   const natsOf = (l) => (l?.nations?.length ? l.nations : [l?.nation]), endedLgs = (rec.leagues || []).filter(l => l.ended);
-  const ownYear = new Map(); for (const s of arc.tables) { const n = voteOf(s, lg); if (n) ownYear.set(n, Math.max(ownYear.get(n) || 0, s.year)); }
-  const was = (t) => { const l = lg(t); if (l.ended || natsOf(l).length < 2) return null;
-    const e = endedLgs.find(x => x.nation === t.nation && x.name !== l.name && natsOf(l).includes(x.nation));
-    return e && !((ownYear.get(l.name) || 0) > e.ended) ? e : null; };
+  const endedOf = (t) => { const l = lg(t); if (l.ended || natsOf(l).length < 2) return null;
+    return endedLgs.find(x => x.nation === t.nation && x.name !== l.name && natsOf(l).includes(x.nation)) || null; };
+  const at = (y) => (t) => { const e = endedOf(t); return e && y <= e.ended ? e : lg(t); };
+  const ownYear = new Map(); for (const s of arc.tables) { const n = voteOf(s, at(s.year)); if (n) ownYear.set(n, Math.max(ownYear.get(n) || 0, s.year)); }
+  const was = (t) => { const e = endedOf(t);
+    return e && !((ownYear.get(lg(t).name) || 0) > e.ended) && !((closed?.get(teamKey(t)) || 0) >= e.ended) ? e : null; };
   const bl = (t) => was(t) || lg(t);
 
   // Whose season a table is: the league most of its clubs play in now. Each league's seasons, newest first.
   const seasons = new Map();
   for (const s of arc.tables) {
-    const name = voteOf(s, bl); if (!name) continue;
+    const name = voteOf(s, (t) => (was(t) ? bl(t) : at(s.year)(t))); if (!name) continue;
     s.league = name; (seasons.get(name) || seasons.set(name, []).get(name)).push(s);
   }
   for (const a of seasons.values()) a.sort((x, y) => y.year - x.year);

@@ -26,13 +26,16 @@ const dir = join(ROOT, "public/avium/pstats"), files = [];
 for (const comp of readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name))
   for (const f of readdirSync(join(dir, comp)).filter(x => /^\d{4}\.md$/.test(x))) files.push({ comp, year: +f.slice(0, 4), text: readFileSync(join(dir, comp, f), "utf8") });
 // The cities as the Avium Map is deployed now (auroruse.github.io/avium-map); no close without them.
-const books = seasonBooks(rec, cmd === "check" ? [] : await fetchCities(), readArchive(files));
+// Each club's newest closed season, so a merged league's clubs leave their old league once its last season is closed.
+const shut = new Map(); for (const r of parseLedger(text(FINANCE_FILE))) if (INCOME.includes(r.line)) shut.set(r.team, Math.max(shut.get(r.team) || 0, r.season));
+const books = seasonBooks(rec, cmd === "check" ? [] : await fetchCities(), readArchive(files), shut);
 const std = latestWorldCup(existsSync(join(dir, "wc")) ? readdirSync(join(dir, "wc")) : []);
 const sum = (a, f) => a.reduce((x, c) => x + f(c), 0);
 
 if (cmd === "close") {
   const rows = parseLedger(text(FINANCE_FILE)), add = closeRows(books, rows, { std });
-  if (!add.length) { console.log("books: nothing to close"); process.exit(0); }
+  // Nothing to close still rewrites the app's copy of the books: they read the model and the leagues as they stand.
+  if (!add.length) { writeFileSync(join(ROOT, BOOKS_FILE), JSON.stringify(booksDetail(books)) + "\n"); console.log("books: nothing to close; books.json rewritten"); process.exit(0); }
   const all = [...rows, ...add], closed = new Map();
   for (const r of add) if (r.line === "gate") closed.set(books.clubs.find(c => c.key === r.team).league, r.season);
   writeFileSync(join(ROOT, FINANCE_FILE), dumpLedger(all));
