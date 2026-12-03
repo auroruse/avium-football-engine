@@ -10,12 +10,17 @@ permissions:
   pages: write
   id-token: write
 
+# A newer push carries everything an older one did, so it replaces a deploy still running rather than waiting behind it.
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  build:
+  # One job: build and deploy on the same runner, with no second machine to start in between.
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,22 +28,21 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       # The records are held to their shape (src/data/schema.js) and to the sheets: a bad record never goes out.
       - run: node test/records.mjs check
       - run: npm run build
         env:
           VITE_BUILT_SHA: ${{ github.sha }}
-      - uses: actions/upload-pages-artifact@v3
+      # The Pages artifact by hand, stored as it is: the site is mostly images, which do not compress, so the
+      # compressing upload-pages-artifact does only costs time.
+      - run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist --exclude=.git --exclude=.github .
+      - uses: actions/upload-artifact@v4
         with:
-          path: dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
       - id: deployment
         uses: actions/deploy-pages@v4
