@@ -9061,9 +9061,9 @@ export default function App() {
       return inn;
     };
     // The unseen run: the managers make no changes of their own, only the ones that were made. A run that scores or sends a
-    // man off is run once more (each takes a few seconds), and the less eventful kept; its goals come out of the ratings below.
+    // man off is not run again (each takes seconds, and the page waits): its goals come out of the ratings below.
     let g = null, best = 1e9;
-    for (let k = 0; k < 2; k++) {
+    for (let k = 0; k < 1; k++) {
       const h = meBuild(); if (!h) break;
       h.out.fx = undefined; h.s.subCap = { home: 0, away: 0 };
       let si = 0;
@@ -9119,10 +9119,6 @@ export default function App() {
     }
     o.feed = [...(o.feed || []), ...feed].sort((x, y) => y.min - x.min);
     mm.gs = { home: o.goals.home, away: o.goals.away }; m.gH = o.goals.home; m.gA = o.goals.away;
-    // The restart is the kick-off after the last goal, taken by the side that conceded it.
-    if (goals.length) { const mp = m.s.mePos, ko = meOther(goals[goals.length - 1].side);
-      mp.bx = PITCH_L / 2; mp.by = ME_HALF_W; mp.bvx = 0; mp.bvy = 0; mp.bvz = 0; mp._bpx = mp.bx; mp._bpy = mp.by;
-      meDead(m.s, "kickoff", ko, 40, null); meSPShape(m.s); }
     // A rating named for this minute: the man's running total moved until the full-time reading of it, taken now, is that.
     for (const pin of rs.pins || []) {
       const p = find(pin.side, pin.name), want = +pin.r; if (!p || !(want >= 3 && want <= 10)) continue;
@@ -9148,8 +9144,15 @@ export default function App() {
     pins: [{ team: "VIC", name: "Massimo Visconti", r: 7.8 }] };
   const lmResumeOk = (h, a) => !!h && !!a && [h.code, a.code].sort().join() === "NCH,VIC";
   const meKick = () => { meStop(); meRef.current = meBuild();
-                         { const mk = meRef.current;
+                         { let mk = meRef.current;
                            if (mk && lmResume && lmResumeOk(mk.hT, mk.aT)) {
+                             // THE KICK-OFF AFTER AKUTAGAWA'S GOAL is Vicily's. Who kicks off is the toss in meInit, so the
+                             // match is drawn again until Vicily win it; a second kick-off laid over the first (meDead) sent
+                             // every man and the ball to NaN within a second (user, 3 December 2026: "Players dont render.
+                             // Repeated corners").
+                             const vic = mk.hT.code === "VIC" ? "home" : "away";
+                             for (let k = 0; k < 16 && mk.s.possession !== vic; k++) mk = meBuild() || mk;
+                             meRef.current = mk;
                              const sd = (c) => (mk.hT.code === c ? "home" : "away"), w = (x) => ({ ...x, side: sd(x.team) });
                              meResumeAt(mk, { min: RESUME_NL36.min, goals: RESUME_NL36.goals.map(w), subs: RESUME_NL36.subs.map(w), pins: RESUME_NL36.pins.map(w) }); } }
                          if (meRef.current) { setMeView("live"); setMePanel(null); } setMeFrame(f => f + 1); };
