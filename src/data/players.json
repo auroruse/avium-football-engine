@@ -7703,5 +7703,6 @@
 {"id":"p7770","name":"Tuqa YAWARI","nat":"ANT","ovr":77,"born":"1918-11-03","pos":["ST","LW"],"badges":["rapid:1","trickster:1"]},
 {"id":"p7771","name":"Koko WARICHIKA","nat":"ANT","ovr":76,"born":"1913-01-08","pos":["CB"],"badges":["manon:1","closesdown:1"]},
 {"id":"p7772","name":"Indi ANCHASKA","nat":"ANT","ovr":76,"born":"1915-07-01","pos":["CM","DM"],"badges":["composed","shouldercheck:1"]},
-{"id":"p7773","name":"Wura QAWAKURIKI","nat":"ANT","ovr":76,"born":"1918-10-14","pos":["RM","RW"],"badges":["drawsfoul:1","ridestackles:1"]}
+{"id":"p7773","name":"Wura QAWAKURIKI","nat":"ANT","ovr":76,"born":"1918-10-14","pos":["RM","RW"],"badges":["drawsfoul:1","ridestackles:1"]},
+{"id":"p7774","name":"Kucho KAYAK","nat":"ANT","ovr":76,"born":"1913-03-04","pos":["LWB","LM"],"badges":["rapid:1","closesdown:1"]}
 ]
