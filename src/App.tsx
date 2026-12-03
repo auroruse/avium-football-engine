@@ -3558,9 +3558,10 @@ const UX_HONOURS = ARTERRA ? [WORLD_CUP] : ["World Cup", "Nations League", ...AR
 // The home's Leaders, in FM's order and words. GA (goals and assists) and GP (appearances) are added up from the boards.
 // Everything but appearances is per game (the user, 28 November 2026: "some of these should be per-game (with a game
 // quota as % of season ofc)", then "...not goals, assists, goal contributions?").
-const UX_LEADERS = [["RTG", "Highest Average Rating"], ["G", "Most Goals per Game"], ["A", "Most Assists per Game"],
-  ["GA", "Most Goal Contributions per Game"], ["CC", "Most Chances Created per Game"], ["DC", "Most Defensive Actions per Game"],
-  ["SV", "Most Saves per Game"], ["GP", "Most Appearances"]];
+// The rating is the weighted average (uxWAvg), not the plain one (the user, 3 December 2026).
+const UX_LEADERS = [["RTG", "Highest Weighted Average Rating"], ["G", "Most Goals Per Game"], ["A", "Most Assists Per Game"],
+  ["GA", "Most Goal Contributions Per Game"], ["CC", "Most Chances Created Per Game"], ["DC", "Most Defensive Actions Per Game"],
+  ["SV", "Most Saves Per Game"], ["GP", "Most Appearances"]];
 const UX_PER_GAME = new Set(["G", "A", "GA", "CC", "DC", "SV"]);
 // An average rating counts once a man has this many games, where no season is behind it.
 const UX_RTG_MIN_GP = 15;
@@ -13951,10 +13952,12 @@ export default function App() {
     const minPg = uxRtgMinOf(all.map(a => a.gp));
     const val = (a, k) => k === "RTG" ? (a.rg >= minGp ? a.rs / a.rg : -1) : UX_PER_GAME.has(k) ? (a.gp >= minPg ? (k === "GA" ? a.G + a.A : a[k]) / a.gp : -1)
       : k === "GP" ? a.gp : a[k];
-    return UX_LEADERS.map(([k, label]) => {
+    const out = UX_LEADERS.map(([k, label]) => {
       let best = null; for (const a of all) if (!best || val(a, k) > val(best, k)) best = a;
       return best && val(best, k) > 0 && { k, label, a: best, v: k === "RTG" || UX_PER_GAME.has(k) ? val(best, k).toFixed(2) : val(best, k) };
     }).filter(Boolean);
+    out.all = all; out.minGp = minGp;
+    return out;
   }, [pstats, uxYear, uxClubOf]);
 
   // ── The Players page ──
@@ -14050,7 +14053,7 @@ export default function App() {
   // domestic cup at half, on its entrants' strength. A short season is drawn toward his line's average by 900 minutes of
   // it. Strength is a side's best eleven's mean OVR, a league's the mean of its clubs, as the fit read them.
   const uxWAvg = useMemo(() => {
-    if (uxScreen !== "players" || !pstats) return null;
+    if ((uxScreen !== "players" && uxScreen !== "home") || !pstats) return null;
     const lg = new Map();
     for (const t of teams) {
       if (!t || isIntlLeague(t.league) || collegeNames.has(t.league) || COLLEGE_COMPS.has(t.league) || worldOf(t) !== world) continue;
@@ -14083,8 +14086,17 @@ export default function App() {
       return out;
     };
     const career = build(pstats.seasons), maxMin = Math.max(0, ...[...career.values()].map(x => x.min));
-    return { year: build(pstats.seasons.filter(s => uxYearOf(s) === uxPsY)), career, careerMin: Math.max(900, Math.ceil(maxMin / 6)) };
-  }, [uxScreen, pstats, uxPsY, teams, world, collegeNames]);
+    const yr = uxScreen === "home" ? uxYear : uxPsY;
+    return { year: build(pstats.seasons.filter(s => uxYearOf(s) === yr)), career, careerMin: Math.max(900, Math.ceil(maxMin / 6)) };
+  }, [uxScreen, pstats, uxPsY, uxYear, teams, world, collegeNames]);
+  // The home's Leaders with the rating read off the weighted average: the best of the men with the year's quota of games.
+  const uxLeadersW = useMemo(() => {
+    const w = uxScreen === "home" ? uxWAvg?.year : null;
+    if (!w || !uxLeaders.all) return uxLeaders;
+    let best = null, bv = -1;
+    for (const a of uxLeaders.all) { if (a.rg < uxLeaders.minGp) continue; const v = w.get(pFold(a.name))?.v; if (v != null && v > bv) { best = a; bv = v; } }
+    return uxLeaders.flatMap(L => L.k !== "RTG" ? [L] : best ? [{ ...L, a: best, v: bv.toFixed(2) }] : []);
+  }, [uxScreen, uxWAvg, uxLeaders]);
   // The Season view's bar for an average rating, the way Leaders sets it.
   const uxPsMinGp = useMemo(() => uxRtgMinOf([...uxPsSeason.values()].map(a => a.rg)), [uxPsSeason]);
   // The rows: the world's players, or the Hall of Fame's when the Club filter asks for it, filtered and then sorted. A
@@ -18558,7 +18570,7 @@ export default function App() {
             </dl></>))}
           {uxPanel("Leaders", uxYears.length > 0 && uxYear != null && uxPick("Season", uxYear, uxYears.map(([y]) => [y, uxSeasonLabel(y)]), (v) => setUxLeadYear(+v)), (
             <div className="ux-pbody">
-              {uxLeaders.map(L => { const nm = fullDisplayName(L.a.name), linked = playerByName.has(nm), ct = L.a.club || natTeamByCode.get(L.a.nat) || null;
+              {uxLeadersW.map(L => { const nm = fullDisplayName(L.a.name), linked = playerByName.has(nm), ct = L.a.club || natTeamByCode.get(L.a.nat) || null;
                 return (
                 <div key={L.k} className="ux-ldr" role={linked ? "link" : undefined} tabIndex={linked ? 0 : undefined}
                   onClick={() => linked && openPlayer(nm)} onKeyDown={e => { if (linked && e.key === "Enter") openPlayer(nm); }}>
