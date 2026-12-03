@@ -31,12 +31,18 @@ jobs:
       - run: npm ci --no-audit --no-fund
       # The records are held to their shape (src/data/schema.js) and to the sheets: a bad record never goes out.
       - run: node test/records.mjs check
+      # The photographs' WebP copies (vite.config.js, webpCopies), kept between runs so a build encodes only new pictures.
+      - uses: actions/cache@v4
+        with:
+          path: .webp-cache
+          key: webp-${{ hashFiles('public/*/players/**', 'public/*/stadiums/**') }}
+          restore-keys: webp-
       - run: npm run build
         env:
           VITE_BUILT_SHA: ${{ github.sha }}
       # The Pages artifact by hand, stored as it is: the site is mostly images, which do not compress, so the
       # compressing upload-pages-artifact does only costs time.
-      - run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist --exclude=.git --exclude=.github .
+      - run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist --exclude=.git --exclude=.github --exclude=.DS_Store .
       - uses: actions/upload-artifact@v4
         with:
           name: github-pages
