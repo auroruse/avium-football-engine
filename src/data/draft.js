@@ -28,7 +28,7 @@ const KINDS = {
            label: (t) => t.name.trim() },
   // legs, up, down, playoff, cwc, cws, cupLegs and cupFixed are the league's season format (src/data/leagues.js): what a season of its
   // nation is played under, set on the league's page.
-  leagues: { fields: ["name", "tier", "cup", "conferences", "legs", "up", "down", "playoff", "cwc", "cws", "cupLegs", "cupFixed"], key: (l) => l.id, label: (l) => l.name },
+  leagues: { fields: ["name", "tier", "cup", "conferences", "legs", "up", "down", "playoff", "cwc", "cws", "cwcq", "cwsq", "cupLegs", "cupFixed"], key: (l) => l.id, label: (l) => l.name },
 };
 export const PLAYER_FIELDS = KINDS.players.fields;
 // A cell kept as the sheet wrote it ({ id, tag } or { id, raw }) is still that man.

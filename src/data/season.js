@@ -43,14 +43,14 @@ export function seasonCupName(divs) {
 }
 
 // A division's places worth marking, off its league's record (src/data/leagues.js), from the top: the Club World Cup's
-// places and the Club World Shield's after them, or who goes up and the promotion playoff's places after them; then who
+// places, CWC Qualifying's, the Club World Shield's and CWS Qualifying's after them (test/coeff.mjs, QUALIFYING), or who goes up and the promotion playoff's places after them; then who
 // goes down. No zone for the champions (the user, 26 November 2026: "It's self-explanatory"). `f` is { cwc, cws, up,
-// playoff, down } and `colors` the colour of each by the same names. Editable afterwards on the season's Rules page.
+// playoff, down, cwcq, cwsq } and `colors` the colour of each by the same names. Editable afterwards on the season's Rules page.
 export function seasonZones(f, colors) {
   const n = (v) => Math.max(0, Math.round(+v || 0)), z = [];
   const run = (k, label) => { const c = n(f?.[k]); if (!c) return; const from = (z.at(-1)?.to || 0) + 1;
     z.push({ anchor: "top", from, to: from + c - 1, label, color: colors[k], type: "cosmetic" }); };
-  run("cwc", "Club World Cup"); run("cws", "Club World Shield"); run("up", "Promotion"); run("playoff", "Promotion Playoff");
+  run("cwc", "Club World Cup"); run("cwcq", "CWC Qualifying"); run("cws", "Club World Shield"); run("cwsq", "CWS Qualifying"); run("up", "Promotion"); run("playoff", "Promotion Playoff");
   if (n(f?.down)) z.push({ anchor: "bottom", from: 1, to: n(f.down), label: "Relegation", color: colors.down, type: "cosmetic" });
   // The places above the drop that meet the division below's playoff places (relPlayoff, POSTSEASON below).
   if (n(f?.relPlayoff)) z.push({ anchor: "bottom", from: n(f?.down) + 1, to: n(f?.down) + n(f.relPlayoff), label: "Relegation Playoff", color: colors.relPlayoff || colors.playoff, type: "cosmetic" });

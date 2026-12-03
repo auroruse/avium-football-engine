@@ -700,6 +700,7 @@
 .ux-crest-gap { display: inline-block; width: 24px; flex: none; }
 /* Where it stands for a crest in a crest-and-name cell, it keeps its width rather than stretching like the name. */
 .ux-tc > .ux-crest-gap { flex: none; -webkit-mask-image: none; mask-image: none; }
+.ux-tc > span.ux-crests { flex: none; display: inline-flex; align-items: center; gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 /* The titles a side holds, close after its name (AFA rankings), never stretched or faded like the name span. */
 .ux-tc > .ux-rk-cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ux-tc > span.ux-rk-titles { flex: none; display: inline-flex; align-items: center; gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
@@ -715,7 +716,6 @@
 .ux-tc.ux-ctr { justify-content: center; gap: 6px; }
 /* A season's table: a bar at a row's left for the champion and the places that went up, into a playoff and down; the key
    under it. */
-.ux-tbl tbody tr.ux-z-champ td:first-child { box-shadow: inset 3px 0 0 var(--ux-gold); }
 .ux-tbl tbody tr.ux-z-up td:first-child { box-shadow: inset 3px 0 0 var(--ux-up); }
 .ux-tbl tbody tr.ux-z-playoff td:first-child { box-shadow: inset 3px 0 0 var(--ux-playoff); }
 .ux-tbl tbody tr.ux-z-down td:first-child { box-shadow: inset 3px 0 0 var(--ux-loss); }
@@ -729,8 +729,9 @@
 .ux-zkey { display: flex; gap: 20px; padding: 0 12px; height: 32px; align-items: center; flex: none; border-top: 1px solid var(--ux-line); font-size: 11px; color: var(--ux-text-2); }
 .ux-zkey span { display: inline-flex; align-items: center; gap: 7px; }
 .ux-zkey i { width: 3px; height: 12px; border-radius: 1px; }
-.ux-zkey i.ux-z-champ { background: var(--ux-gold); } .ux-zkey i.ux-z-up { background: var(--ux-up); } .ux-zkey i.ux-z-down { background: var(--ux-loss); }
+.ux-zkey i.ux-z-up { background: var(--ux-up); } .ux-zkey i.ux-z-down { background: var(--ux-loss); }
 .ux-zkey i.ux-z-playoff { background: var(--ux-playoff); }
+.ux-zkey i.ux-z-cwc { background: color-mix(in srgb, var(--ux-gold) 70%, #b06a1a); } .ux-zkey i.ux-z-cws { background: #aab6c8; }
 /* A tournament's groups, two abreast. */
 .ux-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; padding: 2px 12px 12px; }
 .ux-groups > .ux-grp:only-child { grid-column: 1 / -1; }
@@ -3565,6 +3566,9 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-nlg-confs > table { box-shadow: 1px 0 0 var(--ux-line), 0 1px 0 var(--ux-line); }
 .ux-tbl tbody tr.ux-z-cwc td:first-child { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ux-gold) 70%, #b06a1a); }
 .ux-tbl tbody tr.ux-z-cws td:first-child { box-shadow: inset 3px 0 0 #aab6c8; }
+/* The qualifying places: the same colour as the competition, as a dashed edge. */
+.ux-tbl tbody tr.ux-z-cwcq td:first-child { box-shadow: none; background-image: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ux-gold) 70%, #b06a1a) 0 3px, transparent 3px 5px); background-size: 3px 100%; background-repeat: no-repeat; }
+.ux-tbl tbody tr.ux-z-cwsq td:first-child { box-shadow: none; background-image: repeating-linear-gradient(to bottom, #aab6c8 0 3px, transparent 3px 5px); background-size: 3px 100%; background-repeat: no-repeat; }
 /* THE EXPORTS (App.tsx uxShotHost): laid out off screen as the app draws them, then taken as a picture. */
 .ux-shot { position: fixed; left: -40000px; top: 0; width: max-content; padding: 24px; box-sizing: border-box; pointer-events: none; }
 .ux-shot-h { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin: 0 2px 14px; }

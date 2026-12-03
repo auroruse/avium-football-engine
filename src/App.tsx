@@ -2,7 +2,7 @@ import { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo, use
 import headerImg from "./header.png";
 // Read off public/stadiums at build time -- see the stadium-manifest plugin in
 // vite.config.js. Adding a photograph is the whole job; there is no list to update.
-import { STADIUM_IMAGES, STADIUM_EXT, STADIUM_IMAGES_ARTERRA, STADIUM_EXT_ARTERRA } from "virtual:stadium-images";
+import { STADIUM_IMAGES, STADIUM_EXT, STADIUM_IMAGES_ARTERRA, STADIUM_EXT_ARTERRA, PHOTO_WEBP } from "virtual:stadium-images";
 import { PSTATS_FILES, PSTATS_FILES_ARTERRA } from "virtual:pstats";
 // THE PLAYERS, MANAGERS AND TEAMS (src/data): one record a person, squads as links to players. Written back out as
 // the preset sheets just below the imports, and parsed exactly as the files were.
@@ -24,7 +24,7 @@ import { BADGES, FAMILIES, LEVEL_NAME, LEVEL_TIER, badgeOf, badgeOrder, budgetOf
 // The playstyles' names, which are the registry file format (src/data/styles.js, shared with the registry server).
 import { STYLE_LBL } from "./data/styles.js";
 import { AFA_RANKINGS, AFA_YEARS } from "./data/afa.js";
-import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF } from "./data/coeff.js";
+import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF, CWC_HOLDERS, CWC_FIELDS } from "./data/coeff.js";
 import { MANAGER_HISTORY, TRACKED_FROM } from "./data/spells.js";
 import { ageOf, birthDateOk, icNow, setClockWorld } from "./data/icclock.js";
 import { LONG_HEAD, LONG_SLOTS, LONG_YEAR, longBack, longMiss, longPlaceOfFile, longPlaceOfName, longSpan, parseLongBlock } from "./data/longout.js";
@@ -1984,7 +1984,7 @@ const T_SEASON_STAKES = { pre: [], koFollows: false, useZones: false, advPerGrou
 // A long list draws a hundred rows and a Load More under them (the user, 28 November 2026: "Most people don't look past the
 // top 100 anyway, so maybe a load more button?").
 const LIST_STEP = 100;
-const T_SEASON_ZONE_COLORS = { cwc: "#5e9c6b", cws: "#4a7ab5", up: "#5e9c6b", playoff: "#4a7ab5", down: "#bf616a", relPlayoff: "#d08770" };
+const T_SEASON_ZONE_COLORS = { cwc: "#5e9c6b", cwcq: "#88c0d0", cws: "#4a7ab5", cwsq: "#81a1c1", up: "#5e9c6b", playoff: "#4a7ab5", down: "#bf616a", relPlayoff: "#d08770" };
 function bracketSeeds(n) {
   let s = [1]; while (s.length < n) { const m = s.length * 2 + 1; const e = []; for (const v of s) { e.push(v); e.push(m - v); } s = e; } return s;
 }
@@ -2059,10 +2059,13 @@ function fitToScore(sr, goals, rng) {
   sr.ftHome = goals.home[0] || 0; sr.ftAway = goals.away[0] || 0;
   return sr;
 }
-// A knockout that stops after its first round (a qualifying playoff, koFirstOnly) has no champion: it is over once every
-// tie in that round is decided, and each winner goes through.
+// A knockout that stops early (a qualifying playoff, koFirstOnly; qualifying rounds, koRounds) has no champion: it is over
+// once every tie in its last round is decided, and each winner goes through. `firstOnly` on the bracket marks any such cut.
+// koRounds (Moukden and Kirin, 3 December 2026, the CWC and CWS qualifying: "Bracket with multiple clubs qualifying") is
+// how many rounds are played, 0 for all of them; First Round Only is 1.
+const koStopOf = (c) => (c?.koFirstOnly ? 1 : Math.max(0, Math.round(+c?.koRounds || 0)));
 function isKOComplete(ko) {
-  if (ko.firstOnly) return ko.rounds[0].matches.every(m => m.bye || (m.result && !m.result.partial));
+  if (ko.firstOnly) return ko.rounds[ko.rounds.length - 1].matches.every(m => m.bye || (m.result && !m.result.partial));
   if (ko.losers) return !!ko.champion;
   const fm = ko.rounds[ko.rounds.length - 1].matches[0];
   return fm?.result && !fm.result.partial && (!ko.thirdPlace || (ko.thirdPlace.result && !ko.thirdPlace.result.partial));
@@ -3989,6 +3992,14 @@ const confLabel = (c) => (!c ? null : /conference/i.test(c) ? c : c + " Conferen
 // off, accents folded. Reports keep the name a side played under, so a renamed club's older seasons stay under the old
 // name.
 const archKey = (s) => pFold(String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim());
+// THE CLUBS A SEASON SENT ON (Moukden and Kirin, 3 December 2026: "Why dont past seasons with actual CWC/SWS seasons show
+// CWC and CWS spots as zones?", then "NL1 1934 has no CWC zone?? 1932 and 1933 just have bolding?"): a year's Club World Cup
+// and Shield sides, off their reports (CWC_FIELDS, test/coeff.mjs) and any field drawn but not yet played
+// (src/participants.tsv), played after that year's league seasons, so the 1936 tables sent the 1936 fields. Null for a
+// year with neither on file, whose places come from the league records instead.
+const cwcFieldOf = (y) => { const f = (k, c) => [...(CWC_FIELDS[y]?.[k] || []), ...(PARTICIPANT_PRESETS.get(`${y} ${c}`)?.teams || [])];
+  const a = f("cwc", "Club World Cup"), b = f("cws", "Club World Shield");
+  return a.length || b.length ? { cwc: new Set(a.map(archKey)), cws: new Set(b.map(archKey)) } : null; };
 // What one season report says about one team: its place in a league's final table, or how far it went in a
 // tournament, read as the last stage its matches sit under. A final reads Winner or Runner-up, a third-place match
 // Third or Fourth, and a group table or a group round Group stage. Null when it does not appear.
@@ -6248,8 +6259,8 @@ const shotName = (n) => {
 const shotChain = (name) => {
   const full = NICK_FULL.get(foldRaw(name)), names = full ? [shotName(full), shotName(name)] : [shotName(name)];
   return [...new Set(names.flatMap(b => [b.normalize("NFC"), b.normalize("NFD")]))]
-    .map((n) => `${import.meta.env.BASE_URL}${WORLD}/players/${encodeURIComponent(n)}.png`)   // his own universe's picture; the blank one below is nobody's
-    .concat(`${import.meta.env.BASE_URL}avium/players/placeholder.jpg`);
+    .map((n) => `${import.meta.env.BASE_URL}${WORLD}/players/${encodeURIComponent(n)}${PHOTO_WEBP ? ".webp" : ".png"}`)   // his own universe's picture; the blank one below is nobody's
+    .concat(`${import.meta.env.BASE_URL}avium/players/placeholder${PHOTO_WEBP ? ".webp" : ".jpg"}`);
 };
 // A player badge as drawn in public/player-badges, one picture a level: the art carries the level (metal and pips), and
 // the name rides along as the image's text for anyone who cannot see it. `id` is a man's key for the trait ("vision",
@@ -7006,8 +7017,12 @@ details{border:none;border-bottom:none;}
 // which brings its teams, its groups where they were drawn, and the format it was played under. A format marked `field` is
 // one competition's own and is reached only through its Field.
 const T_PRESETS = {
-  league: { label: "League", config: { mode: "single", singleType: "groups", numGroups: 1, matchFormat: "roundRobin", rrLegs: 2, allocMode: "seed", homeAdvGroup: "first", homeAdvKO: "off", thirdPlace: false, koLegs: 1, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], advPerGroup: 1, numPots: 4, swissRounds: 5, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [{ anchor: "top", from: 1, to: 1, label: "Champion", color: "#ebcb8b", type: "cosmetic" }, { anchor: "bottom", from: 1, to: 3, label: "Relegation", color: "#bf616a", type: "cosmetic" }] } },
+  league: { label: "League", config: { mode: "single", singleType: "groups", numGroups: 1, matchFormat: "roundRobin", rrLegs: 2, allocMode: "seed", homeAdvGroup: "first", homeAdvKO: "off", thirdPlace: false, koLegs: 1, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], advPerGroup: 1, numPots: 4, swissRounds: 5, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [{ anchor: "bottom", from: 1, to: 3, label: "Relegation", color: "#bf616a", type: "cosmetic" }] } },
   cup: { label: "Cup", config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "seed", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [] } },
+  // CWC AND CWS QUALIFYING (Moukden and Kirin, 3 December 2026, "the UEFA system"): two-legged ties, seeded, the best seeds
+  // past any byes, played for a set number of rounds (koRounds), the last round's winners through. CWC Qualifying is two
+  // rounds of 11, the best five seeds past the first, CWS Qualifying one round of 11 (test/coeff.mjs, QUALIFYING).
+  qualifying: { label: "Qualifying Rounds", config: { mode: "single", singleType: "knockout", koLegs: 2, koRounds: 2, koAllocMode: "seed", homeAdvKO: "off", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [] } },
   worldCup: { label: "Groups And Best Thirds", config: { mode: "double", singleType: "groups", numGroups: 12, matchFormat: "roundRobin", rrLegs: 1, allocMode: "draw", homeAdvGroup: "off", homeAdvKO: "off", thirdPlace: true, koLegs: 1, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], advPerGroup: 2, numPots: 4, swissRounds: 5, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 2, label: "Direct Qualification", color: "#5e9c6b", type: "advance" }, { anchor: "top", from: 3, to: 3, label: "Pool Qualification", color: "#4a7ab5", type: "best", bestCount: 8 }] } },
   clubWorldCup: { label: "Swiss And Playoff", config: { mode: "double", singleType: "groups", numGroups: 1, matchFormat: "swiss", rrLegs: 1, allocMode: "seed", homeAdvGroup: "off", homeAdvKO: "off", thirdPlace: false, koLegs: 2, koAwayGoals: false, koFormat: "single", homeAdvTeams: [], advPerGroup: 8, numPots: 4, swissRounds: 8, koAllocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'buchholz', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 8, label: "Direct Qualification", color: "#5e9c6b", type: "advance" }, { anchor: "top", from: 9, to: 24, label: "Playoff", color: "#4a7ab5", type: "advance" }] } },
   nationsLeague: { label: "Double Elimination", config: { mode: "single", singleType: "knockout", koLegs: 1, koAllocMode: "random", homeAdvKO: "weak_skill", homeAdvGroup: "off", thirdPlace: false, koAwayGoals: true, koFormat: "double_elim", homeAdvTeams: [], numGroups: 8, advPerGroup: 2, numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, allocMode: "seed", koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins'], qualZones: [], koReset: true, koGFNeutral: false } },
@@ -7785,7 +7800,7 @@ export default function App() {
     // loading the Shield does not also mean remembering to pick its format from the other menu.
     const fmt = p.config || (p.format && !T_PRESETS[p.format]?.divider ? T_PRESETS[p.format]?.config : null);
     setTConfig(c => {
-      const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, koByes: null, ...fmt } : {}) };
+      const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, koRounds: 0, koByes: null, ...fmt } : {}) };
       // A preset that names its groups fixes the allocation as well as the field.
       if (p.groups && !missing.length) { next.numGroups = Object.keys(p.groups).length; next.allocMode = "preset"; }
       else if (next.allocMode === "preset") next.allocMode = "seed";
@@ -9650,7 +9665,7 @@ export default function App() {
   const [tNotice, setTNotice] = useState("");
   const [tRebuildArm, setTRebuildArm] = useState(false);       // the rebuild's confirm click
   const [tUnavailOpen, setTUnavailOpen] = useState(false);
-  const [tConfig, setTConfig] = useState({ mode: "double", singleType: "knockout", numGroups: 8, advPerGroup: 2, thirdPlace: true, allocMode: "seed", koAllocMode: "seed", numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, homeAdvGroup: "off", homeAdvKO: "off", homeAdvTeams: [], preQualified: [], koFirstOnly: false, koLegs: 1, koAwayGoals: true, koByeMode: 'auto', koFormat: 'single', koDrawRounds: [], koDrawRules: { ...KO_DRAW_RULES }, injuries: true, suspensions: true, testMode: false, staminaCarry: true, drawRules: { ...DRAW_RULES }, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 2, label: "Qualify", color: "#5e9c6b", type: "advance" }] });
+  const [tConfig, setTConfig] = useState({ mode: "double", singleType: "knockout", numGroups: 8, advPerGroup: 2, thirdPlace: true, allocMode: "seed", koAllocMode: "seed", numPots: 4, matchFormat: "roundRobin", rrLegs: 1, swissRounds: 5, homeAdvGroup: "off", homeAdvKO: "off", homeAdvTeams: [], preQualified: [], koFirstOnly: false, koRounds: 0, koLegs: 1, koAwayGoals: true, koByeMode: 'auto', koFormat: 'single', koDrawRounds: [], koDrawRules: { ...KO_DRAW_RULES }, injuries: true, suspensions: true, testMode: false, staminaCarry: true, drawRules: { ...DRAW_RULES }, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 2, label: "Qualify", color: "#5e9c6b", type: "advance" }] });
   const [tGroups, setTGroups] = useState([]);
   const [tKO, setTKO] = useState(null);
   // A ONE-LEG FINAL (Moukden and Kirin, 14 October 2026: "Finals should only be 1 leg at a neutral venue"): with two-legged
@@ -11261,7 +11276,7 @@ export default function App() {
   // A SEASON IS MADE FROM A NATION, ITS FORMAT OFF ITS LEAGUES' RECORDS (the user, 26 November 2026), set on each league's
   // page (src/data/leagues.js): a division's legs and how many go up and down, and the cup's from the highest division
   // that enters it.
-  const tDivCfg = (d) => ({ legs: Math.max(1, Math.min(4, +d.rec?.legs || 2)), up: +d.rec?.up || 0, down: +d.rec?.down || 0, playoff: +d.rec?.playoff || 0, cwc: +d.rec?.cwc || 0, cws: +d.rec?.cws || 0, relPlayoff: +d.rec?.relPlayoff || 0 });
+  const tDivCfg = (d) => ({ legs: Math.max(1, Math.min(4, +d.rec?.legs || 2)), up: +d.rec?.up || 0, down: +d.rec?.down || 0, playoff: +d.rec?.playoff || 0, cwc: +d.rec?.cwc || 0, cws: +d.rec?.cws || 0, cwcq: +d.rec?.cwcq || 0, cwsq: +d.rec?.cwsq || 0, relPlayoff: +d.rec?.relPlayoff || 0 });
   const seasonFmtOf = (divs) => { const head = (divs || []).find(d => d.rec?.cup), cup = head?.rec?.cup || "";
     return { cupOn: !!cup, cupName: cup || undefined, koLegs: head?.rec?.cupLegs === 2 ? 2 : 1, cupDraw: !head?.rec?.cupFixed, thirdPlace: false, koFinalOneLeg: false, koAwayGoals: true }; };
   const tCupName = tSeason ? (tConfig.cupName ?? seasonCupName(tSeasonDivs)) || "Cup" : "";
@@ -11441,13 +11456,16 @@ export default function App() {
     setTGroups(ng);
   };
   const tHasUnresolved = tGroups.length > 0 && tPhase === "groups" && hasUnresolvedTies(tGroups, tConfig.qualZones, tConfig.tiebreakers, tConfig.preQualified);
-  // FIRST ROUND ONLY: every way a bracket gets built (seeded, drawn, by hand, past byes) ends in a fresh tKO, so the cut is
-  // made here once, after any of them, rather than in each. The bracket keeps its first round, renamed the Playoff.
+  // FIRST ROUND ONLY, AND QUALIFYING ROUNDS: every way a bracket gets built (seeded, drawn, by hand, past byes) ends in a
+  // fresh tKO, so the cut is made here once, after any of them, rather than in each. The bracket keeps its first rounds:
+  // one is the Playoff, more are Qualifying Rounds.
+  const tKoStop = koStopOf(tConfig);
   useEffect(() => {
-    if (!tConfig.koFirstOnly || !tKO || tKO.firstOnly || tKO.losers || tKO.rounds.length < 2) return;
-    setTKO({ ...tKO, rounds: [{ ...tKO.rounds[0], name: "Playoff" }], thirdPlace: null, champion: null, firstOnly: true });
-    if (isKOComplete({ ...tKO, firstOnly: true })) setTPhase("complete");
-  }, [tKO, tConfig.koFirstOnly]);
+    if (!tKoStop || !tKO || tKO.firstOnly || tKO.losers || tKO.rounds.length <= tKoStop) return;
+    const rounds = tKO.rounds.slice(0, tKoStop).map((r, i) => ({ ...r, name: tKoStop === 1 ? "Playoff" : `Qualifying Round ${i + 1}` }));
+    setTKO({ ...tKO, rounds, thirdPlace: null, champion: null, firstOnly: true });
+    if (isKOComplete({ ...tKO, rounds, firstOnly: true })) setTPhase("complete");
+  }, [tKO, tKoStop]);
   // koDrawRounds describes the tournament being reset, not a preference to carry into the next one:
   // left standing it re-pairs a later round of a bracket nobody asked to be drawn.
   const resetTournament = () => { setTConfig(c => ({ ...c, koDrawRounds: [] })); setTPhase("setup"); setTGroups([]); setTKO(null); setTPlayerStats({}); setTManual(null); setTKOManual(null); setTByeManual(null); setTDrawSetup(null); setTDrawAnim(null); setTKoDrawAnim(null); setTKoDrawSetup(null); setTKoDrawFail(""); setTEdit(null); setTScoreError(""); setTHomeAdvOverrides({}); setTVenueOverrides({}); setTVenueAuto({}); setTPendingPlayLive(null); _rc.clear(); _setRcV(v => v + 1); };
@@ -17343,7 +17361,9 @@ export default function App() {
                 {cur.tier > 1 && num("Playoff Places", cur.playoff || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ playoff: v || null }))}
                 {num("Relegated", cur.down || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ down: v || null }))}
                 {cur.tier === 1 && num("CWC Places", cur.cwc || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cwc: v || null }))}
+                {cur.tier === 1 && num("CWC Qualifying", cur.cwcq || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cwcq: v || null }))}
                 {cur.tier === 1 && num("CWS Places", cur.cws || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cws: v || null }))}
+                {cur.tier === 1 && num("CWS Qualifying", cur.cwsq || 0, 0, Math.max(0, Math.min(10, n - 1)), v => set({ cwsq: v || null }))}
                 {cupHere && <label className="ux-uce-f"><span>Cup Ties</span>{uxPick("Cup Ties", String(cur.cupLegs || 1), [["1", "One Leg"], ["2", "Two Legs"]], v => set({ cupLegs: v === "2" ? 2 : null }))}</label>}
                 {cupHere && <label className="ux-uce-f"><span>Cup Rounds</span>{uxPick("Cup Rounds", cur.cupFixed ? "fixed" : "draw", [["draw", "Every Round Drawn"], ["fixed", "Fixed Bracket"]], v => set({ cupFixed: v === "fixed" ? true : null }))}</label>}
                 {head && !cupHere && <div className="ux-uce-f"><span>Cup</span><button type="button" className="ux-btnreset ux-a" onClick={() => openComp(head.name)}>Set On {head.name}</button></div>}
@@ -19105,7 +19125,8 @@ export default function App() {
     // each headed by its season's MVP. A table longer than its column scrolls inside it ("I don't expect any league to
     // exceed 24 teams, but have it as a fallback"). The clubs are the division's now, in last season's finishing order,
     // with any that came up or down after the rest (uxNatLayout); a zone is the colour at a row's left edge.
-    const ZONE_NAME = { champ: "Champions", cwc: "Club World Cup", cws: "Club World Shield", up: "Promoted", playoff: "Playoff", down: "Relegated" };
+    const ZONE_NAME = { cwc: "Club World Cup", cwcq: "CWC Qualifying", cws: "Club World Shield", cwsq: "CWS Qualifying", hold: "Club World Cup, As Holders",
+      up: "Promoted", playoff: "Playoff", down: "Relegated" };
     const lgRec = (comp) => (curRecs.leagues || []).find(l => l.name === comp || (l.formerly || []).includes(comp)) || null;
     const head = (comp, name, s) => {
       const m = s?.boards && Object.keys(s.boards).length ? seasonMVP(s.boards, null, MVP_PICKS[s.comp + "|" + s.season]) : null;
@@ -19138,7 +19159,17 @@ export default function App() {
       const ti = col(/^(team|club)$/i), gdJ = col(/^gd$/i), ptsJ = col(/^pts$/i);
       const line = new Map(F && ti >= 0 ? F.body.map(b => [archKey(String(b[ti]).replace(/\*+/g, "")), b]) : []);
       const sm = L ? uxSeasonMoves(L.s) : null, rec = lgRec(r.g.comp);
-      const cwc = r.tier === 1 ? +rec?.cwc || 0 : 0, cws = r.tier === 1 ? +rec?.cws || 0 : 0;
+      // The places the season sent on: the clubs that played that year's CWC and CWS when they are on file (cwcFieldOf);
+      // else the league's places in order down the table, direct to the CWC, to its qualifying, direct to the CWS, to its
+      // qualifying (test/coeff.mjs, QUALIFYING), the year before's CWC and CWS winners passed over as holders and the clubs
+      // below them taking the places.
+      const pl = (k) => (r.tier === 1 ? +rec?.[k] || 0 : 0), cuts = [["cwc", pl("cwc")], ["cwcq", pl("cwcq")], ["cws", pl("cws")], ["cwsq", pl("cwsq")]];
+      const yr = L ? uxYearOf(L.s) : null, fld = yr != null ? cwcFieldOf(yr) : null, slot = new Map();
+      const holds = new Set(yr != null && !fld ? (CWC_HOLDERS[yr - 1] || []).map(n => archKey(n)) : []);
+      if (fld) for (const x of r.clubs) { const key = archKey(x.t.name); if (fld.cwc.has(key)) slot.set(key, "cwc"); else if (fld.cws.has(key)) slot.set(key, "cws"); }
+      else { let k = 0; for (const x of [...r.clubs].filter(x => x.pos != null).sort((a, b) => a.pos - b.pos)) { const key = archKey(x.t.name);
+          if (holds.has(key)) { slot.set(key, "hold"); continue; }
+          k++; let at = 0; for (const [z, n] of cuts) { if (k <= at + n) { slot.set(key, z); break; } at += n; } } }
       return (
         <section className="ux-nlg-p">
           {head(r.g.comp, r.g.name, L?.s)}
@@ -19147,12 +19178,15 @@ export default function App() {
             <thead><tr><th>#</th><th>Club</th><th className="ux-n">GD</th><th className="ux-n">Pts</th>{!slim && <th>Form</th>}<th className="ux-c">OVR</th></tr></thead>
             <tbody>{r.clubs.map(x => {
               const k = archKey(x.t.name), p = x.pos, b = p != null ? line.get(k) : null;
-              const z = p == null ? null : r.tier === 1 && p === 1 ? "champ" : p <= cwc ? "cwc" : p <= cwc + cws ? "cws"
-                : sm?.move.get(k) || x.next || (sm?.zone.get(k) === "playoff" ? "playoff" : null);
+              // No zone for the champions ("Remove the self-expalantory fucking champions "zone" everywhere", 3 December 2026):
+              // their number is gold, and their row carries the place they won.
+              const z = p == null ? null : slot.get(k) === "hold" ? "cwc" : slot.get(k)
+                || sm?.move.get(k) || x.next || (sm?.zone.get(k) === "playoff" ? "playoff" : null);
+              const zt = z && slot.get(k) === "hold" ? ZONE_NAME.hold : z ? (z === "playoff" && sm?.playoff) || ZONE_NAME[z] : undefined;
               const fm = !slim && p != null && L ? (uxClubRows(L.s, k) || []).filter(m => !m.cup).sort((a, c) => a.t - c.t).slice(-5) : [];
               return (
-                <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? (z === "playoff" && sm?.playoff) || ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
-                  <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{p ?? (x.moved ? <span className={"ux-nlg-mv ux-" + x.moved} title={x.moved === "up" ? "Promoted" : "Relegated"}><UxArrow up={x.moved === "up"} /></span> : "–")}</td>
+                <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={zt} onClick={() => openTeam(x.t)}>
+                  <td className={r.tier === 1 && p === 1 ? "ux-gold" : "ux-dim"} style={mono}>{p ?? (x.moved ? <span className={"ux-nlg-mv ux-" + x.moved} title={x.moved === "up" ? "Promoted" : "Relegated"}><UxArrow up={x.moved === "up"} /></span> : "–")}</td>
                   <td>{clubCell(x.t)}</td>
                   <td className="ux-n ux-dim" style={mono}>{b && gdJ >= 0 ? gdOf(b[gdJ]) || "–" : "–"}</td>
                   <td className={"ux-n " + (b && ptsJ >= 0 ? "ux-strong" : "ux-dim")} style={mono}>{b && ptsJ >= 0 ? b[ptsJ] : "–"}</td>
@@ -19177,10 +19211,10 @@ export default function App() {
               <colgroup><col style={{ width: NLG_CONF.pos }} /><col /><col style={{ width: NLG_CONF.gd }} /><col style={{ width: NLG_CONF.pts }} />{ovr && <col style={{ width: NLG_CONF.ovr }} />}</colgroup>
               <thead><tr><th>#</th><th>{c.name}</th><th className="ux-n">GD</th><th className="ux-n">Pts</th>{ovr && <th className="ux-c">OVR</th>}</tr></thead>
               <tbody>{c.clubs.map(x => {
-                const z = wonKey && archKey(x.t.name) === wonKey ? "champ" : x.pos != null && x.pos <= adv ? "playoff" : null, cl = x.cl;
+                const won = !!wonKey && archKey(x.t.name) === wonKey, z = x.pos != null && x.pos <= adv ? "playoff" : null, cl = x.cl;
                 return (
                   <tr key={x.t.id} className={"ux-link" + (z ? " ux-z-" + z : "")} title={z ? ZONE_NAME[z] : undefined} onClick={() => openTeam(x.t)}>
-                    <td className={z === "champ" ? "ux-gold" : "ux-dim"} style={mono}>{x.pos ?? "–"}</td>
+                    <td className={won ? "ux-gold" : "ux-dim"} style={mono}>{x.pos ?? "–"}</td>
                     <td>{clubCell(x.t)}</td>
                     <td className="ux-n ux-dim" style={mono}>{cl && cl.gf != null && cl.ga != null ? gdOf(+cl.gf - +cl.ga) : "–"}</td>
                     <td className={"ux-n " + (cl?.pts != null ? "ux-strong" : "ux-dim")} style={mono}>{cl?.pts ?? "–"}</td>
@@ -20532,7 +20566,7 @@ export default function App() {
   const renderUxFinances = () => {
     if (!pstats) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-empty">Loading</div></section></div>;
     const lgs = Object.entries(BOOKS.leagues).map(([name, l]) => ({ name, ...l, red: Object.keys(BOOKS.clubs).filter(x => BOOKS.clubs[x].league === name && (finBal.get(x) || 0) < 0).length }))
-      .sort((a, b) => b.income - a.income);
+      .sort((a, b) => b.pull - a.pull);
     const mine = lgs.find(l => (scope.nations || []).includes(l.nation) && l.tier === 1);
     const pick = lgs.find(l => l.name === uxFinLg) || mine || lgs[0], W = 388;
     if (!pick) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-empty">No Books</div></section></div>;
@@ -20974,7 +21008,7 @@ export default function App() {
   // cutting a league's name beside empty space ("Just unnecessary"), and the widest table, the clubs', still fits a
   // 1280-pixel window without scrolling sideways ("The club rankings are scrolling sidewards?"). A name too long for its
   // share ends in an ellipsis rather than push its badges out of the cell.
-  const RK = { rank: 44, move: 52, name: "16%", group: "15%", fig: 64, n: 34, a: 92, b: 72, c: 92, opp: 100 };
+  const RK = { rank: 44, move: 52, name: "16%", group: "22%", fig: 64, n: 34, a: 92, b: 72, c: 92, opp: 100 };
   const rkCols = (...rest) => (<colgroup><col style={{ width: RK.rank }} /><col style={{ width: RK.move }} /><col style={{ width: RK.name }} /><col style={{ width: RK.group }} />
     <col style={{ width: RK.fig }} /><col style={{ width: RK.fig }} />{rest.map((w, i) => <col key={i} style={{ width: w }} />)}<col /></colgroup>);
   const rkRec = [RK.n, RK.n, RK.n, RK.n, RK.n];
@@ -21070,28 +21104,35 @@ export default function App() {
   };
   const renderUxLeagueCoeff = (y) => {
     const list = LEAGUE_COEFF[y] || [], prev = LEAGUE_COEFF[y - 1];
-    const was = new Map((prev || []).map(r => [r[0], r[1]])), half = RK.n * 5 / 2;
+    const was = new Map((prev || []).map(r => [r[0], r[1]]));
+    // The places each league sends the season after: direct, then to the qualifying rounds (test/coeff.mjs, QUALIFYING).
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <div className="ux-col">
           {uxPanel(`League Coefficients ${y}`, null, (
             <div className="ux-pbody"><table className="ux-tbl">
-              {rkCols(half, half, RK.a, RK.b)}
+              {rkCols(RK.b, RK.b, RK.b, RK.b, RK.a, RK.b)}
               <thead><tr><th className="ux-n">Rank</th><th className="ux-n">Move</th><th>League</th><th>Nation</th>
                 <th className="ux-n" title="Top Six, Plus Half As Much Again For Size">Score</th><th className="ux-n" title="Change Since The Year Before">+/-</th>
-                <th className="ux-n" title="Club World Cup Places Next Season">CWC</th><th className="ux-n" title="Club World Shield Places Next Season">CWS</th>
+                <th className="ux-n" title="Club World Cup Places Next Season">CWC</th><th className="ux-n" title="CWC Qualifying Places Next Season">CWC Q</th>
+                <th className="ux-n" title="Club World Shield Places Next Season">CWS</th><th className="ux-n" title="CWS Qualifying Places Next Season">CWS Q</th>
                 <th className="ux-n" title="Mean Strength Of Its Six Best Clubs">Top Six</th><th className="ux-n" title="Clubs In The League">Clubs</th><th /></tr></thead>
-              <tbody>{list.map(([lg, sc, t6, size, cwc, cws], i) => { const n = leagueNation(lg), d = sc != null && was.get(lg) != null ? sc - was.get(lg) : null;
+              <tbody>{list.map(([lg, sc, t6, size, cwc, cws, cwcq, cwsq], i) => { const d = sc != null && was.get(lg) != null ? sc - was.get(lg) : null;
+                // A league of more than one nation (`nations`: the Superliga Coronarum, the Hellenican Championship) shows them all.
+                const codes = (curRecs.leagues || []).find(l => l.name === lg)?.nations || [LEAGUE_NAT[lg]].filter(Boolean);
+                const ns = codes.map(c => teams.find(t => isIntlLeague(t.league) && t.code === c)).filter(Boolean), nsTxt = ns.map(n => n.name).join(", ");
                 return (
                 <tr key={lg}>
                   {rkRank(i)}
                   <td className="ux-n" style={mono}>{coeffMove(list, prev, lg, i)}</td>
                   <td><div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lgShort(lg)}</button></div></td>
-                  <td>{n ? <div className="ux-tc"><TeamCrest team={n} size={16} /><span>{n.name}</span></div> : rkDash}</td>
+                  <td>{ns.length ? <div className="ux-tc" title={nsTxt}><span className="ux-crests">{ns.map(n => <TeamCrest key={n.code} team={n} size={16} />)}</span><span>{nsTxt}</span></div> : rkDash}</td>
                   <td className="ux-n ux-strong" style={mono}>{sc ?? rkDash}</td>
                   {rkDelta(d)}
                   <td className="ux-n" style={mono}>{cwc || rkDash}</td>
+                  <td className="ux-n" style={mono}>{cwcq || rkDash}</td>
                   <td className="ux-n" style={mono}>{cws || rkDash}</td>
+                  <td className="ux-n" style={mono}>{cwsq || rkDash}</td>
                   <td className="ux-n" style={mono}>{t6 ?? rkDash}</td>
                   <td className="ux-n" style={mono}>{size ?? rkDash}</td><td />
                 </tr>); })}</tbody>
@@ -21397,10 +21438,11 @@ export default function App() {
     if (!T) return <div className="ux-empty">No Table On File</div>;
     const col = (re) => T.head.findIndex(h => re.test(String(h).trim()));
     const ti = col(/^(team|club)$/i), pi = col(/^(#|pos)$/i), ptsJ = col(/^pts$/i), figs = T.head.map((_, j) => j).filter(j => j !== ti && j !== pi);
-    const sm = last ? uxSeasonMoves(s) : null, zones = new Set();
+    // The final table marks the clubs it sent to that year's CWC and CWS, as they were drawn (cwcFieldOf).
+    const sm = last ? uxSeasonMoves(s) : null, zones = new Set(), fld = last ? cwcFieldOf(uxYearOf(s)) : null;
     const rows = T.body.map((r, i) => {
       const nm = String(r[ti]).replace(/\*+/g, "").trim(), pos = (pi >= 0 && parseInt(r[pi], 10)) || i + 1, k = archKey(nm);
-      const z = last ? (pos === 1 ? "champ" : sm?.zone.get(k) || null) : null;
+      const z = last ? (fld?.cwc.has(k) ? "cwc" : fld?.cws.has(k) ? "cws" : sm?.zone.get(k) || null) : null;
       if (z) zones.add(z);
       return { r, nm, pos, z, mv: last ? sm?.move.get(k) || null : null, bold: /\*\*/.test(String(r[ti])) };
     });
@@ -21417,7 +21459,7 @@ export default function App() {
           </tr>))}</tbody>
       </table></div>
       {zones.size > 0 && (
-        <div className="ux-zkey">{[["champ", "Champions"], ["up", "Promoted"], ["playoff", sm?.playoff || "Playoff"], ["down", "Relegated"]].filter(([k]) => zones.has(k))
+        <div className="ux-zkey">{[["cwc", "Club World Cup"], ["cws", "Club World Shield"], ["up", "Promoted"], ["playoff", sm?.playoff || "Playoff"], ["down", "Relegated"]].filter(([k]) => zones.has(k))
           .map(([k, l]) => <span key={k}><i className={"ux-z-" + k} />{l}</span>)}</div>)}
     </>);
   };
@@ -21997,7 +22039,7 @@ export default function App() {
   // year by its name (src/data/longout.js), so a season is named for its year.
   const tNameSlot = (name) => { const cur = tSlots.find(x => x.id === tActiveSlot);
     if (cur && /^Tournament( \d+)?$/.test(cur.name)) slotRename(tActiveSlot, uniqueSlotName(tSlots.filter(x => x.id !== tActiveSlot), name)); };
-  const T_SEASON_CFG = { mode: "season", matchFormat: "roundRobin", koFormat: "single", koFirstOnly: false, stages: null, preQualified: [], allocMode: "seed", koAllocMode: "seed" };
+  const T_SEASON_CFG = { mode: "season", matchFormat: "roundRobin", koFormat: "single", koFirstOnly: false, koRounds: 0, stages: null, preQualified: [], allocMode: "seed", koAllocMode: "seed" };
   const pickSeason = (p) => {
     setTournamentTeamIds(p.ids); setPresetMsg(""); setTPresetName(""); setTSetupTab("");
     const divs = seasonDivisions(p.ids.map(id => teamById(id)).filter(Boolean), railLeague, curRecs.leagues);
@@ -22011,7 +22053,7 @@ export default function App() {
   };
   const pickFormat = (id) => {
     setTPresetName(""); setPresetMsg(""); setTSetupTab("");
-    setTConfig(c => ({ ...c, stages: null, preQualified: [], koFirstOnly: false, koByes: null, ...T_PRESETS[id].config, setup: "custom", setupPick: id }));
+    setTConfig(c => ({ ...c, stages: null, preQualified: [], koFirstOnly: false, koRounds: 0, koByes: null, ...T_PRESETS[id].config, setup: "custom", setupPick: id }));
   };
   const tBackToNew = () => { if (tKind !== "custom") { setTournamentTeamIds([]); setTPresetName(""); setPresetMsg(""); }
     setTConfig(c => ({ ...c, setup: "new", setupPick: null })); };
@@ -22026,7 +22068,9 @@ export default function App() {
     const de = tConfig.koFormat === "double_elim", kl = tConfig.koLegs === 2 ? 2 : 1;
     // Every side but the champion goes out once in a knockout; twice, but for the champion's one defeat at most, in a double
     // elimination, whose grand final is one match whatever the legs.
-    const km = koN < 2 ? 0 : tConfig.koFirstOnly && !de ? Math.floor(koN / 2) * kl : de ? (2 * koN - 3) * kl + 1 : (koN - 1 + (tConfig.thirdPlace && koN >= 4 ? 1 : 0)) * kl - (kl === 2 && tConfig.koFinalOneLeg ? 1 : 0);
+    // Qualifying rounds: the first round's ties past its byes, then half as many each round after.
+    const stop = de ? 0 : koStopOf(tConfig), stopped = stop && p2 > 1 << stop;
+    const km = koN < 2 ? 0 : stopped ? (koN - p2 / 2 + Array.from({ length: stop - 1 }, (_, i) => p2 / 2 ** (i + 2)).reduce((a, b) => a + b, 0)) * kl : de ? (2 * koN - 3) * kl + 1 : (koN - 1 + (tConfig.thirdPlace && koN >= 4 ? 1 : 0)) * kl - (kl === 2 && tConfig.koFinalOneLeg ? 1 : 0);
     const round = (k) => k <= 2 ? "Final" : k === 4 ? "Semi-Finals" : k === 8 ? "Quarter-Finals" : "Round Of " + k;
     const probs = [];
     if (tournamentTeamIds.length < 2) probs.push("Pick At Least 2 Sides");
@@ -22041,7 +22085,7 @@ export default function App() {
     if (tConfig.mode === "double" && n >= 2 && !tKoValid) probs.push("Fewer Than 2 Sides Reach The Knockout");
     const mn = Math.min(...sizes), mx = Math.max(...sizes), parts = [`${n} ${n === 1 ? "Side" : "Sides"}`];
     if (tHasGroups && G > 0 && n >= 2) parts.push(G === 1 ? "League" : n >= G ? `${G} Groups Of ${mn === mx ? mn : mn + " To " + mx}` : `${G} Groups`);
-    if (tHasKO && n >= 2 && koN >= 2) parts.push((tConfig.koFirstOnly && !de ? "Playoff" : round(p2)) + (p2 > koN ? `, ${p2 - koN} ${p2 - koN === 1 ? "Bye" : "Byes"}` : ""));
+    if (tHasKO && n >= 2 && koN >= 2) parts.push((stopped ? (stop === 1 ? "Playoff" : `${stop} Qualifying Rounds, ${p2 >> stop} Through`) : round(p2)) + (p2 > koN ? `, ${p2 - koN} ${p2 - koN === 1 ? "Bye" : "Byes"}` : ""));
     if (n >= 2) parts.push(`${gm + km} Matches`);
     return { parts, probs };
   };
@@ -22203,9 +22247,10 @@ export default function App() {
       <div className="ux-fsec">Format</div>
       {uxFRow("Format", uxSegIn("Knockout Format", tConfig.koFormat === "double_elim" ? "double_elim" : "single", [["single", "Single Elimination"], ["double_elim", "Double Elimination"]],
         v => setTConfig(c => ({ ...c, koFormat: v, ...(v === "double_elim" ? { thirdPlace: false } : {}) }))))}
+      {tConfig.koFormat !== "double_elim" && uxFRow("Rounds Played", uxPick("Rounds Played", String(koStopOf(tConfig)), [["0", "Every Round"], ["1", "First Round Only"], ["2", "Two Rounds"], ["3", "Three Rounds"], ["4", "Four Rounds"]],
+        v => setTConfig(c => ({ ...c, koFirstOnly: false, koRounds: +v || 0, ...(+v ? { thirdPlace: false } : {}) }))))}
       {uxFRow("Ties", <>
-        {tConfig.koFormat !== "double_elim" && tConfig.mode === "double" && uxTog("First Round Only", !!tConfig.koFirstOnly, v => setTConfig(c => ({ ...c, koFirstOnly: v, ...(v ? { thirdPlace: false } : {}) })))}
-        {tConfig.koFormat !== "double_elim" && !tConfig.koFirstOnly && koN >= 4 && uxTog("Third-Place Match", tConfig.thirdPlace, v => setTConfig(c => ({ ...c, thirdPlace: v })))}
+        {tConfig.koFormat !== "double_elim" && !koStopOf(tConfig) && koN >= 4 && uxTog("Third-Place Match", tConfig.thirdPlace, v => setTConfig(c => ({ ...c, thirdPlace: v })))}
         {uxTog("Two Legs", tConfig.koLegs === 2, v => setTConfig(c => ({ ...c, koLegs: v ? 2 : 1 })))}
         {tConfig.koLegs === 2 && uxTog("Away Goals", tConfig.koAwayGoals, v => setTConfig(c => ({ ...c, koAwayGoals: v })))}
         {tConfig.koLegs === 2 && tConfig.koFormat !== "double_elim" && uxTog("One-Leg Final", !!tConfig.koFinalOneLeg, v => setTConfig(c => ({ ...c, koFinalOneLeg: v })))}
@@ -22316,7 +22361,7 @@ export default function App() {
       out.push(c.matchFormat === "swiss" ? `Swiss, ${c.swissRounds} Rounds` : c.matchFormat === "drawnSwiss" ? `Drawn Swiss, ${c.swissRounds} Rounds` : G > 1 ? `${G} Groups` : "One Table");
       if (c.matchFormat === "roundRobin" && +c.rrLegs === 2) out.push("Home And Away");
       if (ko && (c.qualZones || []).some(z => z.type === "best")) out.push("Best Placed Through"); }
-    if (ko) out.push(c.koFormat === "double_elim" ? "Double Elimination" : c.koFirstOnly ? "Playoff" : c.koLegs === 2 ? "Two-Legged Knockout" : "Knockout");
+    if (ko) out.push(c.koFormat === "double_elim" ? "Double Elimination" : koStopOf(c) === 1 ? "Playoff" : koStopOf(c) ? "Qualifying Rounds" : c.koLegs === 2 ? "Two-Legged Knockout" : "Knockout");
     return out.join(", ");
   };
   const renderUxTNew = () => {
@@ -22439,7 +22484,7 @@ export default function App() {
               {uxTFact("Knockout", [c.koFormat === "double_elim" ? "Double Elimination" : "Single Elimination", c.koLegs === 2 ? "Two Legs" : null,
                 c.koLegs === 2 && c.koAwayGoals ? "Away Goals" : null, c.koLegs === 2 && c.koFinalOneLeg && c.koFormat !== "double_elim" ? "One-Leg Final" : null,
                 c.thirdPlace && c.koFormat !== "double_elim" ? "Third-Place Match" : null, c.koFormat === "double_elim" && c.koReset !== false ? "Reset Match" : null,
-                c.koFirstOnly ? "First Round Only" : null].filter(Boolean).join(", "))}
+                koStopOf(c) === 1 ? "First Round Only" : koStopOf(c) ? `${koStopOf(c)} Rounds Played` : null].filter(Boolean).join(", "))}
               {uxTFact("Knockout Allocation", alloc[c.koAllocMode] || c.koAllocMode)}
               {c.koLegs !== 2 && uxTFact(tHasGroups ? "Home, Knockout" : "Home Advantage", ha[c.homeAdvKO] || "Off")}</>}
             {tHaHost && uxTFact("Hosts", (c.homeAdvTeams || []).join(", ") + (tHostVenuePool.length ? `, ${tHostVenuePool.length} ${tHostVenuePool.length === 1 ? "Ground" : "Grounds"}` : ""))}
@@ -22755,7 +22800,7 @@ export default function App() {
   };
   // When it is over: the champion, the runner-up and third, off the final, or a league's table.
   const uxTFinal = () => {
-    if (tKO?.firstOnly) return isKOComplete(tKO) ? { through: tKO.rounds[0].matches.filter(m => !m.bye).map(m => ({ team: koWinner(m), m })) } : null;
+    if (tKO?.firstOnly) return isKOComplete(tKO) ? { through: tKO.rounds[tKO.rounds.length - 1].matches.map(m => ({ team: m.bye ? m.home || m.away : koWinner(m), m: m.bye ? null : m })).filter(x => x.team), rounds: tKO.rounds.length } : null;
     if (tKO?.champion) {
       const fm = tKO.losers ? (tKO.reset?.result ? tKO.reset : tKO.grandFinal) : tKO.rounds[tKO.rounds.length - 1]?.matches[0];
       const runner = fm?.result ? (koWinner(fm) === fm.home ? fm.away : fm.home) : null;
@@ -22767,11 +22812,11 @@ export default function App() {
     }
     return null;
   };
-  const uxTSummary = (f) => f.through ? uxPanel("Through The Playoff", null, (
+  const uxTSummary = (f) => f.through ? uxPanel(f.rounds > 1 ? "Through Qualifying" : "Through The Playoff", null, (
     <div className="ux-pbody ux-fit">{f.through.map(({ team: t, m }) => (
       <div key={t.name} className="ux-ldr ux-sm" role="link" tabIndex={0} onClick={() => openTeam(t)} onKeyDown={e => { if (e.key === "Enter") openTeam(t); }}>
         <span className="ux-ldr-who"><TeamCrest team={t} size={18} /><span className="ux-ldr-nm">{t.name}</span></span>
-        <span className="ux-ldr-v" style={mono}>{uxTKoScore(m)}</span>
+        <span className="ux-ldr-v" style={mono}>{m ? uxTKoScore(m) : "Bye"}</span>
       </div>))}</div>)) : uxPanel("Summary", null, (
     <div className="ux-pbody ux-fit">{[["Champions", f.champ, f.final ? uxTKoScore(f.final) : f.pts?.[0] != null ? f.pts[0] + " Pts" : null],
       ["Runner-Up", f.runner, f.pts?.[1] != null ? f.pts[1] + " Pts" : null], ["Third Place", f.third, f.pts?.[2] != null ? f.pts[2] + " Pts" : null]]

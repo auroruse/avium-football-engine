@@ -39,6 +39,18 @@
 // UEFA section in leagues necessary???", 1 December 2026): it placed nothing. The top divisions take the CWC and CWS places on the ladder Moukden and Kirin set on 1 December 2026, in
 // score order: the strongest league takes the ladder's first rung.
 //
+// QUALIFYING (Moukden and Kirin, 3 December 2026: "Most top league places should stay direct, at least for CWC.
+// Qualifying: Can't we do the UEFA system? Bracket with multiple clubs qualifying. Also have CWC winner and CWS winner
+// qualify for CWC next year automatically"). From the 1936 table on (the 1937 competitions), each rung of QLADDER gives a
+// league its direct CWC places, its places in CWC Qualifying, its direct CWS places and its places in CWS Qualifying, in
+// that order down its table. The CWC is the two holders, 26 direct and the 4 that come through CWC Qualifying's two rounds;
+// that round's second-round losers go into the CWS, its first-round losers into CWS Qualifying, whose one round sends 8 to
+// the CWS beside its 20 direct and the 4 dropped. A holder is taken out of its league's places, and the clubs below it move
+// up into them. A league of the overseer's own clubs (`npc`: the Superliga Coronarum, the Elvesterian Premier League and the
+// Hellenican Championship) holds NPC_PLACES whatever its rank ("hold Superliga, EPL, and Hellenican to a static 2 CWC and
+// 2 CWS direct each. Recalc from there", 3 December 2026, after "Drop EPL weight too so player leagues get more weight"),
+// and the players' leagues take the rest of the ladder in rank order, the NPC leagues passed over.
+//
 // The tables are worked from 1932 and shown from 1935 (SHOWN; "Only from 1935"): the early years have few leagues with
 // match results, and every club starts on today's squad, so they stand on squads they did not have yet. The year before
 // the first shown one is written too, so the first shown year's moves have something to move from.
@@ -66,7 +78,16 @@ const SKIP = new Set(["wc", "natl", "eastern", "western", "eufa", "pfa", "vafc",
 const CUPS = new Set(["stsc", "kc", "jym", "afv", "anc", "ncup", "scup"]);
 // The CWC and CWS places, best league first (Moukden and Kirin, 1 December 2026).
 const LADDER = [[4, 2], [4, 2], [4, 2], [2, 4], [2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [2, 1], [1, 2], [1, 2], [1, 2], [1, 1], [1, 1], [1, 1]];
-const PLACED = leagues.filter(l => l.cwc || l.cws).map(l => l.name);
+// From 1936: [CWC, CWS, CWC Qualifying, CWS Qualifying] by the players' leagues' rank, the last rung repeated for any
+// league beyond; with the NPC leagues' fixed places, 26, 20, 11 and 8. The top three: "NL1 and ALE should have 4 CWC,
+// 1 CWS, 1 CWS Q. Not fixed, jsut fix your distribution for that" (3 December 2026). CWC Qualifying is then 12 clubs, the
+// best seeds past the first round; CWS Qualifying its first-round losers and the leagues' 8, the best seeds past. The
+// Rudanian First League is an NPC league held to 1/1/0/1 ("Keep Rudania to 1 CWC 1 CWS 1 CWS Q. It's also an NPC league").
+const QFROM = 1936, QLADDER = [...Array(3).fill([4, 1, 0, 1]), [2, 2, 1, 0], ...Array(3).fill([1, 2, 1, 0]), ...Array(2).fill([1, 1, 1, 1]), [0, 0, 1, 1]];
+const NPC_FIXED = { "Rudanian First League": [1, 1, 0, 1] }, NPC_LGS = new Set(leagues.filter(l => l.npc).map(l => l.name));
+const NPC_PLACES = [2, 2, 1, 0], npcPlaces = (g) => NPC_FIXED[g] || NPC_PLACES;
+const placesAt = (y, i) => (y >= QFROM ? QLADDER[Math.min(i, QLADDER.length - 1)] : [...(LADDER[i] || [0, 0]), 0, 0]);
+const PLACED = leagues.filter(l => (l.cwc || l.cws || l.cwcq || l.cwsq) && !l.ended).map(l => l.name);
 const SIZE = new Map(); for (const t of clubs) SIZE.set(t.group, (SIZE.get(t.group) || 0) + 1);
 const topOf = new Map(leagues.map(l => [l.name, leagues.find(x => x.nation === l.nation && x.tier === 1)?.name || null]));
 
@@ -108,7 +129,9 @@ for (const f of readdirSync(PS)) {
     (seasons.get(y) || seasons.set(y, []).get(y)).push({ f, kind: kindOf(f), league, ms });
   }
 }
-const FILED = new Set([...seasons.values()].flat().map(s => s.league).filter(Boolean));
+// A league's club count is shown once it has a season filed, or its whole division is on record (`listed`: the Hellenican
+// Championship before its first season). Rudania's three are only its CWC sides, so it stays blank.
+const FILED = new Set([...[...seasons.values()].flat().map(s => s.league).filter(Boolean), ...leagues.filter(l => l.listed).map(l => l.name)]);
 
 // THE TITLES EACH CLUB HOLDS at a year's close, shown as badges by its name ("If a club or NT is holding a title domestic or
 // international, put it as an icon next to the team name", 1 December 2026): the latest winner of every league, cup, CWC
@@ -150,6 +173,20 @@ for (const f of readdirSync(PS)) {
   if (!comp) continue;
   for (const [y, t] of texts) { const w = winnerOfText(t); if (w) (WON.get(comp) || WON.set(comp, []).get(comp)).push([y, w]); }
 }
+// Every Club World Cup's and Shield's sides, by year, off their reports (Moukden and Kirin, 3 December 2026: "NL1 1934 has
+// no CWC zone?? 1932 and 1933 just have bolding?"): a group table's rows and both sides of every tie, as the report names
+// them, so a league table of the same year can mark the clubs it sent.
+const FIELDS = {};
+for (const kind of ["cwc", "cws"]) if (existsSync(join(PS, kind))) for (const f of readdirSync(join(PS, kind)).filter(x => /^\d{4}\.md$/.test(x))) {
+  const names = new Set();
+  for (const L of readFileSync(join(PS, kind, f), "utf8").replace(/\r/g, "").split("\n")) { if (!L.startsWith("|") || /^\|\s*-/.test(L)) continue;
+    const c = cellsOf(L);
+    if (/^\d+$/.test(c[0]) && c[1]) names.add(nfc(c[1]));
+    for (const x of c) if (/ vs\.? /.test(x)) for (const side of x.split(/\s+vs\.?\s+/)) names.add(nfc(side)); }
+  names.delete(""); (FIELDS[+f.slice(0, 4)] ||= {})[kind] = [...names].sort();
+}
+// The Club World Cup's and Shield's winners of a year, who enter the next year's Club World Cup.
+const HOLDERS = (y) => ["Club World Cup", "Club World Shield"].map(c => (WON.get(c) || []).find(([yr]) => yr === y)?.[1] || null).filter(Boolean);
 const TITLE_ORDER = (c) => (c === "Club World Cup" ? 0 : c === "Club World Shield" ? 1 : Object.values(CUP_NAMES).includes(c) ? 3 : 2);
 const heldAt = (y) => { const out = new Map();
   for (const [comp, list] of WON) { const last = list.filter(([yr]) => yr <= y).sort((a, b) => b[0] - a[0])[0]; if (last) (out.get(last[1]) || out.set(last[1], []).get(last[1])).push(comp); }
@@ -209,11 +246,12 @@ for (const y of YEARS) {
   const score = new Map(placed.map(x => [x.g, x.t + perClub * (x.n - nMean)]));
   let rung = 0;
   leagueRows[y] = [...score.keys()].sort((p, q) => score.get(q) - score.get(p) || p.localeCompare(q))
-    .map(g => [g, Math.round(score.get(g)), Math.round(top6(g)), FILED.has(g) ? SIZE.get(g) || null : null, ...(LADDER[rung++] || [0, 0])]);
+    .map(g => [g, Math.round(score.get(g)), Math.round(top6(g)), FILED.has(g) ? SIZE.get(g) || null : null, ...(y >= QFROM && NPC_LGS.has(g) ? npcPlaces(g) : placesAt(y, rung++))]);
 }
 for (const y of YEARS) {
   console.log(`${y} clubs ${clubRows[y].length}: ${clubRows[y].slice(0, 8).map(r => `${r[0]} ${r[1]}`).join(", ")}`);
-  console.log(`${y} leagues: ${leagueRows[y].map(r => `${r[0]} ${r[1]} (${r[4]}/${r[5]})`).join(", ")}`);
+  console.log(`${y} leagues: ${leagueRows[y].map(r => `${r[0]} ${r[1]} (${r[4]}+${r[6]}q/${r[5]}+${r[7]}q)`).join(", ")}`);
+  const hy = HOLDERS(y); if (hy.length) console.log(`${y} holders: ${hy.join(", ")}`);
 }
 
 if (process.argv[2] === "write") {
@@ -225,8 +263,11 @@ if (process.argv[2] === "write") {
 // strength, goal difference, the titles it holds (absent if none)]. Points are two thirds achievement (its CWC and CWS results) and one third strength (a performance rating
 // over every recorded league, cup, CWC and CWS match from ${YEARS[0]}, solved together), on a ${BASE} baseline.
 // LEAGUE_COEFF[year]: every top division with CWC and CWS places, strongest first: [league, score (its six best clubs'
-// mean strength, plus size), that mean, clubs (null for a nation with no league), CWC places, CWS places]. A year is
-// added when it closes; COEFF_YEARS are the years shown.
+// mean strength, plus size), that mean, clubs (null
+// for a nation with no league), CWC places, CWS places, CWC Qualifying places, CWS Qualifying places], each the season
+// after (a league of the overseer's own clubs, from ${QFROM}, fixed: ${NPC_PLACES.join("/")}, or its own). CWC_FIELDS[year]:
+// every side of that year's Club World Cup and Club World Shield, off the reports. CWC_HOLDERS[year]: that year's Club World Cup and Club World Shield winners, in the next year's Club World Cup.
+// A year is added when it closes; COEFF_YEARS are the years shown.
 export const COEFF_YEARS = ${J(SHOWN)};
 export const CLUB_RANKINGS = {
 ${KEPT.map(y => `  ${y}: [\n${clubRows[y].map(r => "    " + J(r)).join(",\n")}]`).join(",\n")},
@@ -234,18 +275,30 @@ ${KEPT.map(y => `  ${y}: [\n${clubRows[y].map(r => "    " + J(r)).join(",\n")}]`
 export const LEAGUE_COEFF = {
 ${KEPT.map(y => `  ${y}: [\n${leagueRows[y].map(r => "    " + J(r)).join(",\n")}]`).join(",\n")},
 };
+export const CWC_FIELDS = {
+${Object.keys(FIELDS).sort().map(y => `  ${y}: ${J(FIELDS[y])}`).join(",\n")},
+};
+export const CWC_HOLDERS = {
+${KEPT.filter(y => y >= QFROM && HOLDERS(y).length).map(y => `  ${y}: ${J(HOLDERS(y))}`).join(",\n")},
+};
 `;
   writeFileSync(join(ROOT, "src/data/coeff.js"), out);
   // Next season's places, onto each top division's record, one record a line as the file keeps them.
-  const last = new Map(leagueRows[YEARS[YEARS.length - 1]].map(r => [r[0], [r[4], r[5]]]));
+  const last = new Map(leagueRows[YEARS[YEARS.length - 1]].map(r => [r[0], r.slice(4, 8)]));
   const lp = join(ROOT, "src/data/leagues.json");
   const lines = readFileSync(lp, "utf8").split("\n").map(L => {
     if (!L.startsWith("{")) return L;
     const o = JSON.parse(L.replace(/,$/, "")), pl = last.get(o.name);
-    if (!pl || !(o.cwc || o.cws)) return L;
-    if (o.cwc !== pl[0] || o.cws !== pl[1]) console.error(`${o.name}: ${o.cwc}/${o.cws} -> ${pl[0]}/${pl[1]}`);
-    // The league's own pair is the last on its line; a conference carries its own before it (Antiqa).
-    return L.replace(/"cwc":\d+,"cws":\d+(?!.*"cwc")/, `"cwc":${pl[0]},"cws":${pl[1]}`);
+    if (!pl || o.ended || !(o.cwc || o.cws || o.cwcq || o.cwsq)) return L;
+    const was = [o.cwc || 0, o.cws || 0, o.cwcq || 0, o.cwsq || 0];
+    if (was.join() !== pl.join()) console.error(`${o.name}: ${was.join("/")} -> ${pl.join("/")}`);
+    // The league's own places, in the key order src/data/leagues.js writes (cwc, cws, cwcq, cwsq, where cwc stood); a
+    // conference's own stay as they are (Antiqa, the Superliga: set by hand).
+    const n = {}, put = () => { for (const [k, v] of [["cwc", pl[0]], ["cws", pl[1]], ["cwcq", pl[2]], ["cwsq", pl[3]]]) if (v) n[k] = v; };
+    let done = false;
+    for (const [k, v] of Object.entries(o)) { if (["cwc", "cws", "cwcq", "cwsq"].includes(k)) { if (!done) { put(); done = true; } continue; } n[k] = v; }
+    if (!done) put();
+    return JSON.stringify(n) + (L.trimEnd().endsWith(",") ? "," : "");
   });
   writeFileSync(lp, lines.join("\n"));
   console.error("wrote src/data/coeff.js");

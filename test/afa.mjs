@@ -44,7 +44,7 @@ const YEARS = {
   1933: ["wc/1933", "natl/1933"],
   1934: ["wc/1934", "natl/1934"],
   1935: ["western/1935", "eastern/1935", "wc/1935", "natl/1935"],
-  1936: ["western/1936", "eastern/1936", "wc/1936"],
+  1936: ["western/1936", "eastern/1936", "wc/1936", "natl/1936"],
 };
 const played = new Set(), ALL = [];
 // A year's record a side (P, W, D, L, GF, GA, every leg a match, a shootout a draw) and the titles it won that year.

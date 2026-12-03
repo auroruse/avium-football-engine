@@ -20,14 +20,18 @@
 // only when they say something; legs, cupLegs and cupFixed only when they differ from what is assumed.
 // A league whose clubs have all gone into another (`ended`, its last season; the Championnat Arvernois and the Primera
 // División, 1936), a league of two nations (`nations`, the first its `nation`), a final for its conferences (`final`), and the Corona
-// (`corona`, the places each conference sends to it; src/data/season.js postSpecs) are kept as they are.
+// (`corona`, the places each conference sends to it; src/data/season.js postSpecs) are kept as they are. The places a league
+// sends to the qualifying rounds (`cwcq`, `cwsq`, after its direct `cwc` and `cws`) and a league of the overseer's own
+// clubs (`npc`, the Superliga Coronarum and the Hellenican Championship: "NPC leagues and should have slightly reduced
+// qualifying weight", 3 December 2026; test/coeff.mjs) only when they say something.
 export const leagueRecord = (l) => ({ id: l.id, name: l.name, nation: l.nation, ...(l.nations?.length ? { nations: [...l.nations] } : null), tier: l.tier, cup: l.cup || null,
   ...(l.up ? { up: l.up } : null), ...(l.down ? { down: l.down } : null), ...(l.playoff ? { playoff: l.playoff } : null),
-  ...(l.cwc ? { cwc: l.cwc } : null), ...(l.cws ? { cws: l.cws } : null),
+  ...(l.relPlayoff ? { relPlayoff: l.relPlayoff } : null), ...(l.relPlayoffLegs ? { relPlayoffLegs: l.relPlayoffLegs } : null), ...(l.playoffLegs ? { playoffLegs: l.playoffLegs } : null),
+  ...(l.cwc ? { cwc: l.cwc } : null), ...(l.cws ? { cws: l.cws } : null), ...(l.cwcq ? { cwcq: l.cwcq } : null), ...(l.cwsq ? { cwsq: l.cwsq } : null),
   ...(l.legs && l.legs !== 2 ? { legs: l.legs } : null), ...(l.cupLegs === 2 ? { cupLegs: 2 } : null), ...(l.cupFixed ? { cupFixed: true } : null),
   ...(l.listed ? { listed: true } : null), ...(l.formerly?.length ? { formerly: l.formerly } : null),
   ...(l.college ? { college: true } : null), ...(l.filed ? { filed: l.filed } : null),
-  ...(l.ended ? { ended: l.ended } : null), ...(l.final !== undefined ? { final: l.final } : null), ...(l.corona ? { corona: l.corona } : null),
+  ...(l.ended ? { ended: l.ended } : null), ...(l.final !== undefined ? { final: l.final } : null), ...(l.corona ? { corona: l.corona } : null), ...(l.npc ? { npc: true } : null),
   ...(l.conferences?.length ? { conferences: l.conferences.map(c => ({ ...c, name: c.name, clubs: [...(c.clubs || [])] })) } : null) });
 
 // What is wrong with a league's conferences, or null: two to eight, each a name of its own and clubs of the league
