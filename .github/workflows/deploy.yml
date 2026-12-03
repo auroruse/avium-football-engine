@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -43,12 +44,25 @@ jobs:
       # The Pages artifact by hand, stored as it is: the site is mostly images, which do not compress, so the
       # compressing upload-pages-artifact does only costs time.
       - run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist --exclude=.git --exclude=.github --exclude=.DS_Store .
+      # Named for the attempt: a re-run would otherwise leave two "github-pages" in the run, and deploy-pages refuses both.
       - uses: actions/upload-artifact@v4
         with:
-          name: github-pages
+          name: github-pages-${{ github.run_attempt }}
           path: ${{ runner.temp }}/artifact.tar
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
+      # The run's artifact list can lag the upload (3 Dec 2026: "Found 0 artifact(s)" moments after it finalized), and
+      # deploy-pages asks once. Wait until the list carries it.
+      - run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq "[.artifacts[] | select(.name == \"github-pages-${{ github.run_attempt }}\")] | length")
+            [ "$n" = "1" ] && exit 0; sleep 2
+          done
+          echo "artifact never listed"; exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
