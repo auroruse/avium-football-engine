@@ -73,5 +73,6 @@ if (params.has('universe') && !inFrame) {
 } else if (params.has('universe'))
   live().then((d) => { (globalThis as any).__aviumLive = d; return import('./App') })
     .then(({ default: App }) => root.render(<React.StrictMode><Guard><App /></Guard></React.StrictMode>))
+    .then(() => import('./viet.js')).then(({ vietWatch }) => vietWatch())
 else
   import('./Shell').then(({ default: Shell }) => root.render(<Shell />))

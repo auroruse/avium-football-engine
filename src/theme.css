@@ -3,54 +3,16 @@
    match events, W/D/L). Default values below match the app's original hardcoded
    palette exactly, so [data-theme] absent/unknown renders identically to before
    this file existed. */
-/* Digits render from Barlow everywhere, without every call site having to opt in (Moukden and Kirin, 1 December 2026:
-   "drop JetBrains everywhere", Barlow's figures in its place). unicode-range limits this face to 0-9, so the browser pulls
-   digits from here and falls through to Neue Montreal for every other glyph, and since this face holds no space the line's
-   metrics, and so its baseline, stay Neue Montreal's: a figure and the word beside it share one line. Barlow's figures are
-   Neue Montreal's height (710 against 705 units) and narrower than JetBrains Mono's; its line box is given Neue Montreal's
-   exactly, so a run of digits never makes a line taller. They are tabular only with tnum on, which html sets below and
-   every `font` shorthand that resets it sets again. Punctuation is deliberately NOT included: a comma or full stop from
-   another face mid-sentence reads as a typo. */
-@font-face {
-  font-family: 'AviumNumerals';
-  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5ynghnQ.woff2') format('woff2');
-  font-weight: 400;
-  unicode-range: U+0030-0039;
-  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'AviumNumerals';
-  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3_-gs51ostz0rdg.woff2') format('woff2');
-  font-weight: 500;
-  unicode-range: U+0030-0039;
-  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'AviumNumerals';
-  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s51ostz0rdg.woff2') format('woff2');
-  font-weight: 600;
-  unicode-range: U+0030-0039;
-  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'AviumNumerals';
-  src: url('https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E3t-4s51ostz0rdg.woff2') format('woff2');
-  font-weight: 700;
-  unicode-range: U+0030-0039;
-  ascent-override: 95.2%; descent-override: 21.3%; line-gap-override: 2.8%;
-  font-display: swap;
-}
+/* Digits come from the text face itself since 3 December 2026 (Moukden and Kirin: "stop forcing ALL numbers to display in
+   Barlow"); figures stay tabular. */
 html { font-variant-numeric: tabular-nums; }
 
-/* Neue Montreal, the app's face (Pangram Pangram, free personal-use licence; the app goes only to ACU sportswriters
+/* Neue Montreal, the app's face until 3 December 2026 and now the fallback behind Avium Sans (Pangram Pangram, free personal-use licence; the app goes only to ACU sportswriters
    and is not sold). Bundled so every copy renders it: until 30 November 2026 nothing shipped it, and the app drew in
    Helvetica Neue wherever that was installed. Its cap height is Helvetica Neue's (715 against 714) and the three
    overrides give it Helvetica Neue's line box exactly, so every row, button and panel keeps its height. Text sets about
    4.5% narrower (Regular 4.2%, Medium 5.0%, Bold 4.5%, over every club and 1,500 players' names), so nothing that fit
-   before can overflow. Digits still come from AviumNumerals. 600 and 800 resolve to the Bold, as they did in Helvetica
+   before can overflow. 600 and 800 resolve to the Bold, as they did in Helvetica
    Neue. Vietnamese letters with hooks and dots below (ạ, ư, ơ, ệ ...) are not in the face and fall back per glyph. */
 @font-face {
   font-family: 'Neue Montreal';
@@ -113,8 +75,20 @@ html { font-variant-numeric: tabular-nums; }
   line-gap-override: 2.8%;
 }
 
+/* THE APP'S FACE SINCE 3 DECEMBER 2026 (Moukden and Kirin: "switching from Neue Montreal everywhere to the font from the
+   Nations League theme"): Instrument Sans (SIL Open Font License, src/fonts/InstrumentSans-OFL.txt), bundled. Its width axis
+   is held at 96% so a line runs within 1.4% of Neue Montreal's at every weight, with Neue Montreal's cap and x heights and
+   line box, so nothing that fit before moves. Neue Montreal stays behind it for any letter it lacks. It holds no Vietnamese:
+   those letters are drawn as their nearest plain ones (src/viet.js). */
+@font-face { font-family: 'Avium Sans'; src: url('./fonts/InstrumentSans-LatinExt.woff2') format('woff2'); font-weight: 400 700; font-stretch: 96%;
+  font-display: swap; size-adjust: 99.31%; ascent-override: 95.86%; descent-override: 21.45%; line-gap-override: 2.82%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Avium Sans'; src: url('./fonts/InstrumentSans-Latin.woff2') format('woff2'); font-weight: 400 700; font-stretch: 96%;
+  font-display: swap; size-adjust: 99.31%; ascent-override: 95.86%; descent-override: 21.45%; line-gap-override: 2.82%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
-  --chrome-font: 'AviumNumerals','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-font: 'Avium Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
   --chrome-bg: #0a0e17;
   --chrome-bg-08: #0a0e1708;
   --chrome-bg-dd: #0a0e17dd;
@@ -294,7 +268,7 @@ html { font-variant-numeric: tabular-nums; }
 @font-face { font-family: 'Club World Sans'; src: url('./fonts/Saira.ttf') format('truetype'); font-weight: 550 900; font-stretch: 98.28%;
   font-display: swap; size-adjust: 103.78%; ascent-override: 91.73%; descent-override: 20.52%; line-gap-override: 2.70%; }
 [data-theme="cwc"] {
-  --chrome-font: 'AviumNumerals','Club World Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-font: 'Club World Sans','Avium Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
   --chrome-bg: #030820;
   --chrome-bg-08: #03082008;
   --chrome-bg-dd: #030820dd;
@@ -337,7 +311,7 @@ html { font-variant-numeric: tabular-nums; }
   --cw-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='17'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe28c'/%3E%3Cstop offset='.55' stop-color='%23d6a034'/%3E%3Cstop offset='1' stop-color='%23966216'/%3E%3C/linearGradient%3E%3Crect width='26' height='17' rx='6' fill='url(%23g)'/%3E%3C/svg%3E");
 }
 [data-theme="cws"] {
-  --chrome-font: 'AviumNumerals','Club World Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-font: 'Club World Sans','Avium Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
   --chrome-bg: #030820;
   --chrome-bg-08: #03082008;
   --chrome-bg-dd: #030820dd;
@@ -765,19 +739,13 @@ html { font-variant-numeric: tabular-nums; }
    coral #d95c5f and teal #4199b4, as the accents: the panel hairline, the title and lit-tab rules, titles, the play button
    and the points pill. Their lighter steps carry type and take dark ink. Peach is the single brand colour.
 
-   Its face is Instrument Sans (SIL Open Font License, from Google Fonts), the nearest in proportion to Neue Montreal of
+   Its face, Instrument Sans, became the whole app's on 3 December 2026 (Avium Sans, above): the nearest in proportion to Neue Montreal of
    what was measured: the same cap and x heights, with its width axis held at 96% so a line runs within 1.4% of Neue
    Montreal's at every weight (measured over every club and a fifth of the players), and Neue Montreal's line box. One
    width on purpose: faces that differ in font-stretch are matched by stretch before weight. Titles keep
    Barlow Condensed, as in every other theme. */
-@font-face { font-family: 'Nations League Sans'; src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxicypc9vsFDm051Uf6KVwgkfoSbQWlBgGygpspO.woff2) format('woff2'); font-weight: 400 700; font-stretch: 96%;
-  font-display: swap; size-adjust: 99.31%; ascent-override: 95.86%; descent-override: 21.45%; line-gap-override: 2.82%;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Nations League Sans'; src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxicypc9vsFDm051Uf6KVwgkfoSbT2lBgGygpg.woff2) format('woff2'); font-weight: 400 700; font-stretch: 96%;
-  font-display: swap; size-adjust: 99.31%; ascent-override: 95.86%; descent-override: 21.45%; line-gap-override: 2.82%;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 [data-theme="natl"] {
-  --chrome-font: 'AviumNumerals','Nations League Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-font: 'Avium Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
   --chrome-bg: #0e1016;
   --chrome-bg-08: #0e101608;
   --chrome-bg-dd: #0e1016dd;

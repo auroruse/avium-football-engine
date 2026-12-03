@@ -1740,7 +1740,7 @@ tr.ux-vac { cursor: default; }
 .ux-ft2-pb { display: flex; gap: 2px; height: 6px; } .ux-ft2-pb i { display: block; height: 100%; }
 .ux-ft2-two { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .ux-ft2-st { display: grid; grid-template-columns: 40px 1fr 96px 1fr 40px; align-items: center; gap: 6px; }
-.ux-ft2-v { font: 400 12px/1 var(--chrome-font); font-variant-numeric: tabular-nums; color: var(--ux-text-3); } .ux-ft2-v.ux-r { text-align: right; } .ux-ft2-v.ux-on { font-weight: 700; }
+.ux-ft2-v { font: 400 11px/1 var(--chrome-font); font-variant-numeric: tabular-nums; color: var(--ux-text-3); } .ux-ft2-v.ux-r { text-align: right; } .ux-ft2-v.ux-on { font-weight: 700; }
 .ux-ft2-l { text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: var(--ux-text-3); white-space: nowrap; }
 .ux-ft2-rc { display: flex; align-items: center; justify-content: center; }
 .ux-ft2-b { display: flex; height: 6px; } .ux-ft2-b.ux-l { justify-content: flex-end; } .ux-ft2-b i { display: block; height: 100%; background: var(--ux-line-2); }

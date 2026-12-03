@@ -4766,7 +4766,7 @@ function RcBadge({ n, theme, k = 1 }) {
     const g = cv.getContext("2d"); if (!g) return;
     const H = 15, GAP = 9;
     const LBL = "600 9px var(--chrome-font), system-ui, sans-serif";
-    const VAL = "700 10px AviumNumerals, 'Neue Montreal', sans-serif";
+    const VAL = "700 10px 'Avium Sans', 'Neue Montreal', sans-serif";
     const label = "PLAYED LIVE", val = "\u00D7" + n;
     // Measured first, because setting canvas.width to fit the text is also what wipes the context
     // state -- so the fonts have to be set again afterwards or everything draws in 10px sans.
@@ -6830,7 +6830,7 @@ const APP_CSS = `
 }
 td,th{vertical-align:middle;}
 html,body{overflow:hidden;}
-body{font-family:'AviumNumerals','Neue Montreal','Inter','Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums;}
+body{font-family:'Avium Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums;}
 ::selection{background:var(--chrome-brand-44);color:var(--ui-text);}
 ::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-track{background:transparent;}
@@ -19880,7 +19880,7 @@ export default function App() {
           <dl className="ux-plc-facts ux-mgf">
             <div><dt>Style</dt><dd>{m.style ? uxStyleName(m.style) : "–"}</dd></div>
             <div><dt>OVR</dt><dd>{m.ovr != null ? uxBadge(m.ovr) : "–"}</dd></div>
-            {[["Club Win %", r.cw, rec?.club], ["NT Win %", r.nw, rec?.nt]].map(([l, w, x]) => (
+            {[["Club Win %", r.cw, rec?.club], ["National Team Win %", r.nw, rec?.nt]].map(([l, w, x]) => (
               <div key={l} title={x?.p ? `Played ${x.p}, Won ${x.w}, Drawn ${x.d}, Lost ${x.l}` : undefined}><dt>{l}</dt><dd style={mono}>{w.win == null ? "–" : <span className={w.ok ? undefined : "ux-dim"}>{w.win.toFixed(1)}</span>}</dd></div>))}
           </dl>
           <div className="ux-plc-foot"><button type="button" className="ux-btnreset ux-btn" onClick={() => openManager(m)}>View Manager{uxIcon("fwd", "ux-s")}</button></div>
@@ -20369,7 +20369,7 @@ export default function App() {
   // ════ FINANCES (DESIGN.md, Finances and fees; Moukden and Kirin, 28 November 2026) ════
   // A CLUB'S FINANCES, its third page: one sidebar (Balance, Following, Ground), the latest closed season's books as a
   // waterfall over the accounts, and its wages man by man over the fees of its deals.
-  const finTick = { fill: "var(--ux-text-3)", fontSize: 11, fontFamily: "AviumNumerals, 'Neue Montreal', sans-serif" };
+  const finTick = { fill: "var(--ux-text-3)", fontSize: 11, fontFamily: "'Avium Sans', 'Neue Montreal', sans-serif" };
   const finTicks = (max, n = 4) => { const raw = Math.max(max, 1) / n, p10 = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * p10).find(x => x >= raw);
     return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step); };
   const finAxis = (v) => (v ? "$" + (v >= 1e6 ? Math.round(v / 1e6) + "M" : Math.round(v / 1e3) + "K") : "0");
@@ -20461,7 +20461,7 @@ export default function App() {
                 <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
                 <Bar dataKey="v" stackId="w" isAnimationActive={false} radius={2}>
                   {fall.map(r => <Cell key={r.k} fill={r.k === "result" ? (last.result >= 0 ? "var(--ux-win)" : "var(--ux-loss)") : FIN_CLR[r.k]} />)}
-                  <LabelList dataKey="lab" position="top" fill="var(--ux-text)" fontSize={12} fontWeight={600} fontFamily="AviumNumerals, 'Neue Montreal', sans-serif" />
+                  <LabelList dataKey="lab" position="top" fill="var(--ux-text)" fontSize={12} fontWeight={600} fontFamily="'Avium Sans', 'Neue Montreal', sans-serif" />
                 </Bar>
               </BarChart></ResponsiveContainer></div>
           </section>
@@ -23831,7 +23831,7 @@ export default function App() {
     const word = splitSurname(m.name).last.toUpperCase();
     const wordClr = kit?.secondaryColor && String(kit.secondaryColor).toLowerCase() !== String(kit.primaryColor || "").toLowerCase() ? kit.secondaryColor : ink;
     const age = m.born ? ageOf(m.born) : null, crests = [natT, m.club, m.nt].filter((t, i, a) => t && a.indexOf(t) === i);
-    const rec = regLoading ? null : uxMgrRec(m), wins = [["Club Win %", uxWinOf(rec?.club), rec?.club], ["NT Win %", uxWinOf(rec?.nt), rec?.nt]];
+    const rec = regLoading ? null : uxMgrRec(m), wins = [["Club Win %", uxWinOf(rec?.club), rec?.club], ["National Team Win %", uxWinOf(rec?.nt), rec?.nt]];
     // The side the Tactics panel shows: his club, unless he has two and picked his national side.
     const want = uxMgSide.id === m.id ? uxMgSide.k : "club", side = sides.length > 1 ? (want === "nt" ? m.nt : m.club) : sides[0] || null;
     const xi = side ? (side.squad || buildSquad(side.formation || "4-3-3", null)).filter(p => !p.bench) : [];
@@ -23920,7 +23920,7 @@ export default function App() {
                   {[["P", "Played"], ["W", "Won"], ["D", "Drawn"], ["L", "Lost"], ["GF", "Goals For"], ["GA", "Goals Against"]].map(([h, t]) => <th key={h} className="ux-n" title={t}>{h}</th>)}<th>Form</th></tr></thead>
                 <tbody>{sideRows.map(x => (
                   <tr key={x.t.id} className="ux-link ux-tall" onClick={() => openTeam(x.t)}>
-                    <td title={x.t.name}><div className="ux-tc"><TeamCrest team={x.t} size={24} /><span><b className="ux-code" style={mono}>{x.t.code}</b><small className="ux-dim">{x.isNT ? "NT" : "Club"}</small></span></div></td>
+                    <td title={x.t.name}><div className="ux-tc"><TeamCrest team={x.t} size={24} /><span><b>{x.t.name}</b><small className="ux-dim">{x.isNT ? "National Team" : "Club"}</small></span></div></td>
                     <td className="ux-c">{uxBadge(x.t.skill)}</td>
                     <td>{x.isNT ? (x.afa ? <>{ordinal(x.afa)} <span className="ux-dim">AFA Rankings</span></> : <span className="ux-dim">&#8211;</span>)
                       : x.res?.league ? <>{ordinal(x.res.pos)} <span className="ux-dim" style={mono}>{uxSeasonName(x.s)}</span></> : <span className="ux-dim">&#8211;</span>}</td>
@@ -23937,7 +23937,7 @@ export default function App() {
                       {two && <td title={f.side.name}><div className="ux-tc"><TeamCrest team={f.side} size={16} /><b className="ux-code" style={mono}>{f.side.code}</b></div></td>}
                       <td className="ux-comp" style={mono}>{f.comp}</td>
                       <td className="ux-dim" style={mono}>{uxStageAbbr(f.stage, f.h2)}</td>
-                      <td title={f.opp}><div className="ux-tc">{ot && <TeamCrest team={ot} size={16} />}<b className="ux-opp">{ot?.code || abbr(f.opp)}</b><span className="ux-dim">{ot?.name || f.opp}</span></div></td>
+                      <td title={ot?.name || f.opp}><div className="ux-tc">{ot && <TeamCrest team={ot} size={16} />}<span>{ot?.name || f.opp}</span></div></td>
                       <td className="ux-c ux-dim">{f.home ? "H" : "A"}</td>
                       <td className="ux-n"><span className={"ux-res ux-" + f.o} style={mono} title={f.pens ? `Penalties ${f.pens[0]}-${f.pens[1]}` : undefined}>
                         {f.pens && f.o === "w" && <small className="ux-res-pl">P</small>}{f.us}-{f.them}{f.pens && f.o !== "w" && <small className="ux-res-pr">P</small>}</span></td>
@@ -25634,7 +25634,7 @@ export default function App() {
                   return [...by.values()].map(([w, ms]) => [w, ms.join(", ")]); };
                 const scorers = (sd) => { const L = scorerLines(sd), n = L.length; if (!n) return null;
                   const rows = Math.min(n, 4), nc = Math.ceil(n / rows);
-                  const est = Math.max(...L.map(([w, ms]) => ftTextW(w, "700 12.5px 'Neue Montreal', Inter, sans-serif") + ftTextW(ms, "400 11.5px AviumNumerals, 'Neue Montreal', sans-serif") + 7));
+                  const est = Math.max(...L.map(([w, ms]) => ftTextW(w, "700 12.5px 'Avium Sans', 'Neue Montreal', Inter, sans-serif") + ftTextW(ms, "400 11.5px 'Avium Sans', 'Neue Montreal', sans-serif") + 7));
                   const cw = Math.floor(Math.min((CX - 40) / nc, Math.max(120, est + 22)));
                   return Array.from({ length: nc }, (_, c) => (
                     <div key={sd + c} className={"ux-ft2-sl" + (sd === "home" ? " ux-hm" : "")}
@@ -25685,7 +25685,7 @@ export default function App() {
                 const groups = [];
                 for (const e of [...tev].sort((a, b) => a.at - b.at)) { const x = xOf(e.at), g = groups.findLast(q => q.sd === e.side);
                   if (g && x - g.x < 28) g.items.push(e); else groups.push({ sd: e.side, x, items: [e] }); }
-                const bare = { home: false, away: false }, NF = "700 12.5px 'Neue Montreal', Inter, sans-serif";
+                const bare = { home: false, away: false }, NF = "700 12.5px 'Avium Sans', 'Neue Montreal', Inter, sans-serif";
                 const same = (a, b) => a.min === b.min && (a.add || 0) === (b.add || 0);
                 const itemW = (e, i, all) => (i && !same(e, all[i - 1]) ? PW + 8 : 0) + 8 + 12 + (bare[e.side] ? 0 : 6 + ftTextW(e.who, NF));
                 // (A label that fits nowhere is placed FIRST on the next try, before the side loses its names: the last event of
