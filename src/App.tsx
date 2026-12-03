@@ -66,7 +66,7 @@ import { gifPalette, gifWriter } from "./gif";
 import { shotBlob, shotWarm } from "./shot.js";
 import { DOCS, DOC_MOVED, TRAIT_DOC, TRAIT_FAM_DOC, POS_NAME } from "./docs.js";
 import { NAME_SUFFIX, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, titleCaseWord } from "./data/schema.js";
-import { CFG as ME_CFG, ME_DT, meRefInit, meTlInit, meTlStep, meTlWalk, meTlPark, meTlPack, ME_DEF_FORM, ME_MIND_PRICE, ME_STYLE_DEF, STYLE_PRESET, meStrategyOf, ME_ET_TICKS, ME_HALF_W, ME_INJURY, ME_INJ_SEASON, ME_MATCH_TICKS, ME_RED_WHY, ME_TPM, PITCH_L, PITCH_W, meAdded, meAddedMin, meBallStep, meDead, meDir, meFinalise, meGoalX, meInit, meMinute, meOther, mePickInjury, mePkInit, mePkLineUp, mePkNext, mePkResult, mePkSetup, mePkTaker, mePkTally, mePkTick, meSPShape, meShootout, meSub, meTick, ROLE_NAME, meStyleDef, meManagersPreMatch, meCelebT, ME_SIM_MIN, meAttrs, meBadgeFx, aerialOf } from "./engine";
+import { CFG as ME_CFG, ME_DT, meRate, meRefInit, meTlInit, meTlStep, meTlWalk, meTlPark, meTlPack, ME_DEF_FORM, ME_MIND_PRICE, ME_STYLE_DEF, STYLE_PRESET, meStrategyOf, ME_ET_TICKS, ME_HALF_W, ME_INJURY, ME_INJ_SEASON, ME_MATCH_TICKS, ME_RED_WHY, ME_TPM, PITCH_L, PITCH_W, meAdded, meAddedMin, meBallStep, meDead, meDir, meFinalise, meGoalX, meInit, meMinute, meOther, mePickInjury, mePkInit, mePkLineUp, mePkNext, mePkResult, mePkSetup, mePkTaker, mePkTally, mePkTick, meSPShape, meShootout, meSub, meTick, ROLE_NAME, meStyleDef, meManagersPreMatch, meCelebT, ME_SIM_MIN, meAttrs, meBadgeFx, aerialOf } from "./engine";
 // AFTER the last import, deliberately: the harness builder strips everything up to and including
 // it, and a re-export sitting among the imports goes with them.
 export { runPositionalMatch, simJob, simPositionalMatch, subCapFor } from "./sim/core";
@@ -8339,7 +8339,7 @@ export default function App() {
   // you pick. Leaving the match behind is the same three lines every time, so it is written once.
   const meLeave = (toTournament) => {
     meStop(); meRef.current = null; meTourn.current = null;
-    setTLiveTarget(null); setMeView("setup"); setMePanel(null);
+    setTLiveTarget(null); setMeView("setup"); setMePanel(null); setLmResume(null);
     if (toTournament) setTab("tournament");
     setMeFrame(f => f + 1);
   };
@@ -9037,7 +9037,99 @@ export default function App() {
     }
   };
   const meStop = () => { if (meTimer.current) clearInterval(meTimer.current); meTimer.current = null; meAcc.current = 0; setMeRunning(false); };
+  // RESUMING A MATCH THAT WAS LOST (Moukden and Kirin, 3 December 2026: "restore the game to its state and have me be able
+  // to play it"). A match lives only in this page, so a page that dies takes it with it. This starts the fixture again at
+  // the minute it was lost as it stood then: the clock (the second half when past 45), the substitutions already made, the
+  // goals with their scorers and assists, and every man's legs, ratings and the match's numbers as an unseen run of the
+  // same fixture to that minute, making the same changes, left them. Its own goals are taken back out of the ratings, and
+  // a rating the user names is held to at that minute.
+  // rs: { min, goals: [{ side, name, assist, min }], subs: [{ side, on, off, min }], pins: [{ side, name, r }] }
+  const meResumeAt = (m, rs) => {
+    const P = ME_MATCH_TICKS / 90, M = Math.max(1, Math.min(89, Math.round(+rs.min || 0)));
+    const T = Math.round(M >= 45 ? (ME_MATCH_TICKS >> 1) + (M - 45) * P : M * P);
+    const at = (min) => Math.max(1, Math.min(T - 1, Math.round(Math.max(1, Math.min(M, +min || M)) * P)));
+    const subs = (rs.subs || []).filter(x => x.on && x.off).map(x => ({ ...x, t: at(x.min) })).sort((x, y) => x.t - y.t);
+    const goals = (rs.goals || []).filter(x => x.name).map(x => ({ ...x, mn: Math.max(1, Math.min(M, Math.round(+x.min || M))) })).sort((x, y) => x.mn - y.mn);
+    const subIn = (st, x, out) => {
+      const i = (st.players[x.side] || []).findIndex(p => p && p.name === x.off), j = (st.bench?.[x.side] || []).findIndex(p => p && p.name === x.on);
+      if (i < 0 || j < 0) return null;
+      const gone = st.players[x.side][i];
+      if (!meSub(st, x.side, i, j, out)) return null;
+      const inn = st.players[x.side][i]; inn.x = gone.x; inn.y = gone.y; inn._px = gone.x; inn._py = gone.y;
+      return inn;
+    };
+    // The unseen run: the managers make no changes of their own, only the ones that were made. A run that scores or sends a
+    // man off is run once more (each takes a few seconds), and the less eventful kept; its goals come out of the ratings below.
+    let g = null, best = 1e9;
+    for (let k = 0; k < 2; k++) {
+      const h = meBuild(); if (!h) break;
+      h.out.fx = undefined; h.s.subCap = { home: 0, away: 0 };
+      let si = 0;
+      for (let t = 0; t < T; t++) {
+        while (si < subs.length && subs[si].t <= t) { h.s.mePos.tick = t; subIn(h.s, subs[si], null); si++; }
+        h.out.min = meMinute(t); h.t = t; meTick(h.s, h.rng, h.out); meMomTick(h);
+      }
+      const red = ["home", "away"].reduce((n, sd) => n + [...(h.s.players[sd] || []), ...(h.s.subbedOff?.[sd] || [])].filter(p => p && p.rc).length, 0);
+      const score = h.out.goals.home + h.out.goals.away + 3 * red;
+      if (score < best) { g = h; best = score; }
+      if (!score) break;
+    }
+    // The restart, here: the changes made, at their own minutes.
+    const o = m.out;
+    for (const x of subs) { m.s.mePos.tick = x.t; o.min = Math.min(M, Math.round(x.t / P)); o.add = 0; subIn(m.s, x, o); }
+    m.t = T; m.s.mePos.tick = T; o.min = M; o.add = 0; if (o.fx) o.fx.length = 0; o.evt = null;
+    if (M >= 45) { m.htDone = true; m.htAt = ME_MATCH_TICKS >> 1; m.htAdd = 0; m.h2 = true; m.s.mePos.h2 = true; }
+    m.subSeen = { home: m.s.subbedOff?.home?.length || 0, away: m.s.subbedOff?.away?.length || 0 };
+    m.tl = meTlInit(m.s, o);
+    const menOf = (st, sd) => [...(st.players[sd] || []), ...(st.subbedOff?.[sd] || []), ...(st.bench?.[sd] || [])].filter(Boolean);
+    if (g) {
+      // Legs, ratings and each man's numbers, less what the run's own goals paid.
+      for (const sd of ["home", "away"]) {
+        const by = new Map(menOf(g.s, sd).map(p => [p.name, p]));
+        for (const p of menOf(m.s, sd)) {
+          const q = by.get(p.name); if (!q || (p._onAt === undefined && m.s.bench?.[sd]?.includes(p))) continue;
+          const c = { ...(q._rc || {}) }, fake = (c.g || 0) + (c.gp || 0) + (c.a || 0); delete c.g; delete c.gp; delete c.a;
+          if (q.stamina != null) p.stamina = q.stamina;
+          p._rr = (q._rr ?? 6.5) - fake; p._rc = c; p.rating = Math.max(3, Math.min(10, +p._rr.toFixed(2)));
+          for (const k of ["passOk", "prog", "cc", "defActs", "saves", "chances", "_gxF"]) if (q[k] != null) p[k] = q[k];
+        }
+      }
+      for (const k of ["poss", "shots", "onTarget", "saves", "corners", "fouls", "passSide", "passOkSide", "possX", "passFwd"])
+        if (g.out[k] && typeof g.out[k] === "object") o[k] = { ...g.out[k] };
+      for (const k of ["passes", "passOk", "passFail", "tackles", "carries", "clears", "inplay", "blocked"]) if (typeof g.out[k] === "number") o[k] = g.out[k];
+      if (g.out.xgS) o.xgS = { ...g.out.xgS };
+      if (g.s.mePos.xgT) m.s.mePos.xgT = { ...g.s.mePos.xgT };
+      for (const sd of ["home", "away"]) o.shots[sd] -= g.out.goals[sd] || 0;   // the run's own goals were shots that went in
+    }
+    const mm = m.mom = g?.mom ? { ...g.mom, g: [], gs: { home: 0, away: 0 } } : { b: Array.from({ length: M }, () => ({ h: 0, a: 0 })), g: [], xg: { home: 0, away: 0 }, gs: { home: 0, away: 0 } };
+    const C = ME_CFG, find = (sd, nm) => nm ? menOf(m.s, sd).find(p => p.name === nm) || null : null;
+    const feed = [];
+    for (const x of goals) {
+      const sd = x.side, p = find(sd, x.name), a = find(sd, x.assist);
+      const nm = p ? p.fullName || p.name : x.name;
+      o.goals[sd]++; o.shots[sd]++; o.onTarget[sd]++;
+      if (m.s.mePos.goals) m.s.mePos.goals[sd]++;
+      if (p) { p.goals = (p.goals || 0) + 1; meRate(p, C.rateGoal * (1 - C.rateGoalXgW * C.rateGoalXgDef), "g"); meRate(p, C.rateGoalPos?.[p.pos] ?? 0, "gp"); }
+      if (a && a !== p) { a.assists = (a.assists || 0) + 1; meRate(a, C.rateAssist, "a"); }
+      (o.scorers = o.scorers || { home: [], away: [] })[sd].push({ name: p ? p.name : nm, full: nm, assist: a ? a.name : null, min: x.mn, add: 0, pen: false });
+      feed.push({ min: x.mn, add: 0, side: sd, k: "goal", txt: nm + (a && a !== p ? ` (${a.fullName || a.name})` : "") });
+      mm.g.push({ i: x.mn, side: sd });
+    }
+    o.feed = [...(o.feed || []), ...feed].sort((x, y) => y.min - x.min);
+    mm.gs = { home: o.goals.home, away: o.goals.away }; m.gH = o.goals.home; m.gA = o.goals.away;
+    // A rating named for this minute: the man's running total moved until the full-time reading of it, taken now, is that.
+    for (const pin of rs.pins || []) {
+      const p = find(pin.side, pin.name), want = +pin.r; if (!p || !(want >= 3 && want <= 10)) continue;
+      const read = (d) => { const q = { ...p, _rr: (p._rr ?? 6.5) + d, _rc: { ...(p._rc || {}) } };
+        const st = { players: { [pin.side]: [q], [meOther(pin.side)]: [] }, subbedOff: { home: [], away: [] }, mePos: { ...m.s.mePos, tick: T } };
+        meFinalise(st); return q.rating; };
+      let lo = -6, hi = 6;
+      for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (read(mid) < want) lo = mid; else hi = mid; }
+      meRate(p, (lo + hi) / 2, "pin");
+    }
+  };
   const meKick = () => { meStop(); meRef.current = meBuild();
+                         if (meRef.current && lmResume) meResumeAt(meRef.current, lmResume);
                          if (meRef.current) { setMeView("live"); setMePanel(null); } setMeFrame(f => f + 1); };
   const meStep = (n) => {
     const m = meRef.current; if (!m) return;
@@ -9565,6 +9657,8 @@ export default function App() {
   // viewport with nothing scrolling, and these two are the only blocks whose height is unbounded.
   const [lmPanel, setLmPanel] = useState(null);
   const [lmStartScore, setLmStartScore] = useState([0, 0]);
+  // A match started again at the minute it was lost: { min, home: [{ name, min }], away: [...] } (meResumeAt).
+  const [lmResume, setLmResume] = useState(null);
   const [manualSub, setManualSub] = useState({side:null,off:null});
   const [preSwap, setPreSwap] = useState({side:null,off:null});
   const [gvReplayKeys, setGvReplayKeys] = useState({});
@@ -10887,6 +10981,10 @@ export default function App() {
       return `${REGISTRY}/live?built=${sha}` + (liveEd.current ? `&r=${encodeURIComponent(st.requests || "")}` : "") + (ARTERRA ? "" : `&d=${encodeURIComponent(st.drafts || "")}`); };
     const ask = async (force = false) => {
       if (busy || document.visibilityState !== "visible" || !UNI.active) return;
+      // NOTHING MOVES UNDER A MATCH (Moukden and Kirin, 3 December 2026: the Nations League final went black twice on
+      // stream, each time a minute after somebody saved in the registry). A match on, parked or at full time holds the
+      // records it kicked off with; what main changed comes in at the first poll after it is left.
+      if (meRef.current) return;
       if (!force && Date.now() - last < 15e3) return;
       busy = true; last = Date.now();
       try {
@@ -23959,6 +24057,44 @@ export default function App() {
           {lm2ndLeg && uxTog("Away Goals", lmAwayGoals, setLmAwayGoals)}</div>
         {lm2ndLeg && uxFRow("First Leg", firstLeg)}</>)}
       </div>), false, "m-rules");
+    // Resume From: a match lost mid-way started again at its minute (meResumeAt). Its goals (scorer, assist, minute), the
+    // changes already made (on, off, minute) and any rating to hold at that minute, each side's off its own sheet.
+    const rsMen = (side, which) => [...(which !== "bench" ? sh[side]?.xi || [] : []), ...(which !== "xi" ? sh[side]?.bench || [] : [])].filter(p => p && p.name);
+    const rsSel = (label, value, men, onChange, none) => (
+      <select className="ux-in" aria-label={label} value={value || ""} onChange={e => onChange(e.target.value)}>
+        {none && <option value="">{none}</option>}
+        {men.map(p => <option key={p.name} value={p.name}>{p.fullName || p.name}</option>)}</select>);
+    const rsList = (key, side, make, row) => {
+      const t = side === "home" ? hT : aT, all = lmResume?.[key] || [], mine = all.filter(x => x.side === side);
+      const put = (next) => setLmResume(r => ({ ...r, [key]: [...(r[key] || []).filter(x => x.side !== side), ...next] }));
+      const what = { goals: "Goals", subs: "Substitutions", pins: "Ratings" }[key];
+      return (<>
+        {uxFRow(`${t.code} ${what}`, uxNumIn(`${t.name} ${what}`, mine.length, v => { const n = Math.max(0, Math.min(key === "subs" ? 5 : 9, +v || 0));
+          put(Array.from({ length: n }, (_, i) => mine[i] || make())); }, false, 9))}
+        {mine.map((x, i) => uxFRow(`${t.code} ${what} ${i + 1}`, row(x, i, (patch) => put(mine.map((y, j) => (j === i ? { ...y, ...patch } : y))), t)))}
+      </>);
+    };
+    const rsMin = (label, v, set) => uxNumIn(label, v, set, !(+v >= 1 && +v <= 89), 89);
+    const rsBlock = (side) => (<>
+      {rsList("goals", side, () => ({ side, name: rsMen(side)[0]?.name || "", assist: "", min: lmResume?.min || 1 }), (x, i, set, t) => (<>
+        {rsSel(`${t.name} Goal ${i + 1} Scorer`, x.name, rsMen(side), v => set({ name: v }))}
+        {rsSel(`${t.name} Goal ${i + 1} Assist`, x.assist, rsMen(side), v => set({ assist: v }), "No Assist")}
+        {rsMin(`${t.name} Goal ${i + 1} Minute`, x.min, v => set({ min: v }))}</>))}
+      {rsList("subs", side, () => ({ side, on: rsMen(side, "bench")[0]?.name || "", off: rsMen(side, "xi")[0]?.name || "", min: 60 }), (x, i, set, t) => (<>
+        {rsSel(`${t.name} Substitution ${i + 1} On`, x.on, rsMen(side, "bench"), v => set({ on: v }))}
+        <span className="ux-dim">For</span>
+        {rsSel(`${t.name} Substitution ${i + 1} Off`, x.off, rsMen(side), v => set({ off: v }))}
+        {rsMin(`${t.name} Substitution ${i + 1} Minute`, x.min, v => set({ min: v }))}</>))}
+      {rsList("pins", side, () => ({ side, name: rsMen(side, "xi")[0]?.name || "", r: 7 }), (x, i, set, t) => (<>
+        {rsSel(`${t.name} Rating ${i + 1} Player`, x.name, rsMen(side), v => set({ name: v }))}
+        <input type="number" className="ux-in ux-in-num" aria-label={`${t.name} Rating ${i + 1}`} min={3} max={10} step={0.1} value={x.r}
+          onChange={e => set({ r: e.target.value === "" ? "" : +e.target.value })} /></>))}
+    </>);
+    const resume = !m && hT && aT ? uxPanel("Resume From", uxTog("Resume", !!lmResume, v => setLmResume(v ? { min: 85, goals: [], subs: [], pins: [] } : null)), lmResume ? (
+      <div className="ux-fbody ux-mrules ux-mresume">
+        {uxFRow("Minute", rsMin("Resume Minute", lmResume.min, v => setLmResume(r => ({ ...r, min: v }))))}
+        {rsBlock("home")}{rsBlock("away")}
+      </div>) : null, false, "m-resume") : null;
     // A pitch column is as wide as a pitch the window's height allows, at a real pitch's widest (75 by 100 metres), so the
     // pitch fills its panel; the middle takes what is left.
     const PW = "minmax(0, calc((100vh - 280px) * 0.75 + 26px))";
@@ -23966,7 +24102,7 @@ export default function App() {
       <div className="ux-body ux-mbody" style={{ gridTemplateColumns: `${PW} minmax(300px, 1fr) ${PW}`, gridTemplateRows: "auto minmax(0, 1fr)" }}>
         {banner}
         <div className="ux-col">{sheet(hT, "home")}</div>
-        <div className="ux-col">{strength}{form}{h2h}{rules}</div>
+        <div className="ux-col">{strength}{form}{h2h}{rules}{resume}</div>
         <div className="ux-col">{sheet(aT, "away")}</div>
       </div>);
   };

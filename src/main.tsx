@@ -7,6 +7,23 @@ import './ui.css'
 // in a frame of its own; a frame's address says which it is (?universe=avium, ?universe=arterra), and that copy is the
 // app. The app is loaded only where it runs, so the shell stays a few lines.
 const root = ReactDOM.createRoot(document.getElementById('root')!)
+// A PAGE THAT BREAKS SAYS SO (Moukden and Kirin, 3 December 2026: the Nations League final went black on stream). An error
+// while drawing took the whole page down to an empty screen with no word of what had happened; this shows the error itself.
+class Guard extends React.Component<{ children: React.ReactNode }, { err: unknown }> {
+  state = { err: null as unknown }
+  static getDerivedStateFromError(err: unknown) { return { err } }
+  componentDidCatch(err: unknown, info: React.ErrorInfo) { console.error('The page broke', err, info?.componentStack) }
+  render() {
+    const e = this.state.err as { stack?: string } | null
+    if (!e) return this.props.children
+    return (
+      <div style={{ padding: 24, minHeight: '100vh', boxSizing: 'border-box', background: 'var(--ux-bg, #101114)', color: 'var(--ux-text, #e8e6e3)', font: '14px/1.5 system-ui, sans-serif' }}>
+        <h1 style={{ fontSize: 18, margin: '0 0 8px' }}>The Page Broke</h1>
+        <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12, opacity: 0.8, margin: '0 0 12px' }}>{String(e.stack || e)}</pre>
+        <button type="button" onClick={() => window.location.reload()}>Reload</button>
+      </div>)
+  }
+}
 // THE RECORDS AS MAIN HAS THEM NOW (src/data/live.js): the registry says what has changed since the commit this build was
 // made from, and the app lays it over the records it carries. It waits for the answer only so long, then loads with
 // what it has and takes the change when it comes (the App's live poll). A local build knows no commit and asks nothing.
@@ -55,6 +72,6 @@ if (params.has('universe') && !inFrame) {
   window.location.replace(`${window.location.pathname}${q ? `?${q}` : ''}${h}`)
 } else if (params.has('universe'))
   live().then((d) => { (globalThis as any).__aviumLive = d; return import('./App') })
-    .then(({ default: App }) => root.render(<React.StrictMode><App /></React.StrictMode>))
+    .then(({ default: App }) => root.render(<React.StrictMode><Guard><App /></Guard></React.StrictMode>))
 else
   import('./Shell').then(({ default: Shell }) => root.render(<Shell />))
