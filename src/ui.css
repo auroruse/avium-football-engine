@@ -992,7 +992,10 @@
 .ux-brk-fit .ux-fx { -webkit-mask-image: none; mask-image: none; }
 @container (min-width: 140px) { .ux-brk-fit .ux-tie-nm { display: inline; } .ux-brk-fit .ux-tie-cd { display: none; }
   .ux-brk-fit .ux-fx { -webkit-mask-image: var(--ux-fade); mask-image: var(--ux-fade); }
-  .ux-brk-fit .ux-tie-s { grid-template-columns: 14px minmax(0, 1fr) auto auto; } .ux-brk-fit .ux-tie-s > small { display: inline; } }
+  .ux-brk-fit .ux-tie-s { grid-template-columns: 14px minmax(0, 1fr) auto auto; } }
+/* A two-legged tie's legs only where a column has room for them beside the name (Moukden and Kirin, 3 December 2026:
+   "Majority of names are cut off"); otherwise the aggregate alone, the legs on hover. */
+@container (min-width: 240px) { .ux-brk-fit .ux-tie-s > small { display: inline; } }
 /* The upper bracket's middle: its final level with the two semi-finals, the grand final under it. */
 .ux-brk-fit .ux-brk-mid .ux-brk-ties { display: grid; grid-template-rows: 1fr auto 1fr; grid-template-columns: minmax(0, 1fr); }
 /* A refusal or a failed save: a note in the corner until it is clicked away. */
@@ -3562,3 +3565,23 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-nlg-confs > table { box-shadow: 1px 0 0 var(--ux-line), 0 1px 0 var(--ux-line); }
 .ux-tbl tbody tr.ux-z-cwc td:first-child { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ux-gold) 70%, #b06a1a); }
 .ux-tbl tbody tr.ux-z-cws td:first-child { box-shadow: inset 3px 0 0 #aab6c8; }
+/* THE EXPORTS (App.tsx uxShotHost): laid out off screen as the app draws them, then taken as a picture. */
+.ux-shot { position: fixed; left: -40000px; top: 0; width: max-content; padding: 24px; box-sizing: border-box; pointer-events: none; }
+.ux-shot-h { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin: 0 2px 14px; }
+.ux-shot-h .ux-pt:first-child { font-size: 22px; }
+.ux-shot-grid { display: grid; gap: 14px; align-items: start; }
+.ux-shot-grid .ux-panel { min-height: 0; }
+.ux-shot-brk { padding-top: 10px; }
+.ux-shot-halves { display: grid; gap: 14px; }
+.ux-shot-halves .ux-brk.ux-brk-fit.ux-brk-full { justify-content: center; }
+.ux-shot-halves .ux-shot-brk { padding-top: 0; }
+/* The bracket for a picture: every row full height and every card one width (Moukden and Kirin, 3 December 2026: "cards
+   need to have constant size"), a full name fading where it would run into the score and any shoot-out beside it. */
+.ux-brk.ux-brk-fit.ux-brk-full { --r: 26px; height: auto; min-height: 0; justify-content: flex-start; }
+.ux-brk-full .ux-brk-col { flex: none; width: 196px; min-width: 0; max-width: none; container-type: normal; }
+.ux-brk-full .ux-tie-s { grid-template-columns: 14px minmax(0, 1fr) auto auto; column-gap: 0; }
+.ux-brk-full .ux-fx { -webkit-mask-image: var(--ux-fade); mask-image: var(--ux-fade); }
+.ux-brk-full .ux-tie-nm { display: inline; }
+.ux-brk-full .ux-tie-s > small, .ux-brk-full .ux-tie-s > b { margin-left: 6px; }
+.ux-brk-full .ux-tie-cd { display: none; }
+.ux-brk-full .ux-tie-s > small { display: inline; }

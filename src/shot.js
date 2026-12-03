@@ -61,7 +61,9 @@ export function shotWarm(el) {
 // The element as a PNG: `width` x `height` CSS pixels drawn at `scale`, its own position overridden by `rootStyle`, and any
 // custom property it inherits overridden by `vars` (Full Time passes --app-zoom: 1, or the window's zoom on .app-body, rebuilt
 // round the copy, would draw it that much smaller than its box).
-export async function shotBlob(el, { width, height, scale = 1, rootStyle = {}, vars = {}, background } = {}) {
+// `bgOf` is an element whose own background (the theme's ground behind the app, say) is laid behind the picture, its
+// images embedded like any other.
+export async function shotBlob(el, { width, height, scale = 1, rootStyle = {}, vars = {}, background, bgOf } = {}) {
   const fontText = fontCSS(el);
   const copy = el.cloneNode(true);
   for (const [k, v] of Object.entries(rootStyle)) copy.style.setProperty(k.replace(/[A-Z]/g, c => "-" + c.toLowerCase()), v);
@@ -92,11 +94,19 @@ export async function shotBlob(el, { width, height, scale = 1, rootStyle = {}, v
   for (const at of document.documentElement.attributes) if (at.name.startsWith("data-")) root.setAttribute(at.name, at.value);
   for (const p of INHERITED) root.style.setProperty(p, ps.getPropertyValue(p));
   for (let i = 0; i < es.length; i++) if (es[i].startsWith("--")) root.style.setProperty(es[i], es.getPropertyValue(es[i]));
-  // A picture has nothing behind it for the glass to show (App.tsx, LIQUID GLASS), so its panels are drawn solid.
-  for (const k of ["--ux-glass", "--ux-glass-pop", "--ux-cover"]) root.style.setProperty(k, "var(--chrome-panel)");
+  // A picture has nothing behind it for the glass to show (App.tsx, LIQUID GLASS), so its panels are drawn solid; one with
+  // the theme's ground laid behind it (bgOf) keeps them see-through, as the app has them.
+  if (!bgOf) for (const k of ["--ux-glass", "--ux-glass-pop", "--ux-cover"]) root.style.setProperty(k, "var(--chrome-panel)");
   for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
   root.style.width = width + "px"; root.style.height = height + "px"; root.style.overflow = "hidden";
   if (background) root.style.background = background;
+  if (bgOf) {
+    const bs = getComputedStyle(bgOf);
+    for (const p of ["background-color", "background-size", "background-position", "background-repeat", "background-origin", "background-clip"])
+      root.style.setProperty(p, bs.getPropertyValue(p));
+    const bi = bs.getPropertyValue("background-image");
+    if (bi && bi !== "none") jobs.push(inlineURLs(bi).then(x => root.style.setProperty("background-image", x)));
+  }
   const style = document.createElement("style");
   root.appendChild(style); root.appendChild(inner);
   await Promise.all(jobs);

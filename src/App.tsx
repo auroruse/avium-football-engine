@@ -2180,11 +2180,6 @@ function buildKnockoutRandom(teams, hasTP, rng) {
   return buildKOShell(first, hasTP);
 }
 
-// Bracket SVG export (exportBracket/exportDEBracket) is a standalone downloaded file
-// opened outside the app's DOM, so var(--chrome-*) references in the generated markup
-// never resolve — same root cause as the font, just missed when that was fixed. Single
-// source of truth for the literal fallback values, mirrored from theme.css, applied via
-// a find/replace pass over the finished SVG string right before each Blob is created.
 // Theme ids are the banner filenames in public/avium/banners. null is a rule in the picker, not a theme.
 // The five World Cup themes (1932 to 1936) were removed on 1 December 2026 to make way for a Nichirin theme.
 // THE THEMES IN TWO GROUPS (Moukden and Kirin, 2 December 2026): Standard, a ground and colours only (theme.css), and Special,
@@ -2218,72 +2213,6 @@ const OLD_THEMES = { nl1: "nichirin", nl2: "nichirin", stsc: "nichirin" };
 // The competitions outside the Nichirin set that ship a long banner, for the full-time line.
 const LINE_ART_OF = { "Club World Cup": "cwc", "Club World Shield": "cws", "Nations League": "natl" };
 const themeArtSrc = (id, line) => `${import.meta.env.BASE_URL}avium/banners/${id}${line && THEME_LINE_ART.has(id) ? "-line" : ""}.png`;
-// A var() that survives into a standalone .svg is invalid at computed-value time, and an invalid
-// fill falls back to black — which is exactly how the winner names and TBD exported black while
-// the four colours the old hand-kept substitution list happened to cover came out right. Resolving
-// against the live element covers every var the SVG uses, including any added later.
-const inlineVars = (svg) => {
-  const cs = getComputedStyle(document.querySelector(".app-root") || document.documentElement);
-  return svg.replace(/var\(--[\w-]+\)/g, (m) => cs.getPropertyValue(m.slice(4, -1)).trim() || m);
-};
-// THE BRACKET AS A PICTURE (Moukden and Kirin, 15 October 2026: "Can the bracket export be a png instead of a svg"). The SVG
-// is drawn onto a canvas and saved as a PNG. An SVG drawn as an image cannot reach the page's web fonts, so every @font-face
-// the page holds for a family it names is fetched and written into it first, and one that cannot be fetched falls back down
-// the stack as it would on a page without it. Twice the size for sharp text, held under sixteen million pixels, which is
-// the most a Safari canvas will draw.
-const svgFontFaces = async (families) => {
-  const want = new Set(families.map(f => f.trim().replace(/^['"]|['"]$/g, "").toLowerCase()));
-  const faces = [];
-  const walk = async (sheet) => {
-    let rules;
-    try { rules = sheet.cssRules; }
-    catch { if (sheet.href) try { for (const m of (await (await fetch(sheet.href)).text()).matchAll(/@font-face\s*{[^}]*}/g)) faces.push([m[0], sheet.href]); } catch {}
-            return; }
-    for (const r of rules) {
-      if (r instanceof CSSImportRule && r.styleSheet) await walk(r.styleSheet);
-      else if (r instanceof CSSFontFaceRule) faces.push([r.cssText, sheet.href || location.href]);
-    }
-  };
-  for (const sh of [...document.styleSheets]) await walk(sh);
-  let css = "";
-  for (const [block, base] of faces) {
-    const fam = (block.match(/font-family\s*:\s*([^;}]+)/i)?.[1] || "").trim().replace(/^['"]|['"]$/g, "").toLowerCase();
-    if (!want.has(fam)) continue;
-    const urls = [...block.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].map(m => m[1]);
-    const u = urls.find(x => /woff2/i.test(x)) || urls[0];
-    if (!u) continue;
-    try {
-      const blob = await (await fetch(new URL(u, base))).blob();
-      const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob); });
-      css += block.replace(/src\s*:[^;}]+;?/i, `src:url(${data});`);
-    } catch {}
-  }
-  return css;
-};
-const downloadSvgPng = async (svg, name, families) => {
-  const css = await svgFontFaces(families).catch(() => "");
-  const s = css ? svg.replace(/(<svg[^>]*>)/, `$1<defs><style>${css}</style></defs>`) : svg;
-  const w = +(svg.match(/width="([\d.]+)"/)?.[1] || 0), h = +(svg.match(/height="([\d.]+)"/)?.[1] || 0);
-  if (!w || !h) return;
-  const src = URL.createObjectURL(new Blob([s], { type: "image/svg+xml" }));
-  try {
-    const img = new Image();
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = src; });
-    await new Promise(res => setTimeout(res, 120));            // an embedded font can still be settling when the image loads
-    const k = Math.min(2, Math.sqrt(16e6 / (w * h))), c = document.createElement("canvas");
-    c.width = Math.round(w * k); c.height = Math.round(h * k);
-    const g = c.getContext("2d"), bg = svg.match(/<svg[^>]*style="background:([^";]+)/)?.[1];
-    g.scale(k, k);
-    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
-    g.drawImage(img, 0, 0, w, h);
-    const png = await new Promise(res => c.toBlob(res, "image/png"));
-    if (!png) return;
-    const a = document.createElement("a"), href = URL.createObjectURL(png);
-    a.href = href; a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(href); }, 100);
-  } finally { URL.revokeObjectURL(src); }
-};
-
 function chromeExportColors(uiTheme) {
   if (uiTheme === "nichirin") return { panel: "#121016", border: "#2a2430", muted: "#9a98a6", brand: "#ba0028" };
   if (uiTheme === "cwc" || uiTheme === "cws") return { panel: "#0a1450", border: "#233282", muted: "#a3b1dd", brand: uiTheme === "cwc" ? "#d6a034" : "#b8c4d8" };
@@ -9689,408 +9618,17 @@ export default function App() {
   const [gvReplayKeys, setGvReplayKeys] = useState({});
   const [goalFlash, setGoalFlash] = useState(null);
   // EVERY FIXTURE AS A PICTURE (Moukden and Kirin, 27 October 2026): the group rounds, then every knockout round, each a
-  // block of its ties with the home side on the left, its crest beside it, the score between them or "v" when it is still to
-  // play, and the winner in bold. Blocks run in order, left to right and down, in the theme's colours and face, saved as a
-  // PNG the same way the bracket is. Crests are fetched and written into the picture, since an SVG drawn as an image cannot
-  // reach them; a side with no crest gets the shield in its colours that TeamCrest draws.
+  // panel of its ties with the home side on the left, the score between them or "v" when it is still to play, and the winner
+  // in bold; drawn by uxShotHost as the app draws it.
   // A season's division (the user, 26 November 2026: fixture exports "individually for leagues in seasons"): `which` is its
   // index, and the picture is its rounds alone under its name. Anything else (a click) is the whole tournament.
-  const exportFixtures = async (which) => {
-    const div = typeof which === "number" ? tGroups[which] : null, fxGroups = div ? [div] : tGroups, fxTitle = div ? div.name : tSlotName();
-    const fontStack = uiTheme === "natl" ? "Nations League Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
-    const blocks = [], many = fxGroups.length > 1, seen = (m) => m && !m.bye && (m.home || m.away);
-    const nGR = Math.max(0, ...fxGroups.map(g => g.schedule.length));
-    for (let ri = 0; ri < nGR; ri++) {
-      const rows = [];
-      fxGroups.forEach((g, gi) => (g.schedule[ri] || []).forEach(m => { if (seen(m) && m.home && m.away) rows.push({ m, tag: many ? groupTag(g, gi) : null }); }));
-      if (rows.length) blocks.push({ title: "Round " + (ri + 1), rows });
-    }
-    if (tKO && !div) {
-      const add = (title, ms) => { const rows = ms.filter(seen).map(m => ({ m })); if (rows.length) blocks.push({ title, rows }); };
-      tKO.rounds.forEach(rd => add(rd.name, rd.matches));
-      (tKO.losers || []).forEach(rd => add(rd.name, rd.matches));
-      if (tKO.thirdPlace) add("Third Place", [tKO.thirdPlace]);
-      if (tKO.grandFinal) add("Grand Final", [tKO.grandFinal]);
-      if (tKO.reset) add("Reset Match", [tKO.reset]);
-    }
-    if (!blocks.length) return;
-    const teams = new Map();
-    blocks.forEach(b => b.rows.forEach(({ m }) => [m.home, m.away].forEach(t => { if (t) teams.set(t.name, t); })));
-    const crest = new Map();
-    await Promise.all([...teams.values()].map(async t => {
-      const code = abbr(t.name, t.code); if (!code) return;
-      try {
-        const r = await fetch(`${import.meta.env.BASE_URL}${worldOf(t)}/badges/${code}.png`);
-        if (!r.ok || !(r.headers.get("content-type") || "").includes("image")) return;
-        const blob = await r.blob();
-        crest.set(t.name, await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob); }));
-      } catch {}
-    }));
-    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
-    const pd = 28, titleH = 46, colW = 440, gapX = 20, gapY = 20, headH = 30, rowH = 26, cs = 16;
-    const cols = blocks.length <= 2 ? blocks.length : blocks.length <= 6 ? 3 : 4;
-    const bh = (b) => headH + b.rows.length * rowH + 8;
-    const rowsOfBlocks = []; for (let i = 0; i < blocks.length; i += cols) rowsOfBlocks.push(blocks.slice(i, i + cols));
-    const svgW = pd * 2 + cols * colW + (cols - 1) * gapX;
-    const svgH = pd * 2 + titleH + rowsOfBlocks.reduce((s, r) => s + Math.max(...r.map(bh)), 0) + (rowsOfBlocks.length - 1) * gapY;
-    let s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + svgW + '" height="' + svgH + '" style="background:var(--chrome-bg)">';
-    s += '<style>text{font-family:' + fontStack + ';fill:var(--chrome-muted);font-size:11px}.n{fill:var(--ui-text)}.w{fill:var(--ui-text);font-weight:700}'
-      + '.sc{font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;fill:var(--ui-text);text-anchor:middle}.t{fill:var(--ui-text);font-size:20px;font-weight:700}'
-      + '.h{fill:var(--chrome-brand);font-size:10px;font-weight:700;letter-spacing:1.2px}.g{font-size:9px;font-weight:700;fill:var(--chrome-muted)}'
-      + '.x{font-size:8px;font-weight:700;fill:var(--ui-attack)}</style>';
-    s += '<text x="' + pd + '" y="' + (pd + 22) + '" class="t">' + esc(fxTitle) + '</text>';
-    s += '<text x="' + (svgW - pd) + '" y="' + (pd + 22) + '" text-anchor="end" class="h">FIXTURES</text>';
-    const badge = (t, x, y) => {
-      const d = crest.get(t.name);
-      if (d) { s += '<image href="' + d + '" x="' + x + '" y="' + y + '" width="' + cs + '" height="' + cs + '" preserveAspectRatio="xMidYMid meet"/>'; return; }
-      const home = t.primaryColor || "var(--chrome-muted)", away = t.secondaryColor || t.primaryColor || "var(--chrome-border)";
-      s += '<svg x="' + x + '" y="' + y + '" width="' + cs + '" height="' + cs + '" viewBox="-12 -12 64 68"><path d="M20 2 L35 8 L35 20 C35 30 28.5 37.5 20 41.5 C11.5 37.5 5 30 5 20 L5 8 Z" fill="' + home + '" stroke="' + away + '" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-    };
-    const score = (m) => {
-      const r = m.result; if (!r) return { main: "v", extra: null };
-      if (r.twoLeg) return r.partial ? { main: r.leg1.home + "-" + r.leg1.away, extra: "LEG 1" }
-        : { main: (r.agg?.home ?? 0) + "-" + (r.agg?.away ?? 0), extra: r.pen ? "AGG, " + r.pen.home + "-" + r.pen.away + " PENS" : r.awayGoalsRule && r.agg?.home === r.agg?.away ? "AGG, AWAY GOALS" : "AGG" };
-      const h = r.ftHome + (r.et?.home || 0), a = r.ftAway + (r.et?.away || 0);
-      return { main: h + "-" + a, extra: r.pen ? r.pen.home + "-" + r.pen.away + " PENS" : r.et ? "AET" : null };
-    };
-    let y0 = pd + titleH;
-    rowsOfBlocks.forEach(line => {
-      line.forEach((b, ci) => {
-        const x = pd + ci * (colW + gapX), h = bh(b), cx = x + colW / 2;
-        s += '<rect x="' + x + '" y="' + y0 + '" width="' + colW + '" height="' + h + '" rx="6" fill="var(--chrome-panel)" stroke="var(--chrome-border)"/>';
-        s += '<text x="' + (x + 12) + '" y="' + (y0 + 19) + '" class="h">' + esc(String(b.title).toUpperCase()) + '</text>';
-        b.rows.forEach(({ m, tag }, i) => {
-          const ry = y0 + headH + i * rowH, ty = ry + 17, played = !!m.result && !m.result.partial;
-          if (i % 2 === 0) s += '<rect x="' + (x + 1) + '" y="' + ry + '" width="' + (colW - 2) + '" height="' + rowH + '" fill="var(--chrome-border-33)"/>';
-          const w = played ? koWinner(m) : null, draw = played && !m.result.pen && !m.result.twoLeg && !m.result.et && m.result.ftHome === m.result.ftAway;
-          const cls = (t) => !played ? "" : draw ? ' class="n"' : w === t ? ' class="w"' : ' class="n"';
-          if (tag) s += '<text x="' + (x + 12) + '" y="' + ty + '" class="g">' + esc(tag) + '</text>';
-          const sc = score(m), half = 34;
-          if (m.home) { s += '<text x="' + (cx - half - cs - 8) + '" y="' + ty + '" text-anchor="end"' + cls(m.home) + '>' + esc(cut(m.home.name, tag ? 22 : 25)) + '</text>'; badge(m.home, cx - half - cs - 2, ry + 5); }
-          else s += '<text x="' + (cx - half - 8) + '" y="' + ty + '" text-anchor="end">TBD</text>';
-          if (m.away) { badge(m.away, cx + half + 2, ry + 5); s += '<text x="' + (cx + half + cs + 8) + '" y="' + ty + '"' + cls(m.away) + '>' + esc(cut(m.away.name, 25)) + '</text>'; }
-          else s += '<text x="' + (cx + half + 8) + '" y="' + ty + '">TBD</text>';
-          s += '<text x="' + cx + '" y="' + ty + '" class="sc"' + (sc.main === "v" ? ' style="fill:var(--chrome-muted)"' : '') + '>' + sc.main + '</text>';
-          if (sc.extra) s += '<text x="' + (x + colW - 10) + '" y="' + ty + '" text-anchor="end" class="x">' + esc(sc.extra) + '</text>';
-        });
-      });
-      y0 += Math.max(...line.map(bh)) + gapY;
-    });
-    s += '</svg>';
-    s = inlineVars(s);
-    downloadSvgPng(s, `${fxTitle} Fixtures.png`, [...fontStack.split(","), "AviumNumerals"]);
+  const exportFixtures = (which) => {
+    if (uxShot) return;                                      // one picture at a time
+    const div = typeof which === "number" ? tGroups[which] : null;
+    setUxShot({ kind: "fixtures", which: div ? which : null, name: `${div ? div.name : tSlotName()} Fixtures.png` });
   };
-  const exportBracket = () => {
-    const ko = tKO; if (!ko?.rounds?.length) return;
-    // Drawn as a standalone .svg image and saved as a PNG (downloadSvgPng), outside the app's DOM,
-    // so CSS custom properties from theme.css never resolve here — needs the literal
-    // font name baked in at generation time instead of var(--chrome-font).
-    const fontStack = uiTheme === "natl" ? "Nations League Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
-    const nR = ko.rounds.length;
-    let firstReal = 0;
-    for (let ri = 0; ri < nR - 1; ri++) { if (ko.rounds[ri].matches.some(m => !m.bye)) { firstReal = ri; break; } }
-    const leftR = [], rightR = [];
-    for (let ri = firstReal; ri < nR - 1; ri++) {
-      const rd = ko.rounds[ri], h = rd.matches.length / 2;
-      leftR.push({ matches: rd.matches.slice(0, h), name: rd.name });
-      rightR.push({ matches: rd.matches.slice(h), name: rd.name });
-    }
-    const dispHalf = leftR.length > 0 ? leftR[0].matches.length : 1;
-    const cW = 180, cH = 48, gp = 8, cn = 24, pd = 24, hd = 18;
-    const tH = Math.max(dispHalf, 2) * (cH + gp);
-    const numCols = leftR.length + 1 + rightR.length;
-    const numCn = Math.max(0, (leftR.length > 0 ? leftR.length : 0) + (rightR.length > 0 ? rightR.length : 0));
-    const svgW = numCols * cW + numCn * cn + pd * 2;
-    const svgH = tH + hd + pd * 2 + (ko.thirdPlace ? 80 : 20);
-    const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    const W = (m) => koWinner(m);
-    let s = '<svg xmlns="http://www.w3.org/2000/svg" width="'+svgW+'" height="'+svgH+'" style="background:var(--chrome-panel)">';
-    s += '<style>text{font-family:'+fontStack+';fill:var(--chrome-muted);font-size:10px}.w{fill:var(--ui-text);font-weight:600}.h{fill:var(--chrome-muted);font-size:8px;text-anchor:middle;letter-spacing:1px;font-weight:600}.p{fill:var(--ui-attack);font-size:8px}</style>';
-    s += '<defs><linearGradient id="nameFade" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--chrome-panel)" stop-opacity="0"/><stop offset="55%" stop-color="var(--chrome-panel)" stop-opacity="1"/><stop offset="100%" stop-color="var(--chrome-panel)" stop-opacity="1"/></linearGradient></defs>';
-    const card = (m, x, y, fin) => {
-      const w = W(m), brd = fin ? "var(--chrome-brand)" : "var(--chrome-muted)", bw = fin ? 2 : 1;
-      s += '<rect x="'+x+'" y="'+y+'" width="'+cW+'" height="'+cH+'" rx="4" fill="var(--chrome-panel)" stroke="'+brd+'" stroke-width="'+bw+'"/>';
-      const hn = esc(m.home?.name||(m.bye?"BYE":"TBD")), an = esc(m.away?.name||(m.bye?"BYE":"TBD"));
-      const is2L = m.result?.twoLeg, isPart = m.result?.partial;
-      const maxNameLen = is2L && !isPart ? 18 : 22;
-      const hnT = hn.length > maxNameLen ? hn.slice(0, maxNameLen-1) + "…" : hn;
-      const anT = an.length > maxNameLen ? an.slice(0, maxNameLen-1) + "…" : an;
-      const winnerIsHome = w && w === m.home;
-      // The decision label (PENS/AET/AG) sits over the winner's row, right
-      // where a long name may still reach. Its backing rect is wider than
-      // the label text itself so the fade has real room to work — starting
-      // fully transparent well before the label and reaching full opacity
-      // before the label's own text begins, like a soft blur rather than a
-      // hard cut.
-      const addLabel = (lbl, clr, lx, ly) => {
-        if (!lbl) return;
-        const lblW = lbl.length * 5 + 6, fadeW = 44;
-        const maskW = lblW + fadeW;
-        s += '<rect x="'+(lx-maskW)+'" y="'+(ly-10)+'" width="'+maskW+'" height="13" fill="url(#nameFade)"/>';
-        s += '<text x="'+lx+'" y="'+ly+'" text-anchor="end" style="font-family:'+fontStack+';font-size:10px;fill:'+clr+';font-weight:700;font-style:italic">'+lbl+'</text>';
-      };
-      if (is2L && !isPart) {
-        const l1h=m.result.leg1.home, l1a=m.result.leg1.away, l2h=m.result.leg2?.away||0, l2a=m.result.leg2?.home||0;
-        const ah=m.result.agg?.home||0, aa=m.result.agg?.away||0;
-        const hCls=w===m.home?' class="w"':'', aCls=w===m.away?' class="w"':'';
-        s += '<text x="'+(x+6)+'" y="'+(y+19)+'"'+hCls+'>'+hnT+'</text>';
-        s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+aCls+'>'+anT+'</text>';
-        const legColW = 18, aggColW = 24, penColW = m.result.pen ? 26 : 0;
-        const rightEdge = x+cW-6, aggEnd = rightEdge-penColW, l2End = aggEnd-aggColW, l1End = l2End-legColW;
-        const legText = (val, xEnd, yy) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;fill:var(--chrome-muted)">'+val+'</text>'; };
-        const aggText = (val, xEnd, yy, cls) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+cls+'>'+val+'</text>'; };
-        const penText = (val, yy) => { if (!m.result.pen) return; s += '<text x="'+rightEdge+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;font-size:8px;fill:var(--ui-attack)">('+val+')</text>'; };
-        legText(l1h, l1End, y+19);
-        legText(l2h, l2End, y+19);
-        aggText(ah, aggEnd, y+19, hCls);
-        penText(m.result.pen?.home, y+19);
-        legText(l1a, l1End, y+37);
-        legText(l2a, l2End, y+37);
-        aggText(aa, aggEnd, y+37, aCls);
-        penText(m.result.pen?.away, y+37);
-        const lbl = m.result.pen ? "PENS" : m.result.et ? "AET" : (m.result.awayGoalsRule && ah===aa) ? "AG" : null;
-        const lblClr = m.result.pen ? "var(--ui-attack)" : "var(--chrome-muted)";
-        addLabel(lbl, lblClr, l1End-legColW-4, winnerIsHome ? y+19 : y+37);
-      } else {
-        const hs = m.result?(isPart?m.result.leg1.home:m.result.ftHome+(m.result.et?.home||0)):"";
-        const as2 = m.result?(isPart?m.result.leg1.away:m.result.ftAway+(m.result.et?.away||0)):"";
-        s += '<text x="'+(x+6)+'" y="'+(y+19)+'"'+(w===m.home?' class="w"':'')+'>'+ hnT+'</text>';
-        let hsc = String(hs); if(m.result?.pen) hsc += ' ('+m.result.pen.home+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+19)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.home?' class="w"':'')+'>'+hsc+'</text>';
-        s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+(w===m.away?' class="w"':'')+'>'+ anT+'</text>';
-        let asc = String(as2); if(m.result?.pen) asc += ' ('+m.result.pen.away+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+37)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.away?' class="w"':'')+'>'+asc+'</text>';
-        const lbl = m.result && !isPart ? (m.result.pen ? "PENS" : m.result.et ? "AET" : null) : null;
-        const lblClr = m.result?.pen ? "var(--ui-attack)" : "var(--chrome-muted)";
-        const scoreW2 = String(m.result?.pen ? asc : hsc).length * 6 + 16;
-        addLabel(lbl, lblClr, x+cW-6-scoreW2, winnerIsHome ? y+19 : y+37);
-      }
-    };
-    const col = (matches, x, label) => {
-      s += '<text x="'+(x+cW/2)+'" y="'+(pd+12)+'" class="h">'+esc(label.toUpperCase())+'</text>';
-      const n = matches.length, sl = tH / n, cs = [];
-      matches.forEach((m, mi) => { if (m.bye) { cs.push(null); return; } const y = pd+hd+(mi+0.5)*sl-cH/2; card(m,x,y,false); cs.push(y+cH/2); });
-      return cs;
-    };
-    const lines = (cs, x, n, side) => {
-      const sl = tH / n;
-      for (let i = 0; i < (n>>1); i++) {
-        const y1=pd+hd+(2*i+0.5)*sl, y2=pd+hd+(2*i+1.5)*sl, mid=(y1+y2)/2;
-        const h1=cs[2*i]!==null, h2=cs[2*i+1]!==null;
-        if(!h1&&!h2) continue;
-        if(side==="left"){
-          if(h1) s+='<line x1="'+x+'" y1="'+y1+'" x2="'+(x+cn/2)+'" y2="'+y1+'" stroke="var(--chrome-muted)"/>';
-          if(h2) s+='<line x1="'+x+'" y1="'+y2+'" x2="'+(x+cn/2)+'" y2="'+y2+'" stroke="var(--chrome-muted)"/>';
-          s+='<line x1="'+(x+cn/2)+'" y1="'+(h1?y1:mid)+'" x2="'+(x+cn/2)+'" y2="'+(h2?y2:mid)+'" stroke="var(--chrome-muted)"/>';
-          s+='<line x1="'+(x+cn/2)+'" y1="'+mid+'" x2="'+(x+cn)+'" y2="'+mid+'" stroke="var(--chrome-muted)"/>';
-        } else {
-          if(h1) s+='<line x1="'+(x+cn)+'" y1="'+y1+'" x2="'+(x+cn/2)+'" y2="'+y1+'" stroke="var(--chrome-muted)"/>';
-          if(h2) s+='<line x1="'+(x+cn)+'" y1="'+y2+'" x2="'+(x+cn/2)+'" y2="'+y2+'" stroke="var(--chrome-muted)"/>';
-          s+='<line x1="'+(x+cn/2)+'" y1="'+(h1?y1:mid)+'" x2="'+(x+cn/2)+'" y2="'+(h2?y2:mid)+'" stroke="var(--chrome-muted)"/>';
-          s+='<line x1="'+(x+cn/2)+'" y1="'+mid+'" x2="'+x+'" y2="'+mid+'" stroke="var(--chrome-muted)"/>';
-        }
-      }
-      if (n % 2 === 1 && cs[n-1] !== null) {
-        const y = pd+hd+(n-0.5)*(tH/n);
-        if (side==="left") s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+cn)+'" y2="'+y+'" stroke="var(--chrome-muted)"/>';
-        else s+='<line x1="'+(x+cn)+'" y1="'+y+'" x2="'+x+'" y2="'+y+'" stroke="var(--chrome-muted)"/>';
-      }
-    };
-    let cx = pd, prev = null, prevN = 0;
-    leftR.forEach((lr, i) => { if(prev){lines(prev,cx,prevN,"left");cx+=cn;} const cs=col(lr.matches,cx,lr.name); prev=cs; prevN=lr.matches.length; cx+=cW; });
-    if(prev){lines(prev,cx,prevN,"left");cx+=cn;}
-    const fY=pd+hd+tH/2-cH/2;
-    s+='<text x="'+(cx+cW/2)+'" y="'+(fY-6)+'" style="fill:var(--chrome-muted);font-size:8px;text-anchor:middle;letter-spacing:1px;font-weight:600">FINAL</text>';
-    card(ko.rounds[nR-1].matches[0],cx,fY,true);
-    if(ko.thirdPlace){const tpY=fY+cH+24; s+='<text x="'+(cx+cW/2)+'" y="'+(tpY-6)+'" style="fill:var(--ui-attack);font-size:8px;text-anchor:middle;letter-spacing:1px;font-weight:600">3RD PLACE</text>'; card(ko.thirdPlace,cx,tpY,false);}
-    cx+=cW;
-    const rev=[...rightR].reverse();
-    // Right side: calculate all x positions first, render outer→inner
-    const rightStartX = cx + (leftR.length > 0 ? cn : 0);
-    const rightTotalW = rev.length * cW + Math.max(0, rev.length - 1) * cn;
-    // Render right columns from outermost (last in rev) to innermost (first in rev)
-    let prevR = null, prevRN = 0;
-    for (let i = rev.length - 1; i >= 0; i--) {
-      const rr = rev[i];
-      const rx = rightStartX + rightTotalW - (rev.length - i) * cW - Math.max(0, rev.length - 1 - i) * cn;
-      if (prevR) {
-        const connRX = rx + cW;
-        lines(prevR, connRX, prevRN, "right");
-      }
-      const cs = col(rr.matches, rx, rr.name);
-      prevR = cs; prevRN = rr.matches.length;
-    }
-    if (prevR) lines(prevR, cx, prevRN, "right");
-    s+='</svg>';
-    s = inlineVars(s);
-    downloadSvgPng(s, "bracket.png", [...fontStack.split(","), "AviumNumerals"]);
-  };
-  const exportDEBracket = () => {
-    const ko = tKO; if (!ko?.rounds?.length || !ko.losers) return;
-    const fontStack = uiTheme === "natl" ? "Nations League Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : uiTheme === "cwc" || uiTheme === "cws" ? "Club World Sans,Neue Montreal,Inter,Helvetica Neue,sans-serif" : "Neue Montreal,Inter,Helvetica Neue,sans-serif";
-    const nR = ko.rounds.length;
-    let wbFirst = 0;
-    for (let ri = 0; ri < nR; ri++) { if (ko.rounds[ri].matches.some(m => !m.bye)) { wbFirst = ri; break; } }
-    const wbRounds = ko.rounds.slice(wbFirst);
-    const wbN0 = wbRounds[0].matches.length;
-    const _xd = (m) => (!m.home && !m.away && !m.result && !m.bye) || m.bye;
-    const lbRounds = ko.losers;
-    const lbN0 = lbRounds[0].matches.length;
-    const cW = 180, cH = 48, gp = 8, cn = 24, pd = 24, hd = 18;
-    const wbH = Math.max(wbN0, 2) * (cH + gp);
-    const lbH = Math.max(lbN0, 2) * (cH + gp);
-    const wbCols = wbRounds.length;
-    const lbVisCols = lbRounds.filter((rd, ri) => !rd.matches.every(m => ri === 0 ? _xd(m) : m.bye)).length;
-    const gfCols = 1 + (ko.reset && (ko.reset.home || ko.reset.away) ? 1 : 0);
-    const wbTotalCols = wbCols + gfCols;
-    const wbSideW = wbTotalCols * cW + Math.max(0, wbTotalCols - 1) * cn;
-    const lbSideW = lbVisCols * cW + Math.max(0, lbVisCols - 1) * cn;
-    const svgW = Math.max(wbSideW, lbSideW) + pd * 2;
-    const svgH = pd + hd + wbH + 20 + hd + lbH + pd + 20;
-    const esc = (str) => String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    const W = (m) => koWinner(m);
-    let s = '<svg xmlns="http://www.w3.org/2000/svg" width="'+svgW+'" height="'+svgH+'" style="background:var(--chrome-panel)">';
-    s += '<style>text{font-family:'+fontStack+';fill:var(--chrome-muted);font-size:10px}.w{fill:var(--ui-text);font-weight:600}.h{fill:var(--chrome-muted);font-size:8px;text-anchor:middle;letter-spacing:1px;font-weight:600}.p{fill:var(--ui-attack);font-size:8px}.sec{fill:var(--chrome-muted);font-size:9px;font-weight:700;letter-spacing:2px}.gfsec{fill:var(--chrome-brand);font-size:9px;font-weight:700;letter-spacing:2px}</style>';
-    s += '<defs><linearGradient id="nameFade" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--chrome-panel)" stop-opacity="0"/><stop offset="55%" stop-color="var(--chrome-panel)" stop-opacity="1"/><stop offset="100%" stop-color="var(--chrome-panel)" stop-opacity="1"/></linearGradient></defs>';
-    const card = (m, x, y, brd, bw) => {
-      const w = W(m);
-      s += '<rect x="'+x+'" y="'+y+'" width="'+cW+'" height="'+cH+'" rx="4" fill="var(--chrome-panel)" stroke="'+brd+'" stroke-width="'+bw+'"/>';
-      const hn = esc(m.home?.name||(m.bye?"BYE":"TBD")), an = esc(m.away?.name||(m.bye?"BYE":"TBD"));
-      const is2L = m.result?.twoLeg, isPart = m.result?.partial;
-      const maxNL = is2L && !isPart ? 18 : 22;
-      const hnT = hn.length > maxNL ? hn.slice(0, maxNL-1) + "…" : hn;
-      const anT = an.length > maxNL ? an.slice(0, maxNL-1) + "…" : an;
-      const winnerIsHome = w && w === m.home;
-      const addLabel = (lbl, clr, lx, ly) => {
-        if (!lbl) return;
-        const lblW = lbl.length * 5 + 6, fadeW = 44, maskW = lblW + fadeW;
-        s += '<rect x="'+(lx-maskW)+'" y="'+(ly-10)+'" width="'+maskW+'" height="13" fill="url(#nameFade)"/>';
-        s += '<text x="'+lx+'" y="'+ly+'" text-anchor="end" style="font-family:'+fontStack+';font-size:10px;fill:'+clr+';font-weight:700;font-style:italic">'+lbl+'</text>';
-      };
-      if (is2L && !isPart) {
-        const l1h=m.result.leg1.home, l1a=m.result.leg1.away, l2h=m.result.leg2?.away||0, l2a=m.result.leg2?.home||0;
-        const ah=m.result.agg?.home||0, aa=m.result.agg?.away||0;
-        const hCls=w===m.home?' class="w"':'', aCls=w===m.away?' class="w"':'';
-        s += '<text x="'+(x+6)+'" y="'+(y+19)+'"'+hCls+'>'+hnT+'</text>';
-        s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+aCls+'>'+anT+'</text>';
-        const legColW = 18, aggColW = 24, penColW = m.result.pen ? 26 : 0;
-        const rightEdge = x+cW-6, aggEnd = rightEdge-penColW, l2End = aggEnd-aggColW, l1End = l2End-legColW;
-        const legText = (val, xEnd, yy) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;fill:var(--chrome-muted)">'+val+'</text>'; };
-        const aggText = (val, xEnd, yy, cls) => { s += '<text x="'+xEnd+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+cls+'>'+val+'</text>'; };
-        const penText = (val, yy) => { if (!m.result.pen) return; s += '<text x="'+rightEdge+'" y="'+yy+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums;font-size:8px;fill:var(--ui-attack)">('+val+')</text>'; };
-        legText(l1h, l1End, y+19); legText(l2h, l2End, y+19); aggText(ah, aggEnd, y+19, hCls); penText(m.result.pen?.home, y+19);
-        legText(l1a, l1End, y+37); legText(l2a, l2End, y+37); aggText(aa, aggEnd, y+37, aCls); penText(m.result.pen?.away, y+37);
-        const lbl = m.result.pen ? "PENS" : m.result.et ? "AET" : (m.result.awayGoalsRule && ah===aa) ? "AG" : null;
-        addLabel(lbl, m.result.pen ? "var(--ui-attack)" : "var(--chrome-muted)", l1End-legColW-4, winnerIsHome ? y+19 : y+37);
-      } else {
-        const hs = m.result?(isPart?m.result.leg1.home:m.result.ftHome+(m.result.et?.home||0)):"";
-        const as2 = m.result?(isPart?m.result.leg1.away:m.result.ftAway+(m.result.et?.away||0)):"";
-        s += '<text x="'+(x+6)+'" y="'+(y+19)+'"'+(w===m.home?' class="w"':'')+'>'+ hnT+'</text>';
-        let hsc = String(hs); if(m.result?.pen) hsc += ' ('+m.result.pen.home+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+19)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.home?' class="w"':'')+'>'+hsc+'</text>';
-        s += '<text x="'+(x+6)+'" y="'+(y+37)+'"'+(w===m.away?' class="w"':'')+'>'+ anT+'</text>';
-        let asc = String(as2); if(m.result?.pen) asc += ' ('+m.result.pen.away+')';
-        s += '<text x="'+(x+cW-6)+'" y="'+(y+37)+'" text-anchor="end" style="font-family:AviumNumerals,Neue Montreal,sans-serif;font-variant-numeric:tabular-nums"'+(w===m.away?' class="w"':'')+'>'+asc+'</text>';
-        const lbl = m.result && !isPart ? (m.result.pen ? "PENS" : m.result.et ? "AET" : null) : null;
-        const scoreW2 = String(m.result?.pen ? asc : hsc).length * 6 + 16;
-        addLabel(lbl, m.result?.pen ? "var(--ui-attack)" : "var(--chrome-muted)", x+cW-6-scoreW2, winnerIsHome ? y+19 : y+37);
-      }
-    };
-    const _sk = (m) => m.bye;
-    const pairLines = (srcMatches, x, baseY, height) => {
-      const srcN = srcMatches.length, sl = height / srcN;
-      for (let i = 0; i < (srcN>>1); i++) {
-        const m1 = srcMatches[2*i], m2 = srcMatches[2*i+1];
-        const s1 = _sk(m1), s2 = _sk(m2);
-        const y1 = baseY + (2*i+0.5)*sl, y2 = baseY + (2*i+1.5)*sl, mid = (y1+y2)/2;
-        if (s1 && s2) { if (!(m1.bye && m2.bye)) s += '<line x1="'+x+'" y1="'+mid+'" x2="'+(x+cn)+'" y2="'+mid+'" stroke="var(--chrome-muted)" opacity="0.2"/>'; continue; }
-        if (!s1) s += '<line x1="'+x+'" y1="'+y1+'" x2="'+(x+cn/2)+'" y2="'+y1+'" stroke="var(--chrome-muted)"/>';
-        if (!s2) s += '<line x1="'+x+'" y1="'+y2+'" x2="'+(x+cn/2)+'" y2="'+y2+'" stroke="var(--chrome-muted)"/>';
-        s += '<line x1="'+(x+cn/2)+'" y1="'+(s1?mid:y1)+'" x2="'+(x+cn/2)+'" y2="'+(s2?mid:y2)+'" stroke="var(--chrome-muted)"/>';
-        s += '<line x1="'+(x+cn/2)+'" y1="'+mid+'" x2="'+(x+cn)+'" y2="'+mid+'" stroke="var(--chrome-muted)"/>';
-      }
-      if (srcN % 2 === 1 && srcMatches[srcN-1] && !_sk(srcMatches[srcN-1])) { const y = baseY + (srcN-0.5)*sl; s += '<line x1="'+x+'" y1="'+y+'" x2="'+(x+cn)+'" y2="'+y+'" stroke="var(--chrome-muted)"/>'; }
-    };
-    const straightLines = (srcMatches, x, baseY, height) => {
-      const srcN = srcMatches.length, sl = height / srcN;
-      for (let i = 0; i < srcN; i++) { const y = baseY + (i+0.5)*sl; s += '<line x1="'+x+'" y1="'+y+'" x2="'+(x+cn)+'" y2="'+y+'" stroke="var(--chrome-muted)" opacity="'+(_sk(srcMatches[i]) ? 0.2 : 1)+'"/>'; }
-    };
-    const compoundLinesSvg = (rounds, prevRi, curRi, x, baseY, height) => {
-      const prevM = rounds[prevRi].matches, curM = rounds[curRi].matches;
-      const N = prevM.length, M = curM.length;
-      let G = 1;
-      for (let r = prevRi + 1; r <= curRi; r++) if (rounds[r].type === "internal") G *= 2;
-      const srcSl = height / N, dstSl = height / M;
-      for (let mi = 0; mi < M; mi++) {
-        const dstY = baseY + (mi + 0.5) * dstSl;
-        const srcs = [];
-        for (let g = 0; g < G; g++) { const si = mi * G + g; if (si < N && !_sk(prevM[si])) srcs.push(baseY + (si + 0.5) * srcSl); }
-        if (!srcs.length) continue;
-        if (srcs.length === 1) { s += '<line x1="'+x+'" y1="'+srcs[0]+'" x2="'+(x+cn)+'" y2="'+dstY+'" stroke="var(--chrome-muted)"/>'; continue; }
-        const midX = x + cn * 0.4;
-        srcs.forEach(sy => { s += '<line x1="'+x+'" y1="'+sy+'" x2="'+midX+'" y2="'+sy+'" stroke="var(--chrome-muted)"/>'; });
-        s += '<line x1="'+midX+'" y1="'+srcs[0]+'" x2="'+midX+'" y2="'+srcs[srcs.length-1]+'" stroke="var(--chrome-muted)"/>';
-        s += '<line x1="'+midX+'" y1="'+((srcs[0]+srcs[srcs.length-1])/2)+'" x2="'+(x+cn)+'" y2="'+dstY+'" stroke="var(--chrome-muted)"/>';
-      }
-    };
-    const renderSection = (rounds, baseY, height, brd, bw, sectionClr, connTypes, skipCard, renumberLB) => {
-      const sf = skipCard || ((m, ri) => m.bye);
-      let cx = pd, prevVisRi = -1, visN = 0;
-      rounds.forEach((rd, ri) => {
-        const allDead = rd.matches.every(m => sf(m, ri));
-        if (skipCard && allDead) return;
-        visN++;
-        if (prevVisRi >= 0) {
-          if (prevVisRi === ri - 1) {
-            const prevM = rounds[prevVisRi].matches;
-            if (connTypes && connTypes[ri] === "straight") straightLines(prevM, cx, baseY + hd, height);
-            else pairLines(prevM, cx, baseY + hd, height);
-          } else {
-            compoundLinesSvg(rounds, prevVisRi, ri, cx, baseY + hd, height);
-          }
-          cx += cn;
-        }
-        const n = rd.matches.length, sl = height / n;
-        if (!allDead) {
-          const label = renumberLB ? (ri === rounds.length - 1 ? "LB Final" : `LB Round ${visN}`) : (rd.name || "");
-          s += '<text x="'+(cx+cW/2)+'" y="'+(baseY+12)+'" class="h" style="fill:'+sectionClr+'">'+esc(label.toUpperCase())+(rd.type==="dropin"?" ↓":"")+'</text>';
-          rd.matches.forEach((m, mi) => { if (sf(m, ri)) return; const y = baseY + hd + (mi+0.5)*sl - cH/2; card(m, cx, y, brd, bw); });
-        }
-        cx += cW;
-        prevVisRi = ri;
-      });
-      return cx;
-    };
-    // WB section + GF + Reset inline
-    const wbBaseY = pd;
-    s += '<text x="'+pd+'" y="'+(wbBaseY - 4)+'" class="sec">UPPER BRACKET</text>';
-    const lbConnTypes = {};
-    lbRounds.forEach((rd, i) => { if (i > 0) lbConnTypes[i] = rd.type === "internal" ? "pair" : "straight"; });
-    let wbEndX = renderSection(wbRounds, wbBaseY + 8, wbH, "var(--chrome-border)", 1, "var(--chrome-muted)", null);
-    // GF inline after WB final
-    const gfMidY = wbBaseY + 8 + hd + wbH / 2;
-    s += '<line x1="'+wbEndX+'" y1="'+gfMidY+'" x2="'+(wbEndX+cn)+'" y2="'+gfMidY+'" stroke="var(--chrome-muted)"/>';
-    wbEndX += cn;
-    s += '<text x="'+(wbEndX+cW/2)+'" y="'+(wbBaseY+8+12)+'" class="h" style="fill:var(--chrome-brand)">Grand Final</text>';
-    card(ko.grandFinal, wbEndX, gfMidY - cH/2, "var(--chrome-brand)", 2);
-    wbEndX += cW;
-    if (ko.reset && (ko.reset.home || ko.reset.away)) {
-      s += '<line x1="'+wbEndX+'" y1="'+gfMidY+'" x2="'+(wbEndX+cn)+'" y2="'+gfMidY+'" stroke="var(--chrome-muted)"/>';
-      wbEndX += cn;
-      s += '<text x="'+(wbEndX+cW/2)+'" y="'+(wbBaseY+8+12)+'" class="h" style="fill:var(--ui-warn)">RESET</text>';
-      card(ko.reset, wbEndX, gfMidY - cH/2, "var(--ui-warn)", 1);
-      wbEndX += cW;
-    }
-    // LB section
-    const lbTopY = wbBaseY + 8 + hd + wbH + 16;
-    s += '<line x1="'+pd+'" y1="'+(lbTopY - 4)+'" x2="'+(svgW-pd)+'" y2="'+(lbTopY - 4)+'" stroke="var(--chrome-border)" stroke-opacity="0.3"/>';
-    s += '<text x="'+pd+'" y="'+(lbTopY + 8)+'" class="sec">LOWER BRACKET</text>';
-    renderSection(lbRounds, lbTopY + 16, lbH, "var(--chrome-border)", 1, "var(--chrome-muted)", lbConnTypes, (m, ri) => ri === 0 ? _xd(m) : m.bye, true);
-    s += '</svg>';
-    s = inlineVars(s);
-    downloadSvgPng(s, "de-bracket.png", [...fontStack.split(","), "AviumNumerals"]);
-  };
+  const exportBracket = () => { if (!uxShot && tKO?.rounds?.length) setUxShot({ kind: "bracket", name: `${tCal ? tCupName : tSlotName()} Bracket.png` }); };
+  const exportDEBracket = () => { if (!uxShot && tKO?.rounds?.length) setUxShot({ kind: "bracket", name: `${tSlotName()} Bracket.png` }); };
 
   // ─── TOURNAMENT ───
   const [tPhase, setTPhaseRaw] = useState("setup");
@@ -10164,7 +9702,38 @@ export default function App() {
   const [tPsComp, setTPsComp] = useState("");            // a season's Player Stats: "" every competition, a division's index, or "cup"
   const [tSetupTab, setTSetupTab] = useState("");         // New Tournament: the stage whose settings are shown
   const [tSidesTab, setTSidesTab] = useState(null);       // a Custom Tournament's Sides: "picked", "league", or null to follow the count
-  const [tBrkHalf, setTBrkHalf] = useState("upper");     // a double elimination's Overview: the half of the bracket shown
+  const [tBrkHalf, setTBrkHalf] = useState("upper");
+  // A picture being drawn (uxShotHost): { kind: "bracket" | "fixtures", which, name }.
+  const [uxShot, setUxShot] = useState(null);
+  const uxShotRef = useRef(null);
+  // Taken once it is laid out and its pictures have settled (as Full Time's is), with the app's ground behind it, then saved.
+  useEffect(() => {
+    if (!uxShot) return;
+    let dead = false;
+    (async () => {
+      try {
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        try { await document.fonts?.ready; } catch {}
+        const el = uxShotRef.current; if (!el || dead) return;
+        for (const t0 = performance.now(); ;) {
+          const ims = [...el.querySelectorAll("img")];
+          await Promise.all(ims.map(im => im.decode().catch(() => {})));
+          const open = ims.some(im => im.isConnected && getComputedStyle(im).display !== "none" && !(im.complete && im.naturalWidth > 0));
+          if (!open || performance.now() - t0 > 3000) break;
+          await new Promise(r => setTimeout(r, 50));
+        }
+        if (dead) return;
+        const w = Math.ceil(el.scrollWidth), h = Math.ceil(el.scrollHeight);
+        const blob = await shotBlob(el, { width: w, height: h, scale: Math.min(2, Math.sqrt(16e6 / (w * h))),
+          rootStyle: { position: "static", left: "0", top: "0" }, vars: { "--app-zoom": "1" }, bgOf: document.querySelector(".ux-app") });
+        const a = document.createElement("a"), href = URL.createObjectURL(blob);
+        a.href = href; a.download = uxShot.name; document.body.appendChild(a); a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(href); }, 100);
+      } catch (e) { console.error("The picture was not drawn", e); }
+      if (!dead) setUxShot(null);
+    })();
+    return () => { dead = true; };
+  }, [uxShot]);     // a double elimination's Overview: the half of the bracket shown
   const [tCompPick, setTCompPick] = useState("0");        // a season's Overview: the division shown, or "cup"
   const [tSidesQ, setTSidesQ] = useState("");
   const [tDelArm, setTDelArm] = useState(null);           // the result whose Delete has been clicked once
@@ -22961,50 +22530,44 @@ export default function App() {
         {fit && t ? <span className="ux-fx" title={t.name}><span className="ux-tie-nm">{t.name}</span><span className="ux-tie-cd">{abbr(t.name, t.code)}</span></span>
           : <span className="ux-fx">{t ? t.name : m.bye ? "Bye" : "TBD"}</span>}
         {legs ? <small style={mono}>{legs.join(" ")}</small> : <span />}
-        <b style={mono}>{g ?? ""}{pen != null && <small> ({pen})</small>}</b>
+        <b style={mono} title={legs ? `Leg 1 ${legs[0]}, Leg 2 ${legs[1]}` : undefined}>{g ?? ""}{pen != null && <small> ({pen})</small>}</b>
       </div>);
   };
-  const uxTBracket = () => {
-    const ko = tKO, wb = ko.rounds || [];
-    let first = 0; for (let ri = 0; ri < wb.length - 1; ri++) if (wb[ri].matches.some(m => !m.bye)) { first = ri; break; }
-    const col = (title, matches, key, fin) => (
-      <div key={key} className="ux-brk-col"><div className="ux-brk-h">{title}</div>
-        <div className="ux-brk-ties">{matches.map((m, i) => m && !m.bye ? (
-          <div key={i} className={"ux-tie" + (fin ? " ux-tie-f" : "")}>{uxTTieSide(m, true)}{uxTTieSide(m, false)}</div>) : null)}</div></div>);
-    const tie = (m, fin) => m && !m.bye ? <div className={"ux-tie" + (fin ? " ux-tie-f" : "")}>{uxTTieSide(m, true)}{uxTTieSide(m, false)}</div> : null;
-    if (!ko.losers) return (
-      <div className="ux-pbody"><div className="ux-brk ux-tbrk">
-        {wb.slice(first, -1).map((r, i) => col(uxTitle(r.name), r.matches, "w" + i))}
-        <div className="ux-brk-col"><div className="ux-brk-h">{uxTitle(wb[wb.length - 1].name)}</div>
-          <div className="ux-brk-ties ux-brk-fin">{tie(wb[wb.length - 1].matches[0], true)}
-            {ko.thirdPlace && <><div className="ux-brk-h ux-brk-sub">Third Place</div>{tie(ko.thirdPlace)}</>}</div></div>
-      </div></div>);
-    // A DOUBLE ELIMINATION, ONE HALF AT A TIME AND WHOLE (Moukden and Kirin, 2 December 2026: "either show all of the upper
-    // bracket or all of the lower bracket, with a toggle. For screenshots. For smaller devices make it scrollable"). The
-    // rows shrink to the panel's height; the upper bracket runs in from both sides to its final, so its first round is
-    // half as tall; a column too narrow for names shows codes. Past the smallest row and column, the panel scrolls.
+  // EVERY BRACKET WHOLE ON ONE SCREEN (Moukden and Kirin, 3 December 2026: "always show the whole bracket, kind of like the
+  // current Nations League display. Display team names as codes if needed, scrolling ONLY for small devices"). The rows
+  // shrink to the panel's height and the bracket runs in from both sides to its final in the middle, so its first round is
+  // half as tall; a column too narrow for names shows codes. Past the smallest row and column, the panel scrolls. A double
+  // elimination shows one half at a time (2 December 2026: "either show all of the upper bracket or all of the lower
+  // bracket, with a toggle"). `shot` draws it for a picture (uxShotHost): every row full height and every name in full.
+  const uxTBracket = (shot) => {
+    const ko = tKO, wb = ko.rounds || [], half = shot?.half || tBrkHalf;
+    let first = 0; if (!ko.losers) for (let ri = 0; ri < wb.length - 1; ri++) if (wb[ri].matches.some(m => !m.bye)) { first = ri; break; }
     const reset = ko.reset && (ko.reset.home || ko.reset.away);
     const fitTie = (m, key, fin, nil) => (
       <div key={key} className={"ux-tie" + (fin ? " ux-tie-f" : "") + (nil ? " ux-tie-nil" : "")}>{uxTTieSide(m, true, true)}{uxTTieSide(m, false, true)}</div>);
     const fitCol = (title, matches, key, nil) => (
       <div key={key} className="ux-brk-col"><div className="ux-brk-h">{title}</div>
         <div className="ux-brk-ties">{matches.map((m, i) => fitTie(m, i, false, nil(m, i)))}</div></div>);
-    const fitBox = (n, cols) => <div className="ux-pbody ux-brk-box"><div className="ux-brk ux-brk-fit" style={{ "--n": Math.max(2, n) }}>{cols}</div></div>;
-    if (tBrkHalf === "lower") {
+    const fitBox = (n, cols) => shot
+      ? <div className="ux-brk ux-brk-fit ux-brk-full" style={{ "--n": Math.max(2, n) }}>{cols}</div>
+      : <div className="ux-pbody ux-brk-box"><div className="ux-brk ux-brk-fit" style={{ "--n": Math.max(2, n) }}>{cols}</div></div>;
+    if (ko.losers && half === "lower") {
       // A first-round tie fed by a bye is never played; it keeps its place, unseen, so the columns stay level.
       const w0 = wb[0].matches, nil = (ri) => (m, i) => !!m.bye || (ri === 0 && !!(w0[i]?.bye || w0[w0.length - 1 - i]?.bye));
       const rds = ko.losers.map((r, ri) => ({ r, ri })).filter(({ r, ri }) => !r.matches.every(nil(ri)));
       return fitBox(Math.max(...rds.map(({ r }) => r.matches.length)),
         rds.map(({ r, ri }) => fitCol(uxTitle(r.name).replace(/^LB /, ""), r.matches, "l" + ri, nil(ri))));
     }
-    const early = wb.slice(0, -1), last = wb[wb.length - 1], bye = (m) => !!m.bye;
+    const early = wb.slice(first, -1), last = wb[wb.length - 1], bye = (m) => !!m.bye;
     const side = (k) => early.map((r, i) => { const h = r.matches.length / 2; return fitCol(uxTitle(r.name), r.matches.slice(k * h, (k + 1) * h), k + "w" + i, bye); });
+    const under = ko.losers
+      ? <>{ko.grandFinal && <><div className="ux-brk-h ux-brk-sub">Grand Final</div>{fitTie(ko.grandFinal, "gf", !reset)}</>}
+          {reset && <><div className="ux-brk-h ux-brk-sub">Reset Match</div>{fitTie(ko.reset, "rs", true)}</>}</>
+      : ko.thirdPlace ? <><div className="ux-brk-h ux-brk-sub">Third Place</div>{fitTie(ko.thirdPlace, "tp")}</> : null;
     return fitBox((early[0]?.matches.length || 2) / 2, <>
       {side(0)}
       <div className="ux-brk-col ux-brk-mid"><div className="ux-brk-h">{uxTitle(last.name)}</div>
-        <div className="ux-brk-ties"><span />{fitTie(last.matches[0], "f")}
-          <div>{ko.grandFinal && <><div className="ux-brk-h ux-brk-sub">Grand Final</div>{fitTie(ko.grandFinal, "gf", !reset)}</>}
-            {reset && <><div className="ux-brk-h ux-brk-sub">Reset Match</div>{fitTie(ko.reset, "rs", true)}</>}</div></div></div>
+        <div className="ux-brk-ties"><span />{fitTie(last.matches[0], "f", !ko.losers)}<div>{under}</div></div></div>
       {side(1).reverse()}
     </>);
   };
@@ -24095,7 +23658,62 @@ export default function App() {
         <div className="ux-col">{sheet(aT, "away")}</div>
       </div>);
   };
+  // THE EXPORTS, DRAWN AS THE APP DRAWS THEM (Moukden and Kirin, 3 December 2026: the bracket export "in the exact same
+  // style, but just as an image with full names. With the app theme's background"; the fixture export "also take on the
+  // theming of the app"). The picture is laid out here, off screen, with the app's own panels, crests and type, then taken
+  // with the theme's ground behind it (src/shot.js) and saved as a PNG.
+  const uxShotFixtures = (which) => {
+    const div = which != null ? tGroups[which] : null, fxGroups = div ? [div] : tGroups, many = fxGroups.length > 1, seen = (m) => m && !m.bye && (m.home || m.away);
+    const blocks = [], nGR = Math.max(0, ...fxGroups.map(g => g.schedule.length));
+    for (let ri = 0; ri < nGR; ri++) {
+      const rows = [];
+      fxGroups.forEach((g, gi) => (g.schedule[ri] || []).forEach(m => { if (seen(m) && m.home && m.away) rows.push({ m, tag: many ? groupTag(g, gi) : null }); }));
+      if (rows.length) blocks.push({ title: "Round " + (ri + 1), rows });
+    }
+    if (tKO && !div) {
+      const add = (title, ms) => { const rows = ms.filter(seen).map(m => ({ m, ko: true })); if (rows.length) blocks.push({ title: uxTitle(title), rows }); };
+      tKO.rounds.forEach(rd => add(rd.name, rd.matches));
+      (tKO.losers || []).forEach(rd => add(rd.name, rd.matches));
+      if (tKO.thirdPlace) add("Third Place", [tKO.thirdPlace]);
+      if (tKO.grandFinal) add("Grand Final", [tKO.grandFinal]);
+      if (tKO.reset && (tKO.reset.home || tKO.reset.away)) add("Reset Match", [tKO.reset]);
+    }
+    const cols = blocks.length <= 2 ? Math.max(1, blocks.length) : blocks.length <= 6 ? 3 : 4, tags = blocks.some(b => b.rows.some(r => r.tag));
+    return { title: div ? div.name : tSlotName(), label: "Fixtures", body: (
+      <div className="ux-shot-grid" style={{ gridTemplateColumns: `repeat(${cols}, 500px)` }}>
+        {blocks.map((b, bi) => uxPanel(b.title, null, (
+          <table className="ux-tbl ux-tfx ux-tfx-n">
+            <colgroup>{tags && <col style={{ width: 30 }} />}<col /><col style={{ width: 76 }} /><col /></colgroup>
+            <tbody>{b.rows.map(({ m, tag, ko }, i) => {
+              const r = m.result, played = !!r && !r.partial, w = played && ko ? koWinner(m) : null;
+              const won = (home) => (!played ? false : ko ? w === (home ? m.home : m.away) : home ? r.ftHome > r.ftAway : r.ftAway > r.ftHome);
+              return (
+                <tr key={i}>
+                  {tags && <td className="ux-dim" style={mono}>{tag || ""}</td>}
+                  <td>{uxTSide(m.home, won(true), true, false, false)}</td>
+                  <td className="ux-c ux-strong" style={mono}>{!r ? <span className="ux-dim">v</span> : ko ? uxTKoScore(m) : `${r.ftHome}-${r.ftAway}`}</td>
+                  <td>{uxTSide(m.away, won(false), false, false, false)}</td>
+                </tr>); })}</tbody>
+          </table>), false, "fx" + bi))}
+      </div>) };
+  };
+  const uxShotHost = () => {
+    if (!uxShot || !tKO && uxShot.kind === "bracket") return null;
+    const sh = uxShot.kind === "fixtures" ? uxShotFixtures(uxShot.which)
+      // A double elimination's picture is both halves (Moukden and Kirin, 3 December 2026: "an export should cover both upper
+      // and lower bracket"), the upper over the lower.
+      : { title: tCal ? tCupName : tSlotName(), label: "Bracket",
+          body: tKO.losers ? <div className="ux-shot-halves">{[["upper", "Upper Bracket"], ["lower", "Lower Bracket"]].map(([h, l]) =>
+              uxPanel(l, null, uxTBracket({ half: h }), false, "brk-" + h, "ux-shot-brk"))}</div>
+            : <section className="ux-panel ux-shot-brk">{uxTBracket({ half: "upper" })}</section> };
+    return (
+      <div ref={uxShotRef} className="ux-shot" aria-hidden="true">
+        <div className="ux-shot-h"><h2 className="ux-pt">{sh.title}</h2><span className="ux-pt">{sh.label}</span></div>
+        {sh.body}
+      </div>);
+  };
   const renderUxTournaments = () => (<>
+    {uxShotHost()}
     {uxTScreen === "tsaved" && renderUxTSaved()}
     {uxTScreen === "tsetup" && renderUxTSetup()}
     {uxTScreen === "tdraw" && renderUxTDraw()}
