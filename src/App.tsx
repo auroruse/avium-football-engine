@@ -13359,11 +13359,11 @@ export default function App() {
         return { kind: "Player", key: "p:" + nm, label: nm, player: nm, s: score(nm), sub: [p.pos, p.clubs[0]?.name || "Free agent"].filter(Boolean).join(" · "),
                  go: () => openPlayer(nm) }; }), 6),
       ...best(managerIndex.map(m => ({ kind: "Manager", key: "m:" + m.key, label: m.name, player: m.name, s: score(m.name),
-        sub: [m.club?.name, m.nat?.name].filter(Boolean).join(" · ") || "No job", go: () => { openSection("managers"); setMgrSearch(m.name); } })), 3),
+        sub: [m.club?.name, m.nat?.name].filter(Boolean).join(" · ") || "No job", go: () => { const u = uxMgrBy.get(m.key) || uxMgrBy.get(pFold(fullDisplayName(m.name))); if (u) openManager(u); else { openSection("managers"); setMgrSearch(m.name); } } })), 3),
       ...best(uxArc.map(c => ({ kind: "Competition", key: "k:" + c.name, label: c.name, comp: c.name, s: score(c.name),
         sub: c.nat ? natTeamByCode.get(c.nat)?.name || c.nat : (UX_KINDS.find(([k]) => k === c.kind) || [])[1] || "", go: () => openComp(c.name) })), 3),
     ];
-  }, [regQ, regNations, teams, playerIndex, managerIndex, uxArc, natTeamByCode, arterraOn]);
+  }, [regQ, regNations, teams, playerIndex, managerIndex, uxMgrBy, uxArc, natTeamByCode, arterraOn]);
   useEffect(() => { setRegQIdx(0); }, [regQ]);
   useEffect(() => { if (reg.sec === "competitions" && lgComp && !lgIsDir(lgComp)) regLastComp.current = lgComp; }, [reg.sec, lgComp]);
 
