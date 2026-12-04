@@ -1580,7 +1580,7 @@
 {"id":"p1623","name":"Junjie XU","nat":"GUA","ovr":69,"born":"1912-10-30","pos":["CM","LWB"],"played":1936},
 {"id":"p1624","name":"Weilin FU","nat":"GUA","ovr":67,"born":"1910-11-28","pos":["DM","CM"]},
 {"id":"p1625","name":"Jianhong LIN","nat":"GUA","ovr":62,"born":"1915-03-31","pos":["CM"]},
-{"id":"p1626","name":"Ziqiang BAO","nat":"GUA","ovr":70,"born":"1908-08-19","pos":["AM","RWB"],"badges":["lastditch:1"]},
+{"id":"p1626","name":"Ziqiang BAO","nat":"GUA","ovr":70,"born":"1908-08-19","pos":["CM","RWB"],"badges":["lastditch:1"]},
 {"id":"p1627","name":"Ruifeng HUANG","nat":"GUA","ovr":62,"born":"1900-12-14","pos":["AM"]},
 {"id":"p1628","name":"Yuxuan CUI","nat":"GUA","ovr":71,"born":"1913-01-03","pos":["ST"],"badges":["passandmove:1"],"played":1936},
 {"id":"p1629","name":"Dongming JIA","nat":"GUA","ovr":68,"born":"1908-01-18","pos":["ST"]},
