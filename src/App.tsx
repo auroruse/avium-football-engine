@@ -14766,7 +14766,9 @@ export default function App() {
   const edDots = (...xs) => xs.filter(Boolean).map((x, i) => <Fragment key={i}>{i > 0 && <span className="ux-ed-dot">&middot;</span>}{x}</Fragment>);
   // The national sides as a side picker's choices, and the sides this person may send a man to.
   // THE TRAITS, PICKED FROM A LIST (user, 11 October 2026; by level, 22 November 2026): TraitPicker under the points
-  // spent of the budget his rating gives him (badges.js: a trait costs its level, a flaw gives its level back).
+  // spent of the budget his rating gives him (badges.js: a trait costs its level, a flaw gives its level back). The
+  // overseer may spend past it (user, 4 December 2026: "override trait points budget, but show the points budget"), the
+  // points going red when he does; everyone else is held to it.
   const edTraitList = (sel, setKeys, ovr = null, limit = false) => {
     const ids = sel || [], o = Math.round(+ovr) || 0, budget = budgetOf(o), spent = traitCost(ids);
     return (
@@ -17651,7 +17653,7 @@ export default function App() {
         </section>
         <div className="ux-col">
           {uxPosPitch(own, (ps) => upd({ pos: ps[0] || "", pos2: ps[1] || "" }), plSlot, setPlSlot)}
-          {uxPanel("Traits", null, <div className="ux-pbody ux-np-tr"><TraitPicker keys={f.badges || []} onSet={(ids) => upd({ badges: ids })} ovr={ovr || 0} limit={!overseer} /></div>, false)}
+          {uxPanel("Traits", null, <div className="ux-pbody ux-np-tr">{edTraitList(f.badges, (ids) => upd({ badges: ids }), ovr || 0, !overseer)}</div>, false)}
         </div>
         <div className="ux-col">
           {uxPanel("Record", null, (
@@ -19798,7 +19800,7 @@ export default function App() {
         </div>
         <div className="ux-col">
           {ed && (overseer ? uxPanel("Traits", <span className="ux-dim" style={{ ...mono, fontSize: 11 }}>{(R?.badges || []).length}</span>,
-              <div className="ux-pbody ux-np-tr ux-np-trf"><TraitPicker keys={R?.badges || []} onSet={(ids) => putP({ badges: ids })} ovr={ovr || 0} limit /></div>, true)
+              <div className="ux-pbody ux-np-tr ux-np-trf">{edTraitList(R?.badges, (ids) => putP({ badges: ids }), ovr || 0)}</div>, true)
             : uxPanel("Traits", null, traits.length ? <div className="ux-pbody ux-fit ux-traitlist">{traits.map(k => { const b = badgeOf(k); return (
               <div key={b.id} className="ux-trait" data-trait={k}><BadgeIcon id={k} size={28} /><b>{b.name}</b><span>{b.flaw ? "Flaw" : LEVEL_NAME[traitLv(k)]}</span></div>); })}</div>
               : <div className="ux-empty">None</div>, true))}
