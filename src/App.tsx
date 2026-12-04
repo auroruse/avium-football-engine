@@ -16739,8 +16739,9 @@ export default function App() {
     let d = draft;
     const set = (k, m, style) => { const T = edTeamRec(k); d = draftWith(d, recBase, k, { manager: m, ...(m && !isNational(T) ? { style: style || T.style } : null) }, "teams"); };
     const styleOf = (m) => STYLE_LBL[edStyleOfMgr(m)];
-    if (src.from.k) { const k1 = src.from.k; if (k1 === k2 || !shCan(k1)) return; const a = styleOf(id), b = there ? styleOf(there) : null; set(k2, id, a); set(k1, there, b); }
-    else { if (edSidesOfMgr(id).some(x => !isNational(x))) return shSay("He Manages A Club"); set(k2, id, styleOf(id)); }
+    const nt2 = isNational(edTeamRec(k2)), cross = src.from.k && isNational(edTeamRec(src.from.k)) !== nt2;
+    if (src.from.k && !cross) { const k1 = src.from.k; if (k1 === k2 || !shCan(k1)) return; const a = styleOf(id), b = there ? styleOf(there) : null; set(k2, id, a); set(k1, there, b); }
+    else { if (edSidesOfMgr(id).some(x => isNational(x) === nt2 && teamKey(x) !== k2)) return shSay(nt2 ? "He Manages A National Side" : "He Manages A Club"); set(k2, id, styleOf(id)); }
     shPut({ ...d, new: (d.new || []).filter(n => !(n.what === "managers" && n.side === k2)) });
   };
   const shSack = (src) => { const k = src.from?.k; if (!k || !shCan(k)) return; shPut(draftWith(draft, recBase, k, { manager: null }, "teams")); };
@@ -17219,7 +17220,7 @@ export default function App() {
     const secH = (title, sec, init, lockIt) => (
       <h3 className="ux-psec-h ux-uce-sh">{title}{lockIt ? <span className="ux-uce-lk">{edLock}</span>
         : <button type="button" className="ux-btnreset ux-uce-edit" onClick={() => setUcDet(det?.sec === sec ? null : { sec, ...init })}>{uxIcon("edit", "ux-xs")}{det?.sec === sec ? "Close" : "Edit"}</button>}</h3>);
-    const freeMgrs = det?.sec === "manager" ? curRecs.managers.filter(m => !edSidesOfMgr(m.id).some(x => !isNational(x)) && (arterraOn || !artNats.has(m.nat)) && !edLockedMen.has("m:" + m.id)
+    const freeMgrs = det?.sec === "manager" ? curRecs.managers.filter(m => !edSidesOfMgr(m.id).some(x => isNational(x) === nt && teamKey(x) !== k) && (arterraOn || !artNats.has(m.nat)) && !edLockedMen.has("m:" + m.id)
       && (!det.q || (" " + edFold(m.name)).includes(" " + edFold(det.q)))).sort((a, b) => b.ovr - a.ovr).slice(0, 30) : [];
     const tw = T.timeWasting || "Never", styleNow = styleKeyOf(T.style) || "balanced";
     const cat = !isNew ? teamOfKey(k) : null, noBadge = T.code ? badgeHas(T.code, T.file === "ARTERRA" ? "arterra" : "avium") === false : true;
@@ -17247,7 +17248,7 @@ export default function App() {
         <section className="ux-psec">{secH("Manager", "manager", { q: "" })}
           {det?.sec === "manager" ? (
             <div className="ux-uce-form">
-              <input className="ux-ed-in" autoFocus placeholder="Search Free Managers" aria-label="Search Free Managers" value={det.q} onChange={e => setUcDet({ ...det, q: e.target.value })} />
+              <input className="ux-ed-in" autoFocus placeholder={nt ? "Search Managers" : "Search Free Managers"} aria-label={nt ? "Search Managers" : "Search Free Managers"} value={det.q} onChange={e => setUcDet({ ...det, q: e.target.value })} />
               <div className="ux-uce-pl ux-uce-mgrs">{freeMgrs.map(m => (
                 <button key={m.id} type="button" className="ux-btnreset ux-uce-pr" onClick={() => { shMoveMgr({ id: m.id, from: {} }, k); setUcDet(null); }}>
                   <span className="ux-uce-pn ux-uce-mgrnm"><SlideName text={fullDisplayName(m.name)} /><small>{uxStyleName(edStyleOfMgr(m.id))}</small></span>{uxBadge(m.ovr)}</button>))}
