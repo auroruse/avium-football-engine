@@ -100,7 +100,11 @@ function seeded(s) {
   return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 const pickW = (rnd, xs) => { const s = xs.reduce((a, [, w]) => a + w, 0); let r = rnd() * s; for (const [x, w] of xs) { r -= w; if (r <= 0) return x; } return xs[xs.length - 1]?.[0]; };
+// Men whose traits are the overseer's own call and never follow the rating (user, 4 December 2026: "No Nazeri is an
+// exception"): Pedram Nazeri keeps his eight traits and three flaws whatever his rating does.
+export const TRAIT_EXCEPTIONS = new Set(["p1368"]);
 export function retrait(ids, from, to, pos, seed) {
+  if (TRAIT_EXCEPTIONS.has(seed)) return [...(ids || [])];
   const o0 = Math.round(+from) || 0, o1 = Math.round(+to) || 0;
   if (o1 < 70) return [];
   const b0 = budgetOf(o0), b1 = budgetOf(o1);
