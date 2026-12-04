@@ -3618,63 +3618,7 @@ export const NO_INSTRUCTIONS = { passingDir:0, chanceCreation:0, pressingLOE:0, 
 // The idea is probably right and the aim cone is probably the wrong channel to spend it through.
 // Re-attempt it somewhere with more leverage than pass accuracy, and keep the blocked design.
 
-// A SIDE THAT DRILLS SOMETHING GETS GOOD AT IT.
-// This reverses the engine's oldest rule, deliberately. That rule -- instructions move the SCORES
-// and never the success rolls -- was written to stop instructions being free buffs, and it worked so
-// well that it made them guaranteed debuffs: the engine takes the highest-scoring option, so if its
-// evaluation is honest then the UNMODIFIED choice is already the best available and every
-// instruction makes it pick something it rated worse. Measured, that is exactly what happened. An
-// all-zero stamp finished mid-table against thirteen designed systems, damping a weak style toward
-// zero improved it by 0.2 to 0.5 goals, and squad fit -- whose only effect is damping toward zero --
-// came out as a REWARD for not having the players for your system.
-//
-// The design now is the other way round. Setting an instruction is a small competence gain in the
-// thing you set, because a side that has drilled something is better at it. Nothing is earned for
-// agreeing with yourself, so there is no stacking bonus; what a contradiction does is take some of
-// it back. A side with no instructions collects nothing and is therefore the floor by construction,
-// which is the point -- "no plan" should be the worst plan, not the safest one.
-//
-// Spent as effective rating rather than through the aim cone. The first attempt spent it on pass
-// accuracy and it had nowhere near enough leverage: blocked over 80 fixtures a style, exactly one
-// style of fourteen moved in the predicted direction above two standard errors, one moved against
-// it, and Balanced did not sink at all. Rating is the channel this engine actually turns into
-// goals, it is already measured at 0.077 goals a point, and meInit spends fit and the style price
-// the same way, so it is one code path.
-export const ME_AXIS_MAX = { defLine: 2, pressingLOE: 2, passingDir: 2, width: 2, tempo: 2,
-  approachPlay: 1, chanceCreation: 1, creativity: 1, dribbling: 1, possLost: 1, possWon: 1,
-  tackling: 1, timeWasting: 2, gkDist: 1, dlBehavior: 2 };
 
-// WHICH INSTRUCTIONS FIGHT EACH OTHER. This is an opinion and the only one in the engine -- it says
-// what this game thinks good football is, and it is the right thing to argue about. It is used for
-// the PENALTY ONLY: a pair that agrees earns nothing, because the two instructions were already
-// each paid for on their own.
-//   +1  the two agree when they point the SAME way, so opposite directions are the contradiction
-//   -1  the two agree when they point OPPOSITE ways
-export const ME_CLASH = [
-  ["defLine", "pressingLOE", 1],      // press where you defend from, or do neither
-  ["defLine", "possLost", 1],         // a high line counter-presses; a deep one drops off
-  // Gated to deep blocks only. A side that sits in and then KEEPS the ball is the contradiction --
-  // measured on Park The Bus, which wins it in the best counter-attacking position in football and
-  // takes 39.6% of its shots from turnovers against a neutral line's 44.1%. The mirror is not true:
-  // winning it high and going straight at them is what a high press IS, not a contradiction, and
-  // an ungated rule charged Vertical Tiki-Taka three rating points for pressing properly.
-  ["defLine", "possWon", -1, "neg"],
-  // Gated to DIRECT only. Playing it long and then insisting on building from the back is the
-  // contradiction. Short passing into space is not -- it is the whole of what "vertical" means in
-  // vertical tiki-taka, and an ungated rule charged that style for being itself.
-  ["passingDir", "approachPlay", 1, "pos"],
-  ["passingDir", "chanceCreation", 1],// hit it long and shoot early, or work it in patiently
-  // Gated to SHORT only. Combining in tight spaces needs licence, so short-and-disciplined is the
-  // contradiction. Direct-and-expressive is not: getting it wide for a winger to beat his man is
-  // Wing Play, and the ungated rule charged it three rating points for having wingers.
-  ["passingDir", "creativity", -1, "neg"],
-  // Gated to HIGH press only. Pressing high while staying on your feet is the contradiction -- you
-  // arrive and then decline to win it. The mirror is not a contradiction, it is Cholismo: a
-  // mid-to-low block that bites the moment you enter it is how Simeone's football works, and the
-  // ungated rule charged that style three rating points for its own signature. Measured with the
-  // charge still on: tackling +1 was worth +0.46 goals to Cholismo across a twelve-style field.
-  ["pressingLOE", "tackling", 1, "pos"],
-];
 // REMOVED, both of them my error rather than the stamps':
 //   approachPlay vs dribbling -- the single largest clash in the table at -3.00, charged to Park The
 //     Bus and Second Ball for playing into space with disciplined dribbling. Balls into space are
@@ -3682,32 +3626,6 @@ export const ME_CLASH = [
 //   passingDir vs width -- charged for being direct and narrow, which is a long ball through the
 //     middle to a target man. That is Route One, not a contradiction.
 
-// Rating points a side earns for how far it commits, minus what its contradictions cost. Positive
-// for any consistent plan, zero for no plan, and negative only for a genuinely self-defeating one.
-export function meDrill(st) {
-  if (!st) return 0;
-  let commit = 0, clash = 0;
-  for (const k in ME_AXIS_MAX) {
-    const v = (st[k] || 0) / ME_AXIS_MAX[k];
-    commit += Math.abs(v);
-  }
-  for (const [a, b, w, gate] of ME_CLASH) {
-    const va = (st[a] || 0) / (ME_AXIS_MAX[a] || 1), vb = (st[b] || 0) / (ME_AXIS_MAX[b] || 1);
-    if (!va || !vb) continue;
-    // Some rules only run one way -- see the notes on each. "neg" fires only when the first axis is
-    // set low, "pos" only when it is set high.
-    if (gate === "neg" && va >= 0) continue;
-    if (gate === "pos" && va <= 0) continue;
-    clash += Math.max(0, -w * va * vb);        // only the disagreements; agreeing pays nothing
-  }
-  // NEGATIVE OR ZERO, never positive. A side that has drilled a full system plays at its rating; one
-  // that has drilled nothing plays below it. Expressed as a penalty rather than a bonus on purpose:
-  // a bonus inflates real styles above what their squad is worth, which breaks the rule that squad
-  // quality should outweigh system, and that ceiling is what stopped the effect being pushed hard
-  // enough to matter. Nothing here lifts anybody -- it only declines to penalise the committed.
-  const drilled = Math.min(CFG.drillCap, commit * CFG.drillOvr) - clash * CFG.clashOvr;
-  return (Math.max(0, drilled) - CFG.drillCap) * CFG.indecision;
-}
 
 // WHAT A STYLE IS TRYING TO DO, rather than what it prefers.
 // The engine scores every option with one global utility and takes the argmax, and that utility is
@@ -3937,16 +3855,6 @@ export const ME_HOME_ADV = {
   tiltK: 0, nerves: 0, duel: 0, duelOld: 0.06, refRoll: 0.15,
 };
 
-// SQUAD FIT, SPENT AS RATING. computeStyleFit says how well the squad can carry out the system it
-// has been given: 1 when its strength sits where the system needs it and the shape supplies the
-// bodies, below when it does not, a little above when it is built for exactly this. It used to be
-// spent by damping the instructions, which only ever said how LOUDLY a side played its stamp; see
-// meStrategyFor for what that measured. Rating is the channel the engine turns into goals (about
-// 0.09 a point, the same path the drill and the crowd already use), so it goes there, two-sided.
-// ovr is rating points per unit of fit. The band is clamped so that a system the squad cannot
-// supply at all costs exactly the drill floor -- as bad as no plan, and no worse -- and a squad
-// built precisely for its system plays up to eight points above itself.
-export const ME_FIT = { ovr: 40, lo: 0.75, hi: 1.20 };
 
 // PLAYER BADGES. A rating is all a player is made of (attributes.ts, meAttrs): two 75-rated centre-backs are the same
 // man. A badge is what he is known for, one notch past what his rating gives him in one thing, so a squad can suit a
@@ -4107,31 +4015,6 @@ export const ME_BADGES = {
   spills:        { catch: -0.45 },                      // does not hold what he reaches
 };
 
-// WHAT EACH SYSTEM COSTS AT THE DOOR, in rating points. The engine's physics under-charges
-// aggression: pressing from a low line, winning it and breaking, clearing into space and shooting
-// early are all net gains in play, while patience and depth are net costs, and on a neutral squad
-// the thirteen stamps came out 1.0 points a game apart -- 39 league points a season, with the
-// twenty NL1 clubs agreeing on the order at rho 0.77. No squad-dependent term can overturn a main
-// effect that size, so until the physics charges for aggression the drill settles the account
-// here: the styles the engine favours pay in, the ones it penalises are made whole, and what is
-// left to decide between systems is whether the squad suits them. Zero-mean over the thirteen
-// real styles, Park The Bus included; Balanced is the drill's own business and pays nothing here.
-// MEASURED, never authored: test/style-ladder.mjs plays every NL1 club in every style against the
-// division with this table zeroed and prints the row. Re-measure after any engine change that
-// moves the ladder -- the numbers decay like every other calibration constant in this file.
-// Measured 5 September 2026: 20 NL1 clubs x 14 styles x 30 fixtures with the stamps un-damped and
-// ME_FIT.ovr at zero, 0.61 points a game per goal of goal difference, so one rating point is worth
-// 0.056 points a game and the 1.06 ppm spread below is 19 rating points end to end.
-// SECOND PASS, damped. The row is a fixed point of the field it is applied to: once every side in the
-// division carried its price and its fit, the field moved by -7.4 rating on average and unevenly
-// (thirteen of twenty NL1 clubs had been steered onto the four styles the bias favoured), and the
-// re-measured ladder put Gegenpress +0.38 and La Nuestra -0.37 where the first row predicted level.
-// This row is the midpoint of the first pass and the full correction the second ladder printed.
-export const ME_STYLE_PRICE = {
-  gegenpress: 5.2, verticaltiki: 5.8, secondball: 5.5, lanuestra: 5.2, routeone: 2.9, wingplay: 1.7,
-  cholismo: 1.4, parkthebus: -1.0, catenaccio: -1.9, tikitaka: -3.8, counterattack: -3.9,
-  possession: -8.6, zonamista: -8.6,
-};
 
 // THE SECOND BRAIN'S PRICE AT THE DOOR (user, 7 Oct 2026), keyed by the style each sheet name plays (ME_STYLE_DEF).
 // The second brain plays its style rather than having it stood in for, and still the styles came out 0.40 xG a match

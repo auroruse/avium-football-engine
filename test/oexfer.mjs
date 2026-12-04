@@ -44,7 +44,7 @@ for (let j = 0; j < M; j++) { if (j % cn !== ci) continue;
   st.players.home = E.meSide(T); st.players.away = E.meSide(aT);
   st.bench = { home: E.meBench(T), away: E.meBench(aT) }; st.subCap = { home: E.subCapFor(st.bench.home), away: E.subCapFor(st.bench.away) };
   st.formations = { home: T.formation || "4-3-3", away: aT.formation || "4-3-3" };
-  st.strategy = { home: E.meStrategyFor(T), away: E.meStrategyFor(aT) }; st.fit = { home: E.meFitFor(T), away: E.meFitFor(aT) };
+  st.strategy = { home: E.meStrategyFor(T), away: E.meStrategyFor(aT) };
   st.mgmt = { home: T.mgmt ?? null, away: aT.mgmt ?? null }; st.styles = { home: T.style || "balanced", away: aT.style || "balanced" };
   st.teamSkill = { home: T.skill, away: aT.skill }; st.possession = "home";
   const rng = new E.RNG((4400 + SH[0] * 7919 + j * 104729) >>> 0); E.meInit(st, E.pitchSlots, rng);

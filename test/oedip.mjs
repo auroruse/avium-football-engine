@@ -40,7 +40,7 @@ for (const hT of homes) { const L = E.PRESET_CATALOG.filter(t => t.league === hT
     st.players.home = E.meSide(hT); st.players.away = E.meSide(aT);
     st.bench = { home: E.meBench(hT), away: E.meBench(aT) }; st.subCap = { home: E.subCapFor(st.bench.home), away: E.subCapFor(st.bench.away) };
     st.formations = { home: hT.formation || "4-3-3", away: aT.formation || "4-3-3" };
-    st.strategy = { home: E.meStrategyFor(hT), away: E.meStrategyFor(aT) }; st.fit = { home: E.meFitFor(hT), away: E.meFitFor(aT) };
+    st.strategy = { home: E.meStrategyFor(hT), away: E.meStrategyFor(aT) };
     st.mgmt = { home: hT.mgmt ?? null, away: aT.mgmt ?? null }; st.styles = { home: hT.style || "balanced", away: aT.style || "balanced" };
     st.teamSkill = { home: hT.skill, away: aT.skill }; st.possession = "home";
     const rng = new E.RNG((9100 + SH[0] * 104729 + j * 7919 + (hT.code === "NCH" ? 31 : 0)) >>> 0); E.meInit(st, E.pitchSlots, rng);

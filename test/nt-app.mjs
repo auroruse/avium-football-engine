@@ -13,7 +13,7 @@ import { fork } from "node:child_process";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
-import { PRESET_CATALOG, STRAT_DEF, RNG, refitAs, createMatchState, meSide, meBench, meStrategyFor, meFitFor, meStrategyOf,
+import { PRESET_CATALOG, STRAT_DEF, RNG, refitAs, createMatchState, meSide, meBench, meStrategyFor, meStrategyOf,
          meManagersPreMatch, meInit, pitchSlots, meFreshOut, meTick, meMinute, meAddedMin, meAdded, meFinalise,
          ME_MATCH_TICKS } from "./engine.mjs";
 
@@ -25,7 +25,6 @@ function playApp(hT, aT, seed) {
   st.subCap = { home: st.bench.home.length >= 11 ? 5 : 3, away: st.bench.away.length >= 11 ? 5 : 3 };
   st.formations = { home: hT.formation, away: aT.formation };
   st.strategy = { home: meStrategyFor(hT), away: meStrategyFor(aT) };
-  st.fit = { home: meFitFor(hT), away: meFitFor(aT) };
   st.mgmt = { home: hT.mgmt ?? null, away: aT.mgmt ?? null };
   st.styles = { home: hT.style, away: aT.style };
   st.teamSkill = { home: hT.skill, away: aT.skill };

@@ -1,6 +1,6 @@
 // How the referee and the touchlines actually move, over whole matches (engine/referee.ts, engine/touchline.ts).
 import * as eng from "./engine.mjs";
-const { createMatchState, meSide, meBench, meStrategyFor, meFitFor, RNG, meInit, pitchSlots, meFreshOut, meTick, meMinute, meAddedMin,
+const { createMatchState, meSide, meBench, meStrategyFor, RNG, meInit, pitchSlots, meFreshOut, meTick, meMinute, meAddedMin,
         ME_MATCH_TICKS, meAdded, meTlInit, meTlStep, ME_DT, CFG, PITCH_L } = eng;
 import fs from "node:fs";
 const pool = JSON.parse(fs.readFileSync(new URL("./golden-teams.json", import.meta.url), "utf8"));
@@ -15,7 +15,6 @@ for (let k = 0; k < N; k++) {
   st.subCap = { home: 5, away: 5 };
   st.formations = { home: hT.formation || "4-3-3", away: aT.formation || "4-3-3" };
   st.strategy = { home: meStrategyFor(hT), away: meStrategyFor(aT) };
-  st.fit = { home: meFitFor(hT), away: meFitFor(aT) };
   st.mgmt = { home: hT.mgmt ?? null, away: aT.mgmt ?? null };
   st.styles = { home: hT.style || "balanced", away: aT.style || "balanced" };
   st.teamSkill = { home: hT.skill, away: aT.skill };

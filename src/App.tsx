@@ -55,7 +55,7 @@ import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, Reference
 import { CLUB_BENCH, SUB, GROUP_NAME, POSITIONS, POS_GROUP as GROUP_OF, POS_ROLE, clubBench, fitsPlace, ovrAt, ownFor, posDrop, posFitCost, posList, posText } from "./data/positions.js";
 import stadiumsTSV from "./stadiums.tsv?raw";
 import { makePool, jobSeed, poolSize } from "./sim/pool";
-import { CM, FIT_MISS, FIT_OOP_DEPTH, FIT_POS_XY, FIT_ROLE_W, FIT_WEAK, FORMATIONS, FORM_SPOS, FPOS2, R, RNG, STRAT_DEF, STYLE_FIT_NEED, STYLE_FIT_SPOS, _fitOf, _fitParts, buildSquad, computeStyleFit, createMatchState, fill, fitEffOvr, fitRoleW, flipUrg, meBench, meFitFor, meFreshOut, meSide, meStrategyFor, parseOvr, pick, pitchSlots, quickPenShootout, runPositionalMatch, simFirstLeg, simJob, simPositionalMatch, simSecondLeg, simTwoLegMatch, sposFor, rolesFor, subCapFor } from "./sim/core";
+import { CM, FORMATIONS, FORM_SPOS, FPOS2, R, RNG, STRAT_DEF, buildSquad, createMatchState, fill, flipUrg, meBench, meFreshOut, meSide, meStrategyFor, parseOvr, pick, pitchSlots, quickPenShootout, runPositionalMatch, simFirstLeg, simJob, simPositionalMatch, simSecondLeg, simTwoLegMatch, sposFor, rolesFor, subCapFor } from "./sim/core";
 import participantsTSV from "./participants.tsv?raw";
 import { toBlob } from "html-to-image";
 import { groundBg } from "./groundArt.js";
@@ -8308,10 +8308,7 @@ export default function App() {
     // two balanced teams whatever their preset said. The tournament's own instant sim has always
     // passed it, which is exactly the pair of engines disagreeing about one fixture.
     st.styles = { home: hT.style || "balanced", away: aT.style || "balanced" };
-    // Squad fit off the eleven that is actually available, the way the instant sim computes it: a
-    // system suits the players you can pick, not the ones serving a ban.
     st.strategy = { home: meStrategyFor(hTm), away: meStrategyFor(aTm) };
-  st.fit = { home: meFitFor(hTm), away: meFitFor(aTm) };
     // THE VENUE AND THE STAKES, which this builder never carried. Everything above is about the two
     // squads; these three are about the match, and without them the ground you pick on the setup
     // screen did nothing at all to a live match. The values were being computed and written onto

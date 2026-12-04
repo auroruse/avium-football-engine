@@ -12,11 +12,11 @@ import { BALL_SUB, GOAL_HALF_W, GOAL_H, meBallAt, meBallPredict, meBallRun, meBa
 import { meMeetAir } from "./pass";
 import { meDribbleTouch, meFirstTouch, meTouchTech } from "./touch";
 import { meGkAt, meIntoGoal, mePlanSave, mePlanSaveBall, meReplanSave, meGkRefHit, meGkRefRun } from "./keeper";
-import { meBlock, meCarryPick, meDuties, meOppDist, meRuns, meShape, meSlots, meTactical } from "./brain";
+import { meCarryPick, meOppDist } from "./brain";
 import { meFoot, meSPBegin, meSPFetch, meSPReady, meSPShape, meSPTake, meCelebT } from "./setpiece";
-import { meXgCal, meDecide, meShotP, meShotSit, meWindUp } from "./decide";
+import { meXgCal, meShotP, meShotSit, meWindUp } from "./decide";
 import { MT, mindChoose, mindDead, mindDuel, mindFirstTime, mindInit, mindReady, mindOnPass, mindOnThrow, mindRestart, mindSense, mindSetPiece, mindTick, mindTouchAngle } from "./mind";
-import { ME_HALF_W, ME_MAP_STRIDE, ME_SIDES, PITCH_L, PITCH_W, meBuildMaps, meClosest, meCtrl, meDanger, meDir, meGoalX, meIntercept, meKeeper, meKeeperIx, meLaneBlock, meOffsideLine, meOther, mePressQ, mePressure, meRun01, meShotGeom, meThruCover, meTimeToBallMs } from "./geometry";
+import { ME_HALF_W, ME_MAP_STRIDE, ME_SIDES, PITCH_L, PITCH_W, meBuildMaps, meClosest, meDanger, meDir, meGoalX, meIntercept, meKeeper, meKeeperIx, meLaneBlock, meOffsideLine, meOther, mePressQ, mePressure, meRun01, meShotGeom, meThruCover, meTimeToBallMs } from "./geometry";
 
 // ==================== POSITIONAL MATCH ENGINE =============================================
 // Twenty-two players on a 105x68 pitch, advanced in quarter-second slices. No team rating appears
@@ -25,7 +25,7 @@ import { ME_HALF_W, ME_MAP_STRIDE, ME_SIDES, PITCH_L, PITCH_W, meBuildMaps, meCl
 // what succeeds, so every setting costs something somewhere -- turn the press up and the space
 // behind it is really there for someone to run into. That is the whole reason for the rewrite.
 export { ME_HZ, ME_DT, ME_TPM } from "./config";
-import { STYLE_PRESET, ME_CHASE, ME_CHASE_W, ME_DEAD_SCALE, ME_DT, ME_LEN, ME_FIT, ME_HOME_ADV, ME_MATCH_TICKS, ME_MGR, ME_MIND_PRICE, ME_STYLE_PRICE, ME_RED_SAID, ME_SIM_MIN, ME_STRAT_RANGE, ME_TPM, meDrill, meMinute, mePickInjury } from "./config";
+import { STYLE_PRESET, ME_CHASE, ME_CHASE_W, ME_DEAD_SCALE, ME_DT, ME_LEN, ME_HOME_ADV, ME_MATCH_TICKS, ME_MGR, ME_MIND_PRICE, ME_RED_SAID, ME_SIM_MIN, ME_STRAT_RANGE, ME_TPM, meMinute, mePickInjury } from "./config";
 
 // ---- setup ------------------------------------------------------------------------------
 // Positions live ON the player records, not in a side table, so cloneState already deep-copies them
@@ -59,20 +59,9 @@ export function meInit(s, slotsFor, rng) {
     for (const p of [...(s.players[side] || []), ...(s.bench?.[side] || [])])
       { if (p.ovr0 === undefined) p.ovr0 = p.ovr ?? 70;
         p._chB = 0; }                              // the chance-build cap is per match
-  // THE SECOND BRAIN PLAYS ON THE SHEET'S RATINGS. Everything this loop hands out -- the drill floor,
-  // fit spent as rating, the style's price -- is the first brain standing in for how a side plays, and
-  // the second brain is meant to play it (user, 2 Oct 2026).
-  for (const side of (s.brain === 2 ? [] : ME_SIDES)) {
-    const fit = Math.max(ME_FIT.lo, Math.min(ME_FIT.hi, s.fit?.[side] ?? 1));
-    const d = meDrill(s.strategy?.[side]) + ME_FIT.ovr * (fit - 1) - (ME_STYLE_PRICE[s.styles?.[side]] || 0);
-    if (!d) continue;
-    for (const p of [...(s.players[side] || []), ...(s.bench?.[side] || [])]) {
-      p.ovr = (p.ovr ?? 70) + d; p._att = null;
-    }
-  }
   // ...EXCEPT ITS STYLE'S PRICE (ME_MIND_PRICE, user, 7 Oct 2026): the style it kicks off in pays or is paid its
   // measured edge, on the same terms. A sheet name or the second brain's own id both find it.
-  if (s.brain === 2) for (const side of ME_SIDES) {
+  for (const side of ME_SIDES) {
     const sty = s.styles?.[side], d = -(ME_MIND_PRICE[ME_STYLE_DEF[sty] || sty] || 0);
     if (!d) continue;
     for (const p of [...(s.players[side] || []), ...(s.bench?.[side] || [])]) {
@@ -206,7 +195,7 @@ export function meInit(s, slotsFor, rng) {
   // THE PLAN each side plays (plan.ts): its own if it arrived with one, its style's otherwise.
   s.plan = { home: s.plan?.home || mePlanOf(s.styles?.home), away: s.plan?.away || mePlanOf(s.styles?.away) };
   // THE SECOND BRAIN, when this match is played by it. After the formation shapes above, which it reads.
-  if (s.brain === 2) mindInit(s, rng);
+  mindInit(s, rng);
   meKickoff(s, s.possession || "home", rng);
 }
 
@@ -319,7 +308,7 @@ export function meMove(s, rng) {
     // there's clearly a chance to change directions and intercept it"). A dribbler keeps the ball as his until it is
     // touchKeep away, so a knock-on or a heavy touch sent nobody at it: the presser's jockey point follows the man's
     // body, not the ball. Off his foot and with their quickest man there first, that man goes for the ball.
-    if (s.brain === 2 && scramble < 0 && mp.idx >= 0 && mp.side !== side && !mp.sp && !mp.shot && !mp.flight) {
+    if (scramble < 0 && mp.idx >= 0 && mp.side !== side && !mp.sp && !mp.shot && !mp.flight) {
       const c = s.players[mp.side]?.[mp.idx], j = mp.desig[side], dq = j >= 0 ? ps[j] : null;
       if (c && dq && !dq.off && dq.pos !== "GK" && Math.hypot(c.x - mp.bx, c.y - mp.by) > CFG.knockLooseR
           && (dq._ttbMs ?? 1e9) + CFG.knockBeatMs < meTimeToBallMs(c, mp.bx, mp.by, meSpeed(meAttrs(c), c.stamina)))
@@ -631,7 +620,7 @@ export function meMove(s, rng) {
       // effort from the possession contest and his natural depth, is replaced by that decision. He still
       // eases into his spot over the last couple of metres. Not at a restart, where the first brain's
       // set-piece shapes are walking him.
-      if (s.brain === 2 && !mp.sp && p._eff != null && i !== scramble && !onBall && p.pos !== "GK") {
+      if (!mp.sp && p._eff != null && i !== scramble && !onBall && p.pos !== "GK") {
         vCap = sp * p._eff;
         if (d < MT.easeD) vCap = Math.min(vCap, sp * Math.max(MT.easeMin, d / MT.easeD) * Math.max(0.55, p._eff));
       }
@@ -718,7 +707,7 @@ export function meMove(s, rng) {
       }
       // Nobody stands on a team-mate. (The second brain spaces its men itself, so it only keeps them off
       // each other's toes.)
-      const sepR = s.brain === 2 ? MT.sepR : CFG.sepR, sepW = s.brain === 2 ? MT.sepW : CFG.sepW;
+      const sepR = MT.sepR, sepW = MT.sepW;
       let sx = 0, sy = 0;
       for (const q of ps) {
         if (q === p) continue;
@@ -1257,7 +1246,7 @@ export function meDead(s, kind, side, ticks, out) {
   }
   mp.desig.home = -1; mp.desig.away = -1;      // nobody chases a dead ball
   mp.held = false;
-  if (s.brain === 2) mindDead(s);
+  mindDead(s);
   // ...and nobody is still committed to cutting out a pass that no longer exists. meShape does not
   // run during a stoppage, so the flag would survive the whole restart and then send him sprinting
   // at a spot the ball left thirty seconds ago.
@@ -1422,89 +1411,6 @@ const meDuelPay = (s, def, p, c, won, lastMan) => {
   meRate(c, CFG.rateDribX * (won ? -(1 - P) : P), "dr");
   if (won) { meRate(p, meDefPay(s, def, c.x, c.y, CFG.rateTackle), "td"); if (lastMan) meRate(p, CFG.rateLastMan, "lm"); }
 };
-export function meTackle(s, rng, out) {
-  const mp = s.mePos;
-  if (mp.sp || mp.idx < 0) return;
-  const atk = mp.side, def = meOther(atk);
-  const c = s.players[atk]?.[mp.idx]; if (!c || c.off) return;
-  // THE LAW: a keeper in control of the ball may not be challenged for it. Nothing here knew that
-  // -- meTackle excluded a keeper from TACKLING and said nothing about tackling one, so a held
-  // ball was harried and could be taken off his hands.
-  if (mp.held && c.pos === "GK") return;
-  const us = s.players[def], dir = meDir(def);
-  for (let i = 0; i < us.length; i++) {
-    const p = us[i];
-    if (!p || p.off || p.pos === "GK") continue;
-    if (p._tkCool > 0) { p._tkCool--; continue; }
-    if (p._duty !== "press" || p._beat > 0) continue;
-    const d = Math.hypot(p.x - c.x, p.y - c.y);
-    if (d > CFG.tkRange) continue;
-    const cv = Math.hypot(c.vx || 0, c.vy || 0) / ME_DT;
-    // Hoisted out of the angle sum below, unchanged, because it is also the question "is there
-    // anybody behind me" -- which is what makes a tackle a last-man tackle.
-    const covered = us.some((q, j) => j !== i && q && !q.off && q.pos !== "GK" && (c.x - q.x) * dir > 0
-                  && Math.hypot(q.x - c.x, q.y - c.y) < CFG.tkCoverR);
-    const angle = Math.min(1,
-        Math.max(0, 1 - d / CFG.tkRange) * CFG.tkwNear
-      + ((c.x - p.x) * dir > 0 ? CFG.tkwSide : 0)
-      + Math.max(0, 1 - cv / 7) * CFG.tkwSlow
-      + (Math.min(c.y, PITCH_W - c.y) < CFG.tkEdge ? CFG.tkwEdge : 0)
-      + (covered ? CFG.tkwCover : 0));
-    const a = meAttrs(p);
-    const go = CFG.tkGo - (a.tackle - 60) / 99 * CFG.tkGoSkill
-                        - (((s.strategy?.[def]?.tackling || 0) + (p._ci?.tackling || 0)) * CFG.tkGoInstr)
-                        // A booked man jockeys. He wants a better angle than he would have settled
-                        // for before, which costs his side tackles -- and that is the handicap.
-                        + ((p.yc || 0) ? CFG.tkGoBooked : 0)
-                        // The second brain's first presser out of a recovering side is DELAYING him.
-                        + (s.brain === 2 && p._delay ? 0.12 : 0);
-    if (angle < go) continue;
-    out.tackleTry = (out.tackleTry || 0) + 1; meBump(out, "tackleTrySide", def);
-    p._tkCool = CFG.tkCool;
-    const win = rng.u() < Math.min(0.92, Math.max(0.05,
-      CFG.tkBase + angle * CFG.tkAngleW + ((a.tackle - meAttrs(c).pace) / 99 - CFG.tkSkillMid) * CFG.tkSkillW));
-    if (win) {
-      // out.tackles is ALSO incremented by the keeper-save path below, which is the bug that made
-      // the app print saves under the word tackles. Kept for compatibility, but the honest count of
-      // tackles WON is its own field.
-      out.tackles++; meBump(out, "tacklesSide", meSideOfP(s, p));
-      out.tackleWon = (out.tackleWon || 0) + 1; meBump(out, "tackleWonSide", def);
-      if (globalThis.__rx) globalThis.__rx.tackle = (globalThis.__rx.tackle || 0) + 1;
-      // Nobody behind him and it mattered where he did it: that is the tackle a defender is for.
-      const lastMan = !covered && Math.abs(meGoalX(atk) - c.x) < CFG.tkLastManR;
-      meDuelPay(s, def, p, c, true, lastMan);
-      p.defActs = (p.defActs || 0) + 1; p.duelWon = (p.duelWon || 0) + 1;
-      // ...and the man he took it off lost it.
-      c.duelLost = (c.duelLost || 0) + 1;
-      // A tackle is not a pass to yourself. Most wins POKE the ball loose -- see the derivation at
-      // CFG.tkLooseP -- and the fifty-fifty that follows is resolved by the same pickup physics as
-      // any other loose ball. The clean minority below keeps the old behaviour.
-      if (rng.u() < CFG.tkLooseP) {
-        mp.lastSide = def; meKickedBy(mp, def, i, true);
-        mp._loose = mp.tick; mp._looseWhy = "tackle";
-        meKnock(mp, rng, mp.bx + (rng.u() - 0.5) * CFG.tkLooseD * 2,
-                         mp.by + (rng.u() - 0.5) * CFG.tkLooseD * 2, CFG.tkLooseV, 0);
-        // ...AND IT IS NOBODY'S NOW. The knock left mp.idx on the man who had just been tackled, so he
-        // was still "in possession" of a ball rolling away from him -- he could pass or shoot it in
-        // the same slice, and the next touch was his by default.
-        mp.idx = -1; mp.flight = false; mp.passPending = null;
-      } else {
-        meKickedBy(mp, def, i); meBallTo(s, def, i, mp.bx, mp.by);
-      }
-      meEvt(out, "tackle", def, p.x, p.y, c.x, c.y, `${p.fullName || p.name} wins it off ${c.fullName || c.name}`);
-    } else {
-      p._beat = CFG.tkBeatT;
-      out.beaten = (out.beaten || 0) + 1;
-      // He went past him. Worth something to the carrier and something off the man he left.
-      meDuelPay(s, def, p, c, false, false); c.dribbles = (c.dribbles || 0) + 1;
-      p.beaten = (p.beaten || 0) + 1; p._beatT = mp.tick;
-      // A failed tackle is not news -- it happens dozens of times a match and reads as a man
-      // being praised for beating somebody who barely engaged him. Still drawn on the pitch.
-      meEvt(out, "tackle", atk, p.x, p.y, c.x, c.y, null);
-    }
-    return;                                   // one challenge a slice, not a scrum
-  }
-}
 
 // THE SECOND BRAIN'S CHALLENGE, settled with the first brain's bookkeeping: a tackle won is credited and
 // rated exactly as meTackle credits one, a man beaten is charged as meTackle charges him, and a foul goes
@@ -1697,42 +1603,6 @@ export const meIsKeeper = (b) => (b?.own?.length ? b.own.includes("GK") : b?.pos
 // no out-of-position alert), else by the line of the bench place he sits in.
 export const meBenchFits = (b, need, place) => (b.own?.length && place ? posDrop(b.own, place) === 0 : b.pos === need);
 
-// WHO COMES OFF, AND WHEN. A man who cannot continue is replaced whatever the clock says; after
-// that it is the tired legs, and only once there is enough of a match left for it to be worth a
-// change. A keeper is only ever replaced by a keeper.
-export function meAutoSubs(s, side, out) {
-  const cap = (s.subCap && s.subCap[side]) ?? CFG.subCap;
-  s.subs = s.subs || { home: 0, away: 0 };
-  const bench = s.bench?.[side]; if (!bench) return;
-  for (let guard = 0; guard < 3 && s.subs[side] < cap; guard++) {
-    const ps = s.players[side];
-    let pick = -1, worst = Infinity, forced = false;
-    for (let i = 0; i < ps.length; i++) {
-      const q = ps[i]; if (!q) continue;
-      if (q.off && q.inj) { pick = i; forced = true; break; }      // cannot continue
-      if (q.off) continue;                                          // sent off: nobody replaces him
-      if (s.mePos.tick < CFG.subFromTick) continue;
-      // A booking is read here the way a knock is: not a reason on its own, but it moves a man up
-      // the list, and a tiring player already on a yellow is the first one a manager protects.
-      const tired = (q.stamina ?? 100) - (q.knock > 0 ? CFG.subKnockBias : 0)
-                                       - ((q.yc || 0) ? CFG.subBooked : 0);
-      if (tired < CFG.subStamina && tired < worst) { worst = tired; pick = i; }
-    }
-    if (pick < 0) return;
-    const need = s.players[side][pick].pos, place = s.players[side][pick].spos;
-    let bi = -1, bv = -Infinity;
-    for (let j = 0; j < bench.length; j++) {
-      const b = bench[j]; if (!b) continue;
-      if (need === "GK" && !meIsKeeper(b)) continue;                // only a keeper goes in goal
-      if (need !== "GK" && meIsKeeper(b)) continue;
-      const v = meBenchWorth(b, need, place);
-      if (v > bv) { bv = v; bi = j; }
-    }
-    if (bi < 0) return;                                             // nobody suitable on the bench
-    if (!meSub(s, side, pick, bi, out)) return;
-    if (!forced) return;                                            // one tactical change at a time
-  }
-}
 
 // THE SECOND BRAIN'S BENCH (user, 11 October 2026: "Why the hell are subs so early?"). The rebuild of 2 October let a
 // better manager change sooner and on a higher line, from tick 1700 (35 minutes) on: a pressing side, tiring first, had
@@ -2226,11 +2096,6 @@ function meChase(s, out) {
     if (ME_MGR.coach && !mp.coachHT?.[side] && meMinute(mp.tick) >= 45) {
       (mp.coachHT = mp.coachHT || {})[side] = true;
       const g = Math.max(0, Math.min(1, (s.mgmt?.[side] ?? ME_MGR.mgmtDef) / 99));
-      const d = s.brain === 2 ? 0 : ME_MGR.htBase + ME_MGR.htSlope * g;
-      if (d) for (const p of [...(s.players[side] || []), ...(s.bench?.[side] || [])]) {
-        if (!p) continue;
-        p.ovr = (p.ovr ?? 70) + d; p._att = null;
-      }
       // The extreme situation: abandon the plan for the adjacent style. See ME_MGR.swAdj.
       const _oth = meOther(side);
       const _lead = (out.goals?.[side] || 0) - (out.goals?.[_oth] || 0) + (s.aggLead?.[side] || 0);
@@ -2243,7 +2108,7 @@ function meChase(s, out) {
         const _from = s.styles?.[side];
         meSetStyle(s, side, _target);
         mgrSay("switch", (ME_STYLE_NAME[_from] || _from) + " abandoned for " + (ME_STYLE_NAME[_target] || _target));
-      } else if (s.brain !== 2) mgrSay("talk", "Whole squad sharper for the second half; plan unchanged");
+      }
     }
     // THE WEAK LINK (manager.ts meWeakPlan): at the first decision of the match, at the break, and whenever the plan it
     // was written into has been replaced (a change of style).
@@ -2339,7 +2204,7 @@ function meChase(s, out) {
 const meAirPp = (q, pp) => Object.defineProperty(q, "_airPp", { value: pp, writable: true, configurable: true, enumerable: false });
 export function meTick(s, rng, out) {
   const mp = s.mePos;
-  if (s.brain === 2) mp._min = out.min ?? 0;          // the clock, for the second brain's coach
+  mp._min = out.min ?? 0;          // the clock, for the second brain's coach
   if (mp.counterT > 0) mp.counterT--;
   mp.possT++;
   if (out.evt) out.evt.age++;
@@ -2365,34 +2230,27 @@ export function meTick(s, rng, out) {
     if (mp.idx >= 0) { mp.idx = -1; mp.held = false; }
     meSPFetch(mp);                       // somebody is bringing it back; it does not teleport
     // Changes are made at a stoppage, once, as the ball goes dead -- not mid-move.
-    if (mp.sp.t === 1) for (const sd of ME_SIDES) { (s.brain === 2 ? meCoachSubs : meAutoSubs)(s, sd, out); meKeeperCrisis(s, sd, out); }
+    if (mp.sp.t === 1) for (const sd of ME_SIDES) { meCoachSubs(s, sd, out); meKeeperCrisis(s, sd, out); }
     // NO CHOREOGRAPHY AT GOAL KICKS, FREE KICKS AND CORNERS. The placed shapes read as rows of
     // dots on pregenerated coordinates because that is what they were. For these three kinds the
     // ordinary brains run against the dead ball -- duties, marking, block, shape -- and the men
     // duke it out for position the way they do in open play; meSPShape then adds only what the
     // laws and the act demand (taker, keeper, wall, exclusion distances). Kickoffs and penalties
     // keep their ceremony: both really are choreographed in the real game.
-    if (s.brain === 2 && (mp.sp.kind === "goalkick" || mp.sp.kind === "freekick" || mp.sp.kind === "corner"
+    if ((mp.sp.kind === "goalkick" || mp.sp.kind === "freekick" || mp.sp.kind === "corner"
                           || mp.sp.kind === "throw")) {
       if (mp.tick % ME_MAP_STRIDE === 0) meBuildMaps(s);
       mindSetPiece(s);
-    } else if (mp.sp.kind === "goalkick" || mp.sp.kind === "freekick" || mp.sp.kind === "corner") {
-      if (mp.tick % ME_MAP_STRIDE === 0) meBuildMaps(s);
-      if (mp.tick % 8 === 0) for (const side of ME_SIDES) meSlots(s, side);
-      if (mp.tick % 2 === 0) meTactical(s);
-      for (const side of ME_SIDES) meDuties(s, side);
-      for (const side of ME_SIDES) meBlock(s, side);
-      for (const side of ME_SIDES) meShape(s, side);
     }
     meSPShape(s);
     meMove(s, rng);
-    if (s.brain === 2) mindSense(s);
+    mindSense(s);
     // A QUICK ONE ONLY IF IT IS STILL ON (user, 16 October 2026: restarts "rushed"). Whether a restart is played quickly
     // is decided as the ball goes dead, on where everybody was then, and was never asked again: by the time the taker
     // was over it the man who had been free could have a presser on him or a body in the lane. Over it, he looks again,
     // and a ball anybody can contest (mePassRisk above nought) is no longer a quick one: the restart waits out the time an
     // ordinary one takes (minT0) while the shape forms, and is priced again when it is taken.
-    if (s.brain === 2 && mp.sp.quick && (mp.sp.kind === "throw" || mp.sp.kind === "goalkick" || mp.sp.kind === "freekick")
+    if (mp.sp.quick && (mp.sp.kind === "throw" || mp.sp.kind === "goalkick" || mp.sp.kind === "freekick")
         && meSPReady(s)) {
       const qo = mindRestart(s, mp.sp);
       if (!qo || qo.risk > 0) { mp.sp.quick = 0; mp.sp.minT = Math.max(mp.sp.minT, mp.sp.minT0 ?? mp.sp.minT); return; }
@@ -2402,9 +2260,9 @@ export function meTick(s, rng, out) {
       // AFTER the ball has gone, so a second yellow can send him off without the delivery having to
       // come off the boot of a man who is already walking.
       const wW = mp.sp.waste || 0, wI = mp.sp.ti, wS = mp.sp.side, wX = mp.sp.x, wY = mp.sp.y, wK = mp.sp.kind;
-      meSPTake(s, rng, out, meBallTo, meEvt, meKickedBy, s.brain === 2 ? mindRestart : null);
+      meSPTake(s, rng, out, meBallTo, meEvt, meKickedBy, mindRestart);
       // A throw-in is a pass to the man it is thrown to, and the thrower steps back onto the pitch (mindOnThrow).
-      if (s.brain === 2 && wK === "throw" && mp.passPending?.k === "throw" && mp.fj >= 0) mindOnThrow(s, wS, wI, mp.fj);
+      if (wK === "throw" && mp.passPending?.k === "throw" && mp.fj >= 0) mindOnThrow(s, wS, wI, mp.fj);
       if (wW > 0 && rng.u() < CFG.wasteCard * wW) {
         const q = s.players[wS]?.[wI];
         if (q && !q.off) {
@@ -2610,20 +2468,6 @@ export function meTick(s, rng, out) {
         // without a fresh strike, or a man carrying it over the line, was being recorded as a goal
         // attached to no shot at all -- which is why saves plus goals never added up to on-target.
         out.goals[scorer]++; mp.goals[scorer]++;
-        // The reorganisation after conceding: the ball walks back to the spot and the manager is
-        // shouting the whole way. On-pitch men only, capped for the match -- see ME_MGR.
-        if (ME_MGR.coach && s.brain !== 2) {
-          const _cs = meOther(scorer);
-          mp.coachStop = mp.coachStop || { home: 0, away: 0 };
-          const _g = Math.max(0, Math.min(1, (s.mgmt?.[_cs] ?? ME_MGR.mgmtDef) / 99));
-          const _inc = Math.min(ME_MGR.stopInc * _g, ME_MGR.stopCap - mp.coachStop[_cs]);
-          if (_inc > 0) {
-            mp.coachStop[_cs] += _inc;
-            for (const p of s.players[_cs] || []) if (p && !p.off) { p.ovr = (p.ovr ?? 70) + _inc; p._att = null; }
-            const L2 = (out.mgrLog = out.mgrLog || { home: [], away: [] })[_cs];
-            if (L2.length < 40) L2.push({ min: meMinute(mp.tick), k: "reorg", t: "Reorganised after conceding: XI +" + _inc.toFixed(2) + " sharpness" });
-          }
-        }
         if (sh) out.onTarget[sh.side]++;
         if (sh && sh._r != null && globalThis.__shots) globalThis.__shots[sh._r].out = "goal";
         if (sh && sh._fk != null && globalThis.__fk?.[sh._fk]) globalThis.__fk[sh._fk].goal = 1;   // a free kick struck in (test/lsplayers.mjs)
@@ -3767,7 +3611,7 @@ export function meTick(s, rng, out) {
         // FIRST TIME (meFirstTime): the lay-off, the wall pass, the ball round the corner, the tap-in --
         // played on at the substep it reaches him, from where he met it, before anything is stopped.
         if (!isGK && zHit < CFG.ftMaxZ) {
-          const fa = s.brain === 2 ? mindFirstTime(s, bs, bi, zHit) : meFirstTime(s, rng, bs, bi, zHit);
+          const fa = mindFirstTime(s, bs, bi, zHit);
           if (fa) {
             payRead();
             const z0 = mp.bz;
@@ -3798,14 +3642,12 @@ export function meTick(s, rng, out) {
                   ?? Math.atan2(pvy, pvx);
         // THE SECOND BRAIN takes the touch toward what he means to do next -- within what his running
         // allows: a man at a sprint takes it on near his own line or checks.
-        if (s.brain === 2) {
-          const want = mindTouchAngle(s, bs, bi);
-          if (want != null) {
-            const lim = Math.max(0.8, Math.min(Math.PI, 2.6 - pvm * 0.25));
-            const base = pvm > 1 ? Math.atan2(pvy, pvx) : want;
-            const off = Math.atan2(Math.sin(want - base), Math.cos(want - base));
-            uAng = base + Math.max(-lim, Math.min(lim, off));
-          }
+        const want = mindTouchAngle(s, bs, bi);
+        if (want != null) {
+          const lim = Math.max(0.8, Math.min(Math.PI, 2.6 - pvm * 0.25));
+          const base = pvm > 1 ? Math.atan2(pvy, pvx) : want;
+          const off = Math.atan2(Math.sin(want - base), Math.cos(want - base));
+          uAng = base + Math.max(-lim, Math.min(lim, off));
         }
         const ft = meFirstTouch(s, rng, bs, q, c.qx, c.qy, pvx, pvy, zHit, reach, uAng);
         if (globalThis.__pftk) globalThis.__pftk.push({ k: mp._lastPk || "-", ok: ft.ok ? 1 : 0, D: +ft.D.toFixed(2) });
@@ -4087,27 +3929,13 @@ export function meTick(s, rng, out) {
         dTx: +Math.hypot(q.x - (q._tx ?? q.x), q.y - (q._ty ?? q.y)).toFixed(1) }))
       .sort((a, b) => a.d - b.d).slice(0, 5);
   }
-  // Every 8 is enough: halving this to 4 was measured against the first-touch shot inflation and
-  // moved nothing (3.58 -> 3.62, noise) -- the block's lag was never the leak. Not worth the CPU.
-  if (s.brain === 2) mindTick(s, rng, out);      // the second brain: see mind/team.ts
-  else {
-  if (mp.tick % 8 === 0) for (const side of ME_SIDES) meSlots(s, side);
-  if (mp.tick % 2 === 0) meTactical(s);
-  // Every tick, not every other one. Possession changes between runs, and a stale duty means a man
-  // doing an ATTACKING job while the ball is in his own box -- measured at 22% of defending slices.
-  for (const side of ME_SIDES) meDuties(s, side);
-  for (const side of ME_SIDES) meRuns(s, side);
-  for (const side of ME_SIDES) meBlock(s, side);   // both sides: see rest defence in meShape
-  for (const side of ME_SIDES) meShape(s, side);
-  }
-  if (s.brain === 2) {
-    mindDuel(s, rng, out, meDuelHooks(s, rng, out));
-    // A foul in the challenge is a whistle: everybody stops where he stands (see the stoppage note in
-    // the contest above -- the renderer's origins are synced so nobody replays a step).
-    if (mp.sp) { for (const sd of ME_SIDES) for (const q of s.players[sd]) { q._px = q.x; q._py = q.y; } return; }
-  } else meTackle(s, rng, out);   // he has jockeyed long enough: does he go?
+  mindTick(s, rng, out);      // the second brain: see mind/team.ts
+  mindDuel(s, rng, out, meDuelHooks(s, rng, out));
+  // A foul in the challenge is a whistle: everybody stops where he stands (see the stoppage note in
+  // the contest above -- the renderer's origins are synced so nobody replays a step).
+  if (mp.sp) { for (const sd of ME_SIDES) for (const q of s.players[sd]) { q._px = q.x; q._py = q.y; } return; }
   meMove(s, rng);
-  if (s.brain === 2) mindSense(s);                 // what everybody can now see
+  mindSense(s);                 // what everybody can now see
   // A ball IN HIS HANDS follows him. It is positioned in phase 1 and he is moved in phase 2, so the
   // frame that actually gets drawn has the man a stride further on than the ball he is carrying --
   // and that is the ball appearing inside the keeper rather than held in front of him.
@@ -4213,35 +4041,6 @@ export function meTick(s, rng, out) {
   // rating worth nothing at all. It is a physical event now: how hard he came in, and whether he was
   // good enough to get the ball instead of the man.
   // (The second brain fouls only in a challenge -- mind/duel.ts -- never by standing near the ball.)
-  if (qi >= 0 && qGap <= CFG.foulR && s.brain !== 2) {
-    const q = opp[qi], qa2 = meAttrs(q);
-    const dSt = s.strategy?.[meOther(side)] || {};
-    // How committed the challenge was -- his speed along the line into the man he is challenging. A
-    // defender arriving at pace catches people; one already alongside, jockeying, does not.
-    const cvx = (p.x - q.x) / Math.max(0.3, qGap), cvy = (p.y - q.y) / Math.max(0.3, qGap);
-    const closeV = Math.max(0, ((q.vx || 0) * cvx + (q.vy || 0) * cvy) / ME_DT);
-    // A referee wants to be surer before he points to the spot, and a defender knows it and pulls
-    // out of challenges he would make anywhere else. Without this the box produced 0.93 penalties a
-    // match against a real 0.28.
-    const dGoal0 = meGoalX(side);
-    const inArea0 = Math.abs(p.x - dGoal0) < CFG.gkBoxR && Math.abs(p.y - ME_HALF_W) < CFG.boxHalfW;
-    // THE REFEREE AT A GROUND THAT IS NOT NEUTRAL. The marginal call goes the host's way: the
-    // visitor's challenges are whistled and booked a little more readily, the host's a little less.
-    // It rides on the foul and on the discretionary cards only; a denied goalscoring chance is the
-    // law and is left alone below.
-    // (The first brain: the crowd left this roll with the second brain's, 24 November 2026. Whether a foul is GIVEN is
-    // the referee's now, from where he stood: referee.ts meRefJudge.)
-    const rate = CFG.foulBase * (1 + closeV * CFG.foulPace)
-               * (1 - qa2.tackle / 99 * CFG.foulSkill)
-               * (1 + (dSt.tackling || 0) * CFG.foulAggr)
-               * (inArea0 ? CFG.foulBoxScale : 1)
-               // On a yellow, and he knows it. This is the same challenge he would have made ten
-               // minutes ago and did not make now.
-               * ((q.yc || 0) ? CFG.foulBooked : 1);
-    if (rng.u() < rate) { const J = meRefJudge(s, rng, out, side, p, q, closeV, inArea0, true);
-      if (J.give) { meFoulCommit(s, rng, out, side, p, q, closeV, inArea0, J.lean, J); return; }
-      (out.refMiss = out.refMiss || { home: 0, away: 0 })[meOther(side)]++; }
-  }
   const press = mePressure(s, side, p.x, p.y);
   mp.hold++;
   // A touch BUDGET, not a mandatory stop. He can play it on any slice: when he has had it long
@@ -4280,7 +4079,7 @@ export function meTick(s, rng, out) {
                                          + (gkSurvey ? CFG.gkHoldT * (1 - (fxH.release ?? 0)) : 0)
                                          // ...and with nobody on him he is in no hurry (MT.lookHold, the second brain).
                                          // DICTATES TEMPO (badge): he waits longer still for the right ball.
-                                         + (s.brain === 2 && p.pos !== "GK" ? (MT.lookHold + (fxH.hold ?? 0)) * Math.max(0, 1 - pressC) : 0)));
+                                         + (p.pos !== "GK" ? (MT.lookHold + (fxH.hold ?? 0)) * Math.max(0, 1 - pressC) : 0)));
   const natural = Math.max(1, natBase + tw * CFG.wasteHold
                               // UP ONLY. The dwell tax is charged from natBase, which excludes this term, so a
                               // negative budget forced a disciplined man off the ball a slice BEFORE the cost he
@@ -4297,8 +4096,7 @@ export function meTick(s, rng, out) {
   // from his own goal. He gets gkFeetT slices to pick his ball, and carrying is not one of them.
   const gkFeet = p.pos === "GK" && !mp.held;
   const forced = mp.hold >= (gkFeet ? Math.min(natural, CFG.gkFeetT) : natural);
-  let act = s.brain === 2 ? mindChoose(s, side, mp.idx, mp.hold - natBase + 1, gkFeet)
-                           : meDecide(s, rng, side, mp.idx, mp.hold - natBase + 1, gkFeet);
+  let act = mindChoose(s, side, mp.idx, mp.hold - natBase + 1, gkFeet);
   // Harness-only: what a man on the ball in shooting range weighed up (globalThis.__dec).
   if (globalThis.__dec) { const gx0 = meGoalX(side), d0 = Math.hypot(gx0 - p.x, ME_HALF_W - p.y);
     if (d0 < 35 && Math.abs(p.y - ME_HALF_W) < 22) { const al = act.alts || [], sh0 = al.find(o => o.k === "shot"),
@@ -4313,8 +4111,7 @@ export function meTick(s, rng, out) {
     // Far enough past his budget, carry comes off the menu and he plays the least-bad ball.
     if (mp.hold < natural + CFG.holdHardT) { meCarry(s, out, p); return; }
     if (globalThis.__fire) globalThis.__fire.hardRelease = (globalThis.__fire.hardRelease || 0) + 1;
-    act = s.brain === 2 ? mindChoose(s, side, mp.idx, mp.hold - natBase + 1, true)
-                        : meDecide(s, rng, side, mp.idx, mp.hold - natBase + 1, true);
+    act = mindChoose(s, side, mp.idx, mp.hold - natBase + 1, true);
     if (act.k === "carry") { meCarry(s, out, p); return; }           // nothing else exists at all
   }
   // THE KEEPER WITH IT IN HIS HANDS HOLDS IT while his side spreads out, unless the break is on NOW:
@@ -4333,7 +4130,7 @@ export function meTick(s, rng, out) {
     }
     if (!quick) return;
   }
-  if (s.brain === 2 && act.k === "pass" && p.pos !== "GK") {
+  if (act.k === "pass" && p.pos !== "GK") {
     // THE LOOK (mind/decide.ts mindReady): he has not yet had the time it takes him to settle on this pass. When his
     // time on the ball is up (forced) he plays it anyway, as he always did.
     // ...nor is the ball out of his feet yet (MT.touchSet): a touch and a pass are two movements.
@@ -4768,7 +4565,7 @@ export function mePlay(s, rng, out, side, i, act, press, forced) {
   // the time a pass arrived nobody was still pressing, and the played-through press (where a pass completes) never
   // found anybody to charge: a counter-press that was played through cost nothing. Taken here, where the jobs are
   // still the ones the pass was played against.
-  if (s.brain === 2) mp.passPending.eng = (s.players[meOther(side)] || [])
+  mp.passPending.eng = (s.players[meOther(side)] || [])
     .flatMap((o, j) => o && !o.off && (o._duty === "press" || (o._duty === "cover" && o._closing)) ? [j] : []);
   // Reception audit (harness-only): passPending is cleared before the ball is handed over, so the
   // strike-time geometry is stamped here where it still exists.
@@ -4783,83 +4580,10 @@ export function mePlay(s, rng, out, side, i, act, press, forced) {
              s.strategy?.[side]?.tempo || 0, { va: act.va, kind: act.kind, zEnd: act.zEnd, execD: act.ft ? exD * (1 - (meBadgeFx(p).ftPass ?? 0)) : exD,
              // A CROSS IS SWUNG IN (config, delSpin0): a little by anybody, a lot by a CROSSER (badge).
              spin: act.pk === "cross" ? meFoot(p) * (CFG.delSpin0 + CFG.delSpinCross * (meBadgeFx(p).pCross ?? 0)) : 0 });
-  if (s.brain === 2) mindOnPass(s, side, i, act); else mePassMove(s, rng, side, i, act);
+  mindOnPass(s, side, i, act);
 }
 
-// PASS AND MOVE. A pass used to be the end of the passer's part in the move: he went back to his slot
-// and the man he found was on his own, which is half of why the football looked wooden -- nobody ever
-// gave it and went. Two runs start from the pass itself, and each is only a RUN; whether the ball
-// comes back is the receiver's decision, into a runner the pass menu already knows how to find.
-//   THE GIVE-AND-GO: the passer, off a short ball forward of his own third, goes past his man for
-//   the return -- the wall pass, the one-two.
-//   THE THIRD MAN: a ball into a team-mate's feet sends a third man in behind off the shoulder, for
-//   the lay-off first time.
-// Both count against the side's budget of men on runs, the same one meRuns spends.
-function mePassMove(s, rng, side, i, act) {
-  const us = s.players[side], p = us[i], q = us[act.j];
-  if (!p || !q || act.high) return;
-  const st = s.strategy?.[side] || {};
-  const dir = meDir(side), own = meGoalX(meOther(side));
-  let active = 0;
-  for (const z of us) if (z && !z.off && (z._runT ?? 0) > 0) active++;
-  const cap = Math.max(1, CFG.runMax + (st.creativity || 0) * CFG.creRuns);
-  const cre = st.creativity || 0;
-  // A centre-half does not play one-twos; a full-back going outside does.
-  const mover = (z) => z.pos === "MID" || z.pos === "FWD"
-    || (z.pos === "DEF" && Math.abs((z._bw ?? ME_HALF_W) - ME_HALF_W) / ME_HALF_W > 0.40);
-  const d = Math.hypot(q.x - p.x, q.y - p.y);
-  if (active < cap && mover(p) && (p._runT ?? 0) <= 0 && (p.x - own) * dir > CFG.wallFrom
-      && d < CFG.wallMaxD && (q.x - p.x) * dir > -8
-      && rng.u() < CFG.wallP + CFG.wallShort * Math.max(0, -(st.passingDir || 0)) + CFG.wallCre * cre) {
-    // Straight past the man in front of him, on the side away from the ball he has just played, so
-    // the return goes across behind that man. Clamped onto the pitch; meShape holds him onside.
-    const side0 = q.y > p.y ? -1 : 1;
-    const rx = Math.max(2, Math.min(PITCH_L - 2, p.x + dir * CFG.wallRunL));
-    const ry = Math.max(4, Math.min(PITCH_W - 4, p.y + side0 * 3));
-    if (meOppDist(s, side, rx, ry) > 3) {
-      p._run = "wall"; p._runT = CFG.wallRunT; p._rx = rx; p._ry = ry; p._cool = 0; active++;
-      if (globalThis.__pk) globalThis.__pk._wall = (globalThis.__pk._wall || 0) + 1;
-    }
-  }
-  if (active >= cap || act.thru || (q.x - own) * dir < CFG.tmFrom) return;
-  if (rng.u() >= CFG.tmP + CFG.tmCre * cre) return;
-  const off = meOffsideLine(s, side);
-  let bi = -1, bsc = -Infinity;
-  for (let k = 0; k < us.length; k++) {
-    const c = us[k];
-    if (k === i || k === act.j || !c || c.off || c.pos === "GK" || !mover(c)) continue;
-    if ((c._runT ?? 0) > 0 || (c._cool ?? 0) > 0) continue;
-    if (Math.hypot(c.x - q.x, c.y - q.y) > CFG.tmMaxD) continue;
-    if ((c.x - off) * dir > -0.5 || (c.x - q.x) * dir < -6) continue;      // onside, and not behind him
-    // ...and only with grass behind the line to run into, the same test meRuns asks of a runner.
-    if (meCtrl(s, side, off + dir * 12, c.y) <= -0.55) continue;
-    const sc = (c.x - q.x) * dir - Math.abs(c.y - q.y) * 0.3;
-    if (sc > bsc) { bsc = sc; bi = k; }
-  }
-  if (bi < 0) return;
-  const c = us[bi];
-  c._run = "behind"; c._runT = CFG.runTicks; c._cool = 0;
-  c._rx = Math.max(2, Math.min(PITCH_L - 2, off + dir * CFG.runBehindX));
-  c._ry = c.y + (ME_HALF_W - c.y) * 0.35;
-  if (globalThis.__pk) globalThis.__pk._third = (globalThis.__pk._third || 0) + 1;
-}
 
-// FIRST TIME. The ball has reached him and he has not stopped it yet: is the ball he would play now
-// better than whatever a touch buys him? He asks the ordinary decision with the ball as it is ARRIVING
-// (so every option is charged for being struck first time -- how hard it is coming, how far he has to
-// turn it), and plays it on only if the best of it is a pass, a shot or a clearance worth ftActNow.
-// That is the lay-off to a man facing play, the wall pass back into a runner, the ball round the
-// corner and the tap-in: none of them existed, because every reception was a touch first and a
-// decision a quarter of a second later. Anything else, and he takes it down.
-function meFirstTime(s, rng, side, i, z) {
-  const mp = s.mePos, p = s.players[side][i];
-  const act = meDecide(s, rng, side, i, 0, false, { bvx: mp.bvx, bvy: mp.bvy, bz: z });
-  if (!act || (act.k !== "pass" && act.k !== "shot" && act.k !== "clear")) return null;
-  const press = mePressure(s, side, p.x, p.y);
-  if ((act.sc ?? 0) <= CFG.ftActNow * Math.max(0, 1 - press * CFG.pressActNow)) return null;
-  act.ft = true;
-  return act;
-}
 
 // ONE TOUCH A JUMP (22 November 2026). kickBy locks out only the last man to play the ball, so two men up for the same
 // header took turns: one headed it, the other was in reach of it a hundredth of a second later and headed it back, and

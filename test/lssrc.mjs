@@ -53,7 +53,6 @@ for (let j = 0; j < jobs.length; j++) {
   st.subCap = { home: E.subCapFor(st.bench.home), away: E.subCapFor(st.bench.away) };
   st.formations = { home: hT.formation || "4-3-3", away: aT.formation || "4-3-3" };
   st.strategy = { home: E.meStrategyFor(hT), away: E.meStrategyFor(aT) };
-  st.fit = { home: E.meFitFor(hT), away: E.meFitFor(aT) };
   st.mgmt = { home: hT.mgmt ?? null, away: aT.mgmt ?? null };
   st.styles = { home: hT.style || "balanced", away: aT.style || "balanced" };
   st.teamSkill = { home: hT.skill, away: aT.skill }; st.possession = "home";

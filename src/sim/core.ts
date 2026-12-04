@@ -8,7 +8,7 @@
 // Nothing here is a copy. App.tsx imports these back, so there is still one implementation of a
 // football match in the project and the worker and the interface run the identical code.
 import { FORMATIONS, FORM_SPOS, FPOS2, ME_MATCH_TICKS, formAtkW, meAdded, meAddedMin, meFinalise, meInit, meManagersPreMatch, meMinute, meShootout, meTick, pitchSlots, sposFor } from "../engine";
-import { CLUB_BENCH, POS_GROUP, clubBenchOrder, clubBenchRest, ovrAt } from "../data/positions.js";
+import { CLUB_BENCH, POS_GROUP, clubBenchOrder, clubBenchRest } from "../data/positions.js";
 // The formation tables live in the engine now (src/engine/formations.ts); the app still reads them here.
 export { FORMATIONS, FORM_SPOS, FPOS2, pitchSlots, sposFor };
 
@@ -101,219 +101,6 @@ export const CM = {
   drink_break:["Quick drinks break.","Water break. Managers have a word.","A pause for fluids.","Drinks on the touchline. Brief huddle from both benches.","Cooling break. The tempo can wait.","Bottles out. A minute to reset.","The referee signals a drinks break.","Hydration stop. Coaches make the most of it.","Time for water. Tactical whiteboards appear.","Play pauses. Everyone takes on water.","Brief stop for drinks. Some walk, some listen, some just breathe.","Out come the bottles and the clipboards."],
 };
 
-
-// WHICH PLAYERS A STYLE LEANS ON, and how hard. Weights sum to 1.0 in every entry so fits are
-// comparable between styles; span is the rating gap (times FIT_SPAN) that moves fit by one.
-// EVERY STYLE HAS ITS OWN ROW. Four of them used to share a neighbour's curve -- Possession as
-// Tiki-Taka, Route One and Second Ball as Counter, Catenaccio and Zona Mista as Park The Bus,
-// La Nuestra as Gegenpress -- which made each shared pair indistinguishable to fit by construction:
-// no squad could be built for Route One rather than Second Ball, so whichever of the pair carried
-// the stronger stamp was the right choice for every side in the game. Across NL1 that left seven
-// of thirteen styles as nobody's best, and nothing about a squad could ever have changed it.
-// Balanced deliberately has NO entry: it asks nothing of your squad, which is what makes it the
-// honest fallback, and it collects no fit rating either way.
-export const STYLE_FIT_SPOS = {
-  // Width wins it: the wide men, and the full-backs who overlap them.
-  wingplay:      { wide: 0.45, fb: 0.20, fwd: 0.20, gk: 0.15, span: 74 },
-  // Everything runs through the middle third.
-  tikitaka:      { cmid: 0.50, def: 0.20, fwd: 0.15, gk: 0.15, span: 63 },
-  // Builds from the back: the centre-halves and the keeper are on the ball as much as midfield is.
-  possession:    { cmid: 0.40, def: 0.30, gk: 0.15, fwd: 0.15, span: 63 },
-  // Tiki-Taka pointed at goal: the men beyond the ball matter as much as the men on it.
-  verticaltiki:  { cmid: 0.35, fwd: 0.30, wide: 0.15, def: 0.10, gk: 0.10, span: 63 },
-  // There is nowhere to hide in a press -- every outfielder has to be able to do it.
-  gegenpress:    { all: 0.40, cmid: 0.20, def: 0.20, gk: 0.20, span: 58 },
-  // La gambeta: the dribblers, wide and through the middle, and the men they play in.
-  lanuestra:     { cmid: 0.30, wide: 0.25, fwd: 0.25, def: 0.10, gk: 0.10, span: 58 },
-  // Absorb, then hurt them: pace to break with, and a back line that survives until then.
-  counterattack: { fwd: 0.40, wide: 0.20, def: 0.25, gk: 0.15, span: 63 },
-  // A target man, and a back line that can launch it. Midfield is bypassed.
-  routeone:      { fwd: 0.45, def: 0.30, gk: 0.15, cmid: 0.10, span: 63 },
-  // The knock-down is a midfield fight: the front men win the first ball, midfield the second.
-  secondball:    { fwd: 0.35, cmid: 0.35, def: 0.20, gk: 0.10, span: 63 },
-  // The block, the keeper behind it, and the one man who finishes the break.
-  catenaccio:    { def: 0.45, gk: 0.25, fwd: 0.20, cmid: 0.10, span: 60 },
-  // The deep block that builds rather than clears: midfield is on the ball.
-  zonamista:     { def: 0.40, gk: 0.20, cmid: 0.25, fwd: 0.15, span: 60 },
-  // A back line and a goalkeeper, and enough legs in front of them to screen it.
-  parkthebus:    { def: 0.55, gk: 0.30, cmid: 0.15, span: 60 },
-  // A mid-block is midfield-AND-defence led.
-  cholismo:      { cmid: 0.40, def: 0.35, gk: 0.15, fwd: 0.10, span: 61 },
-};
-
-// What a full weight of missing personnel costs. 0.60 puts a style whose entire key group is absent
-// at roughly 0.73 fit, which through ME_FIT is the whole of the drill floor: playing a system you
-// have none of the players for is as bad as having no plan, and no worse.
-export const FIT_MISS = 0.60;
-
-// A SYSTEM IS LIMITED BY ITS WORST KEY MAN, NOT ITS AVERAGE ONE. Fit took the mean of a role group,
-// so an 85 winger alongside a 57 scored exactly what two 71s scored -- and in football those are not
-// the same side, because the weak flank gets attacked for ninety minutes.
-// It is also where the only real signal is. Measured across all 61 clubs: the gap between a group's
-// average and the squad's own average has a standard deviation of 2.0 rating points, which through
-// the old span is worth 0.03 of fit and is why 52% of club-by-style pairs sat inside 0.98-1.02. The
-// spread WITHIN a role averages 4.2 points and reaches 28. Fit was reading the flat quantity and
-// discarding the varied one.
-// FIT_WEAK 0.5 is a half-and-half blend of the group mean and its worst member.
-// ...and the spans were fitted for the old population-centred mapping that `mid` served, which the
-// zero-mean rewrite retired without re-fitting them. At 58-74 in the denominator a six-point deficit
-// moved fit by a tenth. Halved, so the quality term has range comparable to the supply term.
-export const FIT_WEAK = 0.5, FIT_SPAN = 0.5;
-
-// A MAN OUT OF POSITION IS NOT THE PLAYER HIS RATING SAYS HE IS. natPos has existed on every player
-// since the formation-change work and is read NOWHERE in src/engine -- a striker fielded at centre
-// half was worth his full OVR to the shape, the block and the fit alike. Fit is the honest place to
-// charge it: the question it asks is whether this squad can carry out this system, and eleven men
-// in the wrong shirts cannot.
-// Positions sit on a depth/width grid, so the cost is a distance rather than a table of pairs.
-// Depth is the expensive axis -- a striker at the back is a catastrophe, a left-back on the right is
-// an inconvenience -- and the keeper is its own case, because there is no such thing as nearly a
-// goalkeeper.
-export const FIT_POS_XY = { GK:[0,0], CB:[1,0], LB:[1,-1], RB:[1,1], DEF:[1,0],
-                     LWB:[2,-1], RWB:[2,1], DM:[2,0],
-                     CM:[3,0], LM:[3,-1], RM:[3,1], MID:[3,0],
-                     AM:[4,0], LW:[4,-1], RW:[4,1],
-                     ST:[5,0], FWD:[5,0] };
-
-export const FIT_OOP_DEPTH = 4, FIT_OOP_SIDE = 3, FIT_OOP_GK = 25;
-
-export const fitEffOvr = (p) => {
-  const o = p.ovr || 65, np = p.natPos || p.spos || p.pos, sp = p.spos || p.pos;
-  // A man with positions of his own (src/data/positions.js) is worth what the app shows him at in this place: his
-  // rating in either of his, about what his own position's skills cost him anywhere else.
-  if (p.own?.length && sp) return Math.max(20, ovrAt(o, p.own, sp));
-  if (!np || np === sp) return o;
-  if ((np === "GK") !== (sp === "GK")) return Math.max(20, o - FIT_OOP_GK);
-  const a = FIT_POS_XY[np], b = FIT_POS_XY[sp];
-  if (!a || !b) return o;
-  return Math.max(20, o - Math.abs(a[0] - b[0]) * FIT_OOP_DEPTH - Math.abs(a[1] - b[1]) * FIT_OOP_SIDE);
-};
-
-// A WING-BACK IS NOT A WINGER, AND A DM IS NOT AN ATTACKING MIDFIELDER. Membership of a role used to
-// be a yes/no: six different positions all counted as fully "wide", so a 3-5-2's wing-backs made it a
-// perfect Wing Play side and a holding midfielder was worth exactly what a number ten was worth to
-// Tiki-Taka. That is the same flattening as the missing-winger bug, one level down -- the shape
-// technically fields the role, so nothing is charged.
-// Each position now contributes a WEIGHT to each role. Supply is the sum of those weights, so two
-// wing-backs are 1.2 wingers rather than 2, and quality is their weighted mean. Full-backs carry a
-// quarter of the width, which is why a back four gives a shape SOME wide presence without being a
-// wide system, and the wide men carry a little of the full-back role, which retires the old
-// no-fullbacks special case: a 3-4-3 is covered by its wide players rather than exempted by a branch.
-export const FIT_ROLE_W = {
-  LW:  { wide: 1.00, fb: 0.15 },              RW:  { wide: 1.00, fb: 0.15 },
-  LM:  { wide: 0.80, fb: 0.40, cmid: 0.30 },  RM:  { wide: 0.80, fb: 0.40, cmid: 0.30 },
-  LWB: { wide: 0.60, fb: 1.00, def: 0.70 },   RWB: { wide: 0.60, fb: 1.00, def: 0.70 },
-  LB:  { wide: 0.25, fb: 1.00, def: 1.00 },   RB:  { wide: 0.25, fb: 1.00, def: 1.00 },
-  CB:  { def: 1.00 },
-  DM:  { cmid: 0.80, def: 0.40 },
-  CM:  { cmid: 1.00 },
-  AM:  { cmid: 0.85, fwd: 0.30 },
-  ST:  { fwd: 1.00 },
-  GK:  { gk: 1.00 },
-  // Squads carrying only a broad pos rather than a specific one. Deliberately blunt: an unspecified
-  // defender is most of a centre-half and a bit of a full-back, and nothing is a winger by accident.
-  DEF: { def: 0.90, fb: 0.35, wide: 0.10 },
-  MID: { cmid: 0.85, wide: 0.20 },
-  FWD: { fwd: 0.95 },
-};
-
-export const fitRoleW = (sp, role) => (role === "all" ? (sp === "GK" ? 0 : 1) : (FIT_ROLE_W[sp]?.[role] ?? 0));
-
-// HOW MANY OF EACH A STYLE NEEDS ON THE PITCH, not just how good they are. Anything unlisted needs
-// one. This is the half computeStyleFit never had: it asked whether your wide men were good and
-// never whether you had any.
-export const STYLE_FIT_NEED = {
-  // DEMANDING SPECIALISTS, NOT ADEQUATE COVERAGE. These were headcounts of what an ordinary shape
-  // already fields, so a plain 4-3-3 satisfied nearly every style and the supply term went silent for
-  // three quarters of club-by-style pairs. A system should want MORE of its key role than a generic
-  // formation supplies, or picking it says nothing about your squad.
-  // Graded units (see FIT_ROLE_W), and what the common shapes actually supply:
-  //             wide   cmid    def    fwd
-  //   4-3-3     2.50   3.00   4.00   1.00
-  //   4-4-2     2.10   2.60   4.00   2.00
-  //   4-2-3-1   2.50   2.45   4.80   1.30
-  //   3-5-2     1.20   3.00   4.40   2.00
-  // Two actual wingers with the full-backs behind them. A 3-5-2 supplies 1.2 of it.
-  wingplay:      { wide: 2.5, fb: 2, fwd: 1 },
-  tikitaka:      { cmid: 3.5, def: 4, fwd: 1 },
-  possession:    { cmid: 3.2, def: 4, fwd: 1 },
-  // Somebody beyond the striker: an AM is 0.3 of a forward, so a 4-2-3-1 supplies exactly this.
-  verticaltiki:  { cmid: 3.0, fwd: 1.3, def: 4 },
-  cholismo:      { cmid: 3.2, def: 4, fwd: 1 },
-  // Pressing is legs in midfield as much as a back line -- there is nowhere to hide in it. 3.4, not
-  // 3: at 3 every common shape cleared it and Gegenpress asked nothing of anybody.
-  gegenpress:    { def: 4, cmid: 3.4 },
-  // Actual wide dribblers, not wing-backs: a 3-5-2 supplies 1.2 of the 2.
-  lanuestra:     { cmid: 3.0, wide: 2.0, def: 4 },
-  // A front two and runners wide of them.
-  counterattack: { fwd: 2.0, wide: 1.5, def: 4 },
-  // The target man and his partner. A flat 4-4-2 supplies exactly 2.0 and is a shade short.
-  routeone:      { fwd: 2.2, def: 4 },
-  // A front two AND bodies arriving on the knock-down.
-  secondball:    { fwd: 2.0, cmid: 3.0, def: 4 },
-  // Five at the back, which is what these shapes are for: a back four supplies 4.0 against 4.5, a
-  // back five with wing-backs 4.4. Plus a screen in front of it rather than a lone holder.
-  parkthebus:    { def: 4.5, cmid: 2.5 },
-  catenaccio:    { def: 4.5, cmid: 2.5 },
-  // ...and for the block that builds, the extra man in midfield is who builds.
-  zonamista:     { def: 4.5, cmid: 3.0 },
-};
-
-// One pass over the XI, resolved per role, then collapsed into the one number meFitFor hands the match.
-// Ratings here are fitEffOvr, not raw OVR: a man in the wrong position is not the player his rating
-// says he is, and until now nothing in the project charged for that.
-export function _fitParts(style, squad) {
-  const w = STYLE_FIT_SPOS[style]; if (!w) return null;
-  const starters = squad.filter(p => !p.bench);
-  const own = starters.length ? starters.reduce((a, p) => a + fitEffOvr(p), 0) / starters.length : 65;
-  const need = STYLE_FIT_NEED[style] || {};
-  const roles = {};
-  const grp = (key) => {
-    const m = starters.filter(p => fitRoleW(p.spos || p.pos, key) > 0);
-    // A MISSING POSITION IS NOT A 65-RATED PLAYER. An empty group used to score a flat 65, so a
-    // shape with nobody wide "had" two average wingers and Wing Play on a 75-rated side computed
-    // 0.94 -- the entire basis of the style absent, for six per cent. Empty now scores the squad's
-    // own average, which is neutral on QUALITY, and the absence is charged as SUPPLY below.
-    // Weighted by how much of this role each man actually is, so a wing-back lifts the wide group
-    // less than a winger does and drags it less when he is poor.
-    const ws = m.map(p => fitRoleW(p.spos || p.pos, key)), os_ = m.map(fitEffOvr);
-    const wsum = ws.reduce((a, b) => a + b, 0);
-    const mean = wsum ? os_.reduce((a, o, i) => a + o * ws[i], 0) / wsum : own;
-    // How far this role's WORST man falls below its own average. Charged relative to how lopsided
-    // the squad is in general (see penBar), because a blend toward the minimum is always negative --
-    // uncentred it is a flat tax on having a style at all, and Balanced pays no fit, so it would
-    // quietly make the no-instruction style the strongest thing in the game.
-    // Supply is the SUM of the weights, not a headcount: two wing-backs are 1.2 wingers.
-    roles[key] = { avg: mean, pen: os_.length ? FIT_WEAK * (mean - Math.min(...os_)) : 0,
-                   miss: Math.max(0, 1 - wsum / (need[key] ?? 1)) };
-  };
-  for (const k of ["wide", "fb", "fwd", "cmid", "def", "gk", "all"]) grp(k);
-  // The squad's typical lopsidedness across the four outfield roles, so the weak-link term measures
-  // whether THIS role is unusually top-heavy rather than whether the squad has any spread at all.
-  const ks = ["wide", "cmid", "def", "fwd"].filter(k => roles[k]);
-  const penBar = ks.length ? ks.reduce((a, k) => a + roles[k].pen, 0) / ks.length : 0;
-  return { w, own, span: (w.span ?? 20) * FIT_SPAN, roles, penBar };
-}
-
-// MEASURED AGAINST THE SQUAD'S OWN LEVEL, not a population median. Centring on the population
-// conflated squad QUALITY with style SUITABILITY: a strong side scored high fit for every style, so
-// the sixteen best national teams all sat at ~1.13 and collected a flat bonus that had nothing to do
-// with whether the system suited them. Quality is already priced in OVR. What decides whether a side
-// can carry out a system is whether its strength sits WHERE the system needs it, plus whether the
-// bodies are there at all.
-export const _fitOf = (avg, miss, own, span) =>
-  Math.max(0.3, Math.min(1.25, 1 + (avg - own) / span - miss * FIT_MISS));
-
-export function computeStyleFit(style, squad) {
-  const P = _fitParts(style, squad); if (!P) return 1;
-  let avg = 0, miss = 0, pen = 0;
-  for (const k of ["wide", "fb", "fwd", "cmid", "def", "gk", "all"]) {
-    const wt = P.w[k]; if (!wt) continue;
-    avg += wt * P.roles[k].avg; miss += wt * P.roles[k].miss; pen += wt * (P.roles[k].pen - P.penBar);
-  }
-  return _fitOf(avg - pen, miss, P.own, P.span);
-}
-
 export const STRAT_DEF = { tempo:0, width:0, passingDir:0, chanceCreation:0, pressingLOE:0, defLine:0, possWon:0, approachPlay:0, dribbling:0, creativity:0, timeWasting:0, possLost:0, gkDist:0, dlBehavior:0, tackling:0 };
 
 // A team's identity is its playstyle and its formation. These ten axes ARE that identity, so they
@@ -324,23 +111,11 @@ export const STRAT_DEF = { tempo:0, width:0, passingDir:0, chanceCreation:0, pre
 export const IDENTITY_KEYS = ["approachPlay","passingDir","width","chanceCreation","dribbling","creativity",
                        "possLost","possWon","pressingLOE","defLine","tackling"];
 
-// THE STAMP IS THE STAMP. Squad fit used to damp every identity axis toward zero here, which made
-// suitability a volume knob on the style's own instructions rather than a claim about whether the
-// system suits the squad: a side built for a weak stamp executed it more faithfully and lost MORE,
-// and one that did not suit it drifted toward Balanced and lost less. Measured on the built-for-it
-// harness (XI mean held identical, only where the quality sits moved), the squad built FOR a style
-// played it worse than the squad built AGAINST it for all four styles tried, by 0.12 to 0.34 points
-// a game. Fit now lands as rating in meInit (ME_FIT), and the instructions are carried out at full
-// strength whoever the players are -- which is also what keeps thirteen styles looking like
-// thirteen styles instead of thirteen distances from Balanced.
+// THE STAMP IS THE STAMP: the style's instructions are carried out at full strength whoever the players are.
 export const meStrategyFor = (t) => ({ ...STRAT_DEF, ...(t?.strategy || {}) });
 
-// How well this squad can carry out this system, as the one number meInit spends as rating.
-// Computed here beside the strategy because src/engine does not import the sim core.
-export const meFitFor = (t) => computeStyleFit(t?.style || "balanced", t?.squad || []);
-
 export function createMatchState() {
-  return { phase:"pre_match",minute:0,stoppageElapsed:0,stoppageTotal:0,stoppageBank:0,score:[0,0],events:[],stats:{home:{shots:0,onTarget:0,fouls:0,yellows:0,reds:0,corners:0,penalties:0,woodwork:0,injuries:0,injuriesNoSub:0},away:{shots:0,onTarget:0,fouls:0,yellows:0,reds:0,corners:0,penalties:0,woodwork:0,injuries:0,injuriesNoSub:0}},players:{home:[],away:[]},bench:{home:[],away:[]},booked:{home:[],away:[]},goalscorers:{home:[],away:[]},subbedOff:{home:[],away:[]},forceResult:false,penalties:null,ball:2,pressure:0,tactics:{home:"bal",away:"bal"},possession:"home",possCount:{home:0,away:0},styles:{home:"balanced",away:"balanced"},fit:{home:1,away:1},allowTacChange:{home:true,away:true},autoSubs:{home:true,away:true},momentum:{home:0,away:0},formations:{home:"4-3-3",away:"4-3-3"},homeAdv:null,venue:null,subs:{home:0,away:0},subCap:{home:3,away:3}, startScore:[0,0], isSecondLeg:false, pendingPenalty:null, activeChance:null, xG:{home:0,away:0},momHist:[],strategy:{home:{...STRAT_DEF},away:{...STRAT_DEF}},matchUrg:{home:0,away:0}, teamForm:{home:0,away:0}, injuriesEnabled:true, brain:2 };
+  return { phase:"pre_match",minute:0,stoppageElapsed:0,stoppageTotal:0,stoppageBank:0,score:[0,0],events:[],stats:{home:{shots:0,onTarget:0,fouls:0,yellows:0,reds:0,corners:0,penalties:0,woodwork:0,injuries:0,injuriesNoSub:0},away:{shots:0,onTarget:0,fouls:0,yellows:0,reds:0,corners:0,penalties:0,woodwork:0,injuries:0,injuriesNoSub:0}},players:{home:[],away:[]},bench:{home:[],away:[]},booked:{home:[],away:[]},goalscorers:{home:[],away:[]},subbedOff:{home:[],away:[]},forceResult:false,penalties:null,ball:2,pressure:0,tactics:{home:"bal",away:"bal"},possession:"home",possCount:{home:0,away:0},styles:{home:"balanced",away:"balanced"},allowTacChange:{home:true,away:true},autoSubs:{home:true,away:true},momentum:{home:0,away:0},formations:{home:"4-3-3",away:"4-3-3"},homeAdv:null,venue:null,subs:{home:0,away:0},subCap:{home:3,away:3}, startScore:[0,0], isSecondLeg:false, pendingPenalty:null, activeChance:null, xG:{home:0,away:0},momHist:[],strategy:{home:{...STRAT_DEF},away:{...STRAT_DEF}},matchUrg:{home:0,away:0}, teamForm:{home:0,away:0}, injuriesEnabled:true, brain:2 };
 }
 
 // The second leg is played with the sides swapped into the home and away slots, so what a tie is
@@ -516,10 +291,8 @@ export const subCapFor = (bench) => ((bench || []).some(p => p.benchSize >= 11) 
 // tournament will eventually call instead of simInstantMatch.
 // homeAdv is optional and names the side playing at its own ground, or null for a neutral venue,
 // which is what the balance harnesses want and therefore what they get by leaving it off.
-export function runPositionalMatch(hT, aT, seed, homeAdv, injuriesOn, brain) {
+export function runPositionalMatch(hT, aT, seed, homeAdv, injuriesOn) {
   const st = createMatchState();
-  // Which brain plays it: 2 (src/engine/mind, what the app plays) unless a harness asks for the first.
-  st.brain = brain === 1 ? 1 : 2;
   st.homeAdv = homeAdv || null;
   // Default on, like every other caller: the harnesses that leave it off want a normal match.
   st.injuriesOn = injuriesOn !== false;
@@ -528,7 +301,6 @@ export function runPositionalMatch(hT, aT, seed, homeAdv, injuriesOn, brain) {
   st.subCap = { home: subCapFor(st.bench.home), away: subCapFor(st.bench.away) };
   st.formations = { home: hT.formation || "4-3-3", away: aT.formation || "4-3-3" };
   st.strategy = { home: meStrategyFor(hT), away: meStrategyFor(aT) };
-  st.fit = { home: meFitFor(hT), away: meFitFor(aT) };
   st.mgmt = { home: hT.mgmt ?? null, away: aT.mgmt ?? null };
   st.styles = { home: hT.style || "balanced", away: aT.style || "balanced" };
   st.teamSkill = { home: hT.skill, away: aT.skill };
@@ -596,7 +368,6 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   st.subCap = { home: subCapFor(st.bench.home), away: subCapFor(st.bench.away) };
   st.formations = { home: hT.formation, away: aT.formation };
   st.strategy = { home: meStrategyFor(hT), away: meStrategyFor(aT) };
-  st.fit = { home: meFitFor(hT), away: meFitFor(aT) };
   // The managers' ratings, which the second brain drills and manages the match by.
   st.mgmt = { home: mgmt?.home ?? null, away: mgmt?.away ?? null };
   st.styles = { home: hT.style, away: aT.style };

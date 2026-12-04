@@ -179,25 +179,6 @@ export function meBuildMaps(s) {
   }
 }
 
-// How much of the pitch this side would newly own by putting a man here. Cells we already control
-// score nothing, which is what stops everybody crowding the same good area.
-const _ghost = { x: 0, y: 0, vx: 0, vy: 0 };
-export function meSpaceGain(s, side, x, y) {
-  const m = s.mePos.map[side]; if (!m) return 0;
-  const mp = s.mePos, r = meInfR(Math.hypot(x - mp.bx, y - mp.by));
-  // One ghost, reused. It stands still by definition, so its prepared terms never change either.
-  const ghost = _ghost; ghost.x = x; ghost.y = y;
-  let gain = 0;
-  const i0 = Math.max(0, Math.floor((x - 14) / PITCH_L * ME_GRID_X)), i1 = Math.min(ME_GRID_X - 1, Math.ceil((x + 14) / PITCH_L * ME_GRID_X));
-  const j0 = Math.max(0, Math.floor((y - 14) / PITCH_W * ME_GRID_Y)), j1 = Math.min(ME_GRID_Y - 1, Math.ceil((y + 14) / PITCH_W * ME_GRID_Y));
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-    const c = m[j * ME_GRID_X + i];
-    if (c > 0.30) continue;                                    // already ours; nothing to win
-    const inf = meInfluence(ghost, meCellX(i), meCellY(j), r);
-    gain += inf * (0.30 - c);
-  }
-  return gain;
-}
 
 // Opponents sitting in a passing lane. Perpendicular distance to the line, only counting those
 // actually between the two players -- this is what makes a direct ball into a packed box fail.

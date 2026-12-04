@@ -295,7 +295,7 @@ export function meSPShape(s) {
   // read as staged, and the duties layer does the position-wrestling better than any script.
   const duked = sp.kind === "goalkick" || sp.kind === "freekick" || sp.kind === "corner"
               // ...and a throw, for the second brain, which positions both sides at it (mind/team.ts).
-              || (s.brain === 2 && sp.kind === "throw");
+              || sp.kind === "throw";
   for (const sd of ME_SIDES) for (const p of s.players[sd]) { p._closing = p._closing && duked; p._spSet = false; p._celeb = false; p._wall = false; }
 
   // IT HAS JUST GONE IN. A goal restarts with a kickoff, and the kickoff shape used to begin the
