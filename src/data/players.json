@@ -5466,7 +5466,7 @@
 {"id":"p5526","name":"Yasutaka ITŌ","nat":"NCH","ovr":72,"born":"1916-03-10","grad":1937,"pos":["RB"],"badges":["drives:1"],"played":1936},
 {"id":"p5527","name":"Tremaine HOLCOMBE","nat":"HOL","ovr":72,"born":"1915-09-15","grad":1937,"pos":["DM"],"badges":["aerial:1"],"played":1936},
 {"id":"p5528","name":"Yoshimi TAKESHIMA","nat":"NCH","ovr":75,"born":"1914-03-25","grad":1935,"pos":["LW"],"badges":["drawsfoul:1","closesdown:1"],"played":1936},
-{"id":"p5529","name":"Itsuki MINAKATA","nat":"NCH","ovr":81,"born":"1913-11-12","grad":1935,"pos":["CM"],"badges":["disguise:2"],"played":1936},
+{"id":"p5529","name":"Itsuki MINAKATA","nat":"NCH","ovr":81,"born":"1913-11-12","grad":1935,"pos":["CM"],"badges":["longball","disguise:2"]},
 {"id":"p5530","name":"Sakuji YUKIMURA","nat":"NCH","ovr":73,"born":"1914-10-01","grad":1936,"pos":["RW"],"badges":["crosser"],"played":1936},
 {"id":"p5531","name":"Ebenezer HOLLOWAY","nat":"SAL","ovr":72,"born":"1916-04-15","grad":1938,"pos":["GK"],"badges":["quickrelease:1"]},
 {"id":"p5532","name":"Yoshiaki TSURUGA","nat":"NCH","ovr":70,"born":"1914-08-29","grad":1936,"pos":["LB"],"badges":["trickster:1"],"played":1936},
