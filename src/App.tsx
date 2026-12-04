@@ -1150,7 +1150,7 @@ function dealRound(left, hist, strict, rng) {
 // three alike in a row, the runs chosen together so that every matchday as many are at home as away. An odd field cannot
 // all play at once, so it gets one matchday more and every side one off. Each matchday is then one draw of the sides at
 // home against the sides away, and pairs are swapped between its matches until no pair meets twice, every side has its
-// count against the other group, and each side's opponents average out to the same strength as the rest of its group's.
+// count against the other group. Who plays whom is luck: nothing evens out the strength of anyone's opponents.
 // Matchdays of [home, away] pairs, or null when the counts will not fit.
 function genCrossSwiss(G0, G1, rounds, cross, rng) {
   const [A, B] = G0.length >= G1.length ? [G0, G1] : [G1, G0];
@@ -1180,16 +1180,12 @@ function genCrossSwiss(G0, G1, rounds, cross, rng) {
   // Round r: hs[r][j] plays as[r][j], the j-th home side against the j-th away.
   const hs = [], as = [];
   for (let r = 0; r < days; r++) { hs.push(shuffleRng(all.map((_, i) => i).filter(i => home[i][r] === "H"), rng)); as.push(shuffleRng(all.map((_, i) => i).filter(i => home[i][r] === "A"), rng)); }
-  const sk = all.map(t => +t.skill || 0), met = new Map(), key = (a, b) => (a < b ? a * n + b : b * n + a);
-  const xs = all.map(() => 0), sum = all.map(() => 0);
-  const add = (a, b, s) => { const k = key(a, b); met.set(k, (met.get(k) || 0) + s); if (grp(a) !== grp(b)) { xs[a] += s; xs[b] += s; } sum[a] += s * sk[b]; sum[b] += s * sk[a]; };
+  const met = new Map(), key = (a, b) => (a < b ? a * n + b : b * n + a);
+  const xs = all.map(() => 0);
+  const add = (a, b, s) => { const k = key(a, b); met.set(k, (met.get(k) || 0) + s); if (grp(a) !== grp(b)) { xs[a] += s; xs[b] += s; } };
   for (let r = 0; r < days; r++) hs[r].forEach((h, j) => add(h, as[r][j], 1));
-  // Each group's opposition target: the mean of everyone else in the field, weighted the way its sides' matches are split.
-  const avg = (ids) => ids.reduce((s, i) => s + sk[i], 0) / ids.length;
-  const target = all.map((_, i) => { const own = inA(i) ? A.map((_, k) => k) : B.map((_, k) => A.length + k), other = inA(i) ? B.map((_, k) => A.length + k) : A.map((_, k) => k);
-    const ownMean = (avg(own) * own.length - sk[i]) / (own.length - 1); return ((rounds - want[i]) * ownMean + want[i] * avg(other)) / rounds; });
   const dup = (k) => Math.max(0, (met.get(k) || 0) - 1);
-  const cost = (who, ks) => who.reduce((s, i) => s + 40 * (xs[i] - want[i]) ** 2 + ((sum[i] / rounds - target[i]) ** 2), 0) + ks.reduce((s, k) => s + 200 * dup(k), 0);
+  const cost = (who, ks) => who.reduce((s, i) => s + 40 * (xs[i] - want[i]) ** 2, 0) + ks.reduce((s, k) => s + 200 * dup(k), 0);
   const steps = 300000;
   for (let it = 0; it < steps; it++) {
     const r = Math.floor(rng.u() * days), half = hs[r].length, j = Math.floor(rng.u() * half); let l = Math.floor(rng.u() * (half - 1)); if (l >= j) l++;
