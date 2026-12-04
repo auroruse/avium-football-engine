@@ -658,8 +658,9 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
   let live = { v: 1, players: over ? draft.players : {}, ...(draft.managers ? { managers: draft.managers } : null), ...(draft.leagues ? { leagues: draft.leagues } : null),
                teams: Object.fromEntries(Object.entries(draft.teams).map(([k, p]) => [k, details.has(k) ? Object.fromEntries(Object.entries(p).filter(([f]) => !BY_REQUEST.has(f))) : p])
                  .filter(([, p]) => Object.keys(p).length)) };
+  // The squads are checked once, after the new men take their places below: checked here, a place a new man is about to
+  // fill reads as a hole in the eleven (user, 5 December 2026: "The starting XI has an empty place" on a side of new men).
   const touched = new Set(Object.keys(live.teams));
-  errors.push(...squadProblems(rec, applyDraft(rec, live), touched, h));
 
   const requests = [], base = { by: scope.login, at: now, approved: [] };
   for (const [k, patch] of details) {
@@ -760,7 +761,7 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
     }
     requests.push({ ...base, id: newId(), kind: "new", what: n.what, teamName: n.name, rec: fields, needs: { [OVERSEER]: editors?.overseers || [] }, locks: menLocks({ rec: fields }) });
   }
-  if (over || dealt.size) errors.push(...squadProblems(rec, applyDraft(rec, live), over ? new Set([...touched, ...dealt]) : dealt, h));
+  errors.push(...squadProblems(rec, applyDraft(rec, live), new Set([...touched, ...dealt]), h));
   // A MOVE BETWEEN CLUBS IS A DEAL (the same day): an editor moving a man from one club with books to another outside a
   // deal would skip its fee, and a man away on loan is nobody's to move.
   if (!over && fin && !errors.length) for (const m of tradeMoves(rec, applyDraft(rec, live))) {
