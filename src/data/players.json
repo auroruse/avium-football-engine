@@ -5765,7 +5765,7 @@
 {"id":"p5825","name":"Tsutomu TSUTSUMI","nat":"NCH","ovr":72,"born":"1916-08-29","grad":1938,"pos":["AM"],"badges":["quickstep:1"]},
 {"id":"p5826","name":"Ryōsuke MANABE","nat":"NCH","ovr":70,"born":"1916-07-04","grad":1938,"pos":["ST"],"badges":["quickstep:1"],"played":1936},
 {"id":"p5827","name":"Aatos JÄRVENPÄÄ","nat":"KAR","ovr":70,"born":"1914-11-27","grad":1936,"pos":["RW","ST"],"badges":["rapid:1"],"played":1936},
-{"id":"p5828","name":"Charlie KIRIN","nat":"NCH","ovr":67,"born":"1913-11-30","pos":["CM","AM"]},
+{"id":"p5828","name":"Charlie KIRIN","nat":"NCH","ovr":70,"born":"1913-11-30","pos":["CM","AM"],"badges":["finisher","longshot:3","drives"]},
 {"id":"p5829","name":"Kiarash NIKPOUR","nat":"VAR","ovr":69,"born":"1917-04-14","pos":["LB"],"played":1936},
 {"id":"p5830","name":"Mehraban HIRBOD","nat":"VAR","ovr":71,"born":"1914-11-07","pos":["CB","DM"],"badges":["longshot:1"],"played":1936},
 {"id":"p5831","name":"Mahmoud FAKHRIAN","nat":"VAR","ovr":64,"born":"1917-11-02","pos":["RB","CB"]},
@@ -7977,5 +7977,15 @@
 {"id":"p8044","name":"Athanasios FOTOPOULOS","nat":"AST","ovr":64,"born":"1916-08-28","pos":["CM"]},
 {"id":"p8045","name":"Prokopis DIMITRIOU","nat":"AST","ovr":61,"born":"1903-08-01","pos":["LM"]},
 {"id":"p8046","name":"Dimitrios PETRIDIS","nat":"AST","ovr":67,"born":"1908-10-15","pos":["ST"]},
-{"id":"p8047","name":"Yara YUWACHIKI","nat":"ANT","ovr":73,"born":"1913-06-18","pos":["CB","LB"],"badges":["closesdown:1"]}
+{"id":"p8047","name":"Yara YUWACHIKI","nat":"ANT","ovr":73,"born":"1913-06-18","pos":["CB","LB"],"badges":["closesdown:1"]},
+{"id":"p8048","name":"Seal HYPERBOREUS","nat":"KAR","ovr":72,"born":"1915-06-20","pos":["ST"],"badges":["finisher","pressresistant","poacher"]},
+{"id":"p8049","name":"Jonas LIETUVIS","nat":"LVO","ovr":70,"born":"1915-10-06","pos":["CM"],"badges":["vision:3","firsttouch:3","pressresistant"]},
+{"id":"p8050","name":"Ymir TEUTSCH","nat":"ALE","ovr":69,"born":"1915-02-06","pos":["DM"],"badges":["interceptor","relentless:3","tikitaka:3"]},
+{"id":"p8051","name":"John HOLLOSEND JR.","nat":"HOL","ovr":67,"born":"1913-12-15","pos":["ST"],"badges":["quickstep","trickster:3","drawsfoul"]},
+{"id":"p8052","name":"Arya GRAVES","nat":"ADV","ovr":67,"born":"1916-10-10","pos":["CM"],"badges":["aerial","deadball:3","disguise"]},
+{"id":"p8053","name":"Shivon BEN ZION","nat":"GUA","ovr":65,"born":"1917-05-20","pos":["GK"],"badges":["quickrelease","ballwatcher","heavytouch","losesman"]},
+{"id":"p8054","name":"Peanis BUTTERWORTH","nat":"CAH","ovr":68,"born":"1914-08-05","pos":["LB"],"badges":["disciplined:3","composed:3","tempo"]},
+{"id":"p8055","name":"Bludd SKGOON","nat":"SKJ","ovr":68,"born":"1914-04-29","pos":["RB"],"badges":["rapid","crosser:3","drives"]},
+{"id":"p8056","name":"Karl ZEZE","nat":"TUR","ovr":66,"born":"1917-08-09","pos":["CB"],"badges":["blocker","tackler:3","ridestackles","ballwatcher"]},
+{"id":"p8057","name":"Dimitri ISHISKI","nat":"RUD","ovr":69,"born":"1915-01-15","pos":["CB"],"badges":["manon","lastditch","tightmarker"]}
 ]
