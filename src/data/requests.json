@@ -134,45 +134,5 @@
    "at": "2026-12-03T20:00:35.832Z",
    "note": ""
   }
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-04T20:35:25.136Z",
-  "approved": [],
-  "id": "6e40633b",
-  "kind": "deal",
-  "team": "t0209",
-  "teamName": "Shizuku Athletic",
-  "sides": [
-   "t0209",
-   "t0283"
-  ],
-  "names": {
-   "t0209": "Shizuku Athletic",
-   "t0283": "Sepāh Kuhestan"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1343",
-    "to": "t0209",
-    "fee": 35000000
-   },
-   {
-    "kind": "player",
-    "id": "p5238",
-    "to": "t0283"
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0283": [
-    "GeneralVarah"
-   ]
-  },
-  "locks": [
-   "p:p1343",
-   "p:p5238"
-  ]
  }
 ]
