@@ -7976,5 +7976,6 @@
 {"id":"p8043","name":"Efstathios PALAIOLOGOS","nat":"AST","ovr":64,"born":"1908-06-04","pos":["CM"]},
 {"id":"p8044","name":"Athanasios FOTOPOULOS","nat":"AST","ovr":64,"born":"1916-08-28","pos":["CM"]},
 {"id":"p8045","name":"Prokopis DIMITRIOU","nat":"AST","ovr":61,"born":"1903-08-01","pos":["LM"]},
-{"id":"p8046","name":"Dimitrios PETRIDIS","nat":"AST","ovr":67,"born":"1908-10-15","pos":["ST"]}
+{"id":"p8046","name":"Dimitrios PETRIDIS","nat":"AST","ovr":67,"born":"1908-10-15","pos":["ST"]},
+{"id":"p8047","name":"Yara YUWACHIKI","nat":"ANT","ovr":73,"born":"1913-06-18","pos":["CB","LB"],"badges":["closesdown:1"]}
 ]
