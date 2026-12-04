@@ -3087,6 +3087,12 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-edh-todo { display: flex; flex-direction: column; padding: 0 12px 6px; }
 .ux-edh-td { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 13px; border-bottom: 1px solid color-mix(in srgb, var(--ux-line) 55%, transparent); }
 .ux-edh-td:last-child { border-bottom: 0; }
+/* The overseer's Optimize panel: the sides it leaves out, as chips under its rows. */
+.ux-edh-optout { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 4px; }
+.ux-edh-optout .ux-chip { margin-left: 0; gap: 6px; min-width: 0; max-width: 100%; }
+.ux-edh-optx { display: inline-flex; color: var(--ux-text-2); }
+.ux-edh-optx:hover { color: var(--ux-text); }
+.ux-edh-optmsg { margin-left: auto; font-size: 12px; }
 .ux-edh-tdn { font-size: 16px; color: var(--ux-text); }
 .ux-edh-tbl td { height: 30px; }
 .ux-edh-open { color: var(--ux-draw); font-weight: 700; }

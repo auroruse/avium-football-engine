@@ -9,7 +9,7 @@
 // records asked for ({ id, what, ...fields }), which src/data/rules.js turns into requests; and a plan that goes live can
 // add records outright (add: { players: [...], managers: [...], teams: [...], leagues: [...] }), the overseer's new ones.
 // A league (src/data/leagues.js) is patched by its ID too, and a new name is carried onto every one of its clubs.
-import { badgeOrder } from "./badges.js";
+import { badgeOrder, retrait } from "./badges.js";
 import { gradOk } from "./colleges.js";
 import { leagueNations, leagueRecord } from "./leagues.js";
 import { posList } from "./positions.js";
@@ -132,6 +132,15 @@ export function draftChanges(rec, draft) {
 export function draftWith(draft, rec, id, fields, kind = "players") {
   const K = KINDS[kind], base = (rec[kind] || []).find(r => K.key(r) === id);
   const cur = { ...(draft?.[kind]?.[id] || {}), ...fields };
+  // A man's traits follow his rating across the budget bands (badges.js retrait), always worked from his record, so
+  // putting the rating back gives the traits back. Traits picked by hand in this draft are left alone.
+  if (kind === "players" && base && "ovr" in fields && fields.ovr !== "" && fields.ovr != null) {
+    const prev = draft?.players?.[id] || {}, had = prev.badges ?? base.badges ?? [];
+    const auto = (o) => retrait(base.badges || [], base.ovr, o, base.pos, id);
+    const handPicked = "badges" in prev && JSON.stringify(prev.badges) !== JSON.stringify(auto(prev.ovr ?? base.ovr));
+    const untouched = !("badges" in fields) || JSON.stringify(fields.badges || []) === JSON.stringify(had);
+    if (untouched && !handPicked) cur.badges = auto(fields.ovr);
+  }
   for (const f of Object.keys(cur)) if (same(f, cur[f], base?.[f])) delete cur[f];
   const group = { ...(draft?.[kind] || {}) };
   if (Object.keys(cur).length) group[id] = cur; else delete group[id];

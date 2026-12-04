@@ -44,7 +44,7 @@ import { fetchAtlas } from "./data/atlas.js";
 import { OVERSEER, clubLevel, clubNations, isNational, liveNewMan, mgrNations, natLevel, owns, ownersOf, planSave } from "./data/rules.js";
 import { activitySize, publicLog } from "./data/activity.js";
 import { cartItems, withoutItem } from "./data/cart.js";
-import { arrangeBench, placeFor, vacate, without } from "./data/squads.js";
+import { arrangeBench, bestSquad, placeFor, sortBench, vacate, without } from "./data/squads.js";
 import { dealMoney, dealPlan } from "./data/deals.js";
 import { COSTS as FIN_COSTS, F as FIN, INCOME as FIN_INCOME, LINE_NAME as FIN_LINE, LINE_SHORT as FIN_SHORT, OPS_NAME as FIN_OPS_NAME, OPS_PARTS as FIN_OPS, balancesOf, booksSet, feesOf, managerWage, parseLedger, pickValue, projection, seasonsOf, wageOf } from "./data/finance.js";
 import booksRec from "./data/books.json";
@@ -12910,6 +12910,12 @@ export default function App() {
   const [edPosAsk, setEdPosAsk] = useState(null);    // an editor asking for a player's positions: { id, a, b }
   const [edArm, setEdArm] = useState(null);          // a two-step action waiting for its second click
   const [edMsg, setEdMsg] = useState("");             // why the last move could not be made
+  // The overseer's Optimize panel (user, 4 December 2026): the sides it leaves out, and whether it skips the national
+  // sides players manage and the clubs of players' nations. Kept in this browser.
+  const [edOpt, setEdOpt] = useState(() => { const d = { out: [], ntPlayers: true, clubPlayers: true };
+    try { return { ...d, ...(JSON.parse(localStorage.getItem("ux-ed-optimize") || "null") || {}) }; } catch { return d; } });
+  useEffect(() => { try { localStorage.setItem("ux-ed-optimize", JSON.stringify(edOpt)); } catch { /* private window */ } }, [edOpt]);
+  const [edOptDone, setEdOptDone] = useState("");     // what the last Optimize did
   // THE EDITOR, REDESIGNED (DESIGN.md "The Editor, redesigned"): one's own side's page in Editing, and the desk.
   const [ucEdit, setUcEdit] = useState(false);       // one's own side's page open for editing (it stays on from side to side)
   const [ucOnlyOpen, setUcOnlyOpen] = useState(false); // Previous and Next Club step only through sides with open places
@@ -14791,6 +14797,45 @@ export default function App() {
     let d = draftWith(draft, recBase, key, { squad: arrangeBench(sq, lab, ownOfId, fitsPlace, ovrOfId) }, "teams");
     if (from && from !== key) { const f = edTeamRec(from); d = draftWith(d, recBase, from, { squad: without(edSq(f), id, edLab(f), posFitCost, ovrOfId, ownOfId) }, "teams"); }
     edPut(d); };
+  // OPTIMIZE (user, 4 December 2026: "buttons in editor for the overseer that let me optimize NTs and clubs, with optional
+  // exceptions"; asked, he chose Best Squad, and exceptions as sides left out: picked ones, or the national sides players
+  // manage, which are the nations in editors.json "editors"; Livonia and Turulia are players' but not managed by them).
+  // A national side calls up its nation's best men for its formation and lines them up (squads.js bestSquad, slot for
+  // slot on the bench); a club lines up the men it has, as after a deal. A side waiting on a request is left as it is.
+  // Everything goes into the cart.
+  const edOptimize = (nat) => {
+    const out = new Set(edOpt.out), playerNT = new Set(Object.values(EDITORS.editors || {}).flat());
+    const playerClub = new Set([...playerNT, ...Object.values(EDITORS.clubs || {}).flat()]);
+    const byNat = new Map();
+    if (nat) for (const p of curRecs.players) if (p.nat && !p.retired && p.ovr != null) byNat.set(p.nat, [...(byNat.get(p.nat) || []), p.id]);
+    let d = draft, n = 0;
+    for (const t of curRecs.teams) {
+      const k = teamKey(t);
+      if (isNational(t) !== nat || (t.file === "ARTERRA" && !arterraOn) || out.has(k) || locks.has(k)) continue;
+      if (nat ? edOpt.ntPlayers && playerNT.has(t.code) : edOpt.clubPlayers && playerClub.has(t.nation)) continue;
+      const lab = edLab(t), sq = edSq(t);
+      let next;
+      if (nat) {
+        // The pool: his men already in the side first (so a tie keeps a man where he is), then the best of the rest at
+        // each place, enough to choose from without weighing the whole nation.
+        const all = byNat.get(t.code) || [], keep = sq.filter(id => id && all.includes(id));
+        const best = new Set(keep);
+        for (const place of lab.slice(0, 11)) all.map(id => [id, ovrAt(ovrOfId(id), ownOfId(id), place)]).sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([id]) => best.add(id));
+        [...all].sort((a, b) => ovrOfId(b) - ovrOfId(a)).slice(0, lab.length + 8).forEach(id => best.add(id));
+        const pool = [...keep, ...[...best].filter(id => !keep.includes(id))];
+        // The bench is free, but the call-ups cover the eleven: one man for each of its places, the best left for it
+        // (bestSquad's slot-for-slot bench), then stood in line order like any free bench.
+        const xi = lab.slice(0, 11), cover = [...xi, ...Array.from({ length: Math.max(0, lab.length - 11) }, (_, i) => xi[i % 11])];
+        next = bestSquad(pool, cover, ovrOfId, ownOfId, false).slice(0, lab.length);
+        while (next.length < lab.length) next.push(null);
+        next = sortBench(next, ovrOfId, ownOfId);
+      } else next = bestSquad(arrangeBench(sq, lab, ownOfId, fitsPlace, ovrOfId), lab, ovrOfId, ownOfId, true);
+      if (next.every((v, i) => (v ?? null) === (sq[i] ?? null))) continue;
+      d = draftWith(d, recBase, k, { squad: next }, "teams"); n++;
+    }
+    edPut(d);
+    setEdOptDone(n ? `${n} ${nat ? (n === 1 ? "National Side" : "National Sides") : n === 1 ? "Club" : "Clubs"} Optimized` : "Nothing To Change");
+  };
   // A manager into one of this person's sides, bringing his style; a club he leaves is left without one.
   const edAppoint = (key, id) => { const t = edTeamRec(key), at = edSidesOfMgr(id).filter(x => !isNational(x) && teamKey(x) !== key);
     if (!isNational(t) && at.some(x => !edMine(teamKey(x)))) { edPut({ ...draft, trades: [...(draft.trades || []), { id: edUid(), side: key, other: teamKey(at[0]), ins: [{ kind: "manager", id }], outs: [] }] }); return; }
@@ -17916,6 +17961,22 @@ export default function App() {
               <div key={l} className="ux-edh-td"><i className="ux-uce-dot" aria-hidden="true" /><b>{l}</b><span className="ux-ph-gap" /><b className="ux-edh-tdn" style={mono}>{n}</b>
                 <button type="button" className={"ux-btnreset ux-btn" + (l === "Open Places" ? " ux-btn-pri" : "")} onClick={go}>{b}{uxIcon("fwd", "ux-s")}</button></div>))
               : <div className="ux-empty">Nothing To Do</div>}</div>), false)}
+          {overseer && uxPanel("Optimize", edOptDone ? <span className="ux-dim ux-edh-optmsg">{edOptDone}</span> : null, (
+            <div className="ux-edh-todo">
+              <div className="ux-edh-td"><b>National Sides</b><span className="ux-ph-gap" />
+                <label className="ux-tr-chk"><input type="checkbox" checked={edOpt.ntPlayers} onChange={e => setEdOpt(o => ({ ...o, ntPlayers: e.target.checked }))} />Skip Player-Managed</label>
+                <button type="button" className="ux-btnreset ux-btn" onClick={() => edOptimize(true)}>Optimize{uxIcon("fwd", "ux-s")}</button></div>
+              <div className="ux-edh-td"><b>Clubs</b><span className="ux-ph-gap" />
+                <label className="ux-tr-chk"><input type="checkbox" checked={edOpt.clubPlayers} onChange={e => setEdOpt(o => ({ ...o, clubPlayers: e.target.checked }))} />Skip Player Nations</label>
+                <button type="button" className="ux-btnreset ux-btn" onClick={() => edOptimize(false)}>Optimize{uxIcon("fwd", "ux-s")}</button></div>
+              <div className="ux-edh-td"><b>Leave Out</b><span className="ux-ph-gap" />
+                <UxSidePick label="Add Side" value="" groups={edSideChoices(false, false)} placeholder="Search Sides"
+                  onPick={it => it.k && setEdOpt(o => (o.out.includes(it.k) ? o : { ...o, out: [...o.out, it.k] }))} /></div>
+              {edOpt.out.length > 0 && <div className="ux-edh-optout">{edOpt.out.map(k => { const t = edTeamRec(k), tm = teamOfKey(k); return (
+                <span key={k} className="ux-chip">{tm && <TeamCrest team={tm} size={14} />}<SlideName text={t ? t.name.trim() : k} />
+                  <button type="button" className="ux-btnreset ux-edh-optx" aria-label={`Stop leaving out ${t ? t.name.trim() : k}`}
+                    onClick={() => setEdOpt(o => ({ ...o, out: o.out.filter(x => x !== k) }))}>{uxIcon("close", "ux-xs")}</button></span>); })}</div>}
+            </div>), false)}
           {uxPanel("Sides", <b className="ux-drop-n" style={mono}>{sides.length}</b>, (
             <div className="ux-pbody"><table className="ux-tbl ux-edh-tbl">
               <colgroup><col /><col style={{ width: "22%" }} /><col style={{ width: 50 }} /><col style={{ width: 50 }} /><col style={{ width: 60 }} /><col style={{ width: 50 }} /><col style={{ width: "20%" }} /><col style={{ width: 70 }} /></colgroup>

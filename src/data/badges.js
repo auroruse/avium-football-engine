@@ -85,3 +85,46 @@ export function traitsProblem(ids, ovr) {
   if (traitCost(xs) > budgetOf(ovr)) return `traits worth ${traitCost(xs)} points, over the ${budgetOf(ovr)} a ${ovr} has`;
   return null;
 }
+
+// TRAITS FOLLOW THE RATING (user, 4 December 2026: "traits should be automatically added / deducted when players' OVR
+// change past a threshold. not random – semi-random, based on traits already had"; asked, he chose Level Up What He Has).
+// When a man's rating crosses into another budget band, the points the band gives or takes are spent on what he already
+// carries. A point gained goes, three times in four, on raising one of his traits a level (his stronger ones likelier);
+// otherwise on a new trait at level one from a family he already has, or one his position plays, or on easing his flaw.
+// A point lost comes off his weakest traits first. Below 70 he carries none. The draw is seeded by the man and his new
+// rating, so the same change always gives the same traits, and undoing it gives his old ones back.
+const FAM_OF_POS = { GK: ["Keeper", "Mind"], DEF: ["Defending", "Body", "Mind"], MID: ["Ball", "Mind", "Defending"], FWD: ["Finishing", "Ball", "Body"] };
+const groupOfPos = (p) => (p === "GK" ? "GK" : /^(CB|LB|RB|LWB|RWB)$/.test(p) ? "DEF" : /^(DM|CM|AM|LM|RM)$/.test(p) ? "MID" : "FWD");
+function seeded(s) {
+  let a = 0x9e3779b9; for (const ch of String(s)) a = Math.imul(a ^ ch.charCodeAt(0), 0x85ebca6b);
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const pickW = (rnd, xs) => { const s = xs.reduce((a, [, w]) => a + w, 0); let r = rnd() * s; for (const [x, w] of xs) { r -= w; if (r <= 0) return x; } return xs[xs.length - 1]?.[0]; };
+export function retrait(ids, from, to, pos, seed) {
+  const o0 = Math.round(+from) || 0, o1 = Math.round(+to) || 0;
+  if (o1 < 70) return [];
+  const b0 = budgetOf(o0), b1 = budgetOf(o1);
+  if (b0 === b1) return [...(ids || [])];          // same band: nothing moves, not even the order
+  let xs = badgeOrder((ids || []).filter(k => badgeOf(k)));
+  const rnd = seeded(`${seed}|${o1}`), keeper = groupOfPos((Array.isArray(pos) ? pos : [pos])[0]) === "GK";
+  const target = b1 > b0 ? Math.min(b1, traitCost(xs) + (b1 - b0)) : Math.min(traitCost(xs), b1);
+  for (let guard = 0; traitCost(xs) < target && guard < 20; guard++) {
+    const held = xs.map(k => [traitId(k), traitLv(k), badgeOf(k)]);
+    const up = held.filter(([id, lv, b]) => !b.flaw && lv < 3).map(([id, lv]) => [["up", id, lv + 1], lv + 1]);
+    const flaw = held.filter(([, , b]) => b.flaw).map(([id, lv]) => [["up", id, lv - 1], 1]);
+    const fams = new Map(); for (const [, , b] of held) if (!b.flaw) fams.set(b.fam, (fams.get(b.fam) || 0) + 1);
+    for (const f of FAM_OF_POS[groupOfPos((Array.isArray(pos) ? pos : [pos])[0])] || []) if (!fams.has(f)) fams.set(f, 0.5);
+    const fresh = BADGES.filter(b => !b.flaw && !held.some(([id]) => id === b.id) && fams.has(b.fam) && (b.fam === "Keeper") === keeper && (keeper ? true : b.fam !== "Keeper"))
+      .map(b => [["up", b.id, 1], fams.get(b.fam)]);
+    const choice = up.length && rnd() < 0.75 ? pickW(rnd, up) : fresh.length && rnd() < 0.85 ? pickW(rnd, fresh) : flaw.length ? pickW(rnd, flaw) : up.length ? pickW(rnd, up) : fresh.length ? pickW(rnd, fresh) : null;
+    if (!choice) break;
+    xs = withTrait(xs, choice[1], choice[2]);
+  }
+  for (let guard = 0; traitCost(xs) > target && guard < 20; guard++) {
+    const held = xs.filter(k => !badgeOf(k).flaw).map(k => [traitId(k), traitLv(k)]);
+    if (!held.length) { xs = xs.filter(k => !badgeOf(k).flaw || traitCost(xs) <= target); break; }
+    const [id, lv] = pickW(rnd, held.map(h => [h, 4 - h[1]]));
+    xs = withTrait(xs, id, lv - 1);
+  }
+  return xs;
+}
