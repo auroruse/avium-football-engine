@@ -1143,6 +1143,98 @@ function dealRound(left, hist, strict, rng) {
   };
   return search() ? pick : null;
 }
+// A DRAWN SWISS ACROSS TWO GROUPS (the 1937 World Cup qualifiers, Moukden and Kirin, 4 December 2026: "10 drawn fixtures per
+// team: most from their conference, some from the other conference"). Every side of the smaller group plays `cross` of its
+// matches against the other; the larger group's sides share those out, and one with fewer plays more in its own group.
+// Home and away come first: every side is given a run of matchdays, half its matches at home and half away and never
+// three alike in a row, the runs chosen together so that every matchday as many are at home as away. An odd field cannot
+// all play at once, so it gets one matchday more and every side one off. Each matchday is then one draw of the sides at
+// home against the sides away, and pairs are swapped between its matches until no pair meets twice, every side has its
+// count against the other group, and each side's opponents average out to the same strength as the rest of its group's.
+// Matchdays of [home, away] pairs, or null when the counts will not fit.
+function genCrossSwiss(G0, G1, rounds, cross, rng) {
+  const [A, B] = G0.length >= G1.length ? [G0, G1] : [G1, G0];
+  if (rounds % 2 || cross < 1 || cross >= rounds) return null;
+  const all = [...A, ...B], n = all.length, inA = (i) => i < A.length, grp = (i) => (inA(i) ? 0 : 1);
+  const E = B.length * cross, base = Math.floor(E / A.length);
+  if (base + 1 > rounds) return null;
+  const more = new Set(shuffleRng(A.map((_, i) => i), rng).slice(0, E % A.length));
+  const want = all.map((_, i) => (inA(i) ? base + (more.has(i) ? 1 : 0) : cross));
+  if ([0, 1].some(g => all.reduce((s, _, i) => s + (grp(i) === g ? rounds - want[i] : 0), 0) % 2)) return null;
+  // Every run of half home and half away with no three alike in a row, its matchday off anywhere when the field is odd.
+  const days = rounds + n % 2, runs = [], walk = (s, off) => { if (s.length === days) { if ([...s].filter(c => c === "H").length === rounds / 2 && off === days - rounds) runs.push(s); return; }
+    const played = s.replace(/-/g, ""); for (const c of "HA") if (!played.endsWith(c + c)) walk(s + c, off); if (off < days - rounds) walk(s + "-", off + 1); };
+  walk("", 0);
+  // Runs drawn at random, then changed one side at a time until every matchday is level and the days off are spread.
+  const home = all.map(() => runs[Math.floor(rng.u() * runs.length)]), lvl = Array(days).fill(0), offs = Array(days).fill(0);
+  const put = (r, s) => { for (let d = 0; d < days; d++) { lvl[d] += s * (r[d] === "H" ? 1 : r[d] === "A" ? -1 : 0); offs[d] += s * (r[d] === "-" ? 1 : 0); } };
+  home.forEach(r => put(r, 1));
+  const spread = (n % 2) / days * n, bal = () => 10 * lvl.reduce((s, v) => s + v * v, 0) + offs.reduce((s, v) => s + (v - spread) ** 2, 0);
+  let b = bal();
+  for (let it = 0; it < 80000; it++) {
+    const i = Math.floor(rng.u() * n), old = home[i], nr = runs[Math.floor(rng.u() * runs.length)];
+    put(old, -1); put(nr, 1); const b2 = bal();
+    if (b2 <= b || rng.u() < Math.exp((b - b2) / (0.5 * (1 - it / 80000) + 0.01))) { home[i] = nr; b = b2; } else { put(nr, -1); put(old, 1); }
+  }
+  if (lvl.some(Boolean)) return null;
+  // Round r: hs[r][j] plays as[r][j], the j-th home side against the j-th away.
+  const hs = [], as = [];
+  for (let r = 0; r < days; r++) { hs.push(shuffleRng(all.map((_, i) => i).filter(i => home[i][r] === "H"), rng)); as.push(shuffleRng(all.map((_, i) => i).filter(i => home[i][r] === "A"), rng)); }
+  const sk = all.map(t => +t.skill || 0), met = new Map(), key = (a, b) => (a < b ? a * n + b : b * n + a);
+  const xs = all.map(() => 0), sum = all.map(() => 0);
+  const add = (a, b, s) => { const k = key(a, b); met.set(k, (met.get(k) || 0) + s); if (grp(a) !== grp(b)) { xs[a] += s; xs[b] += s; } sum[a] += s * sk[b]; sum[b] += s * sk[a]; };
+  for (let r = 0; r < days; r++) hs[r].forEach((h, j) => add(h, as[r][j], 1));
+  // Each group's opposition target: the mean of everyone else in the field, weighted the way its sides' matches are split.
+  const avg = (ids) => ids.reduce((s, i) => s + sk[i], 0) / ids.length;
+  const target = all.map((_, i) => { const own = inA(i) ? A.map((_, k) => k) : B.map((_, k) => A.length + k), other = inA(i) ? B.map((_, k) => A.length + k) : A.map((_, k) => k);
+    const ownMean = (avg(own) * own.length - sk[i]) / (own.length - 1); return ((rounds - want[i]) * ownMean + want[i] * avg(other)) / rounds; });
+  const dup = (k) => Math.max(0, (met.get(k) || 0) - 1);
+  const cost = (who, ks) => who.reduce((s, i) => s + 40 * (xs[i] - want[i]) ** 2 + ((sum[i] / rounds - target[i]) ** 2), 0) + ks.reduce((s, k) => s + 200 * dup(k), 0);
+  const steps = 300000;
+  for (let it = 0; it < steps; it++) {
+    const r = Math.floor(rng.u() * days), half = hs[r].length, j = Math.floor(rng.u() * half); let l = Math.floor(rng.u() * (half - 1)); if (l >= j) l++;
+    const h1 = hs[r][j], a1 = as[r][j], h2 = hs[r][l], a2 = as[r][l], who = [h1, a1, h2, a2];
+    const ks = [key(h1, a1), key(h2, a2), key(h1, a2), key(h2, a1)], was = cost(who, ks);
+    add(h1, a1, -1); add(h2, a2, -1); add(h1, a2, 1); add(h2, a1, 1);
+    const now = cost(who, ks), T = 2 * (1 - it / steps) + 0.001;
+    if (now <= was || rng.u() < Math.exp((was - now) / T)) { as[r][j] = a2; as[r][l] = a1; }
+    else { add(h1, a2, -1); add(h2, a1, -1); add(h1, a1, 1); add(h2, a2, 1); }
+  }
+  for (const k of met.keys()) if (dup(k)) return null;
+  if (all.some((_, i) => xs[i] !== want[i])) return null;
+  return hs.map((h, r) => h.map((i, j) => [all[i], all[as[r][j]]]));
+}
+// Two groups drawn as one (genCrossSwiss): each match goes in the schedule of the group whose side is at home, so it is
+// played once, and the group is marked `crossed` so its table also counts its sides' away matches in the other. Its zones
+// are its own where the format names them by group (groupZones). Groups that are not two, or a draw that will not fit,
+// are left as they were.
+function crossGroups(grps, cfg) {
+  const zs = cfg?.groupZones, withZones = grps.map((g, gi) => (zs?.[groupName(g, gi)] ? { ...g, zones: zs[groupName(g, gi)] } : g));
+  if (cfg?.matchFormat !== "drawnSwiss" || !(+cfg.crossRounds > 0) || grps.length !== 2) return withZones;
+  const rng = new RNG(Date.now());
+  for (let k = 0; k < 8; k++) {
+    const rds = genCrossSwiss(grps[0].teams, grps[1].teams, +cfg.swissRounds, +cfg.crossRounds, rng);
+    if (!rds) continue;
+    return withZones.map(g => { const mine = new Set(g.teams.map(t => t.name));
+      return { ...g, crossed: true, schedule: rds.map(rd => rd.filter(([h]) => mine.has(h.name)).map(([home, away]) => ({ home, away, result: null }))) }; });
+  }
+  return withZones;
+}
+// A crossed group as its own sides see it: every match they play, round by round, wherever it is kept. Any other group is
+// itself.
+function crossView(groups, gi) {
+  const g = groups?.[gi]; if (!g?.crossed) return g;
+  const mine = new Set(g.teams.map(t => t.name)), R = Math.max(...groups.map(x => x.schedule?.length || 0));
+  return { ...g, schedule: Array.from({ length: R }, (_, r) => groups.flatMap(x => (x.schedule?.[r] || []).filter(m => mine.has(m.home?.name) || mine.has(m.away?.name)))) };
+}
+// The view of whichever group a side is in, for its stakes and its run-in; the match's own group when nothing is crossed.
+const sideView = (groups, gi, name) => { if (!groups?.[gi]?.crossed) return groups?.[gi];
+  const i = groups.findIndex(g => g.teams.some(t => t.name === name)); return crossView(groups, i < 0 ? gi : i); };
+// Every table after a result: the group it was in, or all of them when the groups are crossed.
+function restand(groups, gis, tiebreakers) {
+  const all = groups.some(g => g.crossed) ? groups.map((_, i) => i) : [...new Set(gis)];
+  for (const i of all) if (groups[i]) groups[i].standings = recalcStandings(crossView(groups, i), tiebreakers);
+}
 function genSwissRound(group, roundNum) {
   const tm = {}; group.teams.forEach(t => { tm[t.name] = t; });
   const played = new Set();
@@ -1509,7 +1601,9 @@ function recalcStandings(group, tiebreakers) {
       return;
     }
     if (!m.home || !m.away) return;
-    const h = st[idx[m.home.name]], a = st[idx[m.away.name]];
+    // A crossed group counts its own side of a match against the other group; any other group only whole matches.
+    const blank = () => ({ p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 });
+    const h = st[idx[m.home.name]] || (group.crossed ? blank() : null), a = st[idx[m.away.name]] || (group.crossed ? blank() : null);
     if (!h || !a) return;
     h.p++; a.p++; h.gf += m.result.ftHome; h.ga += m.result.ftAway; a.gf += m.result.ftAway; a.ga += m.result.ftHome;
     if (m.result.ftHome > m.result.ftAway) { h.w++; a.l++; h.pts += 3; } else if (m.result.ftHome < m.result.ftAway) { a.w++; h.l++; a.pts += 3; } else { h.d++; a.d++; h.pts++; a.pts++; }
@@ -1520,6 +1614,7 @@ function recalcStandings(group, tiebreakers) {
   group.schedule.forEach(rd => rd.forEach(m => {
     if (!m.result || m.bye || !m.home || !m.away) return;
     const hn = m.home.name, an = m.away.name;
+    h2h[hn] ||= {}; h2h[an] ||= {};
     if (!h2h[hn][an]) h2h[hn][an] = { pts: 0, gf: 0, ga: 0 };
     if (!h2h[an][hn]) h2h[an][hn] = { pts: 0, gf: 0, ga: 0 };
     h2h[hn][an].gf += m.result.ftHome; h2h[hn][an].ga += m.result.ftAway;
@@ -2194,17 +2289,17 @@ const UI_THEME_STD = [["firmament", "Firmament"], ["signal-fire", "Signal Fire"]
 const UI_THEME_GROUPS = ARTERRA
   ? [["Standard", [["radiant", "Radiant"], ["default", "Ignis"], ...UI_THEME_STD]]]
   : [["Standard", [["default", "Ignis"], ["radiant", "Radiant"], ...UI_THEME_STD]],
-     ["Special", [["cwc", "Club World Cup", "Club World Cup"], ["cws", "Club World Shield", "Club World Shield"], ["natl", "Nations League", "Nations League"], ["nichirin", "Nisshoku", "Nichirin League One"]]]];
+     ["Special", [["cwc", "Club World Cup", "Club World Cup"], ["cws", "Club World Shield", "Club World Shield"], ["natl", "Nations League", "Nations League"], ["1937vic", "1937 World Cup", "1937 World Cup"], ["nichirin", "Nisshoku", "Nichirin League One"]]]];
 const UI_THEME_DEFAULT = ARTERRA ? "radiant" : "default";
 const UI_THEMES = UI_THEME_GROUPS.flatMap(([, list]) => list);
 const themeOptions = () => UI_THEME_GROUPS.map(([g, list]) => (
   <optgroup key={g} label={g}>{list.map(([id, label, comp]) => (
     <option key={id} value={id} data-icon={comp ? `${import.meta.env.BASE_URL}avium/leagues/${encodeURIComponent(comp)}.png` : undefined}>{label}</option>))}</optgroup>));
 // The themes that carry match art of their own (public/avium/banners); Nichirin's follows the competition (tArtOf).
-const THEME_ART = new Set(["cwc", "cws", "natl"]);
+const THEME_ART = new Set(["cwc", "cws", "natl", "1937vic"]);
 const UI_THEME_IDS = new Set(UI_THEMES.map(t => t[0]));
 // Themes whose stacked art is too tall to read in the full-time banner's 28 px strip ship a one-line copy, <id>-line.png.
-const THEME_LINE_ART = new Set(["cwc", "cws", "natl", "nl1", "nl2", "stsc", "ancc"]);
+const THEME_LINE_ART = new Set(["cwc", "cws", "natl", "1937vic", "nl1", "nl2", "stsc", "ancc"]);
 // THE NICHIRIN THEME (Moukden and Kirin, 1 December 2026) replaced the NL1, NL2 and Shogun Cup themes, and draws its match art
 // by the competition being played: "The in-game league logos should only apply during Nichirin seasons (changing automatically
 // based on game; NL2 playoffs must count as NL2), and the ANCC during ANCC tournaments." Anything else has no band. Its chrome
@@ -2215,11 +2310,15 @@ const OLD_THEMES = { nl1: "nichirin", nl2: "nichirin", stsc: "nichirin" };
 // A theme's match art: <id>.png stacked, <id>-line.png where it ships one.
 // The competitions outside the Nichirin set that ship a long banner, for the full-time line.
 const LINE_ART_OF = { "Club World Cup": "cwc", "Club World Shield": "cws", "Nations League": "natl" };
+// A World Cup's art is its host's, so it goes by the year too; the qualifiers carry the finals' art (1937vic, Vicily).
+const WC_ART = { "1937": "1937vic" };
+const lineArtOf = (comp, yr) => LINE_ART_OF[comp] || (comp === "World Cup" || comp === "World Cup Qualifiers" ? WC_ART[yr] || null : null);
 const themeArtSrc = (id, line) => `${import.meta.env.BASE_URL}avium/banners/${id}${line && THEME_LINE_ART.has(id) ? "-line" : ""}.png`;
 function chromeExportColors(uiTheme) {
   if (uiTheme === "nichirin") return { panel: "#121016", border: "#2a2430", muted: "#9a98a6", brand: "#ba0028" };
   if (uiTheme === "cwc" || uiTheme === "cws") return { panel: "#0a1450", border: "#233282", muted: "#a3b1dd", brand: uiTheme === "cwc" ? "#d6a034" : "#b8c4d8" };
   if (uiTheme === "natl") return { panel: "#1b1f29", border: "#343b4b", muted: "#aab1c0", brand: "#f6a26b" };
+  if (uiTheme === "1937vic") return { panel: "#22171a", border: "#4a2c30", muted: "#c4aca8", brand: "#f5c71a" };
   if (uiTheme === "radiant") return { panel: "#0a2a20", border: "#1a4a3a", muted: "#a8c8b6", brand: "#007c58" };
   if (uiTheme === "firmament") return { panel: "#0a2558", border: "#1d4f9c", muted: "#9fb4d8", brand: "#4fa3b8" };
   if (uiTheme === "signal-fire") return { panel: "#2a0b30", border: "#4a1450", muted: "#c3a6c8", brand: "#f4a060" };
@@ -2496,7 +2595,11 @@ const PARTICIPANT_PRESETS = (() => {
     if (!m.has(preset)) m.set(preset, { teams: [], groups: {}, format: null });
     const p = m.get(preset);
     p.teams.push(team);
-    if (group) (p.groups[group] ||= []).push(team);
+    // A GROUP longer than a letter is the group's name (the 1937 World Cup Qualifiers' Western and Eastern Conferences): it is
+    // lettered in the order it first appears and keeps the name.
+    if (group.length > 2) { p.names ||= {}; const k = Object.keys(p.names).find(x => p.names[x] === group) || String.fromCharCode(65 + Object.keys(p.names).length);
+      p.names[k] = group; (p.groups[k] ||= []).push(team); }
+    else if (group) (p.groups[group] ||= []).push(team);
     // FORMAT names a T_PRESETS key and repeats down the preset's rows, because a flat TSV has
     // nowhere else to put it. The first row that carries one wins.
     if (format && !p.format) p.format = format;
@@ -4494,15 +4597,15 @@ function buildSeasonMd({ title, groups, ko, tiebreakers, koLegs, stages }) {
   const hasKO = !!(ko?.rounds?.length || ko?.grandFinal || ko?.thirdPlace);
   const played = (g) => (g.schedule || []).some(rd => rd.some(m => m?.result));
   const many = (groups || []).length > 1;
-  const gs = (groups || []).map((g, gi) => ({ g, gl: many ? groupName(g, gi) : "" })).filter(x => played(x.g));
+  const gs = (groups || []).map((g, gi) => ({ g, gi, gl: many ? groupName(g, gi) : "" })).filter(x => played(x.g));
   // Who the groups sent through: every side in the knockout's first round, a bye's included.
   const through = new Set((hasKO ? ko.rounds?.[0]?.matches || [] : []).flatMap(m => [m?.home?.name, m?.away?.name]).filter(Boolean));
   if (gs.length) {
     if (hasKO || many) {
       // Tab format: the tables first, then how they were arrived at.
       L.push(`## ${stages?.[0] || "Group Stage"}`, "");
-      gs.forEach(({ g, gl }) => {
-        L.push(`### ${gl || "Final Table"}`, "", seasonMdStandings(recalcStandings(g, tiebreakers), through), "");
+      gs.forEach(({ g, gi, gl }) => {
+        L.push(`### ${gl || "Final Table"}`, "", seasonMdStandings(recalcStandings(crossView(groups, gi) || g, tiebreakers), through), "");
       });
       gs.forEach(({ g, gl }) => {
         (g.schedule || []).forEach((rd, ri) => {
@@ -7049,6 +7152,12 @@ const T_PRESETS = {
   // playoffs at the higher finisher's ground, 8th against 23rd, for the last eight places. Cortesia, the host, plays the
   // Eastern qualifiers and counts, but takes no place: the places pass down past it. East 15 places, West 16.
   wcq1936e: { label: "1936 Eastern Qualifiers", field: true, config: { mode: "double", singleType: "groups", numGroups: 1, matchFormat: "drawnSwiss", swissRounds: 10, rrLegs: 1, allocMode: "seed", homeAdvGroup: "first", homeAdvKO: "first", thirdPlace: false, koLegs: 1, koAwayGoals: false, koFormat: "single", koFirstOnly: true, homeAdvTeams: [], preQualified: ["Cortesia"], advPerGroup: 1, numPots: 4, koAllocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 7, label: "Direct Qualification", color: "#5e9c6b", type: "cosmetic" }, { anchor: "top", from: 8, to: 23, label: "Playoff", color: "#4a7ab5", type: "advance" }] } },
+  // THE 1937 QUALIFIERS (Moukden and Kirin, 4 December 2026): "West/East conferences", "10 drawn fixtures per team: most
+  // from their conference, some from the other conference", "Vicily is already qualified; 15 qualifiers from Western, 16 from
+  // Eastern. No playoffs." Two of the ten against the other conference. Vicily sits it out ("Vicily sits it out"), which leaves
+  // 61 sides: eleven matchdays, each side one off.
+  wcq1937: { label: "1937 World Cup Qualifiers", field: true, config: { stages: ["Conferences"], mode: "single", singleType: "groups", numGroups: 2, matchFormat: "drawnSwiss", swissRounds: 10, crossRounds: 2, rrLegs: 1, allocMode: "preset", homeAdvGroup: "first", homeAdvKO: "off", thirdPlace: false, koLegs: 1, koAwayGoals: false, koFormat: "single", homeAdvTeams: [], preQualified: [], advPerGroup: 1, numPots: 4, koAllocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [],
+    groupZones: { "Western Conference": [{ anchor: "top", from: 1, to: 15, label: "Qualification", color: "#5e9c6b", type: "cosmetic" }], "Eastern Conference": [{ anchor: "top", from: 1, to: 16, label: "Qualification", color: "#5e9c6b", type: "cosmetic" }] } } },
   wcq1936w: { label: "1936 Western Qualifiers", field: true, config: { mode: "double", singleType: "groups", numGroups: 1, matchFormat: "drawnSwiss", swissRounds: 10, rrLegs: 1, allocMode: "seed", homeAdvGroup: "first", homeAdvKO: "first", thirdPlace: false, koLegs: 1, koAwayGoals: false, koFormat: "single", koFirstOnly: true, homeAdvTeams: [], preQualified: [], advPerGroup: 1, numPots: 4, koAllocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 8, label: "Direct Qualification", color: "#5e9c6b", type: "cosmetic" }, { anchor: "top", from: 9, to: 24, label: "Playoff", color: "#4a7ab5", type: "advance" }] } },
   // THE 1935 NATIONS LEAGUE (Moukden and Kirin, 15 October 2026: "One-legged HA, weaker team gets it, but grand final is neutral
   // HA"): the Nations League's double elimination of one-leg ties, the weaker side at home in every one, and the grand final at
@@ -7802,7 +7911,7 @@ export default function App() {
     // loading the Shield does not also mean remembering to pick its format from the other menu.
     const fmt = p.config || (p.format && !T_PRESETS[p.format]?.divider ? T_PRESETS[p.format]?.config : null);
     setTConfig(c => {
-      const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, koRounds: 0, koByes: null, ...fmt } : {}) };
+      const next = { ...c, stages: null, ...(fmt ? { preQualified: [], koFirstOnly: false, koRounds: 0, koByes: null, crossRounds: 0, groupZones: null, ...fmt } : {}) };
       // A preset that names its groups fixes the allocation as well as the field.
       if (p.groups && !missing.length) { next.numGroups = Object.keys(p.groups).length; next.allocMode = "preset"; }
       else if (next.allocMode === "preset") next.allocMode = "seed";
@@ -9837,7 +9946,7 @@ export default function App() {
       if (penData) { gm.result.penHome = penData.homeScore; gm.result.penAway = penData.awayScore; }
       homeTeamObj = gm.home;
       awayTeamObj = gm.away;
-      ng[target.gi].standings = recalcStandings(ng[target.gi], tConfig.tiebreakers);
+      restand(ng, [target.gi], tConfig.tiebreakers);
       setTGroups(ng);
     } else if (target.type === "ko") {
       const nk = structuredClone(tKO);
@@ -10099,13 +10208,14 @@ export default function App() {
     let homeStakes, awayStakes, homeNextOpp = null, awayNextOpp = null, homeHor = null, awayHor = null, liveTotal = 0;
     let liveIsKO = false, liveIsFinal = false, liveIsTP = false, liveRemH = 0, liveRemA = 0, liveSeasonCup = false;
     if (target.type === "group") {
-      const g = tGroups[target.gi];
-      liveRemH = groupRemAfter(g, target.ri, homeTeam.name, tConfig);
-      liveRemA = groupRemAfter(g, target.ri, awayTeam.name, tConfig);
-      homeStakes = computeGroupStakes(g.standings, homeTeam.name, zonesOf(g), liveRemH, tSeason ? T_SEASON_STAKES : tStakeOpts);
-      awayStakes = computeGroupStakes(g.standings, awayTeam.name, zonesOf(g), liveRemA, tSeason ? T_SEASON_STAKES : tStakeOpts);
-      homeHor = tCal ? seasonHorizon(tCal, tMdNow + 1, tGroups, tKO, homeTeam.name) : fixtureHorizon(g.schedule, target.ri, homeTeam.name);
-      awayHor = tCal ? seasonHorizon(tCal, tMdNow + 1, tGroups, tKO, awayTeam.name) : fixtureHorizon(g.schedule, target.ri, awayTeam.name);
+      // Each side by its own group: a match between two crossed groups is in one group's schedule and both tables.
+      const g = tGroups[target.gi], gH = sideView(tGroups, target.gi, homeTeam.name), gA = sideView(tGroups, target.gi, awayTeam.name);
+      liveRemH = groupRemAfter(gH, target.ri, homeTeam.name, tConfig);
+      liveRemA = groupRemAfter(gA, target.ri, awayTeam.name, tConfig);
+      homeStakes = computeGroupStakes(gH.standings, homeTeam.name, zonesOf(gH), liveRemH, tSeason ? T_SEASON_STAKES : tStakeOpts);
+      awayStakes = computeGroupStakes(gA.standings, awayTeam.name, zonesOf(gA), liveRemA, tSeason ? T_SEASON_STAKES : tStakeOpts);
+      homeHor = tCal ? seasonHorizon(tCal, tMdNow + 1, tGroups, tKO, homeTeam.name) : fixtureHorizon(gH.schedule, target.ri, homeTeam.name);
+      awayHor = tCal ? seasonHorizon(tCal, tMdNow + 1, tGroups, tKO, awayTeam.name) : fixtureHorizon(gA.schedule, target.ri, awayTeam.name);
       homeNextOpp = homeHor[0]?.skill ?? null;
       awayNextOpp = awayHor[0]?.skill ?? null;
       liveTotal = tConfig.matchFormat === "swiss" ? Math.max(g.schedule.length, +tConfig.swissRounds || 0) : g.schedule.length;
@@ -11299,8 +11409,11 @@ export default function App() {
   // A drawn Swiss cuts each group into one pot for every two rounds, so it needs an even number of rounds and groups that
   // split into equal pots of three or more.
   const tDrawnPots = Math.floor((+tConfig.swissRounds || 0) / 2);
-  const tDrawnOk = tConfig.matchFormat !== "drawnSwiss" || (+tConfig.swissRounds % 2 === 0 && tDrawnPots >= 1 && tPerGroup === tPerGroupMax
-    && tPerGroup % tDrawnPots === 0 && tPerGroup / tDrawnPots >= 3);
+  // Two groups drawn as one (genCrossSwiss) need an even number of rounds, fewer against the other group than in all, and
+  // groups of an even size, which only the draw itself can see when they are uneven; it falls back to each group alone.
+  const tCross = tConfig.matchFormat === "drawnSwiss" && tConfig.numGroups === 2 && +tConfig.crossRounds > 0;
+  const tDrawnOk = tConfig.matchFormat !== "drawnSwiss" || (tCross ? +tConfig.swissRounds % 2 === 0 && +tConfig.crossRounds < +tConfig.swissRounds
+    : +tConfig.swissRounds % 2 === 0 && tDrawnPots >= 1 && tPerGroup === tPerGroupMax && tPerGroup % tDrawnPots === 0 && tPerGroup / tDrawnPots >= 3);
   const tNumByes = (()=>{ let n2=1; const nt = tHasKO ? (tConfig.mode === "double" ? tKoTeams : tournamentTeams.length) : 0; while(n2<nt)n2*=2; return n2-nt; })();
   const tParticipantErrors = tournamentTeams.some(t => t.skill === "" || t.skill < 25 || t.skill > 100);
   const tValid = !tParticipantErrors && tournamentTeamIds.length >= 2 && (tSeason ? tSeasonDivs.every(d => d.teams.length >= 2) : tConfig.mode === "single" && tConfig.singleType === "knockout" ? tournamentTeams.length >= 2 : (tPerGroup >= 2 && tGroupsOk && tSwissOk && tDrawnOk && tAdvOk && (!tHasKO || tKoValid)));
@@ -11374,9 +11487,9 @@ export default function App() {
     // The chip is hidden once the field stops matching, but the setting can outlive it — an edit
     // between choosing the preset and pressing Create would otherwise allocate to a stale plan.
     if (m === "preset" && !tActivePreset) m = "seed";
-    if (m === "preset") { setTGroups(allocPreset(genTeams, tActivePreset.groups, fmt, tLegs, tActivePreset.names)); setTPhase("groups"); }
-    else if (m === "seed") { setTGroups(allocSeed(genTeams, ng, fmt, tLegs)); setTPhase("groups"); }
-    else if (m === "random") { setTGroups(allocRandom(genTeams, ng, fmt, tLegs)); setTPhase("groups"); }
+    if (m === "preset") { setTGroups(crossGroups(allocPreset(genTeams, tActivePreset.groups, fmt, tLegs, tActivePreset.names), tConfig)); setTPhase("groups"); }
+    else if (m === "seed") { setTGroups(crossGroups(allocSeed(genTeams, ng, fmt, tLegs), tConfig)); setTPhase("groups"); }
+    else if (m === "random") { setTGroups(crossGroups(allocRandom(genTeams, ng, fmt, tLegs), tConfig)); setTPhase("groups"); }
     // The draw gets its own screen for the rules before any ball comes out — the teams are
     // snapshotted here so editing the roster behind the draw cannot change who is in the pots.
     else if (m === "draw") {
@@ -11394,7 +11507,7 @@ export default function App() {
   const tManualConfirm = () => {
     if (!tManual || tManual.pool.length > 0) return;
     const grps = tManual.grps.map(g => { const ng = { ...g }; initGroup(ng, tConfig.matchFormat, tLegs); return ng; });
-    setTGroups(grps); setTPhase("groups"); setTManual(null);
+    setTGroups(crossGroups(grps, tConfig)); setTPhase("groups"); setTManual(null);
   };
   // ─── DRAW ───
   const tSetDrawRule = (k, v) => setTConfig(c => ({ ...c, drawRules: { ...DRAW_RULES, ...c.drawRules, [k]: v } }));
@@ -11441,7 +11554,7 @@ export default function App() {
     return { ...p, auto: false };
   };
   const tDrawSkip = () => setTDrawAnim(p => p ? { ...p, index: p.log.length, pending: false, auto: false } : p);
-  const tDrawConfirm = () => { if (!tDrawAnim) return; setTGroups(tDrawAnim.grps); setTPhase("groups"); setTDrawAnim(null); setTDrawSetup(null); };
+  const tDrawConfirm = () => { if (!tDrawAnim) return; setTGroups(crossGroups(tDrawAnim.grps, tConfig)); setTPhase("groups"); setTDrawAnim(null); setTDrawSetup(null); };
   // Keyed on auto alone: the last step turns auto off itself, which re-runs this and clears the
   // interval. Keying on index as well would tear down and rebuild the timer on every single ball.
   useEffect(() => {
@@ -11551,7 +11664,7 @@ export default function App() {
       for (const pk of Object.keys(prev)) { next[pk] = { ...prev[pk] }; for (const fld of F) next[pk][fld] = sum[pk]?.[fld] || 0; }
       return next;
     });
-    ng.forEach(g => { g.standings = recalcStandings(g, tConfig.tiebreakers); });
+    ng.forEach((g, i) => { g.standings = recalcStandings(crossView(ng, i), tConfig.tiebreakers); });
     setTGroups(ng);
     setTNotice("Rebuilt the table and the player stats from the results.");
   };
@@ -11699,7 +11812,7 @@ export default function App() {
     const rH = accumulateMatchStats(gm.home, hg, ag, hg > ag, hg === ag, _sr.cards?.home, mUnavail, _sr.playerData?.home);
     const rA = accumulateMatchStats(gm.away, ag, hg, ag > hg, hg === ag, _sr.cards?.away, mUnavail, _sr.playerData?.away);
     gm.result = { ftHome: hg, ftAway: ag, statDiffs: { home: rH?.diffs, away: rA?.diffs }, scorers: _sr.scorers, ogs: _sr.ogs };
-    ng[gi].standings = recalcStandings(ng[gi], tConfig.tiebreakers);
+    restand(ng, [gi], tConfig.tiebreakers);
     setTGroups(ng); setTEdit(null); setTScoreError("");
   };
   const tDeleteGroupResult = (gi, ri, mi) => {
@@ -11710,7 +11823,7 @@ export default function App() {
     const sd = gm.result?.statDiffs;
     if (sd) reverseMatchStats([sd.home, sd.away]);
     gm.result = null;
-    ng[gi].standings = recalcStandings(ng[gi], tConfig.tiebreakers);
+    restand(ng, [gi], tConfig.tiebreakers);
     setTGroups(ng);
     setTEdit(null);
     setTScoreError("");
@@ -11843,12 +11956,14 @@ export default function App() {
       const stamData = tConfig.staminaCarry ? psRead() : null, forms = new Map();
       const jobs = fx.map(({ g, gi, ri, mi, m }) => {
         // Form as it stood before this matchday, once a group: the first result of the round must not feed the last one's.
-        if (!forms.has(gi)) forms.set(gi, computeForm(g));
+        if (!forms.has(gi)) forms.set(gi, computeForm(g.crossed ? { teams: ng.flatMap(x => x.teams), schedule: crossView(ng, gi).schedule.map((_, r) => ng.flatMap(x => x.schedule[r] || [])) } : g));
+        // Each side by its own group, where the groups are crossed (sideView).
+        const gH = sideView(ng, gi, m.home.name), gA = sideView(ng, gi, m.away.name);
         const f = forms.get(gi), zones = zonesOf(g), key = `g_${gi}_${ri}_${mi}`;
-        const remH = groupRemAfter(g, ri, m.home.name, tConfig), remA = groupRemAfter(g, ri, m.away.name, tConfig);
-        const sH = computeGroupStakes(g.standings, m.home.name, zones, remH, opts), sA = computeGroupStakes(g.standings, m.away.name, zones, remA, opts);
+        const remH = groupRemAfter(gH, ri, m.home.name, tConfig), remA = groupRemAfter(gA, ri, m.away.name, tConfig);
+        const sH = computeGroupStakes(gH.standings, m.home.name, zonesOf(gH), remH, opts), sA = computeGroupStakes(gA.standings, m.away.name, zonesOf(gA), remA, opts);
         // What comes after, for whom to rest: the league's next rounds, or in a season the club's next matches of any kind.
-        const hor = (name) => season ? seasonHorizon(cal, step.md + 1, ng, ko, name) : fixtureHorizon(g.schedule, ri, name);
+        const hor = (name) => season ? seasonHorizon(cal, step.md + 1, ng, ko, name) : fixtureHorizon(sideView(ng, gi, name).schedule, ri, name);
         const total = tConfig.matchFormat === "swiss" ? Math.max(g.schedule.length, +tConfig.swissRounds || 0) : g.schedule.length;
         const ctx = (st, us, them, hz, rem) => ({ stakes: st, ourSkill: us.skill, oppSkill: them.skill, nextOppSkill: hz[0]?.skill ?? null, horizon: hz, totalGames: total,
           isKnockout: false, isFinal: false, isThirdPlace: false, isLastGroupGame: rem === 0, remainingGames: rem });
@@ -11866,7 +11981,7 @@ export default function App() {
         const rH = accumulateMatchStats(m.home, m.result.ftHome, m.result.ftAway, m.result.ftHome>m.result.ftAway, m.result.ftHome===m.result.ftAway, m.result.cards?.home, unavailSet, m.result.playerData?.home);
         const rA = accumulateMatchStats(m.away, m.result.ftAway, m.result.ftHome, m.result.ftAway>m.result.ftHome, m.result.ftHome===m.result.ftAway, m.result.cards?.away, unavailSet, m.result.playerData?.away);
         m.result.statDiffs = { home: rH?.diffs, away: rA?.diffs }; });
-      new Set(fx.map(f => f.gi)).forEach(gi => { ng[gi].standings = recalcStandings(ng[gi], tConfig.tiebreakers); });
+      restand(ng, fx.map(f => f.gi), tConfig.tiebreakers);
     }
   };
   const tScorinate = (targetGi, targetRi, targetMi) => {
@@ -11883,7 +11998,7 @@ export default function App() {
         if (m && !m.result && m.home?.name && m.away?.name && (targetMi === -1 || targetMi === mi)) total++; })));
       tSimEnv.current = { ng, ko: tKO, md };
       await tSimGroupSteps(ng, tKO, steps, targetMi, baseSeed, tProg(total));
-      ng.forEach(g => { g.standings = recalcStandings(g, tConfig.tiebreakers); });
+      ng.forEach((g, i) => { g.standings = recalcStandings(crossView(ng, i), tConfig.tiebreakers); });
       setTGroups(ng);
     });
   };
@@ -12237,7 +12352,7 @@ export default function App() {
   const tPostPlay = async (ng, ko, div, baseSeed, prog) => {
     for (const [g, gi] of tPostOwners(ng, div)) {
       const P = g.post;
-      if (!P.rounds) { ng.forEach(x => { x.standings = recalcStandings(x, tConfig.tiebreakers); }); P.rounds = postBuild(P.spec, ng); if (!P.rounds) continue; }
+      if (!P.rounds) { ng.forEach((x, i) => { x.standings = recalcStandings(crossView(ng, i), tConfig.tiebreakers); }); P.rounds = postBuild(P.spec, ng); if (!P.rounds) continue; }
       for (let ri = 0; ri < P.rounds.length; ri++) {
         const rd = P.rounds[ri], todo = rd.matches.map((m, mi) => [m, mi]).filter(([m]) => m.home && m.away && !m.result);
         if (todo.length) {
@@ -12279,7 +12394,7 @@ export default function App() {
         if (tConfig.cupDraw !== false) seasonCupDraw(ko, new RNG(baseSeed + i));
       }
     }
-    ng.forEach(g => { g.standings = recalcStandings(g, tConfig.tiebreakers); });
+    ng.forEach((g, i) => { g.standings = recalcStandings(crossView(ng, i), tConfig.tiebreakers); });
     if (post) await tPostPlay(ng, ko, div, baseSeed, prog);
     setTGroups(ng); if (ko) setTKO(ko);
   });
@@ -13135,8 +13250,8 @@ export default function App() {
     if (!tGroups.length) return;
     setTGroups(gs => {
       let moved = false;
-      const next = gs.map(g => {
-        const st = recalcStandings(g, tConfig.tiebreakers);
+      const next = gs.map((g, gi) => {
+        const st = recalcStandings(crossView(gs, gi), tConfig.tiebreakers);
         const before = (g.standings || []).map(r => r.name).join("|");
         if (st.map(r => r.name).join("|") === before) return g;
         moved = true; return { ...g, standings: st };
@@ -22063,7 +22178,7 @@ export default function App() {
   // year by its name (src/data/longout.js), so a season is named for its year.
   const tNameSlot = (name) => { const cur = tSlots.find(x => x.id === tActiveSlot);
     if (cur && /^Tournament( \d+)?$/.test(cur.name)) slotRename(tActiveSlot, uniqueSlotName(tSlots.filter(x => x.id !== tActiveSlot), name)); };
-  const T_SEASON_CFG = { mode: "season", matchFormat: "roundRobin", koFormat: "single", koFirstOnly: false, koRounds: 0, stages: null, preQualified: [], allocMode: "seed", koAllocMode: "seed" };
+  const T_SEASON_CFG = { mode: "season", matchFormat: "roundRobin", koFormat: "single", koFirstOnly: false, koRounds: 0, crossRounds: 0, groupZones: null, stages: null, preQualified: [], allocMode: "seed", koAllocMode: "seed" };
   const pickSeason = (p) => {
     setTournamentTeamIds(p.ids); setPresetMsg(""); setTPresetName(""); setTSetupTab("");
     const divs = seasonDivisions(p.ids.map(id => teamById(id)).filter(Boolean), railLeague, curRecs.leagues);
@@ -22077,7 +22192,7 @@ export default function App() {
   };
   const pickFormat = (id) => {
     setTPresetName(""); setPresetMsg(""); setTSetupTab("");
-    setTConfig(c => ({ ...c, stages: null, preQualified: [], koFirstOnly: false, koRounds: 0, koByes: null, ...T_PRESETS[id].config, setup: "custom", setupPick: id }));
+    setTConfig(c => ({ ...c, stages: null, preQualified: [], koFirstOnly: false, koRounds: 0, koByes: null, crossRounds: 0, groupZones: null, ...T_PRESETS[id].config, setup: "custom", setupPick: id }));
   };
   const tBackToNew = () => { if (tKind !== "custom") { setTournamentTeamIds([]); setTPresetName(""); setPresetMsg(""); }
     setTConfig(c => ({ ...c, setup: "new", setupPick: null })); };
@@ -22243,8 +22358,12 @@ export default function App() {
           {tPerGroup > 1 && <span className="ux-fnote">Up To {tPerGroup - 1}</span>}</>)
       : tConfig.matchFormat === "drawnSwiss"
       ? uxFRow("Rounds", <>{uxNumIn("Rounds", tConfig.swissRounds, v => setTConfig(c => ({ ...c, swissRounds: v })), !tDrawnOk, Math.max(2, tPerGroup - 1))}
-          {tDrawnOk && tPerGroup > 0 && <span className="ux-fnote">{tDrawnPots} Pots Of {tPerGroup / tDrawnPots}, {tDrawnPots} Home And {tDrawnPots} Away</span>}</>)
+          {tDrawnOk && tPerGroup > 0 && <span className="ux-fnote">{tCross ? `${tDrawnPots} Home And ${tDrawnPots} Away, Never Three Alike In A Row${tournamentTeams.length % 2 ? ", One Matchday Off Each" : ""}`
+            : `${tDrawnPots} Pots Of ${tPerGroup / tDrawnPots}, ${tDrawnPots} Home And ${tDrawnPots} Away`}</span>}</>)
       : uxFRow("Legs", uxNumIn("Legs", tConfig.rrLegs, v => setTConfig(c => ({ ...c, rrLegs: v === "" ? "" : Math.max(1, v) }))))}
+    {tConfig.matchFormat === "drawnSwiss" && tConfig.numGroups === 2 && uxFRow("Against The Other Group", <>{uxNumIn("Against The Other Group", tConfig.crossRounds || 0,
+        v => setTConfig(c => ({ ...c, crossRounds: v === "" ? 0 : Math.max(0, v) })), !tDrawnOk, Math.max(0, (+tConfig.swissRounds || 0) - 1))}
+        <span className="ux-fnote">{tCross ? `Each Side Of The Smaller Group, The Rest In Its Own` : "None: Each Group Drawn Alone"}</span></>)}
     {tConfig.numGroups > 1 && uxFRow("Allocation", tActivePreset && tConfig.allocMode === "preset" ? <span className="ux-chip ux-chip-in">As Drawn</span>
       : uxSegIn("Allocation", tConfig.allocMode, [...(tActivePreset ? [["preset", "As Drawn"]] : []), ["seed", "Seed"], ["random", "Random"], ["manual", "By Hand"], ["draw", "Draw"]],
         v => setTConfig(c => ({ ...c, allocMode: v }))))}
@@ -22254,8 +22373,9 @@ export default function App() {
       <button type="button" className="ux-btnreset ux-mini ux-fsec-btn" onClick={() => setZones(z => [...z, { anchor: "top", from: z.length + 1, to: z.length + 1, label: "Zone",
         color: T_ZONE_COLORS[z.length % T_ZONE_COLORS.length][0], type: "cosmetic" }])}>Add Zone</button></div>
     {qz.map((z, zi) => uxTZone(z, zi, qz.length))}
-    {!qz.length && <div className="ux-dim ux-fline">None</div>}
-    {qz.length > 0 && uxFRow("Already Qualified", tournamentTeams.length ? (
+    {tConfig.groupZones && Object.entries(tConfig.groupZones).map(([gn, zs]) => uxFRow(gn, <span>{zs.map(z => `${z.from === z.to ? z.from : `${z.from} To ${z.to}`}: ${z.label}`).join(", ")}</span>))}
+    {!qz.length && !tConfig.groupZones && <div className="ux-dim ux-fline">None</div>}
+    {(qz.length > 0 || tConfig.groupZones) && uxFRow("Already Qualified", tournamentTeams.length ? (
       <div className="ux-chips">{tournamentTeams.map(t => { const on = (tConfig.preQualified || []).includes(t.name); return (
         <button key={t.id} type="button" className={"ux-btnreset ux-side ux-chip-side" + (on ? " ux-on" : "")} aria-pressed={on}
           onClick={() => setTConfig(c => { const p = c.preQualified || []; return { ...c, preQualified: on ? p.filter(x => x !== t.name) : [...p, t.name] }; })}>
@@ -22771,7 +22891,7 @@ export default function App() {
     const cupDate = pick.kind === "md" && pick.md.k === "c", gcol = (pick.kind === "g" || (pick.kind === "md" && !cupDate)) && tGroups.length > 1;
     return uxPanel("Fixtures", uxStepper(tCal ? "Matchday" : "Round", rounds.map(r => [r.id, r.short || r.label]), pick.id, id => setTRoundPick(id === cur ? null : id)), (
       <div className="ux-pbody"><table className="ux-tbl ux-tfx ux-tfx-n">
-        <colgroup>{gcol && <col style={{ width: 26 }} />}<col /><col style={{ width: 58 }} /><col /><col style={{ width: 84 }} /></colgroup>
+        <colgroup>{gcol && <col style={{ width: !tCal && tGroups.some((g, gi) => String(groupTag(g, gi)).length > 1) ? 36 : 26 }} />}<col /><col style={{ width: 58 }} /><col /><col style={{ width: 84 }} /></colgroup>
         <tbody>{cupDate && <tr className="ux-trow-h"><td colSpan={4}><span className="ux-tc"><CupMark cup={tCupName} size={14} />{tCupName}, {uxTitle(tKO.rounds[pick.md.ri].name)}{pick.md.leg ? ", Leg " + pick.md.leg : ""}</span></td></tr>}
           {uxTRoundRows(pick, false, gcol)}</tbody>
       </table></div>), true);
@@ -23477,7 +23597,9 @@ export default function App() {
     }
     comp = comp ? LG.now.get(comp) || comp : strip(slot) || "Tournament";
     const round = tSeason && tg?.type === "group" ? `Round ${(tg.ri || 0) + 1}` : lmFixtureName(tg);
-    return { comp, art: nchArt(comp) || LINE_ART_OF[comp] || null, rest: [yr(tPresetName) || yr(slot), round].filter(Boolean).join(", ") };
+    // The art is the finals' (lineArtOf), so qualifiers played under it say so after the year.
+    const art = nchArt(comp) || lineArtOf(comp, yr(tPresetName) || yr(slot)) || null, y = yr(tPresetName) || yr(slot);
+    return { comp, art, rest: [art && /Qualifiers$/.test(comp) ? [y, "Qualifiers"].filter(Boolean).join(" ") : y, round].filter(Boolean).join(", ") };
   };
   // The page bar's right end: what to do with a parked match, or the two ways to play this one.
   const renderUxMatchBar = () => {

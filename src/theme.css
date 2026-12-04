@@ -804,3 +804,57 @@ html { font-variant-numeric: tabular-nums; }
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 :is([data-theme="natl"]) .ux-pt::after { background: linear-gradient(90deg, var(--nl-green), var(--nl-peach) 48px, var(--nl-coral) 96px, var(--nl-teal) 144px, transparent); }
 :is([data-theme="natl"]) .ux-lm-side { background: linear-gradient(180deg, rgba(27, 31, 41, .97), rgba(11, 13, 18, .98)); }
+
+/* ── THE 1937 WORLD CUP, VICILY (Moukden and Kirin, 4 December 2026): the host's flag, yellow #f5c71a and red #d8242b, on a
+   wine-black ground. Match art in public/avium/banners/1937vic*.png, the ground src/themes/1937vic.webp (design/wc1937/render-ground.sh:
+   the trophy in a spiral storm of light), under see-through panels as the Nations League has them. */
+[data-theme="1937vic"] {
+  --chrome-font: 'Avium Sans','Neue Montreal','Inter','Helvetica Neue',sans-serif;
+  --chrome-bg: #140d0e;
+  --chrome-bg-08: #140d0e08;
+  --chrome-bg-dd: #140d0edd;
+  --chrome-bg2: #0d0809;
+  --chrome-bg3: #1b1214;
+  --chrome-panel: #22171a;
+  --chrome-panel-08: #22171a08;
+  --chrome-panel-66: #22171a66;
+  --chrome-border: #4a2c30;
+  --chrome-border-33: #4a2c3033;
+  --chrome-border-66: #4a2c3066;
+  --chrome-border-88: #4a2c3088;
+  --chrome-muted: #c4aca8;
+  --chrome-muted-22: #c4aca822;
+  --chrome-muted-33: #c4aca833;
+  --chrome-muted-44: #c4aca844;
+  --chrome-muted-66: #c4aca866;
+  --chrome-muted-80: #c4aca880;
+  --chrome-muted-88: #c4aca888;
+  --chrome-brand: #f5c71a;
+  --chrome-brand-11: #f5c71a11;
+  --chrome-brand-14: #f5c71a14;
+  --chrome-brand-1a: #f5c71a1a;
+  --chrome-brand-20: #f5c71a20;
+  --chrome-brand-22: #f5c71a22;
+  --chrome-brand-33: #f5c71a33;
+  --chrome-brand-44: #f5c71a44;
+  --chrome-brand-66: #f5c71a66;
+  --chrome-brand-88: #f5c71a88;
+  --chrome-gold: #f5c71a;
+  --chrome-gold-11: #f5c71a11;
+  --chrome-gold-22: #f5c71a22;
+  --chrome-gold-44: #f5c71a44;
+  --chrome-gold-66: #f5c71a66;
+  --chrome-champion-glow: #2a1f08;
+  --ui-on-accent: #1a0e10;
+  --ui-on-accent-cc: #1a0e10cc;
+  --vic-red: #d8242b;
+}
+[data-theme="1937vic"] .ux-app { background: linear-gradient(rgba(14, 9, 10, .2), rgba(14, 9, 10, .2)), url('./themes/1937vic.webp') right center / cover no-repeat, var(--chrome-bg); }
+[data-theme="1937vic"] .ux-panel { background: var(--ux-glass); box-shadow: none; }
+[data-theme="1937vic"] .ux-topbar { background: color-mix(in srgb, var(--chrome-bg2) 80%, transparent); }
+[data-theme="1937vic"] .ux-pagebar { background: color-mix(in srgb, var(--chrome-bg3) 55%, transparent); }
+/* The match, as the other themes with match art have it: the art at 38 px over the ground's photo, and the sidebar in the
+   theme's own wine-black. */
+[data-theme="1937vic"] .ux-lm-side { background: linear-gradient(180deg, rgba(34, 23, 26, .97), rgba(13, 8, 9, .98)); }
+[data-theme="1937vic"] .ux-lm-ground.ux-lm-pic .ux-lm-art { height: 38px; max-width: 90%; top: -2px; filter: none; }
+[data-theme="1937vic"] .ux-lm-art { filter: none; }

@@ -45,7 +45,7 @@ const mkImport = (state) => {
     setTGroups: (v) => { world.groups = typeof v === "function" ? v(world.groups ?? state.tGroups) : v; },
     setTKO:     (v) => { world.ko     = typeof v === "function" ? v(world.ko     ?? state.tKO)     : v; },
     setTPlayerStats: (v) => { world.stats = typeof v === "function" ? v(world.stats ?? state.tPlayerStats ?? {}) : v; },
-    recalcStandings: eng.recalcStandings, propagateKO: eng.propagateKO,
+    recalcStandings: eng.recalcStandings, restand: eng.restand, propagateKO: eng.propagateKO,
     // A knockout result played live may finish the tournament or open the next draw: both checked after it lands.
     isKOComplete: () => false, tMaybeDrawNextKO: () => false, setTPhase: (v) => { world.phase = v; },
     rcSuspGames: (v, r) => v === "violent" ? 3 + Math.floor(r * 3)
