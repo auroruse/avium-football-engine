@@ -38,6 +38,7 @@ import { FINANCE_FILE, LOANS_FILE, balancesOf, booksSet, dumpLedger, parseLedger
 import { valueContext, valueInputs, valueOf } from "../src/data/value.js";
 import { sheetsFromRecords } from "../src/data/sheets.js";
 import { owns, planSave, scopeOf, settleMany, settleRequest } from "../src/data/rules.js";
+import { sidesMoved, spellStamp, withSpells } from "../src/data/spells.js";
 import { DRAFT_FILE, currentDraft, dumpDrafts, pickDue, ratingBoard, runDraft, startDraft, steerDraft } from "../src/data/collegedraft.js";
 import { posFitCost, posList, slotLabels } from "../src/data/positions.js";
 import { dumpTrades, latestWorldCup, parseTrades, tradeMoves, tradeRows, tradesFile, trendsFrom } from "../src/data/trades.js";
@@ -331,8 +332,19 @@ async function liveFor(env, built, head) {
   }
   return remember(liveDiffs, k, { v: 1, built, head, files }, 16);
 }
-// The files a change to the records rewrites: each records file and each sheet that differs.
-function filesFor(rec, next) {
+// The latest season filed at a commit (src/data/spells.js spellStamp), read off the archive's tree in one call.
+const spellStamps = new Map();
+const spellStampAt = (env, head) => keepTry(spellStamps, head, async () => {
+  const sha = (await liveDir(env, head, "public/avium")).get("pstats");
+  const t = sha ? await gh(env, `/repos/${env.REPO}/git/trees/${sha}?recursive=1`) : null;
+  const s = spellStamp((t?.tree || []).map(e => e.path));
+  if (!s) throw new Error("No season on file to date a manager's spell by");
+  return s;
+}, 8);
+// The files a change to the records rewrites: each records file and each sheet that differs. Every side whose manager the
+// change moves gets the move on its record first (src/data/spells.js), so a coach never inherits his side's history.
+async function filesFor(env, head, rec, next) {
+  if (sidesMoved(rec, next).length) next = withSpells(rec, next, await spellStampAt(env, head));
   const out = {};
   for (const k of ["players", "managers", "teams", "leagues"]) { const a = dumpRecords(rec[k] || []), b = dumpRecords(next[k] || []); if (a !== b) out[`src/data/${k}.json`] = b; }
   const before = sheetsFromRecords(rec), after = sheetsFromRecords(next);
@@ -369,7 +381,7 @@ async function draftStep(env, head, rec, editors, drafts, login, a, now) {
   // A pick is sealed like any other change (src/data/worlds.js).
   if (r.patch) { const z = sealDraft(rec, r.patch, applyDraft); if (z.problems.length) return { errors: z.problems }; }
   if (!r.patch && JSON.stringify(r.draft) === JSON.stringify(d0)) return { result: { draft: d0, apply: null } };
-  const files = { [DRAFT_FILE]: dumpDrafts(drafts.map(x => (x.id === d0.id ? r.draft : x))), ...(r.patch ? filesFor(rec, applyDraft(rec, r.patch)) : null) };
+  const files = { [DRAFT_FILE]: dumpDrafts(drafts.map(x => (x.id === d0.id ? r.draft : x))), ...(r.patch ? await filesFor(env, head, rec, applyDraft(rec, r.patch)) : null) };
   const own = a.action === "pick" ? 1 : 0, auto = r.made.slice(own), late = r.made.filter(n => r.draft.picks[n - 1].by === "clock");
   const what = a.action === "pick" ? `${login}, pick ${a.n}` : a.action === "tick" ? (late.length ? `pick ${late[0]}, time ran out` : "the clock")
     : `${login}, ${a.action}${a.action === "give" ? ` pick ${a.n}` : ""}`;
@@ -635,7 +647,7 @@ async function handle(req, env, ctx) {
       if (plan.errors.length) { errors = plan.errors; return { result: null }; }
       const nothing = { result: { sha: null, applied: 0, apply: null, requests: [], waiting: requests } };
       if (!plan.apply && !plan.requests.length && !plan.money?.length) return nothing;
-      const next = plan.apply ? applyDraft(rec, plan.apply) : rec, files = filesFor(rec, next), waiting = [...requests, ...plan.requests];
+      const next = plan.apply ? applyDraft(rec, plan.apply) : rec, files = await filesFor(env, head, rec, next), waiting = [...requests, ...plan.requests];
       if (plan.requests.length) files["src/data/requests.json"] = JSON.stringify(waiting, null, 1) + "\n";
       const wrote = await booksWrite(env, head, books, plan.money, rec, next, drafts, loans, login);
       Object.assign(files, wrote.files);
@@ -675,7 +687,7 @@ async function handle(req, env, ctx) {
       const wrote = s.done.length ? await booksWrite(env, head, books, s.money, rec, s.rec, drafts, loans, login) : { files: {}, money: null };
       const result = { done: s.done, errors: s.errors, applies: s.applies, waiting: s.left };
       if (!s.done.length) return { result };
-      const files = { ...(s.applies.length ? filesFor(rec, s.rec) : null), "src/data/requests.json": JSON.stringify(s.left, null, 1) + "\n", ...wrote.files };
+      const files = { ...(s.applies.length ? await filesFor(env, head, rec, s.rec) : null), "src/data/requests.json": JSON.stringify(s.left, null, 1) + "\n", ...wrote.files };
       if (s.applies.length) Object.assign(files, await tradeLog(env, head, rec, s.rec, login, s.money));
       if (s.applies.length) { let cur = rec; const parts = s.applies.map(d => { const e = activityEntry(cur, d, {}); cur = applyDraft(cur, d); return e; });
         const asked = [...new Set(requests.filter(r => s.done.includes(r.id) && answers.find(a => a.id === r.id)?.action === "accept").map(r => r.by))];
@@ -701,7 +713,7 @@ async function handle(req, env, ctx) {
       const left = s.request ? requests.map(x => (x.id === r.id ? s.request : x)) : requests.filter(x => x.id !== r.id);
       const after = s.apply ? applyDraft(rec, s.apply) : rec;
       const wrote = books && (s.apply || s.money) ? await booksWrite(env, head, books, [s.money], rec, after, drafts, loans, login) : { files: {}, money: null };
-      const files = { ...(s.apply ? filesFor(rec, after) : null), "src/data/requests.json": JSON.stringify(left, null, 1) + "\n", ...wrote.files };
+      const files = { ...(s.apply ? await filesFor(env, head, rec, after) : null), "src/data/requests.json": JSON.stringify(left, null, 1) + "\n", ...wrote.files };
       if (s.apply || s.money) Object.assign(files, await tradeLog(env, head, rec, after, login, [s.money]));
       const entry = s.apply ? activityEntry(rec, s.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at: new Date().toISOString(), what: "accept", for: [r.by] }) : null;
       if (entry && wrote.money) entry.money = wrote.money;
@@ -734,7 +746,7 @@ async function handle(req, env, ctx) {
       const log = logWith(month ? activity : markUndone(activity, e.id, login, at), back);
       // The money of the deals it made goes back with it.
       const paid = e.money ? booksUndo(await booksNow(env, head, rec, drafts, loans, true), e.money, drafts, loans, login) : {};
-      const files = { ...filesFor(rec, next), ...(await logFiles(env, head, log)), ...(await tradeLog(env, head, rec, next, login)), ...paid };
+      const files = { ...(await filesFor(env, head, rec, next)), ...(await logFiles(env, head, log)), ...(await tradeLog(env, head, rec, next, login)), ...paid };
       // What the app is sent back: the log as it now reads, the entry marked undone wherever it sits.
       const full = (await logRead(env, head, log)).map(x => (x.id === e.id && !x.undone ? { ...x, undone: { by: login, at } } : x));
       if (month) files[archiveFile(month[0])] = dumpActivity(archiveWith(files[archiveFile(month[0])] ? JSON.parse(files[archiveFile(month[0])]) : [], markUndone(month[1], e.id, login, at)));

@@ -7,11 +7,12 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MANAGER_HISTORY } from "../src/data/spells.js";
+import { managerHistory } from "../src/data/spells.js";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
 const load = (f) => JSON.parse(readFileSync(join(ROOT, "src/data", f), "utf8"));
 const teams = load("teams.json"), managers = load("managers.json");
+const MANAGER_HISTORY = managerHistory(teams);   // the list with each record's own spells over it
 const T = new Map(teams.map(t => [t.id, t])), M = new Map(managers.map(m => [m.id, m]));
 const idOf = (v) => (v && typeof v === "object" ? v.id : v) || null;
 const isNT = (t) => t.file === "AVIUM" || t.file === "ARTERRA";

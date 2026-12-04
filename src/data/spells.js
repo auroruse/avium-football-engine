@@ -18,6 +18,7 @@
 //   from the Shin-Chukyo attack of July 1935, keeps the 1936 qualifiers.
 // Seasons are public/avium/pstats folders and seasons; sides are team records (src/data/teams.json); managers are
 // src/data/managers.json. test/tenures.mjs checks the three agree.
+import { nationWorlds, teamWorld } from "./worlds.js";
 export const TRACKED_FROM = 1932;
 const SEP_1934 = "wc/1935";           // the sheets' 6 September 2026 moves
 const EARLY_1935 = "after:wc/1935";   // their 2, 5 and 9 October 2026 moves
@@ -25,6 +26,9 @@ const CLOSE_1936 = "after:cwc/1936"; // the 1936 close-season review: boards sac
 // The moves of 25 and 26 November 2026 (the Nichirin League's managers, Elvester's Gallican and Winscor, two ANCC sides),
 // made before any 1936 club season was filed, fall at 1936; Kalaraava's of 29 November at the first season filed after it.
 const NOV_1936 = "1936";
+// Three national sides changed coach on 4 December 2026, after the 1937 qualifiers: Andradinu at Karjania, Kirisaki at
+// Varahmehr, Onogi at Salishia. Each keeps his club.
+const DEC_1936 = "after:wcq/1937";
 
 export const MANAGER_HISTORY = [
   // National sides.
@@ -32,7 +36,10 @@ export const MANAGER_HISTORY = [
   { side: "t0063", name: "Nichirin", spells: [["m0061", "1932"], ["m0244", "after:wc/1933"], ["m0059", EARLY_1935], ["m0244", "after:wcq/1936"]] },
                                                                  // Tatara; Alferinho after the 1933 World Cup; Kanno; Alferinho again
   { side: "t0067", name: "Arverne", spells: [["m0041", "1932"], ["m0061", "after:wc/1933"]] },          // De Courcelles; Tatara
-  { side: "t0094", name: "Salishia", spells: [[null, "1932"], ["m0041", "after:wc/1933"]] },            // nobody recorded; De Courcelles
+  { side: "t0094", name: "Salishia", spells: [[null, "1932"], ["m0041", "after:wc/1933"], ["m0170", DEC_1936]] },
+                                                                                                     // nobody recorded; De Courcelles; Onogi
+  { side: "t0071", name: "Karjania", spells: [["m0065", "1932"], ["m0374", DEC_1936]] },              // Appelgren; Andradinu
+  { side: "t0081", name: "Varahmehr", spells: [["m0071", "1932"], ["m0171", DEC_1936]] },             // Ostovār; Kirisaki
   { side: "t0086", name: "Shashanka", spells: [[null, "1932"], ["m0059", "1933"], ["m0179", SEP_1934], ["m0193", EARLY_1935]] },
                                                                                                      // nobody recorded; Kanno from E.S.U.; Kurobe; Hvit
   { side: "t0082", name: "Kinshū", spells: [["m0007", "1932"], ["m0072", SEP_1934], ["m0024", EARLY_1935]] },
@@ -104,4 +111,59 @@ export const MANAGER_HISTORY = [
   { side: "t0202", name: "Krylia Rudanii Kuybyshev", spells: [["m0167", "1932"], ["m0188", CLOSE_1936]] },
   { side: "t0199", name: "Beining Zhonghang", spells: [["m0165", "1932"], ["m0300", CLOSE_1936]] },
   { side: "t0110", name: "Kienam", spells: [["m0093", "1932"], ["m0178", CLOSE_1936]] },
+  // Moves the registry made before it recorded spells itself, each at the first season filed after it: 29 November 2026
+  // after the Antiqan Premier League's 1936, 2 and 3 December after the 1936 Club World Shield.
+  { side: "t0413", name: "FK Piqwa Hukllachasqa", spells: [["m0354", "1932"], ["m0304", "after:apl/1936"], ["m0112", "after:cws/1936"]] },
+                                                                                                     // Monteiro from Westend
+  { side: "t0415", name: "Pamananqa Llaqta", spells: [["m0356", "1932"], ["m0373", "after:apl/1936"], ["m0055", "after:cws/1936"]] },
+                                                                                                     // Balaguer from Velazquita
+  { side: "t0149", name: "Red Star Roudanjärvi", spells: [["m0121", "1932"], ["m0373", "after:cws/1936"]] },  // Qupiqi from Pamananqa
 ];
+
+// SPELLS THE REGISTRY RECORDS ITSELF (Moukden and Kirin, 4 December 2026: "Make the editor record spells automatically
+// ... This should never happen"). A coach changed in the editor used to inherit the side's whole history, since a side
+// missing from the list above counts its manager now as having had it since tracking began. Now every change the
+// registry writes (server/worker.js filesFor: a save, an accepted deal or request, an undo) puts the side's history on its
+// record as `spells`, the new man from just after the latest season filed. A record's own spells stand over the list.
+const SEASON_KIND = { wc: 0, wcq: -0.5, cwc: 2, cws: 2.5 };
+// Where a season sits, as test/tenures.mjs orders them: a World Cup first, its qualifiers the year before, then the rest.
+export const seasonPoint = (id) => { const [dir, y] = id.split("/"); return +y + (SEASON_KIND[dir] ?? 1) / 10; };
+// The latest season filed, from the archive's paths ("wcq/1937.md"), as the point a coach appointed now takes over.
+export function spellStamp(paths) {
+  let best = null, at = -Infinity;
+  for (const p of paths || []) {
+    const m = /(?:^|\/)([\w-]+)\/(\d{4})\.(md|tsv)$/.exec(p); if (!m) continue;
+    const id = m[1] + "/" + m[2], v = seasonPoint(id);
+    if (v > at || (v === at && id < best)) { best = id; at = v; }
+  }
+  return best ? "after:" + best : null;
+}
+const LISTED = new Map(MANAGER_HISTORY.filter(h => h.side).map(h => [h.side, h]));
+const mgrOf = (t) => (t?.manager && typeof t.manager === "object" ? t.manager.id : t?.manager) || null;
+// A side's spells: its record's, else the list's, else its manager now since tracking began.
+export const spellsOf = (t) => t?.spells || LISTED.get(t?.id)?.spells || [[mgrOf(t), String(TRACKED_FROM)]];
+// Every side with moves: the list, each record's own spells over its entry, and the records' sides the list never named.
+export function managerHistory(teams) {
+  const own = new Map((teams || []).filter(t => Array.isArray(t.spells)).map(t => [t.id, t]));
+  return [...MANAGER_HISTORY.map(h => (h.side && own.has(h.side) ? { ...h, spells: own.get(h.side).spells } : h)),
+          ...[...own.values()].filter(t => !LISTED.has(t.id)).map(t => ({ side: t.id, name: t.name, spells: t.spells }))];
+}
+// The Avium sides whose manager a change moves (Arterra keeps no history).
+export function sidesMoved(rec, next) {
+  const was = new Map((rec.teams || []).map(t => [t.id, t])), nw = nationWorlds(next.teams);
+  return (next.teams || []).filter(t => { const o = was.get(t.id); return o && mgrOf(o) !== mgrOf(t) && teamWorld(t, nw) === "avium"; }).map(t => t.id);
+}
+// The records after a change, each side whose manager it moved carrying the move from `stamp`. A second change before
+// another season is filed replaces the first, and one that puts the old man back undoes it.
+export function withSpells(rec, next, stamp) {
+  const moved = new Set(sidesMoved(rec, next)); if (!moved.size) return next;
+  if (!/^after:[\w-]+\/\d{4}$/.test(stamp || "")) throw new Error("A manager change needs the latest season filed to date it by");
+  const was = new Map((rec.teams || []).map(t => [t.id, t]));
+  return { ...next, teams: next.teams.map(t => {
+    if (!moved.has(t.id)) return t;
+    const s = spellsOf(was.get(t.id)).map(x => [...x]);
+    if (s.length > 1 && s[s.length - 1][1] === stamp) s.pop();
+    if (s[s.length - 1]?.[0] !== mgrOf(t)) s.push([mgrOf(t), stamp]);
+    return { ...t, spells: s };
+  }) };
+}

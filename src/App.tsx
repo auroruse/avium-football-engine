@@ -25,7 +25,7 @@ import { BADGES, FAMILIES, LEVEL_NAME, LEVEL_TIER, badgeOf, badgeOrder, budgetOf
 import { STYLE_LBL } from "./data/styles.js";
 import { AFA_RANKINGS, AFA_YEARS } from "./data/afa.js";
 import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF, CWC_HOLDERS, CWC_FIELDS } from "./data/coeff.js";
-import { MANAGER_HISTORY, TRACKED_FROM } from "./data/spells.js";
+import { TRACKED_FROM, managerHistory } from "./data/spells.js";
 import { ageOf, birthDateOk, icNow, setClockWorld } from "./data/icclock.js";
 import { LONG_HEAD, LONG_SLOTS, LONG_YEAR, longBack, longMiss, longPlaceOfFile, longPlaceOfName, longSpan, parseLongBlock } from "./data/longout.js";
 import { WORLD_NAME, scopeRecords } from "./data/worlds.js";
@@ -12610,8 +12610,9 @@ export default function App() {
     const point = (p) => { if (/^\d{4}$/.test(p)) return +p * 10 - 0.001;
       const after = p.startsWith("after:"), x = find(after ? p.slice(6) : p);
       return x ? uxWhen(x) + (after ? 0 : -0.001) : Infinity; };
-    return new Map((ARTERRA ? [] : MANAGER_HISTORY).map(h => [h.side || "former:" + (h.former.key || h.former.code), { ...h, cuts: h.spells.map(([m, p]) => [m, point(p)]) }]));
-  }, [pstats]);
+    // The list in spells.js with each record's own spells over it: the registry writes a side's moves onto its record.
+    return new Map((ARTERRA ? [] : managerHistory(recBase.teams)).map(h => [h.side || "former:" + (h.former.key || h.former.code), { ...h, cuts: h.spells.map(([m, p]) => [m, point(p)]) }]));
+  }, [pstats, recBase]);
   // The manager a side had in an archive season: its listed one where it has a history, else its manager now; nobody
   // before tracking began, or in a spell nobody recorded.
   const uxMgrAt = (t, x) => {
