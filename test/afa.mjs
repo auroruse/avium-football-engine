@@ -38,13 +38,14 @@ const rank = (rows) => rows.sort((a, b) => b[1] - a[1] || byName(a, b));
 // PRIOR is in World Cup matches. At 5 Antiqa stood 6th on five World Cup matches (four wins), the thin-record bias the
 // shrink was brought in to stop; at 10 it stands 10th, its squad's place.
 const BASE = 1000, KEEP = 2 / 3, PRIOR = 10;
-const K = { wc: 60, natl: 40, western: 15, eastern: 15 };
+const K = { wc: 60, natl: 40, wcq: 15 };
 const YEARS = {
   1932: ["wc/1932", "natl/1932"],
   1933: ["wc/1933", "natl/1933"],
   1934: ["wc/1934", "natl/1934"],
-  1935: ["western/1935", "eastern/1935", "wc/1935", "natl/1935"],
-  1936: ["western/1936", "eastern/1936", "wc/1936", "natl/1936"],
+  1935: ["wcq/1935", "wc/1935", "natl/1935"],
+  1936: ["wcq/1936", "wc/1936", "natl/1936"],
+  1937: ["wcq/1937"],
 };
 const played = new Set(), ALL = [];
 // A year's record a side (P, W, D, L, GF, GA, every leg a match, a shootout a draw) and the titles it won that year.

@@ -3075,11 +3075,10 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       afv: "AFV-Pokal",
                       natl: "Nations League", eufa: "EUFA Championship", pfa: "PFA Championship",
                       vafc: "VAFC Championship", conseaf: "CONSEAF Championship",
-                      // Played through 1934 and filed as 1935, because a qualifying campaign belongs
-                      // to the tournament it qualifies FOR. The folder names are the conference in
-                      // lower case; the competition names match INTL_COMPS, which builds them off
-                      // CONFERENCE_NAMES with " Conference" stripped.
-                      western: "Western WC Qualifiers", eastern: "Eastern WC Qualifiers",
+                      // Filed under the year of the World Cup it qualifies FOR (the 1937 campaign, played in 1936, is
+                      // wcq/1937). One competition with both conferences in it (user, 4 December 2026: "merge past WC
+                      // qualifiers into a single competition"); 1935 and 1936 were filed a conference to a folder.
+                      wcq: "World Cup Qualifiers",
                       // Arterra's own, filed under public/arterra/pstats.
                       ac: "Arterra Cup" };
 // A league renamed since its folder was named answers to its name now.
@@ -3101,7 +3100,7 @@ const pstatsYear = (yy) => (+yy >= 50 ? 1800 : 1900) + +yy;
 // year before, after everything else that year. A continental championship comes after the league seasons and before the
 // Club World Cup, as a summer tournament does, and as the 1934 refresh made its changes (1 December 2026, "make sure
 // everything makes sense chronologically"); before, it sorted among the leagues by name.
-const PSTATS_KIND = { wc: 0, western: 0.5, eastern: 0.6, eufa: 1.5, vafc: 1.5, pfa: 1.5, conseaf: 1.5, cwc: 2, cws: 2.5, natl: 3 };
+const PSTATS_KIND = { wc: 0, wcq: 0.5, eufa: 1.5, vafc: 1.5, pfa: 1.5, conseaf: 1.5, cwc: 2, cws: 2.5, natl: 3 };
 // WHAT AN INJURY IS CALLED on screen (user, 2 December 2026: "Lower Leg Fracture", and "use more common names for stuff
 // like ACL tears, MCL"): the name a football reader knows it by, in Title Case. The engine's own table (config.ts
 // ME_INJURY) keeps its part and label for the match feed; anything not named here is its part and label, capitalised.
@@ -3195,7 +3194,7 @@ function parseStatBoards(text) {
 // Tsukumo's Sherman, Howlader and Saint John all averaged 7.4 in the 1936 Club World Cup.
 const MVP_MIN_SHARE = 0.5;
 const MVP_PICKS = { "Club World Cup|1936": "Cooper Saint John", "Club World Shield|1936": "Herv\u00e9 Thibodeau" };
-const mvpFromWinner = (comp) => !LG.tier.has(LG.now.get(comp) || comp) && !/WC Qualifiers$/.test(comp);
+const mvpFromWinner = (comp) => !LG.tier.has(LG.now.get(comp) || comp) && !/Qualifiers$/.test(comp);
 function seasonMVP(boards, only, pick) {
   const rtg = boards?.RTG || [];
   const picked = pick && rtg.find(e => e.player === pick);
@@ -3475,12 +3474,11 @@ const WC_HOSTS = { 1931: "Hollosend", 1932: "Alemannia", 1933: "Nichirin", 1934:
 const WC_MARKS_FROM = 1931;
 const INTL_COMPS = ARTERRA ? [{ name: "Arterra Cup", scope: "intl" }] : [
   { name: "World Cup", scope: "intl" },
+  // Both conferences' qualifying in one competition, under the finals it feeds (user, 4 December 2026).
+  { name: "World Cup Qualifiers", scope: "intl" },
   { name: "Nations League", scope: "intl" },
   { name: "Club World Cup", scope: "clubs" },
   { name: "Club World Shield", scope: "clubs" },
-  // The conference is "Western Conference" on the rail; its qualifying group is "Western WC
-  // Qualifiers", because "Western Conference WC Qualifiers" says conference twice and reads as neither.
-  ...CONFERENCE_NAMES.map(c => ({ name: c.replace(/ Conference$/, "") + " WC Qualifiers", scope: c })),
 ];
 // RETIRED COMPETITIONS, named outright because nothing in the roster generates them any more.
 // The four confederation championships were built off the conference column, which now carries the
@@ -3518,12 +3516,10 @@ const leagueLogoCandidates = (lg, alts) => {
   const nat = LEAGUE_NAT[lg];
   const w = WORLD;
   const url = (dir, x, wd) => `${import.meta.env.BASE_URL}${wd || w}/${dir}/${encodeURIComponent(x)}.png`;
-  // A conference, and a qualifying group, wear the conference's badge. INTL_COMPS builds "Eastern WC Qualifiers" by
-  // stripping " Conference" off the conference name, and this is the inverse of that: the scope IS the conference. The
-  // sheets call it "Eastern" but the badge on disk is "Eastern Conference.png" (confLabel's name for it), so that is tried
-  // first; asking only for "Eastern.png" left every conference and qualifier on the placeholder.
+  // A conference wears the conference's badge. The sheets call it "Eastern" but the badge on disk is "Eastern
+  // Conference.png" (confLabel's name for it), so that is tried first. The World Cup Qualifiers wear the World Cup's.
   const conf = IS_CONFERENCE.has(n) ? n : IS_CONFERENCE.has(COMP_SCOPE[n]) ? COMP_SCOPE[n] : null;
-  return [...new Set([n, deaccent(n), ...was.flatMap(x => [x, deaccent(x)]), ...(conf ? [confLabel(conf), conf] : []), n.split(" ")[0], n.replace(/^[A-Z]{2,5}\s+/, "")])].map(x => url("leagues", x))
+  return [...new Set([n, deaccent(n), ...was.flatMap(x => [x, deaccent(x)]), ...(conf ? [confLabel(conf), conf] : []), n.replace(/ Qualifiers$/, ""), n.split(" ")[0], n.replace(/^[A-Z]{2,5}\s+/, "")])].map(x => url("leagues", x))
     .concat(nat ? [url("badges", nat)] : [])
     .concat([url("leagues", LEAGUE_PLACEHOLDER, "avium")]);
 };
@@ -3878,11 +3874,11 @@ const uxStage = (st) => {
 };
 // When a season's matches were played, for putting results in order: World Cup qualifying is filed under the finals it
 // leads to but played the year before them.
-const uxWhen = (s) => (/^(western|eastern)\//.test(s.id) ? s.ord - 1 : s.ord);
+const uxWhen = (s) => (/^wcq\//.test(s.id) ? s.ord - 1 : s.ord);
 const uxYearOf = (s) => Math.floor(uxWhen(s) / 10);
 // A competition's short form is the folder its seasons are filed in (NL1, KPL, CWC, WC), where that is short enough to be
 // one.
-const UX_COMP_ABBR = { allskyarnskan: "ALS", natl: "NL", western: "WCQ", eastern: "WCQ" };
+const UX_COMP_ABBR = { allskyarnskan: "ALS", natl: "NL", wcq: "WCQ" };
 const uxCompAbbr = (s) => { const d = String(s?.id || "").split("/")[0]; return UX_COMP_ABBR[d] || d.toUpperCase(); };
 // A NATION'S LEAGUES, LAID OUT BY WHAT THEY HOLD (Moukden and Kirin, 1 December 2026: "Make sure it adjust automatically
 // dynamic for new leagues / different formats, so that we don't have to do UI every time a new league is added"). Each
@@ -4104,6 +4100,28 @@ const cwcFieldOf = (y) => { const f = (k, c) => [...(CWC_FIELDS[y]?.[k] || []), 
 // What one season report says about one team: its place in a league's final table, or how far it went in a
 // tournament, read as the last stage its matches sit under. A final reads Winner or Runner-up, a third-place match
 // Third or Fourth, and a group table or a group round Group stage. Null when it does not appear.
+// THE WORLD CUP QUALIFIERS (user, 4 December 2026): one competition, a table per conference, and no winner. Its roll of
+// honour is each conference's top side, its holders both, and its "most titles" the side with the most points all-time.
+// A side qualified if it is in that year's World Cup field (participants.tsv), else, before the field is drawn, in its
+// conference's places (1937: "15 qualifiers from Western, 16 from Eastern").
+const WCQ = "World Cup Qualifiers";
+const WCQ_PLACES = { 1937: { "Western Conference": 15, "Eastern Conference": 16 } };
+// Each conference's table in a qualifying report: its name and its rows in order, with place and points.
+function confTables(text) {
+  const out = []; let h2 = "", h3 = "", cur = null, head = null;
+  for (const L of String(text || "").replace(/\r\n?/g, "\n").split("\n")) {
+    const h = L.match(/^(#{2,4})\s+(.*?)\s*$/);
+    if (h) { if (h[1].length === 2) h2 = h[2]; else h3 = h[2]; cur = null; head = null; continue; }
+    if (!/group/i.test(h2) || !/conference$/i.test(h3) || /^round\b/i.test(h3) || !L.trim().startsWith("|")) continue;
+    const cs = L.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
+    if (!head) { head = cs.map(c => c.toLowerCase()); if (head.includes("team") && head.includes("pts")) out.push(cur = { conf: h3, rows: [] }); continue; }
+    if (!cur) continue;
+    if (/^[\s:-]*$/.test(cs.join(""))) continue;
+    const at = (k) => cs[head.indexOf(k)];
+    cur.rows.push({ pos: parseInt(at("#"), 10) || cur.rows.length + 1, name: String(at("team") || "").replace(/\*+/g, "").trim(), pts: parseInt(at("pts"), 10) || 0 });
+  }
+  return out.filter(t => t.rows.length);
+}
 // The records a report gives only as table lines, each team's added up by its archive key: every table of a stage filed
 // with none of its matches (the 1932 and 1933 confederation championships' groups), and the whole report when it lists
 // no matches at all (the oldest league seasons, final tables alone). A final table over matches the report lists is a
@@ -4195,15 +4213,16 @@ function archResult(text, name) {
       if (m) { if (m[1].length === 2) { a = m[2]; b = ""; } else b = m[2]; continue; }
       if (!L.trim().startsWith("|")) continue;
       const cs = L.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
-      if (/group/i.test(a) && /final table/i.test(b) && /^\d+$/.test(cs[0])) table.push({ pos: +cs[0], key: archKey(cs[1].replace(/\*/g, "")) });
+      // The final table, or since the conferences were merged into one report (4 December 2026) a table per conference.
+      if (/group/i.test(a) && !/^round\b/i.test(b) && /^\d+$/.test(cs[0])) table.push({ pos: +cs[0], key: archKey(cs[1].replace(/\*/g, "")), t: b });
       if (/play-?off/i.test(b) && /\svs\.?\s/i.test(cs[0])) for (const sd of cs[0].split(/\s+vs\.?\s+/i)) po.push({ key: archKey(sd.replace(/\*/g, "")), won: /^\*\*.*\*\*$/.test(sd.trim()) });
     }
     if (!po.length) return null;
     const mine = po.find(x => x.key === key);
     if (mine) return mine.won ? "Qualified Via Playoff" : "Playoff";
     // (...and so did a side inside the playoff places that never had to play one: through already, as Cortesia were in 1936.)
-    const band = table.filter(r => po.some(x => x.key === r.key)).map(r => r.pos), row = table.find(r => r.key === key);
-    return row && row.pos <= Math.max(...band) ? "Qualified" : null;
+    const row = table.find(r => r.key === key), band = table.filter(r => r.t === row?.t && po.some(x => x.key === r.key)).map(r => r.pos);
+    return row && band.length && row.pos <= Math.max(...band) ? "Qualified" : null;
   }
   function stageOf(x) {
     let stated = false;
@@ -19077,7 +19096,7 @@ export default function App() {
     for (const { s, res } of record.rows) {
       const y = uxYearOf(s), r = byYear.get(y) || { y, league: null, cup: null, intl: null, wc: null, q: null, nl: null, ch: null };
       const x = { s, res };
-      if (isNT) { if (s.comp === WORLD_CUP) r.wc = r.wc || x; else if (/WC Qualifiers$/.test(s.comp)) r.q = r.q || x;
+      if (isNT) { if (s.comp === WORLD_CUP) r.wc = r.wc || x; else if (/Qualifiers$/.test(s.comp)) r.q = r.q || x;
                   else if (s.comp === "Nations League") r.nl = r.nl || x; else if (ARCHIVED_COMPS.includes(s.comp)) r.ch = r.ch || x; }
       else if (COMP_SCOPE[s.comp] === "clubs") r.intl = r.intl || x;
       else if (cups.has(s.comp)) r.cup = r.cup || x;
@@ -21018,6 +21037,8 @@ export default function App() {
     if (s.md && typeof text !== "string") return null;
     if (uxSumMemo.current.has(s.id)) return uxSumMemo.current.get(s.id);
     const out = { champ: null, runner: null, top: uxTopOf(s.boards, "G") };
+    if (s.comp === WCQ) { out.tops = confTables(text).map(t => ({ conf: t.conf, name: t.rows[0].name, pts: t.rows[0].pts }));
+      uxSumMemo.current.set(s.id, out); return out; }
     const R = typeof text === "string" ? uxRep(s) : null, F = R?.final || (R?.rounds?.length ? R.rounds[R.rounds.length - 1].table : null);
     const ti = F ? F.head.findIndex(h => /^(team|club)$/i.test(String(h).trim())) : -1;
     if (ti >= 0 && F.body.length) {
@@ -21068,6 +21089,24 @@ export default function App() {
     }
     return [...by.values()].sort((a, b) => b.n - a.n || b.ru - a.ru || (b.last?.ord || 0) - (a.last?.ord || 0) || a.name.localeCompare(b.name));
   };
+  // The qualifiers' sides that went through, by archive key: that year's World Cup field, else its conference places.
+  const uxWcqQualified = (s) => {
+    const f = PARTICIPANT_PRESETS.get(`${s.season} World Cup`);
+    if (f) return new Set(f.teams.map(archKey));
+    const pl = WCQ_PLACES[s.season], tb = confTables(lgMd[s.id.replace(/\.tsv$/i, ".md")]);
+    return pl ? new Set(tb.flatMap(t => t.rows.filter(r => r.pos <= (pl[t.conf] || 0)).map(r => archKey(r.name)))) : new Set();
+  };
+  // The qualifiers' all-time points (three a win, one a draw, a shoot-out deciding a tie) and qualifications, every side.
+  const uxWcqTally = (c) => {
+    const by = new Map(), row = (nm) => { const k = archKey(nm); let r = by.get(k); if (!r) by.set(k, r = { name: nm, pts: 0, q: 0, last: null }); return r; };
+    for (const s of c.seasons) {
+      for (const m of uxAllRows(s) || []) for (const [nm, a, b, pen] of [[m.home, m.hg, m.ag, m.pens], [m.away, m.ag, m.hg, m.pens && [m.pens[1], m.pens[0]]]])
+        row(nm).pts += a > b || (a === b && pen && pen[0] > pen[1]) ? 3 : a === b && !pen ? 1 : 0;
+      const q = uxWcqQualified(s);
+      for (const t of confTables(lgMd[s.id.replace(/\.tsv$/i, ".md")])) for (const x of t.rows) if (q.has(archKey(x.name))) { const r = row(x.name); r.q++; r.last = s; }
+    }
+    return [...by.values()].sort((a, b) => b.pts - a.pts || b.q - a.q || a.name.localeCompare(b.name));
+  };
   // A competition's pages; Season opens on the season last shown, else on its newest with a page.
   const uxGoComp = (name, tb) => {
     const c = uxArcBy.get(name), pages = c ? c.seasons.filter(s => !s.hist) : [];
@@ -21109,14 +21148,15 @@ export default function App() {
               <thead><tr><th>Competition</th><th className="ux-c">Seasons</th><th className="ux-sep">Holder</th><th>Most Titles</th></tr></thead>
               <tbody>
                 {rows.map(c => {
-                  const ss = c.seasons, sums = ss.map(uxArcSum), hold = sums[sums.length - 1]?.champ || null, top = uxArcTally(c)[0] || null;
+                  const ss = c.seasons, sums = ss.map(uxArcSum), hold = sums[sums.length - 1]?.champ || null, wcq = c.name === WCQ;
+                  const top = wcq ? (x => x && x.pts ? { name: x.name, n: x.pts } : null)(uxWcqTally(c)[0]) : uxArcTally(c)[0] || null;
                   return (
                     <tr key={c.name}>
                       <td><div className="ux-tc"><LeagueCrest league={c.name} size={16} />
                         <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => uxGoComp(c.name)}>{c.name}</button></span></div></td>
                       <td className="ux-c" style={mono}>{ss.length}</td>
-                      <td className="ux-sep">{uxArcSide(hold)}</td>
-                      <td>{top?.n ? <div className="ux-tc">{uxArcCrest(top.name)}<span>{top.name}</span><b className="ux-gold" style={mono}>{top.n}</b></div>
+                      <td className="ux-sep">{wcq ? <div className="ux-pair">{(sums[sums.length - 1]?.tops || []).map(t => <Fragment key={t.conf}>{uxArcSide(t.name)}</Fragment>)}</div> : uxArcSide(hold)}</td>
+                      <td>{top?.n ? <div className="ux-tc" title={wcq ? "Most All-Time Points" : undefined}>{uxArcCrest(top.name)}<span>{top.name}</span><b className="ux-gold" style={mono}>{wcq ? top.n + " Pts" : top.n}</b></div>
                         : <span className="ux-dim">&#8211;</span>}</td>
                     </tr>);
                 })}
@@ -21458,6 +21498,7 @@ export default function App() {
 
   // ── A competition: Overview ──
   const renderUxComp = (c) => {
+    if (c.name === WCQ) return renderUxWcq(c);
     const league = c.kind === "league" && !c.college, rows = c.seasons.slice().reverse().map(s => ({ s, sum: uxArcSum(s) })), tally = uxArcTally(c);
     // The World Cup's first column names each edition by its host, mark first.
     const hosted = c.seasons[0]?.comp === "World Cup";
@@ -21510,6 +21551,46 @@ export default function App() {
                   <td className="ux-n ux-dim" style={mono}>{e.last ? uxSeasonName(e.last) : "–"}</td>
                 </tr>))}
               {!tally.length && <tr><td colSpan={4} className="ux-dim">{regLoading ? "Loading" : "None"}</td></tr>}
+            </tbody>
+          </table></div>), true)}
+      </div>);
+  };
+
+  // ── The World Cup Qualifiers' Overview: each conference's top side a season, and the qualifications ──
+  const renderUxWcq = (c) => {
+    const rows = c.seasons.slice().reverse().map(s => ({ s, sum: uxArcSum(s) })), tally = uxWcqTally(c).filter(e => e.q);
+    const confs = [...new Set(rows.flatMap(({ sum }) => (sum?.tops || []).map(t => t.conf)))];
+    const dash = <span className="ux-dim">&#8211;</span>;
+    return (
+      <div className="ux-body ux-split">
+        {uxPanel("Roll Of Honour", null, (
+          <div className="ux-pbody"><table className="ux-tbl">
+            <colgroup><col style={{ width: 76 }} />{confs.map(cf => <Fragment key={cf}><col style={{ width: 200 }} /><col style={{ width: 52 }} /></Fragment>)}<col style={{ width: 200 }} /></colgroup>
+            <thead><tr><th>Season</th>{confs.map((cf, i) => <Fragment key={cf}><th className={i ? "ux-sep" : undefined}>{cf}</th><th className="ux-n">Pts</th></Fragment>)}
+              <th className="ux-sep">Top Scorer</th></tr></thead>
+            <tbody>
+              {rows.map(({ s, sum }) => (
+                <tr key={s.id} className={s.hist ? undefined : "ux-link"} onClick={() => !s.hist && openSeasonPage(s)}>
+                  <td className="ux-dim" style={mono}>{uxSeasonName(s)}</td>
+                  {confs.map((cf, i) => { const t = (sum?.tops || []).find(x => x.conf === cf);
+                    return <Fragment key={cf}><td className={i ? "ux-sep" : undefined}>{t ? uxArcSide(t.name, true) : dash}</td>
+                      <td className="ux-n ux-strong" style={mono}>{t ? t.pts : dash}</td></Fragment>; })}
+                  <td className="ux-sep">{uxArcMan(sum?.top, sum?.top?.v)}</td>
+                </tr>))}
+            </tbody>
+          </table></div>), true)}
+        {uxPanel("Qualifications", null, (
+          <div className="ux-pbody"><table className="ux-tbl">
+            <colgroup><col style={{ width: 180 }} /><col style={{ width: 96 }} /><col style={{ width: 76 }} /></colgroup>
+            <thead><tr><th>Side</th><th className="ux-n">Qualifications</th><th className="ux-n">Last</th></tr></thead>
+            <tbody>
+              {tally.slice().sort((a, b) => b.q - a.q || b.pts - a.pts || a.name.localeCompare(b.name)).map(e => (
+                <tr key={e.name}>
+                  <td>{uxArcSide(e.name)}</td>
+                  <td className="ux-n ux-gold" style={mono}>{e.q}</td>
+                  <td className="ux-n ux-dim" style={mono}>{e.last ? uxSeasonName(e.last) : "–"}</td>
+                </tr>))}
+              {!tally.length && <tr><td colSpan={3} className="ux-dim">{regLoading ? "Loading" : "None"}</td></tr>}
             </tbody>
           </table></div>), true)}
       </div>);
@@ -21868,6 +21949,15 @@ export default function App() {
         if (!rec.goals || tot > rec.goals.tot) rec.goals = { tot, side: m.home, v: `${m.hg}-${m.ag}`, opp: m.away, s };
       }
     }
+    // The World Cup Qualifiers (user, 4 December 2026): points, qualifications in place of titles, and the best place in a
+    // conference table as the one Best Finish.
+    const wcq = c.name === WCQ;
+    if (wcq) {
+      for (const r of by.values()) { r.pts = 3 * r.w + r.d; r.quals = 0; r.best = Infinity; r.bestLbl = null; }
+      for (const s of c.seasons) { const q = uxWcqQualified(s);
+        for (const t of confTables(lgMd[s.id.replace(/\.tsv$/i, ".md")])) for (const x of t.rows) {
+          const r = by.get(archKey(x.name)); if (!r) continue; if (q.has(archKey(x.name))) r.quals++; better(r, x.pos, ordinal(x.pos)); } }
+    }
     const rows = [...by.values()].filter(r => r.seasons || r.titles || r.finals);
     const team = [
       ...(league ? [["pts", "Most Points In A Season", (x) => x.v + " Pts"], ["gf", "Most Goals In A Season", (x) => x.v], ["ga", "Fewest Conceded In A Season", (x) => x.v],
@@ -21892,7 +21982,7 @@ export default function App() {
     for (const s of ps) for (const e of s.boards.G || []) { const x = tot.get(e.player) || { e: { ...e, v: 0 }, n: 0 }; x.e.v += e.v; x.e.team = e.team; x.n++; tot.set(e.player, x); }
     const gl = [...tot.values()].sort((a, b) => b.e.v - a.e.v)[0];
     if (gl && gl.n > 1) players.push({ k: "GT", label: "Most Goals", man: gl.e, v: gl.e.v });
-    return { league, hasGF: league ? hasGF : true, rows, team, players, comp: c.name };
+    return { league, wcq, hasGF: league ? hasGF : true, rows, team, players, comp: c.name };
   }, [uxScreen, reg.comp, uxArcBy, lgMd, pstats, teamByArch]);
   const renderUxRecords = (c) => {
     const D = uxRecData;
@@ -21900,11 +21990,12 @@ export default function App() {
     const S = (k, label, cls, text, title) => uxSortTh(uxRecSort, setUxRecSort, k, label, cls, text, title);
     const cols = D.league
       ? [["seasons", "Seasons", "ux-c"], ["p", "P"], ["w", "W"], ["d", "D"], ["l", "L"], ...(D.hasGF ? [["gf", "GF"], ["ga", "GA"]] : []), ["gd", "GD"], ["pts", "Pts"], ["titles", "Titles"], ["best", "Best", "ux-c"]]
+      : D.wcq ? [["seasons", "Apps", "ux-c", "Appearances"], ["p", "P"], ["w", "W"], ["d", "D"], ["l", "L"], ["gf", "GF"], ["ga", "GA"], ["gd", "GD"], ["pts", "Pts"], ["quals", "Qualifications"], ["best", "Best Finish", "ux-c"]]
       : [["seasons", "Apps", "ux-c", "Appearances"], ["p", "P"], ["w", "W"], ["d", "D"], ["l", "L"], ["gf", "GF"], ["ga", "GA"], ["gd", "GD"], ["titles", "Titles"], ["finals", "Finals"], ["best", "Best", "ux-c"]];
-    const sort = cols.some(([k]) => k === uxRecSort.k) || uxRecSort.k === "name" ? uxRecSort : { k: D.league ? "pts" : "titles", asc: false };
+    const sort = cols.some(([k]) => k === uxRecSort.k) || uxRecSort.k === "name" ? uxRecSort : { k: D.league || D.wcq ? "pts" : "titles", asc: false };
     const val = (r, k) => (k === "name" ? r.name : k === "best" ? -r.best : r[k]);
     const rows = D.rows.slice().sort((a, b) => { const x = val(a, sort.k), y = val(b, sort.k), d = typeof x === "string" ? x.localeCompare(y) : x - y;
-      return (sort.asc ? d : -d) || b.titles - a.titles || (D.league ? b.pts - a.pts : b.w - a.w) || a.name.localeCompare(b.name); });
+      return (sort.asc ? d : -d) || b.titles - a.titles || (D.league || D.wcq ? b.pts - a.pts : b.w - a.w) || a.name.localeCompare(b.name); });
     const recRow = (x) => {
       const t = x.man ? null : uxArcT(x.side), go = x.man ? playerByName.has(x.man.player) : !!t;
       const when = x.from && x.from !== x.s ? `${uxSeasonName(x.from)}\u2013${uxSeasonName(x.s)}` : x.s ? uxSeasonName(x.s) : null;
@@ -21922,7 +22013,7 @@ export default function App() {
       <div className="ux-body ux-split">
         {uxPanel("All-Time Table", null, (
           <div className="ux-pbody"><table className="ux-tbl">
-            <colgroup><col style={{ width: 44 }} /><col style={{ width: 260 }} />{cols.map(([k]) => <col key={k} style={{ width: k === "seasons" ? 70 : k === "best" ? (D.league ? 72 : 120) : k === "titles" || k === "finals" ? 60 : 52 }} />)}</colgroup>
+            <colgroup><col style={{ width: 44 }} /><col style={{ width: 260 }} />{cols.map(([k]) => <col key={k} style={{ width: k === "seasons" ? 70 : k === "best" ? (D.league ? 72 : D.wcq ? 96 : 120) : k === "quals" ? 108 : k === "titles" || k === "finals" ? 60 : 52 }} />)}</colgroup>
             <thead><tr><th>#</th>{S("name", "Side", null, true)}{cols.map(([k, l, cls, t]) => S(k, l, cls || "ux-n", false, t))}</tr></thead>
             <tbody>
               {rows.map((r, i) => (
@@ -21930,7 +22021,7 @@ export default function App() {
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td>{uxArcSide(r.name)}</td>
                   {cols.map(([k, , cls]) => (
-                    <td key={k} className={(cls || "ux-n") + (k === sort.k ? " ux-strong" : "") + (k === "titles" && r.titles ? " ux-gold" : "")} style={k === "best" && !D.league ? undefined : mono}>
+                    <td key={k} className={(cls || "ux-n") + (k === sort.k ? " ux-strong" : "") + ((k === "titles" && r.titles) || (k === "quals" && r.quals) ? " ux-gold" : "")} style={k === "best" && !D.league && !D.wcq ? undefined : mono}>
                       {k === "best" ? (r.bestLbl || "–") : k === "gd" && r.gd > 0 ? "+" + r.gd : r[k]}</td>))}
                 </tr>))}
               {!rows.length && <tr><td colSpan={2 + cols.length} className="ux-dim">None</td></tr>}

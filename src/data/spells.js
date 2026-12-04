@@ -29,7 +29,7 @@ const NOV_1936 = "1936";
 export const MANAGER_HISTORY = [
   // National sides.
   { side: "t0065", name: "E.S.U.", spells: [["m0059", "1932"], ["m0060", "1933"]] },                    // Kanno; Van der Bilt before 1933
-  { side: "t0063", name: "Nichirin", spells: [["m0061", "1932"], ["m0244", "after:wc/1933"], ["m0059", EARLY_1935], ["m0244", "after:eastern/1936"]] },
+  { side: "t0063", name: "Nichirin", spells: [["m0061", "1932"], ["m0244", "after:wc/1933"], ["m0059", EARLY_1935], ["m0244", "after:wcq/1936"]] },
                                                                  // Tatara; Alferinho after the 1933 World Cup; Kanno; Alferinho again
   { side: "t0067", name: "Arverne", spells: [["m0041", "1932"], ["m0061", "after:wc/1933"]] },          // De Courcelles; Tatara
   { side: "t0094", name: "Salishia", spells: [[null, "1932"], ["m0041", "after:wc/1933"]] },            // nobody recorded; De Courcelles
@@ -48,7 +48,7 @@ export const MANAGER_HISTORY = [
   // in each season it played, `key` keeps them apart.
   { former: { key: "AEK", code: "KHE", name: "Kheravi XI", nt: true,
       as: {
-        "eastern/1935": "Kheravi XI", "eufa/1932": "Kheravi XI", "eufa/1933": "Kheravi XI",
+        "wcq/1935": "Kheravi XI", "eufa/1932": "Kheravi XI", "eufa/1933": "Kheravi XI",
         "eufa/1934": "Kheravi XI", "natl/1932": "Kheravi XI", "natl/1933": "Kheravi XI",
         "natl/1934": "Kheravi XI", "wc/1933": "Kheravi XI" } },
     spells: [["m0179", "1932"], ["m0192", SEP_1934]] },                                               // Kurobe; Shulha
@@ -58,7 +58,7 @@ export const MANAGER_HISTORY = [
       as: {
         "conseaf/1932": "Brestovi XI", "conseaf/1933": "Brestovi XI", "conseaf/1934": "Brestovi XI",
         "natl/1932": "Brestovi XI", "natl/1933": "Brestovi XI", "natl/1934": "Brestovi XI",
-        "western/1935": "Brestovi XI" } },
+        "wcq/1935": "Brestovi XI" } },
     spells: [["m0088", "1932"]] },                                                                    // Fazekas
   // Clubs.
   { former: { key: "CSB", code: "CSB", name: "CSKA Bramytolne" }, spells: [["m0163", "1932"]] },            // Skoryk; club removed 8 November 2026

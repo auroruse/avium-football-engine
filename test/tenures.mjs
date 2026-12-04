@@ -17,7 +17,7 @@ const idOf = (v) => (v && typeof v === "object" ? v.id : v) || null;
 const isNT = (t) => t.file === "AVIUM" || t.file === "ARTERRA";
 // A point in time, comparable: a year opens it, a season sits where the archive files it (a World Cup first, then
 // qualifying for the next one filed the year before it, then everything else), "after:" a hair past its season.
-const KIND = { wc: 0, western: -0.5, eastern: -0.4, cwc: 2, cws: 2.5 };
+const KIND = { wc: 0, wcq: -0.5, cwc: 2, cws: 2.5 };
 const at = (p) => { if (/^\d{4}$/.test(p)) return +p - 0.0001;
   const after = p.startsWith("after:"), id = after ? p.slice(6) : p, [dir, y] = id.split("/");
   return +y + (KIND[dir] ?? 1) / 10 + (after ? 0.00001 : -0.00001); };

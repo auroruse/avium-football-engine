@@ -73,7 +73,7 @@ const rec = new Map(clubs.map(t => [nfc(t.name), t]));
 const YEARS = [1932, 1933, 1934, 1935, 1936], SHOWN = YEARS.filter(y => y >= 1935);
 const BASE = 1000, KEEP = 2 / 3, INTL = 4, PRIOR = 5, ACHIEVE = 2 / 3, SHARE = 0.2, ACH_K = 6 * INTL;
 // National sides' competitions and the college championship are not club football.
-const SKIP = new Set(["wc", "natl", "eastern", "western", "eufa", "pfa", "vafc", "conseaf", "ancc"]);
+const SKIP = new Set(["wc", "natl", "wcq", "eufa", "pfa", "vafc", "conseaf", "ancc"]);
 // Cups are entered from more than one division, so their clubs never vote for one league.
 const CUPS = new Set(["stsc", "kc", "jym", "afv", "anc", "ncup", "scup"]);
 // The CWC and CWS places, best league first (Moukden and Kirin, 1 December 2026).

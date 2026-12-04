@@ -710,6 +710,8 @@
 .ux-body.ux-split { grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 480px); }
 /* A name set against the right edge, its crest after it (a home side in a list of matches). */
 .ux-tc.ux-rt { justify-content: flex-end; }
+/* Two sides sharing one cell, each half its width: the World Cup Qualifiers' holders, one a conference. */
+.ux-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; min-width: 0; }
 .ux-tc.ux-rt > .ux-rtn { flex: 1 1 auto; min-width: 0; display: flex; justify-content: flex-end; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px); mask-image: linear-gradient(90deg, transparent, #000 18px); }
 .ux-rtn > * { flex: none; white-space: nowrap; }

@@ -21,7 +21,7 @@ export const LONG_SLOTS = [
 ];
 export const LONG_YEAR = LONG_SLOTS.reduce((a, s) => a + s.w, 0);
 const START = LONG_SLOTS.map((_, i) => LONG_SLOTS.slice(0, i).reduce((a, s) => a + s.w, 0));
-const SLOT_OF_FOLDER = { wc: 0, cwc: 2, cws: 2, natl: 3, western: 4, eastern: 4 };
+const SLOT_OF_FOLDER = { wc: 0, cwc: 2, cws: 2, natl: 3, wcq: 4 };
 const pivot = (yy) => (yy >= 50 ? 1800 : 1900) + yy;
 
 // Where a filed season sits: { c: the year it belongs to, slot }. `folder` is its folder in the archive, `season` its
