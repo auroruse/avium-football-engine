@@ -61,17 +61,35 @@ const pstatsFiles = (world = 'avium') => {
   if (!fs.existsSync(dir)) return []
   return fs.readdirSync(dir, { recursive: true })
     .map(f => String(f).split(path.sep).join('/'))
-    .filter(f => /\.(tsv|md)$/i.test(f) && !/README\.md$/i.test(f))
+    .filter(f => /\.(tsv|md|json)$/i.test(f) && !/README\.md$/i.test(f) && !/(^|\/)index\.json$/i.test(f))
     .map(f => f.normalize('NFC'))
     .sort()
 }
+// THE ARCHIVE'S INDEX (src/data/seasonfile.js): every season file's leaderboards and whether it has a report, in one
+// file the app reads at start, so opening the app fetches one file and a season's report is fetched when it is opened.
+// Served from memory in dev, written into the build as <world>/pstats/index.json.
+const pstatsIndex = (world = 'avium') => {
+  const dir = path.resolve(`public/${world}/pstats`), out = {}
+  for (const f of pstatsFiles(world)) {
+    if (!/^[^/]+\/(\d{2}-\d{2}|\d{4})\.json$/.test(f)) continue
+    const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+    out[f] = { r: d.report ? 1 : 0, m: d.matches?.length ? 1 : 0, st: d.stats || null }
+  }
+  return JSON.stringify(out)
+}
 const pstatsManifest = () => ({
   name: 'pstats-manifest',
+  generateBundle() { for (const w of ['avium', 'arterra']) this.emitFile({ type: 'asset', fileName: `${w}/pstats/index.json`, source: pstatsIndex(w) }) },
   resolveId: (id) => (id === PID ? '\0' + PID : null),
   load: (id) => (id === '\0' + PID
     ? `export const PSTATS_FILES = ${JSON.stringify(pstatsFiles())}; export const PSTATS_FILES_ARTERRA = ${JSON.stringify(pstatsFiles('arterra'))};`
     : null),
   configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const m = /\/(avium|arterra)\/pstats\/index\.json(\?|$)/.exec(req.url || '')
+      if (!m) return next()
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(pstatsIndex(m[1]))
+    })
     server.watcher.add(path.resolve('public/avium/pstats'))
     const bust = (f) => {
       if (!/public[/\\](avium|arterra)[/\\]pstats[/\\]/.test(f)) return
@@ -130,7 +148,17 @@ const webpCopies = () => {
   }
 }
 
+// THE ENGINE'S NAME: a hash of every file that plays a match (src/engine, src/sim). A season file carries it, and a reviewer
+// can play a submitted season's matches again only on the engine they were played on.
+const engineHash = () => {
+  const h = crypto.createHash('sha1')
+  for (const d of ['src/engine', 'src/sim']) for (const f of fs.readdirSync(path.resolve(d), { recursive: true }).map(String).sort()) {
+    const p = path.resolve(d, f); if (fs.statSync(p).isFile()) h.update(f + '\n').update(fs.readFileSync(p)) }
+  return h.digest('hex').slice(0, 12)
+}
+
 export default defineConfig({
+  define: { __ENGINE_HASH__: JSON.stringify(engineHash()) },
   plugins: [react(), stadiumManifest(), pstatsManifest(), buildStamp(), webpCopies()],
   base: './',
 })

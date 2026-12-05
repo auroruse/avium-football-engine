@@ -34,7 +34,7 @@ for (const h of MANAGER_HISTORY) {
   h.spells.forEach(([m, p], i) => {
     if (m && !M.has(m)) fail(`${label}: no manager ${m}`);
     const id = p.replace(/^after:/, "");
-    if (!/^\d{4}$/.test(p) && !["md", "tsv"].some(x => existsSync(join(ROOT, "public/avium/pstats", id + "." + x)))) fail(`${label}: no archive season ${id}`);
+    if (!/^\d{4}$/.test(p) && !["md", "tsv"].some(x => existsSync(join(ROOT, "public/avium/pstats", id + "." + x)) || existsSync(join(ROOT, "public/avium/pstats", id + ".json")))) fail(`${label}: no archive season ${id}`);
     const to = i + 1 < h.spells.length ? at(h.spells[i + 1][1]) : Infinity;
     if (m) seats.push([m, label, h.former ? !!h.former.nt : isNT(t), at(p), to]);
   });

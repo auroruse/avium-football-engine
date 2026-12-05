@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rateTable } from "./perf-rating.mjs";
+import { mirrorDir } from "../scripts/pstats.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const teams = JSON.parse(readFileSync(join(ROOT, "src/data/teams.json"), "utf8"));
@@ -66,7 +67,7 @@ function season(year) {
   let n = 0;
   for (const file of YEARS[year]) {
     const comp = file.split("/")[0];
-    const text = readFileSync(join(ROOT, `public/avium/pstats/${file}.md`), "utf8");
+    const text = readFileSync(join(mirrorDir(), `${file}.md`), "utf8");
     const w = NAMES[comp] && winnerOf(text); if (w) won.set(w, [...(won.get(w) || []), NAMES[comp]]);
     let head = [];
     for (const L of text.replace(/\r/g, "").split("\n")) {

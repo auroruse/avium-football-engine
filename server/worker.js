@@ -39,6 +39,7 @@ import { valueContext, valueInputs, valueOf } from "../src/data/value.js";
 import { sheetsFromRecords } from "../src/data/sheets.js";
 import { owns, planSave, scopeOf, settleMany, settleRequest } from "../src/data/rules.js";
 import { sidesMoved, spellStamp, withSpells } from "../src/data/spells.js";
+import { seasonTsv } from "../src/data/seasonfile.js";
 import { DRAFT_FILE, currentDraft, dumpDrafts, pickDue, ratingBoard, runDraft, startDraft, steerDraft } from "../src/data/collegedraft.js";
 import { posFitCost, posList, slotLabels } from "../src/data/positions.js";
 import { dumpTrades, latestWorldCup, parseTrades, tradeMoves, tradeRows, tradesFile, trendsFrom } from "../src/data/trades.js";
@@ -52,6 +53,13 @@ const NATIONAL_FILES = new Set(["AVIUM", "ARTERRA"]);
 import { sposFor } from "../src/engine/formations.ts";
 
 const API = "https://api.github.com", UA = "avium-football-registry", MAX_BODY = 256 * 1024;
+// Seasons sent for filing: gzipped and base64'd, kept in parts that each fit one database value.
+const SUBS = "subs/", SUBS_LIST = "subs/list.json", SUB_MAX = 12 * 1024 * 1024, SUB_PART = 380_000;
+const subPart = (id, i) => `${SUBS}${id}/${i}.b64`;
+async function unGz(b64) {
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  return new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
 const enc = new TextEncoder(), dec = new TextDecoder();
 
 // ── bytes and signatures ──────────────────────────────────────────────────────────────────────────
@@ -261,7 +269,7 @@ function booksUndo(books, money, drafts, loans, by) {
 // One commit to main with these files, or a 422 if main moved meanwhile (the caller reads again and redoes).
 async function commit(env, head, tree, files, message) {
   const t = await gh(env, `/repos/${env.REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: tree,
-    tree: Object.entries(files).map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }) });
+    tree: Object.entries(files).map(([path, content]) => (content == null ? { path, mode: "100644", type: "blob", sha: null } : { path, mode: "100644", type: "blob", content })) }) });
   const c = await gh(env, `/repos/${env.REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
   await gh(env, `/repos/${env.REPO}/git/refs/heads/main`, { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) });
   liveHeadAt = { sha: c.sha, at: Date.now() };
@@ -376,7 +384,10 @@ async function draftStep(env, head, rec, editors, drafts, login, a, now) {
     if (!p || p.n !== a.n) return { errors: [`Pick ${a.n} is not on the clock`] };
     if (!over && !(t && owns(scope, t))) return { errors: ["That pick is not yours to make"] };
   } else if (a.action !== "tick") return { errors: ["Unknown action"] };
-  const board = d.stats ? ratingBoard(await readText(env, head, d.stats, "")) : [];
+  // The season's stats live in its season file (src/data/seasonfile.js); a draft started before that names the .tsv.
+  const statsOf = async (p) => { const j = await readText(env, head, p.replace(/\.tsv$/, ".json"), null);
+    return j != null ? seasonTsv(JSON.parse(j)) || "" : readText(env, head, p, ""); };
+  const board = d.stats ? ratingBoard(await statsOf(d.stats)) : [];
   const r = runDraft(rec, d, { now, hand: BY_HAND, board, h: judge(rec),
     pick: a.action === "pick" ? { n: a.n, player: a.player, out: a.out ?? null, by: login } : null });
   if (r.errors) return r;
@@ -460,7 +471,7 @@ async function exportTo(env, S, head) {
   await S.keep(s).catch((e) => console.error("keep:", e?.message || e));
   const had = await S.synced(), files = {}, shas = {};
   const put = async (p, t) => { const sha = await blobSha(t); if (had.get(p) !== sha) { files[p] = t; shas[p] = sha; } };
-  for (const p of s.files()) if (!MAIN_ONLY(p)) await put(p, s.text(p));
+  for (const p of s.files()) if (!MAIN_ONLY(p) && !p.startsWith(SUBS)) await put(p, s.text(p));
   const rec = Object.fromEntries(["players", "managers", "teams", "sheets", "leagues"].map(k => [k, s.json(`src/data/${k}.json`) || []]));
   for (const [f, t] of Object.entries(sheetsFromRecords(rec))) await put(`src/presets/${f}.tsv`, t);
   if (!Object.keys(files).length) { await S.marked({ commits: [{ sha: head, ver: s.ver }], done: s.ver }); return null; }
@@ -571,9 +582,9 @@ async function who(req, env) {
   const s = await unsign(env.SESSION_SECRET, (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""));
   return s?.login || null;
 }
-async function body(req) {
+async function body(req, max = MAX_BODY) {
   const text = await req.text();
-  if (text.length > MAX_BODY) throw Object.assign(new Error("Too large"), { status: 413 });
+  if (text.length > max) throw Object.assign(new Error("Too large"), { status: 413 });
   return JSON.parse(text || "{}");
 }
 
@@ -629,6 +640,12 @@ async function handle(req, env, ctx) {
     return res;
   }
   if (path === "/requests" && req.method === "GET") return json(await readOne(env, "src/data/requests.json", []));
+  if (path === "/seasons" && req.method === "GET") return json(await readOne(env, SUBS_LIST, []));
+  const sf = path.match(/^\/seasons\/([\w-]+)\/file$/);
+  if (sf && req.method === "GET") { const head = await liveHead(env), list = await readJson(env, head, SUBS_LIST, []), e = list.find(x => x.id === sf[1]);
+    if (!e?.parts) return json({ error: "No such season" }, 404);
+    const parts = await Promise.all(Array.from({ length: e.parts }, (_, i) => readText(env, head, subPart(e.id, i), "")));
+    return json({ gz: parts.join("") }); }
   if (path === "/draft" && req.method === "GET") return json(await readOne(env, DRAFT_FILE, []));
   if (path === "/draft/wait" && req.method === "GET") { const res = json(await draftWait(env, url)); res.headers.set("Cache-Control", "no-store"); return res; }
   // The overseer reads the whole log; everyone else what publicLog leaves (src/data/activity.js).
@@ -722,6 +739,63 @@ async function handle(req, env, ctx) {
       if (entry) Object.assign(files, await logFiles(env, head, logWith(activity, entry)));
       return { files, message: `Registry: ${login} ${action}s ${r.teamName}'s ${r.kind === "deal" ? "offer" : "request"}`,
                result: { done: !!s.done, apply: s.apply || null, request: s.request, waiting: left, money: wrote.money?.rows || [] } };
+    });
+    return errors ? json({ errors }, 422) : json(result);
+  }
+  // A SEASON SENT FOR FILING (src/data/seasonfile.js): an editor's own nation's competition, simmed on their machine and
+  // sent as its season file, gzipped. It waits under subs/ (never written to main) until the overseer files it into the
+  // archive or turns it down; whoever sent it may take it back.
+  if (path === "/seasons" && req.method === "POST") {
+    const { world, comp, season, name, gz, size, engine, matches, jobs, note } = await body(req, SUB_MAX);
+    if (!WORLDS.includes(world)) return json({ error: "Unknown universe" }, 400);
+    if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(String(comp || ""))) return json({ error: "Pick a competition" }, 400);
+    if (!/^\d{4}$/.test(String(season || ""))) return json({ error: "The season is the year it ends, four figures" }, 400);
+    if (typeof gz !== "string" || !gz || !/^[A-Za-z0-9+/=]+$/.test(gz)) return json({ error: "Not a season file" }, 400);
+    const doc = await unGz(gz).then(JSON.parse).catch(() => null);
+    if (!doc || doc.v !== 1 || !Array.isArray(doc.sides) || !Array.isArray(doc.matches)) return json({ error: "Not a season file: export it again from Season File (.json)" }, 400);
+    let errors = null;
+    const result = await withMain(env, async ({ head, rec, editors }) => {
+      const scope = scopeOf(editors, login);
+      if (scope.role === "viewer") { errors = ["Only editors can send a season"]; return { result: null }; }
+      if (scope.role !== "overseer") {
+        const byKey = new Map(rec.teams.map(t => [teamKey(t), t]));
+        const out = doc.sides.filter(s => !(s.id && byKey.has(s.id) && owns(scope, byKey.get(s.id)))).map(s => s.name);
+        if (out.length) { errors = [`Only your own nation's sides: ${out.slice(0, 6).join(", ")}${out.length > 6 ? ` and ${out.length - 6} more` : ""}`]; return { result: null }; }
+      }
+      const list = await readJson(env, head, SUBS_LIST, []), id = crypto.randomUUID().slice(0, 8), files = {}, n = Math.ceil(gz.length / SUB_PART);
+      for (let i = 0; i < n; i++) files[subPart(id, i)] = gz.slice(i * SUB_PART, (i + 1) * SUB_PART);
+      const e = { id, by: login, at: new Date().toISOString(), world, comp, season: String(season), name: String(name || "").slice(0, 80), parts: n,
+                  size: +size || null, engine: engine || doc.made?.engine || null, matches: +matches || doc.matches.length, jobs: +jobs || 0, note: String(note || "").slice(0, 500) };
+      files[SUBS_LIST] = JSON.stringify([...list, e], null, 1) + "\n";
+      return { files, message: `Registry: ${login} sends ${comp} ${season} for filing`, result: { season: e } };
+    });
+    return errors ? json({ errors }, 422) : json(result);
+  }
+  const ss = path.match(/^\/seasons\/([\w-]+)$/);
+  if (ss && req.method === "POST") {
+    const { action, note } = await body(req);
+    if (!["approve", "decline", "withdraw"].includes(action)) return json({ error: "Unknown action" }, 400);
+    let errors = null, filed = null;
+    const result = await withMain(env, async ({ head, editors }) => {
+      const list = await readJson(env, head, SUBS_LIST, []), e = list.find(x => x.id === ss[1]), scope = scopeOf(editors, login);
+      if (!e || e.status) { errors = ["No such season waiting"]; return { result: null }; }
+      if (action === "withdraw" ? String(e.by).toLowerCase() !== login.toLowerCase() && scope.role !== "overseer" : scope.role !== "overseer") {
+        errors = [action === "withdraw" ? "Only whoever sent it can take it back" : "Only the overseer files seasons"]; return { result: null }; }
+      const files = {}, at = new Date().toISOString();
+      for (let i = 0; i < e.parts; i++) files[subPart(e.id, i)] = null;
+      if (action === "approve" && !filed) {
+        // The file itself goes straight to main (it can be larger than the database keeps in one value); the reviewer's
+        // re-check needed the jobs, the archive does not.
+        const gz = (await Promise.all(Array.from({ length: e.parts }, (_, i) => readText(env, head, subPart(e.id, i), "")))).join("");
+        const doc = JSON.parse(await unGz(gz)); delete doc.jobs;
+        const to = `public/${e.world}/pstats/${e.comp}/${e.season}.json`, mh = await mainHead(env);
+        await commit(env, mh, (await gh(env, `/repos/${env.REPO}/git/commits/${mh}`)).tree.sha, { [to]: JSON.stringify(doc) }, `Archive: ${e.comp} ${e.season}, sent by ${e.by}`);
+        filed = to;
+      }
+      const left = action === "withdraw" ? list.filter(x => x.id !== e.id)
+        : list.map(x => (x.id === e.id ? { ...x, parts: 0, status: action === "approve" ? "filed" : "declined", by2: login, at2: at, ...(note ? { note2: String(note).slice(0, 500) } : null) } : x));
+      files[SUBS_LIST] = JSON.stringify(left.slice(-200), null, 1) + "\n";
+      return { files, message: `Registry: ${login} ${action === "approve" ? "files" : action === "decline" ? "turns down" : "takes back"} ${e.comp} ${e.season}`, result: { list: left, filed } };
     });
     return errors ? json({ errors }, 422) : json(result);
   }

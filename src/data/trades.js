@@ -102,5 +102,5 @@ export const trendRows = (text) => String(text || "").replace(/\r\n/g, "\n").spl
 export const trendsFrom = (text) => trendsOf(trendRows(text));
 
 // The season a move goes in: the year of the latest World Cup on file (public/avium/pstats/wc, its season files by year).
-export const latestWorldCup = (names) => { const ys = (names || []).map(n => (String(n).match(/^(\d{4})\.(?:md|tsv)$/) || [])[1]).filter(Boolean).map(Number);
+export const latestWorldCup = (names) => { const ys = (names || []).map(n => (String(n).match(/^(\d{4})\.(?:md|tsv|json)$/) || [])[1]).filter(Boolean).map(Number);
   return ys.length ? Math.max(...ys) : null; };

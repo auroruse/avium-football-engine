@@ -31,6 +31,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, mkdtempSync } from 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { mirrorDir } from "../scripts/pstats.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIR = mkdtempSync(join(tmpdir(), "traits-")), ENTRY = join(DIR, "e.js"), OUT = join(DIR, "o.mjs");
@@ -91,7 +92,7 @@ function parseStatBoards(text) {   // as App.tsx parseStatBoards
   });
   return boards;
 }
-const PS = join(ROOT, "public/avium/pstats"), careers = new Map();
+const PS = mirrorDir(), careers = new Map();
 for (const d of readdirSync(PS)) {
   if (!statSync(join(PS, d)).isDirectory()) continue;
   for (const f of readdirSync(join(PS, d))) {

@@ -25,7 +25,9 @@ import { BADGES, FAMILIES, LEVEL_NAME, LEVEL_TIER, badgeOf, badgeOrder, budgetOf
 import { STYLE_LBL } from "./data/styles.js";
 import { AFA_RANKINGS, AFA_YEARS } from "./data/afa.js";
 import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF, CWC_HOLDERS, CWC_FIELDS } from "./data/coeff.js";
-import { TRACKED_FROM, managerHistory } from "./data/spells.js";
+import { TRACKED_FROM, managerHistory, sidesMoved, spellStamp, withSpells } from "./data/spells.js";
+import { fromPair, jobOf, packJobs, packResult, seasonMd, seasonTsv, unpackResult } from "./data/seasonfile.js";
+import { jobsFor, keepJobs, pruneJobs } from "./data/jobstore.js";
 import { ageOf, birthDateOk, icNow, setClockWorld } from "./data/icclock.js";
 import { LONG_HEAD, LONG_SLOTS, LONG_YEAR, longBack, longMiss, longPlaceOfFile, longPlaceOfName, longSpan, parseLongBlock } from "./data/longout.js";
 import { WORLD_NAME, scopeRecords } from "./data/worlds.js";
@@ -108,6 +110,27 @@ const PSTATS_HERE = ARTERRA ? PSTATS_FILES_ARTERRA : PSTATS_FILES, PSTATS_DIR = 
 // The season files are asked for again every time, a file unchanged costing only the asking (GitHub Pages would otherwise
 // let the browser keep an old one ten minutes; user, 2 December 2026).
 const NO_STALE: RequestInit = { cache: "no-cache" };
+// The engine this build plays (vite.config.js, a hash of src/engine and src/sim): a season file names it, and a season
+// simmed on another engine cannot be played again here.
+declare const __ENGINE_HASH__: string;
+const ENGINE_HASH = typeof __ENGINE_HASH__ !== "undefined" ? __ENGINE_HASH__ : null;
+// A SEASON FILE (src/data/seasonfile.js), fetched once and kept: its report comes back as the markdown every page reads,
+// keyed on the season's old .md or .tsv name as well as its own.
+const seasonDocs = new Map();
+function fetchSeason(path) {
+  const j = path.replace(/\.(md|tsv)$/i, ".json");
+  if (!seasonDocs.has(j)) seasonDocs.set(j, fetch(PSTATS_DIR + j, NO_STALE).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .catch(e => { seasonDocs.delete(j); throw e; }));
+  return seasonDocs.get(j);
+}
+// A season file as it travels to the registry: gzipped, base64'd.
+async function gzB64(text) {
+  const b = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+  let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+const unGzB64 = (b64) => new Response(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+const fetchReport = (path) => fetchSeason(path).then(d => seasonMd(d) ?? Promise.reject(new Error("No Report")));
 const AFA_HERE = ARTERRA ? {} : AFA_RANKINGS, AFA_YEARS_HERE = ARTERRA ? {} : AFA_YEARS;
 const ATLAS_HERE = ARTERRA ? { ...atlasRec, nations: {}, cities: {} } : atlasRec;
 // THE SHEETS, FROM THE RECORDS. Each preset sheet is written from src/data -- byte for byte the file in src/presets,
@@ -7588,6 +7611,15 @@ const simPool = makePool(
   typeof Worker === "undefined" ? null
     : () => new Worker(new URL("./sim/match.worker.ts", import.meta.url), { type: "module" }),
   simJob);
+// EVERY SIMMED MATCH KEEPS ITS JOB (src/data/jobstore.js), so its season file can carry it and a reviewer can play it again.
+// The result names its job in `jk`, a two-legged tie both legs in order (the second leg's job carries the first's result).
+const keptKeys = (job, key) => [].concat((job.kind === "leg2" && job.a.find(x => x && x.twoLeg && x.partial)?.jk) || [], key);
+async function runKept(jobs, tick) {
+  const res = await simPool.run(jobs, tick), keys = keepJobs(jobs);
+  res.forEach((r, i) => { if (r) r.jk = keptKeys(jobs[i], keys[i]); });
+  return res;
+}
+function simKept(job) { const r = simJob(job); if (r) r.jk = keptKeys(job, keepJobs([job])[0]); return r; }
 
 // ═══ THE REGISTRY'S PICTURES ═══════════════════════════════════════════════════════════════════════
 // A colour too dark to show against the panel is lifted toward white until it does: the dynasty bands paint champions in
@@ -9530,6 +9562,12 @@ export default function App() {
   // Which section of its bar is open, and in Nations which nation, club or national side, on which tab (null: the
   // first). The pages themselves are in the Registry block further down.
   const [reg, setReg] = useState(REG_PORTAL);
+  const [subs, setSubs] = useState(null);         // seasons sent for filing (server /seasons), both universes
+  const [subForm, setSubForm] = useState<any>({}); // the season being sent: { doc, text, file, comp, season, note }
+  const [subOpen, setSubOpen] = useState(null);    // a sent season under review: { e, doc, c }
+  const [subCheck, setSubCheck] = useState(null);  // its re-check: { busy, done, n, bad }
+  const [subBusy, setSubBusy] = useState(false);
+  const [uxMRep, setUxMRep] = useState(null);   // { title, m } an archived match's report, open over the page
   const [regQ, setRegQ] = useState("");                         // the bar's search
   const [regQOpen, setRegQOpen] = useState(false);
   const [regQIdx, setRegQIdx] = useState(0);                    // the result the keyboard is on
@@ -9574,9 +9612,19 @@ export default function App() {
     let dead = false;
     (async () => {
       const seasons = [], changelog = [], hof = [], winnersRaw = [], trades = [], finance = [];
-      const mdFiles = new Set(PSTATS_HERE.filter(f => /\.md$/i.test(f)).map(f => f.replace(/\.md$/i, "")));
+      // The seasons: one file each (src/data/seasonfile.js), their boards read off the archive's index at once and their
+      // reports fetched when opened. A season's id stays its old .tsv name, which every page keys on.
+      const index = await fetch(PSTATS_DIR + "index.json", NO_STALE).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      for (const [f, e] of Object.entries(index)) {
+        const m = f.match(/^(.+)\/(?:(\d{2})-(\d{2})|(\d{4}))\.json$/i);
+        if (!m) continue;
+        const yr = m[4] ? +m[4] : pstatsYear(m[3]), tsv = e.st ? seasonTsv({ stats: e.st }) : null;
+        seasons.push({ id: f.replace(/\.json$/i, ".tsv"), md: !!e.r, matches: !!e.m, comp: PSTATS_COMP[m[1]] || m[1].toUpperCase(),
+                       season: m[4] || (m[2] + "/" + m[3]), ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1),
+                       boards: tsv ? parseStatBoards(tsv) : {}, ...(tsv ? { long: parseLongBlock(tsv) } : null) });
+      }
       await Promise.all(PSTATS_HERE.map(async (f) => {
-        if (/\.md$/i.test(f)) return;                             // reports are fetched when opened
+        if (/\.(md|json)$/i.test(f)) return;                      // seasons come off the index
         if (/^trades\.tsv$/i.test(f) && liveText(LIVE, "trades/" + WORLD) != null) { trades.push(...parseTrades(liveText(LIVE, "trades/" + WORLD))); return; }
         if (/^finance\.tsv$/i.test(f) && liveText(LIVE, "finance/" + WORLD) != null) { finance.push(...parseLedger(liveText(LIVE, "finance/" + WORLD))); return; }
         const res = await fetch(PSTATS_DIR + f, NO_STALE).catch(() => null);
@@ -9587,22 +9635,8 @@ export default function App() {
         if (/(^|\/)hof\.tsv$/i.test(f)) { hof.push(...parseHof(text)); return; }
         if (/^trades\.tsv$/i.test(f)) { trades.push(...parseTrades(text)); return; }
         if (/^finance\.tsv$/i.test(f)) { finance.push(...parseLedger(text)); return; }
-        const m = f.match(/^(.+)\/(?:(\d{2})-(\d{2})|(\d{4}))\.tsv$/i);
-        if (!m) return;
-        const yr = m[4] ? +m[4] : pstatsYear(m[3]);
-        seasons.push({ id: f, md: mdFiles.has(f.replace(/\.tsv$/i, "")), comp: PSTATS_COMP[m[1]] || m[1].toUpperCase(),
-                       season: m[4] || (m[2] + "/" + m[3]),
-                       ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1), boards: parseStatBoards(text), long: parseLongBlock(text) });
       }));
       if (dead) return;
-      for (const base of mdFiles) {
-        if (seasons.some(s => s.id.replace(/\.tsv$/i, "") === base)) continue;
-        const m = base.match(/^(.+)\/(?:(\d{2})-(\d{2})|(\d{4}))$/);
-        if (!m) continue;
-        const yr = m[4] ? +m[4] : pstatsYear(m[3]);
-        seasons.push({ id: base + ".tsv", md: true, boards: {}, comp: PSTATS_COMP[m[1]] || m[1].toUpperCase(),
-                       season: m[4] || (m[2] + "/" + m[3]), ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1) });
-      }
       // Winners-only history: <comp>/winners.tsv files one season per row with nothing behind
       // it but who won -- no report, no boards, not clickable. Rows for seasons that exist as
       // real files are skipped, so filing a full season later retires the stub by itself.
@@ -9634,8 +9668,8 @@ export default function App() {
         let lg = codes.size ? detectLeague(codes, null) : null;
         if (!lg && s.md) {
           const path = s.id.replace(/\.tsv$/i, ".md");
-          const res = await fetch(PSTATS_DIR + path, NO_STALE).catch(() => null);
-          if (res && res.ok) { const text = await res.text(); mdSeed[path] = text; lg = detectLeague(null, clubNamesIn(text)); }
+          const text = await fetchReport(path).catch(() => null);
+          if (text) { mdSeed[path] = text; lg = detectLeague(null, clubNamesIn(text)); }
         }
         if (lg) s.comp = lg;
       }));
@@ -11285,7 +11319,7 @@ export default function App() {
     for (const s of (pstats?.seasons || []).filter(x => comps.includes(x.comp) && x.md)) {
       const path = s.id.replace(/\.tsv$/i, ".md");
       if (lgMd[path] !== undefined) continue;
-      fetch(PSTATS_DIR + path, NO_STALE).then(r => r.ok ? r.text() : Promise.reject())
+      fetchReport(path)
         .then(text => setLgMd(m => m[path] !== undefined ? m : { ...m, [path]: text }))
         .catch(() => setLgMd(m => m[path] !== undefined ? m : { ...m, [path]: false }));
     }
@@ -11298,20 +11332,17 @@ export default function App() {
     const path = s.id.replace(/\.tsv$/i, ".md");
     if (lgMd[path] !== undefined) return;
     let dead = false;
-    fetch(PSTATS_DIR + path, NO_STALE).then(r => r.ok ? r.text() : Promise.reject())
+    fetchReport(path)
       .then(text => { if (!dead) setLgMd(m => ({ ...m, [path]: text })); })
       .catch(() => { if (!dead) setLgMd(m => ({ ...m, [path]: false })); });
     return () => { dead = true; };
   }, [lgSeason, pstats]);
 
   const tSlotName = () => tSlots.find(s => s.id === tActiveSlot)?.name || "Season";
-  const tExportSeasonMd = () => {
-    const md = buildSeasonMd({ title: tSlotName(), groups: tGroups, ko: tKO,
-      tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: tConfig.stages });
-    dlText(`${tSlotName()}.md`, md, "text/markdown;charset=utf-8");
-  };
-  const tExportStatsTsv = (stats, file) => {
-    if (!stats || typeof stats !== "object" || stats.nativeEvent) stats = tPlayerStats;
+  // THE SEASON FILE (src/data/seasonfile.js; Moukden and Kirin, 5 December 2026): one .json a competition, holding its report
+  // and boards as the archive reads them and, with them, the format as played, the sides as they took the field, every
+  // match with its figures, and the job each was played from, so a reviewer can play a sample of them again.
+  const tStatsTsv = (stats) => {
     // Entries recorded before fullName was kept resolve it off the squads, inside the team, the
     // same way the leaderboards do — an abbreviated name must never reach the archive again.
     const full = new Map();
@@ -11323,28 +11354,57 @@ export default function App() {
     const enriched = {};
     for (const [k, v] of Object.entries(stats))
       enriched[k] = { ...v, fullName: v.fullName || full.get(v.team + "|" + v.name), rid: rids.get(v.team + "|" + v.name) };
-    dlText(typeof file === "string" ? file : `${tSlotName()} Player Stats.tsv`, buildSeasonStatsTsv(enriched), "text/tab-separated-values;charset=utf-8");
+    return buildSeasonStatsTsv(enriched);
   };
+  // Every match played, by stage and round: a group's or a division's rounds, the playoffs `post` says belong with it,
+  // and a knockout's rounds, losers' rounds, third place, final and reset.
+  const tPlayed = (groups, ko, post) => {
+    const out = [], add = (st, rd, m) => { if (m?.home && m?.away && !m.bye && m.result && !m.result.partial) out.push({ st, rd, m }); };
+    for (const g of groups) g.schedule?.forEach((rd, ri) => rd.forEach(m => add(g.name, `Round ${ri + 1}`, m)));
+    for (const g of post || []) g.post?.rounds?.forEach(rd => rd.matches.forEach(m => add(g.post.spec.name, rd.name, m)));
+    if (ko) {
+      const n = (ko.rounds?.[0]?.matches?.length || 0) * 2;
+      (ko.rounds || []).forEach((r, ri) => r.matches?.forEach(m => add("Knockout", koRoundName(n, ri), m)));
+      (ko.losers || []).forEach((r, ri) => r.matches?.forEach(m => add("Losers", `Round ${ri + 1}`, m)));
+      add("Knockout", "Third Place", ko.thirdPlace); add("Knockout", "Grand Final", ko.grandFinal); add("Knockout", "Reset", ko.reset);
+    }
+    return out;
+  };
+  const tSeasonFile = async (name, md, stats, played) => {
+    const doc = fromPair(md, tStatsTsv(stats));
+    const keys = [...new Set(played.flatMap(x => x.m.result.jk || []))], got = await jobsFor(keys), sides = new Map();
+    for (const { m } of played) for (const t of [m.home, m.away]) if (!sides.has(t.name))
+      sides.set(t.name, { name: t.name, code: t.code || null, id: t.rkey || null, skill: t.skill, style: t.style || null, formation: t.formation || null,
+        manager: typeof t.manager === "object" ? t.manager?.name || null : t.manager || null,
+        squad: (t.squad || []).map(p => [p.rid || null, p.fullName || p.name, p.pos, p.ovr ?? null]) });
+    Object.assign(doc, {
+      made: { app: import.meta.env?.VITE_BUILT_SHA || null, engine: ENGINE_HASH, at: new Date().toISOString(), by: scope?.login || null },
+      rules: (({ setup, setupPick, ...r }) => r)(tConfig), sides: [...sides.values()],
+      matches: played.map(({ st, rd, m }) => ({ st, rd, h: m.home.name, a: m.away.name, r: packResult(m.result) })),
+      jobs: packJobs(Object.fromEntries(keys.map(k => [k, got.get(k) || null]))) });
+    dlText(`${name}.json`, JSON.stringify(doc), "application/json;charset=utf-8");
+  };
+  // The whole tournament as one file.
+  const tExportSeason = () => tSeasonFile(tSlotName(), buildSeasonMd({ title: tSlotName(), groups: tGroups, ko: tKO,
+    tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: tConfig.stages }), tPlayerStats, tPlayed(tGroups, tKO, tGroups));
   // A SEASON'S FILES, A COMPETITION EACH: the archive keeps a league and a cup apart, so each division and the cup has its
-  // own season file and its own stats sheet, the figures those of its own matches (compPlayerStats). `which` is a
-  // division's index or "cup".
+  // own season file, the figures those of its own matches (compPlayerStats). `which` is a division's index or "cup".
   // A division's playoffs go into its file after its table, the way the archive holds NL2's (`## Promotion Playoff`): its
   // own, and a relegation playoff it sent a side to. A league of conferences is one file, the ANCC's shape (Conferences,
   // then its final as the Playoff), whichever of its conferences is exported.
-  const tPostMd = (gi) => tGroups.map((x, xi) => [x, xi]).filter(([x, xi]) => x.post?.rounds && x.post.spec.kind !== "final" && (xi === gi || x.post.spec.lower === gi))
-    .map(([x]) => [`## ${x.post.spec.name}`, "", ...x.post.rounds.filter(rd => rd.matches.some(m => m.result))
+  const tPostOf = (gi) => tGroups.filter((x, xi) => x.post?.rounds && x.post.spec.kind !== "final" && (xi === gi || x.post.spec.lower === gi));
+  const tPostMd = (gi) => tPostOf(gi)
+    .map((x) => [`## ${x.post.spec.name}`, "", ...x.post.rounds.filter(rd => rd.matches.some(m => m.result))
       .flatMap(rd => [`### ${rd.name}`, "", seasonKoRows(rd.matches, x.post.spec.legs === 2), ""])].join("\n")).join("\n");
-  const tExportComp = (which, kind) => {
+  const tExportComp = (which) => {
     const cup = which === "cup", g = cup ? null : tGroups[which], name = cup ? tCupName : g.league || g.name;
     const conf = !cup && g.league ? tGroups.filter(x => x.league === g.league) : null, fin = conf ? conf.find(x => x.post?.rounds && x.post.spec.kind === "final") : null;
     const fko = fin ? { rounds: fin.post.rounds } : null;
-    if (kind === "md") {
-      const md = conf ? buildSeasonMd({ title: name, groups: conf, ko: fko, tiebreakers: tConfig.tiebreakers, koLegs: fin?.post.spec.legs || 1, stages: ["Conferences", "Playoff"] })
-        : buildSeasonMd({ title: name, groups: cup ? [] : [g], ko: cup ? tKO : null, tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: null });
-      const extra = cup || conf ? "" : tPostMd(+which);
-      dlText(`${name}.md`, extra ? md.replace(/\n*$/, "\n\n---\n\n") + extra.trim() + "\n" : md, "text/markdown;charset=utf-8");
-    }
-    else tExportStatsTsv(compPlayerStats(tPlayerStats, cup ? koMatches(tKO) : conf ? [...conf.flatMap(groupMatches), ...koMatches(fko)] : groupMatches(g), !cup), `${name} Player Stats.tsv`);
+    const md0 = conf ? buildSeasonMd({ title: name, groups: conf, ko: fko, tiebreakers: tConfig.tiebreakers, koLegs: fin?.post.spec.legs || 1, stages: ["Conferences", "Playoff"] })
+      : buildSeasonMd({ title: name, groups: cup ? [] : [g], ko: cup ? tKO : null, tiebreakers: tConfig.tiebreakers, koLegs: tConfig.koLegs, stages: null });
+    const extra = cup || conf ? "" : tPostMd(+which), md = extra ? md0.replace(/\n*$/, "\n\n---\n\n") + extra.trim() + "\n" : md0;
+    const played = cup ? tPlayed([], tKO) : conf ? tPlayed(conf, fko) : tPlayed([g], null, tPostOf(+which));
+    tSeasonFile(name, md, compPlayerStats(tPlayerStats, cup ? koMatches(tKO) : conf ? [...conf.flatMap(groupMatches), ...koMatches(fko)] : groupMatches(g), !cup), played);
   };
   const slotExport = (id) => {
     const payload = id === tActiveSlot ? buildSlotPayload() : readSlot(id);
@@ -11885,7 +11945,7 @@ export default function App() {
       mUnavail, _mForm, { home: [hg, 0], away: [ag, 0] });
     const rH = accumulateMatchStats(gm.home, hg, ag, hg > ag, hg === ag, _sr.cards?.home, mUnavail, _sr.playerData?.home);
     const rA = accumulateMatchStats(gm.away, ag, hg, ag > hg, hg === ag, _sr.cards?.away, mUnavail, _sr.playerData?.away);
-    gm.result = { ftHome: hg, ftAway: ag, statDiffs: { home: rH?.diffs, away: rA?.diffs }, scorers: _sr.scorers, ogs: _sr.ogs };
+    gm.result = { ftHome: hg, ftAway: ag, statDiffs: { home: rH?.diffs, away: rA?.diffs }, scorers: _sr.scorers, ogs: _sr.ogs, typed: true };
     restand(ng, [gi], tConfig.tiebreakers);
     setTGroups(ng); setTEdit(null); setTScoreError("");
   };
@@ -12049,7 +12109,7 @@ export default function App() {
           { home: formScore(f[m.home.name]), away: formScore(f[m.away.name]) }, tConfig.injuries !== false, { home: m.home.mgmt ?? null, away: m.away.mgmt ?? null }] };
       });
       // THE BARRIER. The cores play the matchday; nothing below moves until every one of it is in.
-      const res = await simPool.run(jobs, prog.tick);
+      const res = await runKept(jobs, prog.tick);
       prog.add(jobs.length);
       fx.forEach(({ m }, i) => { m.result = res[i];
         const rH = accumulateMatchStats(m.home, m.result.ftHome, m.result.ftAway, m.result.ftHome>m.result.ftAway, m.result.ftHome===m.result.ftAway, m.result.cards?.home, unavailSet, m.result.playerData?.home);
@@ -12349,14 +12409,14 @@ export default function App() {
       todo.forEach(([m, mi]) => { const key = `${haPrefix}_${ri}_${mi}`;
         const j = tKOJob(m, legTarget, key, unavailSet, jobSeed(baseSeed, key));
         if (j) { slot.push(m); jobs.push(j); } });
-      const res = await simPool.run(jobs, prog.tick);
+      const res = await runKept(jobs, prog.tick);
       prog.add(jobs.length);
       for (let i = 0; i < slot.length; i++) { slot[i].result = res[i]; accumStats(slot[i], unavailSet); }
     };
     const simOne = (m, haKey) => { if (!m?.home||!m?.away) return; if (m.result&&!m.result.partial) return;
       const u = tOutNow(ng, ko); decrementBans(new Set([m.home.name, m.away.name]));
       const j = tKOJob(m, legTarget, haKey, u, jobSeed(baseSeed, haKey)); if (!j) return;
-      m.result = simJob(j); accumStats(m, u); };
+      m.result = simKept(j); accumStats(m, u); };
     return { simRound, simOne };
   };
   const tScorinateKO = (targetRi, targetMi, legTarget, bracket) => {
@@ -12435,7 +12495,7 @@ export default function App() {
           decrementBans(new Set(todo.flatMap(([m]) => [m.home.name, m.away.name])));
           const stam = tConfig.staminaCarry ? psRead() : null;
           const jobs = todo.map(([m, mi]) => tPostJob(m, rd.legs || P.spec.legs, out, stam, ng, ko, jobSeed(baseSeed, `p_${gi}_${ri}_${mi}`), ri === P.rounds.length - 1));
-          const res = await simPool.run(jobs, prog.tick); prog.add(jobs.length);
+          const res = await runKept(jobs, prog.tick); prog.add(jobs.length);
           todo.forEach(([m], i) => { m.result = res[i]; tPostAccum(m, out); });
         }
         const nx = P.rounds[ri + 1]; if (!nx) continue;
@@ -12673,8 +12733,12 @@ export default function App() {
       const after = p.startsWith("after:"), x = find(after ? p.slice(6) : p);
       return x ? uxWhen(x) + (after ? 0 : -0.001) : Infinity; };
     // The list in spells.js with each record's own spells over it: the registry writes a side's moves onto its record.
-    return new Map((ARTERRA ? [] : managerHistory(recBase.teams)).map(h => [h.side || "former:" + (h.former.key || h.former.code), { ...h, cuts: h.spells.map(([m, p]) => [m, point(p)]) }]));
-  }, [pstats, recBase]);
+    // A move still in the cart is dated here the way the registry will date it (after the latest season filed), so a
+    // coach moved in the cart never takes his new side's past (5 December 2026: Appelgren shown with Kienam's history).
+    const recs = applyDraft(recBase, draft), stamp = spellStamp(S.map(x => x.id));
+    const next = stamp && sidesMoved(recBase, recs).length ? withSpells(recBase, recs, stamp) : recBase;
+    return new Map((ARTERRA ? [] : managerHistory(next.teams)).map(h => [h.side || "former:" + (h.former.key || h.former.code), { ...h, cuts: h.spells.map(([m, p]) => [m, point(p)]) }]));
+  }, [pstats, recBase, draft]);
   // The manager a side had in an archive season: its listed one where it has a history, else its manager now; nobody
   // before tracking began, or in a spell nobody recorded.
   const uxMgrAt = (t, x) => {
@@ -12965,7 +13029,7 @@ export default function App() {
   // record, and the list form for Many. With neither open the editor is the sheet again.
   // The Inbox page shows the notifications, so visiting it reads them.
   useEffect(() => { if (tab === "editor" && edSec === "inbox" && notesNew) seeNotes(); }, [tab, edSec, notesNew]);
-  useEffect(() => { if (!edNew && !["home", "inbox", "activity", "trades", "requests", "draft", "newplayer", "newplayers", "newmanager", "club", "league"].includes(edSec)) setEdSec("home"); }, [edNew, edSec]);
+  useEffect(() => { if (!edNew && !["home", "inbox", "activity", "trades", "requests", "seasons", "draft", "newplayer", "newplayers", "newmanager", "club", "league"].includes(edSec)) setEdSec("home"); }, [edNew, edSec]);
   const [edDetails, setEdDetails] = useState(null);  // a side's code, ground and city as being changed: { key, code, ground, cap, city }
   const [edPosAsk, setEdPosAsk] = useState(null);    // an editor asking for a player's positions: { id, a, b }
   const [edArm, setEdArm] = useState(null);          // a two-step action waiting for its second click
@@ -13132,7 +13196,7 @@ export default function App() {
       if (t === "docs") { const p1 = (segs[1] || "").toLowerCase(), s2 = (segs[2] || "").toLowerCase(), has = (p) => p.sections.some(x => x.id === s2);
         const named = DOCS.find(p => p.id === (DOC_MOVED[p1] || p1)), pg = s2 && !(named && has(named)) ? DOCS.find(has) || named : named, id = pg && s2 && has(pg) ? s2 : null;
         setDocPage(pg ? pg.id : null); setDocSec(id); setDocOn(id); docScroll.current = id; }
-      if (t === "editor") { const s = (segs[1] || "").toLowerCase(); setEdSec(["home", "inbox", "activity", "trades", "requests", "draft", "newplayer", "newplayers", "newmanager"].includes(s) ? (s === "requests" ? "inbox" : s) : "home"); }
+      if (t === "editor") { const s = (segs[1] || "").toLowerCase(); setEdSec(["home", "inbox", "activity", "trades", "requests", "seasons", "draft", "newplayer", "newplayers", "newmanager"].includes(s) ? (s === "requests" ? "inbox" : s) : "home"); }
       return;
     }
     // THE REGISTRY. Its own addresses first (nations, clubs, national sides), then the sections still showing the
@@ -13511,7 +13575,7 @@ export default function App() {
     const need = regWant.filter(p => lgMd[p] === undefined && !regMdBusy.current.has(p));
     if (!need.length) return;
     need.forEach(p => regMdBusy.current.add(p));
-    Promise.all(need.map(p => fetch(PSTATS_DIR + p, NO_STALE).then(r => (r.ok ? r.text() : false)).catch(() => false)))
+    Promise.all(need.map(p => fetchReport(p).catch(() => false)))
       .then(texts => {
         setLgMd(m => { const n = { ...m }; need.forEach((p, i) => { if (n[p] === undefined) n[p] = texts[i]; }); return n; });
         need.forEach(p => regMdBusy.current.delete(p));
@@ -16463,6 +16527,7 @@ export default function App() {
   const [drMsg, setDrMsg] = useState("");
   // Every refusal and failure below goes to a toast (UxNotices) and is cleared, so nothing waits inline beside a button.
   useEffect(() => { if (drMsg) { uxToast(drMsg); setDrMsg(""); } }, [drMsg]);
+  useEffect(() => { pruneJobs(); }, []);                     // match jobs past their keeping (src/data/jobstore.js)
   useEffect(() => { if (edMsg) { uxToast(edMsg); setEdMsg(""); } }, [edMsg]);
   useEffect(() => { if (presetMsg) { uxToast(presetMsg); setPresetMsg(""); } }, [presetMsg]);
   useEffect(() => { if (tNotice) { uxToast(tNotice); setTNotice(""); } }, [tNotice]);
@@ -16749,7 +16814,7 @@ export default function App() {
   const [shFormOpen, setShFormOpen] = useState(null);    // the New form on the dock, kept in edForms: "players" | "managers"
   const [shFormEdit, setShFormEdit] = useState(null);    // a new man already made, changed on the dock: { kind, src, f }
   // A New Player (one) or New Manager form belongs on the dock; a list of new players, a club and a league open full width.
-  useEffect(() => { if (edRev || !edNew || ["home", "inbox", "activity", "trades", "requests", "draft", "newplayer", "newplayers", "newmanager", "club", "league"].includes(edSec)) return;
+  useEffect(() => { if (edRev || !edNew || ["home", "inbox", "activity", "trades", "requests", "seasons", "draft", "newplayer", "newplayers", "newmanager", "club", "league"].includes(edSec)) return;
     if ((edNew.kind === "players" && edNew.mode !== "many") || edNew.kind === "managers") { setShFormOpen(edNew.kind); setShFormEdit(null); setEdSec(edNew.kind === "managers" ? "newmanager" : "newplayer"); } },
     [edRev, edNew, edSec]);
   const shSay = (m) => { setShMsg(m); };
@@ -18208,6 +18273,147 @@ export default function App() {
   };
   const lgOfComp = (name) => (name ? (curRecs.leagues || []).find(l => l.name === name || (l.formerly || []).includes(name)) || null : null);
   const lgCanEdit = (l) => !!l && (overseer || (isEditor && clubNations(scope).includes(l.nation)));
+  // SEASONS SENT FOR FILING (server/worker.js /seasons): an editor sends their own nation's season file, exported here as
+  // Season File (.json); the overseer opens it as the archive would show it, plays a sample of its matches again from
+  // their jobs and files it or turns it down. The file goes gzipped; the server keeps it apart from main until filed.
+  const subMine = (e) => String(e.by).toLowerCase() === String(scope.login).toLowerCase();
+  const loadSubs = () => fetch(`${REGISTRY}/seasons`, NO_STALE).then(r => (r.ok ? r.json() : null)).then(l => { if (Array.isArray(l)) setSubs(l); }).catch(() => {});
+  useEffect(() => { if (tab === "editor" && (isEditor || overseer) && subs === null) loadSubs(); }, [tab, isEditor, overseer, subs]);
+  const arcFolders = useMemo(() => { const m = new Map(); for (const s of pstats?.seasons || []) if (!s.hist) m.set(s.id.split("/")[0], s.comp); return m; }, [pstats]);
+  const subLabel = (comp) => arcFolders.get(comp) || PSTATS_COMP[comp] || String(comp || "").toUpperCase();
+  const subJobOf = (doc, m) => { const k = (m.r?.jk || []).slice(-1)[0]; return k ? jobOf(doc.jobs, k) : null; };
+  const subFp = (r) => JSON.stringify(r ? [r.ftHome, r.ftAway, r.leg1, r.leg2, r.agg, r.et, r.pen, r.scorers] : null);
+  const subFacts = (doc) => { const ms = doc.matches || [];
+    return { n: ms.length, jobs: ms.filter(m => subJobOf(doc, m)).length, typed: ms.filter(m => m.r?.typed).length, same: !!doc.made?.engine && doc.made.engine === ENGINE_HASH }; };
+  const subPickFile = (file) => {
+    if (!file) return;
+    file.text().then(t => { const doc = JSON.parse(t); if (doc?.v !== 1 || !Array.isArray(doc.matches)) throw new Error("x");
+      const base = file.name.replace(/\.json$/i, ""), yr = (base.match(/(\d{4})(?!.*\d{4})/) || [])[1] || "";
+      const lc = base.replace(/\s*\d{4}.*$/, "").trim().toLowerCase(), comp = [...arcFolders].find(([, l]) => String(l).toLowerCase() === lc)?.[0] || "";
+      setSubForm(f => ({ ...f, doc, text: t, file: file.name, comp: f.comp || comp, season: f.season || yr })); })
+      .catch(() => uxToast("Not a season file: export it from Season File (.json)"));
+  };
+  const subSend = async () => {
+    const f = subForm, miss = [];
+    if (!f.doc) miss.push({ text: "Season File", go: "#sub-file" });
+    if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(f.comp || "")) miss.push({ text: "Competition", go: "#sub-comp" });
+    if (!/^\d{4}$/.test(f.season || "")) miss.push({ text: "Season, the year it ends", go: "#sub-season" });
+    if (miss.length) { uxBlock("Cannot Send", miss); return; }
+    setSubBusy(true);
+    try {
+      const k = subFacts(f.doc), gz = await gzB64(f.text);
+      const r = await authed("/seasons", { world: WORLD, comp: f.comp, season: f.season, name: f.file, gz, size: f.text.length, engine: f.doc.made?.engine || null, matches: k.n, jobs: k.jobs, note: f.note || "" });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { uxToast((d.errors || [d.error || "The registry refused it"]).join("; ")); return; }
+      setSubs(l => [...(l || []), d.season]); setSubForm({}); uxToast("Sent For Review", false);
+    } catch (e) { uxToast(String(e?.message || e)); }
+    finally { setSubBusy(false); }
+  };
+  const subOpenOf = async (e) => {
+    setSubOpen({ e, doc: null }); setSubCheck(null);
+    try {
+      const r = await fetch(`${REGISTRY}/seasons/${e.id}/file`, NO_STALE), d = await r.json();
+      if (!r.ok || !d.gz) throw new Error(d.error || "Not found");
+      const doc = JSON.parse(await unGzB64(d.gz)), id = `__sub/${e.id}/${e.season}`;
+      seasonDocs.set(id + ".json", Promise.resolve(doc));
+      const md = seasonMd(doc), tsv = doc.stats ? seasonTsv(doc) : null;
+      setLgMd(m => ({ ...m, [id + ".md"]: md ?? false }));
+      const s = { id: id + ".tsv", md: md != null, matches: true, comp: subLabel(e.comp), season: e.season, ord: 0,
+                  boards: tsv ? parseStatBoards(tsv) : {}, ...(tsv ? { long: parseLongBlock(tsv) } : null) };
+      setSubOpen({ e, doc, c: { name: s.comp, seasons: [s] } });
+    } catch (x) { setSubOpen(null); uxToast(`Could not open it: ${x?.message || x}`); }
+  };
+  const subRecheck = async () => {
+    const doc = subOpen?.doc; if (!doc) return;
+    const ms = doc.matches.filter(m => subJobOf(doc, m));
+    if (!ms.length) { uxToast("No Jobs To Play"); return; }
+    const n = Math.min(16, ms.length), pick = Array.from({ length: n }, (_, i) => ms[Math.floor(((i + 0.5) * ms.length) / n)]);
+    setSubCheck({ busy: true, done: 0, n });
+    try {
+      const res = await simPool.run(pick.map(m => subJobOf(doc, m)), (d) => setSubCheck(c => ({ ...c, done: d })));
+      const bad = pick.filter((m, i) => subFp(unpackResult(m.r)) !== subFp(res[i] ? unpackResult(packResult(res[i])) : null)).map(m => `${m.h} v ${m.a}${m.rd ? `, ${m.rd}` : ""}`);
+      setSubCheck({ busy: false, n, bad });
+    } catch (x) { setSubCheck(null); uxToast(`Re-check failed: ${x?.message || x}`); }
+  };
+  const subAnswer = async (action) => {
+    const e = subOpen?.e; if (!e) return;
+    setSubBusy(true);
+    try {
+      const r = await authed(`/seasons/${e.id}`, { action }), d = await r.json().catch(() => ({}));
+      if (!r.ok) { uxToast((d.errors || [d.error || "The registry refused it"]).join("; ")); return; }
+      if (action === "withdraw") setSubs(l => (l || []).filter(x => x.id !== e.id)); else if (Array.isArray(d.list)) setSubs(d.list);
+      setSubOpen(null); setSubCheck(null);
+      uxToast(action === "approve" ? "Filed: in the archive after the next build" : action === "decline" ? "Turned Down" : "Taken Back", false);
+    } catch (x) { uxToast(String(x?.message || x)); }
+    finally { setSubBusy(false); }
+  };
+  const subRow = (e) => (
+    <button key={e.id} type="button" className="ux-btnreset ux-edh-li ux-sub-li" onClick={() => subOpenOf(e)} disabled={!!e.status}>
+      <span className="ux-sub-t"><b>{subLabel(e.comp)} {e.season}</b><span className="ux-dim">{e.by} · {String(e.at).slice(0, 10)} · {e.matches} Matches</span></span>
+      {e.status ? <span className={"ux-uce-st " + (e.status === "filed" ? "ux-live" : "ux-rev")}>{e.status === "filed" ? "Filed" : "Turned Down"}</span>
+        : <span className="ux-uce-st ux-rev">For Review</span>}
+    </button>);
+  const renderSubReview = () => {
+    const { e, doc, c } = subOpen;
+    const back = <button type="button" className="ux-btnreset ux-btn" onClick={() => { setSubOpen(null); setSubCheck(null); }}>{uxIcon("back", "ux-s")}Seasons</button>;
+    if (!doc) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-ph"><h2 className="ux-pt">{subLabel(e.comp)} {e.season}</h2>{back}</div><div className="ux-empty">Loading</div></section></div>;
+    const k = subFacts(doc), ck = subCheck, filedNow = (pstats?.seasons || []).some(s => s.id === `${e.comp}/${e.season}.tsv`);
+    const fact = (l, v, warn) => <div className="ux-sub-f"><span className="ux-dim">{l}</span><b className={warn ? "ux-warn-t" : undefined} style={mono}>{v}</b></div>;
+    return (
+      <div className="ux-sub-rev">
+        <section className="ux-panel ux-sub-bar">
+          <div className="ux-ph"><h2 className="ux-pt">{subLabel(e.comp)} {e.season}</h2><span className="ux-tc ux-dim">{e.by} · {String(e.at).slice(0, 10)}</span>{back}</div>
+          <div className="ux-sub-facts">
+            {fact("Matches", k.n)}
+            {fact("With Jobs", `${k.jobs} of ${k.n}`, k.jobs < k.n)}
+            {fact("Typed Results", k.typed, k.typed > 0)}
+            {fact("Engine", k.same ? "Same" : "Other Engine", !k.same)}
+            {filedNow && fact("Archive", "Replaces Filed", true)}
+            {ck && fact("Re-Check", ck.busy ? `${ck.done} of ${ck.n}` : ck.bad.length ? `${ck.bad.length} of ${ck.n} Differ` : `${ck.n} of ${ck.n} Match`, !ck.busy && ck.bad.length > 0)}
+            <span className="ux-sub-acts">
+              <button type="button" className="ux-btnreset ux-btn" disabled={!!ck?.busy || !k.jobs || !k.same} data-tip={!k.same ? "Simmed on another engine" : !k.jobs ? "No jobs in the file" : undefined} onClick={subRecheck}>Re-Check</button>
+              {subMine(e) && <button type="button" className="ux-btnreset ux-btn" disabled={subBusy} onClick={() => subAnswer("withdraw")}>Take Back</button>}
+              {overseer && <button type="button" className="ux-btnreset ux-btn ux-danger" disabled={subBusy} onClick={() => subAnswer("decline")}>Turn Down</button>}
+              {overseer && <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={subBusy} onClick={() => subAnswer("approve")}>File</button>}
+            </span>
+          </div>
+          {ck && !ck.busy && ck.bad.length > 0 && <div className="ux-sub-bad">{ck.bad.map((b, i) => <span key={i}>{b}</span>)}</div>}
+          {e.note && <div className="ux-sub-note">{e.note}</div>}
+        </section>
+        {renderUxSeason(c)}
+      </div>);
+  };
+  const renderEdSeasons = () => {
+    if (subOpen) return renderSubReview();
+    const list = (subs || []).filter(e => e.world === WORLD && (overseer || subMine(e)));
+    const waiting = list.filter(e => !e.status), done = list.filter(e => e.status).slice(-20).reverse(), f = subForm, k = f.doc ? subFacts(f.doc) : null;
+    return (
+      <div className="ux-body ux-sub">
+        <div className="ux-col">
+          {uxPanel("Send A Season", null, (
+            <div className="ux-pbody ux-sub-form">
+              <label className="ux-sub-row"><span>Season File</span>
+                <span className="ux-btnreset ux-btn" id="sub-file">{uxIcon("up", "ux-s")}<span className="ux-fx">{f.file || "Choose File"}</span>
+                  <input type="file" accept=".json,application/json" hidden onChange={ev => { subPickFile(ev.target.files?.[0]); ev.target.value = ""; }} /></span></label>
+              {k && <div className="ux-sub-row ux-dim"><span /><span>{k.n} Matches · {k.jobs} With Jobs{k.typed ? ` · ${k.typed} Typed` : ""}{k.same ? "" : " · Other Engine"}</span></div>}
+              <label className="ux-sub-row"><span>Competition</span>
+                <span className="ux-sub-in"><input id="sub-comp" list="sub-comps" value={f.comp || ""} placeholder="nl1" onChange={ev => setSubForm(x => ({ ...x, comp: ev.target.value.trim().toLowerCase() }))} />
+                  <span className="ux-dim ux-fx">{f.comp ? (arcFolders.has(f.comp) ? subLabel(f.comp) : "New Competition") : ""}</span></span>
+                <datalist id="sub-comps">{[...arcFolders].sort((a, b) => String(a[1]).localeCompare(String(b[1]))).map(([d, l]) => <option key={d} value={d}>{l}</option>)}</datalist></label>
+              <label className="ux-sub-row"><span>Season</span>
+                <input id="sub-season" inputMode="numeric" maxLength={4} value={f.season || ""} placeholder="1936" onChange={ev => setSubForm(x => ({ ...x, season: ev.target.value.replace(/\D/g, "") }))} /></label>
+              <label className="ux-sub-row"><span>Note</span>
+                <textarea rows={3} maxLength={500} value={f.note || ""} onChange={ev => setSubForm(x => ({ ...x, note: ev.target.value }))} /></label>
+              <div className="ux-sub-row"><span /><button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={subBusy} onClick={subSend}>{subBusy ? "Sending" : "Send For Review"}</button></div>
+            </div>))}
+        </div>
+        <div className="ux-col">
+          {uxPanel(overseer ? "For Review" : "Sent", <b className="ux-drop-n" style={mono}>{waiting.length}</b>, (
+            <div className="ux-inb-list">{waiting.map(subRow)}{!waiting.length && <div className="ux-empty-sm">None</div>}</div>), true)}
+          {done.length > 0 && uxPanel("Answered", null, <div className="ux-inb-list">{done.map(subRow)}</div>)}
+        </div>
+      </div>);
+  };
   const renderUxEditor = () => {
     if (edSec === "newplayer") return renderNewPlayer();
     if (edSec === "newmanager") return renderNewManager();
@@ -18218,6 +18424,7 @@ export default function App() {
     if (edSec === "home") return renderEdHome();
     if (edSec === "inbox") return renderEdInbox();
     if (edSec === "activity") return renderEdActivity();
+    if (edSec === "seasons") return renderEdSeasons();
     if (edSec === "requests") return renderEdRequests();
     if (edSec === "trades") return renderEdTrades();
     // The Sheet is retired (user, 26 November 2026): a new man has his own page, anything else opens Home.
@@ -18531,6 +18738,7 @@ export default function App() {
       // retired (user, 26 November 2026); every record is edited on its own page.
       const waitN = overseer ? reqOwn.filter(r => !reqMine.includes(r)).length : 0;
       [["home", "Home"], ["inbox", <>{overseer ? "Inbox" : "Sent"}{waitN > 0 && <b className="ux-pb-n" style={mono}>{waitN}</b>}</>], ["trades", "Trades"], ["activity", "Activity"],
+       ["seasons", <>Seasons{overseer && (subs || []).some(e => !e.status && e.world === WORLD) && <b className="ux-pb-n" style={mono}>{(subs || []).filter(e => !e.status && e.world === WORLD).length}</b>}</>],
        ...(draftSees ? [["draft", <>ANCC Draft{draftYours && <i className="ux-pb-dot" title="Your Pick" />}</>]] : [])].forEach(([id, l]) =>
         tabs.push(pageTab(id, l, edSec === id, () => { setEdSec(id); setEdCall(null); setEdSel(null); setEdQ(""); })));
     } else if (tab === "docs") {
@@ -21946,15 +22154,56 @@ export default function App() {
     </>);
   };
   // A match in a list: the home side's name against the score, the away side's after it, the winner in bold.
-  const uxMatchRow = (home, away, hg, ag, pens, k, group, aet) => {
+  const uxMatchRow = (home, away, hg, ag, pens, k, group, aet, open) => {
     const hw = hg > ag || (hg === ag && !!pens && pens[0] > pens[1]), aw = ag > hg || (hg === ag && !!pens && pens[1] > pens[0]);
     return (
       <tr key={k}>
         {group !== undefined && <td className="ux-dim" style={mono} title={group && group.length > 2 ? group : undefined}>{group && group.length > 2 ? initialsOf(group) : group || ""}</td>}
         <td>{uxArcSide(home, hw, true)}</td>
-        <td className="ux-c ux-strong" style={mono}>{uxScore(`${hg}-${ag}`, pens, aet)}</td>
+        <td className="ux-c ux-strong" style={mono}>{open
+          ? <button type="button" className="ux-btnreset ux-a" data-tip="Match Report" onClick={open}>{uxScore(`${hg}-${ag}`, pens, aet)}</button>
+          : uxScore(`${hg}-${ag}`, pens, aet)}</td>
         <td>{uxArcSide(away, aw)}</td>
       </tr>);
+  };
+  // AN ARCHIVED MATCH'S REPORT (src/data/seasonfile.js): a season filed with its matches opens any of them from its
+  // score. The match is found by its sides and score, and by its round where the league's sides meet more than once.
+  const uxRepOpener = (s, home, away, hg, ag, rd) => (!s.matches ? undefined : () => fetchSeason(s.id).then(d => {
+    const all = (d.matches || []).filter(x => x.h === home && x.a === away), fit = (x) => { const r = unpackResult(x.r); return r && r.ftHome + (r.et?.home || 0) === hg && r.ftAway + (r.et?.away || 0) === ag; };
+    const x = (rd && all.find(y => y.rd === rd && fit(y))) || all.find(fit) || all[0];
+    if (x) setUxMRep({ title: `${s.comp} ${s.season}`, m: { ...x, r: unpackResult(x.r) } }); else uxToast("No Report");
+  }).catch(() => uxToast("No Report")));
+  const uxMatchReport = ({ title, m }) => {
+    const r = m.r, sides = [["home", m.h], ["away", m.a]], close = () => setUxMRep(null);
+    const T = r.team, cards = (p) => <>{p.yc ? <i className="ux-mr-yc" /> : null}{p.rc ? <i className="ux-mr-rc" /> : null}</>;
+    const men = (sd) => [...(r.playerData?.[sd] || [])].sort((a, b) => (!!a.sub - !!b.sub));
+    const goals = (sd) => [...(r.scorers?.[sd] || []), ...(r.ogs?.[sd] || []).map(g => ({ ...g, og: true }))].sort((a, b) => a.min - b.min || a.add - b.add);
+    const STAT = [["sh", "Shots"], ["sot", "On Target"], ["xg", "xG"], ["poss", "Possession"], ["cor", "Corners"], ["fls", "Fouls"], ["pas", "Passes"]];
+    return (<>
+      <div className="ux-dr-scrim" onClick={close} />
+      <div className="ux-dr-dlg ux-mr" role="dialog" aria-modal="true" aria-label="Match Report" onKeyDown={e => { if (e.key === "Escape") close(); }}>
+        <div className="ux-ph"><h2 className="ux-pt">Match Report</h2><span className="ux-tc">{title} · {m.rd}</span>
+          <span className="ux-ph-gap" /><button type="button" className="ux-btnreset ux-cb-x" aria-label="Close" autoFocus onClick={close}>{uxIcon("close", "ux-s")}</button></div>
+        <div className="ux-mr-head">
+          <div className="ux-mr-side">{uxArcSide(m.h, false, true)}</div>
+          <b className="ux-mr-score" style={mono}>{r.ftHome + (r.et?.home || 0)}-{r.ftAway + (r.et?.away || 0)}{r.pen && <small> ({r.pen.home}-{r.pen.away} P)</small>}{r.et && <small> AET</small>}</b>
+          <div className="ux-mr-side">{uxArcSide(m.a, false)}</div>
+        </div>
+        <div className="ux-mr-goals">{sides.map(([sd]) => <ul key={sd}>{goals(sd).map((g, i) => <li key={i}>{g.full || g.name}{g.pen ? " (P)" : g.og ? " (OG)" : ""} <span style={mono}>{g.min}&rsquo;{g.add ? `+${g.add}` : ""}</span></li>)}</ul>)}</div>
+        <div className="ux-mr-body">
+          {T?.home && <table className="ux-tbl ux-mr-stats"><tbody>{STAT.map(([k, l]) => (
+            <tr key={k}><td className="ux-n" style={mono}>{k === "poss" ? T.home[k] + "%" : T.home[k]}</td><td className="ux-c ux-dim">{l}</td><td style={mono}>{k === "poss" ? T.away[k] + "%" : T.away[k]}</td></tr>))}</tbody></table>}
+          <div className="ux-mr-xis">{sides.map(([sd, nm]) => (
+            <table key={sd} className="ux-tbl"><colgroup><col style={{ width: 44 }} /><col /><col style={{ width: 36 }} /><col style={{ width: 26 }} /><col style={{ width: 26 }} /><col style={{ width: 40 }} /></colgroup>
+              <thead><tr><th>Pos</th><th>{nm}</th><th className="ux-n">Min</th><th className="ux-n">G</th><th className="ux-n">A</th><th className="ux-n">Rtg</th></tr></thead>
+              <tbody>{men(sd).map((p, i) => (
+                <tr key={i} className={p.sub ? "ux-mr-sub" : undefined}><td className="ux-dim" style={mono}>{p.pos}</td>
+                  <td><span className="ux-fx">{p.fullName || p.name}</span>{cards(p)}</td><td className="ux-n" style={mono}>{p.mins ?? "–"}</td>
+                  <td className="ux-n" style={mono}>{p.goals || ""}</td><td className="ux-n" style={mono}>{p.assists || ""}</td>
+                  <td className="ux-n" style={{ ...mono, color: p.rating ? ratingColor(p.rating) : undefined }}>{p.rating ? p.rating.toFixed(1) : "–"}</td></tr>))}</tbody>
+            </table>))}</div>
+        </div>
+      </div></>);
   };
   const renderUxSeason = (c) => {
     const pages = c.seasons.filter(s => !s.hist), s = pages.find(x => urlSlug(x.season) === reg.season) || pages[pages.length - 1] || null;
@@ -21975,7 +22224,7 @@ export default function App() {
       const list = !F || mi < 0 ? [] : F.body.map(r => { const sides = String(r[mi] || "").split(/\s+vs\.?\s+/i).map(x => x.replace(/\*+/g, "").trim()), g = String(r[si] || "").match(/(\d+)\s*-\s*(\d+)/);
         return sides.length === 2 && g ? { home: sides[0], away: sides[1], hg: +g[1], ag: +g[2] } : null; }).filter(Boolean);
       results = { ri, control: uxStepper("Round", opts, opts[ri][0], id => setRound(id, dflt)),
-        body: <tbody>{list.map((x, k) => uxMatchRow(x.home, x.away, x.hg, x.ag, null, k))}</tbody> };
+        body: <tbody>{list.map((x, k) => uxMatchRow(x.home, x.away, x.hg, x.ag, null, k, undefined, undefined, uxRepOpener(s, x.home, x.away, x.hg, x.ag, `Round ${rd.n}`)))}</tbody> };
     } else if (!R) {
       // A tournament's results, a stage at a time (a group stage's rounds take every group's matches together).
       const by = new Map();
@@ -21992,7 +22241,7 @@ export default function App() {
         const opts = labs.map(l => [urlSlug(l), uxTitle(l)]), dflt = opts[opts.length - 1][0], pick = opts.find(([id]) => id === reg.round) ? reg.round : dflt;
         const ms = by.get(labs[opts.findIndex(([id]) => id === pick)]), grouped = ms.some(m => m.grp);
         results = { grouped, control: uxStepper("Stage", opts, pick, id => setRound(id, dflt)),
-          body: <tbody>{ms.slice().sort((a, b) => a.k - b.k || String(a.grp || "").localeCompare(String(b.grp || ""))).map((m, k) => uxMatchRow(m.home, m.away, m.hg, m.ag, m.pens, k, grouped ? m.grp : undefined, m.aet))}</tbody> };
+          body: <tbody>{ms.slice().sort((a, b) => a.k - b.k || String(a.grp || "").localeCompare(String(b.grp || ""))).map((m, k) => uxMatchRow(m.home, m.away, m.hg, m.ag, m.pens, k, grouped ? m.grp : undefined, m.aet, uxRepOpener(s, m.home, m.away, m.hg, m.ag)))}</tbody> };
       }
     }
     // The season's champions and its men of the year; a season of tables alone has its best attack and defence instead.
@@ -22370,15 +22619,15 @@ export default function App() {
         : a.gfReady ? () => koSim({ ri: 0, mi: 0, bracket: "gf" }, 0) : a.resetReady ? () => koSim({ ri: 0, mi: 0, bracket: "reset" }, 0) : null;
       if (next) out.push(btn("r", "Sim Round", next), btn("a", "Sim All", () => tScorinateKO(-1, -1, 0)));
     }
-    const items0 = [["Season File (.md)", tExportSeasonMd], ["Player Stats (.tsv)", tExportStatsTsv],
+    const items0 = [["Season File (.json)", tExportSeason],
       ...(tGroups.length || tKO ? [["Fixtures (.png)", exportFixtures]] : []),
       ...(tKO && !tKO.firstOnly ? [["Bracket (.png)", tKO.losers ? exportDEBracket : exportBracket]] : [])];
     // A season's files a competition a section, each headed by its name and badge (the archive keeps them apart).
     const items = !tCal ? items0 : [
       ...tGroups.flatMap((g, gi) => [{ head: g.name, mark: <LeagueCrest league={g.name} size={16} /> },
-        ["Season File (.md)", () => tExportComp(gi, "md"), g.name], ["Player Stats (.tsv)", () => tExportComp(gi, "tsv"), g.name], ["Fixtures (.png)", () => exportFixtures(gi), g.name]]),
-      ...(tKO ? [{ head: tCupName, mark: <CupMark cup={tCupName} size={16} /> }, ["Season File (.md)", () => tExportComp("cup", "md"), "cup"],
-        ["Player Stats (.tsv)", () => tExportComp("cup", "tsv"), "cup"], ["Bracket (.png)", exportBracket, "cup"]] : [])];
+        ["Season File (.json)", () => tExportComp(gi), g.name], ["Fixtures (.png)", () => exportFixtures(gi), g.name]]),
+      ...(tKO ? [{ head: tCupName, mark: <CupMark cup={tCupName} size={16} /> }, ["Season File (.json)", () => tExportComp("cup"), "cup"],
+        ["Bracket (.png)", exportBracket, "cup"]] : [])];
     return (<>
       {out}
       <div className="ux-menu-wrap">
@@ -24280,17 +24529,23 @@ export default function App() {
     const roleFor = (p) => ROLE_NAME[roleOf[p.name]] || null;
     // Each side's newest season: a club's league finish, a national side's AFA place; and its last five, newest on the right.
     const afaYear = Math.max(...Object.keys(AFA_HERE).map(Number));
+    // A manager's numbers are the matches he ran, never his side's before he came (5 December 2026: Appelgren, moved to
+    // Kienam, showed Kienam's results and none of his own at Hävnia and Karjania).
+    const mine = (t, s) => uxMgrAt(t, s)?.id === m.id, feedOf = (t) => {
+      const ys = (pstats?.seasons || []).filter(s => s.md && regRecordComps(t).includes(s.comp) && mine(t, s)).map(uxYearOf);
+      return ys.length ? uxSideFeed(t, Math.max(...ys)).filter(f => mine(t, f.s)) : []; };
     const sideRows = sides.map(t => {
-      const isNT = isIntlLeague(t.league), feed = uxSideFeed(t, null);
-      const s = isNT ? null : (pstats?.seasons || []).filter(x => x.comp === t.league && x.md).sort((a, b) => b.ord - a.ord)[0] || null;
+      const isNT = isIntlLeague(t.league), feed = feedOf(t);
+      const s = isNT ? null : (pstats?.seasons || []).filter(x => x.comp === t.league && x.md && mine(t, x)).sort((a, b) => b.ord - a.ord)[0] || null;
       const res = s ? archOf(s, t.name) : null, afa = isNT ? (AFA_HERE[afaYear] || []).findIndex(([c]) => c === t.code) + 1 || null : null;
       const rec = { p: feed.length, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
       for (const f of feed) { rec[f.o] += 1; rec.gf += f.us; rec.ga += f.them; }
       return { t, isNT, s, res, afa, feed, rec, form: feed.slice(0, 5).reverse() };
     });
-    const results = sideRows.flatMap(x => x.feed.map(f => ({ ...f, side: x.t })))
+    const ran = (pstats ? uxMgrSides(m) : sides).filter(t => !t.former);
+    const results = ran.flatMap(t => feedOf(t).map(f => ({ ...f, side: t })))
       .sort((a, b) => uxWhen(b.s) - uxWhen(a.s) || b.t - a.t || b.cup - a.cup);
-    const two = sides.length > 1;
+    const two = new Set(results.map(f => f.side.rkey)).size > 1;
     return (
       <div className="ux-body" style={{ gridTemplateColumns: ed ? "minmax(0, 1fr) 340px" : side ? "minmax(0, calc((100vh - 370px) * 0.75 + 386px)) minmax(320px, 1fr)" : "minmax(0, 1fr) 340px",
         gridTemplateRows: "auto minmax(0, 1fr)" }}>
@@ -24455,6 +24710,7 @@ export default function App() {
       </div>
       <div className="ux-app">
         <UxNotices />
+        {uxMRep && uxMatchReport(uxMRep)}
         <TraitCard />
         <UxTips />
         <UxShine />

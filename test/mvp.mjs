@@ -5,8 +5,9 @@
 import { parseStatBoards, seasonMVP } from "./engine.mjs";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { mirrorDir } from "../scripts/pstats.mjs";
 
-const ROOT = "public/avium/pstats";
+const ROOT = mirrorDir();
 const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f);
   statSync(p).isDirectory() ? walk(p) : /\.tsv$/i.test(f) && files.push(p); } })(ROOT);

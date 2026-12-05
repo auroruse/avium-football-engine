@@ -5,10 +5,21 @@ dev), so adding a season is one file drop — no code change, no manifest to kee
 
 ## Season files
 
-A season is up to two files sharing a name: `<season>.tsv` holding its leaderboards, and
-`<season>.md` holding its report. Either one on its own is a season; neither is required to have
-the other. A league season is `<comp>/<YY>-<YY>` (`nl1/33-34`); a one-off tournament is
-`<comp>/<YYYY>` (`wc/1934`).
+A season is one JSON file, `<comp>/<season>.json` (`src/data/seasonfile.js`, version 1): its report as
+blocks (`report`), its leaderboards (`stats`), and for a season simmed since December 2026 the rules it ran
+on (`rules`), its sides and squads (`sides`) and every match's full result (`matches`, each opened as a
+match report from its score). Readers that want the old two files get them from `seasonMd` and `seasonTsv`;
+scripts outside the app read a mirror of the old `.md`/`.tsv` through `scripts/pstats.mjs` or
+`scripts/pstats.py`. The build writes `index.json` (every season's boards and what it holds), which the app
+reads instead of fetching each file. A league season is `<comp>/<YY>-<YY>` (`nl1/33-34`) in the older
+archive and `<comp>/<YYYY>` from 1934 on, named for the year it ends.
+
+**Seasons come in through the registry.** An editor exports a finished season from the tournament page
+(Season File (.json)), sends it from Editor, Seasons, and the overseer files it or turns it down there. Only
+sides of the sender's own nation may be in it. The file carries each simmed match's job (its seed and
+everything it was played from), so the review plays a sample again and must get the same results; it also
+counts typed results and matches with no job, and says when the file was simmed on another engine. Filing
+writes `<comp>/<season>.json` to main without the jobs; it shows here after the next build.
 
 **A league season names its own league.** The folder can be called anything (`ao`, `epl`, `ca`):
 the app reads the club codes off the TSV's TEAM column, or the club names off a report-only

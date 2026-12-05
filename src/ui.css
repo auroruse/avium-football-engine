@@ -2887,6 +2887,29 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-dr-out { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ux-text-2); }
 .ux-dr-out select { height: 28px; padding: 0 8px; border-radius: 6px; background: var(--ux-panel-3); color: var(--ux-text); border: 1px solid var(--ux-line-2); font: inherit; cursor: pointer; }
 .ux-dr-out small { color: var(--ux-text-3); }
+/* An archived match's report (uxMatchReport): score over the two sides, goals under each, the sides' figures, the two
+   elevens side by side. Every column can shrink: names ellipsise, nothing spills past the dialog. */
+.ux-dr-dlg.ux-mr { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }
+.ux-mr > .ux-ph .ux-tc { max-width: none; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 10px; }
+.ux-mr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 16px 6px; }
+.ux-mr-head .ux-mr-side:first-child { justify-self: end; min-width: 0; }
+.ux-mr-head .ux-mr-side:last-child { min-width: 0; }
+.ux-mr-score { font-size: 26px; font-weight: 700; white-space: nowrap; }
+.ux-mr-score small { font-size: 12px; font-weight: 500; color: var(--ux-text-2); }
+.ux-mr-goals { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 0 16px 10px; font-size: 12px; color: var(--ux-text-2); }
+.ux-mr-goals ul { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.ux-mr-goals ul:first-child { text-align: right; }
+.ux-mr-goals li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-mr-body { overflow-y: auto; min-height: 0; padding: 0 12px 12px; border-top: 1px solid var(--ux-line); }
+.ux-mr-stats { width: min(420px, 100%); margin: 10px auto; }
+.ux-mr-stats td:first-child { width: 40%; }
+.ux-mr-stats td:last-child { width: 40%; }
+.ux-mr-xis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.ux-mr-xis table { table-layout: fixed; width: 100%; }
+.ux-mr-xis td .ux-fx { display: inline-block; max-width: calc(100% - 22px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+tr.ux-mr-sub td { color: var(--ux-text-2); }
+.ux-mr-yc, .ux-mr-rc { display: inline-block; width: 7px; height: 10px; margin-left: 5px; border-radius: 1.5px; vertical-align: -1px; background: #e8c547; }
+.ux-mr-rc { background: var(--ux-loss); }
 .ux-dr-dlg-f { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--ux-line); }
 .ux-dr-chip { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 11px; color: var(--ux-text-2); white-space: nowrap; }
 /* Stadiums: the ground picked as a lit card, its own photograph blurred behind it as the light, nothing laid over the
@@ -3614,3 +3637,27 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-brk-full .ux-tie-s > small, .ux-brk-full .ux-tie-s > b { margin-left: 6px; }
 .ux-brk-full .ux-tie-cd { display: none; }
 .ux-brk-full .ux-tie-s > small { display: inline; }
+
+/* The Editor's Seasons page (renderEdSeasons): the send form beside the seasons waiting; a season under review is its
+   bar of checks over the archive's own season page. */
+.ux-body.ux-sub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ux-sub-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.ux-sub-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; }
+.ux-sub-row > span:first-child { color: var(--ux-text-2); font-size: 12px; }
+.ux-sub-row input, .ux-sub-row textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.ux-sub-row .ux-btn { justify-self: start; max-width: 100%; min-width: 0; }
+.ux-sub-in { display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; }
+.ux-sub-li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ux-sub-li:disabled { cursor: default; }
+.ux-sub-t { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.ux-sub-t > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-sub-t .ux-dim { font-size: 12px; }
+.ux-sub-rev { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ux-sub-rev > .ux-sub-bar { margin: 12px 12px 0; }
+.ux-sub-rev > .ux-body { flex: 1 1 0; height: auto; }
+.ux-sub-bar .ux-ph .ux-tc { flex: 1 1 auto; min-width: 0; margin-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-sub-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 14px; }
+.ux-sub-f { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.ux-sub-f b { font-size: 14px; }
+.ux-sub-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.ux-sub-bad, .ux-sub-note { padding: 0 14px 10px; font-size: 12px; color: var(--ux-text-2); display: flex; flex-wrap: wrap; gap: 4px 14px; overflow-wrap: anywhere; }

@@ -132,7 +132,7 @@ export const seasonPoint = (id) => { const [dir, y] = id.split("/"); return +y +
 export function spellStamp(paths) {
   let best = null, at = -Infinity;
   for (const p of paths || []) {
-    const m = /(?:^|\/)([\w-]+)\/(\d{4})\.(md|tsv)$/.exec(p); if (!m) continue;
+    const m = /(?:^|\/)([\w-]+)\/(\d{4})\.(md|tsv|json)$/.exec(p); if (!m) continue;
     const id = m[1] + "/" + m[2], v = seasonPoint(id);
     if (v > at || (v === at && id < best)) { best = id; at = v; }
   }

@@ -64,6 +64,6 @@ const PSTATS_FILES = (() => {
   const { readdirSync, existsSync } = require_fs_shim;
   const d = __root + "public/avium/pstats";
   return existsSync(d) ? readdirSync(d, { recursive: true })
-    .map(f => String(f).replace(/\\/g, "/")).filter(f => /\.(tsv|md)$/i.test(f) && !/README\.md$/i.test(f))
+    .map(f => String(f).replace(/\\/g, "/")).filter(f => /\.(tsv|md|json)$/i.test(f) && !/README\.md$/i.test(f) && !/(^|\/)index\.json$/i.test(f))
     .map(f => f.normalize("NFC")).sort() : [];
 })();

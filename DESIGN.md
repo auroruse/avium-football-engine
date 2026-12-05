@@ -374,7 +374,8 @@ every round of every stage, the round being played scrolled into view, the same 
 match's home advantage. Delete asks twice, and a knockout's clears the rounds after it. **Player Stats**: as a season's.
 **Rules**: what it was set up with, and what can still change from the next match (the tiebreakers, home advantage).
 Live hands the match to Play Match and brings its result back. A finished tournament downloads its season file and its
-player stats sheet in the archive's format, to be filed by hand; a File To Archive button can follow. A season file is
+season file (one JSON, every match's report and job in it), which its nation's editor sends from Editor, Seasons for
+the overseer to file (public/avium/pstats/README.md). A season file is
 written as tabs whenever there is more than one group, so a group stage filed before its knockout reads too, and the
 sides a group sent through are in bold in its table. A group a preset names (a college league's conferences) goes by its
 name wherever a group is named (its table, a side's route into the knockout, a fixture on Live Match), and by its

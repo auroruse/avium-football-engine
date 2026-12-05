@@ -173,7 +173,7 @@ export function startDraft(rec, d0, order, stats, now = new Date()) {
   // A club comes round once a round: two of its picks from the tables never nearer than a round apart.
   const fromTables = d0.picks.filter(p => p.club == null).map(p => [p.n, d.picks[p.n - 1].club]), round = new Set(fromTables.map(x => x[1])).size;
   for (const [n, k] of fromTables) { const last = seen.get(k); if (last != null && n - last < round) return { errors: ["A club has two picks from the tables in one round"] }; seen.set(k, n); }
-  if (stats != null && !/^public\/avium\/pstats\/[\w-]+\/[\w-]+\.tsv$/.test(stats)) return { errors: ["Not a season's player stats"] };
+  if (stats != null && !/^public\/avium\/pstats\/[\w-]+\/[\w-]+\.(tsv|json)$/.test(stats)) return { errors: ["Not a season's player stats"] };
   return { draft: { ...d, status: "running", stats: stats || null, started: now.toISOString(), clock: null } };
 }
 

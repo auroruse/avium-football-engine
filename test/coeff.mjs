@@ -61,9 +61,10 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rateTable } from "./perf-rating.mjs";
+import { mirrorDir } from "../scripts/pstats.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const PS = join(ROOT, "public/avium/pstats");
+const PS = mirrorDir();
 const nfc = (x) => String(x || "").replace(/\*/g, "").trim().normalize("NFC");
 const teams = JSON.parse(readFileSync(join(ROOT, "src/data/teams.json"), "utf8"));
 const leagues = JSON.parse(readFileSync(join(ROOT, "src/data/leagues.json"), "utf8"));

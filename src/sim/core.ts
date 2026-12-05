@@ -140,7 +140,7 @@ export function simTwoLegMatch(rng, homeSkill, awaySkill, homeStyle, awayStyle, 
   const l2 = simPositionalMatch(rng, awaySkill, homeSkill, false, awayStyle, homeStyle, awayForm, homeForm, l2f, awayStrat, homeStrat, awaySquad, homeSquad, flipUrg(urg), null, injuriesOn, { home: mgmt?.away ?? null, away: mgmt?.home ?? null }, { home: -lead1, away: lead1 });
   const aggH = l1.ftHome + l2.ftAway, aggA = l1.ftAway + l2.ftHome;
   const awayH = l2.ftAway, awayA = l1.ftAway;
-  const result = { twoLeg:true, leg1:{home:l1.ftHome,away:l1.ftAway}, leg2:{home:l2.ftHome,away:l2.ftAway}, agg:{home:aggH,away:aggA}, awayGoals:{home:awayH,away:awayA}, awayGoalsRule:!!awayGoals, et:null, pen:null, cards:{leg1:l1.cards,leg2:l2.cards}, scorers:{leg1:l1.scorers,leg2:l2.scorers}, ogs:{leg1:l1.ogs,leg2:l2.ogs}, playerData:{leg1:l1.playerData,leg2:l2.playerData} };
+  const result = { twoLeg:true, leg1:{home:l1.ftHome,away:l1.ftAway}, leg2:{home:l2.ftHome,away:l2.ftAway}, agg:{home:aggH,away:aggA}, awayGoals:{home:awayH,away:awayA}, awayGoalsRule:!!awayGoals, et:null, pen:null, cards:{leg1:l1.cards,leg2:l2.cards}, team:{leg1:l1.team,leg2:l2.team}, scorers:{leg1:l1.scorers,leg2:l2.scorers}, ogs:{leg1:l1.ogs,leg2:l2.ogs}, playerData:{leg1:l1.playerData,leg2:l2.playerData} };
   if (aggH !== aggA) return result;
   if (awayGoals && awayH !== awayA) return result;
   // Aggregate tied (and away goals don't decide) — use L2 ET if it happened, else generate pens
@@ -152,7 +152,7 @@ export function simTwoLegMatch(rng, homeSkill, awaySkill, homeStyle, awayStyle, 
 
 export function simFirstLeg(rng, homeSkill, awaySkill, homeStyle, awayStyle, homeForm, awayForm, leg1HA, homeStrat, awayStrat, homeSquad, awaySquad, urg, injuriesOn, mgmt) {
   const l1 = simPositionalMatch(rng, homeSkill, awaySkill, false, homeStyle, awayStyle, homeForm, awayForm, leg1HA, homeStrat, awayStrat, homeSquad, awaySquad, urg, null, injuriesOn, mgmt);
-  return { twoLeg:true, partial:true, leg1:{home:l1.ftHome,away:l1.ftAway}, leg2:null, agg:null, awayGoals:null, awayGoalsRule:false, et:null, pen:null, cards:{leg1:l1.cards}, scorers:{leg1:l1.scorers}, ogs:{leg1:l1.ogs}, playerData:{leg1:l1.playerData} };
+  return { twoLeg:true, partial:true, leg1:{home:l1.ftHome,away:l1.ftAway}, leg2:null, agg:null, awayGoals:null, awayGoalsRule:false, et:null, pen:null, cards:{leg1:l1.cards}, team:{leg1:l1.team}, scorers:{leg1:l1.scorers}, ogs:{leg1:l1.ogs}, playerData:{leg1:l1.playerData} };
 }
 
 export function simSecondLeg(rng, partial, homeSkill, awaySkill, homeStyle, awayStyle, homeForm, awayForm, leg2HA, homeStrat, awayStrat, awayGoals, homeSquad, awaySquad, urg, injuriesOn, mgmt) {
@@ -163,7 +163,7 @@ export function simSecondLeg(rng, partial, homeSkill, awaySkill, homeStyle, away
   const l2 = simPositionalMatch(rng, awaySkill, homeSkill, false, awayStyle, homeStyle, awayForm, homeForm, l2f, awayStrat, homeStrat, awaySquad, homeSquad, flipUrg(urg), null, injuriesOn, { home: mgmt?.away ?? null, away: mgmt?.home ?? null }, { home: -lead1, away: lead1 });
   const l1 = partial.leg1, aggH = l1.home + l2.ftAway, aggA = l1.away + l2.ftHome;
   const awayH = l2.ftAway, awayA = l1.away;
-  const result = { twoLeg:true, partial:false, leg1:l1, leg2:{home:l2.ftHome,away:l2.ftAway}, agg:{home:aggH,away:aggA}, awayGoals:{home:awayH,away:awayA}, awayGoalsRule:!!awayGoals, et:null, pen:null, cards:{leg1:partial.cards?.leg1,leg2:l2.cards}, scorers:{leg1:partial.scorers?.leg1,leg2:l2.scorers}, ogs:{leg1:partial.ogs?.leg1,leg2:l2.ogs}, playerData:{leg1:partial.playerData?.leg1,leg2:l2.playerData} };
+  const result = { twoLeg:true, partial:false, leg1:l1, leg2:{home:l2.ftHome,away:l2.ftAway}, agg:{home:aggH,away:aggA}, awayGoals:{home:awayH,away:awayA}, awayGoalsRule:!!awayGoals, et:null, pen:null, cards:{leg1:partial.cards?.leg1,leg2:l2.cards}, team:{leg1:partial.team?.leg1,leg2:l2.team}, scorers:{leg1:partial.scorers?.leg1,leg2:l2.scorers}, ogs:{leg1:partial.ogs?.leg1,leg2:l2.ogs}, playerData:{leg1:partial.playerData?.leg1,leg2:l2.playerData} };
   if (aggH !== aggA) return result;
   if (awayGoals && awayH !== awayA) return result;
   if (l2.et) { result.et = {home:l2.et.away, away:l2.et.home}; result.agg.home += l2.et.away; result.agg.away += l2.et.home; if (result.agg.home !== result.agg.away) return result; }
@@ -433,8 +433,14 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   const PD = ["name", "fullName", "pos", "ovr", "ovr0", "sub", "_onAt", "_offAt", "mins", "goals", "assists", "rating", "yc", "rc",
               "rcVariant", "inj", "injSev", "injPart", "hurt", "passOk", "prog", "cc", "defActs", "saves", "stamina"];
   const pdOf = (p) => { const o = {}; for (const k of PD) if (p[k] !== undefined) o[k] = p[k]; return o; };
+  // Each side's match figures for its report (the season file, src/data/seasonfile.js): read off counters the match
+  // keeps anyway, nothing new measured. Possession is each side's share of the match's possession count.
+  const pt = (out.poss.home + out.poss.away) || 1;
+  const teamOf = (sd) => ({ sh: out.shots[sd], sot: out.onTarget[sd], xg: Math.round(out.xgS[sd] * 100) / 100,
+    poss: Math.round(100 * out.poss[sd] / pt), cor: out.corners[sd], fls: out.fouls[sd], pas: out.passSide[sd], pok: out.passOkSide[sd] });
   return { ftHome: ftH, ftAway: ftA, et, pen,
            cards: { home: cardsOf("home"), away: cardsOf("away") },
+           team: { home: teamOf("home"), away: teamOf("away") },
            scorers: out.scorers || { home: [], away: [] },
            ogs: out.ogs || { home: [], away: [] },
            playerData: { home: allP("home").map(pdOf), away: allP("away").map(pdOf) } };

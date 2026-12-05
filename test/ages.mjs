@@ -20,9 +20,10 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dumpRecords, playerRecord, idOf } from "../src/data/draft.js";
 import { icNow, yearsBetween, birthDateOk } from "../src/data/icclock.js";
+import { mirrorDir } from "../scripts/pstats.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
-const DATA = join(ROOT, "src/data"), PSTATS = join(ROOT, "public/avium/pstats");
+const DATA = join(ROOT, "src/data"), PSTATS = mirrorDir();
 const load = (f) => JSON.parse(readFileSync(join(DATA, f), "utf8"));
 const players = load("players.json"), teams = load("teams.json"), managers = load("managers.json");
 const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");

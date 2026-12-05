@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LONG_SLOTS, LONG_YEAR, longPlaceOfFile, longSpan, parseLongBlock } from "../src/data/longout.js";
 import { nameKey } from "../src/data/value.js";
+import { mirrorDir } from "../scripts/pstats.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const players = JSON.parse(readFileSync(join(ROOT, "src/data/players.json"), "utf8")), teams = JSON.parse(readFileSync(join(ROOT, "src/data/teams.json"), "utf8"));
@@ -25,7 +26,7 @@ const byKey = new Map(); for (const p of players) (byKey.get(nameKey(p.name)) ||
 const idOf = (name, team) => { const l = byKey.get(nameKey(name)) || []; if (l.length === 1) return l[0].id; const hit = l.filter(p => clubCode.get(p.id) === team); return hit.length === 1 ? hit[0].id : null; };
 const ovr = new Map(players.map(p => [p.id, +p.ovr]));
 
-const dir = join(ROOT, "public/avium/pstats"), seasons = [];
+const dir = mirrorDir(), seasons = [];
 for (const comp of readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name))
   for (const f of readdirSync(join(dir, comp)).filter(x => /^\d{4}\.tsv$/.test(x))) {
     const place = longPlaceOfFile(comp, f.slice(0, 4)); if (place) seasons.push({ comp, place, text: readFileSync(join(dir, comp, f), "utf8") });
