@@ -222,7 +222,15 @@
 /* A name in a table cell that slides (SlideName) fades only while it is clipped, so the cell's own fade is off. */
 .ux-tc > span.ux-still { -webkit-mask-image: none; mask-image: none; }
 .ux-a { cursor: pointer; transition: color var(--ux-fast); }
+/* A score that opens its match report, underlined as a city link is; a score with no report stays plain. */
+.ux-rep { cursor: pointer; color: inherit; font: inherit; border-bottom: 1px dotted var(--chrome-muted-66); transition: color var(--ux-fast); }
+.ux-rep:hover { color: var(--ux-accent-ink); }
+.ux-rep-u { border-bottom: 1px dotted var(--chrome-muted-66); }
+.ux-tie.ux-tie-go { cursor: pointer; transition: border-color var(--ux-fast); }
+.ux-tie.ux-tie-go:hover { border-color: var(--ux-accent-ink); }
 .ux-a:hover { color: var(--ux-accent-ink); }
+.ux-tlink { white-space: nowrap; vertical-align: top; text-align: inherit; }
+.ux-tlink-blk { display: block; min-width: 0; max-width: 100%; }
 
 /* ── Small parts ──────────────────────────────────────────────────────────────────────────────── */
 .ux-pos { display: inline-block; width: 30px; padding: 1px 0; border-radius: 4px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .02em;
@@ -723,6 +731,8 @@
 /* A season's table: a bar at a row's left for the champion and the places that went up, into a playoff and down; the key
    under it. */
 .ux-tbl tbody tr.ux-z-up td:first-child { box-shadow: inset 3px 0 0 var(--ux-up); }
+.ux-tbl tbody tr.ux-z-q td:first-child { box-shadow: inset 3px 0 0 var(--ux-up); }
+.ux-zkey i.ux-z-q { background: var(--ux-up); }
 .ux-tbl tbody tr.ux-z-playoff td:first-child { box-shadow: inset 3px 0 0 var(--ux-playoff); }
 .ux-tbl tbody tr.ux-z-down td:first-child { box-shadow: inset 3px 0 0 var(--ux-loss); }
 /* The arrow of a club that went, close after its name. The name's fade is measured on the cell, not the name, so a name
@@ -1715,6 +1725,9 @@ tr.ux-vac { cursor: default; }
 .ux-ft2-sr { display: flex; align-items: center; gap: 7px; height: 13px; font-size: 12.5px; white-space: nowrap; }
 .ux-ft2-sl.ux-hm .ux-ft2-sr { flex-direction: row-reverse; }
 .ux-ft2-sr > span { font-size: 11.5px; color: var(--ux-text-2); }
+.ux-ft2-sr i { font-style: normal; font-weight: 700; }
+.ux-ft2-pk-y { color: var(--ux-win); }
+.ux-ft2-pk-n { color: var(--ux-loss); }
 .ux-ft2-grd { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ux-text-2); white-space: pre; }
 /* the timeline */
 .ux-ft2-tl { position: relative; flex: none; margin: 0 24px; }
@@ -2900,6 +2913,9 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-mr-goals ul { list-style: none; margin: 0; padding: 0; min-width: 0; }
 .ux-mr-goals ul:first-child { text-align: right; }
 .ux-mr-goals li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-mr-goals i { display: inline-block; width: 1.6em; font-style: normal; font-weight: 700; text-align: center; }
+.ux-mr-pk-y { color: var(--ux-win); }
+.ux-mr-pk-n { color: var(--ux-loss); }
 .ux-mr-body { overflow-y: auto; min-height: 0; padding: 0 12px 12px; border-top: 1px solid var(--ux-line); }
 .ux-mr-stats { width: min(420px, 100%); margin: 10px auto; }
 .ux-mr-stats td:first-child { width: 40%; }

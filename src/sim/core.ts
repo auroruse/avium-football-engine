@@ -7,7 +7,7 @@
 //
 // Nothing here is a copy. App.tsx imports these back, so there is still one implementation of a
 // football match in the project and the worker and the interface run the identical code.
-import { FORMATIONS, FORM_SPOS, FPOS2, ME_MATCH_TICKS, formAtkW, meAdded, meAddedMin, meFinalise, meInit, meManagersPreMatch, meMinute, meShootout, meTick, pitchSlots, sposFor } from "../engine";
+import { FORMATIONS, FORM_SPOS, FPOS2, ME_MATCH_TICKS, PITCH_L, formAtkW, meAdded, meAddedMin, meFinalise, meInit, meManagersPreMatch, meMinute, meShootout, meTick, pitchSlots, sposFor } from "../engine";
 import { CLUB_BENCH, POS_GROUP, clubBenchOrder, clubBenchRest } from "../data/positions.js";
 // The formation tables live in the engine now (src/engine/formations.ts); the app still reads them here.
 export { FORMATIONS, FORM_SPOS, FPOS2, pitchSlots, sposFor };
@@ -124,6 +124,35 @@ export const flipUrg = (u) => u ? { home: u.away ?? 0, away: u.home ?? 0,
   ...(u.last ? { last: { home: u.last.away, away: u.last.home } } : null),
   ...(u.lastSc ? { lastSc: { home: u.lastSc.away, away: u.lastSc.home } } : null) } : u;
 
+// A shootout's kicks seen from the other side (the second leg is played the other way round).
+const penFlip = (seq) => seq.map(([sd, n, g]) => [sd === "h" ? "a" : "h", n, g]);
+// THE REPORT'S RECORD (user, 5 December 2026: an archived match opens the same full-time page as a watched one). What
+// that page reads off a live match and a result did not keep: the match's counters, its bookings, red cards, missed
+// penalties, injuries and own goals with their minutes, the momentum chart (the same ledger as App.tsx meMomTick, read
+// off the match and never fed back), the last tick and where extra time began, and the bench that never got on.
+const REP_MOM_T = ME_MATCH_TICKS / 90;
+const REP_C = ["shots", "onTarget", "xgS", "poss", "corners", "fouls", "passSide", "passOkSide", "tackleWonSide", "tackleTrySide",
+  "woodworkSide", "saves", "offside", "clearsSide", "carriesSide", "blockedSide", "yellows", "reds"];
+function repMom(mm, st, out) {
+  const mp = st.mePos, i = Math.floor(mp.tick / REP_MOM_T), b = mm.b[i] || (mm.b[i] = { h: 0, a: 0 });
+  if (mp.lastSide === "home" || mp.lastSide === "away") {
+    const prog = mp.lastSide === "home" ? mp.bx / PITCH_L : 1 - mp.bx / PITCH_L;
+    if (prog > 0.4) b[mp.lastSide === "home" ? "h" : "a"] += (prog - 0.4) * (prog - 0.4);
+  }
+  for (const sd of ["home", "away"]) {
+    const x = out.xgS?.[sd] || 0;
+    if (x > mm.xg[sd]) { b[sd === "home" ? "h" : "a"] += (x - mm.xg[sd]) * 40; mm.xg[sd] = x; }
+    if (out.goals[sd] > mm.gs[sd]) { mm.g.push({ i, side: sd }); mm.gs[sd] = out.goals[sd]; }
+  }
+}
+function repOf(st, out, mm, etAt, pdOf) {
+  const r3 = (v) => Math.round(v * 1000) / 1000, c = {};
+  for (const k of REP_C) if (out[k] && typeof out[k] === "object") c[k] = { home: out[k].home ?? 0, away: out[k].away ?? 0 };
+  const ev = {};
+  for (const k of ["bookings", "sendOff", "penMiss", "injured", "owns"]) if (out[k]) ev[k] = { home: out[k].home || [], away: out[k].away || [] };
+  return { t: st.mePos.tick, etAt, ha: st.homeAdv || null, c, ev, mom: { b: Array.from(mm.b, x => (x ? [r3(x.h), r3(x.a)] : [0, 0])), g: mm.g },
+           bench: { home: (st.bench?.home || []).filter(Boolean).map(pdOf), away: (st.bench?.away || []).filter(Boolean).map(pdOf) } };
+}
 export function quickPenShootout(rng) {
   let h = 0, a = 0;
   for (let i = 0; i < 5; i++) { if (rng.u() < 0.75) h++; if (rng.u() < 0.75) a++; }
@@ -145,7 +174,7 @@ export function simTwoLegMatch(rng, homeSkill, awaySkill, homeStyle, awayStyle, 
   if (awayGoals && awayH !== awayA) return result;
   // Aggregate tied (and away goals don't decide) — use L2 ET if it happened, else generate pens
   if (l2.et) { result.et = {home:l2.et.away, away:l2.et.home}; result.agg.home += l2.et.away; result.agg.away += l2.et.home; if (result.agg.home !== result.agg.away) return result; }
-  if (l2.pen) { result.pen = {home:l2.pen.away, away:l2.pen.home}; }
+  if (l2.pen) { result.pen = {home:l2.pen.away, away:l2.pen.home, ...(l2.pen.seq ? { seq: penFlip(l2.pen.seq) } : null)}; }
   else { const p = quickPenShootout(rng); result.pen = { home: p.away, away: p.home }; }
   return result;
 }
@@ -167,7 +196,7 @@ export function simSecondLeg(rng, partial, homeSkill, awaySkill, homeStyle, away
   if (aggH !== aggA) return result;
   if (awayGoals && awayH !== awayA) return result;
   if (l2.et) { result.et = {home:l2.et.away, away:l2.et.home}; result.agg.home += l2.et.away; result.agg.away += l2.et.home; if (result.agg.home !== result.agg.away) return result; }
-  if (l2.pen) { result.pen = {home:l2.pen.away, away:l2.pen.home}; }
+  if (l2.pen) { result.pen = {home:l2.pen.away, away:l2.pen.home, ...(l2.pen.seq ? { seq: penFlip(l2.pen.seq) } : null)}; }
   else { const p = quickPenShootout(rng); result.pen = { home: p.away, away: p.home }; }
   return result;
 }
@@ -390,11 +419,12 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   st.managers = !globalThis.__noManagers;                // a harness can measure the styles without them
   meManagersPreMatch(st, seedInt);
   meInit(st, pitchSlots, r);
-  const out = meFreshOut();
+  const out = meFreshOut(), mom = { b: [], g: [], xg: { home: 0, away: 0 }, gs: { home: 0, away: 0 } };
+  let repEtAt = null;
   if (st.preLog) out.mgrLog = { home: [...(st.preLog.home || [])], away: [...(st.preLog.away || [])] };
   // out.min is what a goal stamps its minute from; without it every scorer reads 0'.
   for (let t = 0; t < ME_MATCH_TICKS + meAdded(st); t++) {
-    out.min = meMinute(t); out.add = meAddedMin(t); meTick(st, r, out);
+    out.min = meMinute(t); out.add = meAddedMin(t); meTick(st, r, out); repMom(mom, st, out);
     if (globalThis.__simTick) globalThis.__simTick(st, out); }                     // a harness watching the pitch; the app never sets it
   const ftH = out.goals.home, ftA = out.goals.away;
   let et = null, pen = null;
@@ -406,13 +436,13 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
     for (let t = 0; t < etLen + Math.max(0, meAdded(st) - etAdd0); t++) {
       out.min = 90 + Math.min(30, Math.floor(t / (ME_MATCH_TICKS / 90)));
       out.add = Math.max(0, Math.floor((t - etLen) / ME_MATCH_TICKS * 90));
-      meTick(st, r, out); }
-    void etAt;
+      meTick(st, r, out); repMom(mom, st, out); }
+    repEtAt = etAt;
     if (out.goals.home !== ftH || out.goals.away !== ftA)
       et = { home: out.goals.home - ftH, away: out.goals.away - ftA };
     if (out.goals.home === out.goals.away) {
       const sh = meShootout(st, r, out, 40);
-      if (sh) pen = { home: sh.home ?? 0, away: sh.away ?? 0 };
+      if (sh) pen = { home: sh.home ?? 0, away: sh.away ?? 0, ...(sh.seq?.length ? { seq: sh.seq } : null) };
     }
   }
   meFinalise(st);
@@ -431,7 +461,8 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   // engine object. The object itself carries the brain's memory and plans, about 160KB a match in a tournament's save,
   // so a group stage of 32 sides ran out of browser storage in its second round.
   const PD = ["name", "fullName", "pos", "ovr", "ovr0", "sub", "_onAt", "_offAt", "mins", "goals", "assists", "rating", "yc", "rc",
-              "rcVariant", "inj", "injSev", "injPart", "hurt", "passOk", "prog", "cc", "defActs", "saves", "stamina"];
+              "rcVariant", "inj", "injSev", "injPart", "hurt", "passOk", "prog", "cc", "defActs", "saves", "stamina",
+              "rid", "spos", "own", "inGoal", "_bd", "_bd0", "injLen", "hurtMin", "hurtAdd", "hurtDx"];
   const pdOf = (p) => { const o = {}; for (const k of PD) if (p[k] !== undefined) o[k] = p[k]; return o; };
   // Each side's match figures for its report (the season file, src/data/seasonfile.js): read off counters the match
   // keeps anyway, nothing new measured. Possession is each side's share of the match's possession count.
@@ -443,7 +474,8 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
            team: { home: teamOf("home"), away: teamOf("away") },
            scorers: out.scorers || { home: [], away: [] },
            ogs: out.ogs || { home: [], away: [] },
-           playerData: { home: allP("home").map(pdOf), away: allP("away").map(pdOf) } };
+           playerData: { home: allP("home").map(pdOf), away: allP("away").map(pdOf) },
+           rep: repOf(st, out, mom, repEtAt, pdOf) };
 }
 
 // THE ONE DOOR INTO THE ENGINE FROM ANOTHER THREAD. Everything a fixture needs arrives as plain

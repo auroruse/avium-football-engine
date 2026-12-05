@@ -1981,6 +1981,7 @@ export function mePkTally(s, out, pk, side) {
   // Read whether it scored BEFORE putting the counter back, or the answer is always no.
   const scored = pk.how === "scored";
   if (scored) pk.sc[side]++;
+  (pk.seq ||= []).push([side === "home" ? "h" : "a", tk?.fullName || tk?.name || "", scored ? 1 : 0]);
   out.goals[side] = pk.g0; out.shots[side] = pk.s0;
   // ...nor in the match's own records. The scorer list is truncated for the same reason the two
   // counters above are: a converted kick was otherwise leaking into the report as a 120th-minute
@@ -2014,7 +2015,8 @@ export function mePkTally(s, out, pk, side) {
 }
 
 export function mePkResult(pk) {
-  return { home: pk.sc.home, away: pk.sc.away, kicks: pk.taken.home + pk.taken.away,
+  // seq: every kick in the order taken, [side "h" or "a", taker, 1 scored or 0], for the match report.
+  return { home: pk.sc.home, away: pk.sc.away, kicks: pk.taken.home + pk.taken.away, seq: (pk.seq || []).slice(),
            winner: pk.sc.home === pk.sc.away ? null : (pk.sc.home > pk.sc.away ? "home" : "away") };
 }
 
