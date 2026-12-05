@@ -1,4 +1,5 @@
 [
+{"id":"318207d8","by":"auroruse","at":"2026-12-05T16:36:16.705Z","what":"save","changes":[{"kind":"teams","id":"t0217","name":"Shimonosaki Marina","field":"name","from":"Shimonosaki Marina","to":"Kaname Marina"},{"kind":"teams","id":"t0217","name":"Shimonosaki Marina","field":"code","from":"SHM","to":"MAR"}]},
 {"id":"2b9ce845","by":"auroruse","at":"2026-12-05T16:28:39.350Z","what":"save","changes":[{"kind":"teams","id":"t0246","name":"Chūkyō Kōbusho","field":"name","from":"Chūkyō Kōbusho","to":"Miyako Hanamoto"},{"kind":"teams","id":"t0246","name":"Chūkyō Kōbusho","field":"code","from":"KOB","to":"MYK"}]},
 {"id":"7db2735c","by":"auroruse","at":"2026-12-05T16:27:28.957Z","what":"save","changes":[{"kind":"teams","id":"t0241","name":"SC Rapid Ōtase","field":"name","from":"SC Rapid Ōtase","to":"Racing Club Ōtase"}]},
 {"id":"c5487a62","by":"auroruse","at":"2026-12-05T16:22:42.436Z","what":"save","changes":[{"kind":"teams","id":"t0214","name":"Kamabuchi Centauro","field":"name","from":"Kamabuchi Centauro","to":"Tenma Kamabuchi"}]},
