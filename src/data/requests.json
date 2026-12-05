@@ -1,53 +1,9 @@
 [
  {
   "by": "vlxq2",
-  "at": "2026-12-03T10:57:44.577Z",
+  "at": "2026-12-05T00:24:21.644Z",
   "approved": [],
-  "id": "ad8d8a65",
-  "kind": "deal",
-  "team": "t0051",
-  "teamName": "Stade Bordigal",
-  "sides": [
-   "t0051",
-   "t0055"
-  ],
-  "names": {
-   "t0051": "Stade Bordigal",
-   "t0055": "Club Aviación"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1405",
-    "to": "t0051",
-    "fee": 8800000
-   },
-   {
-    "kind": "player",
-    "id": "p0853",
-    "to": "t0055",
-    "fee": 1800000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0055": []
-  },
-  "locks": [
-   "p:p1405",
-   "p:p0853"
-  ],
-  "declined": {
-   "by": "auroruse",
-   "at": "2026-12-03T19:58:26.331Z",
-   "note": ""
-  }
- },
- {
-  "by": "vlxq2",
-  "at": "2026-12-03T11:05:22.486Z",
-  "approved": [],
-  "id": "94538390",
+  "id": "4b6fbebd",
   "kind": "deal",
   "team": "t0046",
   "teamName": "FC Barcino",
@@ -65,12 +21,6 @@
     "id": "p3255",
     "to": "t0046",
     "fee": 15000000
-   },
-   {
-    "kind": "player",
-    "id": "p0782",
-    "to": "t0012",
-    "fee": 7000000
    }
   ],
   "rounds": 1,
@@ -80,59 +30,7 @@
    ]
   },
   "locks": [
-   "p:p3255",
-   "p:p0782"
-  ],
-  "declined": {
-   "by": "mrrv533-creator",
-   "at": "2026-12-03T20:00:08.732Z",
-   "note": ""
-  }
- },
- {
-  "by": "vlxq2",
-  "at": "2026-12-03T11:06:01.148Z",
-  "approved": [],
-  "id": "ed41c9db",
-  "kind": "deal",
-  "team": "t0046",
-  "teamName": "FC Barcino",
-  "sides": [
-   "t0046",
-   "t0002"
-  ],
-  "names": {
-   "t0046": "FC Barcino",
-   "t0002": "Alemannia Haneburg 1900"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0771",
-    "to": "t0046",
-    "fee": 12500000
-   },
-   {
-    "kind": "player",
-    "id": "p3268",
-    "to": "t0002",
-    "fee": 5300000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0002": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0771",
-   "p:p3268"
-  ],
-  "declined": {
-   "by": "mrrv533-creator",
-   "at": "2026-12-03T20:00:35.832Z",
-   "note": ""
-  }
+   "p:p3255"
+  ]
  }
 ]
