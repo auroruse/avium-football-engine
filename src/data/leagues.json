@@ -13,7 +13,7 @@
 {"id":"l0012","name":"Nichirin League Two","nation":"NCH","tier":2,"cup":"Sei'i Tai Shogun Cup","up":2,"playoff":8,"filed":1936},
 {"id":"l0013","name":"Rudanian First League","nation":"RUD","tier":1,"cup":null,"cwc":1,"cws":2,"npc":true},
 {"id":"l0014","name":"Hagbia Haleumi Hashiboniti","nation":"SHI","tier":1,"cup":null,"cws":1,"cwcq":1,"filed":1936},
-{"id":"l0015","name":"Allskyärnskan","nation":"SKJ","tier":1,"cup":null,"cwc":1,"cws":2,"cwcq":1,"filed":1936},
+{"id":"l0015","name":"Allskyärnskan","nation":"SKJ","tier":1,"cup":null,"down":2,"cwc":1,"cws":2,"cwcq":1,"filed":1936},
 {"id":"l0016","name":"Turulországi Felsőliga","nation":"TUR","tier":1,"cup":null,"cwc":1,"cws":2,"cwcq":1,"filed":1936},
 {"id":"l0017","name":"Liga-ye Mellī","nation":"VAR","tier":1,"cup":"Jām-e Mellī","down":1,"relPlayoff":1,"relPlayoffLegs":2,"cupFixed":true,"cwc":1,"cws":2,"cwcq":1,"filed":1936},
 {"id":"l0018","name":"Liga-ye Bālande","nation":"VAR","tier":2,"cup":"Jām-e Mellī","up":1,"playoff":1,"filed":1936},

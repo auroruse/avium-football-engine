@@ -66,5 +66,3295 @@
   "locks": [
    "p:p0005"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-12-05T14:28:42.682Z",
+  "approved": [],
+  "id": "d5c0b69f",
+  "kind": "new",
+  "what": "leagues",
+  "teamName": "Andraskyärnskan",
+  "rec": {
+   "what": "leagues",
+   "nation": "SKJ",
+   "name": "Andraskyärnskan",
+   "tier": 2,
+   "cup": null,
+   "clubs": [
+    {
+     "id": "mx7c53kelxow",
+     "name": "Skyärnia AIK",
+     "code": "SKR",
+     "home": "#0a54b8",
+     "away": "#fbcc02",
+     "stadium": "Strålholms Stadion (22,000)",
+     "location": "Strålholm",
+     "group": "Andraskyärnskan",
+     "formation": "4-4-2",
+     "timeWasting": "Never",
+     "manager": "m0181",
+     "squad": [
+      "p3980",
+      "p4066",
+      {
+       "name": "Eufronio TOMASSI",
+       "nat": "SKJ",
+       "born": "1912-08-05",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Linus FÄLTSKOG",
+       "nat": "SKJ",
+       "born": "1916-05-28",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 71
+      },
+      {
+       "name": "Håkan MALMGREN",
+       "nat": "SKJ",
+       "born": "1905-01-24",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 75,
+       "badges": [
+        "disguise:2"
+       ]
+      },
+      {
+       "name": "Ingemar EKLUND",
+       "nat": "SKJ",
+       "born": "1912-10-10",
+       "pos": [
+        "LM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "longball"
+       ]
+      },
+      {
+       "name": "Volodymyr DUDNYK",
+       "nat": "SYL",
+       "born": "1908-02-02",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 72,
+       "badges": [
+        "closesdown:1"
+       ]
+      },
+      {
+       "name": "Arthur CALLAHAN",
+       "nat": "SAL",
+       "born": "1915-02-17",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "shouldercheck:1"
+       ]
+      },
+      {
+       "name": "Rolf VAN WINKLE",
+       "nat": "SKJ",
+       "born": "1917-05-27",
+       "pos": [
+        "RM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "firsttouch:1"
+       ]
+      },
+      {
+       "name": "James HALBERDIER",
+       "nat": "HOL",
+       "born": "1915-01-10",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 75,
+       "badges": [
+        "vision:1",
+        "poacher:1"
+       ]
+      },
+      {
+       "name": "Walther SÖLDNER",
+       "nat": "SKJ",
+       "born": "1916-07-16",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 73,
+       "badges": [
+        "relentless:1"
+       ]
+      },
+      {
+       "name": "Albin WINBLAD",
+       "nat": "SKJ",
+       "born": "1908-06-04",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Thomas JONSSON",
+       "nat": "SKJ",
+       "born": "1904-10-29",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Denis SUVOROV",
+       "nat": "RUD",
+       "born": "1913-04-19",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Julian EKMAN",
+       "nat": "SKJ",
+       "born": "1905-07-25",
+       "pos": [
+        "LM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Malte ODENBERG",
+       "nat": "SKJ",
+       "born": "1909-09-24",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Karl ÖBERG",
+       "nat": "SKJ",
+       "born": "1906-07-28",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 70,
+       "badges": [
+        "finisher:1",
+        "greedy:1"
+       ]
+      },
+      {
+       "name": "Lauritz BJERG",
+       "nat": "SKJ",
+       "born": "1907-11-08",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 67
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7drdsq4gyi",
+     "name": "Slottstadens BK",
+     "code": "STS",
+     "home": "#630cba",
+     "away": "#ffffff",
+     "stadium": "Kungsgärdet (13,500)",
+     "location": "Kjellberg",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": "m0337",
+     "squad": [
+      "p3616",
+      "p5774",
+      {
+       "name": "Karl OSSLER",
+       "nat": "SKJ",
+       "born": "1913-11-26",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 73,
+       "badges": [
+        "blocker:1"
+       ]
+      },
+      {
+       "name": "Friedrich TÖPFER",
+       "nat": "ALE",
+       "born": "1909-11-06",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Gudmund HOEL",
+       "nat": "SKJ",
+       "born": "1916-10-24",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Frode DAHLING",
+       "nat": "SKJ",
+       "born": "1910-01-08",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 72,
+       "badges": [
+        "tikitaka"
+       ]
+      },
+      {
+       "name": "Jim MILTON",
+       "nat": "SAL",
+       "born": "1901-11-29",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "composed"
+       ]
+      },
+      {
+       "name": "Ernst HERMANSSON",
+       "nat": "SKJ",
+       "born": "1914-11-29",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Mikael EIKELI",
+       "nat": "SKJ",
+       "born": "1910-10-21",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 71,
+       "badges": [
+        "strong:1"
+       ]
+      },
+      {
+       "name": "Stig ROSENQVIST",
+       "nat": "SKJ",
+       "born": "1910-06-07",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 75,
+       "badges": [
+        "rapid:1",
+        "longshot:1"
+       ]
+      },
+      {
+       "name": "Tymon KRÓLAK",
+       "nat": "SKJ",
+       "born": "1913-11-12",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 70,
+       "badges": [
+        "drawsfoul:1"
+       ]
+      },
+      {
+       "name": "Erich JÄGER",
+       "nat": "ALE",
+       "born": "1908-08-29",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Ove SKOOG",
+       "nat": "SKJ",
+       "born": "1911-03-30",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Hersten HANSSON",
+       "nat": "SKJ",
+       "born": "1915-01-29",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Theodor JACOBSSON",
+       "nat": "SKJ",
+       "born": "1906-05-17",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Edvin MATTISSON",
+       "nat": "SKJ",
+       "born": "1905-02-04",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Nikolas SCAFIADIS",
+       "nat": "AST",
+       "born": "1903-08-21",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Jamshid GOLSHANI",
+       "nat": "VAR",
+       "born": "1908-07-21",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 72,
+       "badges": [
+        "deadball"
+       ]
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dsk984ire",
+     "name": "BK Framåt Hävnia",
+     "code": "FRH",
+     "home": "#085415",
+     "away": "#ffda39",
+     "stadium": "Amager Fælled IP (14,000)",
+     "location": "Hävnia",
+     "group": "Andraskyärnskan",
+     "formation": "4-4-2",
+     "timeWasting": "Never",
+     "manager": "m0101",
+     "squad": [
+      {
+       "name": "Morten HALD",
+       "nat": "SKJ",
+       "born": "1910-03-25",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 74,
+       "badges": [
+        "shotstopper"
+       ]
+      },
+      {
+       "name": "Bruno VILLUMSEN",
+       "nat": "SKJ",
+       "born": "1906-02-17",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 71,
+       "badges": [
+        "tackler"
+       ]
+      },
+      {
+       "name": "Luciano DE SÁ",
+       "surname": "de Sá",
+       "nat": "ASK",
+       "born": "1912-05-19",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 75,
+       "badges": [
+        "tackler:2"
+       ]
+      },
+      {
+       "name": "Margus OJA",
+       "nat": "KAR",
+       "born": "1917-03-09",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "ridestackles:1"
+       ]
+      },
+      {
+       "name": "Simon EDSTRÖM",
+       "nat": "SKJ",
+       "born": "1915-06-29",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Rasmus LINDELÖF",
+       "nat": "SKJ",
+       "born": "1908-08-27",
+       "pos": [
+        "LM"
+       ],
+       "ovr": 70
+      },
+      {
+       "name": "Allan HOUGAARD",
+       "nat": "SKJ",
+       "born": "1916-05-20",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Josef KABUA",
+       "nat": "SKJ",
+       "born": "1914-01-24",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Gaspard CHAUSSON",
+       "nat": "ARV",
+       "born": "1904-07-11",
+       "pos": [
+        "RM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "composed"
+       ]
+      },
+      {
+       "name": "Mikkel REE",
+       "nat": "SKJ",
+       "born": "1909-09-27",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 73,
+       "badges": [
+        "rapid:1"
+       ]
+      },
+      {
+       "name": "Andrey LITVINOV",
+       "nat": "RUD",
+       "born": "1916-09-09",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "David KJÆRSGAARD",
+       "nat": "SKJ",
+       "born": "1915-11-28",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Moses GREENE",
+       "nat": "ELV",
+       "born": "1911-08-08",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Tomas FRIIS",
+       "nat": "SKJ",
+       "born": "1912-10-16",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Jørn ROHDE",
+       "nat": "SKJ",
+       "born": "1909-03-11",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Magnus AFZELIUS",
+       "nat": "SKJ",
+       "born": "1917-04-01",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Valter OLANDER",
+       "nat": "SKJ",
+       "born": "1913-06-24",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Jack RAINIER",
+       "nat": "ELV",
+       "born": "1905-05-21",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 68
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dt4sjwt2b",
+     "name": "Vindviks BoIS",
+     "code": "VVK",
+     "home": "#2b005b",
+     "away": "#c40062",
+     "stadium": "Vindviks Idrottsplats (12,000)",
+     "location": "Vindvik",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mx7p2qq9di5f",
+      "name": "Sigbjørn OIE",
+      "nat": "SKJ",
+      "born": "1889-06-29",
+      "style": "gegenpress",
+      "ovr": 70
+     },
+     "squad": [
+      {
+       "name": "Adrian MALMQUIST",
+       "nat": "SKJ",
+       "born": "1909-11-25",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 70,
+       "badges": [
+        "quickrelease:1"
+       ]
+      },
+      {
+       "name": "Dagfinn FOSSEN",
+       "nat": "SKJ",
+       "born": "1916-03-21",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 72,
+       "badges": [
+        "tikitaka"
+       ]
+      },
+      {
+       "name": "Bent TORGERSEN",
+       "nat": "SKJ",
+       "born": "1912-01-10",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Antony WOLL",
+       "nat": "SKJ",
+       "born": "1917-01-07",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "drives:1"
+       ]
+      },
+      {
+       "name": "Máhtte BLIND",
+       "nat": "SKJ",
+       "born": "1914-04-25",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 73,
+       "badges": [
+        "interceptor:1"
+       ]
+      },
+      {
+       "name": "Meik SCHÖPFER",
+       "nat": "ALE",
+       "born": "1909-08-07",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 76,
+       "badges": [
+        "disguise:2"
+       ]
+      },
+      {
+       "name": "Fredrik THYGESEN",
+       "nat": "SKJ",
+       "born": "1905-07-18",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "blocker:1"
+       ]
+      },
+      {
+       "name": "Bernt HAWKEN",
+       "nat": "SKJ",
+       "born": "1906-10-08",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Lasse NENONEN",
+       "nat": "KAR",
+       "born": "1904-07-03",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 70,
+       "badges": [
+        "squares:1"
+       ]
+      },
+      {
+       "name": "Reidar MELING",
+       "nat": "SKJ",
+       "born": "1916-03-06",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 74,
+       "badges": [
+        "composed"
+       ]
+      },
+      {
+       "name": "Johan PALMSTRUCH",
+       "nat": "LVO",
+       "born": "1911-06-29",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 73,
+       "badges": [
+        "finisher:1"
+       ]
+      },
+      {
+       "name": "Kjell ASHEIM",
+       "nat": "SKJ",
+       "born": "1917-02-05",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Iwasaki MASAYUKI",
+       "nat": "NCH",
+       "born": "1908-09-17",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Mattias HERMANSSON",
+       "nat": "SKJ",
+       "born": "1913-04-13",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Leiv STORDALEN",
+       "nat": "SKJ",
+       "born": "1903-05-01",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "tackler"
+       ]
+      },
+      {
+       "name": "Gérôme BONHOMME",
+       "nat": "ARV",
+       "born": "1903-04-09",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Henry DEWITT",
+       "surname": "DeWitt",
+       "nat": "ESU",
+       "born": "1915-09-23",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Anders SOHLMANN",
+       "nat": "SKJ",
+       "born": "1905-05-16",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 69
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dtjh6yjfv",
+     "name": "IK Sleipner Nidaros",
+     "code": "SLN",
+     "home": "#ffd626",
+     "away": "#000000",
+     "stadium": "Nidaros Gressbane (11,500)",
+     "location": "Nidaros",
+     "group": "Andraskyärnskan",
+     "formation": "4-2-4",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mx8nqqft7hdm",
+      "name": "Victor VARLAND",
+      "nat": "SKJ",
+      "born": "1882-09-23",
+      "style": "verticaltiki",
+      "ovr": 67
+     },
+     "squad": [
+      {
+       "name": "Maximilian STEINER",
+       "nat": "ALE",
+       "born": "1908-05-18",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 72,
+       "badges": [
+        "strongwrists:1"
+       ]
+      },
+      {
+       "name": "Sverker HENRIKSSON",
+       "nat": "SKJ",
+       "born": "1904-02-10",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Øivind SAND",
+       "nat": "SKJ",
+       "born": "1906-05-03",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "trickster:1"
+       ]
+      },
+      {
+       "name": "Gościsław JANIKOWSKI",
+       "nat": "COR",
+       "born": "1912-12-18",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 74,
+       "badges": [
+        "closesdown:1"
+       ]
+      },
+      {
+       "name": "Even JESPERSEN",
+       "nat": "SKJ",
+       "born": "1910-11-26",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Ivar GRÖNBLOM",
+       "nat": "SKJ",
+       "born": "1916-12-01",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 75,
+       "badges": [
+        "rapid:1",
+        "vision:1"
+       ]
+      },
+      {
+       "name": "Spartaco PICCIRILLO",
+       "nat": "VIC",
+       "born": "1906-11-17",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 73,
+       "badges": [
+        "deadball"
+       ]
+      },
+      {
+       "name": "Stefan RONGSTAD",
+       "nat": "SKJ",
+       "born": "1916-05-29",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 70
+      },
+      {
+       "name": "Vilhelm ERNMAN",
+       "nat": "SKJ",
+       "born": "1912-05-19",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 74,
+       "badges": [
+        "finisher:1",
+        "losesman:1"
+       ]
+      },
+      {
+       "name": "Solomon TURNER",
+       "nat": "ESU",
+       "born": "1909-02-24",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 71,
+       "badges": [
+        "passandmove:1"
+       ]
+      },
+      {
+       "name": "Tyres KROON",
+       "nat": "SKJ",
+       "born": "1909-09-10",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Gertorn BERGH",
+       "nat": "SKJ",
+       "born": "1913-11-01",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Zakarias NORSTRÖM",
+       "nat": "SKJ",
+       "born": "1913-10-15",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Teofil PRUSAK",
+       "nat": "SKJ",
+       "born": "1911-01-20",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Herman VELDE",
+       "nat": "SKJ",
+       "born": "1905-04-19",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "crosser"
+       ]
+      },
+      {
+       "name": "Aleksander SABO",
+       "nat": "SKJ",
+       "born": "1909-04-02",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Nicolai FREDERIKSEN",
+       "nat": "SKJ",
+       "born": "1910-10-16",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Wilmer FRISK",
+       "nat": "SKJ",
+       "born": "1905-04-27",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 68
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7duibws2wa",
+     "name": "Hälsingbergs AIS",
+     "code": "HSB",
+     "home": "#2055a4",
+     "away": "#e83838",
+     "stadium": "Sundsvallen (10,500)",
+     "location": "Hälsingberg",
+     "group": "Andraskyärnskan",
+     "formation": "4-4-2",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mx8t9cbnoicx",
+      "name": "Roland BLOMSTEDT",
+      "nat": "SKJ",
+      "born": "1876-07-21",
+      "style": "balanced",
+      "ovr": 69
+     },
+     "squad": [
+      {
+       "name": "Kusti MANNINEN",
+       "nat": "KAR",
+       "born": "1918-01-09",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 72,
+       "badges": [
+        "shotstopper"
+       ]
+      },
+      {
+       "name": "Valdemar FÄLTSKOG",
+       "nat": "SKJ",
+       "born": "1913-01-16",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "pressresistant:1"
+       ]
+      },
+      {
+       "name": "Rune ODHNER",
+       "nat": "SKJ",
+       "born": "1912-01-05",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 73,
+       "badges": [
+        "tackler"
+       ]
+      },
+      {
+       "name": "Major VIKTOR",
+       "nat": "TUR",
+       "born": "1914-06-20",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 71,
+       "badges": [
+        "quickstep:1"
+       ]
+      },
+      {
+       "name": "Rolf LAGERQUIST",
+       "nat": "SKJ",
+       "born": "1911-04-03",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Thomas SJÖGREN",
+       "nat": "SKJ",
+       "born": "1910-11-02",
+       "pos": [
+        "LM"
+       ],
+       "ovr": 72,
+       "badges": [
+        "crosser"
+       ]
+      },
+      {
+       "name": "Tobias HAMMARSTRÖM",
+       "nat": "SKJ",
+       "born": "1908-07-30",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "tempo:1"
+       ]
+      },
+      {
+       "name": "Swen ABERBACH",
+       "nat": "ALE",
+       "born": "1911-06-28",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Jens VIKOMTE",
+       "nat": "SKJ",
+       "born": "1915-05-25",
+       "pos": [
+        "RM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Rikard ABRAHAMSSON",
+       "nat": "SKJ",
+       "born": "1912-12-01",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 73,
+       "badges": [
+        "longshot:1"
+       ]
+      },
+      {
+       "name": "Natanael LINDEROTH",
+       "nat": "SKJ",
+       "born": "1908-06-23",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 71,
+       "badges": [
+        "strong:1"
+       ]
+      },
+      {
+       "name": "Christer MÖRNER",
+       "nat": "SKJ",
+       "born": "1911-06-19",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Edgar HOLMGREN",
+       "nat": "SKJ",
+       "born": "1915-11-13",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Mads CARSTENSEN",
+       "nat": "SKJ",
+       "born": "1905-03-03",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Per GLEHN",
+       "nat": "ALE",
+       "born": "1909-10-04",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Lukas ÅKERLUND",
+       "nat": "SKJ",
+       "born": "1909-11-12",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Tomas LUNDELL",
+       "nat": "SKJ",
+       "born": "1912-09-25",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Viggo SUNDSTRÖM",
+       "nat": "SKJ",
+       "born": "1916-10-20",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 68
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dv94hngao",
+     "name": "Nimdallr IS",
+     "code": "NIM",
+     "home": "#ff3b00",
+     "away": "#fac815",
+     "stadium": "Dalvallen (8,500)",
+     "location": "Nimdallr",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-2-1",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa0b7w2zrte",
+      "name": "Kolbjørn STAVA",
+      "nat": "SKJ",
+      "born": "1894-05-08",
+      "style": "verticaltiki",
+      "ovr": 68
+     },
+     "squad": [
+      {
+       "name": "Olov ASPELUND",
+       "nat": "SKJ",
+       "born": "1913-10-22",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 71,
+       "badges": [
+        "strongwrists:1"
+       ]
+      },
+      {
+       "name": "Gard OSTENSON",
+       "nat": "SKJ",
+       "born": "1905-07-27",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "interceptor:1"
+       ]
+      },
+      {
+       "name": "Olof HELLQVIST",
+       "nat": "SKJ",
+       "born": "1909-09-09",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Roger BATANERO",
+       "nat": "ASK",
+       "born": "1913-06-08",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Göran PALMCRANTZ",
+       "nat": "SKJ",
+       "born": "1911-07-03",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "longball"
+       ]
+      },
+      {
+       "name": "Frank TEGNÉR",
+       "nat": "SKJ",
+       "born": "1905-07-07",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "tempo:1"
+       ]
+      },
+      {
+       "name": "Love ADELSKÖLD",
+       "nat": "SKJ",
+       "born": "1913-04-21",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "drawsfoul:1"
+       ]
+      },
+      {
+       "name": "Kasper KOBES",
+       "nat": "ALE",
+       "born": "1909-01-10",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Tobias DAVIDSSON",
+       "nat": "SKJ",
+       "born": "1913-07-04",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "squares:1"
+       ]
+      },
+      {
+       "name": "Nemes ÁRON",
+       "nat": "TUR",
+       "born": "1917-05-14",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Karsten LUNN",
+       "nat": "SKJ",
+       "born": "1910-12-24",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 73,
+       "badges": [
+        "finisher:1"
+       ]
+      },
+      {
+       "name": "Liam ODHNER",
+       "nat": "SKJ",
+       "born": "1906-10-20",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Sone GYLLING",
+       "nat": "SKJ",
+       "born": "1914-12-27",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Ögge DRAKENBERG",
+       "nat": "SKJ",
+       "born": "1904-12-17",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Ketil REITEN",
+       "nat": "SKJ",
+       "born": "1904-02-24",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "shouldercheck:1"
+       ]
+      },
+      {
+       "name": "Tobi WEGMANN",
+       "nat": "ALE",
+       "born": "1916-06-13",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Finn FJERSTAD",
+       "nat": "SKJ",
+       "born": "1908-10-21",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 70,
+       "badges": [
+        "squares:1"
+       ]
+      },
+      {
+       "name": "Kenneth BJORGEN",
+       "nat": "SKJ",
+       "born": "1910-10-11",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 67
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dvuqal47c",
+     "name": "IK Smedeværftet",
+     "code": "SVF",
+     "home": "#800040",
+     "away": "#415abe",
+     "stadium": "Værftspladsen (9,000)",
+     "location": "Malmhug",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa2whbwcn2v",
+      "name": "Torsten JAKOBSSON",
+      "nat": "SKJ",
+      "born": "1878-12-31",
+      "style": "wingplay",
+      "ovr": 68
+     },
+     "squad": [
+      {
+       "name": "Joel NEUHÄUSER",
+       "nat": "PON",
+       "born": "1910-03-23",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 70,
+       "badges": [
+        "penstopper:1"
+       ]
+      },
+      {
+       "name": "Sackarias WESTERMARCK",
+       "nat": "SKJ",
+       "born": "1907-02-20",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "interceptor:1"
+       ]
+      },
+      {
+       "name": "Otto HEIDENSTAM",
+       "nat": "SKJ",
+       "born": "1912-02-24",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Gregers ASMUSSEN",
+       "nat": "SKJ",
+       "born": "1915-07-08",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 71,
+       "badges": [
+        "manon:1"
+       ]
+      },
+      {
+       "name": "Henryk JAŻDŻEWSKI",
+       "nat": "COR",
+       "born": "1903-04-27",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Anton HUNDERTWASSER",
+       "nat": "ALE",
+       "born": "1916-02-26",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "quickstep:1"
+       ]
+      },
+      {
+       "name": "Arne LJUNG",
+       "nat": "SKJ",
+       "born": "1906-02-23",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Leon SPEARMAN",
+       "nat": "ESU",
+       "born": "1917-08-25",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "drawsfoul:1"
+       ]
+      },
+      {
+       "name": "Edvard STEFFENSEN",
+       "nat": "SKJ",
+       "born": "1914-10-06",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 72,
+       "badges": [
+        "squares:1"
+       ]
+      },
+      {
+       "name": "Thyge NICOLAISEN",
+       "nat": "SKJ",
+       "born": "1907-12-29",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 71,
+       "badges": [
+        "relentless:1",
+        "hothead:1"
+       ]
+      },
+      {
+       "name": "Jean-Joël BAILLIEU",
+       "nat": "ARV",
+       "born": "1905-04-19",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 71,
+       "badges": [
+        "poacher:1"
+       ]
+      },
+      {
+       "name": "Gjöl RIKARDSSON",
+       "nat": "SKJ",
+       "born": "1913-03-09",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Oskar SANDSTRÖM",
+       "nat": "SKJ",
+       "born": "1909-09-01",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Timo LITMANEN",
+       "nat": "KAR",
+       "born": "1905-11-29",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Ebbe PETTERSSON",
+       "nat": "SKJ",
+       "born": "1912-12-29",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Gunnar REINERTSEN",
+       "nat": "SKJ",
+       "born": "1901-01-26",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 72,
+       "badges": [
+        "pressresistant:1"
+       ]
+      },
+      {
+       "name": "Kubilay BASARAN",
+       "nat": "SEL",
+       "born": "1906-07-20",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 70,
+       "badges": [
+        "aerial:1"
+       ]
+      },
+      {
+       "name": "André HOLMLUND",
+       "nat": "SKJ",
+       "born": "1910-09-14",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 68
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dwktsipor",
+     "name": "Tjärholm IK",
+     "code": "TJH",
+     "home": "#800000",
+     "away": "#ffffff",
+     "stadium": "Tjärholms IP (8,000)",
+     "location": "Strålholm",
+     "group": "Andraskyärnskan",
+     "formation": "4-4-2",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa3dwfpcrf3",
+      "name": "Alf FAGERUDD",
+      "nat": "SKJ",
+      "born": "1886-10-31",
+      "style": "routeone",
+      "ovr": 70
+     },
+     "squad": [
+      {
+       "name": "Filip FORSLUND",
+       "nat": "SKJ",
+       "born": "1905-01-03",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 70,
+       "badges": [
+        "shotstopper"
+       ]
+      },
+      {
+       "name": "Natanael SUNDIN",
+       "nat": "SKJ",
+       "born": "1915-06-25",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Karl SANDELL",
+       "nat": "SKJ",
+       "born": "1906-03-02",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 73,
+       "badges": [
+        "firsttouch:1"
+       ]
+      },
+      {
+       "name": "Krister SÖDERHOLM",
+       "nat": "SKJ",
+       "born": "1908-01-23",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 71,
+       "badges": [
+        "interceptor:1"
+       ]
+      },
+      {
+       "name": "Astrad TEGNÉR",
+       "nat": "SKJ",
+       "born": "1911-03-29",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Viljam PULKKINEN",
+       "nat": "KAR",
+       "born": "1915-02-10",
+       "pos": [
+        "LM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "trickster:1"
+       ]
+      },
+      {
+       "name": "Mattias CRUSENSTOLPE",
+       "nat": "SKJ",
+       "born": "1910-08-21",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Sebastian ÅGREN",
+       "nat": "SKJ",
+       "born": "1913-03-22",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Jonathon BONNER",
+       "nat": "ELV",
+       "born": "1909-04-02",
+       "pos": [
+        "RM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "drawsfoul:1"
+       ]
+      },
+      {
+       "name": "Malte SCHAUMAN",
+       "nat": "SKJ",
+       "born": "1909-04-05",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 72,
+       "badges": [
+        "longshot:1"
+       ]
+      },
+      {
+       "name": "Andreas WAHLSTRÖM",
+       "nat": "SKJ",
+       "born": "1914-06-12",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Bo CEDER",
+       "nat": "SKJ",
+       "born": "1915-08-11",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Fardhe BRODD",
+       "nat": "SKJ",
+       "born": "1916-08-18",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Vilhelm DEGERMARK",
+       "nat": "SKJ",
+       "born": "1915-11-26",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Jens STENMARK",
+       "nat": "SKJ",
+       "born": "1908-04-12",
+       "pos": [
+        "RM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Arendt SUNDSTRÖM",
+       "nat": "SKJ",
+       "born": "1917-07-06",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Hermê FELEK",
+       "nat": "ADV",
+       "born": "1907-06-07",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Nicklas LJUNG",
+       "nat": "SKJ",
+       "born": "1910-11-23",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 67
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dwvs2rdw7",
+     "name": "Mynteholms IFK",
+     "code": "MTH",
+     "home": "#ff1515",
+     "away": "#fcde10",
+     "stadium": "Mynteholms Idrottspark (9,500)",
+     "location": "Strålholm",
+     "group": "Andraskyärnskan",
+     "formation": "4-2-3-1",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa4zbl75p5s",
+      "name": "Valdemar WIDFORSS",
+      "nat": "SKJ",
+      "born": "1890-08-21",
+      "style": "possession",
+      "ovr": 68
+     },
+     "squad": [
+      {
+       "name": "Ingvar HEDMAN",
+       "nat": "SKJ",
+       "born": "1906-01-25",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 72,
+       "badges": [
+        "safehands:1"
+       ]
+      },
+      {
+       "name": "Gustaf SPARRE",
+       "nat": "SKJ",
+       "born": "1910-10-16",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Theo WAHLSTRÖM",
+       "nat": "SKJ",
+       "born": "1903-12-11",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 72,
+       "badges": [
+        "lastditch:1"
+       ]
+      },
+      {
+       "name": "Osip KHABALOV",
+       "nat": "RUD",
+       "born": "1910-08-18",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Geir EGE",
+       "nat": "SKJ",
+       "born": "1914-11-14",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Svante OLANDER",
+       "nat": "SKJ",
+       "born": "1909-02-08",
+       "pos": [
+        "DM"
+       ],
+       "ovr": 71,
+       "badges": [
+        "tackler"
+       ]
+      },
+      {
+       "name": "Antonin MITTERMAIER",
+       "nat": "ALE",
+       "born": "1911-06-17",
+       "pos": [
+        "DM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "pressresistant:1"
+       ]
+      },
+      {
+       "name": "Fardhe BERGH",
+       "nat": "SKJ",
+       "born": "1915-08-31",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 71
+      },
+      {
+       "name": "Elton JOHANSSON",
+       "nat": "SKJ",
+       "born": "1912-04-17",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Martin QVIST",
+       "nat": "SKJ",
+       "born": "1912-08-13",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Valter BENGTSSON",
+       "nat": "SKJ",
+       "born": "1908-12-18",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 73,
+       "badges": [
+        "finisher:1"
+       ]
+      },
+      {
+       "name": "Manousos DIMITRIEAS",
+       "nat": "AST",
+       "born": "1910-09-06",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Erengisle BERGH",
+       "nat": "SKJ",
+       "born": "1911-03-20",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Erik ISAKSSON",
+       "nat": "SKJ",
+       "born": "1912-05-05",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Albert HOLM",
+       "nat": "SKJ",
+       "born": "1916-07-09",
+       "pos": [
+        "DM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Tore OHLSSON",
+       "nat": "SKJ",
+       "born": "1916-07-26",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Vensel MOLANDER",
+       "nat": "SKJ",
+       "born": "1904-04-22",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 72,
+       "badges": [
+        "ontherun:1"
+       ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dxrf3di16",
+     "name": "Druskiviks FF",
+     "code": "DSV",
+     "home": "#000000",
+     "away": "#f5d20a",
+     "stadium": "Kustvallen (8,500)",
+     "location": "Druskivik",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa5fr6j3jhx",
+      "name": "Knud SOMMER",
+      "nat": "SKJ",
+      "born": "1885-01-31",
+      "style": "wingplay",
+      "ovr": 67
+     },
+     "squad": [
+      {
+       "name": "Gunnar MALMBERG",
+       "nat": "SKJ",
+       "born": "1908-06-24",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 70,
+       "badges": [
+        "commanding"
+       ]
+      },
+      {
+       "name": "Rune SJÖSTRÖM",
+       "nat": "SKJ",
+       "born": "1904-05-25",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Harald HOPP",
+       "nat": "SKJ",
+       "born": "1912-07-06",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 70,
+       "badges": [
+        "disciplined:1"
+       ]
+      },
+      {
+       "name": "Robert BERGIUS",
+       "nat": "SKJ",
+       "born": "1908-01-08",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Lennart OHLY",
+       "nat": "SKJ",
+       "born": "1909-06-10",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Arttur SAVELA",
+       "nat": "KAR",
+       "born": "1908-11-23",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "tikitaka"
+       ]
+      },
+      {
+       "name": "Calle HEDMAN",
+       "nat": "SKJ",
+       "born": "1911-08-23",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Lars HAAGENSEN",
+       "nat": "SKJ",
+       "born": "1916-03-03",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "passandmove:1"
+       ]
+      },
+      {
+       "name": "Darwin PICKMAN",
+       "nat": "HOL",
+       "born": "1911-07-26",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 72,
+       "badges": [
+        "poacher:1"
+       ]
+      },
+      {
+       "name": "Johan HOLGERSSON",
+       "nat": "SKJ",
+       "born": "1914-04-22",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 71,
+       "badges": [
+        "strong:1"
+       ]
+      },
+      {
+       "name": "Manuele TESSITORE",
+       "nat": "VIC",
+       "born": "1914-12-15",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 72,
+       "badges": [
+        "poacher:1"
+       ]
+      },
+      {
+       "name": "Adrian LIGÜERRE",
+       "nat": "ASK",
+       "born": "1906-11-01",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Tomas VÖLKER",
+       "nat": "SKJ",
+       "born": "1906-07-16",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Karl FREDHOLM",
+       "nat": "SKJ",
+       "born": "1911-03-29",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Viktor LARSSON",
+       "nat": "SKJ",
+       "born": "1909-08-03",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Gustav HEDLUND",
+       "nat": "SKJ",
+       "born": "1916-08-30",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Rasmus DRAKENBERG",
+       "nat": "SKJ",
+       "born": "1914-05-22",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Jarmo ANTTILA",
+       "nat": "KAR",
+       "born": "1906-10-25",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Vidar JOHANSSON",
+       "nat": "SKJ",
+       "born": "1917-04-25",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 68
+      },
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dy64y0ngk",
+     "name": "Sjöbo GoIF",
+     "code": "SJB",
+     "home": "#009f00",
+     "away": "#0080c0",
+     "stadium": "Sjöbo Idrottsplats (5,500)",
+     "location": "Sjöbo",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa6mklygcpc",
+      "name": "Hindrik ROSENBLAD",
+      "nat": "SKJ",
+      "born": "1885-06-17",
+      "style": "balanced",
+      "ovr": 66
+     },
+     "squad": [
+      {
+       "name": "Emmanuel HEDBERG",
+       "nat": "SKJ",
+       "born": "1912-03-20",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Sigge LUNDSTRÖM",
+       "nat": "SKJ",
+       "born": "1911-09-12",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Arfast MATTISSON",
+       "nat": "SKJ",
+       "born": "1906-02-21",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Bo LINDROTH",
+       "nat": "SKJ",
+       "born": "1915-07-21",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Gertorn EKDAL",
+       "nat": "SKJ",
+       "born": "1910-03-13",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Tobias BJÖRK",
+       "nat": "SKJ",
+       "born": "1913-02-24",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Niklas LAGERFELD",
+       "nat": "SKJ",
+       "born": "1910-06-22",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Velam ERIKSSON",
+       "nat": "SKJ",
+       "born": "1903-05-04",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Andre TEICHMÜLLER",
+       "nat": "ALE",
+       "born": "1911-08-16",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 70,
+       "badges": [
+        "squares:1"
+       ]
+      },
+      {
+       "name": "Lukas SÖDERBERG",
+       "nat": "SKJ",
+       "born": "1916-07-01",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Steffen SAKS",
+       "nat": "ALE",
+       "born": "1908-10-15",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Stefan GRAVERSEN",
+       "nat": "SKJ",
+       "born": "1910-09-12",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Ingemar LINDGREN",
+       "nat": "SKJ",
+       "born": "1914-09-10",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Hampus MAGNUSON",
+       "nat": "SKJ",
+       "born": "1907-07-06",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Gertorn NASLUND",
+       "nat": "SKJ",
+       "born": "1905-02-12",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 63
+      },
+      {
+       "name": "Roland PALMGREN",
+       "nat": "SKJ",
+       "born": "1911-04-29",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Ragnar BORG",
+       "nat": "SKJ",
+       "born": "1908-10-15",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Gabriel ROSENQVIST",
+       "nat": "SKJ",
+       "born": "1907-03-04",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Håkan QUIST",
+       "nat": "SKJ",
+       "born": "1910-08-30",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 66
+      },
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dyneokrlh",
+     "name": "Sadets Bruks-IK",
+     "code": "SAD",
+     "home": "#00a4f2",
+     "away": "#0000a0",
+     "stadium": "Bruksvallen (5,000)",
+     "location": "Sadet",
+     "group": "Andraskyärnskan",
+     "formation": "5-3-2",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa78jf21y1a",
+      "name": "Alvin FORSBERG",
+      "nat": "SKJ",
+      "born": "1895-01-11",
+      "style": "counterattack",
+      "ovr": 66
+     },
+     "squad": [
+      {
+       "name": "Alfred ÅBERG",
+       "nat": "SKJ",
+       "born": "1913-10-16",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Ludvig HELLQVIST",
+       "nat": "SKJ",
+       "born": "1916-07-06",
+       "pos": [
+        "LWB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Kalle GÖRANSSON",
+       "nat": "SKJ",
+       "born": "1907-10-30",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Anders SVENSSON",
+       "nat": "SKJ",
+       "born": "1915-07-19",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Bertil AALBERG",
+       "nat": "SKJ",
+       "born": "1903-12-26",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Isak GRÖNBERG",
+       "nat": "SKJ",
+       "born": "1906-11-29",
+       "pos": [
+        "RWB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Alfred FREDHOLM",
+       "nat": "SKJ",
+       "born": "1910-05-22",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Josef EDELSTEIN",
+       "nat": "ALE",
+       "born": "1907-12-13",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Gärdar SÖDERHOLM",
+       "nat": "SKJ",
+       "born": "1917-04-26",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Jens AUGUSTSSON",
+       "nat": "SKJ",
+       "born": "1917-08-19",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 70,
+       "badges": [
+        "poacher:1"
+       ]
+      },
+      {
+       "name": "Segol NASTLUND",
+       "nat": "SKJ",
+       "born": "1906-07-12",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Mikael MARKLUND",
+       "nat": "SKJ",
+       "born": "1910-01-26",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 63
+      },
+      {
+       "name": "Simon SIMONSSON",
+       "nat": "SKJ",
+       "born": "1916-04-24",
+       "pos": [
+        "LWB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Vensel BERGH",
+       "nat": "SKJ",
+       "born": "1907-12-27",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Joacim HANSSON",
+       "nat": "SKJ",
+       "born": "1916-10-23",
+       "pos": [
+        "RWB"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Sverker GUSTAFSON",
+       "nat": "SKJ",
+       "born": "1917-10-09",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 63
+      },
+      {
+       "name": "Valter OHLSSON",
+       "nat": "SKJ",
+       "born": "1914-07-12",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Viggo FORSMAN",
+       "nat": "SKJ",
+       "born": "1908-11-15",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Frank BLOMQVIST",
+       "nat": "SKJ",
+       "born": "1917-11-27",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 64
+      },
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7dz9onkdr6",
+     "name": "Møllebakken BK",
+     "code": "MLB",
+     "home": "#ff0909",
+     "away": "#8c0000",
+     "stadium": "Møllebakken Stadion (10,000)",
+     "location": "Århaus",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa7ocf7998u",
+      "name": "Allan LUDVIGSEN",
+      "nat": "SKJ",
+      "born": "1897-11-12",
+      "style": "verticaltiki",
+      "ovr": 69
+     },
+     "squad": [
+      {
+       "name": "William LINDHOLM",
+       "nat": "SKJ",
+       "born": "1906-07-30",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Michel KNUDSEN",
+       "nat": "SKJ",
+       "born": "1914-05-09",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Bertram BERTELSEN",
+       "nat": "SKJ",
+       "born": "1905-02-24",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Andreas NORDLUND",
+       "nat": "SKJ",
+       "born": "1910-09-10",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Nataniel LAGERLÖF",
+       "nat": "SKJ",
+       "born": "1914-11-29",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Frans SVENNINGSEN",
+       "nat": "SKJ",
+       "born": "1907-07-11",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 72,
+       "badges": [
+        "firsttouch:1"
+       ]
+      },
+      {
+       "name": "Ored HJORTSBERG",
+       "nat": "SKJ",
+       "born": "1913-09-05",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Oliver BJERREGAARD",
+       "nat": "SKJ",
+       "born": "1907-12-28",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Frederick BROWN",
+       "nat": "ELV",
+       "born": "1905-10-05",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 70,
+       "badges": [
+        "rapid:1"
+       ]
+      },
+      {
+       "name": "Jonas HVIID",
+       "nat": "SKJ",
+       "born": "1913-06-30",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 70,
+       "badges": [
+        "finisher:1"
+       ]
+      },
+      {
+       "name": "Knud BRØNDUM",
+       "nat": "SKJ",
+       "born": "1915-09-15",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 70,
+       "badges": [
+        "longball"
+       ]
+      },
+      {
+       "name": "Magnus HØYER",
+       "nat": "SKJ",
+       "born": "1904-06-12",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Maciej TRUCHAN",
+       "nat": "COR",
+       "born": "1914-04-05",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Bendt ERICHSEN",
+       "nat": "SKJ",
+       "born": "1905-06-30",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Ejvind STEFFENSEN",
+       "nat": "SKJ",
+       "born": "1904-08-06",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Johan KOTZEBUE",
+       "nat": "LVO",
+       "born": "1913-11-20",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Georg ERNMAN",
+       "nat": "SKJ",
+       "born": "1906-06-25",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Kasper EGNELL",
+       "nat": "SKJ",
+       "born": "1909-06-08",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 67
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7e0i1xi285",
+     "name": "IF Thor Sverd",
+     "code": "THS",
+     "home": "#dc1d01",
+     "away": "#fcb103",
+     "stadium": "Exercisfältet (7,500)",
+     "location": "Sverd",
+     "group": "Andraskyärnskan",
+     "formation": "4-2-3-1",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa993q6a11c",
+      "name": "Tommy HULTGREN",
+      "nat": "SKJ",
+      "born": "1885-03-02",
+      "style": "gegenpress",
+      "ovr": null
+     },
+     "squad": [
+      {
+       "name": "Emil LJUNGBERG",
+       "nat": "SKJ",
+       "born": "1910-10-13",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Gjur DAHL",
+       "nat": "SKJ",
+       "born": "1912-11-20",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Ove MALMQUIST",
+       "nat": "SKJ",
+       "born": "1908-07-22",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Gustaf EGNELL",
+       "nat": "SKJ",
+       "born": "1915-02-17",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Hjalmar ASMUSSEN",
+       "nat": "SKJ",
+       "born": "1913-06-20",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 68
+      },
+      {
+       "name": "Gorm HOFFMANN",
+       "nat": "SKJ",
+       "born": "1914-10-18",
+       "pos": [
+        "DM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Bernard MIŠALKO",
+       "nat": "ALE",
+       "born": "1914-09-18",
+       "pos": [
+        "DM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Thorkild HOFFMANN",
+       "nat": "SKJ",
+       "born": "1915-06-18",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 70,
+       "badges": [
+        "relentless:1"
+       ]
+      },
+      {
+       "name": "Aksel MORTENSEN",
+       "nat": "SKJ",
+       "born": "1917-06-09",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Serhij ROMANYUK",
+       "nat": "RUD",
+       "born": "1903-05-28",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Elo DUE",
+       "nat": "SKJ",
+       "born": "1909-11-25",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 69
+      },
+      {
+       "name": "Örjan DAHLSTRÖM",
+       "nat": "SKJ",
+       "born": "1917-02-21",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Ronnie THYGESEN",
+       "nat": "SKJ",
+       "born": "1907-10-16",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Andreas BORUP",
+       "nat": "SKJ",
+       "born": "1910-04-26",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Alois KRAUSER",
+       "nat": "SKJ",
+       "born": "1903-11-01",
+       "pos": [
+        "DM"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Fardhe VIKSTRÖM",
+       "nat": "SKJ",
+       "born": "1909-02-18",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Vagn HENNINGSEN",
+       "nat": "SKJ",
+       "born": "1904-05-05",
+       "pos": [
+        "AM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Lauritz BUNDGAARD",
+       "nat": "SKJ",
+       "born": "1916-07-02",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 66
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "mx7e141izm00",
+     "name": "IK Arcturus",
+     "code": "ARC",
+     "home": "#000040",
+     "away": "#4a4aff",
+     "stadium": "Norrvallen (4,000)",
+     "location": "Arcturus",
+     "group": "Andraskyärnskan",
+     "formation": "4-3-3",
+     "timeWasting": "Never",
+     "manager": {
+      "id": "mxa9xt95tq8t",
+      "name": "Christopher WOLD",
+      "nat": "SKJ",
+      "born": "1882-03-13",
+      "style": "counterattack",
+      "ovr": 65
+     },
+     "squad": [
+      {
+       "name": "Joona KOIVISTO",
+       "nat": "KAR",
+       "born": "1909-05-12",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 71,
+       "badges": [
+        "commanding"
+       ]
+      },
+      {
+       "name": "Vilhelm LINDÉN",
+       "nat": "SKJ",
+       "born": "1916-03-16",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Nataniel JÄRNEFELT",
+       "nat": "SKJ",
+       "born": "1906-02-08",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Ánte DAVIDSSON",
+       "nat": "SKJ",
+       "born": "1913-10-19",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Sten HOLMLUND",
+       "nat": "SKJ",
+       "born": "1909-06-09",
+       "pos": [
+        "RB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Julien PICHARD",
+       "nat": "ARV",
+       "born": "1904-09-23",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Maximilian SYRÉN",
+       "nat": "SKJ",
+       "born": "1908-06-25",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 63
+      },
+      {
+       "name": "Birger JONSSON",
+       "nat": "SKJ",
+       "born": "1903-09-18",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Theodor SUNDSTRÖM",
+       "nat": "SKJ",
+       "born": "1917-08-20",
+       "pos": [
+        "LW"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Gjöl GEIJER",
+       "nat": "SKJ",
+       "born": "1917-04-26",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 65
+      },
+      {
+       "name": "Tage LÖFGREN",
+       "nat": "SKJ",
+       "born": "1908-04-25",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 67
+      },
+      {
+       "name": "Henrik PAULSSON",
+       "nat": "SKJ",
+       "born": "1912-11-24",
+       "pos": [
+        "GK"
+       ],
+       "ovr": 66
+      },
+      {
+       "name": "Tron SOHLMANN",
+       "nat": "SKJ",
+       "born": "1914-10-08",
+       "pos": [
+        "LB"
+       ],
+       "ovr": 62
+      },
+      {
+       "name": "Rolf EKDAL",
+       "nat": "SKJ",
+       "born": "1916-09-01",
+       "pos": [
+        "CB"
+       ],
+       "ovr": 64
+      },
+      {
+       "name": "Magnus SKARSGÅRD",
+       "nat": "SKJ",
+       "born": "1912-11-29",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 62
+      },
+      {
+       "name": "Ivar LUNDGREN",
+       "nat": "SKJ",
+       "born": "1907-02-23",
+       "pos": [
+        "CM"
+       ],
+       "ovr": 63
+      },
+      {
+       "name": "Samuli HAKKARAINEN",
+       "nat": "SKJ",
+       "born": "1917-11-12",
+       "pos": [
+        "ST"
+       ],
+       "ovr": 63
+      },
+      {
+       "name": "Julian WANGBERG",
+       "nat": "SKJ",
+       "born": "1908-07-14",
+       "pos": [
+        "RW"
+       ],
+       "ovr": 65
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p3980",
+   "p:p4066",
+   "m:m0181",
+   "p:p3616",
+   "p:p5774",
+   "m:m0337",
+   "m:m0101"
+  ]
  }
 ]
