@@ -4106,9 +4106,14 @@ const REG_HONOUR_COMPS = [...INTL_COMPS.filter(c => !/Qualifiers$/.test(c.name))
 const nationCodeOf = (t) => (!t ? null : isIntlLeague(t.league) ? t.code : t.nat || LEAGUE_NAT[t.league] || null);
 const confLabel = (c) => (!c ? null : /conference/i.test(c) ? c : c + " Conference");
 // A TEAM IN THE ARCHIVE. A name as the season reports print it, ready to match: bold and a trailing (C)-style marker
-// off, accents folded. Reports keep the name a side played under, so a renamed club's older seasons stay under the old
-// name.
-const archKey = (s) => pFold(String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim());
+// off, accents folded. Reports keep the name a side played under; a renamed club's old names (`formerly`, src/data/draft.js)
+// read as its name now, so its seasons under them stay its own (user, 5 December 2026: "Changing club name doesnt change
+// its history over???"). An old name a club now bears is left to that club.
+const CLUB_WAS = new Map();
+const setClubWas = (teams) => { CLUB_WAS.clear(); const now = new Set((teams || []).map(t => pFold(String(t.name).trim())));
+  for (const t of teams || []) for (const f of t.formerly || []) { const k = pFold(String(f).trim()); if (!now.has(k)) CLUB_WAS.set(k, pFold(String(t.name).trim())); } };
+const archKey = (s) => { const k = pFold(String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim()); return CLUB_WAS.get(k) || k; };
+setClubWas(RECORDS.teams);
 // The latest CWC and CWS winners, in the next CWC as holders (zonesOf, in the app).
 const HOLDERS_NOW = (() => { const ys = Object.keys(CWC_HOLDERS).map(Number); return new Set(ys.length ? (CWC_HOLDERS[Math.max(...ys)] || []).map(archKey) : []); })();
 // THE CLUBS A SEASON SENT ON (Moukden and Kirin, 3 December 2026: "Why dont past seasons with actual CWC/SWS seasons show
@@ -10703,7 +10708,7 @@ export default function App() {
   };
   // TRANSFERS. Where each man is now (the records with the cart over them), the position he plays (for placing a
   // signing), and the squad moves themselves (src/data/squads.js): a starter leaving is replaced from his side's bench.
-  const curRecs = useMemo(() => { const r = applyDraft(recBase, draft); setNicks(r.players); return r; }, [recBase, draft]);
+  const curRecs = useMemo(() => { const r = applyDraft(recBase, draft); setNicks(r.players); setClubWas(r.teams); return r; }, [recBase, draft]);
   // Who is hidden, and whether this person sees them (DESIGN.md, The ANCC): the men at a college, from all but the overseer.
   // THE COLLEGE DRAFT (DESIGN.md, The ANCC, The draft): the drafts as the server keeps them (src/data/drafts.json), the one
   // being run, and the clubs in it this editor picks for. Its board is the Editor's Draft page, for the overseer and the
@@ -12906,7 +12911,9 @@ export default function App() {
     setLgComp(LG_ALL_PLAYERS); setLgSub("players"); setLgSeason(null);
     setPlayerOpen(name); setTab("leagues"); };
   const natTeamByCode = useMemo(() => new Map(teams.filter(t => isIntlLeague(t.league)).map(t => [t.code, t])), [teams]);
-  const teamByName = useMemo(() => new Map(teams.map(t => [t.name, t])), [teams]);
+  const teamByName = useMemo(() => { const m = new Map(teams.map(t => [t.name, t]));
+    for (const t of teams) for (const f of (t.rkey && recTeam.get(t.rkey)?.formerly) || []) if (!m.has(f)) m.set(f, t);
+    return m; }, [teams, recTeam]);
   // ONE ROW A MAN, not one a bench. The same manager can hold a club seat and a national one, and
   // they carry separate football and separate instructions, so both sides stay on his row. His
   // playstyle is the club's where he has one -- that is the job he does every week.
@@ -18291,13 +18298,13 @@ export default function App() {
       const base = file.name.replace(/\.json$/i, ""), yr = (base.match(/(\d{4})(?!.*\d{4})/) || [])[1] || "";
       const lc = base.replace(/\s*\d{4}.*$/, "").trim().toLowerCase(), comp = [...arcFolders].find(([, l]) => String(l).toLowerCase() === lc)?.[0] || "";
       setSubForm(f => ({ ...f, doc, text: t, file: file.name, comp: f.comp || comp, season: f.season || yr })); })
-      .catch(() => uxToast("Not a season file: export it from Season File (.json)"));
+      .catch(() => uxToast("Not A Season File"));
   };
   const subSend = async () => {
     const f = subForm, miss = [];
     if (!f.doc) miss.push({ text: "Season File", go: "#sub-file" });
     if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(f.comp || "")) miss.push({ text: "Competition", go: "#sub-comp" });
-    if (!/^\d{4}$/.test(f.season || "")) miss.push({ text: "Season, the year it ends", go: "#sub-season" });
+    if (!/^\d{4}$/.test(f.season || "")) miss.push({ text: "Season", go: "#sub-season" });
     if (miss.length) { uxBlock("Cannot Send", miss); return; }
     setSubBusy(true);
     try {
@@ -18305,7 +18312,7 @@ export default function App() {
       const r = await authed("/seasons", { world: WORLD, comp: f.comp, season: f.season, name: f.file, gz, size: f.text.length, engine: f.doc.made?.engine || null, matches: k.n, jobs: k.jobs, note: f.note || "" });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { uxToast((d.errors || [d.error || "The registry refused it"]).join("; ")); return; }
-      setSubs(l => [...(l || []), d.season]); setSubForm({}); uxToast("Sent For Review", false);
+      setSubs(l => [...(l || []), d.season]); setSubForm({}); uxToast("Sent", false);
     } catch (e) { uxToast(String(e?.message || e)); }
     finally { setSubBusy(false); }
   };
@@ -18321,36 +18328,36 @@ export default function App() {
       const s = { id: id + ".tsv", md: md != null, matches: true, comp: subLabel(e.comp), season: e.season, ord: 0,
                   boards: tsv ? parseStatBoards(tsv) : {}, ...(tsv ? { long: parseLongBlock(tsv) } : null) };
       setSubOpen({ e, doc, c: { name: s.comp, seasons: [s] } });
-    } catch (x) { setSubOpen(null); uxToast(`Could not open it: ${x?.message || x}`); }
+    } catch (x) { setSubOpen(null); uxToast(`Not Opened: ${x?.message || x}`); }
   };
   const subRecheck = async () => {
     const doc = subOpen?.doc; if (!doc) return;
     const ms = doc.matches.filter(m => subJobOf(doc, m));
-    if (!ms.length) { uxToast("No Jobs To Play"); return; }
+    if (!ms.length) { uxToast("No Jobs"); return; }
     const n = Math.min(16, ms.length), pick = Array.from({ length: n }, (_, i) => ms[Math.floor(((i + 0.5) * ms.length) / n)]);
     setSubCheck({ busy: true, done: 0, n });
     try {
       const res = await simPool.run(pick.map(m => subJobOf(doc, m)), (d) => setSubCheck(c => ({ ...c, done: d })));
       const bad = pick.filter((m, i) => subFp(unpackResult(m.r)) !== subFp(res[i] ? unpackResult(packResult(res[i])) : null)).map(m => `${m.h} v ${m.a}${m.rd ? `, ${m.rd}` : ""}`);
       setSubCheck({ busy: false, n, bad });
-    } catch (x) { setSubCheck(null); uxToast(`Re-check failed: ${x?.message || x}`); }
+    } catch (x) { setSubCheck(null); uxToast(`Re-Check Failed: ${x?.message || x}`); }
   };
   const subAnswer = async (action) => {
-    const e = subOpen?.e; if (!e) return;
-    setSubBusy(true);
+    const e = subOpen?.e; if (!e || subBusy) return;
+    setSubBusy(true); setReqArm(null);
     try {
       const r = await authed(`/seasons/${e.id}`, { action }), d = await r.json().catch(() => ({}));
       if (!r.ok) { uxToast((d.errors || [d.error || "The registry refused it"]).join("; ")); return; }
       if (action === "withdraw") setSubs(l => (l || []).filter(x => x.id !== e.id)); else if (Array.isArray(d.list)) setSubs(d.list);
       setSubOpen(null); setSubCheck(null);
-      uxToast(action === "approve" ? "Filed: in the archive after the next build" : action === "decline" ? "Turned Down" : "Taken Back", false);
+      uxToast(action === "approve" ? "Accepted" : action === "decline" ? "Declined" : "Withdrawn", false);
     } catch (x) { uxToast(String(x?.message || x)); }
     finally { setSubBusy(false); }
   };
   const subRow = (e) => (
     <button key={e.id} type="button" className="ux-btnreset ux-edh-li ux-sub-li" onClick={() => subOpenOf(e)} disabled={!!e.status}>
       <span className="ux-sub-t"><b>{subLabel(e.comp)} {e.season}</b><span className="ux-dim">{e.by} · {String(e.at).slice(0, 10)} · {e.matches} Matches</span></span>
-      {e.status ? <span className={"ux-uce-st " + (e.status === "filed" ? "ux-live" : "ux-rev")}>{e.status === "filed" ? "Filed" : "Turned Down"}</span>
+      {e.status ? <span className={"ux-uce-st " + (e.status === "filed" ? "ux-live" : "ux-rev")}>{e.status === "filed" ? "Live" : "Declined"}</span>
         : <span className="ux-uce-st ux-rev">For Review</span>}
     </button>);
   const renderSubReview = () => {
@@ -18368,13 +18375,13 @@ export default function App() {
             {fact("With Jobs", `${k.jobs} of ${k.n}`, k.jobs < k.n)}
             {fact("Typed Results", k.typed, k.typed > 0)}
             {fact("Engine", k.same ? "Same" : "Other Engine", !k.same)}
-            {filedNow && fact("Archive", "Replaces Filed", true)}
+            {filedNow && fact("Archive", "Replaces Season", true)}
             {ck && fact("Re-Check", ck.busy ? `${ck.done} of ${ck.n}` : ck.bad.length ? `${ck.bad.length} of ${ck.n} Differ` : `${ck.n} of ${ck.n} Match`, !ck.busy && ck.bad.length > 0)}
             <span className="ux-sub-acts">
-              <button type="button" className="ux-btnreset ux-btn" disabled={!!ck?.busy || !k.jobs || !k.same} data-tip={!k.same ? "Simmed on another engine" : !k.jobs ? "No jobs in the file" : undefined} onClick={subRecheck}>Re-Check</button>
-              {subMine(e) && <button type="button" className="ux-btnreset ux-btn" disabled={subBusy} onClick={() => subAnswer("withdraw")}>Take Back</button>}
-              {overseer && <button type="button" className="ux-btnreset ux-btn ux-danger" disabled={subBusy} onClick={() => subAnswer("decline")}>Turn Down</button>}
-              {overseer && <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={subBusy} onClick={() => subAnswer("approve")}>File</button>}
+              <button type="button" className="ux-btnreset ux-btn" disabled={!!ck?.busy || !k.jobs || !k.same} data-tip={!k.same ? "Other Engine" : !k.jobs ? "No Jobs" : undefined} onClick={subRecheck}>Re-Check</button>
+              {subMine(e) && uxArmBtn("sub:w", "Withdraw", "Confirm Withdraw", () => subAnswer("withdraw"))}
+              {overseer && uxArmBtn("sub:d", "Decline", "Confirm Decline", () => subAnswer("decline"))}
+              {overseer && uxArmBtn("sub:a", "Accept", "Confirm Accept", () => subAnswer("approve"), true)}
             </span>
           </div>
           {ck && !ck.busy && ck.bad.length > 0 && <div className="ux-sub-bad">{ck.bad.map((b, i) => <span key={i}>{b}</span>)}</div>}
@@ -18390,7 +18397,7 @@ export default function App() {
     return (
       <div className="ux-body ux-sub">
         <div className="ux-col">
-          {uxPanel("Send A Season", null, (
+          {uxPanel("Send Season", null, (
             <div className="ux-pbody ux-sub-form">
               <label className="ux-sub-row"><span>Season File</span>
                 <span className="ux-btnreset ux-btn" id="sub-file">{uxIcon("up", "ux-s")}<span className="ux-fx">{f.file || "Choose File"}</span>
@@ -18404,13 +18411,13 @@ export default function App() {
                 <input id="sub-season" inputMode="numeric" maxLength={4} value={f.season || ""} placeholder="1936" onChange={ev => setSubForm(x => ({ ...x, season: ev.target.value.replace(/\D/g, "") }))} /></label>
               <label className="ux-sub-row"><span>Note</span>
                 <textarea rows={3} maxLength={500} value={f.note || ""} onChange={ev => setSubForm(x => ({ ...x, note: ev.target.value }))} /></label>
-              <div className="ux-sub-row"><span /><button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={subBusy} onClick={subSend}>{subBusy ? "Sending" : "Send For Review"}</button></div>
+              <div className="ux-sub-row"><span /><button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={subBusy} onClick={subSend}>{subBusy ? "Sending" : "Send"}</button></div>
             </div>))}
         </div>
         <div className="ux-col">
           {uxPanel(overseer ? "For Review" : "Sent", <b className="ux-drop-n" style={mono}>{waiting.length}</b>, (
             <div className="ux-inb-list">{waiting.map(subRow)}{!waiting.length && <div className="ux-empty-sm">None</div>}</div>), true)}
-          {done.length > 0 && uxPanel("Answered", null, <div className="ux-inb-list">{done.map(subRow)}</div>)}
+          {done.length > 0 && uxPanel("Done", null, <div className="ux-inb-list">{done.map(subRow)}</div>)}
         </div>
       </div>);
   };
@@ -21612,7 +21619,7 @@ export default function App() {
       : <span className="ux-dim">{prev ? "New" : "–"}</span>; };
   const renderUxClubCoeff = (y) => {
     const list = CLUB_RANKINGS[y] || [], prev = CLUB_RANKINGS[y - 1];
-    const byName = new Map(teams.filter(t => !isIntlLeague(t.league) && worldOf(t) === "avium").map(t => [String(t.name).normalize("NFC"), t]));
+    const byName = new Map(teams.filter(t => !isIntlLeague(t.league) && worldOf(t) === "avium").map(t => [archKey(t.name), t]));
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <div className="ux-col">
@@ -21628,7 +21635,7 @@ export default function App() {
                 <tr key={name}>
                   {rkRank(i)}
                   <td className="ux-n" style={mono}>{coeffMove(list, prev, name, i)}</td>
-                  {rkName(byName.get(name), name, titles)}
+                  {rkName(byName.get(archKey(name)), name, titles)}
                   <td>{lg ? <div className="ux-tc"><LeagueCrest league={lg} size={16} /><button type="button" className="ux-btnreset ux-a ux-rk-cut" title={lg} onClick={() => openComp(lg)}>{lgShort(lg)}</button></div> : rkDash}</td>
                   <td className="ux-n ux-strong" style={mono}>{pts}</td>
                   {rkDelta(d)}

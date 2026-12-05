@@ -107,6 +107,10 @@ export function applyDraft(rec, draft) {
       if (n.squad.some(v => fp(v) !== v)) n = { ...n, squad: n.squad.map(fp) };
       if (fm(n.manager) !== n.manager) n = { ...n, manager: fm(n.manager) };
       if (moved.has(n.nation + "|" + n.group)) n = { ...n, group: moved.get(n.nation + "|" + n.group) };
+      // A renamed club keeps the name it leaves in `formerly`, as a league does, so its seasons under that name stay its own.
+      if (p && "name" in p && String(n.name).trim() !== String(t.name).trim()) {
+        const was = [...(t.formerly || []), String(t.name).trim()].filter(x => x !== String(n.name).trim());
+        n = { ...n, formerly: [...new Set(was)] }; }
       return rerate(n, !!(p && "squad" in p));
     }), ...(add.teams || []).map(t => rerate(t, true))] }, ts);
 }

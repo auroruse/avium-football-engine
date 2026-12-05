@@ -752,7 +752,7 @@ async function handle(req, env, ctx) {
     if (!/^\d{4}$/.test(String(season || ""))) return json({ error: "The season is the year it ends, four figures" }, 400);
     if (typeof gz !== "string" || !gz || !/^[A-Za-z0-9+/=]+$/.test(gz)) return json({ error: "Not a season file" }, 400);
     const doc = await unGz(gz).then(JSON.parse).catch(() => null);
-    if (!doc || doc.v !== 1 || !Array.isArray(doc.sides) || !Array.isArray(doc.matches)) return json({ error: "Not a season file: export it again from Season File (.json)" }, 400);
+    if (!doc || doc.v !== 1 || !Array.isArray(doc.sides) || !Array.isArray(doc.matches)) return json({ error: "Not a season file" }, 400);
     let errors = null;
     const result = await withMain(env, async ({ head, rec, editors }) => {
       const scope = scopeOf(editors, login);
@@ -780,7 +780,7 @@ async function handle(req, env, ctx) {
       const list = await readJson(env, head, SUBS_LIST, []), e = list.find(x => x.id === ss[1]), scope = scopeOf(editors, login);
       if (!e || e.status) { errors = ["No such season waiting"]; return { result: null }; }
       if (action === "withdraw" ? String(e.by).toLowerCase() !== login.toLowerCase() && scope.role !== "overseer" : scope.role !== "overseer") {
-        errors = [action === "withdraw" ? "Only whoever sent it can take it back" : "Only the overseer files seasons"]; return { result: null }; }
+        errors = [action === "withdraw" ? "Only the sender can withdraw it" : "That is the overseer's to do"]; return { result: null }; }
       const files = {}, at = new Date().toISOString();
       for (let i = 0; i < e.parts; i++) files[subPart(e.id, i)] = null;
       if (action === "approve" && !filed) {
@@ -795,7 +795,7 @@ async function handle(req, env, ctx) {
       const left = action === "withdraw" ? list.filter(x => x.id !== e.id)
         : list.map(x => (x.id === e.id ? { ...x, parts: 0, status: action === "approve" ? "filed" : "declined", by2: login, at2: at, ...(note ? { note2: String(note).slice(0, 500) } : null) } : x));
       files[SUBS_LIST] = JSON.stringify(left.slice(-200), null, 1) + "\n";
-      return { files, message: `Registry: ${login} ${action === "approve" ? "files" : action === "decline" ? "turns down" : "takes back"} ${e.comp} ${e.season}`, result: { list: left, filed } };
+      return { files, message: `Registry: ${login} ${action === "approve" ? "accepts" : action === "decline" ? "declines" : "withdraws"} ${e.comp} ${e.season}`, result: { list: left, filed } };
     });
     return errors ? json({ errors }, 422) : json(result);
   }
