@@ -1,4 +1,5 @@
 [
+{"id":"9b06978a","by":"vlxq2","at":"2026-12-05T00:14:08.864Z","what":"save","changes":[{"kind":"teams","id":"t0416","name":"Carestur","field":"squad","from":["p6895","p6896","p7071","p6897","p7033","p6892","p6893","p0773","p7038","p7078","p6894","p0780","p6898","p0850","p6904","p7031","p6905","p7036","p6900","p0815","p7079","p0858"],"to":["p6895","p6896","p7071","p6897","p7033","p6892","p6893","p0773","p7038","p7078","p6894","p0780","p6898","p0850","p6904","p7031","p6905","p7036","p6900","p7096","p7079","p0858"]}]},
 {"id":"28666b03","by":"auroruse","at":"2026-12-04T22:07:52.514Z","what":"save","changes":[{"kind":"players","id":"p8053","name":"Zion SHIVON","field":"name","from":"Zion SHIVON","to":"Shivon BEN ZION"}]},
 {"id":"e229222b","by":"auroruse","at":"2026-12-04T22:07:05.033Z","what":"save","changes":[{"kind":"players","id":"p8051","name":"John HOLLOSEND JR.","field":"nat","from":"ASK","to":"HOL"}]},
 {"id":"242d0c47","by":"auroruse","at":"2026-12-04T22:06:37.632Z","what":"save","changes":[{"kind":"players","id":"p8056","name":"Karl ZEZE","field":"nat","from":"GUA","to":"TUR"}]},
