@@ -20,6 +20,12 @@ Set by Moukden and Kirin, 2 December 2026.
 
 - Labels, headings and buttons use the plain term a football reader already knows. No invented labels, no headings
   that dress something up, no stock AI phrasing.
+- Name the thing; never narrate it (5 December 2026: "unintuitive, uses caveman words the reader can understand with
+  specific terms, and is a SIGNATURE Claudism"). Every label, status, refusal, tooltip and empty state is the football
+  or software term, Title Case, at most a few words: Status: Live / For Review, not "Goes In: Right Away" or "Waits For
+  Review"; Release, not "Who Makes Way"; In Possession, not "With The Ball"; Skip, not "Leave Out"; None, not "Nobody
+  matches.". No sentence where a noun fits, no chip or caption beside a heading. `node test/labels.mjs` checks every
+  string in App.tsx and runs after every edit to it; reviewed exceptions go in test/labels-allow.txt.
 - Prose written for someone to read and understand (documentation, notes, tooltips, empty states, errors) goes through
   the humanizer skill and the clean-user-facing-text skill every time it is written or changed.
 - Similar pages line up with each other wherever they can. A column in one list keeps the width of the same column in

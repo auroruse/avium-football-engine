@@ -128,7 +128,7 @@ export const DOCS = [
         ["Start, Pause, Continue", "Run and stop the match."],
         ["Sim To End", "Plays the rest out at once, extra time and penalties included."],
         ["Subs", "Either side's substitutions. The match pauses while it is open, and the changes are made at the next dead ball."],
-        ["Tactics", "Either side's tempo, time wasting, goal kicks and defensive line, with From The Dugout, the manager's latest moves. The match pauses while it is open, and the changes apply at the next dead ball."],
+        ["Tactics", "Either side's tempo, time wasting, goal kicks and defensive line, with Touchline, the manager's latest moves. The match pauses while it is open, and the changes apply at the next dead ball."],
         ["Stats", "The full figures, with the match still running."],
         ["Overlay", "Draws the runs, the pressers and the markers on the pitch."],
         ["Close", "Parks the match to finish later."],
@@ -194,7 +194,7 @@ export const DOCS = [
         ["Go Through", "The sides in it qualify for the knockout."],
         ["Best Placed", "The sides in it from every group go into one table, ranked by points, goal difference, goals and rating, and the number you set qualify, the way a World Cup takes its best third-placed sides."],
       ] },
-      "Go Through and Best Placed exist only in a tournament with a knockout. Without either, Through Per Group sets how many go through from each group.",
+      "Go Through and Best Placed exist only in a tournament with a knockout. Without either, Qualifiers Per Group sets how many go through from each group.",
       "Already Qualified marks sides that play and count but take no place in the zones, the way a World Cup host plays its qualifiers. The places pass down past them, so if the host finishes third, fourth takes the third place's zone.",
     ] },
     { id: "tiebreakers", title: "Tiebreakers", body: [
@@ -223,7 +223,7 @@ export const DOCS = [
       "A player in his first match back from an injury that kept him out for two matches or more starts it short of fitness, so he tires by the hour and usually comes off then.",
     ] },
     { id: "playing", title: "Playing A Tournament", body: [
-      "A running tournament has four pages: Overview (the stage, its fixtures and its leaders, and a summary once it is over), Fixtures, Player Stats and Rules, where the tiebreakers and home advantage can still change and Rebuild From The Results recounts the tables and player figures.",
+      "A running tournament has four pages: Overview (the stage, its fixtures and its leaders, and a summary once it is over), Fixtures, Player Stats and Rules, where the tiebreakers and home advantage can still change and Rebuild recounts the tables and player figures.",
       "Group matches open a round at a time; a knockout tie opens once both its sides are known. Each match has Sim, to play it out at once, Score, to type a result, and Live, to watch it in Play Match. A typed score is played out with scorers to match, and a level knockout score goes to extra time and then penalties.",
       "A played match can be edited or deleted. Deleting a knockout result clears the rounds after it, and editing one clears them only if the winner changes.",
       { dl: [
@@ -267,8 +267,8 @@ export const DOCS = [
     ] },
     { id: "new-pages", title: "New Players, Managers, Clubs And Leagues", body: [
       { dl: [
-        ["New Player", "From Home, or One at the top of the page: a blank player page, filled where it reads. His name, nationality, date of birth or age (the die draws another date), positions on the pitch, rating in the banner, traits, and the club and place he joins or none. On Save says whether he goes in at once or for review. Add Player puts him in the cart, and Add And Next starts the next open place at the same club. An editor's new player has his portrait asked for with him."],
-        ["New Manager", "From Home, or New Manager in a club's Manager section: a blank manager page, filled where it reads. His name, nationality, date of birth or age, style, rating in the banner, and the club he manages or none. On Save says whose place he takes and whether he goes in at once or for review. Add Manager puts him in the cart."],
+        ["New Player", "From Home, or One at the top of the page: a blank player page, filled where it reads. His name, nationality, date of birth or age (the die draws another date), positions on the pitch, rating in the banner, traits, and the club and place he joins or none. Summary shows his Status, Live or For Review. Add Player puts him in the cart, and Add Another starts the next open place at the same club. An editor's new player has his portrait requested with him."],
+        ["New Manager", "From Home, or New Manager in a club's Manager section: a blank manager page, filled where it reads. His name, nationality, date of birth or age, style, rating in the banner, and the club he manages or none. Summary shows whom he replaces and his Status, Live or For Review. Add Manager puts him in the cart."],
         ["Many", "A list pasted a player a line, into one club's open places or to free agency. Each line becomes a row to put right before anything is added: name, position, age and rating can be changed in the row, and a row with something wrong says what. Ages and ratings not given are drawn or left as chosen."],
         ["New Club", "From Home, or New Club on a league's page: a blank club page marked Draft, filled where it reads, its squad from free agents, your other clubs or new players. Checks says what it still needs, and Send sends it for review."],
         ["New League", "From Home: a blank league page marked Draft, with its name, tier and cup, and its clubs made with New Club, each opening its own draft page. The league and its clubs go for review together."],
@@ -281,7 +281,7 @@ export const DOCS = [
       "Activity lists every save that put something live, who made it and what it changed. Undo takes one back while nothing it changed has been changed since: its fields go back to what they were and the players it made are removed. Kirin can undo anyone's; an editor, their own. An undo shows in the list too, and can itself be undone.",
     ] },
     { id: "cart", title: "The Cart", body: [
-      "Nothing in the Editor is saved until the cart is. Each change goes into the Cart in the top bar, a block for each player, manager, side or league with every field it changes, old to new. Live on a block means saving puts it on the site; Request means it waits for an answer.",
+      "Nothing in the Editor is saved until the cart is. Each change goes into the Cart in the top bar, a block for each player, manager, side or league with every field it changes, old to new. A block is Live, applied on save, or For Review.",
       "Remove takes a block out, with Undo to put it back, and Empty Cart clears the lot after asking twice. The cart is kept in this browser until it is saved.",
       "Save checks the whole cart against the rules first and lists anything wrong at its foot. A cart with a problem saves nothing. Saved changes are on the site in a minute or two, and any requests in the cart are sent at the same time.",
       "Deals never go into the cart: they are sent from Trades, and take the cart's changes to their clubs with them.",
@@ -301,9 +301,9 @@ export const DOCS = [
       "Four or more requests from one save show as one block, its new players a row each under their club. A new player waiting for review shows faintly in his place on his side's page. Decline, Withdraw and Dismiss each ask twice.",
     ] },
     { id: "trades", title: "Trades", body: [
-      "Trades is where players and managers change clubs: signings, releases, moves between your own clubs and swaps with other nations' clubs, between as many clubs as you like. Down the left are your offers: Your Move, the ones waiting on you; Waiting, yours and the ones you have accepted that still wait on others; and Declined. New Deal starts another.",
+      "Trades is where players and managers change clubs: signings, releases, moves between your own clubs and swaps with other nations' clubs, between as many clubs as you like. Down the left are your offers: Your Turn, the ones waiting on you; Waiting, yours and the ones you have accepted that still wait on others; and Declined. New Deal starts another.",
       "Pick Club 1, yours, at the top of the left squad and Club 2 at the top of the right one, or Free Agents to sign from. Add Club brings in a third; each other party then gets a tab, and the cross on a tab takes it out. Click a player to put him in the deal: with one other club he goes to it, and with more the click asks where he goes, to a club or to free agency. Click him again to take him out.",
-      "Each club counts its places as the deal stands, and one that would hold too many asks who makes way, with Release beside each of its players; the deal cannot go until every squad fits. Once the deal goes through, both clubs line up their best eleven from the players they now have, and their benches are put back in order.",
+      "Each club counts its places as the deal stands, and one that would hold too many lists its players with Release beside each; the deal cannot go until every squad fits. Once the deal goes through, both clubs line up their best eleven from the players they now have, and their benches are put back in order.",
       "The deal sits between the two squads as a ledger: a row for each player and pick moving, where from and where to, his value and his price, and the cross to take him out. Under it each club's net, its balance and its wages before and after, and its places. A deal between your own clubs, or with free agents, goes live with Confirm. One with another nation's club is an offer: Send Offer sends it to that nation's editors, or to Kirin where it has none. Kirin has Apply Now as well, to put it straight in.",
       "Every club in an offer accepts the same version. Accept, Decline (with a note) or Counter answer it: a counter changes the deal from your side and sends it back to every other club to accept again. Withdraw takes back one of yours. Until it is settled only the players in it are held, and each accept checks again that it still fits.",
       "Sending or accepting a deal also saves the cart's changes to its clubs, so nothing you arranged is lost. National sides are not traded: they call up their own nationals on their own page.",
@@ -314,14 +314,14 @@ export const DOCS = [
     ] },
     { id: "college-draft", title: "The College Draft", body: [
       "After each NL season the final-year college players are drafted in one round of 44 picks, NL2's last club picking first and NL1's champion last, except where a pick has been traded. Its board is the Draft page in the Editor, which Kirin and every editor holding a pick see.",
-      "A pick has two hours. When one of your clubs is on the clock the Draft tab carries a dot, and every player still on the board has a Draft button; Draft asks to confirm. With no open place in your squad, you name who makes way, and he leaves for free agency.",
+      "A pick has two hours. When one of your clubs is on the clock the Draft tab carries a dot, and every player still on the board has a Draft button; Draft asks to confirm. With no open place in your squad, you pick one to Release, and he leaves for free agency.",
       "A club whose two hours run out gets the best season match rating left, among the players with a sixth of the most minutes first. That is the list's order.",
       "Each pick on the board shows the club holding it and, once made, the player, his position and his college. The list under it is every final-year player left, with his season's figures; his rating stays hidden until he is drafted.",
       "Every final-year player nobody took goes to free agency, and any club can sign him through the usual save, first come first served. The draft is then filed under the Championship, and each player's page shows his pick.",
     ] },
     { id: "images", title: "Badges And Portraits", body: [
       "Nothing is uploaded in the app. A portrait is made on request: Request New Portrait on a player's page, or asked for with a new player.",
-      "A badge, for a club or a league, is a 500 by 500 PNG with a transparent background, 50 pixels of padding on every side and a 25 pixel white outline, named by its code (ABC.png). Zip your badges together and DM them to Kirin on Discord. How To Send, on any missing badge, shows the same and lists your sides still without one.",
+      "A badge, for a club or a league, is a 500 by 500 PNG with a transparent background, 50 pixels of padding on every side and a 25 pixel white outline, named by its code (ABC.png). Zip your badges together and DM them to Kirin on Discord. Badge Spec, on any missing badge, shows the same and lists your sides still without one.",
     ] },
   ] },
   { id: "players", title: "Players", sections: [
@@ -486,14 +486,14 @@ export const DOCS = [
     { id: "before-kick-off", title: "Before Kick-Off", body: [
       "If a stand-in is playing out of position, the manager may move to the neighbouring formation his eleven fit better. He then reads the opponent's style, getting it right more often the better he is, and weighs his own style against the three nearest to it. He sets his own aside only when one of them reads clearly better against this opponent, leaning toward attack when he must win or is behind in a tie. He also chooses his lone striker's role: a poacher against a high line, a target man against a low block.",
       "Each manager names the opponent's most dangerous player, from where he plays, his traits and his goals in the competition so far, and a poorer manager names the wrong one more often. If that player stands clear of the defence he faces, he is given a marker: the best defender who plays where he does.",
-      "The marker leaves his own position to stay tight on him, follows his runs and stays with him when his own side attacks, while a midfielder blocks the pass into him and a second player closes him sooner near the box. The marker's own position is left open. The manager looks again at half time, and a good one as soon as his side concedes; the marker he names appears in From The Dugout.",
+      "The marker leaves his own position to stay tight on him, follows his runs and stays with him when his own side attacks, while a midfielder blocks the pass into him and a second player closes him sooner near the box. The marker's own position is left open. The manager looks again at half time, and a good one as soon as his side concedes; the marker he names appears under Touchline.",
       "Away from home or on neutral ground, a manager whose eleven is clearly the weaker sets up for it. His defensive line and his press start deeper, more so the wider the gap. He drops it once he falls behind, and never starts with it in a match he has to win or at his own ground. The manager across from him expects the deep block and sets his side wider against it.",
-      "A manager who reads a game well also looks for a weak link in the opposing back line: a stand-in playing out of position, a booked player, or one whose legs have gone. If one stands clearly below the rest, play is aimed at his part of the final third. He looks at kick-off and again at half time, and the player appears in From The Dugout.",
+      "A manager who reads a game well also looks for a weak link in the opposing back line: a stand-in playing out of position, a booked player, or one whose legs have gone. If one stands clearly below the rest, play is aimed at his part of the final third. He looks at kick-off and again at half time, and the player appears under Touchline.",
       "He remembers the last meeting with this opponent in the same competition. He reads their style correctly, counts a side that beat him by three or more as stronger than its ratings say, and has the players who scored against him that day watched more closely. In a second leg the first leg counts as a deficit to chase instead.",
       "At a corner his best player in the air marks theirs, his second best their second, and his own corners look for his best header first.",
     ] },
     { id: "during-the-match", title: "During The Match", body: [
-      { live: "clock", rows: [["Injured Player Replaced", 0], ["Legs Gone", 0], ["Booked And Still Fouling", "subRiskFrom"], ["Tired Legs", "subLateMin"], ["A Poor Game", "subLateMin"],
+      { live: "clock", rows: [["Injured Player Replaced", 0], ["Exhausted", 0], ["Booked, Foul Risk", "subRiskFrom"], ["Tired", "subLateMin"], ["Poor Game", "subLateMin"],
         ["Match Won, Three Ahead", "subWon.0.1"], ["Match Gone, Three Behind", "subLost.0.1"], ["Match Won, Two Ahead", "subWon.1.1"], ["Forward On When Chasing", "subChaseMin"], ["Shape To Hold A Lead", 75]] },
       { dl: [
         ["Half Time", "Two down, or one down and outplayed, he switches to the neighbouring style that reads best."],
