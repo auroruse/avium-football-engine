@@ -1,8 +1,8 @@
-name: Rename clubs in the archive
+name: Rename and recode clubs in the archive
 
-# A club renamed in the registry keeps its old name in `formerly` (src/data/draft.js); this writes its new name over the
-# old one in the season files, the winners and hall of fame lists and the coefficients (scripts/renames.mjs). The commit
-# is made here, so the site is redeployed from here too.
+# A club renamed or recoded in the registry keeps its old name in `formerly` and its old code in `formerCodes`
+# (src/data/draft.js); this writes the new ones over the old in the archive and moves its badge to the new code
+# (scripts/renames.mjs). The commit is made here, so the site is redeployed from here too.
 on:
   push:
     branches: [main]

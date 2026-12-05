@@ -4110,8 +4110,20 @@ const confLabel = (c) => (!c ? null : /conference/i.test(c) ? c : c + " Conferen
 // read as its name now, so its seasons under them stay its own (user, 5 December 2026: "Changing club name doesnt change
 // its history over???"). An old name a club now bears is left to that club.
 const CLUB_WAS = new Map();
-const setClubWas = (teams) => { CLUB_WAS.clear(); const now = new Set((teams || []).map(t => pFold(String(t.name).trim())));
-  for (const t of teams || []) for (const f of t.formerly || []) { const k = pFold(String(f).trim()); if (!now.has(k)) CLUB_WAS.set(k, pFold(String(t.name).trim())); } };
+let CLUB_WAS_V = 0;
+const setClubWas = (teams) => { const was = JSON.stringify([...CLUB_WAS]); CLUB_WAS.clear(); const now = new Set((teams || []).map(t => pFold(String(t.name).trim())));
+  for (const t of teams || []) for (const f of t.formerly || []) { const k = pFold(String(f).trim()); if (!now.has(k)) CLUB_WAS.set(k, pFold(String(t.name).trim())); }
+  if (JSON.stringify([...CLUB_WAS]) !== was) CLUB_WAS_V++; };
+// A cache of what the archive's reports say, matched on archKey: emptied whenever a rename changes what a name matches, so
+// a club renamed this sitting keeps its place in last season's tables (user, 5 December 2026: "I edited Shirasagi's name
+// and it was moved to fucking NL1").
+class ArchMap extends Map {
+  v = CLUB_WAS_V;
+  sync() { if (this.v !== CLUB_WAS_V) { super.clear(); this.v = CLUB_WAS_V; } }
+  has(k) { this.sync(); return super.has(k); }
+  get(k) { this.sync(); return super.get(k); }
+  set(k, x) { this.sync(); return super.set(k, x); }
+}
 const archKey = (s) => { const k = pFold(String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim()); return CLUB_WAS.get(k) || k; };
 setClubWas(RECORDS.teams);
 // The latest CWC and CWS winners, in the next CWC as holders (zonesOf, in the app).
@@ -13591,7 +13603,7 @@ export default function App() {
   // Still reading: the archive's index (it loads on the Registry's first visit) or any report the page wants.
   const regLoading = (pstats ? 0 : 1) + regWant.filter(p => lgMd[p] === undefined).length;
   // What each report says about one team, worked out once per report and team.
-  const archMemo = useRef(new Map());
+  const archMemo = useRef(new ArchMap());
   const archOf = (s, name) => {
     const path = s.id.replace(/\.tsv$/i, ".md"), text = lgMd[path];
     if (typeof text !== "string") return null;
@@ -13600,7 +13612,7 @@ export default function App() {
     return archMemo.current.get(k);
   };
   // Who won a season, read once per report.
-  const winMemo = useRef(new Map());
+  const winMemo = useRef(new ArchMap());
   const winnerOfSeason = (s) => {
     if (s.hist) return s.winner;
     const path = s.id.replace(/\.tsv$/i, ".md");
@@ -13707,7 +13719,7 @@ export default function App() {
   }, [regNations, atlas]);
   const ordinal = (k) => { const s = ["th", "st", "nd", "rd"], v = k % 100; return k + (s[(v - 20) % 10] || s[v] || s[0]); };
   // Last season's final table for a league: its newest season with a report, as the names in finishing order.
-  const lastMemo = useRef(new Map());
+  const lastMemo = useRef(new ArchMap());
   const lastTable = (comp) => {
     const s = (pstats?.seasons || []).filter(x => x.comp === comp && x.md).sort((a, b) => b.ord - a.ord)[0];
     if (!s) return null;
@@ -14159,7 +14171,7 @@ export default function App() {
   };
   // The matches a report records for one club, from the club's side: each report read and its sides keyed once, each club
   // picked out once.
-  const uxMatchMemo = useRef(new Map());
+  const uxMatchMemo = useRef(new ArchMap());
   const uxClubRows = (s, key) => {
     const path = s.id.replace(/\.tsv$/i, ".md"), text = lgMd[path];
     if (typeof text !== "string") return null;
@@ -14181,7 +14193,7 @@ export default function App() {
 
   // A side's record in one season: the matches the report lists, and its lines in any stage the report files as tables
   // alone (reportTableRecs), each report's tables read once. Null until the report is in.
-  const uxTableMemo = useRef(new Map());
+  const uxTableMemo = useRef(new ArchMap());
   const uxSeasonRec = (s, t) => {
     const nm = sideNameIn(t, s); if (!nm) return null;
     const key = archKey(nm), ms = uxClubRows(s, key), path = s.id.replace(/\.tsv$/i, ".md");
@@ -21398,7 +21410,7 @@ export default function App() {
   // What a season came to: a league's champion and runner-up with their points and the margin; a cup's or a tournament's
   // winner, the final's score and its loser (a Grand Final over an upper bracket's Final); its top scorer. Null while its
   // report is on its way.
-  const uxSumMemo = useRef(new Map());
+  const uxSumMemo = useRef(new ArchMap());
   const uxArcSum = (s) => {
     if (!s) return null;
     if (s.hist) {

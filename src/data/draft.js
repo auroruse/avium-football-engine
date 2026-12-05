@@ -111,6 +111,9 @@ export function applyDraft(rec, draft) {
       if (p && "name" in p && String(n.name).trim() !== String(t.name).trim()) {
         const was = [...(t.formerly || []), String(t.name).trim()].filter(x => x !== String(n.name).trim());
         n = { ...n, formerly: [...new Set(was)] }; }
+      // A new code keeps the old one in `formerCodes`: the badge and the archive's figures are filed under it until
+      // scripts/renames.mjs moves them over.
+      if (p && "code" in p && n.code !== t.code && t.code) n = { ...n, formerCodes: [...new Set([...(t.formerCodes || []), t.code])].filter(c => c !== n.code) };
       return rerate(n, !!(p && "squad" in p));
     }), ...(add.teams || []).map(t => rerate(t, true))] }, ts);
 }

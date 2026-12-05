@@ -24,7 +24,9 @@ writes `<comp>/<season>.json` to main without the jobs; it shows here after the 
 **A renamed club is renamed here too.** The registry keeps a club's old names in `formerly`; on every change to the
 records `.github/workflows/renames.yml` runs `scripts/renames.mjs`, which writes the club's name now over the old ones
 in the season files, `winners.tsv`, `hof.tsv` and `src/data/coeff.js`, and redeploys. `trades.tsv` and `finance.tsv`
-keep the name a deal or a line was made under.
+keep the name a deal or a line was made under. A new code (the old kept in `formerCodes`) moves the club's badge to
+`badges/<CODE>.png` and writes the new code over the old in the figures of the seasons it played and the changelog's
+rows for those competitions.
 
 **A league season names its own league.** The folder can be called anything (`ao`, `epl`, `ca`):
 the app reads the club codes off the TSV's TEAM column, or the club names off a report-only
