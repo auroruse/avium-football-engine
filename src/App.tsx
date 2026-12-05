@@ -64,6 +64,9 @@ import { groundBg } from "./groundArt.js";
 import cityPopRec from "./data/citypop.json";
 // A city's population, for what a drawn ground shows behind its far stand (src/groundArt.js).
 const cityPop = (c) => cityPopRec[String(c || "").normalize("NFC")] || 0;
+// Arterra has no population figures (citypop.json is Avium's), so its grounds size their city off the capacity: a 40,000
+// ground stands in a city of a million, 60,000 in about 3.4 million, 82,000 in about 8.6 million (user, 5 December 2026).
+const groundPop = (city, cap) => (WORLD === "arterra" ? (+cap > 0 ? Math.round(Math.max(40000, Math.min(2e7, 1e6 * Math.pow(+cap / 40000, 3)))) : 0) : cityPop(city));
 import { gifPalette, gifWriter } from "./gif";
 import { shotBlob, shotWarm } from "./shot.js";
 import { DOCS, DOC_MOVED, TRAIT_DOC, TRAIT_FAM_DOC, POS_NAME } from "./docs.js";
@@ -2989,9 +2992,9 @@ const ovrBlock = (v, size) => {
 // Cities link out to the map app. Unconditional on purpose: no copy of the map's city list lives
 // here, so there is nothing to drift — the map resolves the name itself (exact, then normalised)
 // and simply opens unselected if it does not know it. stopPropagation because most of these sit
-// inside rows that are themselves click targets.
+// inside rows that are themselves click targets. The map is Avium's, so Arterra's cities are plain text.
 const AVIUM_MAP_URL = "https://auroruse.github.io/avium-map/";
-const CityLink = ({ name, style }) => name ? (
+const CityLink = ({ name, style }) => name ? (ARTERRA ? <span style={style}>{name}</span> :
   <a href={`${AVIUM_MAP_URL}#city=${encodeURIComponent(name)}`} target="_blank" rel="noopener noreferrer"
      onClick={e => e.stopPropagation()}
      style={{ color: "inherit", textDecoration: "none", borderBottom: "1px dotted var(--chrome-muted-66)", ...style }}>{name}</a>
@@ -20529,10 +20532,10 @@ export default function App() {
       const ten = [...r.clubs.map(t => [t, "Club"]), ...r.nts.map(t => [t, "National Team"])];
       return (
         <section className="ux-st-hero" style={{ "--st-tint": tint }}>
-          <div className="ux-st-glow" aria-hidden="true" style={{ backgroundImage: r.photo ? stadiumBg(r.name) : groundBg(r.name, r.capN, r.host?.primaryColor, r.host?.secondaryColor, cityPop(r.city)) }} />
+          <div className="ux-st-glow" aria-hidden="true" style={{ backgroundImage: r.photo ? stadiumBg(r.name) : groundBg(r.name, r.capN, r.host?.primaryColor, r.host?.secondaryColor, groundPop(r.city, r.capN)) }} />
           <div className={"ux-st-card" + (r.photo ? " ux-st-ph" : "")} role={r.photo ? "button" : undefined} tabIndex={r.photo ? 0 : undefined}
             aria-label={r.photo ? r.name : undefined} onClick={() => open(r)} onKeyDown={(e) => { if (e.key === "Enter") open(r); }}
-            style={r.photo ? undefined : { backgroundImage: groundBg(r.name, r.capN, r.host?.primaryColor, r.host?.secondaryColor, cityPop(r.city)) }}>
+            style={r.photo ? undefined : { backgroundImage: groundBg(r.name, r.capN, r.host?.primaryColor, r.host?.secondaryColor, groundPop(r.city, r.capN)) }}>
             {/* The photograph as a real image, so the card takes its own shape (every ground is 2000 x 400) instead of
                 cropping and stretching it to the window's (Moukden and Kirin, 15 October 2026). */}
             {r.photo && <StadiumImg name={r.name} style={{ borderRadius: 0, border: "none" }} />}
@@ -20623,7 +20626,7 @@ export default function App() {
     // widest city (Ciudad de Aurora, 89px in the app's face) and its padding; the money columns cut to match at 546; and the
     // club's name given 170 before the list scrolls, where the widest is 191 with its crest (a few outliers slide instead).
     const SQUAD = [44, 44, 44, 44, 60, 104, 120, 86], MONEY = [84, 84, 116, 86, 84, 92];
-    const COLS = [40, null, ...(nt ? [260] : [66, 194]), ...(fin ? MONEY : SQUAD), 64];
+    const COLS = [40, null, ...(nt ? (ARTERRA ? [] : [260]) : [66, 194]), ...(fin ? MONEY : SQUAD), 64];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 170;
     const setView = (v) => { if ((v === "nt") === nt) return; setUxTmView(v); setUxTmNat(""); setUxTmLg(""); setUxTmPick(null);
       uxTmTop.current = 0; if (uxTmBox.current) uxTmBox.current.scrollTop = 0; };
@@ -20648,7 +20651,7 @@ export default function App() {
             </div></div>
           <div className="ux-filters">
             <label className="ux-search">{uxIcon("search", "ux-s")}<input value={uxTmQ} onChange={e => setUxTmQ(e.target.value)} placeholder={nt ? "Search National Teams" : "Search Clubs"} aria-label={nt ? "Search National Teams" : "Search Clubs"} /></label>
-            {nt ? uxPickG("Conference", uxTmNat, [[null, [["", "All Conferences"], ...nats]]], setUxTmNat)
+            {nt ? (!ARTERRA && uxPickG("Conference", uxTmNat, [[null, [["", "All Conferences"], ...nats]]], setUxTmNat))
                 : uxPickG("Nation", uxTmNat, [[null, [["", "All Nations"], ...nats]]], v => { setUxTmNat(v); setUxTmLg(""); })}
             {!nt && uxPickG("League", uxTmLg, [[null, [["", "All Leagues"], ...lgs.map(l => [l, l])]]], setUxTmLg)}
             <span className="ux-fcount"><span style={mono}>{rows.length}</span> {nt ? (rows.length === 1 ? "National Team" : "National Teams") : rows.length === 1 ? "Club" : "Clubs"}</span>
@@ -20659,7 +20662,7 @@ export default function App() {
             <table className="ux-tbl" style={{ minWidth: minW }}>
               <colgroup>{COLS.map((w, i) => <col key={i} style={w ? { width: w } : undefined} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", nt ? "National Team" : "Club", null, true)}
-                {nt ? S("nat", "Conference", null, true) : <>{S("nat", "Nation", null, true)}{S("league", "League", null, true)}</>}
+                {nt ? (!ARTERRA && S("nat", "Conference", null, true)) : <>{S("nat", "Nation", null, true)}{S("league", "League", null, true)}</>}
                 {fin ? <>{S("bal", "Balance", "ux-n")}{S("inc", "Income", "ux-n")}{S("wage", "Wages", "ux-n")}{S("fans", "Fanbase", "ux-n")}
                   {S("res", "Result", "ux-n")}{S("next", "Projected", "ux-n", false, "Projected Profit Or Loss")}</>
                 : <>{S("ovr", "OVR", "ux-c")}{S("att", "ATT", "ux-c", false, "Attack")}{S("mid", "MID", "ux-c", false, "Midfield")}{S("def", "DEF", "ux-c", false, "Defence")}
@@ -20670,7 +20673,7 @@ export default function App() {
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><div className="ux-tc"><TeamCrest team={r.t} size={18} />
                     <button type="button" className="ux-btnreset ux-a ux-nm ux-tm-nm" onClick={(e) => { e.stopPropagation(); openTeam(r.t); }}><SlideName text={r.t.name} /></button></div></td>
-                  {nt ? <td title={r.conf || undefined}>{r.conf ? <div className="ux-tc"><LeagueCrest league={confLabel(r.conf)} size={16} /><span>{r.conf.replace(/ Conference$/, "")}</span></div> : dash}</td> : <>
+                  {nt ? (ARTERRA ? null : <td title={r.conf || undefined}>{r.conf ? <div className="ux-tc"><LeagueCrest league={confLabel(r.conf)} size={16} /><span>{r.conf.replace(/ Conference$/, "")}</span></div> : dash}</td>) : <>
                     <td title={r.natT?.name || r.natCode}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{r.natCode || "–"}</b></div></td>
                     <td title={r.t.league}><div className="ux-tc"><LeagueCrest league={r.t.league} size={16} /><span><SlideName text={r.t.league} /></span></div></td></>}
                   {fin ? <>{money(fv(r, FIN_TM.bal), false, true)}{money(fv(r, FIN_TM.inc))}<td className="ux-n" style={mono}>{fv(r, FIN_TM.wage) == null ? dash : <>{finM(fv(r, FIN_TM.wage))}
@@ -24231,7 +24234,7 @@ export default function App() {
     const banner = (
       <section className="ux-mban" aria-label="Fixture">
         <div className="ux-mban-photo" aria-hidden="true" style={{ backgroundImage: gImg ? stadiumBg(gImg)
-          : groundBg(ground || "Neutral Ground", gCap, (gOwner?.primaryColor ? gOwner : hT)?.primaryColor, (gOwner?.primaryColor ? gOwner : hT)?.secondaryColor, cityPop(gCity)) }} />
+          : groundBg(ground || "Neutral Ground", gCap, (gOwner?.primaryColor ? gOwner : hT)?.primaryColor, (gOwner?.primaryColor ? gOwner : hT)?.secondaryColor, groundPop(gCity, gCap)) }} />
         <div className="ux-mban-veil" aria-hidden="true" />
         {banSide(hT, "home")}
         <div className="ux-mban-mid">
@@ -25424,7 +25427,7 @@ export default function App() {
                     browsable at all. One control does both -- a whole conference, or one nation. */}
                 <FilterSelect label="Nationality" value={playerNatFilter} onChange={setPlayerNatFilter}
                   groups={[[null, [["", "All Nationalities"]]],
-                           ["Confederation", CONFERENCE_NAMES.map(cf => ["C|" + cf, cf])],
+                           ...(ARTERRA ? [] : [["Confederation", CONFERENCE_NAMES.map(cf => ["C|" + cf, cf])]]),
                            ["Nation", [...playerNations].sort((a, b) => a.name.localeCompare(b.name)).map(n => [n.name, n.name])]]} />
                 {/* A quarter of the index plays for no club -- men who exist on a national sheet
                     and nowhere else -- and there was no way to see them as a group. */}
@@ -25961,8 +25964,8 @@ export default function App() {
             // A GROUND WITH NO PHOTOGRAPH is drawn (src/groundArt.js; Moukden and Kirin, 1 December 2026, the kit gradient being
             // "too monotone"): seeded from its name, sized by its capacity, in the host's colours, else the home side's.
             const _vKit = _vHost || m.hT;
-            const venueArt = groundBg(venue || "Neutral Ground", venueCap(_v.stadium || "") || STADIUM_META.get(venue.normalize("NFC"))?.cap,
-              _vKit?.primaryColor, _vKit?.secondaryColor, cityPop(_v.city));
+            const _vCap = venueCap(_v.stadium || "") || STADIUM_META.get(venue.normalize("NFC"))?.cap;
+            const venueArt = groundBg(venue || "Neutral Ground", _vCap, _vKit?.primaryColor, _vKit?.secondaryColor, groundPop(_v.city, _vCap));
             const teamName = { fontSize: 14, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase",
                                whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" };
             // The badge art is a 500px square with the crest inset a tenth top and bottom, so drawing
