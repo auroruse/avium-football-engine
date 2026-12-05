@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 // WHICH STADIUMS HAVE A PHOTOGRAPH, read off the directory instead of typed out by hand. The list
 // is a predicate in half a dozen places -- whether a venue card draws a picture, whether a row in
@@ -157,8 +159,19 @@ const engineHash = () => {
   return h.digest('hex').slice(0, 12)
 }
 
+// A LOCAL COPY KNOWS ITS COMMIT TOO (user, 5 December 2026: "Why is my localhost always out of date with the site
+// itself"). The site is built with VITE_BUILT_SHA and asks the registry what main changed since (src/main.tsx); a local
+// copy had none, so it asked nothing and showed the records as this checkout last pulled them. It now names the newest
+// commit of main this checkout holds, and takes every save made since, as the site does. Badges and archive files still
+// come from the checkout: those need a pull.
+const localBuilt = () => {
+  if (process.env.VITE_BUILT_SHA) return null;
+  try { return execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: path.dirname(fileURLToPath(import.meta.url)), encoding: 'utf8' }).trim() || null; }
+  catch { return null; }
+};
+const built = localBuilt();
 export default defineConfig({
-  define: { __ENGINE_HASH__: JSON.stringify(engineHash()) },
+  define: { __ENGINE_HASH__: JSON.stringify(engineHash()), ...(built ? { 'import.meta.env.VITE_BUILT_SHA': JSON.stringify(built) } : null) },
   plugins: [react(), stadiumManifest(), pstatsManifest(), buildStamp(), webpCopies()],
   base: './',
 })
