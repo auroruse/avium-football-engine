@@ -21,6 +21,11 @@ everything it was played from), so the review plays a sample again and must get 
 counts typed results and matches with no job, and says when the file was simmed on another engine. Filing
 writes `<comp>/<season>.json` to main without the jobs; it shows here after the next build.
 
+**A renamed club is renamed here too.** The registry keeps a club's old names in `formerly`; on every change to the
+records `.github/workflows/renames.yml` runs `scripts/renames.mjs`, which writes the club's name now over the old ones
+in the season files, `winners.tsv`, `hof.tsv` and `src/data/coeff.js`, and redeploys. `trades.tsv` and `finance.tsv`
+keep the name a deal or a line was made under.
+
 **A league season names its own league.** The folder can be called anything (`ao`, `epl`, `ca`):
 the app reads the club codes off the TSV's TEAM column, or the club names off a report-only
 season's tables, and files the season under the preset league most of those clubs belong to.

@@ -1,0 +1,47 @@
+name: Rename clubs in the archive
+
+# A club renamed in the registry keeps its old name in `formerly` (src/data/draft.js); this writes its new name over the
+# old one in the season files, the winners and hall of fame lists and the coefficients (scripts/renames.mjs). The commit
+# is made here, so the site is redeployed from here too.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/data/teams.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: renames
+  cancel-in-progress: false
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.18.0
+      - name: Write every renamed club's name over its old ones
+        run: |
+          for try in 1 2 3; do
+            git pull --rebase --quiet origin main
+            node scripts/renames.mjs
+            if git diff --quiet; then echo "nothing to rename"; exit 0; fi
+            git config user.name "avium-archive"
+            git config user.email "avium-archive@users.noreply.github.com"
+            git add -A public src/data/coeff.js
+            git commit --quiet -m "Archive: renamed clubs"
+            if git push --quiet origin HEAD:main; then echo "renamed=1" >> "$GITHUB_ENV"; exit 0; fi
+            git reset --quiet --hard HEAD~1
+          done
+          echo "main kept moving: the archive was not renamed" && exit 1
+      - name: Redeploy the site with the new names
+        if: env.renamed == '1'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

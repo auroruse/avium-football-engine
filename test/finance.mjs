@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { BOOKS_FILE, COSTS, FINANCE_FILE, INCOME, LINE_NAME, LOANS_FILE, balancesOf, booksDetail, booksSet, closeRows, dumpLedger, parseLedger,
   fetchCities, readArchive, seasonBooks } from "../src/data/finance.js";
 import { latestWorldCup } from "../src/data/trades.js";
+import { seasonMd } from "../src/data/seasonfile.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const json = (p, d) => (existsSync(join(ROOT, p)) ? JSON.parse(readFileSync(join(ROOT, p), "utf8")) : d);
@@ -24,7 +25,7 @@ const [cmd, ...args] = process.argv.slice(2);
 const rec = { players: json("src/data/players.json"), managers: json("src/data/managers.json"), teams: json("src/data/teams.json"), leagues: json("src/data/leagues.json", []) };
 const dir = join(ROOT, "public/avium/pstats"), files = [];
 for (const comp of readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name))
-  for (const f of readdirSync(join(dir, comp)).filter(x => /^\d{4}\.md$/.test(x))) files.push({ comp, year: +f.slice(0, 4), text: readFileSync(join(dir, comp, f), "utf8") });
+  for (const f of readdirSync(join(dir, comp)).filter(x => /^\d{4}\.json$/.test(x))) { const t = seasonMd(JSON.parse(readFileSync(join(dir, comp, f), "utf8"))); if (t) files.push({ comp, year: +f.slice(0, 4), text: t }); }
 // The cities as the Avium Map is deployed now (auroruse.github.io/avium-map); no close without them.
 // Each club's newest closed season, so a merged league's clubs leave their old league once its last season is closed.
 const shut = new Map(); for (const r of parseLedger(text(FINANCE_FILE))) if (INCOME.includes(r.line)) shut.set(r.team, Math.max(shut.get(r.team) || 0, r.season));

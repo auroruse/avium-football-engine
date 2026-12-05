@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "public/avium/pstats/**/*.md"
+      - "public/avium/pstats/**/*.json"
   workflow_dispatch:
 
 permissions:
