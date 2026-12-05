@@ -50,20 +50,16 @@ export const MANAGER_HISTORY = [
   { side: "t0106", name: "Tierra Arcadia", spells: [["m0089", "1932"], ["m0097", EARLY_1935]] },      // Rautinen; Sarelainen
   { side: "t0114", name: "Axerfreditenshin", spells: [["m0097", "1932"], ["m0089", EARLY_1935]] },    // Sarelainen; Rautinen
   // Sides retconned out of the world (9 and 10 October 2026), their seasons in the archive under the names of the
-  // players who would not play for Rudania (1 December 2026): East Kaukasos as the Kheravi XI, Polabiny as the Mirovi
-  // XI, Morozia as the Brestovi XI. Albinya's one World Cup is still an Independent XI. `as` gives the name each went by
-  // in each season it played, `key` keeps them apart.
-  { former: { key: "AEK", code: "KHE", name: "Kheravi XI", nt: true,
-      as: {
-        "wcq/1935": "Kheravi XI", "eufa/1932": "Kheravi XI", "eufa/1933": "Kheravi XI",
-        "eufa/1934": "Kheravi XI", "natl/1932": "Kheravi XI", "natl/1933": "Kheravi XI",
-        "natl/1934": "Kheravi XI", "wc/1933": "Kheravi XI" } },
-    spells: [["m0179", "1932"], ["m0192", SEP_1934]] },                                               // Kurobe; Shulha
+  // players who would not play for Rudania (1 December 2026): Polabiny as the Mirovi XI, Morozia as the Brestovi XI.
+  // Albinya's one World Cup is still an Independent XI. `as` gives the name each went by in each season it played, `key`
+  // keeps them apart. East Kaukasos's seasons are Demâruz's (5 December 2026), its coaches with them.
+  { side: "t0397", name: "Demâruz", spells: [["m0179", "1932"], ["m0192", SEP_1934], ["m0337", "1936"]] },  // Kurobe; Shulha; now
   { former: { key: "ALB", code: "IX", name: "Independent XI", nt: true, as: { "wc/1935": "Independent XI" } },
     spells: [["m0080", "1932"]] },                                                                    // Etxebarria Zubeldia
   { former: { key: "MOR", code: "BRE", name: "Brestovi XI", nt: true,
       as: {
         "conseaf/1932": "Brestovi XI", "conseaf/1933": "Brestovi XI", "conseaf/1934": "Brestovi XI",
+        "wcq/1932": "Brestovi XI", "wcq/1933": "Brestovi XI", "wcq/1934": "Brestovi XI",
         "natl/1932": "Brestovi XI", "natl/1933": "Brestovi XI", "natl/1934": "Brestovi XI",
         "wcq/1935": "Brestovi XI" } },
     spells: [["m0088", "1932"]] },                                                                    // Fazekas

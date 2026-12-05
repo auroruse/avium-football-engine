@@ -3145,11 +3145,12 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Slytlia has a badge and a record but no preset row yet, so it is a former side by the same
 // mechanism until it gets one. THO and LEC left when the records they appeared in were renamed. The sides retconned out
 // of the world (9 and 10 October 2026) keep their results under the players who would not play for Rudania (1 December
-// 2026): East Kaukasos as the Kheravi XI, Polabiny the Mirovi XI, Morozia the Brestovi XI. Albinya's World Cup and the
-// scratch side of the early tournaments are the Independent XI.
+// 2026): Polabiny as the Mirovi XI, Morozia the Brestovi XI. East Kaukasos's results are Demâruz's (5 December 2026).
+// Albinya's World Cup and the scratch side of the early tournaments are the Independent XI. Nitravia played the 1934
+// qualifiers and has no side since.
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
 const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", CRO: "Croblade", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
-  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", KHE: "Kheravi XI", MIR: "Mirovi XI",
+  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI",
   BRE: "Brestovi XI" };
 const formerName = (code) => FORMER_TEAMS[code] || code;
 // A former side's badge outlives its preset row, so a report naming one still gets its crest.
@@ -4152,10 +4153,14 @@ const cwcFieldOf = (y) => { const f = (k, c) => [...(CWC_FIELDS[y]?.[k] || []), 
 // conference's places (1937: "15 qualifiers from Western, 16 from Eastern").
 const WCQ = "World Cup Qualifiers";
 const WCQ_PLACES = { 1937: { "Western Conference": 15, "Eastern Conference": 16 } };
-// WHERE EACH QUALIFIERS' TABLE SENT ITS SIDES, by the format it was played to: [from, to, zone] by place. 1935 sent half of
+// WHERE EACH QUALIFIERS' TABLE SENT ITS SIDES, by the format it was played to: [from, to, zone] by place. 1932 to 1934 were
+// played by confederation (1934's CONSEAF passed over the Independent XI in seventh, never eligible). 1935 sent half of
 // each conference; 1936 sent the top eight in the West and seven in the East, the next sixteen into a one-match playoff;
 // 1937 sends fifteen and sixteen, no playoff. A host plays and counts but takes no place, so places pass down past it.
 const WCQ_ZONES = {
+  1932: { EUFA: [[1, 9, "q"]], PFA: [[1, 8, "q"]], CONELAF: [[1, 7, "q"]], VAFC: [[1, 7, "q"]] },
+  1933: { "EUFA-CONELAF": [[1, 12, "q"]], "PFA-VAFC": [[1, 12, "q"]] },
+  1934: { EUFA: [[1, 10, "q"]], PFA: [[1, 8, "q"]], CONSEAF: [[1, 6, "q"], [8, 8, "q"]], VAFC: [[1, 6, "q"]] },
   1935: { "Western Conference": [[1, 15, "q"]], "Eastern Conference": [[1, 15, "q"]] },
   1936: { "Western Conference": [[1, 8, "q"], [9, 24, "playoff"]], "Eastern Conference": [[1, 7, "q"], [8, 23, "playoff"]] },
   1937: { "Western Conference": [[1, 15, "q"]], "Eastern Conference": [[1, 16, "q"]] },
@@ -6349,11 +6354,11 @@ function pickNationalSquad(playerIndex, teams, nat) {
          (p, s, i) => p.groups.has(s) ? byOvr(p) - benchStep(p, i) / 1000 : -Infinity);
   // ...and whatever is still open after that takes the best man left, whatever he plays. The
   // group gate decides who sits where; it does not get to decide that nobody sits. A sheet short
-  // in one line was leaving a seat empty with a rated player in the stand: Sidanya lists nine
+  // in one line was leaving a seat empty with a rated player in the stand: Sylezyjo lists nine
   // substitutes and no spare midfielder, so two 71 wingers watched while DM and AM stayed blank;
   // Auritania lists ten and no third forward. Only the keeper's seat keeps its gate -- a keeper
   // does not cover the field and an outfielder does not cover goal. A nation with fewer bodies
-  // than seats (NHO carries twenty-one) still shows the gap, because there is nobody to put in it.
+  // than seats (NSH carries twenty-one) still shows the gap, because there is nobody to put in it.
   const open = allIdx.filter(i => template[i].bench && !players[i]);
   if (open.length) assign(open, (p, s, i) => (s === "GK") === p.elig.includes("GK") ? byOvr(p) - benchStep(p, i) / 1000 : -Infinity);
   return { template, players, formation, reqs: slots, skill: natTeam?.skill };
