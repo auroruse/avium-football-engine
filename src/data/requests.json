@@ -32,5 +32,39 @@
   "locks": [
    "p:p3255"
   ]
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-12-05T00:28:58.262Z",
+  "approved": [],
+  "id": "fc5fe73a",
+  "kind": "deal",
+  "team": "t0046",
+  "teamName": "FC Barcino",
+  "sides": [
+   "t0046",
+   "t0001"
+  ],
+  "names": {
+   "t0046": "FC Barcino",
+   "t0001": "Arminia Berelstein"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p0005",
+    "to": "t0046",
+    "fee": 16800000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0001": [
+    "mrrv533-creator"
+   ]
+  },
+  "locks": [
+   "p:p0005"
+  ]
  }
 ]
