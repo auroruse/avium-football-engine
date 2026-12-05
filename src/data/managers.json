@@ -416,5 +416,11 @@
 {"id":"m0415","name":"Alvin FORSBERG","nat":"SKJ","ovr":66,"born":"1895-01-11","style":"Counter-Attack"},
 {"id":"m0416","name":"Allan LUDVIGSEN","nat":"SKJ","ovr":69,"born":"1897-11-12","style":"Vertical Tiki-Taka"},
 {"id":"m0417","name":"Tommy HULTGREN","nat":"SKJ","ovr":67,"born":"1885-03-02","style":"Gegenpressing"},
-{"id":"m0418","name":"Christopher WOLD","nat":"SKJ","ovr":65,"born":"1882-03-13","style":"Counter-Attack"}
+{"id":"m0418","name":"Christopher WOLD","nat":"SKJ","ovr":65,"born":"1882-03-13","style":"Counter-Attack"},
+{"id":"m0419","name":"Marko HRIVIĆ","nat":"PDA","ovr":82,"born":"1990-10-29","world":"arterra","style":"Gegenpressing"},
+{"id":"m0420","name":"Pern VISCARÙ","nat":"ROT","ovr":79,"born":"1997-07-14","world":"arterra","style":"Catenaccio"},
+{"id":"m0421","name":"Harmon MERRIT","nat":"CPH","ovr":89,"born":"1993-08-31","world":"arterra","style":"Wing Play"},
+{"id":"m0422","name":"Tsaramandrus TSARAMUD","nat":"TSI","ovr":75,"born":"1996-09-24","world":"arterra","style":"Cholismo"},
+{"id":"m0423","name":"Vjaslemar ÖÐNGELMARSSONR","nat":"BFL","ovr":86,"born":"1992-12-01","world":"arterra","style":"La Nuestra"},
+{"id":"m0424","name":"Marcii HOLLOWAY","nat":"AVZ","ovr":73,"born":"1999-02-25","world":"arterra","style":"Wing Play"}
 ]

@@ -3145,8 +3145,7 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // 2026): East Kaukasos as the Kheravi XI, Polabiny the Mirovi XI, Morozia the Brestovi XI. Albinya's World Cup and the
 // scratch side of the early tournaments are the Independent XI.
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
-const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", AZR: "Azropa", BAS: "Bassyria", BJO: "Bjornifjordaland", CAR: "Carolinaca",
-  CHO: "Choppyhausen", CRO: "Croblade", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
+const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", CRO: "Croblade", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
   : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", KHE: "Kheravi XI", MIR: "Mirovi XI",
   BRE: "Brestovi XI" };
 const formerName = (code) => FORMER_TEAMS[code] || code;
