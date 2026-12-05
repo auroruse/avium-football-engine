@@ -403,5 +403,18 @@
 {"id":"m0402","name":"Fahri SÖNMEZ","nat":"SEL","ovr":68,"born":"1884-11-18","style":"Cholismo"},
 {"id":"m0403","name":"Periklis PAPADOPOULOS","nat":"AST","ovr":71,"born":"1887-08-25","style":"Juego de Posición"},
 {"id":"m0404","name":"Markos BAKALIS","nat":"AST","ovr":67,"born":"1893-09-19","style":"Gegenpressing"},
-{"id":"m0405","name":"Stylianos VAFIADIS","nat":"AST","ovr":66,"born":"1879-12-15","style":"Park the Bus"}
+{"id":"m0405","name":"Stylianos VAFIADIS","nat":"AST","ovr":66,"born":"1879-12-15","style":"Park the Bus"},
+{"id":"m0406","name":"Sigbjørn OIE","nat":"SKJ","ovr":70,"born":"1889-06-29","style":"Gegenpressing"},
+{"id":"m0407","name":"Victor VARLAND","nat":"SKJ","ovr":67,"born":"1882-09-23","style":"Vertical Tiki-Taka"},
+{"id":"m0408","name":"Roland BLOMSTEDT","nat":"SKJ","ovr":69,"born":"1876-07-21","style":"Balanced"},
+{"id":"m0409","name":"Kolbjørn STAVA","nat":"SKJ","ovr":68,"born":"1894-05-08","style":"Vertical Tiki-Taka"},
+{"id":"m0410","name":"Torsten JAKOBSSON","nat":"SKJ","ovr":68,"born":"1878-12-31","style":"Wing Play"},
+{"id":"m0411","name":"Alf FAGERUDD","nat":"SKJ","ovr":70,"born":"1886-10-31","style":"Route One"},
+{"id":"m0412","name":"Valdemar WIDFORSS","nat":"SKJ","ovr":68,"born":"1890-08-21","style":"Tiki-Taka"},
+{"id":"m0413","name":"Knud SOMMER","nat":"SKJ","ovr":67,"born":"1885-01-31","style":"Wing Play"},
+{"id":"m0414","name":"Hindrik ROSENBLAD","nat":"SKJ","ovr":66,"born":"1885-06-17","style":"Balanced"},
+{"id":"m0415","name":"Alvin FORSBERG","nat":"SKJ","ovr":66,"born":"1895-01-11","style":"Counter-Attack"},
+{"id":"m0416","name":"Allan LUDVIGSEN","nat":"SKJ","ovr":69,"born":"1897-11-12","style":"Vertical Tiki-Taka"},
+{"id":"m0417","name":"Tommy HULTGREN","nat":"SKJ","ovr":67,"born":"1885-03-02","style":"Gegenpressing"},
+{"id":"m0418","name":"Christopher WOLD","nat":"SKJ","ovr":65,"born":"1882-03-13","style":"Counter-Attack"}
 ]
