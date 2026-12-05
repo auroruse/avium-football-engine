@@ -351,5 +351,279 @@
   "locks": [
    "m:m0048"
   ]
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-12-05T09:08:35.985Z",
+  "approved": [],
+  "id": "8e3e97d7",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "AS Étiencourt",
+  "rec": {
+   "name": "AS Étiencourt",
+   "code": "ASE",
+   "home": "#007a33",
+   "away": "#ffffff",
+   "stadium": "Stade du Forez (36,500)",
+   "location": "Étiencourt",
+   "group": "Division d'Onor",
+   "formation": "4-3-3",
+   "timeWasting": "Sometimes",
+   "manager": "m0178",
+   "squad": [
+    {
+     "name": "Stéphane VERNET",
+     "nat": "CRS",
+     "born": "1907-02-22",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 76,
+     "badges": [
+      "shotstopper",
+      "manon:1"
+     ]
+    },
+    {
+     "name": "Thibaut GRANGE",
+     "nat": "CRS",
+     "born": "1912-01-12",
+     "pos": [
+      "LB"
+     ],
+     "ovr": 75,
+     "badges": [
+      "crosser:2"
+     ]
+    },
+    {
+     "name": "Baptiste PERRIN",
+     "nat": "CRS",
+     "born": "1904-12-09",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 78,
+     "badges": [
+      "tackler:2"
+     ]
+    },
+    {
+     "name": "Seydou TRAORÉ",
+     "nat": "CRS",
+     "born": "1910-06-07",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 76,
+     "badges": [
+      "quickstep:1",
+      "ridestackles:1"
+     ]
+    },
+    {
+     "name": "Loïc CHAVANON",
+     "nat": "CRS",
+     "born": "1910-01-23",
+     "pos": [
+      "RB"
+     ],
+     "ovr": 76,
+     "badges": [
+      "quickstep:1",
+      "relentless:1"
+     ]
+    },
+    {
+     "name": "Damien BOUCHARD",
+     "nat": "CRS",
+     "born": "1907-05-02",
+     "pos": [
+      "CM",
+      "DM"
+     ],
+     "ovr": 77,
+     "badges": [
+      "relentless"
+     ]
+    },
+    {
+     "name": "Corentin DELORME",
+     "nat": "CRS",
+     "born": "1909-01-18",
+     "pos": [
+      "CM",
+      "DM"
+     ],
+     "ovr": 78,
+     "badges": [
+      "finisher:1",
+      "rapid:1"
+     ]
+    },
+    {
+     "name": "Yvan MOUNIER",
+     "nat": "CRS",
+     "born": "1910-09-28",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 77,
+     "badges": [
+      "incisive:1",
+      "disguise:1"
+     ]
+    },
+    {
+     "name": "Dorian VACHER",
+     "nat": "CRS",
+     "born": "1913-04-12",
+     "pos": [
+      "LW"
+     ],
+     "ovr": 76,
+     "badges": [
+      "quickstep:1",
+      "tikitaka"
+     ]
+    },
+    {
+     "name": "Kévin MASSARD",
+     "nat": "CRS",
+     "born": "1907-07-01",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 79,
+     "badges": [
+      "finisher:2"
+     ]
+    },
+    {
+     "name": "Romain SALADIN",
+     "nat": "CRS",
+     "born": "1911-07-11",
+     "pos": [
+      "RW"
+     ],
+     "ovr": 78,
+     "badges": [
+      "finisher:1",
+      "quickstep:1"
+     ]
+    },
+    {
+     "name": "Hugo BLANCHARD",
+     "nat": "CRS",
+     "born": "1909-02-05",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 73,
+     "badges": [
+      "penstopper:1"
+     ]
+    },
+    {
+     "name": "Maxime FAURE",
+     "nat": "CRS",
+     "born": "1909-08-15",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 74,
+     "badges": [
+      "aerial:1"
+     ]
+    },
+    {
+     "name": "Nolan GAUTHIER",
+     "nat": "CRS",
+     "born": "1914-07-14",
+     "pos": [
+      "RB"
+     ],
+     "ovr": 72,
+     "badges": [
+      "longshot:1"
+     ]
+    },
+    {
+     "name": "Arthur CHAPUIS",
+     "nat": "CRS",
+     "born": "1906-11-14",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 74,
+     "badges": [
+      "interceptor:1"
+     ]
+    },
+    {
+     "name": "Enzo SABATIER",
+     "nat": "CRS",
+     "born": "1914-03-15",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 73,
+     "badges": [
+      "tikitaka"
+     ]
+    },
+    {
+     "name": "Idriss DIALLO",
+     "nat": "CRS",
+     "born": "1910-10-29",
+     "pos": [
+      "RW"
+     ],
+     "ovr": 75,
+     "badges": [
+      "finisher:1",
+      "quickstep:1"
+     ]
+    },
+    {
+     "name": "Valentin ROSTAING",
+     "nat": "CRS",
+     "born": "1912-04-13",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 74,
+     "badges": [
+      "finisher:1"
+     ]
+    },
+    {
+     "name": "Mathis REYNAUD",
+     "nat": "CRS",
+     "born": "1915-09-19",
+     "pos": [
+      "LW"
+     ],
+     "ovr": 71,
+     "badges": [
+      "quickstep:1"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "CRS"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "m:m0178"
+  ]
  }
 ]
