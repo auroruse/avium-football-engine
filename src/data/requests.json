@@ -66,5 +66,290 @@
   "locks": [
    "p:p0005"
   ]
+ },
+ {
+  "by": "vlxq2",
+  "at": "2026-12-05T08:37:45.854Z",
+  "approved": [],
+  "id": "98e75512",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "lusol football club",
+  "rec": {
+   "name": "lusol football club",
+   "code": "LUS",
+   "home": "#08193b",
+   "away": "#f2e500",
+   "stadium": "Estadi deu Gave (26,400)",
+   "location": "Lusol",
+   "group": "Division d'Onor",
+   "formation": "4-2-3-1",
+   "timeWasting": "Sometimes",
+   "manager": "m0048",
+   "squad": [
+    {
+     "name": "Mathieu BORDENAVE",
+     "nat": "CRS",
+     "born": "1907-11-28",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 75,
+     "badges": [
+      "commanding",
+      "shotstopper"
+     ]
+    },
+    {
+     "name": "Jules LACOSTE",
+     "nat": "CRS",
+     "born": "1914-05-19",
+     "pos": [
+      "LB"
+     ],
+     "ovr": 74,
+     "badges": [
+      "tackler"
+     ]
+    },
+    {
+     "name": "Guilhem SUBERBIELLE",
+     "nat": "CRS",
+     "born": "1905-06-17",
+     "pos": [
+      "LB"
+     ],
+     "ovr": 77,
+     "badges": [
+      "aerial:2"
+     ]
+    },
+    {
+     "name": "Ramón CASTAING",
+     "nat": "CRS",
+     "born": "1908-09-15",
+     "pos": [
+      "LB"
+     ],
+     "ovr": 76,
+     "badges": [
+      "tikitaka:2"
+     ]
+    },
+    {
+     "name": "Peire ETCHEVERRY",
+     "nat": "CRS",
+     "born": "1910-12-21",
+     "pos": [
+      "RB"
+     ],
+     "ovr": 75,
+     "badges": [
+      "strong:1",
+      "relentless:1"
+     ]
+    },
+    {
+     "name": "Bernat LOUSTAU",
+     "nat": "CRS",
+     "born": "1906-07-12",
+     "pos": [
+      "DM"
+     ],
+     "ovr": 77,
+     "badges": [
+      "longball",
+      "ridestackles:1"
+     ]
+    },
+    {
+     "name": "Tiago MENDY",
+     "nat": "CRS",
+     "born": "1909-09-30",
+     "pos": [
+      "DM"
+     ],
+     "ovr": 75,
+     "badges": [
+      "finisher:1",
+      "drives:1"
+     ]
+    },
+    {
+     "name": "Mateu DUFAU",
+     "nat": "CRS",
+     "born": "1912-07-16",
+     "pos": [
+      "AM"
+     ],
+     "ovr": 75,
+     "badges": [
+      "rapid:1",
+      "quickstep:1"
+     ]
+    },
+    {
+     "name": "Joan-Luc SARRAUTE",
+     "nat": "CRS",
+     "born": "1908-02-05",
+     "pos": [
+      "AM"
+     ],
+     "ovr": 78,
+     "badges": [
+      "trickster:1",
+      "deadball"
+     ]
+    },
+    {
+     "name": "Adrien CAPDEVIELLE",
+     "nat": "CRS",
+     "born": "1909-05-31",
+     "pos": [
+      "AM"
+     ],
+     "ovr": 78,
+     "badges": [
+      "rapid:1",
+      "crosser"
+     ]
+    },
+    {
+     "name": "Benoît LARRIEU",
+     "nat": "CRS",
+     "born": "1907-02-13",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 77,
+     "badges": [
+      "finisher:2"
+     ]
+    },
+    {
+     "name": "Pau ALTHAPE",
+     "nat": "CRS",
+     "born": "1904-05-26",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 72,
+     "badges": [
+      "safehands:1"
+     ]
+    },
+    {
+     "name": "Clément DUCASSE",
+     "nat": "CRS",
+     "born": "1912-03-28",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 73,
+     "badges": [
+      "strong:1"
+     ]
+    },
+    {
+     "name": "Mikel IRIGOYEN",
+     "nat": "CRS",
+     "born": "1913-07-02",
+     "pos": [
+      "RB"
+     ],
+     "ovr": 73,
+     "badges": [
+      "interceptor:1"
+     ]
+    },
+    {
+     "name": "Antòni PEYRE",
+     "nat": "CRS",
+     "born": "1908-08-19",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 74,
+     "badges": [
+      "tikitaka"
+     ]
+    },
+    {
+     "name": "Maxime BAUDOUIN",
+     "nat": "CRS",
+     "born": "1910-10-22",
+     "pos": [
+      "DM"
+     ],
+     "ovr": 73,
+     "badges": [
+      "firsttouch:1"
+     ]
+    },
+    {
+     "name": "Iban OXARANGO",
+     "nat": "CRS",
+     "born": "1913-10-12",
+     "pos": [
+      "RW",
+      "AM"
+     ],
+     "ovr": 74,
+     "badges": [
+      "quickstep:1"
+     ]
+    },
+    {
+     "name": "Léo PRAT",
+     "nat": "CRS",
+     "born": "1915-09-26",
+     "pos": [
+      "LM",
+      "AM"
+     ],
+     "ovr": 71,
+     "badges": [
+      "quickstep:1"
+     ]
+    },
+    {
+     "name": "Nicolau CASSAGNE",
+     "nat": "CRS",
+     "born": "1910-04-16",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 75,
+     "badges": [
+      "quickstep:1",
+      "strong:1"
+     ]
+    },
+    {
+     "name": "Rémi BARADAT",
+     "nat": "CRS",
+     "born": "1914-10-29",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 70,
+     "badges": [
+      "finisher:1"
+     ]
+    },
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "CRS"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "m:m0048"
+  ]
  }
 ]
