@@ -26,5 +26,5 @@
 {"id":"l0027","name":"Division d'Onor","nation":"CRS","tier":1,"cup":null,"legs":4,"listed":true,"cwc":1,"cws":2,"cwcq":1,"filed":1936},
 {"id":"l0028","name":"Superliga Coronarum","nation":"ASK","nations":["ASK","ARV"],"tier":1,"cup":null,"listed":true,"final":"Corona Final","corona":4,"npc":true,"conferences":[{"name":"Occidens","clubs":["t0055","t0056","t0421","t0058","t0059","t0060","t0057","t0425","t0424","t0422","t0423","t0426","t0061","t0062","t0427"]},{"name":"Oriens","clubs":["t0045","t0050","t0428","t0049","t0047","t0435","t0429","t0054","t0433","t0431","t0052","t0430","t0434","t0053","t0432"]}],"cwc":2,"cws":2,"filed":1936},
 {"id":"l0029","name":"Hellenican Championship","nation":"VIC","nations":["VIC","SEL","AST"],"tier":1,"cup":null,"listed":true,"cwc":2,"cws":2,"filed":1936,"npc":true},
-{"id":"l0030","name":"Andraskyärnskan","nation":"SKJ","tier":2,"cup":null,"listed":true}
+{"id":"l0030","name":"Andraskyärnskan","nation":"SKJ","tier":2,"cup":null,"up":2,"listed":true}
 ]
