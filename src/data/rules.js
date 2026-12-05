@@ -177,7 +177,6 @@ export function squadProblems(rec, next, keys, h) {
     const sq = squadIds(t), was = base.get(teamKey(t)), name = t.name.trim();
     const keep = was ? was.squad.length : PLACES;
     if (sq.length !== keep && !(keep === 16 && sq.length === PLACES)) out.push(`${name}: the squad must keep ${keep} places`);
-    if (sq.slice(0, 11).some(v => !v)) out.push(`${name}: the starting XI has an empty place`);
     const seen = new Set();
     for (const id of sq.filter(Boolean)) {
       if (!known.has(id)) { out.push(`${name}: no such player`); continue; }
@@ -276,7 +275,7 @@ function newProblems(rec, n, scope, over, h) {
     for (const f of ["home", "away", "stadium", "location", "formation"]) if (!TEAM_VALUE[f](n[f])) bad(`not a usable ${TEAM_FIELD[f]}`);
     if (!clubs.some(t => t.group === n.group)) bad("not one of the nation's leagues");
     const { clubOf, mgrClubOf } = placesOf(rec), sq = Array.isArray(n.squad) ? n.squad : [];
-    if ((sq.length !== PLACES && sq.length !== 16) || sq.slice(0, 11).some(v => !v)) bad("a new club needs twenty-two places, eleven of them filled");
+    if (sq.length !== PLACES && sq.length !== 16) bad("a new club needs twenty-two places");
     if (n.timeWasting != null && !TIME_WASTING.includes(n.timeWasting)) bad("not a usable time wasting");
     const seen = new Set();
     for (const v of sq.filter(isNew)) newManProblems(rec, v, "players", scope, over, bad, worldFor(rec, nation));
@@ -366,7 +365,7 @@ function leagueProblems(rec, n, scope, over) {
     if (!c.stadium) bad(C, "a club needs a ground");
     if (!c.location) bad(C, "a club needs a city");
     const sq = Array.isArray(c.squad) ? c.squad : [];
-    if ((sq.length !== PLACES && sq.length !== 16) || sq.slice(0, 11).some(v => !v)) bad(C, "a club needs twenty-two places, eleven of them filled");
+    if (sq.length !== PLACES && sq.length !== 16) bad(C, "a club needs twenty-two places");
     for (const v of sq) {
       if (!v) continue;
       if (isNew(v)) { newMan(v, "players", C); continue; }
@@ -454,8 +453,9 @@ function createDraft(rec, d, n, h) {
     const id = nextId(next.managers, "m"), side = n.side ? next.teams.find(t => teamKey(t) === n.side) : null;
     add.managers.push({ id, name: n.name, ...sur(n), nat: n.nat, ovr: n.ovr, born: n.born, style: styleName(n.style) });
     out = { ...out, add };
-    // Made for a side, he takes it over and a club plays his style; the man he replaces goes free.
-    if (side) out = draftWith(out, rec, n.side, { manager: id, ...(isNational(side) ? null : { style: styleName(n.style) }) }, "teams");
+    // Made for a side, he takes it over and it plays his style, a national side as much as a club (src/data/draft.js
+    // byManager); the man he replaces goes free.
+    if (side) out = draftWith(out, rec, n.side, { manager: id }, "teams");
     return { errors: [], d: out, id };
   }
   if (n.what === "batch") {

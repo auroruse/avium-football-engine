@@ -140,7 +140,8 @@ export function dealPlan(rec, draft, deal, h) {
         if (c < bc - 1e-9 || (Math.abs(c - bc) < 1e-9 && o > bo)) { best = j; bc = c; bo = o; }
       }
       // No bench man for it: a man still coming in takes it, whatever it is.
-      if (best < 0) { const m = wait.shift(); if (!m) { errors.push(`${name}: the starting eleven has an empty place`); break; }
+      // Nobody at all: the place stays empty, and the side sits out matches until it is filled (user, 5 December 2026).
+      if (best < 0) { const m = wait.shift(); if (!m) continue;
         sq[i] = m.id; placed.push({ id: m.id, i, was: left.find(x => x.i === i)?.was || null }); continue; }
       up.push({ id: sq[best], i }); sq[i] = sq[best]; sq[best] = null;
     }

@@ -96,7 +96,7 @@ export function applyDraft(rec, draft) {
   const rerate = (t, moved) => { if (!moved && !(t.squad || []).slice(0, 11).some(v => rated.has(idOf(v)))) return t;
     ovrOf ??= ((m) => (id) => m.get(id))(new Map(players.map(r => [r.id, r.ovr])));
     const o = teamOvr(t, ovrOf); return o === t.ovr ? t : { ...t, ovr: o }; };
-  return { ...rec, leagues,
+  return byManager({ ...rec, leagues,
     players,
     managers: [...rec.managers.map(r => ms[r.id] ? playerRecord({ ...r, ...ms[r.id] }) : r), ...(add.managers || [])],
     teams: [...rec.teams.filter(t => !ts[teamKey(t)]?.removed).map(t => {
@@ -108,7 +108,20 @@ export function applyDraft(rec, draft) {
       if (fm(n.manager) !== n.manager) n = { ...n, manager: fm(n.manager) };
       if (moved.has(n.nation + "|" + n.group)) n = { ...n, group: moved.get(n.nation + "|" + n.group) };
       return rerate(n, !!(p && "squad" in p));
-    }), ...(add.teams || []).map(t => rerate(t, true))] };
+    }), ...(add.teams || []).map(t => rerate(t, true))] }, ts);
+}
+// A SIDE PLAYS ITS MANAGER'S STYLE (Moukden and Kirin, 5 December 2026: "WHY can NT styled be changed, and not tied to
+// the manager????"). The style is the manager's record: a style set on a side is set on its manager, and every side he
+// runs plays it, a national side as much as a club. A side with no manager keeps its own; a manager with no style yet
+// takes his side's.
+function byManager(out, ts) {
+  const style = new Map(out.managers.map(m => [m.id, m.style || null]));
+  for (const t of out.teams) { const m = idOf(t.manager); if (style.has(m) && ts[teamKey(t)] && "style" in ts[teamKey(t)]) style.set(m, t.style); }
+  for (const t of out.teams) { const m = idOf(t.manager); if (style.has(m) && !style.get(m) && t.style) style.set(m, t.style); }
+  let n = 0;
+  const managers = out.managers.map(m => (style.get(m.id) && style.get(m.id) !== m.style ? (n++, { ...m, style: style.get(m.id) }) : m));
+  const teams = out.teams.map(t => { const s = style.get(idOf(t.manager)); return s && s !== t.style ? (n++, { ...t, style: s }) : t; });
+  return n ? { ...out, managers, teams } : out;
 }
 
 // What the draft actually changes against these records, a row a field: { kind, id, name, field, from, to }.

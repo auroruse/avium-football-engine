@@ -4286,6 +4286,10 @@ function attachRecords(catalog, records) {
     const r = rec.get(key(c.league === AVIUM_LEAGUE ? "AVIUM" : c.league === ARTERRA_LEAGUE ? "ARTERRA" : "", c.code, c.name));
     if (!r) continue;
     c.rkey = teamKey(r);
+    // A side may be left with empty places in its eleven while it is being built; it sits out every match and tournament
+    // until they are filled (Moukden and Kirin, 5 December 2026: "Just let me leave them empty and forbid them from
+    // appearing in match selection and tournament shit").
+    c.short = (r.squad || []).slice(0, 11).filter(v => (typeof v === "string" ? v : v?.id)).length < 11;
     // By his place (buildSquad's `slot`), not his place in the list: a bench place left open is left out of the parsed squad,
     // so a man after one read the record of a place before his own, his rating, positions and traits included (13 October 2026).
     (c.squad || []).forEach((e, i) => {
@@ -10670,14 +10674,27 @@ export default function App() {
   // it would refuse, and, for each item, the owners it would wait on (none: it goes live).
   const judge = useMemo(() => ({ labels: (t) => teamLabels(t), fit: posFitCost,
                                  ovr: (id) => recById.get(id)?.ovr ?? 0, pos: (id) => posList(recById.get(id)?.pos) }), [recById]);
-  const preview = useMemo(() => {
-    if (!draftSize(draft)) return null;
-    const editors = { overseers: overseer ? [scope.login] : [],
+  const saveEditors = useMemo(() => ({ overseers: overseer ? [scope.login] : [],
                       editors: { ...(EDITORS.editors || {}), ...(scope.role === "editor" ? { [scope.login]: scope.nations } : null) },
                       clubs: { ...(EDITORS.clubs || {}), ...(scope.role === "editor" ? { [scope.login]: scope.clubs || [] } : null) },
-                      managers: { ...(EDITORS.managers || {}), ...(scope.role === "editor" ? { [scope.login]: scope.managers || [] } : null) } };
-    return planSave(recBase, editors, requests, scope.login, draft, judge, "", () => "");
-  }, [draftList, recBase, draft, requests, scope, overseer, judge]);
+                      managers: { ...(EDITORS.managers || {}), ...(scope.role === "editor" ? { [scope.login]: scope.managers || [] } : null) } }), [scope, overseer]);
+  const preview = useMemo(() => {
+    if (!draftSize(draft)) return null;
+    return planSave(recBase, saveEditors, requests, scope.login, draft, judge, "", () => "");
+  }, [draftList, recBase, draft, requests, scope, saveEditors, judge]);
+  // WHAT CAN GO NOW (Skjarnland, 5 December 2026: a second division still being built in the cart stopped his national
+  // side's new manager going in). Each item whose leaving the cart clears a problem is held back; Send sends the rest, and
+  // the held items stay in the cart. Null when nothing is wrong, or nothing would be left to send.
+  const sendable = useMemo(() => {
+    if (!preview?.errors.length) return null;
+    const errs = (d) => planSave(recBase, saveEditors, requests, scope.login, d, judge, "", () => "").errors.length;
+    let d = draft, n = preview.errors.length; const held = [];
+    for (const it of cartList) { if (!n) break; const d2 = withoutItem(recBase, d, it); if (!draftSize(d2)) continue;
+      const n2 = errs(d2); if (n2 < n) { d = d2; n = n2; held.push(it); } }
+    if (n || !held.length) return null;
+    let rest = draft; for (const it of cartList) if (!held.includes(it)) rest = withoutItem(recBase, rest, it);
+    return { draft: d, rest, held, n: cartList.length - held.length };
+  }, [preview, cartList, recBase, draft, requests, scope, saveEditors, judge]);
   // What went live is main's now: the base moves, and it stays laid under the cart in this browser until a build carries
   // it (see RECORDS_BASE). Returns the new base.
   const landed = (apply) => {
@@ -10769,18 +10786,19 @@ export default function App() {
       : n.what === "teams" && collegeNames.has(n.group) ? { ...n, squad: (n.squad || []).map(v => (v && typeof v === "object" ? g(v) : v)) } : n)) };
   };
   const saveCart = async () => {
-    if (saveState?.busy || !session || !draftSize(draft) || preview?.errors.length) return;
+    const go = preview?.errors.length ? sendable : { draft, rest: { v: 1, players: {} } };
+    if (saveState?.busy || !session || !draftSize(draft) || !go) return;
     setSaveState({ busy: true });
     try {
-      const res = await authed("/save", { cart: withGrads(draft) }), data = await res.json().catch(() => ({}));
+      const res = await authed("/save", { cart: withGrads(go.draft) }), data = await res.json().catch(() => ({}));
       if (res.status === 401) { signOut(); setSaveState({ err: "Your sign-in ran out. Sign in again: the cart is kept." }); return; }
       if (res.status === 422) { setSaveState({ errors: data.errors || [] }); loadRequests(); return; }
       if (!res.ok) throw new Error(data.error || `The registry answered ${res.status}`);
       const next = landed(data.apply);
       if (Array.isArray(data.waiting)) setRequests(data.waiting); else loadRequests();
       loadActivity();
-      saveDraft({ v: 1, players: {} });
-      showRecords(next);
+      saveDraft(go.rest);
+      showRecords(draftSize(go.rest) ? applyDraft(next, go.rest) : next);
       setSaveState({ ok: true, sha: data.sha, applied: data.applied || 0, asked: (data.requests || []).length });
     } catch (e) { setSaveState({ err: String(e?.message || e) }); }
   };
@@ -11428,7 +11446,8 @@ export default function App() {
     : +tConfig.swissRounds % 2 === 0 && tDrawnPots >= 1 && tPerGroup === tPerGroupMax && tPerGroup % tDrawnPots === 0 && tPerGroup / tDrawnPots >= 3);
   const tNumByes = (()=>{ let n2=1; const nt = tHasKO ? (tConfig.mode === "double" ? tKoTeams : tournamentTeams.length) : 0; while(n2<nt)n2*=2; return n2-nt; })();
   const tParticipantErrors = tournamentTeams.some(t => t.skill === "" || t.skill < 25 || t.skill > 100);
-  const tValid = !tParticipantErrors && tournamentTeamIds.length >= 2 && (tSeason ? tSeasonDivs.every(d => d.teams.length >= 2) : tConfig.mode === "single" && tConfig.singleType === "knockout" ? tournamentTeams.length >= 2 : (tPerGroup >= 2 && tGroupsOk && tSwissOk && tDrawnOk && tAdvOk && (!tHasKO || tKoValid)));
+  const tShort = tournamentTeams.filter(t => t.short);   // an empty place in the eleven (attachRecords): it sits out
+  const tValid = !tParticipantErrors && !tShort.length && tournamentTeamIds.length >= 2 && (tSeason ? tSeasonDivs.every(d => d.teams.length >= 2) : tConfig.mode === "single" && tConfig.singleType === "knockout" ? tournamentTeams.length >= 2 : (tPerGroup >= 2 && tGroupsOk && tSwissOk && tDrawnOk && tAdvOk && (!tHasKO || tKoValid)));
   const tTotalMatches = tGroups.reduce((s, g) => s + g.schedule.reduce((s2, r) => s2 + r.length, 0), 0);
   const tPlayedMatches = tGroups.reduce((s, g) => s + g.schedule.reduce((s2, r) => s2 + r.filter(m => m.result).length, 0), 0);
 
@@ -14386,6 +14405,7 @@ export default function App() {
   const renderUxCart = () => {
     const busy = !!saveState?.busy;
     const problems = saveState?.errors?.length ? saveState.errors : session && cartList.length ? preview?.errors || [] : [];
+    const holds = !saveState?.errors?.length && sendable ? sendable : null;
     const label = (g) => g.kind === "teams" || g.kind === "leagues" ? g.name : fullDisplayName(g.name);
     const bad = problems.length > 0 || !!saveState?.err;
     return (<>
@@ -14428,7 +14448,7 @@ export default function App() {
         </div>
         <div className="ux-drop-f">
           <div className={"ux-drop-msg" + (bad ? " ux-bad" : saveState?.ok ? " ux-good" : "")} role={bad ? "alert" : "status"}>
-            {problems.length > 0 ? problems.map((p, i) => <div key={i}>{p}</div>)
+            {problems.length > 0 ? <>{holds && <div>Saves {holds.n}, keeps {holds.held.length} in the cart until fixed:</div>}{problems.map((p, i) => <div key={i}>{p}</div>)}</>
               : saveState?.busy ? <>Saving&hellip;</>
               : saveState?.ok ? (saveState.sha
                 ? <>Saved {/^d1:/.test(saveState.sha) ? <span style={mono}>{saveState.sha.slice(3)}</span>
@@ -14442,7 +14462,7 @@ export default function App() {
               : null}
           </div>
           {session
-            ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !draftCount || problems.length > 0} onClick={saveCart}>{busy ? "Saving" : "Save"}</button>
+            ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !draftCount || (problems.length > 0 && !holds)} onClick={saveCart}>{busy ? "Saving" : holds ? `Save ${holds.n}` : "Save"}</button>
             : <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!draftCount} onClick={signIn}>Sign In To Save</button>}
         </div>
       </div></>);
@@ -14757,9 +14777,9 @@ export default function App() {
       && (overseer || (scope.nations || []).includes(m.nat) || (at.get(m.id) || []).some(k => keys.has(k))));
   }, [curRecs, overseer, scope, arterraOn, artNats]);
   const edSidesOfMgr = (id) => curRecs.teams.filter(t => idOf(t.manager) === id);
-  // A free manager's style, else the style of the side he runs (DESIGN.md: a side's style follows its manager).
-  const edStyleOfMgr = (id) => { const m = mgrNow(id), t = edSidesOfMgr(id).find(x => !isNational(x)) || edSidesOfMgr(id)[0];
-    return styleKeyOf(t?.style) || styleKeyOf(m?.style) || "balanced"; };
+  // A manager's style, his record's: every side he runs plays it (src/data/draft.js byManager).
+  const edStyleOfMgr = (id) => { const m = curRecs.managers.find(x => x.id === id), t = edSidesOfMgr(id)[0];
+    return styleKeyOf(m?.style) || styleKeyOf(t?.style) || "balanced"; };
   // A lock beside what an editor may not change.
   const edLock = <span className="ux-ed-lock" title="The Overseer's" aria-label="Locked">{uxIcon("lock", "ux-s")}</span>;
   // A line of facts with a dot between them.
@@ -14839,7 +14859,8 @@ export default function App() {
   // A manager into one of this person's sides, bringing his style; a club he leaves is left without one.
   const edAppoint = (key, id) => { const t = edTeamRec(key), at = edSidesOfMgr(id).filter(x => !isNational(x) && teamKey(x) !== key);
     if (!isNational(t) && at.some(x => !edMine(teamKey(x)))) { edPut({ ...draft, trades: [...(draft.trades || []), { id: edUid(), side: key, other: teamKey(at[0]), ins: [{ kind: "manager", id }], outs: [] }] }); return; }
-    let d = draftWith(draft, recBase, key, { manager: id, ...(isNational(t) ? null : { style: STYLE_LBL[edStyleOfMgr(id)] || t.style }) }, "teams");
+    // His style comes with him to a club or a national side alike (src/data/draft.js byManager).
+    let d = draftWith(draft, recBase, key, { manager: id }, "teams");
     if (!isNational(t)) for (const x of at) d = draftWith(d, recBase, teamKey(x), { manager: null }, "teams");
     edPut(d); };
   const edRetire = (id) => {
@@ -14877,7 +14898,7 @@ export default function App() {
     const set = (patch) => edPut(draftWith(draft, recBase, key, patch, "teams"));
     const held = (id) => !!id && edLockedMen.has("p:" + id);
     const swap = (a, b) => { if (a == null || b == null || a === b) return; const s = [...sq]; [s[a], s[b]] = [s[b], s[a]];
-      if (s.slice(0, 11).some(v => !v)) return; set({ squad: arrangeBench(s, lab, ownOfId, fitsPlace, ovrOfId) }); };
+      set({ squad: arrangeBench(s, lab, ownOfId, fitsPlace, ovrOfId) }); };
     const call = nat && edCall?.key === key ? edCall : null;
     const pickPlace = (i) => { if (!mine) return; if (call) { callInto(i); return; }
       if (edSel == null) setEdSel(i); else { swap(edSel, i); setEdSel(null); } };
@@ -15129,8 +15150,7 @@ export default function App() {
                 onBlur={e => { const v = e.target.value; if (v !== (m.born || "") && (!v || birthDateOk(v))) setM({ born: v || null }); }} />)}
               {fact("Rating", uxBadge(m.ovr), <input className="ux-ed-in ux-ed-num" type="number" min={25} max={99} defaultValue={m.ovr} aria-label="Rating" style={mono}
                 onBlur={e => { const v = Math.round(+e.target.value); if (v >= 25 && v <= 99 && v !== m.ovr) setM({ ovr: v }); }} />)}
-              {fact("Style", uxStyleName(sk), sides.length ? <>{uxStyleName(sk)}<span className="ux-ed-open">Set On His Side</span></>
-                : <label className="ux-pick ux-ed-sel"><Sel aria-label="Style" value={sk} onChange={e => setM({ style: STYLE_LBL[e.target.value] })}>
+              {fact("Style", uxStyleName(sk), <label className="ux-pick ux-ed-sel"><Sel aria-label="Style" value={sk} onChange={e => setM({ style: STYLE_LBL[e.target.value] })}>
                     {STYLES.map(s => <option key={s} value={s}>{STYLE_LBL[s]}</option>)}</Sel>{uxIcon("caret", "ux-xs")}</label>)}
             </dl>))}
           {uxPanel("Sides", null, (
@@ -16673,7 +16693,7 @@ export default function App() {
   const shTabNow = shTab === "ARTERRA" ? (arterraOn ? "ARTERRA" : null) : shTab && shNats.by.has(shTab) ? shTab : null;
   const shTabIs = shTabNow || shNats.bar[0]?.code || (ARTERRA ? "ARTERRA" : null);
   // A side's figures, as men move: its squad's mean, its eleven's, its bench's, and its men's transfer values together.
-  const shMean = (ids) => { const v = ids.map(id => (id && typeof id === "object" ? id.ovr : recNow(id)?.ovr)).filter(x => Number.isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const shMean = (ids) => { const v = ids.map(id => (id && typeof id === "object" ? (id.ovr === "" || id.ovr == null ? null : +id.ovr) : recNow(id)?.ovr)).filter(x => Number.isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const shNums = (t) => { const sq = t._raw ? t._raw.map(v => v ?? null) : edSq(t);
     return { ovr: shMean(sq.filter(Boolean)), xi: shMean(sq.slice(0, 11).filter(Boolean)), bench: shMean(sq.slice(11).filter(Boolean)),
              value: pstats ? sq.filter(Boolean).reduce((a, id) => a + (trValueAll("player", id) || 0), 0) : null }; };
@@ -16706,13 +16726,11 @@ export default function App() {
       const k1 = src.from.k, i = src.from.i, T1 = edTeamRec(k1); if (!T1 || !shCan(k1)) return;
       const nt1 = isNational(T1);
       if (k1 === k2) { const s = [...s2]; [s[i], s[j]] = [s[j], s[i]];
-        if (s.slice(0, 11).some(v => !v)) return shSay("A Starting Place Can't Be Left Empty");
         d = draftWith(d, recBase, k2, { squad: s }, "teams"); }
       else if (nt1) return shSay("A National Side's Men Move Only Within It");
       else if (nt2) {
         if (recNow(id)?.nat !== T2.code) return shSay(`Not A National Of ${T2.name.trim()}`);
         const s = [...s2], was = s.indexOf(id); if (was >= 0) [s[was], s[j]] = [s[j], s[was]]; else s[j] = id;
-        if (s.slice(0, 11).some(v => !v)) return shSay("A Starting Place Can't Be Left Empty");
         d = draftWith(d, recBase, k2, { squad: s }, "teams");
       } else {
         const s1 = edSq(T1), s = [...s2]; s[j] = id;
@@ -16737,11 +16755,10 @@ export default function App() {
     if (k2.startsWith("new:")) { if (src.from.k) return shSay("A New Club Takes A Free Manager"); shSetClub(k2, { manager: src.id }); return; } const id = src.id, there = idOf(T2.manager) || null; if (there === id) return;
     if (edLockedMen.has("m:" + id)) return shSay("Waiting On A Request");
     let d = draft;
-    const set = (k, m, style) => { const T = edTeamRec(k); d = draftWith(d, recBase, k, { manager: m, ...(m && !isNational(T) ? { style: style || T.style } : null) }, "teams"); };
-    const styleOf = (m) => STYLE_LBL[edStyleOfMgr(m)];
+    const set = (k, m) => { d = draftWith(d, recBase, k, { manager: m }, "teams"); };   // his style comes with him (draft.js byManager)
     const nt2 = isNational(edTeamRec(k2)), cross = src.from.k && isNational(edTeamRec(src.from.k)) !== nt2;
-    if (src.from.k && !cross) { const k1 = src.from.k; if (k1 === k2 || !shCan(k1)) return; const a = styleOf(id), b = there ? styleOf(there) : null; set(k2, id, a); set(k1, there, b); }
-    else { if (edSidesOfMgr(id).some(x => isNational(x) === nt2 && teamKey(x) !== k2)) return shSay(nt2 ? "He Manages A National Side" : "He Manages A Club"); set(k2, id, styleOf(id)); }
+    if (src.from.k && !cross) { const k1 = src.from.k; if (k1 === k2 || !shCan(k1)) return; set(k2, id); set(k1, there); }
+    else { if (edSidesOfMgr(id).some(x => isNational(x) === nt2 && teamKey(x) !== k2)) return shSay(nt2 ? "He Manages A National Side" : "He Manages A Club"); set(k2, id); }
     shPut({ ...d, new: (d.new || []).filter(n => !(n.what === "managers" && n.side === k2)) });
   };
   const shSack = (src) => { const k = src.from?.k; if (!k || !shCan(k)) return; shPut(draftWith(draft, recBase, k, { manager: null }, "teams")); };
@@ -17045,6 +17062,7 @@ export default function App() {
       return !asks.some(r => (r.kind === "details" && it.groups.some(g => g.kind === "teams" && g.id === r.team)) || (r.kind === "pos" && it.groups.some(g => g.kind === "players" && g.id === r.player))); };
     const nLive = items.filter(itemLive).length, others = cartList.length - items.length;
     const problems = saveState?.errors?.length ? saveState.errors : session && cartList.length ? preview?.errors || [] : [];
+    const holds = !saveState?.errors?.length && sendable ? sendable : null;
     const busy = !!saveState?.busy;
     const st = (live) => <span className={"ux-uce-st " + (live ? "ux-live" : "ux-rev")}>{live ? "Live" : "For Review"}</span>;
     const undo = (it) => <button type="button" className="ux-btnreset ux-cb-x" title="Undo" aria-label="Undo" disabled={busy} onClick={() => removeItem(it)}>{uxIcon("undo", "ux-s")}</button>;
@@ -17073,13 +17091,13 @@ export default function App() {
       <div className="ux-pbody ux-uce-chs">{items.length ? items.map(row) : <div className="ux-empty">None</div>}</div>
       <div className="ux-uce-foot">
         <div className={"ux-uce-sum" + (problems.length || saveState?.err ? " ux-bad" : saveState?.ok ? " ux-good" : "")} role={problems.length ? "alert" : "status"}>
-          {problems.length ? problems.slice(0, 3).map((p, i) => <div key={i}>{p}</div>)
+          {problems.length ? <>{holds && <div>Sends {holds.n}, Keeps {holds.held.length} Until Fixed</div>}{problems.slice(0, holds ? 2 : 3).map((p, i) => <div key={i}>{p}</div>)}</>
             : saveState?.busy ? "Sending"
             : saveState?.ok && !cartList.length ? (saveState.applied || saveState.asked ? <>Sent{saveState.applied ? <>, <b style={mono}>{saveState.applied}</b> Live</> : null}{saveState.asked ? <>, <b style={mono}>{saveState.asked}</b> For Review</> : null}</> : "Nothing To Send")
             : saveState?.err ? saveState.err
             : <><b style={mono}>{nLive}</b> Live · <b style={mono}>{items.length - nLive}</b> For Review{others > 0 && <> · <b style={mono}>{others}</b> Elsewhere</>}</>}
         </div>
-        {session ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !cartList.length || problems.length > 0} onClick={saveCart}>{busy ? "Sending" : "Send"}</button>
+        {session ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !cartList.length || (problems.length > 0 && !holds)} onClick={saveCart}>{busy ? "Sending" : holds ? `Send ${holds.n}` : "Send"}</button>
           : <button type="button" className="ux-btnreset ux-btn ux-btn-pri" onClick={signIn}>Sign In</button>}
       </div></>), true, null, "ux-uce-chp-panel");
   };
@@ -17222,7 +17240,11 @@ export default function App() {
         : <button type="button" className="ux-btnreset ux-uce-edit" onClick={() => setUcDet(det?.sec === sec ? null : { sec, ...init })}>{uxIcon("edit", "ux-xs")}{det?.sec === sec ? "Close" : "Edit"}</button>}</h3>);
     const freeMgrs = det?.sec === "manager" ? curRecs.managers.filter(m => !edSidesOfMgr(m.id).some(x => isNational(x) === nt && teamKey(x) !== k) && (arterraOn || !artNats.has(m.nat)) && !edLockedMen.has("m:" + m.id)
       && (!det.q || (" " + edFold(m.name)).includes(" " + edFold(det.q)))).sort((a, b) => b.ovr - a.ovr).slice(0, 30) : [];
-    const tw = T.timeWasting || "Never", styleNow = styleKeyOf(T.style) || "balanced";
+    // The man the side will have: one picked here, or a new one made for it and waiting to go in, shown with his style
+    // (Skjarnland, 5 December 2026: picking a new manager showed the old one and his style, or Balanced on a new club).
+    const pend = !isNew ? shNewMgr(k) : null, keyOf = (v) => (STYLE_LBL[v] ? v : styleKeyOf(v));
+    const tw = T.timeWasting || "Never", styleNow = keyOf(pend?.style) || (mgrV && typeof mgrV === "object" ? keyOf(mgrV.style) : null)
+      || (isNew && mgrId ? edStyleOfMgr(mgrId) : null) || styleKeyOf(T.style) || "balanced";
     const cat = !isNew ? teamOfKey(k) : null, noBadge = T.code ? badgeHas(T.code, T.file === "ARTERRA" ? "arterra" : "avium") === false : true;
     return uxPanel(nt ? "Team" : "Club", null, (
       <div className="ux-psb ux-uce-team">
@@ -17257,8 +17279,8 @@ export default function App() {
               {mgr && !isNew && uxArmBtn("sack:" + k, "Sack " + fullDisplayName(mgr.name), "Confirm Sack", () => { shSack({ from: { k } }); setUcDet(null); })}
               {mgr && isNew && <button type="button" className="ux-btnreset ux-btn" onClick={() => { shSetClub(k, { manager: null }); setUcDet(null); }}>Remove {fullDisplayName(mgr.name)}</button>}
             </div>)
-            : <div className="ux-pmgr"><span className="ux-pmgr-face" aria-hidden="true"><PlayerShot name={mgr?.name || ""} size="100%" /></span>
-                <div className="ux-pmgr-id"><span className="ux-pmgr-nm">{mgr ? fullDisplayName(mgr.name) : "None"}{mgr && mgr.ovr != null && <span style={{ ...ovrBlock(mgr.ovr, true), ...mono }}>{showOvr(mgr.ovr)}</span>}</span></div></div>}</section>
+            : (() => { const m = pend || mgr; return (<div className="ux-pmgr"><span className="ux-pmgr-face" aria-hidden="true"><PlayerShot name={m?.name || ""} size="100%" /></span>
+                <div className="ux-pmgr-id"><span className="ux-pmgr-nm">{m ? fullDisplayName(m.name || "New Manager") : "None"}{m && m.ovr != null && m.ovr !== "" && <span style={{ ...ovrBlock(+m.ovr, true), ...mono }}>{showOvr(+m.ovr)}</span>}{pend && <span className="ux-uce-new">New</span>}</span></div></div>); })()}</section>
         <section className="ux-psec">{secH("Kits", "kits", {})}
           {det?.sec === "kits" ? (
             <div className="ux-uce-form">{["home", "away"].map(f => (
@@ -17464,9 +17486,9 @@ export default function App() {
   const edNewLeague = (nation) => { const tiers = (curRecs.leagues || []).filter(l => l.nation === nation).map(l => l.tier ?? 1);
     const id = edUid(); shPut({ ...draft, new: [...shNew, { id, what: "leagues", nation, name: "", tier: tiers.length ? Math.min(5, Math.max(...tiers) + 1) : 1, cup: null, clubs: [] }] });
     setTab("editor"); setEdSec("league"); setEdDraftK(id); };
-  const edClubTodo = (c) => { const sq = padSq(c.squad);
+  const edClubTodo = (c) => {
     return [!(c.name || "").trim() && "Name", !/^[A-Z0-9]{2,4}$/.test(c.code || "") && "Code", !c.location && "City", !stripVenue(c.stadium || "") && "Ground",
-      !c.manager && "Manager", sq.slice(0, 11).some(v => !v) && `${sq.slice(0, 11).filter(v => !v).length} In The Eleven`].filter(Boolean); };
+      !c.manager && "Manager"].filter(Boolean); };   // an empty place in the eleven is allowed: the club sits out matches until it is filled
   const renderClubDraft = (k) => {
     const x = shClubOf(k);
     if (!x) return <div className="ux-body"><div className="ux-panel ux-grow"><div className="ux-empty">This New Club Is Gone</div></div></div>;
@@ -17480,7 +17502,9 @@ export default function App() {
     const todo = edClubTodo(c), item = cartList.find(it => it.rec && (it.rec.id === c.id || it.rec.id === x.lg));
     const leagueSel = lgDraft
       ? <button type="button" className="ux-btnreset ux-uce-lg" onClick={() => { setEdSec("league"); setEdDraftK(lgDraft.id); }}><SlideName text={lgDraft.name || "New League"} />{uxIcon("fwd", "ux-xs")}</button>
-      : <label className="ux-uce-f"><span>League</span>{uxPick("League", c.group || "", leagues.map(l => [l.name, l.name]), v => shSetClub(k, { group: v }))}</label>;
+      : <>{(overseer || clubNations(scope).length > 1) && <div className="ux-uce-f"><span>Nation</span><UxSidePick label="Nation" value={nation} groups={edNatChoices(overseer, clubNations(scope))} placeholder="Search Nations"
+          onPick={it => it.k !== nation && shSetClub(k, { nation: it.k, group: (curRecs.leagues || []).filter(l => l.nation === it.k).sort((a, b) => (a.tier ?? 9) - (b.tier ?? 9))[0]?.name || "" })} /></div>}
+        <label className="ux-uce-f"><span>League</span>{uxPick("League", c.group || "", leagues.map(l => [l.name, l.name]), v => shSetClub(k, { group: v }))}</label></>;
     const row = (i) => { const v = raw[i], on = ucPick === i, place = lab[i];
       if (typeof v === "string") { const r = recNow(v);
         return (<tr key={i} className={"ux-uce-r" + (on ? " ux-on" : "")} onClick={() => setUcPick(on ? null : i)}>
@@ -17590,12 +17614,12 @@ export default function App() {
                         {edMine(k) && <button type="button" className="ux-btnreset ux-btn ux-uce-sm" onClick={() => ucGo(k)}>{uxIcon("edit", "ux-xs")}Edit</button>}
                         {overseer && lgs.length > 0 && uxPick("Move To", "", [["", "Move To"], ...lgs.map(l => [l.name, l.name])], v => v && shPut(draftWith(draft, recBase, k, { group: v, file: curRecs.teams.find(y => !isNational(y) && y.group === v)?.file || t.file }, "teams")))}</span></td>
                     </tr>); })}
-                {drafts.map(({ c, k }) => { const todo = edClubTodo(c);
+                {drafts.map(({ c, k }) => { const todo = edClubTodo(c), nums = shNums(shPseudo(c));
                   return (
                     <tr key={k} className="ux-lge-new">
                       <td><div className="ux-tc"><span className="ux-lge-nob" aria-hidden="true" /><button type="button" className="ux-btnreset ux-a ux-strong" onClick={() => { setEdSec("club"); setEdDraftK(k); setUcPick(null); }}><SlideName text={(c.name || "").trim() || "New Club"} /></button><span className="ux-uce-new">New</span></div></td>
-                      <td /><td />
-                      <td className="ux-dim"><SlideName text={c.location ? stripVenue(c.location) : "–"} /></td>
+                      <td className="ux-c">{nums.ovr != null ? uxBadge(Math.round(nums.ovr)) : "–"}</td><td className="ux-c">{nums.xi != null ? uxBadge(Math.round(nums.xi)) : "–"}</td>
+                      <td><SlideName text={(() => { const m = c.manager && typeof c.manager === "object" ? c.manager : c.manager ? mgrNow(c.manager) : null; return m?.name ? fullDisplayName(m.name) : "–"; })()} /></td>
                       <td className="ux-n"><span className="ux-lge-acts">
                         <span className={"ux-uce-st " + (todo.length ? "ux-rev" : "ux-live")}>{todo.length ? `${todo.length} To Do` : "Ready"}</span>
                         <button type="button" className="ux-btnreset ux-btn ux-uce-sm" onClick={() => { setEdSec("club"); setEdDraftK(k); setUcPick(null); }}>Open{uxIcon("fwd", "ux-xs")}</button></span></td>
@@ -22363,6 +22387,7 @@ export default function App() {
     const probs = [];
     if (tournamentTeamIds.length < 2) probs.push("Pick At Least 2 Sides");
     if (tParticipantErrors) probs.push("A Side Is Rated Outside 25 To 100");
+    for (const t of tShort) probs.push(`${t.name} Has An Empty Place In Its Eleven`);
     if (tHasGroups && n >= 2) {
       if (!tGroupsOk) probs.push("Groups Run From 1 To 26"); else if (tPerGroup < 2) probs.push("Each Group Needs At Least 2 Sides");
       if (!tSwissOk) probs.push(`Swiss Rounds Run From 1 To ${Math.max(1, tPerGroup - 1)}`);
@@ -22386,6 +22411,7 @@ export default function App() {
     const cupMatches = cr ? (n - 1) * sf.koLegs : 0, lm = dv.reduce((a, x) => a + x.matches, 0);
     const probs = dv.filter(x => x.k < 2).map(x => `${x.d.name} Needs At Least 2 Clubs`);
     if (tParticipantErrors) probs.push("A Club Is Rated Outside 25 To 100");
+    for (const t of tShort) probs.push(`${t.name} Has An Empty Place In Its Eleven`);
     return { dv, sf, n, c2, cr, cal, lm, cupMatches, probs };
   };
   const uxTBack = () => <button key="back" type="button" className="ux-btnreset ux-btn" onClick={tBackToNew}>{uxIcon("back", "ux-s")}Back</button>;
@@ -23765,7 +23791,7 @@ export default function App() {
   };
   const renderUxMatch = () => {
     const m = lmParked(), lock = !!m || lmLocked;
-    const hT = m ? m.hT : teamById(lmH) || null, aT = m ? m.aT : teamById(lmA) || null;
+    const ok = (t) => (t && !t.short ? t : null), hT = m ? m.hT : ok(teamById(lmH)), aT = m ? m.aT : ok(teamById(lmA));
     // The elevens: a tournament fixture's own (bans, knocks and the manager's rotation already decided, exactly the
     // sheets kick-off will commit), else each side's listed eleven.
     const pend = !m && tPendingPlayLive ? tLiveSheet(tPendingPlayLive) : null;
@@ -23779,7 +23805,7 @@ export default function App() {
     // ── The banner ──
     // The pickers list this world's sides under their leagues (national sides under their conferences), strongest
     // first, less the side the other picker holds. A random side comes from the same league as the one it replaces.
-    const groupsBut = (other) => rosterLeagues.map(([lg, ts]) => [lg, [...ts].filter(t => t.id !== other?.id)
+    const groupsBut = (other) => rosterLeagues.map(([lg, ts]) => [lg, [...ts].filter(t => t.id !== other?.id && !t.short)
       .sort((p, q) => (Number(q.skill) || 0) - (Number(p.skill) || 0) || p.name.localeCompare(q.name))
       .map(t => ({ k: t.id, name: t.name, team: t, code: t.code, rating: t.skill }))]).filter(([, its]) => its.length);
     // A random side from every league in this world, not just the one picked ("should be truly random not just from that
@@ -23787,7 +23813,7 @@ export default function App() {
     const randomFor = (side) => {
       const cur = side === "home" ? hT : aT, other = side === "home" ? aT : hT, nat = cur ? isIntlLeague(cur.league) : false;
       const pool = [...new Map(rosterLeagues.flatMap(([, ts]) => ts).map(t => [t.id, t])).values()]
-        .filter(t => isIntlLeague(t.league) === nat && t.id !== other?.id && t.id !== cur?.id);
+        .filter(t => isIntlLeague(t.league) === nat && t.id !== other?.id && t.id !== cur?.id && !t.short);
       if (pool.length) (side === "home" ? setLmH : setLmA)(pool[Math.floor(Math.random() * pool.length)].id);
     };
     const natNameOf = (t) => (!t ? "" : isIntlLeague(t.league) ? t.name : leagueNation(t.league)?.name || "");

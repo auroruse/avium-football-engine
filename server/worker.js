@@ -332,15 +332,17 @@ async function liveFor(env, built, head) {
   }
   return remember(liveDiffs, k, { v: 1, built, head, files }, 16);
 }
-// The latest season filed at a commit (src/data/spells.js spellStamp), read off the archive's tree in one call.
+// The latest season filed at a commit (src/data/spells.js spellStamp), read off the archive's tree in one call. The archive
+// is filed on main alone, so on the database ("d1:<version>", no commit) it is read at main's head (5 December 2026: every
+// manager change was refused with "No season on file" while the records ran on the database).
 const spellStamps = new Map();
-const spellStampAt = (env, head) => keepTry(spellStamps, head, async () => {
+const spellStampAt = async (env, at) => { const head = /^d1:/.test(at) ? await mainHead(env) : at; return keepTry(spellStamps, head, async () => {
   const sha = (await liveDir(env, head, "public/avium")).get("pstats");
   const t = sha ? await gh(env, `/repos/${env.REPO}/git/trees/${sha}?recursive=1`) : null;
   const s = spellStamp((t?.tree || []).map(e => e.path));
   if (!s) throw new Error("No season on file to date a manager's spell by");
   return s;
-}, 8);
+}, 8); };
 // The files a change to the records rewrites: each records file and each sheet that differs. Every side whose manager the
 // change moves gets the move on its record first (src/data/spells.js), so a coach never inherits his side's history.
 async function filesFor(env, head, rec, next) {
