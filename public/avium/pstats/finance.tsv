@@ -5530,3 +5530,195 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-12-03T22:59:42.934Z	t0136	Westend FC	fee	15000000	p2417	auroruse
 1936	2026-12-04T21:00:56.616Z	t0209	Shizuku Athletic	fee	-35000000	p1343	GeneralVarah
 1936	2026-12-04T21:00:56.616Z	t0283	Sepāh Kuhestan	fee	35000000	p1343	GeneralVarah
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	gate	10523000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	prize	2810000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	commercial	2367000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	wages	-10849000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	staff	-348000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	ground	-1716000		books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	ops	-2315000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	ops	-710000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	ops	-430000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	ops	-880000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0451	Skyärnia AIK	ops	-406000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	gate	9546000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	prize	2409000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	commercial	3066000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	wages	-10352000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	staff	-638000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	ground	-1146000		books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	ops	-2100000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	ops	-920000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	ops	-397000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	ops	-944000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0452	Slottstadens BK	ops	-271000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	gate	9982000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	prize	2208000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	commercial	3134000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	wages	-10063000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	staff	-460000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	ground	-1198000		books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	ops	-2196000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	ops	-940000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	ops	-381000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	ops	-951000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0453	BK Framåt Hävnia	ops	-280000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	gate	6415000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	prize	3211000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	commercial	1599000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	wages	-9289000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	staff	-237000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	ground	-974000		books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	ops	-1411000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	ops	-480000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	ops	-462000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	ops	-910000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0454	Vindviks BoIS	ops	-433000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	gate	5404000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	prize	3011000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	commercial	1378000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	wages	-8727000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	staff	-150000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	ground	-923000		books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	ops	-1189000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	ops	-413000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	ops	-446000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	ops	-902000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0455	IK Sleipner Nidaros	ops	-346000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	gate	5159000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	prize	2609000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	commercial	1193000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	wages	-7886000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	staff	-203000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	ground	-682000		books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	ops	-1135000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	ops	-358000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	ops	-413000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	ops	-756000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0456	Hälsingbergs AIS	ops	-266000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	gate	5205000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	prize	2007000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	commercial	1335000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	wages	-7463000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	staff	-184000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	ground	-682000		books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	ops	-1145000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	ops	-401000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	ops	-365000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	ops	-901000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0457	Nimdallr IS	ops	-436000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	gate	4421000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	prize	1806000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	commercial	1253000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	wages	-7090000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	staff	-171000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	ground	-531000		books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	ops	-973000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	ops	-376000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	ops	-349000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	ops	-697000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0458	IK Smedeværftet	ops	-278000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	gate	5201000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	prize	1405000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	commercial	2367000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	wages	-7483000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	staff	-251000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	ground	-624000		books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	ops	-1144000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	ops	-710000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	ops	-317000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	ops	-880000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0459	Tjärholm IK	ops	-406000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	gate	6176000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	prize	1204000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	commercial	2367000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	wages	-7886000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	staff	-197000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	ground	-741000		books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	ops	-1359000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	ops	-710000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	ops	-301000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	ops	-880000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0460	Mynteholms IFK	ops	-406000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	gate	4966000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	prize	1606000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	commercial	1368000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	wages	-7257000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	staff	-155000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	ground	-596000		books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	ops	-1093000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	ops	-410000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	ops	-333000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	ops	-805000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0461	Druskiviks FF	ops	-297000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	gate	2963000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	prize	803000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	commercial	932000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	wages	-5082000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	staff	-134000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	ground	-356000		books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	ops	-652000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	ops	-280000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	ops	-269000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	ops	-753000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0462	Sjöbo GoIF	ops	-320000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	gate	2674000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	prize	401000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	commercial	805000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	wages	-4535000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	staff	-132000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	ground	-321000		books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	ops	-588000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	ops	-242000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	ops	-237000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	ops	-748000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0463	Sadets Bruks-IK	ops	-340000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	gate	5909000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	prize	1004000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	commercial	1399000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	wages	-6801000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	staff	-233000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	ground	-713000		books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	ops	-1300000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	ops	-420000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	ops	-285000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	ops	-816000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0464	Møllebakken BK	ops	-300000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	gate	4333000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	prize	602000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	commercial	1252000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	wages	-5627000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	staff	-173000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	ground	-520000		books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	ops	-953000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	ops	-376000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	ops	-253000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	ops	-798000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0465	IF Thor Sverd	ops	-265000	travel	books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	gate	2081000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	tv	2559000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	prize	201000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	commercial	554000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	wages	-3736000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	staff	-119000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	ground	-254000		books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	ops	-458000	matchday	books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	ops	-166000	selling	books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	ops	-221000	admin	books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	ops	-742000	staff	books
+1936	2026-12-05T15:40:29.421Z	t0466	IK Arcturus	ops	-495000	travel	books
