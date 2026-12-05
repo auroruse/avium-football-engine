@@ -69,7 +69,9 @@
 .ux-search { position: relative; display: flex; align-items: center; gap: 8px; width: 260px; height: 30px; padding: 0 10px; border-radius: 6px;
   background: color-mix(in srgb, #000 28%, transparent); border: 1px solid color-mix(in srgb, var(--ux-text) 16%, transparent);
   color: color-mix(in srgb, var(--ux-text) 62%, transparent); }
-.ux-search input { all: unset; flex: 1; min-width: 0; color: var(--ux-text); font-size: 12px; }
+/* width 0: an input's built-in width (20 characters) is its floor in a flex row, so a search box in a narrow bar
+   would push its neighbours out of the panel; at 0 it takes only the room the box gives it. */
+.ux-search input { all: unset; flex: 1 1 0; width: 0; min-width: 0; color: var(--ux-text); font-size: 12px; }
 .ux-search input::placeholder { color: color-mix(in srgb, var(--ux-text) 55%, transparent); }
 /* A search box shows focus on its own border; the old global ring around a focused input drew a second box inside it. */
 .ux-search:focus-within { border-color: var(--ux-accent-ink); }
@@ -131,7 +133,8 @@
 .ux-btn { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--ux-line-2);
   color: var(--ux-text); font-size: 12px; font-weight: 500; white-space: nowrap; transition: background var(--ux-fast); }
 .ux-btn:hover { background: var(--ux-panel-3); }
-.ux-btn.ux-warn { color: var(--ux-draw); }
+.ux-btn.ux-warn { color: var(--ux-text-2); }
+.ux-btn.ux-warn::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ux-draw); }
 
 /* ── The body: new screens fill it; the rest sit in it at their old size ─────────────────────── */
 .ux-main { position: relative; min-height: 0; min-width: 0; overflow: hidden; }
@@ -324,8 +327,9 @@
 .ux-pl-pos.ux-oop { border-color: var(--ux-loss); color: var(--ux-loss); }
 .ux-pl-drop { position: absolute; left: 0; right: 0; bottom: calc(100% + 7px); padding: 1px 0; border-radius: 4px; text-align: center;
   background: var(--chrome-bg); color: var(--ux-loss); text-shadow: none; box-shadow: 0 0 0 2px var(--ux-loss); white-space: nowrap; }
-.ux-pl-warn { position: absolute; left: 50%; bottom: calc(100% + 7.25px); width: 16px; height: 16px; margin-left: -8px; }
-.ux-pl-warn .ux-warn-i { width: 16px; height: 16px; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .7)); }
+.ux-pl-warn { position: absolute; left: 50%; bottom: calc(100% + 7px); width: 13px; height: 13px; margin-left: -6.5px; }
+.ux-pl-warn .ux-warn-i { width: 13px; height: 13px; }
+.ux-pl-warn .ux-warn-i path:first-child { stroke: var(--chrome-bg); stroke-width: 2.5; paint-order: stroke; stroke-linejoin: round; }
 /* His traits on an arc just outside the bottom of his circle (App.tsx uxPlTraits); only the icons take the pointer. */
 .ux-pl-tr { position: absolute; inset: 0; pointer-events: none; --tr-r: 30px; }
 .ux-pl-tr img { position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; pointer-events: auto; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .7)); }
@@ -1002,9 +1006,26 @@
 /* The upper bracket's middle: its final level with the two semi-finals, the grand final under it. */
 .ux-brk-fit .ux-brk-mid .ux-brk-ties { display: grid; grid-template-rows: 1fr auto 1fr; grid-template-columns: minmax(0, 1fr); }
 /* A refusal or a failed save: a note in the corner until it is clicked away. */
-.ux-toast { position: fixed; right: 16px; bottom: 16px; z-index: 90; max-width: 440px; padding: 10px 14px; border-radius: 8px; background: var(--ux-panel);
-  border: 1px solid color-mix(in srgb, var(--ux-loss) 55%, var(--ux-line)); color: var(--ux-text); font-size: 12px; line-height: 1.45;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .45); cursor: pointer; }
+.ux-toasts { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.ux-toast { display: flex; align-items: flex-start; gap: 9px; max-width: 420px; padding: 10px 14px 10px 12px; border-radius: 8px; background: var(--ux-panel);
+  border: 1px solid var(--ux-line-2); border-left: 3px solid var(--ux-loss); color: var(--ux-text); font-size: 12px; line-height: 1.45;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45); cursor: pointer; pointer-events: auto; animation: ux-toast-in .18s ease-out; }
+.ux-toast > .ux-warn-i, .ux-toast > .ux-toast-i { flex: none; margin-top: 2px; }
+.ux-toast-ok { border-left-color: var(--ux-win); }
+.ux-toast-i { color: var(--ux-win); }
+@keyframes ux-toast-in { from { opacity: 0; transform: translateY(6px); } }
+/* The blocker dialog: what stands between the press and the action, each line a jump to its field. */
+.ux-blk-l { list-style: none; margin: 0; padding: 6px 0; max-height: 50vh; overflow-y: auto; }
+.ux-blk-go { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 12px; font-size: 12px; line-height: 1.4; color: var(--ux-text); text-align: left; }
+.ux-blk-go > span { flex: 1 1 auto; min-width: 0; }
+button.ux-blk-go:hover { background: var(--ux-panel-2); }
+button.ux-blk-go > .ux-i { color: var(--ux-text-3); }
+.ux-flash { animation: ux-flash 1.6s ease-out; }
+@keyframes ux-flash { 0%, 40% { box-shadow: 0 0 0 2px var(--ux-loss); } 100% { box-shadow: 0 0 0 2px transparent; } }
+/* A field that will not go: red edge, the reason on hover (data-tip). */
+.ux-invalid, input.ux-invalid, .ux-in.ux-invalid { border-color: var(--ux-loss) !important; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ux-loss) 40%, transparent); }
+tr.ux-invalid td { background: color-mix(in srgb, var(--ux-loss) 8%, transparent); }
+tr.ux-invalid { box-shadow: inset 2px 0 0 var(--ux-loss); }
 /* The stages between: a draw (groups, or a knockout round) and groups, byes or ties picked by hand. Boxes (a group, a
    tie) in the main panel, two abreast or more, wrapping; what feeds them down the side. */
 .ux-body.ux-tdraw { grid-template-columns: minmax(0, 1fr) clamp(360px, 28vw, 440px); }
@@ -1063,8 +1084,10 @@
 .ux-pinadd { padding: 6px 0 4px; }
 .ux-chip.ux-ok-t { color: var(--ux-win); }
 .ux-chip.ux-bad-t { color: var(--ux-loss); }
-.ux-tog:disabled { opacity: .35; cursor: default; }
-.ux-tog:disabled:hover { color: var(--ux-text-2); }
+.ux-chip.ux-warn-t { gap: 6px; background: color-mix(in srgb, var(--ux-draw) 12%, transparent); }
+.ux-chip.ux-warn-t::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ux-draw); }
+.ux-tog:disabled, .ux-tog.ux-off { opacity: .35; cursor: default; }
+.ux-tog:disabled:hover, .ux-tog.ux-off:hover { color: var(--ux-text-2); }
 /* A side waiting to be placed by hand; the one in hand is marked down its edge. */
 .ux-prow { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; width: 100%; height: 44px; padding: 0 12px;
   text-align: left; font-size: 13px; color: var(--ux-text); cursor: grab; transition: background var(--ux-fast); }
@@ -2358,7 +2381,6 @@ button.ux-rg-name:focus-visible { outline: 2px solid var(--ux-accent-ink); outli
 .ux-ed-st.ux-ok { color: var(--ux-up); background: color-mix(in srgb, var(--ux-up) 16%, transparent); }
 .ux-ed-addc { align-self: flex-start; margin: 6px 0 4px; }
 .ux-ed-nlf .ux-ed-tfoot { margin-top: auto; }
-.ux-ed-need { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ux-accent-ink); white-space: nowrap; }
 .ux-ed-sqp { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .ux-ed-sqlist { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 12px 6px; }
 .ux-ed-newtag { flex: none; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 1px 5px; border-radius: 4px;
@@ -2372,7 +2394,8 @@ button.ux-rg-name:focus-visible { outline: 2px solid var(--ux-accent-ink); outli
 .ux-ed-np > .ux-ed-in { max-width: none; }
 .ux-ed-npf { display: flex; justify-content: flex-end; gap: 8px; }
 .ux-ed-npbar { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--ux-line); flex: none; }
-.ux-ed-npbar .ux-ed-q { flex: 1 1 auto; width: auto; }
+.ux-ed-npbar .ux-ed-q { flex: 1 1 0; width: auto; min-width: 0; }
+.ux-ed-npbar > .ux-btn { flex: none; }
 .ux-ed-sqfind { padding: 0 12px 12px; flex: none; }
 .ux-ed-np input::placeholder { font-family: var(--chrome-font); }
 .ux-ed-sqrow { padding: 0 4px; border-radius: 6px; cursor: pointer; transition: background var(--ux-fast); }
@@ -2407,7 +2430,6 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-ed-batch .ux-ed-dl textarea.ux-ed-ta { max-width: 520px; }
 .ux-ed-blist { flex: none; margin: 8px 16px 0; max-width: 760px; max-height: 44vh; border: 1px solid var(--ux-line); border-radius: 6px; }
 .ux-ed-blist .ux-ed-ovrin { margin: 0 auto; }
-.ux-ed-impbad { margin: 0; }
 
 /* TRADES (DESIGN.md "Editor", 11 October 2026; rebuilt 28 November 2026): the offers down the left, club 1, the deal as
    a ledger, club 2. Find Players opens over the page. */
@@ -2481,9 +2503,8 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
   font-size: 11px; font-weight: 700; color: var(--ux-text-2); }
 .ux-tr-cnt { flex: none; display: inline-flex; align-items: baseline; gap: 2px; font-size: 12px; color: var(--ux-text-3); }
 .ux-tr-cnt b { font-size: 15px; font-weight: 600; color: var(--ux-text); }
+.ux-tr-cnt.ux-over { padding: 1px 7px; border-radius: 10px; background: color-mix(in srgb, var(--ux-loss) 14%, transparent); }
 .ux-tr-cnt.ux-over b { color: var(--ux-loss); }
-.ux-tr-need { flex-shrink: 0; margin: 8px 8px 0; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--ux-loss);
-  background: color-mix(in srgb, var(--ux-loss) 12%, transparent); }
 .ux-tr-q { padding: 8px 8px 0; flex-shrink: 0; }
 .ux-tr-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
 .ux-tr-sub { padding: 10px 6px 4px; font-size: 11px; font-weight: 500; color: var(--ux-text-3); }
@@ -2528,7 +2549,7 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-tr-tabs { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 8px; flex-wrap: wrap; flex-shrink: 0; border-bottom: 1px solid var(--ux-line); }
 .ux-tr-tab { display: inline-flex; align-items: center; gap: 2px; max-width: 220px; height: 30px; padding: 0 2px 0 0; border-radius: 6px; border: 1px solid var(--ux-line); }
 .ux-tr-tab.ux-on { background: var(--ux-panel-3); border-color: var(--ux-line-2); box-shadow: inset 0 -2px 0 var(--ux-accent); }
-.ux-tr-tab.ux-over { border-color: var(--ux-loss); }
+.ux-tr-tab.ux-over { box-shadow: inset 0 -2px 0 var(--ux-loss); }
 .ux-tr-tabb { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 100%; padding: 0 6px 0 8px; font-size: 12px; font-weight: 600; color: var(--ux-text); }
 .ux-tr-tab .ux-cb-x { width: 22px; height: 22px; }
 .ux-tr-fai.ux-sm { width: 18px; height: 18px; font-size: 8px; }
@@ -2823,8 +2844,6 @@ textarea.ux-ed-in.ux-ed-ta { height: auto; min-height: 112px; padding: 6px 8px; 
 .ux-dr-clock b.ux-dr-left { font-size: 16px; color: var(--ux-accent-ink); }
 .ux-dr-clock b.ux-dr-left.ux-late, .ux-dr-time.ux-late { color: var(--ux-loss); }
 .ux-dr-give { display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; font-size: 12px; color: var(--ux-text-2); }
-.ux-dr-msg { padding: 0 12px 10px; font-size: 12px; line-height: 1.45; }
-.ux-dr-msg.ux-bad { color: var(--ux-loss); }
 .ux-dr-board { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; padding: 0 12px 12px; }
 .ux-dr-cell { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; min-width: 0; height: 78px;
   padding: 6px 7px; border-radius: 6px; background: var(--ux-panel-2); border: 1px solid var(--ux-line); text-align: left; color: var(--ux-text);
@@ -3073,7 +3092,6 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 .ux-uce-frow > span:first-child { width: 52px; }
 .ux-uce-frow .ux-seg { margin-left: 0; }
 .ux-uce-age { width: 56px; height: 26px; text-align: center; }
-.ux-uce-fbad { font-size: 11px; color: var(--ux-loss); }
 .ux-uce-fr { min-height: 0; overflow: auto; padding: 4px 12px 8px; }
 .ux-uce-ft td { height: 28px; }
 .ux-uce-ff { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--ux-line); font-size: 12px; color: var(--ux-text-2); }
@@ -3514,9 +3532,8 @@ button.ux-dr-cell:hover { background: var(--ux-panel-3); border-color: var(--ux-
 
 /* A person's name in two boxes (App.tsx UxPersonName): given name and surname side by side, the reason under them. */
 .ux-pname { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; flex: 1 1 auto; }
-.ux-pname > input { flex: 1 1 0; min-width: 0; }
+.ux-pname > input { flex: 1 1 0; width: 0; min-width: 0; }
 .ux-pname > input.ux-need { border-color: var(--ux-accent-ink); }
-.ux-pname-why { flex-basis: 100%; font-size: 11px; color: var(--ux-accent-ink); }
 .ux-ed-in.ux-need, .ux-many-in.ux-need { border-color: var(--ux-accent-ink); }
 
 /* A notification (App.tsx noteRow): what it was about under who answered, opening to the request whole. */

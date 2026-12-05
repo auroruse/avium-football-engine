@@ -4014,13 +4014,12 @@ function UxPersonName({ name, surname, nick = null, nicked = false, onName, comm
     if (!p.problem && p.name && (p.name !== name || (p.surname || null) !== (surname || null) || (nicked && (p.nick || null) !== (nick || null)))) {
       const o = out(p); sent.current = o.name + "|" + (o.nick || ""); onName(o); } };
   const key = (e) => { if (commit && e.key === "Enter") e.currentTarget.blur(); };
-  const cls = (small ? "ux-many-in" : "ux-ed-in") + (p.problem && (v.s || v.k) ? " ux-need" : "");
+  const bad = !!(p.problem && (v.s || v.k)), cls = (small ? "ux-many-in" : "ux-ed-in") + (bad ? " ux-invalid" : ""), tip = bad ? uxTitle(p.problem) : undefined;
   return (
     <span className="ux-pname" ref={box}>
-      <input className={cls} placeholder="Given Name" aria-label="Given Name" value={v.g} disabled={disabled} autoFocus={autoFocus} onChange={e => put({ ...v, g: e.target.value })} onBlur={leave} onKeyDown={key} />
-      <input className={cls} placeholder="Surname" aria-label="Surname" value={v.s} disabled={disabled} onChange={e => put({ ...v, s: e.target.value })} onBlur={leave} onKeyDown={key} />
-      {nicked && <input className={cls} placeholder="Nickname" aria-label="Nickname" value={v.k} disabled={disabled} onChange={e => put({ ...v, k: e.target.value })} onBlur={leave} onKeyDown={key} />}
-      {p.problem && (v.s || v.k) && <span className="ux-pname-why" role="alert">{uxTitle(p.problem)}</span>}
+      <input className={cls} data-tip={tip} aria-invalid={bad || undefined} placeholder="Given Name" aria-label="Given Name" value={v.g} disabled={disabled} autoFocus={autoFocus} onChange={e => put({ ...v, g: e.target.value })} onBlur={leave} onKeyDown={key} />
+      <input className={cls} data-tip={tip} aria-invalid={bad || undefined} placeholder="Surname" aria-label="Surname" value={v.s} disabled={disabled} onChange={e => put({ ...v, s: e.target.value })} onBlur={leave} onKeyDown={key} />
+      {nicked && <input className={cls} data-tip={tip} aria-invalid={bad || undefined} placeholder="Nickname" aria-label="Nickname" value={v.k} disabled={disabled} onChange={e => put({ ...v, k: e.target.value })} onBlur={leave} onKeyDown={key} />}
     </span>);
 }
 // A place's name left in its box (src/data/schema.js placeProblem): tidied, and put only when it will do; the box says
@@ -6504,6 +6503,50 @@ const UX_WARN = (
     <path d="M10.27 3.5a2 2 0 0 1 3.46 0l8.66 15a2 2 0 0 1-1.73 3H3.34a2 2 0 0 1-1.73-3z" />
     <path className="ux-warn-x" d="M12 9.5v4.5M12 17.6v.01" />
   </svg>);
+// NOTICES (user, 5 December 2026: "replace every error message in the app ... with proper pop ups"). A failure or the
+// result of an action goes to a toast in the corner (uxToast). An action that cannot go ahead stays clickable and, when
+// tried, opens a dialog listing what stands in its way (uxBlock); an item with `go` jumps to the field and flashes it.
+// Nothing is written beside a button. One store for the whole app, drawn once by <UxNotices /> at the root.
+const uxBus = { toasts: [], block: null, subs: new Set(), n: 0 };
+const uxEmit = () => uxBus.subs.forEach(f => f());
+const uxToastClose = id => { uxBus.toasts = uxBus.toasts.filter(t => t.id !== id); uxEmit(); };
+function uxToast(text, bad = true) {
+  if (!text) return;
+  const id = ++uxBus.n;
+  uxBus.toasts = [...uxBus.toasts.filter(t => t.text !== text), { id, text, bad }].slice(-3); uxEmit();
+  setTimeout(() => uxToastClose(id), bad ? 8000 : 4000);
+}
+// items: strings, or { text, go } where go is a selector or a function
+function uxBlock(title, items) {
+  uxBus.block = { title, items: items.map(i => (typeof i === "string" ? { text: i } : i)) }; uxEmit();
+}
+function uxFlash(el) {
+  if (!el) return;
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.remove("ux-flash"); void el.offsetWidth; el.classList.add("ux-flash");
+  if (el.matches?.("input, select, textarea, button")) el.focus({ preventScroll: true });
+  setTimeout(() => el.classList.remove("ux-flash"), 1800);
+}
+function UxNotices() {
+  const [, tick] = useState(0);
+  useEffect(() => { const f = () => tick(n => n + 1); uxBus.subs.add(f); return () => { uxBus.subs.delete(f); }; }, []);
+  const b = uxBus.block;
+  const close = () => { uxBus.block = null; uxEmit(); };
+  const go = it => { close(); if (typeof it.go === "function") it.go(); else setTimeout(() => uxFlash(document.querySelector(it.go)), 0); };
+  return (<>
+    {uxBus.toasts.length > 0 && <div className="ux-toasts">{uxBus.toasts.map(t => (
+      <div key={t.id} className={"ux-toast" + (t.bad ? "" : " ux-toast-ok")} role={t.bad ? "alert" : "status"} onClick={() => uxToastClose(t.id)}>
+        {t.bad ? UX_WARN : <svg className="ux-i ux-xs ux-toast-i" viewBox="0 0 24 24" aria-hidden="true">{UX_ICON.check}</svg>}<span>{t.text}</span></div>))}</div>}
+    {b && <><div className="ux-dr-scrim" onClick={close} />
+      <div className="ux-dr-dlg ux-blk" role="alertdialog" aria-modal="true" aria-label={b.title} onKeyDown={e => { if (e.key === "Escape") close(); }}>
+        <div className="ux-ph"><h2 className="ux-pt">{b.title}</h2></div>
+        <ul className="ux-blk-l">{b.items.map((it, i) => <li key={i}>{it.go
+          ? <button type="button" className="ux-btnreset ux-blk-go" onClick={() => go(it)}>{UX_WARN}<span>{it.text}</span><svg className="ux-i ux-xs" viewBox="0 0 24 24" aria-hidden="true">{UX_ICON.fwd}</svg></button>
+          : <span className="ux-blk-go">{UX_WARN}<span>{it.text}</span></span>}</li>)}</ul>
+        <div className="ux-dr-dlg-f"><button type="button" className="ux-btnreset ux-btn" autoFocus onClick={close}>OK</button></div>
+      </div></>}
+  </>);
+}
 // THE DRAWN ARROW AND CARET (user, 11 October 2026), for the triangles the app used to type (up, down, and the small ones
 // on sorted columns and closed lists): drawn in the colour of the text they sit in, as tall as its capitals, with a
 // stroke that keeps to its weight. The arrow is a gain or a loss, up or down; the caret a sort order or a list to open.
@@ -14402,12 +14445,14 @@ export default function App() {
   const edTradeReq = (tr) => { const on = curRecs.teams.find(t => teamKey(t) === tr.other)?.name.trim() || "";
     return { id: tr.id, staged: true, kind: "trade", team: tr.side, teamName: curRecs.teams.find(t => teamKey(t) === tr.side)?.name.trim() || "", other: tr.other, otherName: on,
       by: scope.login, ins: tr.ins, outs: tr.outs, needs: { [tr.other]: ownersOfKey(tr.other) }, approved: [] }; };
+  // Some of the cart can go and some is held: the count, and the reasons on a press.
+  const uxHeldBtn = (holds, problems) => <button type="button" className="ux-btnreset ux-held" onClick={() => uxBlock("Held", problems.map(String))}>
+    <b style={mono}>{holds.n}</b> Ready · <b style={mono}>{holds.held.length}</b> Held{uxIcon("fwd", "ux-xs")}</button>;
   const renderUxCart = () => {
     const busy = !!saveState?.busy;
     const problems = saveState?.errors?.length ? saveState.errors : session && cartList.length ? preview?.errors || [] : [];
     const holds = !saveState?.errors?.length && sendable ? sendable : null;
     const label = (g) => g.kind === "teams" || g.kind === "leagues" ? g.name : fullDisplayName(g.name);
-    const bad = problems.length > 0 || !!saveState?.err;
     return (<>
       <div className="ux-scrim" onClick={closeCart} />
       <div ref={uxDropRef} tabIndex={-1} className="ux-drop" role="dialog" aria-label="Cart" onKeyDown={e => { if (e.key === "Escape") closeCart(); }}>
@@ -14447,8 +14492,8 @@ export default function App() {
           {!cartList.length && <div className="ux-empty ux-drop-none">No Changes</div>}
         </div>
         <div className="ux-drop-f">
-          <div className={"ux-drop-msg" + (bad ? " ux-bad" : saveState?.ok ? " ux-good" : "")} role={bad ? "alert" : "status"}>
-            {problems.length > 0 ? <>{holds && <div><b style={mono}>{holds.n}</b> Ready · <b style={mono}>{holds.held.length}</b> Held</div>}{problems.map((p, i) => <div key={i}>{p}</div>)}</>
+          <div className={"ux-drop-msg" + (saveState?.ok ? " ux-good" : "")} role="status">
+            {problems.length > 0 && holds ? uxHeldBtn(holds, problems)
               : saveState?.busy ? <>Saving&hellip;</>
               : saveState?.ok ? (saveState.sha
                 ? <>Saved {/^d1:/.test(saveState.sha) ? <span style={mono}>{saveState.sha.slice(3)}</span>
@@ -14456,13 +14501,12 @@ export default function App() {
                     {saveState.applied > 0 && <>. Live for everyone within a minute</>}
                     {saveState.asked > 0 && <>. {saveState.asked} {saveState.asked === 1 ? "request" : "requests"} sent</>}.</>
                 : <>No Changes</>)
-              : saveState?.err ? <>Not saved: {saveState.err}</>
               : undoCart ? <span className="ux-drop-undo">Removed {undoCart.what}
                   <button type="button" className="ux-btnreset ux-btn" onClick={() => { commitDraft(undoCart.draft); setUndoCart(null); }}>Undo</button></span>
               : null}
           </div>
           {session
-            ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !draftCount || (problems.length > 0 && !holds)} onClick={saveCart}>{busy ? "Saving" : holds ? `Save ${holds.n}` : "Save"}</button>
+            ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !draftCount} onClick={() => (problems.length > 0 && !holds ? uxBlock("Cannot Save", problems.map(String)) : saveCart())}>{busy ? "Saving" : holds ? `Save ${holds.n}` : "Save"}</button>
             : <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!draftCount} onClick={signIn}>Sign In To Save</button>}
         </div>
       </div></>);
@@ -14485,9 +14529,8 @@ export default function App() {
       {ovr != null && uxBadge(ovr)}
     </div>);
   const uxReqWait = (r) => (
-    <span className="ux-rq-wait" role={reqMsg[r.id] ? "alert" : undefined}>
-      {reqMsg[r.id] ? <span className="ux-bad">{reqMsg[r.id]}</span>
-        : r.declined ? <span className="ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span> : <>
+    <span className="ux-rq-wait">
+      {r.declined ? <span className="ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span> : <>
         <span className="ux-rq-wl">Reviewer</span>
         {Object.keys(r.needs || {}).flatMap(k => (r.needs[k] || []).length ? r.needs[k].map(w => (
           <span key={k + w} className={"ux-rq-who" + ((r.approved || []).includes(k) ? " ux-ok" : "")} title={(r.approved || []).includes(k) ? "Agreed" : undefined}>
@@ -14612,8 +14655,7 @@ export default function App() {
                 setReqEdit(o => { const n = { ...o }; if (Number.isFinite(v)) n[r.id] = { ovr: v }; else delete n[r.id]; return n; }); }} />
           : ovr != null ? uxBadge(ovr) : <span className="ux-rg-blank">Blank</span>}
         {mode === "mine" && (r.declined ? uxReqArm(r, "withdraw", "Dismiss", "Confirm") : uxReqArm(r, "withdraw", "Withdraw", "Confirm"))}
-        {msg ? <span className="ux-rg-msg ux-bad" role="alert">{msg}</span>
-          : r.declined ? <span className="ux-rg-msg ux-bad">Declined By {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span> : null}
+        {r.declined ? <span className="ux-rg-msg ux-bad">Declined By {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</span> : null}
       </div>); };
     return (
     <div key={gid} className="ux-rg">
@@ -15030,7 +15072,6 @@ export default function App() {
               <div className="ux-ed-find">
                 <span className="ux-search ux-ed-q">{uxIcon("search", "ux-s")}
                   <input type="search" placeholder="Search Nationals" aria-label="Search Nationals" value={edNatQ} onChange={e => setEdNatQ(e.target.value)} /></span>
-                {edMsg && <div className="ux-drop-msg ux-bad">{edMsg}</div>}
                 <div className="ux-ed-list">
                   {pool.map(p => { const ck = whereIs.get(p.id)?.club?.key, st = ck ? teamOfKey(ck) : null, busy = edLockedMen.has("p:" + p.id), on = call?.id === p.id;
                     return (
@@ -15206,8 +15247,9 @@ export default function App() {
     delete g.redraw;
     return { ...g, list, bad: bad.sort((a, b) => a.line - b.line) };
   };
-  const edBadLines = (bad) => bad.length > 0 && (
-    <p className="ux-ed-rule ux-bad ux-ed-impbad">{bad.slice(0, 3).map(b => `Line ${b.line}: ${b.why}`).join(". ")}{bad.length > 3 ? `, and ${bad.length - 3} more` : ""}.</p>);
+  // Lines the import could not read: the box goes red and names them on hover.
+  const ucBadTip = (bad) => (bad.length ? bad.slice(0, 3).map(b => `${b.name}: ${uxTitle(b.bad[0])}`).join(". ") + (bad.length > 3 ? ` +${bad.length - 3}` : "") : undefined);
+  const edBadTip = (bad) => (bad.length ? bad.slice(0, 3).map(b => `Line ${b.line}: ${b.why}`).join(". ") + (bad.length > 3 ? ` +${bad.length - 3}` : "") : undefined);
   // One or many, on the New Player form's head.
   const edManyToggle = (f) => (
     <div className="ux-seg" role="group" aria-label="How Many" style={{ marginLeft: "auto" }}>
@@ -15229,12 +15271,22 @@ export default function App() {
       men: list.map(m => ({ name: m.name, pos: m.pos, nat: m.nat, born: m.born, ovr: num(m.ovr), ...(m.badges?.length ? { badges: badgeOrder(m.badges) } : null) })) });
     const ready = list.length > 0 && list.length <= 40 && !bad.length && rated && (!overseer || !blanks) && list.every(m => edUnderCap(m.nat, m.ovr))
       && (overseer || list.every(m => !traitsProblem(m.badges, num(m.ovr))));
+    // What stands in the way of Add To Cart or Approve, each a jump to the first field at fault.
+    const why = (approve) => { const o = [], fld = ".ux-ed-batch .ux-ed-ovrin.ux-need, .ux-ed-batch .ux-ed-ovrin.ux-invalid";
+      if (!list.length) o.push({ text: "No Players", go: ".ux-ed-batch .ux-ed-ta" });
+      if (!approve && list.length > 40) o.push(`${list.length} Players, Max 40`);
+      if (!approve && bad.length) o.push({ text: `${bad.length} Unread ${bad.length === 1 ? "Line" : "Lines"}`, go: ".ux-ed-batch .ux-ed-ta" });
+      if ((approve || overseer) && blanks) o.push({ text: `${blanks} Ratings To Set`, go: fld });
+      if (!rated) o.push({ text: "Rating Out Of Range", go: ".ux-ed-batch .ux-ed-ovrin.ux-invalid" });
+      if (!approve && !list.every(m => edUnderCap(m.nat, m.ovr))) o.push({ text: "Over Rating Cap", go: fld });
+      if (!approve && !overseer && !list.every(m => !traitsProblem(m.badges, num(m.ovr)))) o.push({ text: "Traits Over Limit", go: ".ux-ed-batch .ux-ed-btr.ux-need" });
+      return o; };
     return (
       <div className="ux-ed-rec">
         {uxPanel(review ? "Review New Players" : "New Players", review ? (f.by ? <span className="ux-cb-when" style={{ marginLeft: "auto" }}>{f.by} &middot; {ago(f.at)}</span> : null) : edManyToggle(f), (
           <div className="ux-ed-form ux-ed-batch">
             {!review && <dl className="ux-ed-dl">
-              {field("Players", <textarea className="ux-ed-in ux-ed-ta" rows={7} spellCheck={false} aria-label="Players"
+              {field("Players", <textarea className={"ux-ed-in ux-ed-ta" + (bad.length ? " ux-invalid" : "")} data-tip={edBadTip(bad)} rows={7} spellCheck={false} aria-label="Players"
                 placeholder={"(86) Koji MINAMI, ST, 24, Finisher, Composed\nShohei KUWABARA, CB, RB, 19\nKenji MORISHITA, GK"} value={f.text || ""} onChange={e => relist({ text: e.target.value })} />)}
               {field("Nationality", <UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => relist({ nat: it.k })} />)}
               {field("Ages", <span className="ux-ed-born">
@@ -15245,7 +15297,6 @@ export default function App() {
                   onClick={() => relist({ redraw: true })}>{uxIcon("dice", "ux-s")}</button></span>)}
               {field("Joins", <UxSidePick label="Joins" value={f.side || ""} groups={edSideChoices(true)} placeholder="Search Sides" onPick={it => relist({ side: it.k || null })} />)}
             </dl>}
-            {edBadLines(bad)}
             <div className="ux-pbody ux-ed-blist"><table className="ux-tbl">
               <colgroup><col style={{ width: 66 }} /><col /><col style={{ width: 150 }} /><col style={{ width: 120 }} /><col style={{ width: 52 }} /><col style={{ width: 76 }} /><col style={{ width: 96 }} /><col style={{ width: 40 }} /></colgroup>
               <thead><tr><th>Pos</th><th>Name</th><th>Nationality</th><th>Born</th><th className="ux-n">Age</th><th className="ux-c">Rating</th><th>Traits</th><th /></tr></thead>
@@ -15256,7 +15307,7 @@ export default function App() {
                   <td><span className="ux-fx">{natOptions.name.get(m.nat) || m.nat || "–"}</span></td>
                   <td style={mono}>{m.born ? uxDate(m.born) : "–"}</td>
                   <td className="ux-n" style={mono}>{m.born ? ageOf(m.born) : "–"}</td>
-                  <td className="ux-c"><input className={"ux-ed-in ux-ed-ovrin" + ((review && !(+m.ovr > 0)) || !edUnderCap(m.nat, m.ovr) ? " ux-need" : "")} aria-label={"Rating, " + m.name}
+                  <td className="ux-c"><input className={"ux-ed-in ux-ed-ovrin" + ((review && !(+m.ovr > 0)) || !edUnderCap(m.nat, m.ovr) ? " ux-need" : "") + (m.ovr && (+m.ovr < 25 || +m.ovr > 99) ? " ux-invalid" : "")} aria-label={"Rating, " + m.name}
                     placeholder={edCapOf(m.nat) != null ? "<" + edCapOf(m.nat) : "–"} style={mono} value={m.ovr ?? ""} onChange={e => upd({ list: list.map((x, j) => (j === i ? { ...x, ovr: e.target.value } : x)) })} /></td>
                   <td><button type="button" className={"ux-btnreset ux-ed-btr" + (f.tsel === i ? " ux-on" : "") + (!overseer && traitsProblem(m.badges, num(m.ovr)) ? " ux-need" : "")}
                     aria-expanded={f.tsel === i} aria-label={"Traits, " + m.name} onClick={() => upd({ tsel: f.tsel === i ? null : i })}>
@@ -15268,21 +15319,21 @@ export default function App() {
               </Fragment>))}</tbody></table>
               {!list.length && <div className="ux-empty-sm ux-ed-none">No Players Yet</div>}
             </div>
-            {review && req && reqMsg[req.id] && <p className="ux-ed-rule ux-bad">{reqMsg[req.id]}</p>}
+            
             {review && <dl className="ux-ed-dl">{field("Note", <input className="ux-ed-in" placeholder="Reason" value={f.note || ""} onChange={e => upd({ note: e.target.value })} />)}</dl>}
             
             <div className="ux-ed-tfoot">
               <button type="button" className="ux-btnreset ux-btn" onClick={() => setEdNew(null)}>Cancel</button>
               {review ? <span className="ux-ed-acts">
-                  {blanks > 0 && <span className="ux-ed-need"><span style={mono}>{blanks}</span> Ratings To Set</span>}
                   <button type="button" className="ux-btnreset ux-btn ux-danger" disabled={!req || !!reqBusy}
                     onClick={async () => { await settle(req, "decline", { note: (f.note || "").trim() }); setEdNew(null); }}>Reject</button>
-                  <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!req || !list.length || blanks > 0 || !rated || !!reqBusy}
-                    onClick={async () => { const ok = await settle(req, "accept", { edits: fieldsOf() }); if (ok) setEdNew(null); }}>{reqBusy === req?.id ? "Saving" : "Approve"}</button></span>
+                  <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!req || !!reqBusy}
+                    onClick={async () => { if (!list.length || blanks > 0 || !rated) return uxBlock("Cannot Approve", why(true));
+                      const ok = await settle(req, "accept", { edits: fieldsOf() }); if (ok) setEdNew(null); }}>{reqBusy === req?.id ? "Saving" : "Approve"}</button></span>
                 : <span className="ux-ed-acts">
                   {list.length > 0 && <span className="ux-cb-when"><span style={mono}>{list.length}</span> {list.length === 1 ? "Player" : "Players"}{side ? <>, To {side.name.trim()}</> : null}</span>}
-                  <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!ready}
-                    onClick={() => { edPut({ ...draft, new: [...(draft.new || []), { id: edUid(), ...fieldsOf() }] }); setEdNew(null); }}>Add To Cart</button></span>}
+                  <button type="button" className="ux-btnreset ux-btn ux-btn-pri"
+                    onClick={() => { if (!ready) return uxBlock("Cannot Add", why(false)); edPut({ ...draft, new: [...(draft.new || []), { id: edUid(), ...fieldsOf() }] }); setEdNew(null); }}>Add To Cart</button></span>}
             </div>
           </div>), true)}
       </div>);
@@ -15372,12 +15423,12 @@ export default function App() {
                     <span className="ux-ed-fn"><b><SlideName text={fullDisplayName(p.name)} /></b>
                       <span><b style={{ ...mono, color: POS_CLR[posOfId(p.id)] }}>{posOfId(p.id)}</b>{st ? <><TeamCrest team={st} size={14} />{st.code}</> : "Free Agent"}</span></span>
                     {uxBadge(p.ovr)}
-                    <button type="button" className="ux-btnreset ux-btn" disabled={i < 0} title={i < 0 ? "Squad Full" : undefined}
-                      onClick={() => upd({ squad: squad.map((x, j) => (j === i ? p.id : x)), q: "" })}>Add</button>
+                    <button type="button" className="ux-btnreset ux-btn"
+                      onClick={() => (i < 0 ? uxBlock("Cannot Add", ["Squad Full"]) : upd({ squad: squad.map((x, j) => (j === i ? p.id : x)), q: "" }))}>Add</button>
                   </div>); })}
               </div>)}
             
-            {review && req && reqMsg[req.id] && <p className="ux-ed-rule ux-bad">{reqMsg[req.id]}</p>}
+            
             <div className="ux-ed-tfoot">
               <button type="button" className="ux-btnreset ux-btn" onClick={() => setEdNew(null)}>Cancel</button>
               {review ? <span className="ux-ed-acts">
@@ -15558,6 +15609,19 @@ export default function App() {
     const unrated = (v) => edLgNew(v) && !(+v.ovr > 0);
     const blanks = clubs.reduce((n, cl) => n + cl.squad.filter(unrated).length + (unrated(cl.manager) ? 1 : 0), 0);
     const ready = !!((f.name || "").trim() && nation && clubs.length && clubs.every(done) && (f.cup !== "__new" || (f.cupName || "").trim()));
+    // What stands in the way of Add To Cart or Approve; a club short of something opens on a press.
+    const why = (approve) => { const o = [];
+      if (!(f.name || "").trim()) o.push("League Name");
+      if (!nation) o.push("Nation");
+      if (!clubs.length) o.push("No Clubs");
+      clubs.forEach((cl, i) => { if (done(cl)) return; const nm = (cl.name || "").trim() || `Club ${i + 1}`;
+        const miss = [!(cl.name || "").trim() && "Name", !/^[A-Z0-9]{2,4}$/.test(cl.code || "") && "Code", !cl.city && "City", !(cl.ground || "").trim() && "Ground",
+          starters(cl) !== 11 && `${11 - starters(cl)} Starters`].filter(Boolean);
+        o.push({ text: `${nm}: ${miss.join(", ")}`, go: () => upd({ open: i }) }); });
+      if (f.cup === "__new" && !(f.cupName || "").trim()) o.push("Cup Name");
+      if (approve && blanks) clubs.forEach((cl, i) => { const n = cl.squad.filter(unrated).length + (unrated(cl.manager) ? 1 : 0);
+        if (n) o.push({ text: `${(cl.name || "").trim() || `Club ${i + 1}`}: ${n} Ratings To Set`, go: () => upd({ open: i }) }); });
+      return o; };
     const taken = new Set(clubs.flatMap(cl => cl.squad.filter(v => typeof v === "string")));
     const pool = !c || (f.q || "").trim().length < 2 ? [] : curRecs.players.filter(p => !p.retired && !artNats.has(p.nat) && !taken.has(p.id) && edHit(f.q, p.name)
       && (overseer || !whereIs.get(p.id)?.club || edMine(whereIs.get(p.id).club.key)) && !edLockedMen.has("p:" + p.id)).sort((a, b) => b.ovr - a.ovr).slice(0, 6);
@@ -15609,21 +15673,20 @@ export default function App() {
           <button type="button" className="ux-btnreset ux-btn ux-ed-addc" onClick={() => upd({ clubs: [...clubs, edLgBlankClub()], open: clubs.length, np: null, q: "" })}>
             {uxIcon("plus", "ux-s")}Add Club</button>
         </div>
-        {review && req && reqMsg[req.id] && <p className="ux-ed-rule ux-bad">{reqMsg[req.id]}</p>}
+        
         {review && <dl className="ux-ed-dl ux-ed-dl-n">{field("Note", <input className="ux-ed-in" placeholder="Reason" value={f.note || ""} onChange={e => upd({ note: e.target.value })} />)}</dl>}
         {!review && <p className="ux-ed-rule">Badges for the league and each club: 500 by 500 PNG, transparent, 50px of padding on every side and a 25px white outline,
           zipped and DMed to Kirin on Discord.</p>}
         <div className="ux-ed-tfoot">
           <button type="button" className="ux-btnreset ux-btn" onClick={() => setEdNew(null)}>Cancel</button>
           {review ? <span className="ux-ed-acts">
-              {blanks > 0 && <span className="ux-ed-need"><span style={mono}>{blanks}</span> Ratings To Set</span>}
               <button type="button" className="ux-btnreset ux-btn ux-danger" disabled={!req || !!reqBusy}
                 onClick={async () => { await settle(req, "decline", { note: (f.note || "").trim() }); setEdNew(null); }}>Reject</button>
-              <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!req || !ready || blanks > 0 || !!reqBusy}
-                onClick={async () => { const ok = await settle(req, "accept", { edits: lgFields() }); if (ok) setEdNew(null); }}>{reqBusy === req?.id ? "Saving" : "Approve"}</button></span>
+              <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!req || !!reqBusy}
+                onClick={async () => { if (!ready || blanks > 0) return uxBlock("Cannot Approve", why(true)); const ok = await settle(req, "accept", { edits: lgFields() }); if (ok) setEdNew(null); }}>{reqBusy === req?.id ? "Saving" : "Approve"}</button></span>
             : <span className="ux-ed-acts">
-              <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!ready}
-                onClick={() => { edPut({ ...draft, new: [...(draft.new || []), { id: edUid(), ...lgFields() }] }); setEdNew(null); }}>Add To Cart</button></span>}
+              <button type="button" className="ux-btnreset ux-btn ux-btn-pri"
+                onClick={() => { if (!ready) return uxBlock("Cannot Add", why(false)); edPut({ ...draft, new: [...(draft.new || []), { id: edUid(), ...lgFields() }] }); setEdNew(null); }}>Add To Cart</button></span>}
         </div>
       </div>), true, "lg");
     const mg = c && edLgNew(c.manager) ? c.manager : null, setMg = (p) => updC({ manager: { ...mg, ...p } });
@@ -15707,7 +15770,7 @@ export default function App() {
             return (
           <div className="ux-ed-np">
             <div className="ux-ed-lh">Import Players</div>
-            <textarea className="ux-ed-in ux-ed-ta" rows={6} spellCheck={false} aria-label="Players" placeholder={"(86) Koji MINAMI, ST, 24, Finisher, Composed\nShohei KUWABARA, CB, RB, 19\nKenji MORISHITA, GK"}
+            <textarea className={"ux-ed-in ux-ed-ta" + (read.bad.length ? " ux-invalid" : "")} data-tip={edBadTip(read.bad)} rows={6} spellCheck={false} aria-label="Players" placeholder={"(86) Koji MINAMI, ST, 24, Finisher, Composed\nShohei KUWABARA, CB, RB, 19\nKenji MORISHITA, GK"}
               value={imp.text} onChange={e => setImp({ text: e.target.value })} />
             <dl className="ux-ed-dl ux-ed-dl-n ux-ed-npdl">
               {field("Nationality", <UxSidePick label="Nationality" value={imp.nat || nation} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => setImp({ nat: it.k })} />)}
@@ -15716,7 +15779,6 @@ export default function App() {
                 <span className="ux-ed-agel">To</span>
                 <input className="ux-ed-in ux-ed-age" type="number" min={14} max={60} aria-label="Oldest" value={imp.amax ?? 32} onChange={e => setImp({ amax: e.target.value })} style={mono} /></span>)}
             </dl>
-            {edBadLines(read.bad)}
             <div className="ux-ed-npf">
               <span className="ux-cb-when" style={{ marginRight: "auto" }}><span style={mono}>{read.men.length}</span> Players, <span style={mono}>{room}</span> Open Places</span>
               <button type="button" className="ux-btnreset ux-btn" onClick={() => upd({ imp: null })}>Cancel</button>
@@ -15948,8 +16010,7 @@ export default function App() {
         {r && (r.approved || []).includes(key) && <span className="ux-tr-ok">{uxIcon("check", "ux-xs")}Accepted</span>}
         <span className={"ux-tr-cnt" + (count > sq.length ? " ux-over" : "")} title="Squad Size"><b style={mono}>{count}</b>/<span style={mono}>{sq.length}</span></span>
       </div>
-      {need.length > 0 && <div className="ux-tr-need" role="status">{askM ? "Two Managers" : <><span style={mono}>{count - sq.length}</span> Too Many</>}</div>}
-      <div className="ux-tr-list">
+      <div className="ux-tr-list" data-trside={key}>
         <div className="ux-tr-sub">Manager</div>
         {mgr ? trRow(dl, "manager", mgr, "MGR", key, live, askM)
           : <div className="ux-tr-row ux-tr-open"><b className="ux-tr-pos" style={mono}>MGR</b><span className="ux-ed-open">None</span></div>}
@@ -16066,27 +16127,33 @@ export default function App() {
     // Who it would wait on: each other club this person does not answer for (rules.js, the overseer's offer the same way).
     const answersFor = (k) => (overseer ? (scope.nations || []).includes(edNatOf(k)) || !ownersOfKey(k).some(u => u.toLowerCase() !== trMe()) : edMine(k));
     const askOf = parts.filter(k => !edMine(k)), offerTo = parts.filter(k => !answersFor(k));
-    const busy = trBusy || !!reqBusy, msg = r && reqMsg[r.id] ? { bad: true, text: reqMsg[r.id] } : trMsg, me = trMineIn(r || {});
+    const busy = trBusy || !!reqBusy, me = trMineIn(r || {});
     const arm = (key, label, confirm, go) => (
       <button type="button" className={"ux-btnreset ux-btn" + (trArm === key ? " ux-arm" : "") + (key === "decline" || key === "withdraw" ? " ux-danger" : "")} disabled={busy}
         onClick={() => (trArm === key ? go() : setTrArm(key))}>{trArm === key ? confirm : label}</button>);
+    // Not ready: the press opens what stands in the way, a squad that must make room a jump to its column.
+    const errs = all.length > 0 && plan ? [...plan.errors, ...(plan.errors.length ? [] : pay?.errors || [])] : [];
+    const blockers = () => { if (!all.length) return ["Empty Deal"]; if (!plan) return ["Not Ready"];
+      const nNeed = (plan.need || []).length, cut = plan.errors.length - nNeed;
+      return errs.map((e, i) => { const n = i >= cut && i < plan.errors.length ? plan.need[i - cut] : null;
+        return n ? { text: `${trName(n.side)}: ${n.what === "manager" ? "Two Managers" : `${n.over} Too Many`}`, go: `[data-trside="${n.side}"]` } : String(e); }); };
+    const ifFits = (title, go) => () => (fits ? go() : uxBlock(title, blockers()));
     let acts = null;
     if (edit && dl.counter) acts = (<>
       <button type="button" className="ux-btnreset ux-btn" disabled={busy} onClick={() => trView(r)}>Cancel</button>
-      <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !fits} onClick={() => trAnswer(r, "counter", { moves: dl.moves, sides: dl.sides })}>Send Counter</button></>);
+      <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy} onClick={ifFits("Cannot Send", () => trAnswer(r, "counter", { moves: dl.moves, sides: dl.sides }))}>Send Counter</button></>);
     else if (edit) acts = overseer ? (<>
-      {offerTo.length > 0 && <button type="button" className="ux-btnreset ux-btn" disabled={busy || !fits} onClick={() => trGo(dl, true)}>Send Offer</button>}
-      <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !fits} onClick={() => trGo(dl, false)}>Apply Now</button></>)
-      : <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !fits} onClick={() => trGo(dl, askOf.length > 0)}>{askOf.length ? "Send Offer" : "Confirm"}</button>;
+      {offerTo.length > 0 && <button type="button" className="ux-btnreset ux-btn" disabled={busy} onClick={ifFits("Cannot Send", () => trGo(dl, true))}>Send Offer</button>}
+      <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy} onClick={ifFits("Cannot Apply", () => trGo(dl, false))}>Apply Now</button></>)
+      : <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy} onClick={ifFits(askOf.length ? "Cannot Send" : "Cannot Confirm", () => trGo(dl, askOf.length > 0))}>{askOf.length ? "Send Offer" : "Confirm"}</button>;
     else if (r?.declined) acts = trSentByMe(r) ? arm("withdraw", "Dismiss", "Confirm Dismiss", () => trAnswer(r, "withdraw")) : null;
     else if (r && trSentByMe(r)) acts = arm("withdraw", "Withdraw", "Confirm Withdraw", () => trAnswer(r, "withdraw"));
     else if (r && (r.approved || []).includes(me)) acts = <span className="ux-tr-ok">{uxIcon("check", "ux-xs")}You Accepted</span>;
     else if (r) acts = (<>
       {arm("decline", "Decline", "Confirm Decline", () => trAnswer(r, "decline", { note: trNote.trim() }))}
       <button type="button" className="ux-btnreset ux-btn" disabled={busy} onClick={() => { setTrArm(null); trSet(d => ({ ...d, counter: r.id })); }}>Counter</button>
-      <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !fits} onClick={() => trAnswer(r, "accept")}>{busy ? "Saving" : "Accept"}</button></>);
+      <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy} onClick={ifFits("Cannot Accept", () => trAnswer(r, "accept"))}>{busy ? "Saving" : "Accept"}</button></>);
     const waitsNew = !r && edit && !overseer && askOf.length ? <span className="ux-cb-when">Offer To {askOf.map(k => ownersOfKey(k).join(", ") || "Kirin").join(", ")}</span> : null;
-    const errs = all.length > 0 && plan ? [...plan.errors, ...(plan.errors.length ? [] : pay?.errors || [])] : [];
     return (
       <section className="ux-panel ux-grow ux-tr-led" aria-label="Deal">
         <div className="ux-ph"><h2 className="ux-pt">{r ? ((r.rounds || 1) > 1 ? "Counter" : "Offer") : "Deal"}</h2>
@@ -16111,9 +16178,7 @@ export default function App() {
           {two ? <div className="ux-tr-pay"><span className="ux-tr-pc">{teamOfKey(two[0][0]) && <TeamCrest team={teamOfKey(two[0][0])} size={18} />}<b>{trName(two[0][0])}</b></span>Pays
             <span className="ux-tr-pc">{teamOfKey(two[1][0]) && <TeamCrest team={teamOfKey(two[1][0])} size={18} />}<b>{trName(two[1][0])}</b></span><b className="ux-tr-net" style={mono}>{finM(-two[0][1])}</b></div>
             : all.length > 0 && !nets.length ? <div className="ux-tr-pay">No Fees</div> : null}
-          {errs.length > 0 ? <div className="ux-tr-msg ux-bad" role="alert">{errs.map((e, i) => <div key={i}>{e}</div>)}</div>
-            : all.length > 0 && plan ? <div className="ux-tr-msg ux-good">{uxIcon("check", "ux-xs")}{keys.length > 1 ? "Squads Valid" : "Squad Valid"}</div> : null}
-          {msg && <div className={"ux-tr-msg" + (msg.bad ? " ux-bad" : " ux-good")} role={msg.bad ? "alert" : "status"}>{msg.text}</div>}
+          {errs.length === 0 && all.length > 0 && plan ? <div className="ux-tr-msg ux-good">{uxIcon("check", "ux-xs")}{keys.length > 1 ? "Squads Valid" : "Squad Valid"}</div> : null}
           {r?.declined && <div className="ux-tr-msg ux-bad">Declined by {r.declined.by}{r.declined.note ? <>: {r.declined.note}</> : null}</div>}
           {r && !r.declined && (trSentByMe(r) || (r.approved || []).length > 0) && <div className="ux-tr-wait">{uxReqWait(r)}</div>}
           {trArm === "decline" && <input className="ux-ed-in" placeholder="Note" aria-label="Note" value={trNote} onChange={e => setTrNote(e.target.value)} />}
@@ -16396,6 +16461,18 @@ export default function App() {
   const [drGive, setDrGive] = useState(null);            // the pick the overseer is giving to another club
   const [drBusy, setDrBusy] = useState(false);
   const [drMsg, setDrMsg] = useState("");
+  // Every refusal and failure below goes to a toast (UxNotices) and is cleared, so nothing waits inline beside a button.
+  useEffect(() => { if (drMsg) { uxToast(drMsg); setDrMsg(""); } }, [drMsg]);
+  useEffect(() => { if (edMsg) { uxToast(edMsg); setEdMsg(""); } }, [edMsg]);
+  useEffect(() => { if (presetMsg) { uxToast(presetMsg); setPresetMsg(""); } }, [presetMsg]);
+  useEffect(() => { if (tNotice) { uxToast(tNotice); setTNotice(""); } }, [tNotice]);
+  useEffect(() => { if (tKoDrawFail) { uxToast(tKoDrawFail); setTKoDrawFail(""); } }, [tKoDrawFail]);
+  useEffect(() => { if (slotMsg) { uxToast(slotMsg); setSlotMsg(""); } }, [slotMsg]);
+  useEffect(() => { if (tScoreError && (tEdit || tKoEdit)) uxToast(tScoreError); }, [tScoreError]);
+  useEffect(() => { const v = Object.values(reqMsg).filter(Boolean); if (v.length) { v.forEach(t => uxToast(String(t))); setReqMsg({}); } }, [reqMsg]);
+  useEffect(() => { const v = Object.values(actMsg).filter(Boolean); if (v.length) { v.forEach(t => uxToast(String(t))); setActMsg({}); } }, [actMsg]);
+  useEffect(() => { if (trMsg) { uxToast(trMsg.text, !!trMsg.bad); setTrMsg(null); } }, [trMsg]);
+  useEffect(() => { if (saveState?.err) uxToast(saveState.err); else if (saveState?.errors?.length) uxBlock("Cannot Save", saveState.errors.map(String)); }, [saveState]);
   const [drArm, setDrArm] = useState(false);             // Start Draft's second step
   const [drRound, setDrRound] = useState(1);             // the board's round shown, the first unless picked
   const [drQ, setDrQ] = useState(""), [drPos, setDrPos] = useState("ALL"), [drTaken, setDrTaken] = useState(false);
@@ -16574,7 +16651,7 @@ export default function App() {
                 <button type="button" className="ux-btnreset ux-btn" disabled={drBusy} onClick={() => drAct({ action: "give", n: drGive, club: null }, () => setDrGive(null))}>Restore Order</button>)}
               <button type="button" className="ux-btnreset ux-btn" onClick={() => setDrGive(null)}>Cancel</button>
             </div>)}
-          {drMsg && <div className="ux-dr-msg ux-bad" role="alert">{drMsg}</div>}
+          
           {uxDraftBoard(d, true, drRoundsOf(d) > 1 ? Math.min(drRound, drRoundsOf(d)) : null)}
         </section>
         <section className="ux-panel ux-grow" aria-label="Draftable Players">
@@ -16633,7 +16710,7 @@ export default function App() {
                     {outOpts.map(({ id, i }) => { const r = recById.get(id); return <option key={id} value={id}>{showOvr(r?.ovr)} {fullDisplayName(r?.name || id)}, {posList(r?.pos).join("/")}{i < 11 ? " (Starter)" : ""}</option>; })}
                   </Sel>
                   <small>He leaves for free agency. {own?.name.trim()} has no open place.</small></label>)}
-              {drMsg && <div className="ux-dr-msg ux-bad" role="alert">{drMsg}</div>}
+              
             </div>
             <div className="ux-dr-dlg-f">
               <button type="button" className="ux-btnreset ux-btn" disabled={drBusy} onClick={() => setDrConfirm(null)}>Cancel</button>
@@ -17088,14 +17165,13 @@ export default function App() {
     return uxPanel(title, <b className="ux-drop-n" style={mono}>{items.length}</b>, (<>
       <div className="ux-pbody ux-uce-chs">{items.length ? items.map(row) : <div className="ux-empty">None</div>}</div>
       <div className="ux-uce-foot">
-        <div className={"ux-uce-sum" + (problems.length || saveState?.err ? " ux-bad" : saveState?.ok ? " ux-good" : "")} role={problems.length ? "alert" : "status"}>
-          {problems.length ? <>{holds && <div><b style={mono}>{holds.n}</b> Ready · <b style={mono}>{holds.held.length}</b> Held</div>}{problems.slice(0, holds ? 2 : 3).map((p, i) => <div key={i}>{p}</div>)}</>
+        <div className={"ux-uce-sum" + (saveState?.ok ? " ux-good" : "")} role="status">
+          {problems.length && holds ? uxHeldBtn(holds, problems)
             : saveState?.busy ? "Sending"
             : saveState?.ok && !cartList.length ? (saveState.applied || saveState.asked ? <>Sent{saveState.applied ? <>, <b style={mono}>{saveState.applied}</b> Live</> : null}{saveState.asked ? <>, <b style={mono}>{saveState.asked}</b> For Review</> : null}</> : "Nothing To Send")
-            : saveState?.err ? saveState.err
             : <><b style={mono}>{nLive}</b> Live · <b style={mono}>{items.length - nLive}</b> For Review{others > 0 && <> · <b style={mono}>{others}</b> Elsewhere</>}</>}
         </div>
-        {session ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !cartList.length || (problems.length > 0 && !holds)} onClick={saveCart}>{busy ? "Sending" : holds ? `Send ${holds.n}` : "Send"}</button>
+        {session ? <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={busy || !cartList.length} onClick={() => (problems.length > 0 && !holds ? uxBlock("Cannot Send", problems.map(String)) : saveCart())}>{busy ? "Sending" : holds ? `Send ${holds.n}` : "Send"}</button>
           : <button type="button" className="ux-btnreset ux-btn ux-btn-pri" onClick={signIn}>Sign In</button>}
       </div></>), true, null, "ux-uce-chp-panel");
   };
@@ -17794,7 +17870,7 @@ export default function App() {
       <div className="ux-body ux-many" style={{ gridTemplateColumns: "minmax(300px, 0.55fr) minmax(0, 2fr)" }}>
         <div className="ux-col">{uxPanel("Paste", null, (
           <div className="ux-np-rec ux-many-l">
-            <textarea className="ux-ed-in ux-many-ta" autoFocus spellCheck={false} value={f.text} placeholder={"(74) Haruki SENDO, GK, 27\nKaito MORIZANE, CB, 22\nRen TAKAMINE, DM, 29, Tackler"} onChange={e => upd({ text: e.target.value })} aria-label="Players" />
+            <textarea className={"ux-ed-in ux-many-ta" + (bad.length ? " ux-invalid" : "")} data-tip={ucBadTip(bad)} autoFocus spellCheck={false} value={f.text} placeholder={"(74) Haruki SENDO, GK, 27\nKaito MORIZANE, CB, 22\nRen TAKAMINE, DM, 29, Tackler"} onChange={e => upd({ text: e.target.value })} aria-label="Players" />
             <div className="ux-uce-f"><span>Nationality</span><UxSidePick label="Nationality" value={f.nat || ""} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => upd({ nat: it.k })} /></div>
             <div className="ux-uce-f"><span>Destination</span><div className="ux-seg" role="group" aria-label="Destination">{[["club", "Open Places"], ["fa", "Free Agents"]].map(([v, l]) => (
               <button key={v} type="button" className={"ux-btnreset" + (f.into === v ? " ux-on" : "")} aria-pressed={f.into === v} onClick={() => upd({ into: v })}>{l}</button>))}</div></div>
@@ -17808,7 +17884,6 @@ export default function App() {
               <button key={v} type="button" className={"ux-btnreset" + ((f.mode === v || (!T && v === "blank")) ? " ux-on" : "")} aria-pressed={f.mode === v} onClick={() => upd({ mode: v })}>{l}</button>))}</div></div>
           </div>), true)}</div>
         <div className="ux-col">{uxPanel(`${men.length} New ${men.length === 1 ? "Player" : "Players"}`, T ? <span className="ux-uce-fclub" style={{ marginLeft: 8 }}><TeamCrest team={teamOfKey(f.side)} size={14} />{T.name.trim()}<span className="ux-dim">, <b style={mono}>{ucOpen(T).length}</b> Open</span></span> : null, (<>
-          {bad.length > 0 && <div className="ux-uce-fbad" role="alert">{bad.slice(0, 3).map((b, i) => <div key={i}>{b.name}: {uxTitle(b.bad[0])}</div>)}</div>}
           <div className="ux-pbody"><table className="ux-tbl ux-sq ux-many-t">
             <colgroup><col style={{ width: 30 }} /><col /><col style={{ width: 70 }} /><col style={{ width: 56 }} /><col style={{ width: 130 }} /><col style={{ width: 64 }} /><col style={{ width: 90 }} />{T && <col style={{ width: 96 }} />}<col style={{ width: 104 }} /><col style={{ width: 32 }} /></colgroup>
             <thead><tr><th /><th>Name</th><th>Pos</th><th className="ux-n">Age</th><th>Nat</th><th className="ux-c">Rtg</th><th>Traits</th>{T && <th>Place</th>}<th>Status</th><th /></tr></thead>
@@ -17856,7 +17931,7 @@ export default function App() {
         <div className="ux-uce-fb">
           <div className="ux-uce-fl">
             <label className="ux-uce-fh">Names</label>
-            <textarea className="ux-ed-in ux-uce-ta" autoFocus spellCheck={false} value={f.text} placeholder={"Quri Tupaq, 71\nTupan Chaska, CB, 26\n(68) Paway CHASKA"}
+            <textarea className={"ux-ed-in ux-uce-ta" + (bad.length ? " ux-invalid" : "")} data-tip={ucBadTip(bad)} autoFocus spellCheck={false} value={f.text} placeholder={"Quri Tupaq, 71\nTupan Chaska, CB, 26\n(68) Paway CHASKA"}
               onChange={e => setUcFill({ ...f, text: e.target.value })} />
             <div className="ux-uce-frow"><span>Ages</span>
               <input className="ux-ed-in ux-uce-age" type="number" min={14} max={45} style={mono} aria-label="Youngest" value={f.amin} onChange={e => setUcFill({ ...f, amin: +e.target.value || 18 })} />
@@ -17866,7 +17941,6 @@ export default function App() {
             <div className="ux-uce-frow"><span>Ratings</span>
               <div className="ux-seg" role="group" aria-label="Ratings">{[["level", "Club Level"], ["typed", "Typed"], ["blank", "Blank"]].map(([m, l]) => (
                 <button key={m} type="button" className={"ux-btnreset" + (f.mode === m ? " ux-on" : "")} aria-pressed={f.mode === m} onClick={() => setUcFill({ ...f, mode: m })}>{l}</button>))}</div></div>
-            {bad.length > 0 && <div className="ux-uce-fbad" role="alert">{bad.slice(0, 3).map((b, i) => <div key={i}>{b.name}: {uxTitle(b.bad[0])}</div>)}</div>}
           </div>
           <div className="ux-uce-fr">
             <table className="ux-tbl ux-uce-ft">
@@ -17905,7 +17979,7 @@ export default function App() {
       <img className="ux-act-av" src={uxGh(e.by)} alt="" />
       <span className="ux-act-t"><span><b>{e.by}</b> {what}{e.undone && <span className="ux-dim"> · Undone By {e.undone.by}</span>}</span>
         {!compact && sides.length > 0 && <span className="ux-dim"><SlideName text={sides.slice(0, 3).join(", ") + (sides.length > 3 ? ` And ${sides.length - 3} More` : "")} /></span>}
-        {actMsg[e.id] && <span className="ux-bad">{actMsg[e.id]}</span>}</span>
+</span>
       <span className="ux-act-when" style={mono}>{ago(e.at)}</span>
       {!compact && !e.undone && (overseer || mine) && uxArmBtn("undo:" + e.id, actBusy === e.id ? "Undoing" : <>{uxIcon("undo", "ux-xs")}Undo</>, "Confirm Undo", () => undoEntry(e))}
     </div>); };
@@ -18076,7 +18150,6 @@ export default function App() {
             aria-label={"Rating, " + fullDisplayName(s.name)} placeholder="Blank" disabled={!!reqRun} value={ovr ?? ""}
             onChange={e => { const v = parseInt(e.target.value, 10); setReqEdit(o => { const n = { ...o }; if (Number.isFinite(v)) n[r.id] = { ovr: v }; else delete n[r.id]; return n; }); }} />
           : <span className="ux-rg-msg ux-bad">Declined</span>}
-        {reqMsg[r.id] && <span className="ux-rg-msg ux-bad" role="alert">{reqMsg[r.id]}</span>}
       </div>); };
     const group = (g) => {
       const men = g.filter(reqIsMan), rest = g.filter(r => !reqIsMan(r)), open = g.filter(r => !r.declined), picked = open.filter(r => reqSel.has(r.id));
@@ -22287,9 +22360,8 @@ export default function App() {
       }
       if (tConfig.matchFormat === "swiss" && tSwissCurrentDone && tSwissRoundsPlayed < tConfig.swissRounds)
         out.push(btn("n", `Pair Round ${tSwissRoundsPlayed + 1}`, tGenNextSwissRound, true));
-      if (allDone && tHasKO) out.push(tHasUnresolved
-        ? <button key="k" type="button" className="ux-btnreset ux-btn ux-warn" disabled title="Tied On All Tiebreakers">Tiebreaker Needed</button>
-        : btn("k", "Proceed To " + (tConfig.stages?.[1] || "Knockout"), tProceedKO, true));
+      if (allDone && tHasKO) out.push(btn("k", "Proceed To " + (tConfig.stages?.[1] || "Knockout"),
+        tHasUnresolved ? () => uxBlock("Cannot Proceed", ["Tied On All Tiebreakers"]) : tProceedKO, true));
     } else if (tPhase === "knockout") {
       const a = koActionable, fRi = uxTFinalOpen();
       const next = a.wbRi >= 0 ? () => tScorinateKO(a.wbRi, -1, tConfig.koLegs === 2 ? 0 : undefined)
@@ -22413,21 +22485,20 @@ export default function App() {
     return { dv, sf, n, c2, cr, cal, lm, cupMatches, probs };
   };
   const uxTBack = () => <button key="back" type="button" className="ux-btnreset ux-btn" onClick={tBackToNew}>{uxIcon("back", "ux-s")}Back</button>;
-  const uxTPlanNote = (parts, probs) => probs.length
-    ? <span key="plan" className="ux-uce-run ux-warn-t" data-tip={probs.length > 1 ? probs.join(". ") : undefined}>{probs[0]}{probs.length > 1 && <> <b style={mono}>+{probs.length - 1}</b></>}</span>
-    : <span key="plan" className="ux-uce-run">{parts.join(", ")}</span>;
+  const uxTPlanNote = (parts) => <span key="plan" className="ux-uce-run">{parts.join(", ")}</span>;
   const renderUxTSetupBar = () => {
     if (!tKind) return null;
     const many = tHasGroups && tConfig.numGroups > 1;
     const createLabel = many && tConfig.allocMode === "manual" ? "Begin Allocation" : many && tConfig.allocMode === "draw" ? "Set Up Draw" : "Create Tournament";
-    const create = (label, ok) => <button key="go" type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={!ok} onClick={() => createTournament()}>{label}</button>;
+    const create = (label, ok, probs) => <button key="go" type="button" className="ux-btnreset ux-btn ux-btn-pri"
+      onClick={() => (ok ? createTournament() : uxBlock("Cannot Create", probs.length ? probs : ["Setup Incomplete"]))}>{label}</button>;
     if (tKind === "season") { const sp = tSeasonPlan();
-      return (<>{uxTPlanNote([`${sp.cal.length} Matchdays`, `${sp.lm + sp.cupMatches} Matches`], sp.probs)}{uxTBack()}{create("Create Season", tValid && !sp.probs.length)}</>); }
+      return (<>{uxTPlanNote([`${sp.cal.length} Matchdays`, `${sp.lm + sp.cupMatches} Matches`])}{uxTBack()}{create("Create Season", tValid && !sp.probs.length, sp.probs)}</>); }
     const plan = tCustomPlan();
-    if (tKind === "comp") return (<>{uxTPlanNote(plan.parts, plan.probs)}{uxTBack()}
+    if (tKind === "comp") return (<>{uxTPlanNote(plan.parts)}{uxTBack()}
       <button key="cust" type="button" className="ux-btnreset ux-btn" onClick={() => { setTConfig(c => ({ ...c, setup: "custom" })); setTSidesTab("picked"); }}>{uxIcon("edit", "ux-s")}Customise</button>
-      {create(createLabel, tValid)}</>);
-    return (<>{uxTPlanNote(plan.parts, plan.probs)}{uxTBack()}{create(createLabel, tValid)}</>);
+      {create(createLabel, tValid, plan.probs)}</>);
+    return (<>{uxTPlanNote(plan.parts)}{uxTBack()}{create(createLabel, tValid, plan.probs)}</>);
   };
 
   // ── New Tournament: Format, Rules and Sides, and what they will build ──
@@ -22662,7 +22733,6 @@ export default function App() {
           <button key={k} type="button" role="tab" aria-selected={tab === k} className={"ux-btnreset" + (tab === k ? " ux-on" : "")} onClick={() => setTSidesTab(k)}>{l}</button>))}</div>
         <div className="ux-filters">
           <label className="ux-search">{uxIcon("search", "ux-s")}<input value={tSidesQ} onChange={e => setTSidesQ(e.target.value)} placeholder="Search Sides" aria-label="Search Sides" /></label>
-          {presetMsg && <span className="ux-fnote ux-warn-t">{presetMsg}</span>}
         </div>
         <div className="ux-pbody">{body}</div>
       </section>);
@@ -22787,7 +22857,6 @@ export default function App() {
       <div className="ux-body ux-tseason">
         {uxPanel("Format", null, (
           <div className="ux-pbody ux-fbody">
-            {presetMsg && <div className="ux-fnote ux-warn-t ux-fline">{presetMsg}</div>}
             {uxTFact("Structure", uxTFormat(c))}
             {tHasGroups && <>
               {uxTFact(c.numGroups > 1 ? "Groups" : "League", c.numGroups > 1 ? `${c.numGroups} Groups` : `${tournamentTeams.length} Sides`)}
@@ -23499,8 +23568,8 @@ export default function App() {
     const rounds = []; for (let k = setup.bracket / 2; k >= 2; k /= 2) rounds.push(k);
     const seeded = [...setup.teams].sort((a, b) => (b.pts ?? 0) - (a.pts ?? 0) || (b.skill ?? 0) - (a.skill ?? 0));
     const rule = (k, label) => { const ok = live2[k], on = ok && !!koRules[k]; return (
-      <button key={k} type="button" role="switch" aria-checked={on} disabled={!ok} title={ok ? undefined : why[k]} className={"ux-btnreset ux-tog" + (on ? " ux-on" : "")}
-        onClick={() => setTConfig(c => ({ ...c, koDrawRules: { ...KO_DRAW_RULES, ...(c.koDrawRules || {}), [k]: !on } }))}><i aria-hidden="true" />{label}</button>); };
+      <button key={k} type="button" role="switch" aria-checked={on} aria-disabled={!ok || undefined} className={"ux-btnreset ux-tog" + (on ? " ux-on" : "") + (ok ? "" : " ux-off")}
+        onClick={() => !ok ? uxBlock("Unavailable", [why[k]]) : setTConfig(c => ({ ...c, koDrawRules: { ...KO_DRAW_RULES, ...(c.koDrawRules || {}), [k]: !on } }))}><i aria-hidden="true" />{label}</button>); };
     return (
       <div className="ux-body ux-tdraw">
         <section className="ux-panel ux-grow">
@@ -23658,8 +23727,10 @@ export default function App() {
   // ── The page bar's right on these pages: each stage's own steps, a way back to where it came from, and Reset ──
   const uxTStageTitle = () => ({ tdraw: "Group Draw", tkodraw: uxTitle(uxTKoRound()) + " Draw", tbyhand: "Groups By Hand", tbyes: "Byes", tties: "Ties By Hand" })[uxTScreen];
   const renderUxTStageBar = () => {
-    const btn = (label, go, pri, dis, title) => (
-      <button key={label} type="button" className={"ux-btnreset ux-btn" + (pri ? " ux-btn-pri" : "")} disabled={dis} title={title} onClick={go}>{label}</button>);
+    // A step with a reason it cannot go yet stays pressable and says why in the blocker dialog.
+    const btn = (label, go, pri, dis, why) => (
+      <button key={label} type="button" className={"ux-btnreset ux-btn" + (pri ? " ux-btn-pri" : "")} disabled={dis && !why}
+        onClick={dis ? () => uxBlock("Cannot " + label.split(" ")[0], [why]) : go}>{label}</button>);
     const out = [];
     if (uxTScreen === "tdraw") {
       const a = tDrawAnim;
@@ -23694,11 +23765,6 @@ export default function App() {
     return (<>
       {out}
       <UxHold label="Hold To Reset" done="Reset" onHold={tResetClick} /></>);
-  };
-  // A refusal, a failed save or a score that would not go in: a note in the corner until it is clicked away.
-  const uxTToast = () => {
-    const msg = tNotice || (tScoreError && (tEdit || tKoEdit) ? tScoreError : "") || tKoDrawFail || slotMsg;
-    return msg ? <div className="ux-toast" role="status" onClick={() => { setTNotice(""); setTKoDrawFail(""); setSlotMsg(""); }}>{msg}</div> : null;
   };
   // ── PLAY MATCH (rebuilt 10 October 2026, DESIGN.md) ──
   // One page: the fixture as a banner over its ground (each side's crest, name and manager), each side's team sheet down
@@ -24101,7 +24167,6 @@ export default function App() {
     {uxTScreen === "tfix" && renderUxTFixtures()}
     {uxTScreen === "tstats" && renderUxTStats()}
     {uxTScreen === "trules" && renderUxTRules()}
-    {uxTToast()}
   </>);
 
   // ════ A MANAGER: one page. His banner; Tactics, his side on the pitch with the role he gives each man; his Sides and
@@ -24389,6 +24454,7 @@ export default function App() {
         <p>Minimum Width <b>{MIN_WINDOW_W}px</b></p>
       </div>
       <div className="ux-app">
+        <UxNotices />
         <TraitCard />
         <UxTips />
         <UxShine />
