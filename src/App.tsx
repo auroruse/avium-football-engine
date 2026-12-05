@@ -2714,9 +2714,10 @@ function FreeAgencyCrest({ size = 24 }) {
 }
 
 function TeamCrest({ team, size = 22, style }) {
-  const code = abbr(team?.name, team?.code);
-  const [imgFailed, setImgFailed] = useState(false);
-  useEffect(() => { setImgFailed(false); }, [code]);
+  const code0 = abbr(team?.name, team?.code), tries = code0 ? [code0, ...(CODE_WAS.get(code0) || [])] : [];
+  const [miss, setMiss] = useState(0);
+  useEffect(() => { setMiss(0); }, [code0]);
+  const code = tries[miss] || null, imgFailed = !code;
   // size is usually a pixel count, but the pitch tokens size themselves against their container and
   // pass a CSS length. width/height attributes take numbers only, so `size * 1.1` on a length is
   // NaN and React drops the attribute — the crest then renders at its intrinsic size. A length goes
@@ -2727,7 +2728,7 @@ function TeamCrest({ team, size = 22, style }) {
   if (code && !imgFailed) {
     // A bare { code } (a former side named in a report) is this universe's own.
     const w = team?.world || team?.league ? worldOf(team) : WORLD;
-    return <img src={`${import.meta.env.BASE_URL}${w}/badges/${code}.png`} alt="" {...wh} style={{ objectFit: "contain", flexShrink: 0, ...dim, ...style }} onError={() => setImgFailed(true)} />;
+    return <img src={`${import.meta.env.BASE_URL}${w}/badges/${code}.png`} alt="" {...wh} style={{ objectFit: "contain", flexShrink: 0, ...dim, ...style }} onError={() => setMiss(n => n + 1)} />;
   }
   const home = team?.primaryColor || "var(--chrome-muted)";
   const away = team?.secondaryColor || team?.primaryColor || "var(--chrome-border)";
@@ -4113,7 +4114,11 @@ const CLUB_WAS = new Map();
 let CLUB_WAS_V = 0;
 const setClubWas = (teams) => { const was = JSON.stringify([...CLUB_WAS]); CLUB_WAS.clear(); const now = new Set((teams || []).map(t => pFold(String(t.name).trim())));
   for (const t of teams || []) for (const f of t.formerly || []) { const k = pFold(String(f).trim()); if (!now.has(k)) CLUB_WAS.set(k, pFold(String(t.name).trim())); }
-  if (JSON.stringify([...CLUB_WAS]) !== was) CLUB_WAS_V++; };
+  if (JSON.stringify([...CLUB_WAS]) !== was) CLUB_WAS_V++;
+  CODE_WAS.clear(); for (const t of teams || []) if (t.formerCodes?.length) CODE_WAS.set(t.code, t.formerCodes.slice().reverse()); };
+// A recoded club's old codes, newest first: its badge stays under the old one until the archive workflow
+// (scripts/renames.mjs) moves it and the site is built again, so the crest tries them in turn.
+const CODE_WAS = new Map();
 // A cache of what the archive's reports say, matched on archKey: emptied whenever a rename changes what a name matches, so
 // a club renamed this sitting keeps its place in last season's tables (user, 5 December 2026: "I edited Shirasagi's name
 // and it was moved to fucking NL1").
