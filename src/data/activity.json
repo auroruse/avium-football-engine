@@ -1,4 +1,6 @@
 [
+{"id":"59859cb8","by":"auroruse","at":"2026-12-05T16:17:55.029Z","what":"save","changes":[{"kind":"teams","id":"t0226","name":"Inter ChŪkyŌ","field":"name","from":"Inter ChŪkyŌ","to":"Inter Chūkyō"}]},
+{"id":"2a592ace","by":"auroruse","at":"2026-12-05T16:17:27.390Z","what":"save","changes":[{"kind":"teams","id":"t0226","name":"Inter Chukyo","field":"name","from":"Inter Chukyo","to":"Inter ChŪkyŌ"}]},
 {"id":"db1f3cd5","by":"auroruse","at":"2026-12-05T16:15:06.007Z","what":"save","changes":[{"kind":"teams","id":"t0223","name":"ASR Sagimino","field":"code","from":"SHR","to":"ASR"}]},
 {"id":"1105d890","by":"auroruse","at":"2026-12-05T16:13:47.684Z","what":"save","changes":[{"kind":"teams","id":"t0223","name":"AC Shirasagi","field":"name","from":"AC Shirasagi","to":"ASR Sagimino"}]},
 {"id":"baa33b90","by":"auroruse","at":"2026-12-05T16:12:21.844Z","what":"save","changes":[{"kind":"teams","id":"t0214","name":"Kamabuchi Carnifex","field":"name","from":"Kamabuchi Carnifex","to":"Kamabuchi Centauro"},{"kind":"teams","id":"t0211","name":"Locomotive Fūchumachi","field":"name","from":"Locomotive Fūchumachi","to":"Ferrorēru Fūchumachi"}]},
