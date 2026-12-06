@@ -1,4 +1,7 @@
 [
+{"id":"604c61bd","by":"auroruse","at":"2026-12-06T14:19:32.475Z","what":"save","changes":[{"kind":"players","id":"p1047","name":"Rui ŌE","field":"badges","from":["finisher:2","longshot:3","tikitaka:1","hothead"],"to":["finisher:2","longshot:3","composed","greedy"]}]},
+{"id":"ea021462","by":"auroruse","at":"2026-12-06T14:16:26.094Z","what":"save","changes":[{"kind":"players","id":"p0011","name":"Shō ITOSHI","field":"badges","from":["trickster:1","incisive:1","disguise:3","outoflegs:1"],"to":["tikitaka","longball","disguise:3","outoflegs:1"]}]},
+{"id":"7395a8f9","by":"auroruse","at":"2026-12-06T14:15:56.137Z","what":"save","changes":[{"kind":"players","id":"p1050","name":"Ganzorig ERDENE","field":"badges","from":["finisher:2","vision:1","firsttouch:1"],"to":["finisher","composed"]}]},
 {"id":"8ea4a241","by":"auroruse","at":"2026-12-06T14:11:38.575Z","what":"save","changes":[{"kind":"players","id":"p1049","name":"Luca HIGASHIYAMA","field":"badges","from":["rapid:3","quickstep:2","drives:2","poacher:1","heavytouch"],"to":["rapid:2","quickstep","poacher","dwells"]}]},
 {"id":"c359fb4b","by":"auroruse","at":"2026-12-06T14:03:36.349Z","what":"save","changes":[{"kind":"players","id":"p1049","name":"Luca HIGASHIYAMA","field":"badges","from":["rapid:3","quickstep:1","firsttouch:1","crosser:1"],"to":["rapid:3","quickstep:2","drives:2","poacher:1","heavytouch"]}]},
 {"id":"2f0821cc","by":"auroruse","at":"2026-12-06T13:55:28.571Z","what":"save","changes":[{"kind":"players","id":"p1054","name":"Kenshirō UNAGAMI","field":"pos","from":["CB"],"to":["CB","RB"]}]},
