@@ -715,6 +715,10 @@
 .ux-form.ux-form-in { padding: 0; }
 /* A side the sheets no longer carry has no crest; its name keeps the column. */
 .ux-crest-gap { display: inline-block; width: 24px; flex: none; }
+/* A row of badges and nothing else: the sides a man played for. What does not fit is cut, never wrapped. */
+.ux-crests { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; }
+.ux-crests > * { flex: none; display: inline-flex; }
+.ux-crests > button { cursor: pointer; }
 /* Where it stands for a crest in a crest-and-name cell, it keeps its width rather than stretching like the name. */
 .ux-tc > .ux-crest-gap { flex: none; -webkit-mask-image: none; mask-image: none; }
 .ux-tc > span.ux-crests { flex: none; display: inline-flex; align-items: center; gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
@@ -1776,6 +1780,9 @@ tr.ux-vac { cursor: default; }
 .ux-injw > span { flex: none; color: var(--ux-text-2); }
 .ux-injw.ux-loanw { background: color-mix(in srgb, var(--ui-info) 12%, transparent); box-shadow: inset 2px 0 0 var(--ui-info); }
 .ux-injw.ux-loanw > svg { color: var(--ui-info); }
+/* Retired: the same row, in no colour of its own. */
+.ux-injw.ux-retw { background: color-mix(in srgb, var(--ux-text-3) 12%, transparent); box-shadow: inset 2px 0 0 var(--ux-text-3); }
+.ux-injw.ux-retw > svg { color: var(--ux-text-3); }
 .ux-loanw .ux-tc { display: inline-flex; align-items: center; gap: 6px; }
 .ux-ft2-k, .ux-ft2-z { font: 400 11.5px/1 var(--chrome-font); font-variant-numeric: tabular-nums; } .ux-ft2-z { color: var(--ux-line-2); } .ux-ft2-k.ux-b { font-weight: 700; }
 .ux-ft2-rt { font: 700 12px/1 var(--chrome-font); font-variant-numeric: tabular-nums; }
@@ -1817,13 +1824,22 @@ tr.ux-vac { cursor: default; }
 /* Saved Goals: a tournament's tab and a season's view, a card a goal. */
 .ux-sg { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; align-content: start; }
 .ux-sg-c { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px; background: var(--ux-inset); }
-.ux-sg-h { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; }
+/* The scoreboard: a side, the score, the other side, the score dead centre whatever the sides' widths. */
+.ux-sg-b { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; height: 22px; }
+.ux-sg-t { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; white-space: nowrap; }
+.ux-sg-t > b { font-weight: 700; }
+.ux-sg-t.ux-sg-r { justify-content: flex-end; }
+.ux-sg-p { display: inline-flex; align-items: baseline; gap: 3px; font-size: 11px; color: var(--ux-text-2); }
+.ux-sg-p > small { font: inherit; font-size: 9.5px; color: var(--ux-text-3); }
+.ux-sg-p > .ux-delta { font-size: 10.5px; }
+.ux-sg-sc { display: inline-flex; align-items: baseline; gap: 4px; font-size: 16px; line-height: 1; font-weight: 400; color: var(--ux-text-2); }
+.ux-sg-sc > i { font-style: normal; color: var(--ux-text-3); }
+.ux-sg-sc > .ux-sg-on { font-weight: 800; color: var(--ux-text); }
+.ux-sg-h { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 12px; }
 .ux-sg-min { flex: none; font-weight: 700; color: var(--ux-text-3); }
-.ux-sg-who { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ux-sg-sc { flex: none; font-weight: 700; }
-.ux-sg-m { display: flex; gap: 8px; min-width: 0; font-size: 11.5px; } .ux-sg-m > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ux-sg-sides { flex: none; max-width: 70%; }
-.ux-sg-go { cursor: pointer; } .ux-sg-go:hover .ux-sg-sides { text-decoration: underline; }
+.ux-sg-who { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ux-sg-rd { flex: 0 4 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--ux-text-3); }
+.ux-sg-go { cursor: pointer; } .ux-sg-go:hover .ux-sg-t > b { text-decoration: underline; }
 .ux-sg-go:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
 
 /* ── Cart and Requests (DESIGN.md) ───────────────────────────────────────────────────────────── */
@@ -2073,7 +2089,8 @@ tr.ux-vac { cursor: default; }
 .ux-ed-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .ux-ed-names { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
 .ux-ed-title { font: 700 20px/1.1 var(--ux-f-title); letter-spacing: .03em; text-transform: uppercase; color: var(--ux-text); }
-input.ux-ed-title { font-family: var(--ux-f-title); font-weight: 700; font-size: 20px; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; margin-left: -7px; max-width: 520px; }
+/* A name being typed shows as it is typed: capitals put on by the page hid a name left in lower case or all capitals. */
+input.ux-ed-title { text-transform: none; font-family: var(--ux-f-title); font-weight: 700; font-size: 20px; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; margin-left: -7px; max-width: 520px; }
 input.ux-ed-title:hover:not(:disabled), input.ux-ed-title:focus { border-color: var(--ux-line-2); background: var(--ux-panel-3); outline: none; }
 .ux-ed-sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ux-text-3); }
 .ux-ed-kits { display: flex; gap: 14px; margin-left: auto; }
@@ -3255,7 +3272,7 @@ tr.ux-mr-sub td { color: var(--ux-text-2); }
 .ux-body.ux-uce2 { grid-template-columns: minmax(240px, 280px) minmax(440px, 1.2fr) minmax(360px, 1fr) minmax(240px, 290px); }
 .ux-uce-team { overflow-y: auto; }
 .ux-uce-id { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 12px 12px; border-bottom: 1px solid var(--ux-line); }
-.ux-uce-nm { width: 100%; text-align: center; font: 700 17px/1.2 var(--ux-f-title, inherit); text-transform: uppercase; letter-spacing: .02em; background: transparent; border-color: transparent; }
+.ux-uce-nm { width: 100%; text-align: center; font: 700 17px/1.2 var(--ux-f-title, inherit); text-transform: none; letter-spacing: .02em; background: transparent; border-color: transparent; }
 .ux-uce-nm:hover, .ux-uce-nm:focus { border-color: var(--ux-line-2); background: var(--ux-panel-2); }
 .ux-uce-code { display: inline-flex; align-items: center; gap: 6px; }
 .ux-uce-code .ux-ed-in { width: 70px; text-align: center; height: 26px; letter-spacing: .15em; }

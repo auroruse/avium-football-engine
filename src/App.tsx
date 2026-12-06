@@ -74,7 +74,7 @@ const groundPop = (city, cap) => (WORLD === "arterra" ? (+cap > 0 ? Math.round(M
 import { gifPalette, gifWriter } from "./gif";
 import { shotBlob, shotWarm } from "./shot.js";
 import { DOCS, DOC_MOVED, TRAIT_DOC, TRAIT_FAM_DOC, POS_NAME } from "./docs.js";
-import { NAME_SUFFIX, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, surnameOf, titleCaseWord } from "./data/schema.js";
+import { NAME_SUFFIX, allCaps, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, surnameOf, titleCaseWord, upperName } from "./data/schema.js";
 import { CFG as ME_CFG, ME_DT, meRate, meRefInit, meTlInit, meTlStep, meTlWalk, meTlPark, meTlPack, ME_DEF_FORM, ME_MIND_PRICE, ME_STYLE_DEF, STYLE_PRESET, meStrategyOf, ME_ET_TICKS, ME_HALF_W, ME_INJURY, ME_INJ_SEASON, ME_MATCH_TICKS, ME_RED_WHY, ME_TPM, PITCH_L, PITCH_W, meAdded, meAddedMin, meBallStep, meDead, meDir, meFinalise, meGoalX, meInit, meMinute, meOther, mePickInjury, mePkInit, mePkLineUp, mePkNext, mePkResult, mePkSetup, mePkTaker, mePkTally, mePkTick, meSPShape, meShootout, meSub, meTick, ROLE_NAME, meStyleDef, meManagersPreMatch, meCelebT, ME_SIM_MIN, meAttrs, meBadgeFx, aerialOf } from "./engine";
 // AFTER the last import, deliberately: the harness builder strips everything up to and including
 // it, and a re-export sitting among the imports goes with them.
@@ -3070,7 +3070,7 @@ function abbrevName(raw) {
   if (words.length === 0) return raw;
   if (/^\p{L}\.$/u.test(words[0])) return raw;
   const prefix = ovr != null ? "(" + ovr + ") " : "";
-  const isAllCaps = w => /\p{L}/u.test(w) && w === w.toUpperCase() && w !== w.toLowerCase();
+  const isAllCaps = allCaps;   // the records' own test (schema.js): "STRAUß" is in capitals, the sharp s having none
   const capsWords = words.filter(isAllCaps);
   if (capsWords.length === 0) {
     if (words.length <= 1) return raw;
@@ -3100,8 +3100,10 @@ function fullDisplayName(raw) { const n = plainName(raw); return NICK.get(foldRa
 function plainName(raw) {
   const { name } = parseOvr(raw);
   return name.trim().split(/\s+/).filter(Boolean).map(w => {
-    const isC = /\p{L}/u.test(w) && w === w.toUpperCase() && w !== w.toLowerCase();
-    return isC ? titleCaseWord(w) : w;
+    // The records' own test for a word in capitals (schema.js allCaps; user, 6 December 2026: "Why does ß fucking force
+    // names to be capitalized"): a test of its own here read "STRAUß" as mixed case, the sharp s having no capital, and
+    // left the surname shouting.
+    return allCaps(w) ? titleCaseWord(w) : w;
   }).join(" ") || name;
 }
 // ── Player stats archive (public/pstats) ──
@@ -6399,7 +6401,7 @@ function pickNationalSquad(playerIndex, teams, nat) {
 const presetCell = (p) => {
   if (!p) return "";
   const { first, last } = splitSurname(p.fullName || p.name, p.name);
-  return "(" + p.ovr + ") " + (first ? first + " " : "") + last.toUpperCase();
+  return "(" + p.ovr + ") " + (first ? first + " " : "") + upperName(last);
 };
 // ═══ GOAL VISUALIZATIONS ═════════════════════════════════════════════════════
 const NAME_PFX = new Set(["van","de","del","di","da","dos","das","von","den","der","le","la","el","al","bin","ibn"]);
@@ -12809,7 +12811,7 @@ export default function App() {
     const art = new Set(natOptions.arterra.map(([c]) => c));
     return applyDraft(recBase, draft).managers.map(r => {
       const name = fullDisplayName(r.name), key = pFold(name), st = seats.get(key) || { club: null, nt: null }, side = st.club || st.nt;
-      return { id: r.id, name, key, ovr: r.ovr, nat: r.nat, born: r.born || null, club: st.club, nt: st.nt, retired: !!r.retired, player: r.player || null,
+      return { id: r.id, name, key, ovr: r.ovr, nat: r.nat, born: r.born || null, died: r.died || null, club: st.club, nt: st.nt, retired: !!r.retired, player: r.player || null,
                // His side's style; a manager out of work, the style on his record (a sheet's name, as the teams carry it).
                style: side?.style || (r.style ? Object.keys(STYLE_LBL).find(k => STYLE_LBL[k] === r.style) || null : null),
                world: side ? worldOf(side) : art.has(r.nat) ? "arterra" : "avium" };
@@ -14669,25 +14671,36 @@ export default function App() {
     if (hidden.length) { const hs = new Set(hidden); out.splice(0, out.length, ...out.filter(r => !hs.has(r))); }
     const { k, asc } = uxPsSort, dir = asc ? 1 : -1;
     const fig = (r) => (view === "season" ? r.se : r.c);
+    // A season's club is the one he played that year's club football for; a man with none on file that year (signed since,
+    // or a free agent then) shows the club he is at now, in the year still running (user, 6 December 2026: "why is his
+    // club blank? He's signed to Barcino").
+    const seClub = (r) => r.se?.club || (uxPsY === uxYear ? r.clubT : null);
     const ok = (r) => (view === "season" ? (r.se?.rg || 0) >= uxPsMinGp : (r.c?.rg || 0) >= careerRtg.minGp) ? 1 : 0;
-    const wOk = (r) => (r.w?.min || 0) >= (view === "season" ? 900 : uxWAvg?.careerMin ?? 900) ? 1 : 0;
+    // ONE GATE FOR BOTH AVERAGES (user, 6 December 2026: "how is he not eligible for Avg but eligible for WAvg"): the
+    // weighted average ranks only a man whose plain one does, and who has its own minutes besides.
+    const wOk = (r) => ok(r) && (r.w?.min || 0) >= (view === "season" ? 900 : uxWAvg?.careerMin ?? 900) ? 1 : 0;
     const val = (r) => k === "name" ? r.disp : k === "pos" ? String(r.p.pos || "").split("/")[0] : k === "age" ? (retired ? r.age : r.f?.age)
-      : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (retired ? r.mc?.name : (view === "season" ? r.se?.club : r.clubT)?.name) || null
+      : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (retired ? r.mc?.name : (view === "season" ? seClub(r) : r.clubT)?.name) || null
       : k === "ovr" ? (retired ? r.ro : r.f ? r.f.ovr : r.p.ovr) : k === "peak" ? r.pk : k === "value" ? r.f?.value : k === "yrs" ? r.yrs : k === "avg" ? fig(r)?.RTG ?? null
       : k === "wavg" ? r.w?.v ?? null
       : k === "gp" ? fig(r)?.gp : fig(r)?.[k];
+    // MEN LEVEL ON THE COLUMN, BY WHAT THEY ARE WORTH (user, 6 December 2026: "Why is player list sorting by alphabetical
+    // after sorting by OVR descending instead of better metrics"): the better rating first (a retired man's best), then
+    // the higher value, then the better weighted average among those it ranks, then the more games, and the name last.
+    const ro = (r) => (retired ? r.pk ?? r.ro : r.f ? r.f.ovr : r.p.ovr) || 0;
+    const tie = (a, b) => ro(b) - ro(a) || (b.f?.value ?? -1) - (a.f?.value ?? -1) || wOk(b) - wOk(a) || (wOk(a) ? (b.w?.v ?? 0) - (a.w?.v ?? 0) : 0)
+      || (fig(b)?.gp ?? 0) - (fig(a)?.gp ?? 0) || a.disp.localeCompare(b.disp);
     out.sort((a, b) => {
       if (k === "avg") { const d = ok(b) - ok(a); if (d) return d; }
       if (k === "wavg") { const d = wOk(b) - wOk(a); if (d) return d; }
       const va = val(a), vb = val(b), na = va == null || va === "", nb = vb == null || vb === "";
-      const ro = (r) => (r.f ? r.f.ovr : r.p.ovr) || 0;
-      if (na || nb) return na === nb ? ro(b) - ro(a) : na ? 1 : -1;
+      if (na || nb) return na === nb ? tie(a, b) : na ? 1 : -1;
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb;
-      return d ? d * dir : ro(b) - ro(a) || a.disp.localeCompare(b.disp);
+      return d ? d * dir : tie(a, b);
     });
     return hidden.length ? out.concat(hidden) : out;
   }, [uxScreen, pstats, playerIndex, uxRetired, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
-      uxPsHof, uxPsEra, uxClOvr, uxClubOf, uxPsFacts, uxPsSeason, uxPsMinGp, uxWAvg, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
+      uxPsHof, uxPsEra, uxClOvr, uxClubOf, uxPsFacts, uxPsSeason, uxPsMinGp, uxPsY, uxYear, uxWAvg, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
   // A new list starts at its top; coming back to the page (Back from a player) finds it where it was left.
   useEffect(() => { if (uxPsBox.current) uxPsBox.current.scrollTop = 0; setUxPsTop(0); },
     [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, uxPsHof, uxPsEra, uxPsView, uxPsY, uxPsSort, world]);
@@ -16866,7 +16879,7 @@ export default function App() {
       <span className="ux-dr-n" style={mono}>{p.n}</span>
       {man ? (<>
         <span className="ux-dr-name"><span className="ux-dr-first"><SlideName text={nm.first || "\u00a0"} /></span>
-          <b className="ux-dr-sur"><SlideName text={nm.last.toUpperCase()} /></b></span>
+          <b className="ux-dr-sur"><SlideName text={upperName(nm.last)} /></b></span>
         <span className="ux-dr-sub" title={from?.name || undefined}><span className="ux-dr-pos" style={{ ...mono, color: POS_CLR[grp] }}>{pos}</span>
           {from && <TeamCrest team={from} size={13} />}<span style={mono}>{from?.code || ""}</span></span>
       </>) : due ? <b className={"ux-dr-time" + (left != null && left <= 0 ? " ux-late" : "")} style={mono}>{d.status === "paused" ? "Paused" : drLeft(left) || "On The Clock"}</b>
@@ -17003,7 +17016,7 @@ export default function App() {
               <button type="button" className="ux-btnreset ux-btn" disabled={drBusy} onClick={() => setDrConfirm(null)}>Cancel</button>
               <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={drBusy} autoFocus
                 onClick={() => drAct({ action: "pick", n: confirm.n, player: confirm.man, ...(full ? { out: confirm.out } : null) }, () => setDrConfirm(null))}>
-                {drBusy ? "Drafting" : "Draft " + splitSurname(drName(confirm.man), cman.name).last.toUpperCase()}</button>
+                {drBusy ? "Drafting" : "Draft " + upperName(splitSurname(drName(confirm.man), cman.name).last)}</button>
             </div>
           </div></>)}
       </div>);
@@ -18014,7 +18027,7 @@ export default function App() {
     const man = { what: "players", side: f.side || null, at: f.at, name: f.name, nat: f.nat, born: f.born, pos: own, ovr };
     const live = overseer || (!!T && liveNewMan(T, man, judge)), ready = shFormReady("players", f);
     const opens = T ? ucOpen(T) : [], lab = T ? edLab(T) : [];
-    const disp = (f.name || "").trim() ? fullDisplayName(f.name.trim()) : "New Player", word = splitSurname(disp, f.name || "").last.toUpperCase() || "NEW";
+    const disp = (f.name || "").trim() ? fullDisplayName(f.name.trim()) : "New Player", word = upperName(splitSurname(disp, f.name || "").last) || "NEW";
     const c1 = (clubT || natT)?.primaryColor || "var(--ux-panel-3)", c2 = (clubT || natT)?.secondaryColor || c1;
     const add = (next) => { const side = f.side, at = f.at; shAddNew("players");
       if (next && side && T) { const rest = ucOpen(T).filter(i => i !== at); if (rest.length) setTimeout(() => shOpenNew("players", side, rest[0]), 0); else setEdSec("home"); }
@@ -18077,7 +18090,7 @@ export default function App() {
     const age = f.born ? ageOf(f.born) : null, natT = natTeamByCode.get(f.nat) || null, ovr = +f.ovr > 0 ? Math.round(+f.ovr) : null;
     const nc = f.side?.startsWith("new:") ? shClubOf(f.side)?.c : null, T = f.side && !nc ? edTeamRec(f.side) : null, clubT = T ? teamOfKey(teamKey(T)) : null;
     const sideName = nc ? (nc.name || "").trim() || "New Club" : T ? T.name.trim() : null, ready = shFormReady("managers", f);
-    const disp = (f.name || "").trim() ? fullDisplayName(f.name.trim()) : "New Manager", word = splitSurname(disp, f.name || "").last.toUpperCase() || "NEW";
+    const disp = (f.name || "").trim() ? fullDisplayName(f.name.trim()) : "New Manager", word = upperName(splitSurname(disp, f.name || "").last) || "NEW";
     const c1 = (clubT || natT)?.primaryColor || "var(--ux-panel-3)", c2 = (clubT || natT)?.secondaryColor || c1, st = f.style || "balanced";
     const sitting = T ? mgrNow(idOf(T.manager)) : null;
     const add = () => { const side = f.side; shAddNew("managers"); if (side && !side.startsWith("new:") && teamOfKey(side)) ucGo(side); else setEdSec("home"); };
@@ -20190,7 +20203,7 @@ export default function App() {
     const kit = clubT || natT, c1 = kit?.primaryColor || "var(--ux-panel-3)", c2 = kit?.secondaryColor || c1;
     const ink = kit?.primaryColor && (lumOf(kit.primaryColor) ?? 0) > 0.55 ? "#101418" : "#ffffff";
     // Behind everything, his surname huge in the kit's second colour (the ink where the kit has none).
-    const word = splitSurname(disp, p?.name).last.toUpperCase();
+    const word = upperName(splitSurname(disp, p?.name).last);
     const wordClr = kit?.secondaryColor && String(kit.secondaryColor).toLowerCase() !== String(kit.primaryColor || "").toLowerCase() ? kit.secondaryColor : ink;
     const ovr = ed ? R?.ovr ?? null : seen(rid, p?.ovr ?? rec?.ovr ?? null), born = (ed ? R : rec)?.born || null, died = (ed ? R : rec)?.died || null, age = lifeAge(born, died);
     const value = rec && pstats && !veiled(rid) ? valueOf(valueInputs(rec, uxValueCtx, uxTrends)) : null, retired = !p && !!rec?.retired;
@@ -20353,7 +20366,8 @@ export default function App() {
               and how long he is out (user, 24 November 2026: "cannot be on the header strip. Put it as a warning row in
               season stats"). */}
           {uxPanel("Season Stats", years.length > 0 && uxPick("Season", String(year), years.map(y => [String(y), uxSeasonLabel(y)]), v => setUxPlSel({ who: name, y: +v })),
-            <>{(() => { const e = longIdx.of(rid, null); if (!e || e.span.to <= longIdx.now) return null; const b = longBack(e.span);
+            <>{rec?.retired && uxRetRow(died, "Last Played", years[0] ?? null)}
+            {(() => { const e = longIdx.of(rid, null); if (!e || e.span.to <= longIdx.now) return null; const b = longBack(e.span);
               return <div className="ux-injw">{tlIcon("injury")}<b>{e.label}</b><span>Out Until {b.label} <span style={mono}>{b.c}</span></span></div>; })()}
             {/* OUT ON LOAN (user, 2 December 2026: "In the same place where injuries are shown, show if a player is on loan ...
                 Show both if a player is injured and on loan"). A loan runs until the borrower's league closes its next
@@ -20438,6 +20452,12 @@ export default function App() {
       onClick={(e) => { e.stopPropagation(); setListLim(m => ({ ...m, [key]: { sig, n: shown + LIST_STEP } })); }}>Load More</button></td></tr>) : null);
   const uxGapTop = (n, cols) => [<tr key="g0" className="ux-gap" style={{ height: n * UX_ROW_H }}><td colSpan={cols} /></tr>,
     <tr key="g1" className="ux-gap" aria-hidden="true"><td colSpan={cols} /></tr>];
+  // RETIRED, where his injuries and loans show (user, 6 December 2026: "It needs to be made clear which players and
+  // managers are active and which are retired. Add a display in career, same as loans and injured"): a row over a
+  // player's Season Stats and a manager's Career, with the year he last played or managed, or the day he died.
+  const uxRetRow = (died, label, year) => (
+    <div className="ux-injw ux-retw">{uxIcon("lock")}<b>Retired</b>
+      <span>{died ? <>Died <span style={mono}>{uxDate(died)}</span></> : year != null && Number.isFinite(year) ? <>{label} <span style={mono}>{uxSeasonLabel(year)}</span></> : null}</span></div>);
   // The age a man died at, with a cross that takes no width, so the column stays lined up.
   const uxDied = (age) => <span className="ux-died">{age ?? "–"}<span className="ux-dag" aria-label="Died">&#8224;</span></span>;
   const uxNum = (v, c = "ux-n") => <td className={c + (v == null ? " ux-dim" : "")} style={mono}>{v ?? "–"}</td>;
@@ -20501,7 +20521,7 @@ export default function App() {
           <td className="ux-c">{r.pk != null ? uxBadge(r.pk) : <span className="ux-dim">&#8211;</span>}</td>
           {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
           {uxAvgTd(fg?.RTG ?? null, (fg?.rg || 0) >= careerRtg.minGp)}
-          {uxAvgTd(r.w?.v ?? null, (r.w?.min || 0) >= (uxWAvg?.careerMin ?? 900))}
+          {uxAvgTd(r.w?.v ?? null, (fg?.rg || 0) >= careerRtg.minGp && (r.w?.min || 0) >= (uxWAvg?.careerMin ?? 900))}
         </tr>);
       return (
         <tr key={r.nm} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxPsPick(r.nm)} onDoubleClick={() => uxPsGo(r)}>
@@ -20510,12 +20530,12 @@ export default function App() {
           {poss(r)}
           {uxNum(r.f?.age, "ux-c")}
           <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{uxTeamLink(r.natT, r.p.natCode || "–")}</b></div></td>
-          {view === "season" ? side(r.se?.club || null, "") : side(r.clubT, r.p.ret ? "Retired" : "Free Agent")}
+          {view === "season" ? side(r.se?.club || (uxPsY === uxYear ? r.clubT : null), "") : side(r.clubT, r.p.ret ? "Retired" : "Free Agent")}
           <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
           <td className="ux-n" style={mono}>{r.p.ret ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
           {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
           {uxAvgTd(fg?.RTG ?? null, career ? (fg?.rg || 0) >= careerRtg.minGp : (fg?.rg || 0) >= uxPsMinGp)}
-          {uxAvgTd(r.w?.v ?? null, (r.w?.min || 0) >= (career ? uxWAvg?.careerMin ?? 900 : 900))}
+          {uxAvgTd(r.w?.v ?? null, (career ? (fg?.rg || 0) >= careerRtg.minGp : (fg?.rg || 0) >= uxPsMinGp) && (r.w?.min || 0) >= (career ? uxWAvg?.careerMin ?? 900 : 900))}
         </tr>);
     };
     return (
@@ -20636,7 +20656,7 @@ export default function App() {
       && (retired || !uxMgSeat || (uxMgSeat === "club" ? !!m.club : uxMgSeat === "nt" ? !!m.nt : uxMgSeat === "both" ? !!(m.club && m.nt) : !m.club && !m.nt)))
       .map(m => { const x = recOf(m), rec = x.rec;
         return { m, rec, cw: uxWinOf(rec?.club), nw: uxWinOf(rec?.nt), aw: uxWinOf(x.all), all: x.all, from: x.from, to: x.to, main: x.main,
-                 age: m.born ? ageOf(m.born) : null, natT: natSideOf(m.nat) }; })
+                 age: lifeAge(m.born, m.died), natT: natSideOf(m.nat) }; })
       .filter(r => !retired || !uxMgEra || (r.to != null && Math.floor(r.to / 10) * 10 === +uxMgEra));
     const { k, asc } = uxMgSort, dir = asc ? 1 : -1;
     const val = (r) => k === "name" ? r.m.name : k === "age" ? r.age : k === "nat" ? r.natT?.name || r.m.nat : k === "ovr" ? r.m.ovr
@@ -20700,7 +20720,7 @@ export default function App() {
                 <tr key={r.m.id} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxMgPick(r.m.id)} onDoubleClick={() => openManager(r.m)}>
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><button type="button" className="ux-btnreset ux-a ux-nm" onClick={(e) => { e.stopPropagation(); openManager(r.m); }}><SlideName text={r.m.name} /></button></td>
-                  {uxNum(r.age, "ux-c")}
+                  {r.m.died ? <td className="ux-c" style={mono} title={"Died " + uxDate(r.m.died)}>{uxDied(r.age)}</td> : uxNum(r.age, "ux-c")}
                   <td title={r.natT?.name || r.m.nat}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{uxTeamLink(r.natT, r.m.nat || "–")}</b></div></td>
                   <td>{r.m.style ? uxStyleName(r.m.style) : <span className="ux-dim">&#8211;</span>}</td>
                   <td className="ux-c">{uxBadge(r.m.ovr)}</td>
@@ -21649,6 +21669,8 @@ export default function App() {
   const [uxArcKind, setUxArcKind] = useState("");
   const [uxArcNat, setUxArcNat] = useState("");
   const [uxRecSort, setUxRecSort] = useState({ k: "pts", asc: false });   // the All-Time Table's order
+  const [uxRecWho, setUxRecWho] = useState("teams");                       // its sides, or its men
+  const [uxRecPSort, setUxRecPSort] = useState({ k: "G", asc: false });    // the men's order
   // A side as the archive names it: its crest and name, the name opening its page while the sheets still carry the side.
   const uxArcT = (name) => (name ? teamByArch.get(archKey(name)) || null : null);
   const uxArcCrest = (name, size = 16) => { const t = uxArcT(name), fc = FORMER_BY_NAME[name];
@@ -22272,26 +22294,44 @@ export default function App() {
       </div>);
   };
 
-  // THE SAVED GOALS LIST, a tournament's tab and a season's view alike: a card a goal (the minute, the scorer and who made
-  // it, the score it made; the match and its round under it, which opens the match's report where there is one) and its
-  // still, whose button opens the goal's full replay (`play`, which answers false where it cannot, and the card then plays
-  // it in place). `items`: { c (the packed clip), h, a, st, rd, open, play }.
+  // THE SAVED GOALS LIST, a tournament's tab and a season's view alike: a card a goal and its still, whose button opens the
+  // goal's full replay (`play`, which answers false where it cannot, and the card then plays it in place). Over the still
+  // (user, 6 December 2026: "We need better detail density"): the match as a scoreboard, each side's crest and code either
+  // side of the score the goal made, the figure that changed in bold, and in a league each side's points with the match
+  // standing so and what the goal did to them; under it the minute, the scorer, who made it, and the round, abbreviated (never the
+  // competition the list already sits under: "Why does it show NL1 when we're in the NL1 saved goals"). The
+  // scoreboard opens the match's report where there is one.
+  // `items`: { c (the packed clip), h, a, hk, ak (codes), hp, ap (points before the match, a league's only), st, rd, open, play }.
   const savedUnpacked = useRef(new WeakMap());
   const uxSavedGoals = (items) => {
     if (!items.length) return <div className="ux-empty">No Saved Goals</div>;
     const full = (c) => { let u = savedUnpacked.current.get(c); if (!u) { u = unpackClip(c); savedUnpacked.current.set(c, u); } return u; };
+    const oneSt = new Set(items.map(x => x.st || "")).size <= 1, pt = (f, a) => (f > a ? 3 : f === a ? 1 : 0);
+    const pts = (p) => p && (
+      <span className="ux-sg-p" style={mono} title="Live Points">{p.v}<small>Pts</small>
+        {p.d !== 0 && <span className={"ux-delta " + (p.d > 0 ? "ux-up" : "ux-down")}>{p.d > 0 ? "+" + p.d : "\u2212" + -p.d}</span>}</span>);
     return (
       <div className="ux-pbody ux-sg">{items.map((x, k) => { const c = x.c, [who, ast] = c.txt ? clipNames(c.txt) : [c.og ? shortName(c.og) : "", c.og ? "OG" : null];
         const H = teamByName.get(x.h), A = teamByName.get(x.a);
+        // The score the goal made and the one it changed, and what each was worth to each side.
+        const [gh, ga] = String(c.score || "0-0").split("-").map(n => +n || 0), hs = c.side !== "away", bh = gh - (hs ? 1 : 0), ba = ga - (hs ? 0 : 1);
+        const hp = x.hp == null ? null : { v: x.hp + pt(gh, ga), d: pt(gh, ga) - pt(bh, ba) }, ap = x.ap == null ? null : { v: x.ap + pt(ga, gh), d: pt(ga, gh) - pt(ba, bh) };
+        const hk = x.hk || H?.code || uxArcT(x.h)?.code || "", ak = x.ak || A?.code || uxArcT(x.a)?.code || "";
+        // The round as a results column writes it (user, 6 December 2026: "Use round abbreviations, never full ones"): R12,
+        // G3, QF, F; a losers' bracket's rounds and a final played again by their own marks. Its full name is the tooltip.
+        const where = !x.rd ? "" : /^losers$/i.test(x.st || "") && /^Round\s+\d+$/i.test(x.rd) ? "LB" + x.rd.replace(/\D+/g, "") : /^reset$/i.test(x.rd) ? "GF2" : uxStageAbbr(x.rd, x.st);
+        const whereFull = [oneSt ? null : x.st, x.rd].filter(Boolean).join(", ");
         const [hc, ac] = c.kc || pitchKits(H?.primaryColor || "#e6e6e6", H?.secondaryColor || H?.primaryColor || "#e6e6e6",
                                            A?.primaryColor || "#3a3f4a", A?.secondaryColor || A?.primaryColor || "#3a3f4a", x.ha === undefined ? "home" : x.ha);
         return (
           <div key={k} className="ux-sg-c">
-            <div className="ux-sg-h"><span className="ux-sg-min" style={mono}>{fmtMin(c.min, c.add)}</span>
-              <span className="ux-sg-who"><b>{who}</b>{ast && <span className="ux-dim"> {ast}</span>}</span><span className="ux-sg-sc" style={mono}>{c.score}</span></div>
-            <div className={"ux-sg-m" + (x.open ? " ux-sg-go" : "")} role={x.open ? "link" : undefined} tabIndex={x.open ? 0 : undefined}
+            <div className={"ux-sg-b" + (x.open ? " ux-sg-go" : "")} role={x.open ? "link" : undefined} tabIndex={x.open ? 0 : undefined}
                  onClick={x.open} onKeyDown={x.open ? (e) => { if (e.key === "Enter") x.open(); } : undefined}>
-              <span className="ux-sg-sides">{x.h} v {x.a}</span><span className="ux-dim">{[x.st, x.rd].filter(Boolean).join(", ")}</span></div>
+              <span className="ux-sg-t" title={x.h}>{uxArcCrest(x.h, 18)}<b style={mono}>{hk}</b>{pts(hp)}</span>
+              <span className="ux-sg-sc" style={mono}><span className={hs ? "ux-sg-on" : undefined}>{gh}</span><i>&#8211;</i><span className={hs ? undefined : "ux-sg-on"}>{ga}</span></span>
+              <span className="ux-sg-t ux-sg-r" title={x.a}>{pts(ap)}<b style={mono}>{ak}</b>{uxArcCrest(x.a, 18)}</span></div>
+            <div className="ux-sg-h"><span className="ux-sg-min" style={mono}>{fmtMin(c.min, c.add)}</span>
+              <span className="ux-sg-who"><b>{who}</b>{ast && <span className="ux-dim"> {ast}</span>}</span>{where && <span className="ux-sg-rd" style={mono} title={whereFull}>{where}</span>}</div>
             <GoalReplay clip={full(c)} hc={hc} ac={ac} onReplay={x.play ? () => x.play(full(c)) : undefined} />
           </div>); })}</div>);
   };
@@ -22300,10 +22340,20 @@ export default function App() {
   const uxSeasonSaved = (s) => {
     const got = seasonSaved[s.id];
     if (!got) { if (!seasonSavedAsked.current.has(s.id)) { seasonSavedAsked.current.add(s.id);
-      fetchSeason(s.id).then(d => setSeasonSaved(o => ({ ...o, [s.id]: (d.matches || []).flatMap(x => { const r = unpackResult(x.r);
+      fetchSeason(s.id).then(d => { const ms = d.matches || [], rs = ms.map(x => unpackResult(x.r)), code = new Map((d.sides || []).map(z => [z.name, z.code]));
+        // A league's points going into each round: its own stage's matches (the file's first), round by round.
+        const lg = d.rules?.singleType === "league" ? ms[0]?.st : null, rn = (x) => { const m = lg && x.st === lg ? /^Round (\d+)$/.exec(x.rd || "") : null; return m ? +m[1] : null; };
+        const tot = new Map(), before = new Map(), byRd = new Map();
+        ms.forEach((x, i) => { const n = rn(x); if (n != null && rs[i]) (byRd.get(n) || byRd.set(n, []).get(n)).push(i); });
+        for (const n of [...byRd.keys()].sort((a, b) => a - b)) {
+          for (const i of byRd.get(n)) before.set(i, [tot.get(ms[i].h) || 0, tot.get(ms[i].a) || 0]);
+          for (const i of byRd.get(n)) { const x = ms[i], r = rs[i]; tot.set(x.h, (tot.get(x.h) || 0) + (r.ftHome > r.ftAway ? 3 : r.ftHome === r.ftAway ? 1 : 0));
+            tot.set(x.a, (tot.get(x.a) || 0) + (r.ftAway > r.ftHome ? 3 : r.ftHome === r.ftAway ? 1 : 0)); } }
+        setSeasonSaved(o => ({ ...o, [s.id]: ms.flatMap((x, i) => { const r = rs[i], b = before.get(i) || [null, null];
         const hg = r ? r.ftHome + (r.et?.home || 0) : 0, ag = r ? r.ftAway + (r.et?.away || 0) : 0;
-        return (r?.sv || []).map(c => ({ c, h: c.fl ? x.a : x.h, a: c.fl ? x.h : x.a, st: x.st, rd: x.rd, open: uxRepOpener(s, x.h, x.a, hg, ag, x.rd),
-          play: (u) => { const o = uxRepOpener(s, x.h, x.a, hg, ag, x.rd, u); return o ? o() : false; } })); }) })))
+        return (r?.sv || []).map(c => ({ c, h: c.fl ? x.a : x.h, a: c.fl ? x.h : x.a, hk: code.get(c.fl ? x.a : x.h), ak: code.get(c.fl ? x.h : x.a), hp: b[c.fl ? 1 : 0], ap: b[c.fl ? 0 : 1],
+          st: x.st, rd: x.rd, open: uxRepOpener(s, x.h, x.a, hg, ag, x.rd),
+          play: (u) => { const o = uxRepOpener(s, x.h, x.a, hg, ag, x.rd, u); return o ? o() : false; } })); }) })); })
         .catch(() => setSeasonSaved(o => ({ ...o, [s.id]: [] }))); }
       return <div className="ux-empty">Loading</div>; }
     return uxSavedGoals(got);
@@ -22566,16 +22616,19 @@ export default function App() {
   // same page (user, 6 December 2026). Only a result filed before the record was kept, or a two-legged tie, keeps the plain
   // report below. Returns whether it opened.
   const meOpenArchived = (s, x, r, d, play) => {
+    // The manager a season file names, written as every name is: his record's, else the file's with a surname in capitals
+    // put right (a file can carry "Lars LÖFGREN", the records' own spelling).
+    const mgrName = (nm) => (nm ? uxMgrBy.get(pFold(nm))?.name || fullDisplayName(nm) : null);
     const filed = (nm) => { const f = (d?.sides || []).find(y => y.name === nm);
       return f || FORMER_BY_NAME[nm] ? { id: null, name: nm, code: FORMER_BY_NAME[nm] || f?.code || "", skill: f?.skill ?? null, style: f?.style || null,
-        formation: f?.formation || null, manager: f?.manager || null, mgmt: f?.manager ? uxMgrBy.get(pFold(f.manager))?.ovr ?? null : null, former: true } : null; };
+        formation: f?.formation || null, manager: mgrName(f?.manager), mgmt: f?.manager ? uxMgrBy.get(pFold(f.manager))?.ovr ?? null : null, former: true } : null; };
     // A side still playing keeps its page, under the manager and style it had that season where the file names them.
     const asFiled = (nm) => { const t = teamByName.get(nm), f = (d?.sides || []).find(y => y.name === nm);
       if (!t) return filed(nm);
       if (t.name !== nm && FORMER_BY_NAME[nm]) return { ...filed(nm), id: t.id, rkey: t.rkey, former: false };
       if (!f?.manager) return t;
       const mr = uxMgrBy.get(pFold(f.manager));
-      return { ...t, manager: f.manager, managerAbbr: null, style: f.style || t.style, mgmt: mr?.ovr ?? null }; };
+      return { ...t, manager: mgrName(f.manager), managerAbbr: null, style: f.style || t.style, mgmt: mr?.ovr ?? null }; };
     // `play`, a saved goal: the match opens on that goal's full replay, and closing the replay goes back to where it was
     // opened (user, 6 December 2026: "the play button was meant to open the full fucking replay screen"). A result with
     // no report record (a tournament's watched match) is stood up for the replay alone (`solo`): no Full Time page.
@@ -22761,8 +22814,10 @@ export default function App() {
     const better = (r, rank, lbl) => { if (rank < r.best) { r.best = rank; r.bestLbl = lbl; } };
     const rec = {}, keep = (k, v, x, most = true) => { if (v == null || !Number.isFinite(v)) return; if (!rec[k] || (most ? v > rec[k].v : v < rec[k].v)) rec[k] = { v, ...x }; };
     let hasGF = true, run = null;
+    const champOf = new Map();
     for (const s of c.seasons) {
       const sum = uxArcSum(s);
+      if (sum?.champ) champOf.set(s, archKey(sum.champ));
       if (sum?.champ) { const r = row(sum.champ); r.titles++; better(r, 1, league ? "1st" : "Winner"); if (!league) r.finals++; }
       if (!league && sum?.runner) { const r = row(sum.runner); r.finals++; better(r, 2, "Runner-Up"); }
       // Titles in a row: one edition after another, whatever the years between.
@@ -22844,8 +22899,32 @@ export default function App() {
     for (const s of ps) for (const e of s.boards.G || []) { const x = tot.get(e.player) || { e: { ...e, v: 0 }, n: 0 }; x.e.v += e.v; x.e.team = e.team; x.n++; tot.set(e.player, x); }
     const gl = [...tot.values()].sort((a, b) => b.e.v - a.e.v)[0];
     if (gl && gl.n > 1) players.push({ k: "GT", label: "Most Goals", man: gl.e, v: gl.e.v });
-    return { league, wcq, hasGF: league ? hasGF : true, rows, team, players, comp: c.name };
-  }, [uxScreen, reg.comp, uxArcBy, lgMd, pstats, teamByArch]);
+    // THE MEN'S TABLE (user, 6 December 2026: "All-time table, add a player toggle that shows all-time player stuff"): every
+    // man with figures in the competition, his seasons added up as his career is (uxCareers): games, each figure, his
+    // rating weighted by games, the side he played most of them for, and a title for each season he played for its winner.
+    const nt = uxH2hKindOf(c.name) === "nt", sides = new Map(), SUMS = ["G", "A", "CC", "DC", "SV"];
+    const sideOf = (code) => { if (!sides.has(code)) { const t = teams.find(x => x.code === code && x.league === c.name) || teams.find(x => x.code === code && isIntlLeague(x.league) === nt) || null;
+      sides.set(code, { t, key: archKey(t?.name || formerName(code)) }); } return sides.get(code); };
+    const menBy = new Map();
+    for (const s of ps) {
+      const one = new Map();
+      for (const k of Object.keys(s.boards)) for (const e of s.boards[k]) { const id = pFold(e.player); let x = one.get(id);
+        if (!x) one.set(id, x = { player: e.player, team: e.team, gp: 0 }); x.gp = Math.max(x.gp, e.gp || 0); x[k] = e.v; }
+      const ck = champOf.get(s), yr = uxYearOf(s);
+      for (const [id, x] of one) {
+        let r = menBy.get(id); if (!r) menBy.set(id, r = { id, player: x.player, seasons: 0, gp: 0, G: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0, titles: 0, y0: yr, y1: yr, at: new Map() });
+        r.seasons++; r.gp += x.gp; for (const k of SUMS) r[k] += x[k] || 0; r.y0 = Math.min(r.y0, yr); r.y1 = Math.max(r.y1, yr);
+        if (x.RTG != null && x.gp) { r.rs += x.RTG * x.gp; r.rg += x.gp; }
+        if (x.team) { r.at.set(x.team, Math.min(r.at.get(x.team) ?? Infinity, yr)); if (ck && sideOf(x.team).key === ck) r.titles++; }
+      }
+    }
+    // Every side he played for, in the order he first did; a side under two codes (a club renamed) once.
+    const men = [...menBy.values()], topGp = Math.max(1, ...men.map(r => r.gp));
+    for (const r of men) { r.RTG = r.rg ? r.rs / r.rg : null; r.ok = r.gp >= Math.ceil(topGp / 6); r.tenure = r.y0 * 10000 + r.y1;
+      const seen = new Set(); r.sides = [...r.at].sort((a, b) => a[1] - b[1]).map(([code]) => ({ code, ...sideOf(code) })).filter(x => !seen.has(x.key) && seen.add(x.key)); }
+    const kinds = PSTATS_STAT_ORDER.filter(k => ps.some(s => s.boards[k]?.length));
+    return { league, wcq, hasGF: league ? hasGF : true, rows, team, players, men, kinds, comp: c.name };
+  }, [uxScreen, reg.comp, uxArcBy, lgMd, pstats, teamByArch, teams]);
   const renderUxRecords = (c) => {
     const D = uxRecData;
     if (!D || D.comp !== c.name) return <div className="ux-body"><section className="ux-panel ux-grow"><div className="ux-ph"><h2 className="ux-pt">All-Time Table</h2></div><div className="ux-empty">Loading</div></section></div>;
@@ -22871,11 +22950,63 @@ export default function App() {
           {when && <span className="ux-ldr-s" style={mono}>{when}</span>}
         </div>);
     };
+    // THE MEN, IN THE SIDES' COLUMNS: the two tables stand on one grid, so nothing moves across when the toggle is pressed
+    // ("Align properly with team one"); menTable says which of his columns stands under which of theirs.
+    const colW = (k) => (k === "seasons" ? 70 : k === "best" ? (D.league ? 72 : D.wcq ? 96 : 120) : k === "quals" ? 108 : k === "titles" || k === "finals" || k === "RTG" ? 60 : 52);
+    const who = uxRecWho === "players" && D.men.length ? "players" : "teams";
+    const pick = D.men.length > 0 && (
+      <div className="ux-seg" role="group" aria-label="Table Of">{[["teams", "Teams"], ["players", "Players"]].map(([k, l]) => (
+        <button key={k} type="button" className={"ux-btnreset" + (who === k ? " ux-on" : "")} aria-pressed={who === k} onClick={() => setUxRecWho(k)}>{l}</button>))}</div>);
+    const menTable = () => {
+      const PL = { gp: ["GP", "Games Played"], G: ["G", "Goals"], A: ["A", "Assists"], CC: ["CC", "Chances Created"], DC: ["DC", "Defensive Actions"], SV: ["SV", "Saves"],
+        RTG: ["Avg", "Average Rating"], tenure: ["Tenure", "First And Last Season"], titles: ["Titles"] };
+      // EVERY COLUMN UNDER ONE OF THE SIDES' (user, 6 December 2026: "Tenure, align with GD. Avg, align with points. Titles,
+      // align with titles ... Do not displace other columns"): Seasons under Seasons, his figures under the sides' from
+      // played to goals against, Tenure under GD, Avg under Pts (the column after Titles where there are no points),
+      // Titles under Titles, and nothing under the rest. The sides' name column is his name and the sides he played for.
+      const iGD = cols.findIndex(([k]) => k === "gd"), figs = ["gp", ...["G", "A", "CC", "DC", "SV"].filter(k => D.kinds.includes(k))];
+      const room = cols.slice(1, iGD).reduce((a, [k]) => a + colW(k), 0), hasPts = cols.some(([k]) => k === "pts"), avg = D.kinds.includes("RTG");
+      const pc = [["seasons", colW("seasons")], ...figs.map(k => [k, figs.length === iGD - 1 ? 52 : room / figs.length]), ["tenure", colW("gd")],
+        ...cols.slice(iGD + 1).map(([k], i) => [k === "pts" ? (avg ? "RTG" : null) : k === "titles" ? "titles" : !hasPts && avg && k === "finals" ? "RTG" : null, colW(k), i])]
+        .map(([k, w, i]) => ({ k, w, id: k || "gap" + i }));
+      const ps = pc.some(c => c.k === uxRecPSort.k) || uxRecPSort.k === "name" ? uxRecPSort : { k: D.kinds.includes("G") ? "G" : "gp", asc: false };
+      const P = (k, label, cls, text, title) => uxSortTh(ps, setUxRecPSort, k, label, cls, text, title);
+      const men = D.men.slice().sort((x, y) => { const k = ps.k, a = k === "name" ? x.player : x[k], b = k === "name" ? y.player : y[k];
+        if ((a == null) !== (b == null)) return a == null ? 1 : -1;
+        if (k === "RTG" && x.ok !== y.ok) return x.ok ? -1 : 1;
+        const d = typeof a === "string" ? a.localeCompare(b) : (a ?? 0) - (b ?? 0);
+        return (ps.asc ? d : -d) || y.G - x.G || y.gp - x.gp || x.player.localeCompare(y.player); });
+      const sig = [D.comp, ps.k, ps.asc, men.length].join("|"), n = listN("atp", sig), yy = (y) => String(y).slice(2);
+      return (
+        <div className="ux-pbody"><table className="ux-tbl">
+          <colgroup><col style={{ width: 44 }} /><col style={{ width: 150 }} /><col style={{ width: 110 }} />{pc.map(c => <col key={c.id} style={{ width: c.w }} />)}</colgroup>
+          <thead><tr><th>#</th>{P("name", "Player", null, true)}<th>Teams</th>
+            {pc.map(c => (!c.k ? <th key={c.id} /> : c.k === "seasons" ? P("seasons", "Seasons", "ux-c") : P(c.k, PL[c.k][0], "ux-n", c.k === "tenure", PL[c.k][1])))}</tr></thead>
+          <tbody>
+            {men.slice(0, n).map((r, i) => { const go = playerByName.has(r.player);
+              return (
+                <tr key={r.id}>
+                  <td className="ux-dim" style={mono}>{i + 1}</td>
+                  <td><div className="ux-tc"><PlayerShot name={r.player} size={18} />
+                    {go ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openPlayer(r.player)}>{r.player}</button></span> : <span>{r.player}</span>}</div></td>
+                  <td><div className="ux-crests">{r.sides.map(x => (x.t
+                    ? <button key={x.code} type="button" className="ux-btnreset" title={x.t.name} aria-label={x.t.name} onClick={() => openTeam(x.t)}><TeamCrest team={x.t} size={16} /></button>
+                    : <span key={x.code} title={formerName(x.code)}><TeamCrest team={{ code: x.code }} size={16} /></span>))}</div></td>
+                  {pc.map(c => (!c.k ? <td key={c.id} /> : (
+                    <td key={c.id} className={(c.k === "seasons" ? "ux-c" : "ux-n") + (c.k === ps.k ? " ux-strong" : "") + (c.k === "titles" && r.titles ? " ux-gold" : "") + (r[c.k] == null ? " ux-dim" : "")}
+                      title={c.k === "tenure" ? (r.y0 === r.y1 ? String(r.y0) : `${r.y0}\u2013${r.y1}`) : undefined}
+                      style={{ ...mono, ...(c.k === "RTG" && r.RTG != null ? { color: r.ok ? ratingColor(r.RTG) : "var(--ux-text-3)" } : null) }}>
+                      {r[c.k] == null ? "\u2013" : c.k === "RTG" ? r.RTG.toFixed(2) : c.k === "tenure" ? (r.y0 === r.y1 ? yy(r.y0) : `${yy(r.y0)}\u2013${yy(r.y1)}`) : r[c.k]}</td>)))}
+                </tr>); })}
+            {listMore("atp", sig, n, men.length, 3 + pc.length)}
+          </tbody>
+        </table></div>);
+    };
     return (
       <div className="ux-body ux-split">
-        {uxPanel("All-Time Table", null, (
+        {uxPanel("All-Time Table", pick, who === "players" ? menTable() : (
           <div className="ux-pbody"><table className="ux-tbl">
-            <colgroup><col style={{ width: 44 }} /><col style={{ width: 260 }} />{cols.map(([k]) => <col key={k} style={{ width: k === "seasons" ? 70 : k === "best" ? (D.league ? 72 : D.wcq ? 96 : 120) : k === "quals" ? 108 : k === "titles" || k === "finals" ? 60 : 52 }} />)}</colgroup>
+            <colgroup><col style={{ width: 44 }} /><col style={{ width: 260 }} />{cols.map(([k]) => <col key={k} style={{ width: colW(k) }} />)}</colgroup>
             <thead><tr><th>#</th>{S("name", "Side", null, true)}{cols.map(([k, l, cls, t]) => S(k, l, cls || "ux-n", false, t))}</tr></thead>
             <tbody>
               {rows.map((r, i) => (
@@ -24064,13 +24195,18 @@ export default function App() {
   // SAVED GOALS (user, 6 December 2026: "a list of saved goals as a tab in tournaments"): every goal starred while a
   // match was played for this tournament, in the order the fixtures were played, each card's button opening its replay.
   const tSavedGoals = () => {
-    const out = [], add = (st, rd, m) => { for (const c of m?.result?.sv || []) { const h = c.fl ? m.away?.name : m.home?.name, a = c.fl ? m.home?.name : m.away?.name;
+    const out = [], add = (st, rd, m, b) => { for (const c of m?.result?.sv || []) { const h = c.fl ? m.away?.name : m.home?.name, a = c.fl ? m.home?.name : m.away?.name;
       // Its fixture keeps no report record, so the replay opens on a stand-in: the two sides as the goal was played, the
       // score as the goal left it, the fixture's men where it was one match.
       const res = () => { const r = m.result, pd = r.twoLeg ? null : r.playerData, [gh, ga] = String(c.score || "0-0").split("-").map(Number);
         return { ftHome: gh || 0, ftAway: ga || 0, playerData: pd ? (c.fl ? { home: pd.away, away: pd.home } : pd) : { home: [], away: [] } }; };
-      out.push({ c, h, a, st, rd, play: (u) => meOpenArchived({ comp: st, season: "" }, { h, a, rd }, res(), null, u) }); } };
-    tGroups.forEach(g => g.schedule?.forEach((rd, ri) => rd.forEach(m => add(g.name, `Round ${ri + 1}`, m))));
+      out.push({ c, h, a, hk: (c.fl ? m.away : m.home)?.code, ak: (c.fl ? m.home : m.away)?.code, hp: b ? b.get(h) || 0 : null, ap: b ? b.get(a) || 0 : null,
+        st, rd, play: (u) => meOpenArchived({ comp: st, season: "" }, { h, a, rd }, res(), null, u) }); } };
+    // A group's points going into each round, for the cards' live points.
+    tGroups.forEach(g => { const tot = new Map();
+      g.schedule?.forEach((rd, ri) => { const b = new Map(tot); rd.forEach(m => add(g.name, `Round ${ri + 1}`, m, b));
+        for (const m of rd) { const r = m?.result; if (!r || !m.home || !m.away) continue; const d = r.ftHome - r.ftAway;
+          tot.set(m.home.name, (tot.get(m.home.name) || 0) + (d > 0 ? 3 : d ? 0 : 1)); tot.set(m.away.name, (tot.get(m.away.name) || 0) + (d < 0 ? 3 : d ? 0 : 1)); } }); });
     tGroups.forEach(g => g.post?.rounds?.forEach(rd => rd.matches.forEach(m => add(g.post.spec.name, rd.name, m))));
     if (tKO) { const n = (tKO.rounds?.[0]?.matches?.length || 0) * 2;
       (tKO.rounds || []).forEach((r, ri) => r.matches?.forEach(m => add("Knockout", koRoundName(n, ri), m)));
@@ -24959,7 +25095,8 @@ export default function App() {
     const COLS = <colgroup><col style={{ width: 84 }} /><col />{REC.map(k => <col key={k} style={{ width: 44 }} />)}<col style={{ width: 64 }} /></colgroup>;
     return [
       <div key="a" className="ux-col">
-        {uxPanel("Career", null, !spells.length ? <div className="ux-empty">{regLoading ? "Loading" : "No Matches Recorded"}</div> : (<>
+        {uxPanel("Career", null, !spells.length ? <>{m.retired && uxRetRow(m.died, "Last Managed", null)}<div className="ux-empty">{regLoading ? "Loading" : "No Matches Recorded"}</div></> : (<>
+          {m.retired && uxRetRow(m.died, "Last Managed", Math.max(...spells.map(x => x.to)))}
           <div className="ux-pbody ux-fit"><table className="ux-tbl">{COLS}
             <thead><tr><th>Years</th><th>Side</th>{["P", "W", "D", "L", "GF", "GA"].map(h => <th key={h} className="ux-n">{h}</th>)}<th className="ux-n">Win %</th></tr></thead>
             <tbody>{spells.map(x => (
@@ -25001,9 +25138,9 @@ export default function App() {
       return <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr) 340px" }}>{uxMgrHistory(m)}</div>;
     const kit = m.club || m.nt || natT, c1 = kit?.primaryColor || "var(--ux-panel-3)", c2 = kit?.secondaryColor || c1;
     const ink = kit?.primaryColor && (lumOf(kit.primaryColor) ?? 0) > 0.55 ? "#101418" : "#ffffff";
-    const word = splitSurname(m.name).last.toUpperCase();
+    const word = upperName(splitSurname(m.name).last);
     const wordClr = kit?.secondaryColor && String(kit.secondaryColor).toLowerCase() !== String(kit.primaryColor || "").toLowerCase() ? kit.secondaryColor : ink;
-    const age = m.born ? ageOf(m.born) : null, crests = [natT, m.club, m.nt].filter((t, i, a) => t && a.indexOf(t) === i);
+    const age = lifeAge(m.born, m.died), crests = [natT, m.club, m.nt].filter((t, i, a) => t && a.indexOf(t) === i);
     const rec = regLoading ? null : uxMgrRec(m), wins = [["Club Win %", uxWinOf(rec?.club), rec?.club], ["National Team Win %", uxWinOf(rec?.nt), rec?.nt]];
     // The side the Tactics panel shows: his club, unless he has two and picked his national side.
     const want = uxMgSide.id === m.id ? uxMgSide.k : "club", side = sides.length > 1 ? (want === "nt" ? m.nt : m.club) : sides[0] || null;
@@ -25050,7 +25187,7 @@ export default function App() {
                 onBlur={() => setMgOvr(null)} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }} />
                 : <span className="ux-plb-ovr" style={{ background: ovrSheen(ovrMetal(m.ovr)) }}>{showOvr(m.ovr)}</span>}</dd></div>
               {wins.map(([l, w, x]) => <div key={l} title={x?.p ? `Played ${x.p}, Won ${x.w}, Drawn ${x.d}, Lost ${x.l}` : undefined}><dt>{l}</dt><dd>{w.win == null ? "–" : <span className={w.ok ? undefined : "ux-dim"}>{w.win.toFixed(1)}</span>}</dd></div>)}
-              <div><dt>Age</dt><dd>{age ?? "–"}{m.born && <small style={mono}>{uxDate(m.born)}</small>}</dd></div>
+              <div title={m.died ? "Died " + uxDate(m.died) : undefined}><dt>Age</dt><dd>{m.died ? uxDied(age) : age ?? "–"}{m.born && <small style={mono}>{uxDate(m.born)}</small>}</dd></div>
             </dl>
           </div>
         </section>

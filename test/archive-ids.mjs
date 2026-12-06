@@ -6,11 +6,11 @@
 //   node test/archive-ids.mjs [--dry]
 import fs from "node:fs"; import path from "node:path";
 import { seasonTsv, unpackResult } from "../src/data/seasonfile.js";
-import { titleCaseWord } from "../src/data/schema.js";
+import { allCaps, titleCaseWord } from "../src/data/schema.js";
 const dry = process.argv.includes("--dry");
 const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i").toLowerCase().trim();
 // The name the app shows a record by (App.tsx plainName): a word in capitals put the usual way.
-const plain = (n) => n.trim().split(/\s+/).map(w => /\p{L}/u.test(w) && w === w.toUpperCase() && w !== w.toLowerCase() ? titleCaseWord(w) : w).join(" ");
+const plain = (n) => n.trim().split(/\s+/).map(w => allCaps(w) ? titleCaseWord(w) : w).join(" ");
 const PL = JSON.parse(fs.readFileSync("src/data/players.json", "utf8"));
 const byName = new Map(), byNick = new Map();
 for (const r of PL) { const k = fold(plain(r.name)); byName.set(k, [...(byName.get(k) || []), r]); if (r.nick) byNick.set(fold(r.nick), [...(byNick.get(fold(r.nick)) || []), r]); }

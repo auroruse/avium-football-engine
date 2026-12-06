@@ -3,6 +3,7 @@
 // Many list and a founding club's Import (src/App.tsx) all read a man this way.
 import { BADGES, BADGE_BY_ID, maxLevelOf, traitId, traitKey } from "./badges.js";
 import { POSITIONS } from "./positions.js";
+import { allCaps, upperName } from "./schema.js";
 
 const fold = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const TRAIT = new Map(BADGES.flatMap(b => [[fold(b.name), b.id], [fold(b.id), b.id]]));
@@ -47,7 +48,7 @@ export function readManLine(line) {
     else if (t) { if (badges.some(k => traitId(k) === traitId(t))) continue; badges.push(t); }
     else bad.push(`"${x}" is not a position, an age or a trait`);
   }
-  const words = name.split(" "), caps = words.some(w => /\p{L}/u.test(w) && w === w.toUpperCase() && w.length > 1);
-  if (!caps && words.length > 1) words[words.length - 1] = words[words.length - 1].toUpperCase();
+  const words = name.split(" "), caps = words.some(w => allCaps(w) && w.length > 1);
+  if (!caps && words.length > 1) words[words.length - 1] = upperName(words[words.length - 1]);
   return { man: { name: words.join(" "), ovr, nat, pos, age, badges }, bad: [...new Set(bad)] };
 }
