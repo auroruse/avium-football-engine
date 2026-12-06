@@ -80,7 +80,9 @@ const pstatsIndex = (world = 'avium') => {
     const mg = Object.fromEntries((d.sides || []).filter(x => x.manager).map(x => [x.name, x.manager]))
     // Each name on its boards to the player record it is (test/archive-ids.mjs); a file filed since, by its own squads.
     const ids = { ...Object.fromEntries((d.sides || []).flatMap(x => (x.squad || []).filter(m => m[0] && m[1]).map(m => [m[1], m[0]]))), ...(d.ids || {}) }
-    out[f] = { r: d.report ? 1 : 0, m: d.matches?.length ? 1 : 0, st: d.stats || null, ...(Object.keys(mg).length ? { mg } : null), ...(Object.keys(ids).length ? { ids } : null) }
+    // How many goals were starred to keep their replays (App.tsx meStar), for the season's Saved Goals view.
+    const sv = (d.matches || []).reduce((n, x) => n + (x.r?.sv?.length || 0), 0)
+    out[f] = { r: d.report ? 1 : 0, m: d.matches?.length ? 1 : 0, st: d.stats || null, ...(Object.keys(mg).length ? { mg } : null), ...(Object.keys(ids).length ? { ids } : null), ...(sv ? { sv } : null) }
   }
   return JSON.stringify(out)
 }
