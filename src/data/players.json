@@ -10665,5 +10665,6 @@
 {"id":"p10754","name":"Cynewine COALTHORPE","nat":"EIV","ovr":69,"born":"1902-09-03","pos":["CM"],"retired":true},
 {"id":"p10755","name":"Hadwulf QUEENSWOLD","nat":"EIV","ovr":58,"born":"1903-08-25","pos":["RB"],"retired":true},
 {"id":"p10756","name":"Agafon LAZAREV","nat":"GIA","ovr":70,"born":"1902-11-17","pos":["DM"],"retired":true},
-{"id":"p10757","name":"Ippolit KOLESNIKOV","nat":"PER","ovr":41,"born":"1903-04-08","pos":["CB"],"retired":true}
+{"id":"p10757","name":"Ippolit KOLESNIKOV","nat":"PER","ovr":41,"born":"1903-04-08","pos":["CB"],"retired":true},
+{"id":"p10758","name":"Wuzo CH'UKU","surname":"Ch'uku","nat":"ANT","ovr":76,"born":"1916-09-09","pos":["LB","RB"],"badges":["rapid:1","firsttouch:1"]}
 ]
