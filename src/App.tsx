@@ -12922,8 +12922,9 @@ export default function App() {
   const [uxFinCities, setUxFinCities] = useState(false);            // Club finances: every city it is followed in, open
   const [uxFinLg, setUxFinLg] = useState(null);                   // Finances: the league picked
   // When each changelog batch fell, on uxWhen's scale: a competition season's batch at that season; a batch tied to no
-  // competition (a general rebalance, the international one) just after the newest season filed before it, since the
-  // file runs in the order the batches were made.
+  // competition (a general rebalance, the international one, a year's Development: what age did to a man in a year with
+  // no league of his on file) just after the newest season filed before it, since the file runs in the order the
+  // batches were made.
   const uxBatchWhen = useMemo(() => {
     const S = pstats?.seasons || [], out = new Map();
     let last = -Infinity, bump = 0;
@@ -12933,7 +12934,8 @@ export default function App() {
       const q = /Qualifiers$/.test(c.comp);
       const ss = S.filter(x => Math.floor(x.ord / 10) === +c.season && (x.comp === c.comp || (q && /Qualifiers$/.test(x.comp))));
       if (ss.length) { const w = Math.max(...ss.map(uxWhen)); out.set(key, { when: w, pure: false }); if (w > last) { last = w; bump = 0; } }
-      else out.set(key, { when: (last > -Infinity ? last : +c.season * 10) + 0.01 * ++bump, pure: true });
+      // A batch of a later year than anything filed before it (a year no competition was played: 1915 to 1917) falls in its own year.
+      else out.set(key, { when: Math.max(last, +c.season * 10) + 0.01 * ++bump, pure: true });
     }
     return out;
   }, [pstats]);
