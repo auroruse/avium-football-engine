@@ -8383,5 +8383,6 @@
 {"id":"p8472","name":"Lapii MAIIO","nat":"AVZ","ovr":70,"born":"2012-02-27","world":"arterra","pos":["CM"],"badges":["ontherun:1"]},
 {"id":"p8473","name":"Dorian ANII","nat":"AVZ","ovr":73,"born":"2021-02-10","world":"arterra","pos":["RM"],"badges":["passandmove:1"]},
 {"id":"p8474","name":"Emil ANDOR","nat":"AVZ","ovr":77,"born":"2016-08-16","world":"arterra","pos":["ST"],"badges":["strong:2"]},
-{"id":"p8475","name":"Ragnar ORATT","nat":"AVZ","ovr":81,"born":"2017-07-07","world":"arterra","pos":["ST"],"badges":["crosser:3"]}
+{"id":"p8475","name":"Ragnar ORATT","nat":"AVZ","ovr":81,"born":"2017-07-07","world":"arterra","pos":["ST"],"badges":["crosser:3"]},
+{"id":"p8476","name":"Thanos KIRIKI","nat":"ANT","ovr":77,"born":"1918-05-09","pos":["LW"]}
 ]
