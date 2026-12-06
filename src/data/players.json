@@ -10668,5 +10668,6 @@
 {"id":"p10757","name":"Ippolit KOLESNIKOV","nat":"PER","ovr":41,"born":"1903-04-08","pos":["CB"],"retired":true},
 {"id":"p10758","name":"Wuzo CH'UKU","surname":"Ch'uku","nat":"ANT","ovr":76,"born":"1916-09-09","pos":["LB","RB"],"badges":["rapid:1","firsttouch:1"]},
 {"id":"p10759","name":"Rulo SANCHA PURA","nat":"ANT","ovr":76,"born":"1918-03-30","pos":["RB","LB"],"badges":["incisive"]},
-{"id":"p10760","name":"Yasa TUPURI","nat":"ANT","ovr":77,"born":"1916-11-22","pos":["ST"],"badges":["ontherun:2"]}
+{"id":"p10760","name":"Yasa TUPURI","nat":"ANT","ovr":77,"born":"1916-11-22","pos":["ST"],"badges":["ontherun:2"]},
+{"id":"p10761","name":"Jon CANTUAVO","nat":"VIC","ovr":74,"born":"1909-06-06","pos":["ST"],"badges":["ontherun:1"]}
 ]
