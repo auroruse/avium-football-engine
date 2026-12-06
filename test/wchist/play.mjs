@@ -33,6 +33,9 @@ const NEVER_BY = { NCH: 4 };
 // always wins the third-place match. With a pinned side, Nichirin's group is also replayed until the two sit in different
 // quarters of the bracket, so they can meet no earlier than the semi-final, where the pinned side wins.
 const DEEP = process.env.WC_DEEP === "1" ? "NCH" : null;
+// THE REPLAY (WC_JOBS="y:k:d,..." with d 1 for a deep Cup, WC_FULL=1): the kept Cups played again, each match's whole
+// result (figures, report) carried as a tenth element of its row, for the archive (test/wchist/write.mjs).
+const FULL = process.env.WC_FULL === "1";
 const lots = (seed) => () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1);
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const seedOf = (y, k) => { let h = 2166136261; for (const c of `wchist|${y}|${k}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -54,11 +57,11 @@ export function makeSides(E, S) {
   };
 }
 
-export function cup(E, S, side, y, k) {
+export function cup(E, S, side, y, k, dp = DEEP) {
   const seed = seedOf(y, k), rnd = lots(seed), all = S.years[y], pin = PIN[y] || {}, must = [pin.win, pin.ru].filter(Boolean);
   const n = +y <= 1923 ? 16 : 32, G = n / 4, GROUPS = "ABCDEFGH".slice(0, G).split("");
   // The field.
-  const deep = DEEP && pin.win !== DEEP && all[DEEP] ? DEEP : null;
+  const deep = dp && pin.win !== dp && all[dp] ? dp : null;
   const forced = [...new Set([...(IN_BY_RIGHT[y] || []), ...(deep ? [deep] : [])])], best = Math.max(...Object.values(all).map(s => s.target));
   let pool = Object.keys(all).filter(c => !forced.includes(c)), field = [...forced];
   while (field.length < n) {
@@ -89,7 +92,7 @@ export function cup(E, S, side, y, k) {
       null, H.strategy, A.strategy, H.squad, A.squad, null, null, false, { home: H.mgmt, away: A.mgmt });
     const h = r.ftHome + (r.et?.home || 0), w = r.ftAway + (r.et?.away || 0);
     return { h, w, ft: [r.ftHome, r.ftAway], et: !!r.et, win: h > w ? a : w > h ? b : r.pen ? (r.pen.home > r.pen.away ? a : b) : null,
-      row: [stage, a, b, r.ftHome, r.ftAway, r.et?.home ?? null, r.et?.away ?? null, r.pen?.home ?? null, r.pen?.away ?? null] };
+      row: [stage, a, b, r.ftHome, r.ftAway, r.et?.home ?? null, r.et?.away ?? null, r.pen?.home ?? null, r.pen?.away ?? null, ...(FULL ? [r] : [])] };
   };
   const groups = {}, order = {}, gm = {};
   const playGroup = (g) => {
@@ -142,7 +145,7 @@ export function cup(E, S, side, y, k) {
     const wins = cur.map(([a, b]) => { const r = play(stage, a, b, true, ok(a, b)); if (stage === "SF") lost.push(r.win === a ? b : a); return r.win; });
     if (stage === "F") {
       const t = play("3P", lost[0], lost[1], true, (x) => !deep || !lost.includes(deep) || x.win === deep);
-      return { y: +y, k, seed, src: process.env.WC_SRC || "cloud", ...(DEEP ? { deep: 1 } : {}), replays, field: ranked, groups, m, win: wins[0], ru: wins[0] === cur[0][0] ? cur[0][1] : cur[0][0], third: t.win };
+      return { y: +y, k, seed, src: process.env.WC_SRC || "cloud", ...(dp ? { deep: 1 } : {}), replays, field: ranked, groups, m, win: wins[0], ru: wins[0] === cur[0][0] ? cur[0][1] : cur[0][0], third: t.win };
     }
     cur = []; for (let i = 0; i < wins.length; i += 2) cur.push([wins[i], wins[i + 1]]);
   }
@@ -154,10 +157,13 @@ if (process.env.WCH_CHILD) {
   const YEARS = (process.env.WC_YEARS ? process.env.WC_YEARS.split(",") : Object.keys(S.years));
   const [w, W] = process.env.WCH_CHILD.split("/").map(Number), [s, N] = (process.env.SHARD || "0/1").split("/").map(Number);
   const end = Date.now() + (+(process.env.WC_MINUTES || 45)) * 60000, cap = +(process.env.WC_N || Infinity);
+  const JOBS = process.env.WC_JOBS ? process.env.WC_JOBS.split(",").map(x => x.split(":")) : null;
   for (let t = 0, done = 0; Date.now() < end && done < cap; t++, done++) {
-    const j = (t * N + s) * W + w, y = YEARS[j % YEARS.length], k = Math.floor(j / YEARS.length) + (+(process.env.WC_K0 || 0));
+    const j = (t * N + s) * W + w;
+    if (JOBS && j >= JOBS.length) break;
+    const y = JOBS ? JOBS[j][0] : YEARS[j % YEARS.length], k = JOBS ? +JOBS[j][1] : Math.floor(j / YEARS.length) + (+(process.env.WC_K0 || 0));
     let line;
-    try { line = cup(E, S, side, y, k); } catch (e) { line = { y: +y, k, err: String(e?.stack || e).slice(0, 400) }; }
+    try { line = JOBS ? cup(E, S, side, y, k, JOBS[j][2] === "1" ? "NCH" : null) : cup(E, S, side, y, k); } catch (e) { line = { y: +y, k, err: String(e?.stack || e).slice(0, 400) }; }
     process.send(JSON.stringify(line));
   }
   process.exit(0);
