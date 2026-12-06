@@ -1727,3 +1727,9 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1115	1936	2026-12-06T17:52:27.345Z	player	p6648	Killa RUMI	AM	63	20	1200000	t0406	FK Urkurunakuna			cornafiable	
 1116	1936	2026-12-06T17:54:26.169Z	player	p6833	Sayani PUKARA	CM	68	33	840000	t0403	FK Chaqalay Llaqta			cornafiable	
 1116	1936	2026-12-06T17:54:26.169Z	player	p6644	Rumi CHASKA	DM	65	28	1400000	t0406	FK Urkurunakuna	t0403	FK Chaqalay Llaqta	cornafiable	1400000
+1117	1936	2026-12-06T18:02:50.205Z	manager	m0347	Inti QHAPAK		80	55		t0406	FK Urkurunakuna			cornafiable	
+1118	1936	2026-12-06T18:03:02.206Z	manager	m0343	Kusi YUPAN		75	73		t0402	Chaqalay HFK			cornafiable	
+1118	1936	2026-12-06T18:03:02.206Z	manager	m0347	Inti QHAPAK		80	55				t0402	Chaqalay HFK	cornafiable	
+1119	1936	2026-12-06T18:03:39.570Z	manager	m0444	Íñigo LERMA		73	57				t0406	FK Urkurunakuna	cornafiable	
+1120	1936	2026-12-06T18:05:06.138Z	manager	m0347	Inti QHAPAK		80	55		t0402	Chaqalay HFK			cornafiable	
+1120	1936	2026-12-06T18:05:06.138Z	manager	m0443	Clemente ORTIZ		75	47				t0402	Chaqalay HFK	cornafiable	
