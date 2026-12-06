@@ -11,7 +11,7 @@ import { applyDraft, draftChanges, draftSize, draftWith, idOf, teamKey } from ".
 import { applyLive, liveText } from "../src/data/live.js";
 import { BADGES, BADGE_BY_ID, badgeOrder } from "../src/data/badges.js";
 import { STYLE_LBL } from "../src/data/styles.js";
-import { NAME_SUFFIX, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, titleCaseWord } from "../src/data/schema.js";
+import { NAME_SUFFIX, allCaps, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, surnameOf, titleCaseWord, upperName } from "../src/data/schema.js";
 // Read at module scope (AFA_YEAR_LIST), so a stripped import is a ReferenceError on load.
 import { AFA_RANKINGS, AFA_YEARS, AFA_KEEP } from "../src/data/afa.js";
 import { isNational, owns, planSave } from "../src/data/rules.js";
