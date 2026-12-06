@@ -5812,20 +5812,20 @@ function GoalReplay({ clip, hc, ac, onReplay, star }) {
   const F = clip.frames || null, last = F ? F.length - 1 : 0;
   const [pos, setPos] = useState(null);                  // where an in-place replay has reached, in slices
   useEffect(() => {
-    if (pos === null || !F) return;
+    if (pos == null || !F) return;
     let raf = 0, t0 = performance.now(), p0 = pos;
     const go = (t) => { const p = Math.min(last, p0 + (t - t0) / 1000 / ME_DT);
       if (p >= last) { setPos(null); return; } setPos(p); raf = requestAnimationFrame(go); };
     raf = requestAnimationFrame(go);
     return () => cancelAnimationFrame(raf);
-  }, [pos === null, F]);                                  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pos == null, F]);                                  // eslint-disable-line react-hooks/exhaustive-deps
   const flip = meGoalX(clip.side) < 52.5;
   const X = (v) => flip ? 105 - v : v, Y = (v) => flip ? 68 - v : v;
   const P = (pts) => pts.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
   const sw = 0.26;
   // Playing: the twenty-two and the ball off the frames, the ball's path so far behind it; still: the picture.
   let men, gk = g.gk, ball, trail = null;
-  if (pos !== null && F) {
+  if (pos != null && F) {
     const i = Math.min(last, Math.floor(pos)), a = i >= last ? 1 : pos - i, A = F[i], B = F[Math.min(last, i + 1)], L = (u, v) => u + (v - u) * a;
     men = Array.from({ length: 44 }, (_, j) => (A.xy[j] < -50 || B.xy[j] < -50 ? -99 : L(A.xy[j], B.xy[j])));
     ball = [L(A.bx, B.bx), L(A.by, B.by), L(A.bz ?? 0, B.bz ?? 0)];
@@ -5856,7 +5856,7 @@ function GoalReplay({ clip, hc, ac, onReplay, star }) {
           return <g><ellipse cx={cx + 0.2 + up * 0.16} cy={cy + 0.3 + up * 0.24} rx={0.7} ry={0.55} fill="#000" fillOpacity={0.34} />
             <circle cx={cx} cy={cy} r={0.66 * (1 + Math.min(1, up / 6) * 0.9)} fill="#fff" stroke="#000" strokeWidth={sw * 0.6} /></g>; })()}
       </svg>
-      {play && pos === null && (
+      {play && pos == null && (
         <button type="button" className="ux-btnreset ux-gr-play" title="Replay" aria-label="Replay" onClick={play}>
           <svg viewBox="-1 -1 2 2" width={9} height={9} aria-hidden="true"><path d="M -0.45 -0.65 L 0.7 0 L -0.45 0.65 Z" fill="currentColor" /></svg>
         </button>)}

@@ -22,6 +22,15 @@ import { fileURLToPath } from "node:url";
 const HERE = fileURLToPath(import.meta.url), D = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = D + "../../";
 const MAXTRY = 3000, SIDES = process.env.NLH_SIDES || "sides.json", CLIPS = !!process.env.NLH_CLIPS;
+// NL2 (NLH_COMP=nl2, with its own sides file): the same, and from 1934/35 its promotion playoff after the league, a knockout,
+// so each tie is played until its score is the record's own (user: "per-game scores matter only for knockout matches"):
+// the score after any extra time, whether there was extra time, and the penalties. A tie's round is numbered 1001 on.
+export const COMP = process.env.NLH_COMP || "nl1";
+const KO_TRY = 400000;
+// A tie that ended on penalties needs its exact shootout, one try in thousands, so it is searched apart and in parallel
+// (NLH_PENS=only, every shard and worker its own tries, NLH_CAP each: the lowest try that lands is kept); the main run
+// leaves it out (NLH_PENS=skip).
+const PENS = process.env.NLH_PENS || "", CAP = +process.env.NLH_CAP || 150;
 const seedOf = (...xs) => { let h = 2166136261; for (const c of "nlhist|" + xs.join("|")) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) || 7; };
 const sign = (h, a) => (h > a ? "H" : h < a ? "A" : "D");
 
@@ -29,14 +38,18 @@ const sign = (h, a) => (h > a ? "H" : h < a ? "A" : "D");
 export function jobsOf(S) {
   const jobs = [];
   for (const y of Object.keys(S.years)) {
-    const f = JSON.parse(readFileSync(`${ROOT}public/avium/pstats/nl1/${y}.json`, "utf8"));
-    let rd = 0;
+    const f = JSON.parse(readFileSync(`${ROOT}public/avium/pstats/${COMP}/${y}.json`, "utf8"));
+    let rd = 0, ko = null, kn = 0;
     for (const b of f.report) {
       if (b.x && /^## Round (\d+)/m.test(b.x)) rd = +b.x.match(/^## Round (\d+)/m)[1];
+      if (b.x && /^## .*Playoff/m.test(b.x)) ko = "";
+      if (b.x && ko !== null && /^### (.+)$/m.test(b.x)) { ko = b.x.match(/^### (.+)$/m)[1].trim(); kn++; }
       if (!b.t || b.t[0][0] !== "Match") continue;
       b.t.slice(1).forEach(([m, sc], i) => {
-        const [h, a] = m.split(" vs "), [hg, ag] = String(sc).split("-").map(Number);
-        jobs.push({ y: +y, rd, i, h: h.trim(), a: a.trim(), want: sign(hg, ag) });
+        const [h, a] = m.replace(/\*/g, "").split(" vs "), [hg, ag] = String(sc).split("-").map(x => parseInt(x, 10));
+        if (ko) { const pm = /(\d+)-(\d+) pens/.exec(sc);
+          jobs.push({ y: +y, rd: 1000 + kn, i, h: h.trim(), a: a.trim(), ko, score: [hg, ag], aet: /aet/.test(sc), pen: pm ? [+pm[1], +pm[2]] : null, want: "KO" }); }
+        else jobs.push({ y: +y, rd, i, h: h.trim(), a: a.trim(), want: S.want?.[`${y}|${rd}|${i}`] || sign(hg, ag) });
       });
     }
   }
@@ -51,7 +64,7 @@ export function makeSides(E, S) {
     const s = S.years[y][name];
     if (!s) throw new Error(`${y}: no side ${name}`);
     const names = s.men.map(m => `(${m.ovr}) ${m.first ? m.first[0] + ". " : ""}${m.last}`);
-    const squad = E.buildSquad(s.formation, names, 11, false);
+    const squad = E.buildSquad(s.formation, names, names.length - 11, false);
     squad.forEach(p => { const m = s.men[p.slot]; p.fullName = (m.first ? m.first + " " : "") + m.last; p.own = m.own; p.age = +y - m.born; p.rid = m.id; });
     const side = { name: s.name, code: s.code, skill: s.skill, style: s.style, formation: s.formation, mgmt: s.mgmt ?? null,
       strategy: { ...E.STRAT_DEF, ...E.meStrategyOf(s.style) }, squad };
@@ -61,17 +74,20 @@ export function makeSides(E, S) {
 }
 
 // One try of a fixture: the result, and every goal's clip when a recorder is given.
-export function playTry(E, H, A, seed, rec) {
+export function playTry(E, H, A, seed, rec, ko) {
   if (rec) rec.start();
-  const r = E.simPositionalMatch(new E.RNG(seed), H.skill, A.skill, false, H.style, A.style, H.formation, A.formation,
+  const r = E.simPositionalMatch(new E.RNG(seed), H.skill, A.skill, !!ko, H.style, A.style, H.formation, A.formation,
     "home", H.strategy, A.strategy, H.squad, A.squad, null, null, false, H.mgmt != null || A.mgmt != null ? { home: H.mgmt, away: A.mgmt } : null);
   return { r, c: rec ? rec.stop() : null };
 }
 export function playOne(E, side, j, rec) {
   const H = side(j.y, j.h), A = side(j.y, j.a);
-  for (let k = 0; k < MAXTRY; k++) {
-    const { r, c } = playTry(E, H, A, seedOf(j.y, j.rd, j.i, k), rec);
-    if (sign(r.ftHome, r.ftAway) === j.want) return { k: k + 1, r, c };
+  const koOk = (r) => r.ftHome + (r.et?.home || 0) === j.score[0] && r.ftAway + (r.et?.away || 0) === j.score[1] && !!r.et === j.aet
+    && (j.pen ? !!r.pen && r.pen.home === j.pen[0] && r.pen.away === j.pen[1] : !r.pen);
+  for (let n = 0; n < (j.cap || (j.ko ? KO_TRY : MAXTRY)); n++) {
+    const k = (j.k0 || 0) + n * (j.kstep || 1);
+    const { r, c } = playTry(E, H, A, seedOf(j.y, j.rd, j.i, k), rec, j.ko);
+    if (j.ko ? koOk(r) : sign(r.ftHome, r.ftAway) === j.want) return { k: k + 1, r, c };
   }
   throw new Error(`no ${j.want} in ${MAXTRY} tries`);
 }
@@ -100,8 +116,11 @@ if (process.argv[1] === HERE && !process.env.NLH_CHILD) {
   const [pa, pb] = (process.env.NLH_PART || "0/1").split("/").map(Number), [s, n] = (process.env.SHARD || "0/1").split("/").map(Number);
   // Part by match index modulo pb (a contiguous a..: "0-6/10" takes 0 to 6), then every nth of those for this shard.
   const pset = (process.env.NLH_PART || "0/1").split("/")[0].split("-").map(Number), lo = pset[0], hi = pset[1] ?? pset[0];
-  const all = jobsOf(S).filter(j => !years || years.has(j.y)).filter((_, x) => x % pb >= lo && x % pb <= hi).filter((_, x) => x % n === s);
-  const W = Math.max(1, Math.min(+process.env.NLH_WORKERS || availableParallelism(), all.length || 1));
+  const base = jobsOf(S).filter(j => !years || years.has(j.y)).filter(j => (PENS === "only" ? !!j.pen : PENS === "skip" ? !j.pen : true));
+  const WN = +process.env.NLH_WORKERS || availableParallelism();
+  const all = PENS === "only" ? base.flatMap(j => Array.from({ length: WN }, (_, w) => ({ ...j, k0: s * 16 + w, kstep: n * 16, cap: CAP })))
+    : base.filter((_, x) => x % pb >= lo && x % pb <= hi).filter((_, x) => x % n === s);
+  const W = Math.max(1, Math.min(WN, all.length || 1));
   let done = 0, live = W, tries = 0;
   const t0 = Date.now();
   let next = 0;
