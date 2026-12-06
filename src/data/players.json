@@ -12853,5 +12853,6 @@
 {"id":"p12942","name":"Sueo TŌDŌ","nat":"NCH","ovr":54,"born":"1871-04-11","pos":["RW","ST"],"retired":true},
 {"id":"p12943","name":"Shōzō SUMIHASHI","nat":"NCH","ovr":61,"born":"1862-01-07","pos":["CB"],"retired":true},
 {"id":"p12944","name":"Norio KŌDA","nat":"NCH","ovr":59,"born":"1861-11-20","pos":["CM"],"retired":true},
-{"id":"p12945","name":"Takejirō YASUHARA","nat":"NCH","ovr":60,"born":"1861-05-25","pos":["ST"],"retired":true}
+{"id":"p12945","name":"Takejirō YASUHARA","nat":"NCH","ovr":60,"born":"1861-05-25","pos":["ST"],"retired":true},
+{"id":"p12946","name":"Pacho GADIQA","nat":"ANT","ovr":77,"born":"1916-06-09","pos":["CM"],"badges":["ontherun:2"]}
 ]
