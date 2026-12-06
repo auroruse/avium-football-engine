@@ -608,7 +608,7 @@ export const CLUB_RANKINGS = {
     ["FK Riege",990,-26,"Livländische Liga",28,15,9,4,28,782,1129,1007,1017,31],
     ["Mehrāvar AC",986,21,"Liga-ye Mellī",24,7,8,9,0,1016,null,1002,1016,-8],
     ["Tolvajärvi PS",986,-7,"Karjanian Premier League",32,6,4,22,-110,1079,null,1024,973,-45],
-    ["Alemannia Mürrsten",986,null,"3. Liga",36,27,6,3,234,845,null,970,1078,58,["3. Liga"]],
+    ["Ymiria Mürrsten",986,null,"3. Liga",36,27,6,3,234,845,null,970,1078,58,["3. Liga"]],
     ["Magdelstein 95",970,33,"2. Alemannische Oberliga",38,23,8,7,58,937,null,987,995,41],
     ["FC Bersel",968,14,"2. Alemannische Oberliga",36,19,6,11,58,931,null,987,989,20],
     ["Dāneshgāh Golestan",964,-5,"Liga-ye Bālande",23,9,8,6,14,813,1320,1028,898,3],
