@@ -577,5 +577,8 @@
 {"id":"m0582","name":"Omer DEWITTE","nat":"ARV","ovr":80,"born":"1875-09-24","style":"La Nuestra","retired":true},
 {"id":"m0583","name":"Otakar KUBÍČEK","nat":"ALE","ovr":81,"born":"1865-07-14","style":"Vertical Tiki-Taka","retired":true},
 {"id":"m0584","name":"Johannis FERNANDES","nat":"MSK","ovr":70,"born":"1881-06-27","style":"Balanced"},
-{"id":"m0585","name":"Fernandini PASSACRESTI","nat":"MSK","ovr":69,"born":"1884-11-01","style":"Balanced"}
+{"id":"m0585","name":"Fernandini PASSACRESTI","nat":"MSK","ovr":69,"born":"1884-11-01","style":"Balanced"},
+{"id":"m0587","name":"Maarten VAN HOORN","nat":"PRS","ovr":71,"born":"1997-06-27","world":"arterra","style":"Gegenpressing"},
+{"id":"m0588","name":"Fortunatu FLEURU","nat":"SUR","ovr":83,"born":"1998-02-23","world":"arterra","style":"Tiki-Taka"},
+{"id":"m0586","name":"Bartholemew FERGUSON","nat":"CRO","ovr":78,"born":"1993-02-03","world":"arterra","style":"Route One"}
 ]
