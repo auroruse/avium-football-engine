@@ -9,6 +9,7 @@
 // football match in the project and the worker and the interface run the identical code.
 import { FORMATIONS, FORM_SPOS, FPOS2, ME_MATCH_TICKS, PITCH_L, formAtkW, meAdded, meAddedMin, meFinalise, meInit, meManagersPreMatch, meMinute, meShootout, meTick, pitchSlots, sposFor } from "../engine";
 import { CLUB_BENCH, POS_GROUP, clubBenchOrder, clubBenchRest } from "../data/positions.js";
+import { clipFrom, packStill } from "../data/goalstill.js";
 // The formation tables live in the engine now (src/engine/formations.ts); the app still reads them here.
 export { FORMATIONS, FORM_SPOS, FPOS2, pitchSlots, sposFor };
 
@@ -131,7 +132,7 @@ const penFlip = (seq) => seq.map(([sd, n, g]) => [sd === "h" ? "a" : "h", n, g])
 // penalties, injuries and own goals with their minutes, the momentum chart (the same ledger as App.tsx meMomTick, read
 // off the match and never fed back), the last tick and where extra time began, and the bench that never got on.
 const REP_MOM_T = ME_MATCH_TICKS / 90;
-const REP_C = ["shots", "onTarget", "xgS", "poss", "corners", "fouls", "passSide", "passOkSide", "tackleWonSide", "tackleTrySide",
+export const REP_C = ["shots", "onTarget", "xgS", "poss", "corners", "fouls", "passSide", "passOkSide", "tackleWonSide", "tackleTrySide",
   "woodworkSide", "saves", "offside", "clearsSide", "carriesSide", "blockedSide", "yellows", "reds"];
 function repMom(mm, st, out) {
   const mp = st.mePos, i = Math.floor(mp.tick / REP_MOM_T), b = mm.b[i] || (mm.b[i] = { h: 0, a: 0 });
@@ -421,11 +422,39 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   meInit(st, pitchSlots, r);
   const out = meFreshOut(), mom = { b: [], g: [], xg: { home: 0, away: 0 }, gs: { home: 0, away: 0 } };
   let repEtAt = null;
+  // EVERY GOAL'S STILL (user, 6 December 2026: "most goals will only remain as the static display"): a match nobody watched
+  // keeps a short tape the way the watched one does (App.tsx meSnap), only what the card's picture reads (the ball, who has
+  // it, the passes, headers and shots of each slice), and at each goal cuts it where a replay would start and keeps the
+  // picture (src/data/goalstill.js). The engine lists a slice's events only when offered the list (out.fx); it is cleared
+  // every slice, and offering it changes nothing the match does.
+  const gs = [], tape = []; let gH = 0, gA = 0;
+  out.fx = [];
+  const still = () => {
+    let ev = null;
+    if (out.fx.length) { for (const e of out.fx) if (e.k === "pass" || e.k === "head" || e.k === "shot")
+      (ev = ev || []).push({ k: e.k, side: e.side, x0: e.x0, y0: e.y0, x1: e.x1, y1: e.y1 }); out.fx.length = 0; }
+    const mp = st.mePos, f = { bx: mp.bx, by: mp.by, bz: mp.bz, sd: mp.side, ix: mp.idx, ev };
+    tape.push(f); if (tape.length > 80) tape.shift();
+    if (out.goals.home === gH && out.goals.away === gA) return;
+    const side = out.goals.home !== gH ? "home" : "away";
+    gH = out.goals.home; gA = out.goals.away;
+    const frames = tape.slice(clipFrom(tape, side));
+    if (frames.length < 2) return;
+    const xy = [];
+    for (const sd of ["home", "away"]) for (let i = 0; i < 11; i++) { const p = st.players[sd][i]; xy.push(p && !p.off ? p.x : -99, p && !p.off ? p.y : -99); }
+    frames[frames.length - 1] = { ...f, xy };
+    const fe = out.feed?.[0], isGoal = !!fe && (fe.k === "goal" || fe.k === "pen");
+    const clip = { min: out.min, add: out.add || 0, side, frames, score: `${gH}-${gA}`, txt: isGoal ? fe.txt : null, pen: isGoal && fe.k === "pen",
+      gk: ["home", "away"].flatMap(sd => Array.from({ length: 11 }, (_, i) => st.players[sd][i]?.pos === "GK")), og: null };
+    if (!isGoal) { const o = (out.owns?.[side === "home" ? "away" : "home"] || []).slice(-1)[0]; if (o && o.min === out.min) clip.og = o.full || o.name || null; }
+    gs.push(packStill(clip));
+  };
   if (st.preLog) out.mgrLog = { home: [...(st.preLog.home || [])], away: [...(st.preLog.away || [])] };
   // out.min is what a goal stamps its minute from; without it every scorer reads 0'.
   for (let t = 0; t < ME_MATCH_TICKS + meAdded(st); t++) {
     out.min = meMinute(t); out.add = meAddedMin(t); meTick(st, r, out); repMom(mom, st, out);
-    if (globalThis.__simTick) globalThis.__simTick(st, out); }                     // a harness watching the pitch; the app never sets it
+    if (globalThis.__simTick) globalThis.__simTick(st, out);                       // a harness watching the pitch (before still() clears the slice's events); the app never sets it
+    still(); }
   const ftH = out.goals.home, ftA = out.goals.away;
   let et = null, pen = null;
   // Extra time is a third of a match, the same proportion thirty minutes is of ninety, and then
@@ -436,7 +465,9 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
     for (let t = 0; t < etLen + Math.max(0, meAdded(st) - etAdd0); t++) {
       out.min = 90 + Math.min(30, Math.floor(t / (ME_MATCH_TICKS / 90)));
       out.add = Math.max(0, Math.floor((t - etLen) / ME_MATCH_TICKS * 90));
-      meTick(st, r, out); repMom(mom, st, out); }
+      meTick(st, r, out); repMom(mom, st, out);
+      if (globalThis.__simTick) globalThis.__simTick(st, out);
+      still(); }
     repEtAt = etAt;
     if (out.goals.home !== ftH || out.goals.away !== ftA)
       et = { home: out.goals.home - ftH, away: out.goals.away - ftA };
@@ -475,7 +506,7 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
            scorers: out.scorers || { home: [], away: [] },
            ogs: out.ogs || { home: [], away: [] },
            playerData: { home: allP("home").map(pdOf), away: allP("away").map(pdOf) },
-           rep: repOf(st, out, mom, repEtAt, pdOf) };
+           rep: repOf(st, out, mom, repEtAt, pdOf), ...(gs.length ? { gs } : null) };
 }
 
 // THE ONE DOOR INTO THE ENGINE FROM ANOTHER THREAD. Everything a fixture needs arrives as plain
