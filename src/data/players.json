@@ -1030,7 +1030,7 @@
 {"id":"p1051","name":"Akihisa KUBO","nat":"NCH","ovr":79,"born":"1904-06-15","pos":["GK"],"badges":["penstopper:2"]},
 {"id":"p1052","name":"Genma NISHIGAWA","nat":"NCH","ovr":79,"born":"1909-06-02","pos":["CB","LB"],"badges":["strong:2"]},
 {"id":"p1053","name":"Naoto UMENOKŌJI","nat":"NCH","ovr":79,"born":"1915-04-05","pos":["CB"],"badges":["incisive"]},
-{"id":"p1054","name":"Kenshirō UNAGAMI","nat":"NCH","ovr":81,"born":"1911-05-19","pos":["CB"],"badges":["tackler:1","longball:1","lastditch:1"]},
+{"id":"p1054","name":"Kenshirō UNAGAMI","nat":"NCH","ovr":81,"born":"1911-05-19","pos":["CB","RB"],"badges":["tackler:1","longball:1","lastditch:1"]},
 {"id":"p1055","name":"Takamasa HIDA","nat":"NCH","ovr":75,"born":"1908-09-03","pos":["RB"],"badges":["longshot"]},
 {"id":"p1056","name":"Hiro OSHIRO","nat":"NCH","ovr":79,"born":"1913-07-21","pos":["DM","LM"],"badges":["crosser","poacher:1"]},
 {"id":"p1057","name":"Itsuki TOGUCHI","nat":"NCH","ovr":78,"born":"1912-08-04","pos":["AM","CM"],"badges":["longball:2"]},
