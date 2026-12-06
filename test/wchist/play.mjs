@@ -27,6 +27,12 @@ const IN_BY_RIGHT = { 1924: ["ESU"], 1928: ["ELV"], 1930: ["NCH", "KAR"], 1931: 
 // engine's own football given the rule, never an edited score.
 const PIN = { 1924: { win: "ESU" }, 1928: { win: "ELV" }, 1930: { win: "NCH", ru: "KAR", score: [2, 0] }, 1931: { win: "ASK", ru: "AUR", score: [1, 0] } };
 const NEVER_BY = { NCH: 4 };
+// DEEP (WC_DEEP=1; user, 6 December 2026: "Have Nichirin finish 3rd much more often and maximize finishing places without
+// giving more titles or big losses"). In a year Nichirin does not win, it is in the field, its group is replayed until it
+// goes through, it wins every tie before the semi-final, the semi-final is as it falls, it never wins the final and it
+// always wins the third-place match. With a pinned side, Nichirin's group is also replayed until the two sit in different
+// quarters of the bracket, so they can meet no earlier than the semi-final, where the pinned side wins.
+const DEEP = process.env.WC_DEEP === "1" ? "NCH" : null;
 const lots = (seed) => () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1);
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const seedOf = (y, k) => { let h = 2166136261; for (const c of `wchist|${y}|${k}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -52,7 +58,8 @@ export function cup(E, S, side, y, k) {
   const seed = seedOf(y, k), rnd = lots(seed), all = S.years[y], pin = PIN[y] || {}, must = [pin.win, pin.ru].filter(Boolean);
   const n = +y <= 1923 ? 16 : 32, G = n / 4, GROUPS = "ABCDEFGH".slice(0, G).split("");
   // The field.
-  const forced = IN_BY_RIGHT[y] || [], best = Math.max(...Object.values(all).map(s => s.target));
+  const deep = DEEP && pin.win !== DEEP && all[DEEP] ? DEEP : null;
+  const forced = [...new Set([...(IN_BY_RIGHT[y] || []), ...(deep ? [deep] : [])])], best = Math.max(...Object.values(all).map(s => s.target));
   let pool = Object.keys(all).filter(c => !forced.includes(c)), field = [...forced];
   while (field.length < n) {
     const w = pool.map(c => Math.exp((all[c].target - best) / FIELD_T)), tot = w.reduce((a, b) => a + b, 0);
@@ -109,12 +116,13 @@ export function cup(E, S, side, y, k) {
     : [["1A", "2B"], ["1C", "2D"], ["1E", "2F"], ["1G", "2H"], ["1B", "2A"], ["1D", "2C"], ["1F", "2E"], ["1H", "2G"]];
   // Which half of the bracket a group place feeds.
   const half = (place) => (first.findIndex(p => p.includes(place)) < first.length / 2 ? 0 : 1);
+  const quarter = (place) => Math.floor(first.findIndex(p => p.includes(place)) / (first.length / 4));
   const placeOf = (c) => { for (const g of GROUPS) { const i = (order[g] || []).indexOf(c); if (i >= 0) return (i + 1) + g; } };
-  const mg = [...new Set(must.map(c => GROUPS.find(g => draw[g].includes(c))))];
+  const mg = [...new Set([...must, ...(deep ? [deep] : [])].map(c => GROUPS.find(g => draw[g].includes(c))))];
   for (let t = 0; ; t++) {
     mg.forEach(playGroup);
     const pl = must.map(placeOf);
-    if (pl.every(p => +p[0] <= 2) && (pl.length < 2 || half(pl[0]) !== half(pl[1]))) break;
+    if (pl.every(p => +p[0] <= 2) && (pl.length < 2 || half(pl[0]) !== half(pl[1])) && (!deep || (+placeOf(deep)[0] <= 2 && pl.every(p => quarter(p) !== quarter(placeOf(deep)))))) break;
     if (t > 500) throw new Error(`${y}: the pinned sides never went through`);
     replays += mg.reduce((a, g) => a + gm[g].length, 0);
   }
@@ -127,12 +135,14 @@ export function cup(E, S, side, y, k) {
     const ok = (a, b) => (x) => {
       if (stage === "F" && pin.score) return x.win === pin.win && !x.et && x.ft[0] === (a === pin.win ? pin.score[0] : pin.score[1]) && x.ft[1] === (a === pin.win ? pin.score[1] : pin.score[0]);
       const c = must.find(c => c === a || c === b);
-      return !c || x.win === c;
+      if (c) return x.win === c;
+      if (deep && (a === deep || b === deep)) return stage === "SF" ? true : stage === "F" ? x.win !== deep : x.win === deep;
+      return true;
     };
     const wins = cur.map(([a, b]) => { const r = play(stage, a, b, true, ok(a, b)); if (stage === "SF") lost.push(r.win === a ? b : a); return r.win; });
     if (stage === "F") {
-      const t = play("3P", lost[0], lost[1], true);
-      return { y: +y, k, seed, src: process.env.WC_SRC || "cloud", replays, field: ranked, groups, m, win: wins[0], ru: wins[0] === cur[0][0] ? cur[0][1] : cur[0][0], third: t.win };
+      const t = play("3P", lost[0], lost[1], true, (x) => !deep || !lost.includes(deep) || x.win === deep);
+      return { y: +y, k, seed, src: process.env.WC_SRC || "cloud", ...(DEEP ? { deep: 1 } : {}), replays, field: ranked, groups, m, win: wins[0], ru: wins[0] === cur[0][0] ? cur[0][1] : cur[0][0], third: t.win };
     }
     cur = []; for (let i = 0; i < wins.length; i += 2) cur.push([wins[i], wins[i + 1]]);
   }
