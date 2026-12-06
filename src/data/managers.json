@@ -575,5 +575,7 @@
 {"id":"m0580","name":"Hâmid ATEŞ","nat":"SEL","ovr":71,"born":"1874-05-12","style":"Kick and Rush","retired":true},
 {"id":"m0581","name":"Isaac ALDAMA","nat":"AUR","ovr":75,"born":"1888-08-22","style":"Balanced","retired":true},
 {"id":"m0582","name":"Omer DEWITTE","nat":"ARV","ovr":80,"born":"1875-09-24","style":"La Nuestra","retired":true},
-{"id":"m0583","name":"Otakar KUBÍČEK","nat":"ALE","ovr":81,"born":"1865-07-14","style":"Vertical Tiki-Taka","retired":true}
+{"id":"m0583","name":"Otakar KUBÍČEK","nat":"ALE","ovr":81,"born":"1865-07-14","style":"Vertical Tiki-Taka","retired":true},
+{"id":"m0584","name":"Johannis FERNANDES","nat":"MSK","ovr":70,"born":"1881-06-27","style":"Balanced"},
+{"id":"m0585","name":"Fernandini PASSACRESTI","nat":"MSK","ovr":69,"born":"1884-11-01","style":"Balanced"}
 ]
