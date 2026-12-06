@@ -1,4 +1,5 @@
 [
+{"id":"3533d296","by":"auroruse","at":"2026-12-06T14:31:52.554Z","what":"save","changes":[{"kind":"players","id":"p3401","name":"Shūji KANNAZUKI","field":"badges","from":["shotstopper:3","safehands:2","outoflegs"],"to":["shotstopper:3","penstopper:1","outoflegs"]}]},
 {"id":"1e8774c4","by":"auroruse","at":"2026-12-06T14:27:30.881Z","what":"save","changes":[{"kind":"players","id":"p3401","name":"Shūji KANNAZUKI","field":"badges","from":["shotstopper:3"],"to":["shotstopper:3","safehands:2","outoflegs"]}]},
 {"id":"d38cebc9","by":"auroruse","at":"2026-12-06T14:25:44.059Z","what":"save","changes":[{"kind":"players","id":"p3372","name":"Takeru NAKANDAKARI","field":"badges","from":["aerial:1","passandmove:1","drives:1"],"to":["disciplined:1","tightmarker:2"]}]},
 {"id":"dc3d9a95","by":"auroruse","at":"2026-12-06T14:25:17.168Z","what":"save","changes":[{"kind":"players","id":"p1043","name":"Gen FIJA","field":"badges","from":["interceptor:1","aerial:1","disciplined:1","longball:1"],"to":["interceptor:2","aerial:1","lastditch:1"]}]},

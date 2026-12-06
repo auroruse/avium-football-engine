@@ -3355,7 +3355,7 @@
 {"id":"p3398","name":"Mizuki HOSHIZAKI","nat":"NCH","ovr":73,"born":"1907-03-26","pos":["RW"],"badges":["crosser"]},
 {"id":"p3399","name":"Tsukasa NIREI","nat":"NCH","ovr":69,"born":"1903-03-31","pos":["GK"]},
 {"id":"p3400","name":"Naohiro SHIINA","nat":"NCH","ovr":74,"born":"1912-01-25","pos":["CB"],"badges":["tackler"]},
-{"id":"p3401","name":"Shūji KANNAZUKI","nat":"NCH","ovr":84,"born":"1906-10-17","pos":["GK"],"badges":["shotstopper:3","safehands:2","outoflegs"]},
+{"id":"p3401","name":"Shūji KANNAZUKI","nat":"NCH","ovr":84,"born":"1906-10-17","pos":["GK"],"badges":["shotstopper:3","penstopper:1","outoflegs"]},
 {"id":"p3402","name":"Heikki KOVALAINEN","nat":"KAR","ovr":78,"born":"1906-09-10","pos":["LB"],"badges":["incisive:1","crosser"]},
 {"id":"p3403","name":"Cesare BOTTINELLI","nat":"VIC","ovr":78,"born":"1913-11-25","pos":["AM"],"badges":["passandmove:1","drawsfoul:1"]},
 {"id":"p3404","name":"Jun TESHIGAWARA","nat":"NCH","ovr":74,"born":"1904-04-22","pos":["ST"],"badges":["deadball:2","dwells:1"]},
