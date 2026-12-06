@@ -10670,5 +10670,6 @@
 {"id":"p10759","name":"Rulo SANCHA PURA","nat":"ANT","ovr":76,"born":"1918-03-30","pos":["RB","LB"],"badges":["incisive"]},
 {"id":"p10760","name":"Yasa TUPURI","nat":"ANT","ovr":77,"born":"1916-11-22","pos":["ST"],"badges":["ontherun:2"]},
 {"id":"p10761","name":"Jon CANTUAVO","nat":"VIC","ovr":74,"born":"1909-06-06","pos":["ST"],"badges":["ontherun:1"]},
-{"id":"p10762","name":"Ollantay SONQO","nat":"ANT","ovr":78,"born":"1917-08-08","pos":["LW","RW"],"badges":["trickster","firsttouch:1","ontherun:1","losesman"]}
+{"id":"p10762","name":"Ollantay SONQO","nat":"ANT","ovr":78,"born":"1917-08-08","pos":["LW","RW"],"badges":["trickster","firsttouch:1","ontherun:1","losesman"]},
+{"id":"p10763","name":"Ollantay ALLAPA","nat":"ANT","ovr":76,"born":"1918-07-08","pos":["CM"],"badges":["tikitaka","tempo:1"]}
 ]
