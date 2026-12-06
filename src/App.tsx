@@ -22909,10 +22909,11 @@ export default function App() {
     for (const s of ps) {
       const one = new Map();
       for (const k of Object.keys(s.boards)) for (const e of s.boards[k]) { const id = pFold(e.player); let x = one.get(id);
-        if (!x) one.set(id, x = { player: e.player, team: e.team, gp: 0 }); x.gp = Math.max(x.gp, e.gp || 0); x[k] = e.v; }
+        if (!x) one.set(id, x = { player: e.player, team: e.team, pos: e.pos, gp: 0 }); x.gp = Math.max(x.gp, e.gp || 0); x[k] = e.v; }
       const ck = champOf.get(s), yr = uxYearOf(s);
       for (const [id, x] of one) {
-        let r = menBy.get(id); if (!r) menBy.set(id, r = { id, player: x.player, seasons: 0, gp: 0, G: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0, titles: 0, y0: yr, y1: yr, at: new Map() });
+        let r = menBy.get(id); if (!r) menBy.set(id, r = { id, player: x.player, seasons: 0, gp: 0, G: 0, A: 0, CC: 0, DC: 0, SV: 0, rs: 0, rg: 0, titles: 0, y0: yr, y1: yr, pos: null, py: 0, at: new Map() });
+        if (x.pos && yr >= r.py) { r.pos = x.pos; r.py = yr; }   // the band of his last season, for a man off the records
         r.seasons++; r.gp += x.gp; for (const k of SUMS) r[k] += x[k] || 0; r.y0 = Math.min(r.y0, yr); r.y1 = Math.max(r.y1, yr);
         if (x.RTG != null && x.gp) { r.rs += x.RTG * x.gp; r.rg += x.gp; }
         if (x.team) { r.at.set(x.team, Math.min(r.at.get(x.team) ?? Infinity, yr)); if (ck && sideOf(x.team).key === ck) r.titles++; }
@@ -22952,7 +22953,7 @@ export default function App() {
     };
     // THE MEN, IN THE SIDES' COLUMNS: the two tables stand on one grid, so nothing moves across when the toggle is pressed
     // ("Align properly with team one"); menTable says which of his columns stands under which of theirs.
-    const colW = (k) => (k === "seasons" ? 70 : k === "best" ? (D.league ? 72 : D.wcq ? 96 : 120) : k === "quals" ? 108 : k === "titles" || k === "finals" || k === "RTG" ? 60 : 52);
+    const colW = (k) => (k === "seasons" ? 60 : k === "best" ? (D.league ? 72 : D.wcq ? 96 : 120) : k === "quals" ? 108 : k === "titles" || k === "finals" || k === "RTG" ? 60 : 52);
     const who = uxRecWho === "players" && D.men.length ? "players" : "teams";
     const pick = D.men.length > 0 && (
       <div className="ux-seg" role="group" aria-label="Table Of">{[["teams", "Teams"], ["players", "Players"]].map(([k, l]) => (
@@ -22963,15 +22964,19 @@ export default function App() {
       // EVERY COLUMN UNDER ONE OF THE SIDES' (user, 6 December 2026: "Tenure, align with GD. Avg, align with points. Titles,
       // align with titles ... Do not displace other columns"): Seasons under Seasons, his figures under the sides' from
       // played to goals against, Tenure under GD, Avg under Pts (the column after Titles where there are no points),
-      // Titles under Titles, and nothing under the rest. The sides' name column is his name and the sides he played for.
+      // Titles under Titles, and nothing under the rest. The sides' name column is his name, his position and the sides he
+      // played for ("add position too between player and teams, don't fuck alignment up between players and seasons", 7
+      // December 2026): the three add up to the sides' name column, so Seasons and everything after it stand where they did.
       const iGD = cols.findIndex(([k]) => k === "gd"), figs = ["gp", ...["G", "A", "CC", "DC", "SV"].filter(k => D.kinds.includes(k))];
       const room = cols.slice(1, iGD).reduce((a, [k]) => a + colW(k), 0), hasPts = cols.some(([k]) => k === "pts"), avg = D.kinds.includes("RTG");
       const pc = [["seasons", colW("seasons")], ...figs.map(k => [k, figs.length === iGD - 1 ? 52 : room / figs.length]), ["tenure", colW("gd")],
         ...cols.slice(iGD + 1).map(([k], i) => [k === "pts" ? (avg ? "RTG" : null) : k === "titles" ? "titles" : !hasPts && avg && k === "finals" ? "RTG" : null, colW(k), i])]
         .map(([k, w, i]) => ({ k, w, id: k || "gap" + i }));
-      const ps = pc.some(c => c.k === uxRecPSort.k) || uxRecPSort.k === "name" ? uxRecPSort : { k: D.kinds.includes("G") ? "G" : "gp", asc: false };
+      const posOf = (r) => String(exactPos(r.player, r.pos) || "");
+      const ps = pc.some(c => c.k === uxRecPSort.k) || uxRecPSort.k === "name" || uxRecPSort.k === "pos" ? uxRecPSort : { k: D.kinds.includes("G") ? "G" : "gp", asc: false };
       const P = (k, label, cls, text, title) => uxSortTh(ps, setUxRecPSort, k, label, cls, text, title);
-      const men = D.men.slice().sort((x, y) => { const k = ps.k, a = k === "name" ? x.player : x[k], b = k === "name" ? y.player : y[k];
+      const pv = (r, k) => (k === "name" ? r.player : k === "pos" ? posOf(r).split("/")[0] : r[k]);
+      const men = D.men.slice().sort((x, y) => { const k = ps.k, a = pv(x, k), b = pv(y, k);
         if ((a == null) !== (b == null)) return a == null ? 1 : -1;
         if (k === "RTG" && x.ok !== y.ok) return x.ok ? -1 : 1;
         const d = typeof a === "string" ? a.localeCompare(b) : (a ?? 0) - (b ?? 0);
@@ -22979,8 +22984,8 @@ export default function App() {
       const sig = [D.comp, ps.k, ps.asc, men.length].join("|"), n = listN("atp", sig), yy = (y) => String(y).slice(2);
       return (
         <div className="ux-pbody"><table className="ux-tbl">
-          <colgroup><col style={{ width: 44 }} /><col style={{ width: 150 }} /><col style={{ width: 110 }} />{pc.map(c => <col key={c.id} style={{ width: c.w }} />)}</colgroup>
-          <thead><tr><th>#</th>{P("name", "Player", null, true)}<th>Teams</th>
+          <colgroup><col style={{ width: 44 }} /><col style={{ width: 150 }} /><col style={{ width: 58 }} /><col style={{ width: 88 }} />{pc.map(c => <col key={c.id} style={{ width: c.w }} />)}</colgroup>
+          <thead><tr><th>#</th>{P("name", "Player", null, true)}{P("pos", "Pos", null, true, "Position")}<th>Teams</th>
             {pc.map(c => (!c.k ? <th key={c.id} /> : c.k === "seasons" ? P("seasons", "Seasons", "ux-c") : P(c.k, PL[c.k][0], "ux-n", c.k === "tenure", PL[c.k][1])))}</tr></thead>
           <tbody>
             {men.slice(0, n).map((r, i) => { const go = playerByName.has(r.player);
@@ -22989,6 +22994,7 @@ export default function App() {
                   <td className="ux-dim" style={mono}>{i + 1}</td>
                   <td><div className="ux-tc"><PlayerShot name={r.player} size={18} />
                     {go ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openPlayer(r.player)}>{r.player}</button></span> : <span>{r.player}</span>}</div></td>
+                  <td><span className="ux-poss" style={mono}>{posOf(r).split("/").filter(x => x && x !== "?").map(x => <b key={x} style={{ color: POS_CLR[x] || "var(--ux-text-2)" }}>{x}</b>)}</span></td>
                   <td><div className="ux-crests">{r.sides.map(x => (x.t
                     ? <button key={x.code} type="button" className="ux-btnreset" title={x.t.name} aria-label={x.t.name} onClick={() => openTeam(x.t)}><TeamCrest team={x.t} size={16} /></button>
                     : <span key={x.code} title={formerName(x.code)}><TeamCrest team={{ code: x.code }} size={16} /></span>))}</div></td>
@@ -22998,7 +23004,7 @@ export default function App() {
                       style={{ ...mono, ...(c.k === "RTG" && r.RTG != null ? { color: r.ok ? ratingColor(r.RTG) : "var(--ux-text-3)" } : null) }}>
                       {r[c.k] == null ? "\u2013" : c.k === "RTG" ? r.RTG.toFixed(2) : c.k === "tenure" ? (r.y0 === r.y1 ? yy(r.y0) : `${yy(r.y0)}\u2013${yy(r.y1)}`) : r[c.k]}</td>)))}
                 </tr>); })}
-            {listMore("atp", sig, n, men.length, 3 + pc.length)}
+            {listMore("atp", sig, n, men.length, 4 + pc.length)}
           </tbody>
         </table></div>);
     };
@@ -23006,7 +23012,7 @@ export default function App() {
       <div className="ux-body ux-split">
         {uxPanel("All-Time Table", pick, who === "players" ? menTable() : (
           <div className="ux-pbody"><table className="ux-tbl">
-            <colgroup><col style={{ width: 44 }} /><col style={{ width: 260 }} />{cols.map(([k]) => <col key={k} style={{ width: colW(k) }} />)}</colgroup>
+            <colgroup><col style={{ width: 44 }} /><col style={{ width: 296 }} />{cols.map(([k]) => <col key={k} style={{ width: colW(k) }} />)}</colgroup>
             <thead><tr><th>#</th>{S("name", "Side", null, true)}{cols.map(([k, l, cls, t]) => S(k, l, cls || "ux-n", false, t))}</tr></thead>
             <tbody>
               {rows.map((r, i) => (
