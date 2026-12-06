@@ -35,12 +35,17 @@ const sum = (a, f) => a.reduce((x, c) => x + f(c), 0);
 
 if (cmd === "close") {
   const rows = parseLedger(text(FINANCE_FILE)), add = closeRows(books, rows, { std });
-  // Nothing to close still rewrites the app's copy of the books: they read the model and the leagues as they stand.
-  if (!add.length) { writeFileSync(join(ROOT, BOOKS_FILE), JSON.stringify(booksDetail(books)) + "\n"); console.log("books: nothing to close; books.json rewritten"); process.exit(0); }
+  // The app's copy of the books keeps the time it was last different: a run that finds the same books writes nothing,
+  // so the workflow that runs this on every archive push has nothing to commit (it used to commit a new stamp each time).
+  const putBooks = () => { const now = booksDetail(books), was = json(BOOKS_FILE, null), bare = (o) => JSON.stringify({ ...o, at: null });
+    if (was && bare(was) === bare(now)) return false;
+    writeFileSync(join(ROOT, BOOKS_FILE), JSON.stringify(now) + "\n"); return true; };
+  // Nothing to close still rewrites the app's copy where it reads differently: the model and the leagues as they stand.
+  if (!add.length) { console.log(`books: nothing to close; books.json ${putBooks() ? "rewritten" : "unchanged"}`); process.exit(0); }
   const all = [...rows, ...add], closed = new Map();
   for (const r of add) if (r.line === "gate") closed.set(books.clubs.find(c => c.key === r.team).league, r.season);
   writeFileSync(join(ROOT, FINANCE_FILE), dumpLedger(all));
-  writeFileSync(join(ROOT, BOOKS_FILE), JSON.stringify(booksDetail(books)) + "\n");
+  putBooks();
   // A loan runs until the borrower's league closes a season: those are due back now.
   const loans = json(LOANS_FILE, []), lg = new Map(books.clubs.map(c => [c.key, c.league]));
   const due = loans.map(l => (!l.due && closed.has(lg.get(l.to)) ? { ...l, due: closed.get(lg.get(l.to)) } : l));
