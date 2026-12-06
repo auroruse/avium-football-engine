@@ -122,7 +122,7 @@ Selmira and Skjarnland come out up to 2.4 over the table in the late 1920s (squa
 - Retired (user: "File the invented men and managers who are no longer active today as retired"): retire.py. 2,096 of
   the 2,275 invented men in the kept Cups' squads (careers over before 1936) and 148 of 152 invented managers, as
   retired records p8479 on (p8476-p8478 renumbered p10576-p10578: the registry gave those ids to Antiqa's men) and m0425 on; ids.json maps pool ids to them for the season files. 179 men still of playing
-  age and 4 managers in work to 1931 and under 69 are not filed. Nationality: HEE to ALE, CAL to ESU, NIT to TUR.
+  age were filed retired too by rest.py (p10579 to p10757); 4 managers in work to 1931 and under 69 are not filed. Nationality: HEE to ALE, CAL to ESU, NIT to TUR.
 
 ## Next steps
 
