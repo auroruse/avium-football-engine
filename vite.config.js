@@ -75,7 +75,12 @@ const pstatsIndex = (world = 'avium') => {
   for (const f of pstatsFiles(world)) {
     if (!/^[^/]+\/(\d{2}-\d{2}|\d{4})\.json$/.test(f)) continue
     const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
-    out[f] = { r: d.report ? 1 : 0, m: d.matches?.length ? 1 : 0, st: d.stats || null }
+    // Who managed each side, where the file says (the World Cups of 1900-1931): before tracking began (src/data/spells.js)
+    // this is the only record of it.
+    const mg = Object.fromEntries((d.sides || []).filter(x => x.manager).map(x => [x.name, x.manager]))
+    // Each name on its boards to the player record it is (test/archive-ids.mjs); a file filed since, by its own squads.
+    const ids = { ...Object.fromEntries((d.sides || []).flatMap(x => (x.squad || []).filter(m => m[0] && m[1]).map(m => [m[1], m[0]]))), ...(d.ids || {}) }
+    out[f] = { r: d.report ? 1 : 0, m: d.matches?.length ? 1 : 0, st: d.stats || null, ...(Object.keys(mg).length ? { mg } : null), ...(Object.keys(ids).length ? { ids } : null) }
   }
   return JSON.stringify(out)
 }

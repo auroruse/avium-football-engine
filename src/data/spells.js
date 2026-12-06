@@ -58,7 +58,6 @@ export const MANAGER_HISTORY = [
     spells: [["m0080", "1932"]] },                                                                    // Etxebarria Zubeldia
   { former: { key: "MOR", code: "BRE", name: "Brestovi XI", nt: true,
       as: {
-        "conseaf/1932": "Brestovi XI", "conseaf/1933": "Brestovi XI", "conseaf/1934": "Brestovi XI",
         "wcq/1932": "Brestovi XI", "wcq/1933": "Brestovi XI", "wcq/1934": "Brestovi XI",
         "natl/1932": "Brestovi XI", "natl/1933": "Brestovi XI", "natl/1934": "Brestovi XI",
         "wcq/1935": "Brestovi XI" } },

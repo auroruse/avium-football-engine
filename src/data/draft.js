@@ -19,8 +19,9 @@ export const teamKey = (t) => t.id || t.file + "|" + t.code;
 const KINDS = {
   // pos is kept only for a man on no team (the position he last played, for whoever signs him); retired takes a man
   // out of play for good while his record stays. born is his date of birth, "YYYY-MM-DD" (src/data/icclock.js ages it);
-  // grad the year a college player's course ends (src/data/colleges.js).
-  players: { fields: ["name", "surname", "nick", "ovr", "nat", "born", "grad", "badges", "pos", "retired"], key: (r) => r.id, label: (r) => r.name },
+  // grad the year a college player's course ends (src/data/colleges.js). hof is the year a retired man went into the Hall
+  // of Fame (the overseer's to give).
+  players: { fields: ["name", "surname", "nick", "ovr", "nat", "born", "grad", "badges", "pos", "retired", "hof"], key: (r) => r.id, label: (r) => r.name },
   managers: { fields: ["name", "surname", "nat", "born", "style", "ovr"], key: (r) => r.id, label: (r) => r.name },
   // timeWasting is the one tactic a side keeps of its own; group and file move a club into another league, and removed
   // takes a club out of the records (both the overseer's; its men and manager go free, its seasons stay in the archive).
@@ -36,7 +37,7 @@ export const idOf = (v) => v && typeof v === "object" && "id" in v ? v.id : v;
 // A field as compared: badges in table order, a squad or a manager as the people it names, positions as a list.
 const norm = (f, v) => f === "badges" ? badgeOrder(v) : f === "squad" ? (v || []).map(s => idOf(s) ?? null)
   : f === "manager" ? idOf(v) ?? null : f === "retired" || f === "removed" ? !!v : f === "pos" ? (Array.isArray(v) ? (v.length ? v : null) : posList(v).length ? posList(v) : null)
-  : f === "born" || f === "cup" || f === "grad" || f === "surname" || f === "nick" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
+  : f === "born" || f === "died" || f === "cup" || f === "grad" || f === "surname" || f === "nick" || f === "hof" ? v || null : f === "conferences" ? (v?.length ? v : null) : v;
 // A squad kept at sixteen in a cart from before clubs had twenty-two places is the same squad with six open ones.
 const padTo = (x, n) => { const out = [...x]; while (out.length < n) out.push(null); return out; };
 const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(f, b), n = Math.max(x.length, y.length);
@@ -48,13 +49,19 @@ const same = (f, a, b) => { if (f === "squad") { const x = norm(f, a), y = norm(
 // surname is the spelling of a surname its capitals do not give back (src/data/schema.js personName).
 // nick is a nickname, only ever shown; the name stays his full name (user, 2 December 2026: Quim CASALS, shown as Quico).
 export const playerRecord = (r) => ({ id: r.id, name: r.name, ...(r.surname ? { surname: r.surname } : null), ...(r.nick ? { nick: r.nick } : null), nat: r.nat, ovr: r.ovr, ...(r.born ? { born: r.born } : null),
+  // A man who has died: the date, and his age stays the one he died at.
+  ...(r.died ? { died: r.died } : null),
   // His universe (src/data/worlds.js), kept through every edit; no patch can set it.
   ...(r.world === "arterra" ? { world: "arterra" } : null),
   ...(gradOk(r.grad) ? { grad: r.grad } : null),
   ...(posList(r.pos).length ? { pos: posList(r.pos) } : null),
   // A manager out of work keeps the style he would bring to a side (a manager in work plays his side's).
   ...(r.style ? { style: r.style } : null),
-  ...(r.badges?.length ? { badges: badgeOrder(r.badges) } : null), ...(r.retired ? { retired: true } : null) });
+  // A manager who played: his own player record (the two pages are one man's, each a tab of the other).
+  ...(r.player ? { player: r.player } : null),
+  ...(r.badges?.length ? { badges: badgeOrder(r.badges) } : null), ...(r.retired ? { retired: true } : null),
+  // The Hall of Fame takes retired men only: a man back in play leaves it.
+  ...(r.retired && Number.isInteger(r.hof) ? { hof: r.hof } : null) });
 
 // How many people and teams a draft touches, with its trades, the new records it asks for and the records it adds.
 export const draftSize = (d) => ["players", "managers", "teams", "leagues"].reduce((n, k) => n + Object.keys(d?.[k] || {}).length + (d?.add?.[k]?.length || 0) + (d?.drop?.[k]?.length || 0), 0)

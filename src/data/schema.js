@@ -165,6 +165,11 @@ export function recordProblems(rec, { only = null, teamKey = (t) => t.id, worldO
   const out = [], want = (k, key) => !only || only[k]?.has(key);
   const ovr = new Map((rec.players || []).map(p => [p.id, p.ovr])), ovrOf = (id) => ovr.get(id);
   for (const k of ["players", "managers"]) for (const r of rec[k] || []) if (want(k, r.id)) { const why = personProblem(r); if (why) out.push(`${r.name || r.id}: ${why}`); }
+  // A player's name is his alone (user, 6 December 2026, the archive linked by record): the app joins a man's seasons,
+  // stats and rating history under his name, so two players called the same would read as one.
+  const fold = (n) => String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), held = new Map();
+  for (const r of rec.players || []) { const k = fold(r.name); held.set(k, (held.get(k) || 0) + 1); }
+  for (const r of rec.players || []) if (want("players", r.id) && held.get(fold(r.name)) > 1) out.push(`${r.name}: another player is called that`);
   const names = new Map();
   for (const t of rec.teams || []) { const k = worldOf(t) + "|" + String(t.name || "").trim().toLowerCase(); names.set(k, [...(names.get(k) || []), t]); }
   for (const t of rec.teams || []) if (want("teams", teamKey(t))) {

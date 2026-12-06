@@ -1,0 +1,176 @@
+{
+ "1900": {
+  "k": 34,
+  "src": "cloud",
+  "win": "TUR",
+  "ru": "HEE"
+ },
+ "1901": {
+  "k": 22,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "SKJ"
+ },
+ "1902": {
+  "k": 14,
+  "src": "cloud",
+  "win": "VIC",
+  "ru": "SKJ"
+ },
+ "1903": {
+  "k": 29,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "TUR"
+ },
+ "1904": {
+  "k": 1000000,
+  "src": "mac",
+  "win": "HEE",
+  "ru": "ELV"
+ },
+ "1905": {
+  "k": 6,
+  "src": "cloud",
+  "win": "ARV",
+  "ru": "HEE"
+ },
+ "1906": {
+  "k": 11,
+  "src": "cloud",
+  "win": "TUR",
+  "ru": "HEE"
+ },
+ "1907": {
+  "k": 25,
+  "src": "cloud",
+  "win": "HEE",
+  "ru": "SKJ"
+ },
+ "1908": {
+  "k": 6,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "TUR"
+ },
+ "1909": {
+  "k": 35,
+  "src": "cloud",
+  "win": "VIC",
+  "ru": "HEE"
+ },
+ "1910": {
+  "k": 3,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "ASK"
+ },
+ "1911": {
+  "k": 10,
+  "src": "cloud",
+  "win": "HEE",
+  "ru": "TUR"
+ },
+ "1912": {
+  "k": 1,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "HEE"
+ },
+ "1913": {
+  "k": 0,
+  "src": "cloud",
+  "win": "HEE",
+  "ru": "ASK"
+ },
+ "1914": {
+  "k": 1000005,
+  "src": "mac",
+  "win": "ASK",
+  "ru": "ARV"
+ },
+ "1918": {
+  "k": 1000005,
+  "src": "mac",
+  "win": "ELV",
+  "ru": "VIC"
+ },
+ "1919": {
+  "k": 1000002,
+  "src": "mac",
+  "win": "NCH",
+  "ru": "YMI"
+ },
+ "1920": {
+  "k": 14,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "ARL"
+ },
+ "1921": {
+  "k": 31,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "ASK"
+ },
+ "1922": {
+  "k": 25,
+  "src": "cloud",
+  "win": "SKJ",
+  "ru": "ESU"
+ },
+ "1923": {
+  "k": 1000001,
+  "src": "mac",
+  "win": "ARV",
+  "ru": "ASK"
+ },
+ "1924": {
+  "k": 5,
+  "src": "cloud",
+  "win": "ESU",
+  "ru": "ELV"
+ },
+ "1925": {
+  "k": 5,
+  "src": "cloud",
+  "win": "ARL",
+  "ru": "PON"
+ },
+ "1926": {
+  "k": 27,
+  "src": "cloud",
+  "win": "ARV",
+  "ru": "SKJ"
+ },
+ "1927": {
+  "k": 30,
+  "src": "cloud",
+  "win": "ARL",
+  "ru": "NMK"
+ },
+ "1928": {
+  "k": 12,
+  "src": "cloud",
+  "win": "ELV",
+  "ru": "ESU"
+ },
+ "1929": {
+  "k": 1000000,
+  "src": "mac",
+  "win": "ELV",
+  "ru": "VIC"
+ },
+ "1930": {
+  "k": 18,
+  "src": "cloud",
+  "win": "NCH",
+  "ru": "KAR"
+ },
+ "1931": {
+  "k": 24,
+  "src": "cloud",
+  "win": "ASK",
+  "ru": "AUR"
+ }
+}

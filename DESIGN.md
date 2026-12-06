@@ -112,8 +112,7 @@ manager (both, where a year had two), and its honours beside it by competition w
 22 is its squad, each man with his club and the year's international figures, its **latest tournament** (where it went
 out or that it won, its record, results, top scorer and most assists; user: "it should just say how the team did in the
 most recent int'l tournament") stands where a club's season is, and History has a column each for
-the World Cup, its qualifying and the Nations League, then its AFA ranking that year, then its manager (the old confederation championships have no
-column, and count only toward who managed it).
+the World Cup, its qualifying and the Nations League, then its AFA ranking that year, then its manager.
 
 **Positions** (Moukden and Kirin, 11 October 2026, over three rounds of questions). Every player has one or two positions of
 his own on his record (`pos`, `src/data/positions.js`) and plays both at his full rating. Anywhere else he keeps his own
@@ -188,8 +187,7 @@ has its AFA Rankings under Honours, a bar a year (Moukden and Kirin, 24 October 
 "make it a graph instead of a list"). The ranking is results, not ratings ("Actually use points for 1934 and 1935
 rankings too"): an Elo table over every recorded World Cup, World Cup qualifying and Nations League match from 1932,
 every side starting on 1500 and keeping two thirds of its distance from 1500 at each year's turn ("Lead Fades Each
-Year", taken out and then put back the same day), a World Cup match counting most. The confederation championships are
-left out ("Don't use championships at all"); `test/afa.mjs` writes `src/data/afa.js`, a year at its close. Each year's full table is Competitions' fourth tab, **AFA
+Year", taken out and then put back the same day), a World Cup match counting most. `test/afa.mjs` writes `src/data/afa.js`, a year at its close. Each year's full table is Competitions' fourth tab, **AFA
 Rankings** (Moukden and Kirin, 24 October 2026: "a separate leaderboard page", "Competitions Tab"; tried first on Registry's
 Nations panel and moved off it as "not detailed enough"), the year on a stepper at the page bar's right: every ranked
 side's place and move, its points and what that year's matches won or lost it, its international record that year and

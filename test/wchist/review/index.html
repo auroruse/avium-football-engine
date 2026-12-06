@@ -1,0 +1,321 @@
+<title>World Cup Picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: one working screen. The 29 years and the title count left, the picked year's Cups right; stacks on a phone. */
+:root {
+  --bg: #0a0e17; --bar: #060b14; --panel: #141c2b; --panel-2: #182134; --panel-3: #1e2a3d;
+  --line: #2a3a50; --line-2: #3a4d66;
+  --text: #ffffff; --text-2: #b3bfcf; --text-3: #7889a0;
+  --accent: #e4002b; --accent-ink: #ff5c73;
+  --gold: #e3b341; --silver: #b8c4d4; --bronze: #cf8a4e; --edit: #ebcb8b; --bad: #ff5c73;
+  --f-text: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --f-title: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #eef1f6; --bar: #0d1626; --panel: #ffffff; --panel-2: #f5f7fa; --panel-3: #e7ecf3;
+  --line: #d3dbe6; --line-2: #b7c3d3;
+  --text: #0d1626; --text-2: #3c4a5e; --text-3: #6b7a90;
+  --accent: #c8002a; --accent-ink: #c8002a;
+  --gold: #9a6f00; --silver: #5b6b80; --bronze: #9a5a1e; --edit: #946b00; --bad: #b8323d; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #eef1f6; --bar: #0d1626; --panel: #ffffff; --panel-2: #f5f7fa; --panel-3: #e7ecf3;
+  --line: #d3dbe6; --line-2: #b7c3d3;
+  --text: #0d1626; --text-2: #3c4a5e; --text-3: #6b7a90;
+  --accent: #c8002a; --accent-ink: #c8002a;
+  --gold: #9a6f00; --silver: #5b6b80; --bronze: #9a5a1e; --edit: #946b00; --bad: #b8323d; color-scheme: light }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font: 14px/1.4 var(--f-text); font-variant-numeric: tabular-nums; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bar); color: #fff;
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; border-bottom: 2px solid var(--accent); }
+.brand { font: 700 22px/1 var(--f-title); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.brand b { color: #ff5c73; font-weight: 700; }
+.read { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; font: 600 15px/1 var(--f-title); letter-spacing: .03em; text-transform: uppercase; }
+.read span { display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; color: #b3bfcf; }
+.read em { font-style: normal; color: #fff; font-size: 17px; }
+.read .bad em, .read .bad { color: #ff5c73; }
+
+.wrap { padding-block: 14px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; align-items: start; }
+.side { display: grid; gap: 14px; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line);
+  font: 600 14px/1.2 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.ph b { color: var(--text); font-weight: 700; }
+
+/* years */
+.years { list-style: none; margin: 0; padding: 0; }
+.years button { width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 38px; gap: 2px 8px; align-items: center; text-align: left;
+  padding: 6px 12px; background: none; border: 0; border-bottom: 1px solid var(--line); }
+.years button:hover { background: var(--panel-2); }
+.years button[aria-current="true"] { background: var(--panel-3); box-shadow: inset 3px 0 0 var(--accent); }
+.yr { font: 700 16px/1 var(--f-title); }
+.yw { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ys { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: 12.5px; }
+.ym { grid-column: 1; grid-row: 2; font: 600 11px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--edit); }
+.years .fin { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+
+.fin { display: inline-block; min-width: 34px; padding: 3px 5px; text-align: center; font: 700 12px/1 var(--f-title); letter-spacing: .04em;
+  text-transform: uppercase; border: 1px solid var(--line-2); color: var(--text-2); }
+.fin.W { border-color: var(--gold); color: var(--gold); }
+.fin.F { border-color: var(--silver); color: var(--silver); }
+.fin.b3 { border-color: var(--bronze); color: var(--bronze); }
+.fin.out { color: var(--text-3); border-style: dashed; }
+
+/* titles */
+.tally { list-style: none; margin: 0; padding: 8px 12px 10px; display: grid; gap: 5px; }
+.tally li { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 22px; gap: 8px; align-items: center; }
+.tally .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally .bar { height: 8px; background: var(--line-2); }
+.tally .c { text-align: right; font-weight: 600; }
+.tally li.nch .bar { background: var(--accent); }
+
+/* cups */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); align-items: center; }
+.filters label { display: inline-flex; gap: 6px; align-items: center; font: 600 13px/1 var(--f-title); letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.filters select { height: 30px; padding: 0 6px; background: var(--panel-2); border: 1px solid var(--line); text-transform: none; letter-spacing: 0; font: 500 14px var(--f-text); color: var(--text); }
+.reset { margin-left: auto; height: 30px; padding: 0 12px; background: var(--panel-2); border: 1px solid var(--line);
+  font: 600 13px/1 var(--f-title); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
+.reset:disabled { opacity: .4; cursor: default; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { position: sticky; top: 0; background: var(--panel-2); text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap;
+  font: 600 13px/1 var(--f-title); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
+th button { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+th button[data-dir]::after { content: attr(data-dir); margin-left: 4px; color: var(--accent-ink); }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--panel-2); }
+tr.row.on td { background: var(--panel-3); }
+tr.row.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+td.num { text-align: right; }
+td.dim { color: var(--text-3); }
+.pick { height: 26px; padding: 0 10px; background: var(--panel-2); border: 1px solid var(--line-2); font: 600 12.5px/1 var(--f-title); letter-spacing: .05em; text-transform: uppercase; }
+.pick:hover { border-color: var(--accent); }
+tr.on .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tag { font: 600 11px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+
+/* a Cup opened */
+tr.det td { padding: 0; background: var(--panel-2); white-space: normal; }
+.cup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px 20px; padding: 12px 14px 14px; }
+.cup h4 { margin: 0 0 6px; font: 600 13px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.ko { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.ko li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; }
+.ko .st { font: 600 12px/1.5 var(--f-title); letter-spacing: .05em; color: var(--text-3); }
+.ko .x { min-width: 0; }
+.ko b { font-weight: 600; }
+.ko .us { color: var(--accent-ink); }
+.grps { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.g table td, .g table th { padding: 2px 5px; font-size: 12.5px; border-bottom: 0; position: static; background: none; }
+.g table th { font-size: 11.5px; color: var(--text-3); }
+.g tr.q td:first-child { box-shadow: inset 2px 0 0 var(--line-2); }
+.g tr.us td { color: var(--accent-ink); font-weight: 600; }
+.empty { padding: 28px 14px; color: var(--text-3); text-align: center; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .cup { grid-template-columns: minmax(0, 1fr); }
+  .years { max-height: 320px; overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top">
+  <div class="brand">World Cups 1900-1931 <b>Picker</b></div>
+  <div class="read">
+    <span id="rT">Nichirin Titles <em>-</em></span>
+    <span id="rF">Nichirin Top Four <em>-</em></span>
+    <span id="rW">Worst Defeat <em>-</em></span>
+    <span id="rS">Picks <em>-</em></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="side">
+    <section class="panel">
+      <div class="ph"><span>Years</span><span id="nEdit"></span></div>
+      <ul class="years" id="years"><li class="empty">Loading the Cups</li></ul>
+    </section>
+    <section class="panel">
+      <div class="ph"><span>Titles</span></div>
+      <ul class="tally" id="tally"></ul>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="ph"><span id="head">Cups</span><span id="cnt"></span></div>
+    <div class="filters">
+      <label for="fWin">Winner <select id="fWin"></select></label>
+      <label for="fNch">Nichirin <select id="fNch"></select></label>
+      <label for="fRun">Run <select id="fRun"><option value="">All</option><option value="0">Natural</option><option value="1">Deep</option></select></label>
+      <button class="reset" id="reset" type="button">Reset Year</button>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr id="th"></tr></thead>
+        <tbody id="cups"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const FIN = { W: "Won", F: "Final", "3rd": "3rd", "4th": "4th", QF: "QF", R16: "R16", G: "Groups", out: "Out" };
+  const DEPTH = { W: 7, F: 6, "3rd": 5, "4th": 4, QF: 3, R16: 2, G: 1, out: 0 };
+  const STAGE = { R16: "R16", QF: "QF", SF: "SF", "3P": "3rd", F: "Final" };
+  let CUPS = [], BY = {}, YEARS = [], NAMES = {}, BASE = {}, store = {}, db = null, saveErr = "", saving = 0;
+  let year = null, open = null, sort = { k: "nch", d: -1 };
+  const nm = (c) => NAMES[c] || c;
+  const finChip = (f) => `<span class="fin ${f === "3rd" ? "b3" : esc(f)}">${esc(FIN[f] || f)}</span>`;
+  const score = (x, first) => {           // a match as "Nichirin 2-1 Turulia aet", first-named side first if given
+    let [st, h, a, hg, ag, eh, ea, ph, pa] = x;
+    let H = hg + (eh || 0), A = ag + (ea || 0);
+    if (first && a === first) { [h, a, H, A, ph, pa] = [a, h, A, H, pa, ph]; }
+    return { h, a, s: `${H}-${A}` + (eh != null ? " aet" : "") + (ph != null ? ` (${ph}-${pa} pens)` : "") };
+  };
+  const finalOf = (c) => { const f = c.ko.find((x) => x[0] === "F"); return f ? score(f, c.win).s : ""; };
+  const picked = (y) => (store[y] && BY[store[y].id] ? store[y].id : BASE[y]);
+
+  function readouts() {
+    const sel = YEARS.map((y) => BY[picked(y)]).filter(Boolean);
+    const pre = sel.filter((c) => c.y < 1930 && c.win === "NCH").length;
+    const top4 = sel.filter((c) => DEPTH[c.nch] >= 4 && c.nch !== "W").length;
+    const worst = Math.max(0, ...sel.map((c) => c.worst));
+    $("rT").innerHTML = `Nichirin Titles <em>${sel.filter((c) => c.win === "NCH").length}</em>`;
+    $("rT").className = pre === 1 ? "" : "bad";
+    $("rT").title = pre === 1 ? "" : `${pre} before 1930; the rule is one`;
+    $("rF").innerHTML = `Nichirin Top Four <em>${top4}</em>`;
+    $("rW").innerHTML = `Worst Defeat <em>${worst ? "by " + worst : "none"}</em>`;
+    $("rW").className = worst >= 4 ? "bad" : "";
+    const edited = YEARS.filter((y) => store[y] && BY[store[y].id] && store[y].id !== BASE[y]).length;
+    $("rS").innerHTML = db === false ? `Picks <em>Not Saved</em>` : saveErr ? `Picks <em>${esc(saveErr)}</em>` : saving ? `Picks <em>Saving</em>` : `Picks <em>${edited} Handpicked</em>`;
+    $("rS").className = db === false || saveErr ? "bad" : "";
+    tally(sel);
+  }
+
+  function tally(sel) {
+    const t = {};
+    sel.forEach((c) => { t[c.win] = (t[c.win] || 0) + 1; });
+    const rows = Object.entries(t).sort((a, b) => b[1] - a[1] || nm(a[0]).localeCompare(nm(b[0])));
+    const max = Math.max(1, ...rows.map((r) => r[1]));
+    $("tally").innerHTML = rows.map(([c, n]) => `<li class="${c === "NCH" ? "nch" : ""}"><span class="n">${esc(nm(c))}</span>` +
+      `<span class="bar" style="width:${(n / max) * 100}%"></span><span class="c">${n}</span></li>`).join("");
+  }
+
+  function years() {
+    $("years").innerHTML = YEARS.map((y) => {
+      const c = BY[picked(y)], mine = store[y] && BY[store[y].id] && store[y].id !== BASE[y];
+      if (!c) return `<li><button type="button" data-y="${y}"><span class="yr">${y}</span><span class="yw">No Cup</span></button></li>`;
+      return `<li><button type="button" data-y="${y}" aria-current="${y === year}"><span class="yr">${y}</span>` +
+        `<span class="yw">${esc(nm(c.win))}</span>${finChip(c.nch)}` +
+        `${mine ? `<span class="ym">Yours</span>` : ""}<span class="ys">${esc(finalOf(c))} v ${esc(nm(c.ru))} · 3rd ${esc(nm(c.third))}</span></button></li>`;
+    }).join("");
+  }
+
+  const COLS = [
+    ["win", "Winner", (c) => nm(c.win)], ["ru", "Runner-Up", (c) => nm(c.ru)], ["fin", "Final", null], ["third", "Third", (c) => nm(c.third)],
+    ["nch", "Nichirin", (c) => DEPTH[c.nch]], ["worst", "Worst Defeat", (c) => c.worst], ["gpm", "Goals", (c) => c.gpm], ["deep", "Run", (c) => c.deep], ["pick", "", null],
+  ];
+  function head() {
+    $("th").innerHTML = COLS.map(([k, label, key]) => key ? `<th><button type="button" data-k="${k}" ${sort.k === k ? `data-dir="${sort.d < 0 ? "▼" : "▲"}"` : ""}>${label}</button></th>`
+      : `<th>${label}</th>`).join("");
+  }
+  function options(sel, vals, label) {
+    const cur = sel.value;
+    sel.innerHTML = `<option value="">All</option>` + vals.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+    sel.value = vals.some(([v]) => v === cur) ? cur : "";
+  }
+  function cups() {
+    const all = CUPS.filter((c) => c.y === year);
+    options($("fWin"), [...new Set(all.map((c) => c.win))].sort((a, b) => nm(a).localeCompare(nm(b))).map((c) => [c, `${nm(c)} (${all.filter((x) => x.win === c).length})`]));
+    options($("fNch"), Object.keys(FIN).filter((f) => all.some((c) => c.nch === f)).map((f) => [f, `${FIN[f]} (${all.filter((x) => x.nch === f).length})`]));
+    const fw = $("fWin").value, fn = $("fNch").value, fr = $("fRun").value;
+    let rows = all.filter((c) => (!fw || c.win === fw) && (!fn || c.nch === fn) && (fr === "" || String(c.deep) === fr));
+    const key = COLS.find((x) => x[0] === sort.k)[2];
+    rows.sort((a, b) => { const x = key(a), z = key(b); return (x < z ? -1 : x > z ? 1 : 0) * sort.d || (a.src < b.src ? -1 : 1) || a.k - b.k; });
+    const cur = picked(year);
+    rows = rows.filter((c) => c.id !== cur); const c0 = BY[cur]; if (c0 && c0.y === year) rows.unshift(c0);
+    $("head").innerHTML = `<b>${year}</b>&nbsp; Cups Played`;
+    $("cnt").textContent = `${rows.length} of ${all.length}`;
+    $("reset").disabled = !(store[year] && store[year].id !== BASE[year]);
+    head();
+    $("cups").innerHTML = rows.length ? rows.map((c) => {
+      const on = c.id === cur;
+      return `<tr class="row${on ? " on" : ""}" data-id="${c.id}"><td><b>${esc(nm(c.win))}</b></td><td>${esc(nm(c.ru))}</td><td>${esc(finalOf(c))}</td>` +
+        `<td>${esc(nm(c.third))}</td><td>${finChip(c.nch)}</td><td class="num${c.worst ? "" : " dim"}">${c.worst ? "by " + c.worst : "-"}</td>` +
+        `<td class="num">${c.gpm.toFixed(2)}</td><td class="tag">${c.deep ? "Deep" : "Natural"}</td>` +
+        `<td><button class="pick" type="button" data-pick="${c.id}">${on ? "Picked" : "Pick"}</button></td></tr>` +
+        (open === c.id ? `<tr class="det"><td colspan="${COLS.length}">${detail(c)}</td></tr>` : "");
+    }).join("") : `<tr><td colspan="${COLS.length}" class="empty">No Cup this year matches those filters.</td></tr>`;
+  }
+  function detail(c) {
+    const ko = c.ko.map((x) => { const m = score(x); const us = m.h === "NCH" || m.a === "NCH";
+      return `<li><span class="st">${STAGE[x[0]] || x[0]}</span><span class="x${us ? " us" : ""}">${esc(nm(m.h))} <b>${esc(m.s)}</b> ${esc(nm(m.a))}</span></li>`; }).join("");
+    const ng = c.ng.map((x) => { const m = score(x, "NCH");
+      return `<li><span class="st">${esc(x[0].slice(1))}</span><span class="x">Nichirin <b>${esc(m.s)}</b> ${esc(nm(m.a))}</span></li>`; }).join("");
+    const gs = Object.entries(c.groups).map(([g, rows]) => `<div class="g"><h4>Group ${esc(g)}</h4><table><tr><th></th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>` +
+      rows.map((r, i) => `<tr class="${i < 2 ? "q" : ""}${r[0] === "NCH" ? " us" : ""}"><td>${esc(nm(r[0]))}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5] - r[6] > 0 ? "+" : ""}${r[5] - r[6]}</td><td>${r[7]}</td></tr>`).join("") +
+      `</table></div>`).join("");
+    return `<div class="cup"><div><h4>Knockouts</h4><ul class="ko">${ko}</ul>${ng ? `<h4 style="margin-top:12px">Nichirin in the Groups</h4><ul class="ko">${ng}</ul>` : ""}</div>` +
+      `<div class="grps">${gs}</div></div>`;
+  }
+  function render() { years(); if (year != null) cups(); readouts(); }
+
+  function choose(id) {
+    const c = BY[id]; if (!c) return;
+    const y = c.y, prev = store[y];
+    store[y] = { id };
+    render();
+    if (!db) return;
+    saving++; readouts();
+    const ref = db.collection("picks").doc(String(y));
+    (id === BASE[y] ? ref.delete() : ref.set({ id, k: c.k, src: c.src, deep: c.deep, win: c.win, ru: c.ru }))
+      .then(() => { saveErr = ""; }, (e) => { saveErr = e && e.code === "quota_exceeded" ? "Store Full" : "Not Saved"; if (prev) store[y] = prev; else delete store[y]; render(); })
+      .finally(() => { saving--; readouts(); });
+  }
+
+  $("years").addEventListener("click", (e) => { const b = e.target.closest("button[data-y]"); if (!b) return; year = +b.dataset.y; open = null; render(); });
+  $("th").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return;
+    sort = sort.k === b.dataset.k ? { k: sort.k, d: -sort.d } : { k: b.dataset.k, d: b.dataset.k === "nch" || b.dataset.k === "gpm" ? -1 : 1 }; cups(); });
+  $("cups").addEventListener("click", (e) => {
+    const p = e.target.closest("button[data-pick]"); if (p) { choose(p.dataset.pick); return; }
+    const r = e.target.closest("tr.row"); if (r) { open = open === r.dataset.id ? null : r.dataset.id; cups(); }
+  });
+  ["fWin", "fNch", "fRun"].forEach((id) => $(id).addEventListener("change", () => { open = null; cups(); }));
+  $("reset").addEventListener("click", () => { if (BASE[year]) choose(BASE[year]); });
+
+  Promise.all([fetch("meta.json").then((r) => r.json()), fetch("cups.json").then((r) => r.text())]).then(([meta, txt]) => {
+    NAMES = meta.names;
+    CUPS = txt.split("\n").filter(Boolean).map((l) => JSON.parse(l));
+    CUPS.forEach((c) => { BY[c.id] = c; });
+    YEARS = [...new Set(CUPS.map((c) => c.y))].sort((a, b) => a - b);
+    for (const [y, p] of Object.entries(meta.picks)) BASE[+y] = `${y}-${p.src}-${p.k}`;
+    year = YEARS[0];
+    render();
+  }).catch(() => { $("years").innerHTML = `<li class="empty">The Cups did not load. Reload the page.</li>`; });
+
+  (async () => {
+    let got = null;
+    try { got = await claude.use("db"); } catch (e) { got = null; }
+    if (!got) { db = false; readouts(); return; }
+    db = got;
+    const t = setTimeout(() => { if (!saveErr) { saveErr = "Store Not Reached"; readouts(); } }, 10000);
+    db.collection("picks").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { clearTimeout(t); if (saveErr === "Store Not Reached") saveErr = ""; }
+      if (snap.metadata.hasPendingWrites) return;
+      store = {};
+      for (const d of snap.docs) { const x = d.data(); if (x && typeof x.id === "string") store[+d.id] = { id: x.id }; }
+      if (CUPS.length) render(); else readouts();
+    }, () => { clearTimeout(t); saveErr = "Not Saved"; readouts(); });
+  })();
+})();
+</script>

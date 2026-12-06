@@ -188,7 +188,7 @@ const home = () => {
       ${held.length ? `<div class="kv"><dt>Holds</dt><dd>${held.map(l => `<span class="tc" style="flex:none">${leagueLogo(l)}${esc(l)}</span>`).join("")}</dd></div>` : ""}</dl>`;
 
   // Leaders across everything in one season: every competition's 1933/34 record, each man's figures added up over all of them.
-  const SEASON = "1934", INTL = new Set(["wc", "natl", "eastern", "western", "conseaf", "eufa", "pfa", "vafc"]);
+  const SEASON = "1934", INTL = new Set(["wc", "natl", "eastern", "western"]);
   const files = readdirSync(join(ROOT, PST), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
     .filter(c => has(`${PST}${c}/${SEASON}.tsv`)).map(c => [c, `${SEASON}.tsv`]);
   const tot = new Map();

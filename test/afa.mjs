@@ -14,8 +14,7 @@
 // qualifiers"): a side plays ten qualifiers, mostly against sides far below it, to a World Cup's three to seven. A match
 // counts two thirds as much for each year it is old ("Lead Fades Each Year"). Every side carries PRIOR World Cup
 // matches' worth of draws with a 1000-point side ("Shrink thin records toward 1500", when Antiqa went to 8th on five
-// World Cup matches). The confederation championships are left out, matches and titles ("Don't use championships at
-// all"). A year's matches are its World Cup's qualifying, then its World Cup and Nations League ("qualifiers should count
+// World Cup matches). A year's matches are its World Cup's qualifying, then its World Cup and Nations League ("qualifiers should count
 // for the year its for not the year its in"). Sides that no longer exist (Calveria, Slytlia, Nitravia, the Independent XI and the Rudanian exile XIs) play
 // in the table but are not ranked. A year is added when it closes: add its files to YEARS and write.
 //

@@ -135,6 +135,9 @@ function valueProblems(rec, next, changes) {
       if (c.field === "grad" && c.to != null && !gradOk(c.to)) bad("a graduation year is a year");
       if (c.field === "style" && c.to != null && !STYLE_NAMES.has(c.to)) bad("not a style");
       if (c.kind === "players" && c.field === "pos" && !posOk(c.to)) bad("a player has one or two positions");
+      if (c.kind === "players" && c.field === "hof" && c.to != null) {
+        if (!(Number.isInteger(c.to) && c.to >= 1850 && c.to <= 2100)) bad("an induction is a year");
+        else if (!next.players.find(r => r.id === c.id)?.retired) bad("only a retired man goes into the Hall of Fame"); }
     }
     if (c.kind === "leagues") {
       if (c.field === "name") { if (!text(c.to, 50)) bad("not a usable name"); else if (!leagueNameFree(next.leagues, c.to, c.id)) bad(`a league is already called ${c.to}`); }

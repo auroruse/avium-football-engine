@@ -45,9 +45,7 @@ newest.
 `INTL_COMPS` in `src/App.tsx` is the international calendar, and every entry names the **field** it
 draws on. That scope is what its Teams and Players tabs are filtered to, so a competition is a
 proper competition rather than an archive folder: the World Cup and the Nations League field every
-nation, a confederation championship fields that confederation, and the Club World Cup fields every
-club. The four championships are derived from the confederations in `AVIUM.tsv`, so adding one adds
-its competition.
+nation, and the Club World Cup fields every club.
 
 A **domestic cup** is not a competition of its own: `LEAGUE_CUPS` names the cup each division's
 clubs enter, and the cup then shows as a tab inside every one of those leagues. Both Nichirian
@@ -61,10 +59,9 @@ dissenters being sides promoted since. A CUP cannot work that way, because it is
 than one division and its clubs never agree, so every cup is named in `PSTATS_COMP` -- which also
 takes it out of detection.
 
-Two competitions were folded into their successors, which is why a 1932 report can carry an older
-name than the folder it sits in. **CONELAF became CONSEAF**, so the 1932 CONELAF Championship is
-`conseaf/1932.md`; the **Foundation Cup became the Nations League**, so the 1932 Foundation Cup is
-`natl/1932.md`. Both documents keep the title they were played under.
+The **Foundation Cup became the Nations League**, which is why the 1932 report carries an older name
+than the folder it sits in: the 1932 Foundation Cup is `natl/1932.md`, and keeps the title it was
+played under.
 
 ## Season reports
 

@@ -28,7 +28,9 @@ import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF, CWC_HOLDERS, CWC_FIELDS } fro
 import { TRACKED_FROM, managerHistory, sidesMoved, spellStamp, withSpells } from "./data/spells.js";
 import { fromPair, jobOf, packJobs, packResult, seasonMd, seasonTsv, unpackResult } from "./data/seasonfile.js";
 import { jobsFor, keepJobs, pruneJobs } from "./data/jobstore.js";
-import { ageOf, birthDateOk, icNow, setClockWorld } from "./data/icclock.js";
+import { ageOf, birthDateOk, icNow, setClockWorld, yearsBetween } from "./data/icclock.js";
+// A man's age: today's, or for a man who has died the age he died at (`died` on his record).
+const lifeAge = (born, died) => (!born ? null : died ? yearsBetween(born, new Date(died + "T00:00:00Z")) : ageOf(born));
 import { LONG_HEAD, LONG_SLOTS, LONG_YEAR, longBack, longMiss, longPlaceOfFile, longPlaceOfName, longSpan, parseLongBlock } from "./data/longout.js";
 import { WORLD_NAME, scopeRecords } from "./data/worlds.js";
 import { rollSquad } from "./data/roll.js";
@@ -70,7 +72,7 @@ const groundPop = (city, cap) => (WORLD === "arterra" ? (+cap > 0 ? Math.round(M
 import { gifPalette, gifWriter } from "./gif";
 import { shotBlob, shotWarm } from "./shot.js";
 import { DOCS, DOC_MOVED, TRAIT_DOC, TRAIT_FAM_DOC, POS_NAME } from "./docs.js";
-import { NAME_SUFFIX, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, titleCaseWord } from "./data/schema.js";
+import { NAME_SUFFIX, givenOf, personName, personProblem, placeProblem, cleanText, splitName, surnameFromCaps, surnameOf, titleCaseWord } from "./data/schema.js";
 import { CFG as ME_CFG, ME_DT, meRate, meRefInit, meTlInit, meTlStep, meTlWalk, meTlPark, meTlPack, ME_DEF_FORM, ME_MIND_PRICE, ME_STYLE_DEF, STYLE_PRESET, meStrategyOf, ME_ET_TICKS, ME_HALF_W, ME_INJURY, ME_INJ_SEASON, ME_MATCH_TICKS, ME_RED_WHY, ME_TPM, PITCH_L, PITCH_W, meAdded, meAddedMin, meBallStep, meDead, meDir, meFinalise, meGoalX, meInit, meMinute, meOther, mePickInjury, mePkInit, mePkLineUp, mePkNext, mePkResult, mePkSetup, mePkTaker, mePkTally, mePkTick, meSPShape, meShootout, meSub, meTick, ROLE_NAME, meStyleDef, meManagersPreMatch, meCelebT, ME_SIM_MIN, meAttrs, meBadgeFx, aerialOf } from "./engine";
 // AFTER the last import, deliberately: the harness builder strips everything up to and including
 // it, and a re-export sitting among the imports goes with them.
@@ -164,6 +166,39 @@ const recordsOf = (raw) => scopeRecords({ players: raw.players, managers: raw.ma
 // This universe's records, out of them all (src/data/worlds.js): everything below is built from these.
 const RECORDS_BUILT = recordsOf(RAW);
 let BUILT_NOW = RECORDS_BUILT;                                // ...and as the latest live patch has them
+// THE ARCHIVE BY RECORD (user, 6 December 2026: "Link the archive by record id"). A season file maps each name on its
+// boards to the player record it is (`ids`, written by test/archive-ids.mjs, and a file's own squads for one filed since),
+// the changelog carries a RID column, and a filed match keeps each man's record id. Every filed line is named by its
+// record as it stands, so a man renamed since reads under his new name and his seasons stay his. A name with no record
+// (a man since removed, or renamed before the records were kept) stays as filed. The records are the ones on screen, the
+// cart over them (REC_LIVE, set with curRecs), so a man renamed in the cart reads under his new name before it is sent.
+let REC_NAMES = null, REC_LIVE = null;
+const recOf = (rid) => { if (!rid) return null;
+  const src = REC_LIVE || BUILT_NOW;
+  if (REC_NAMES?.of !== src) REC_NAMES = { of: src, m: new Map(src.players.map(r => [r.id, r])) };
+  return REC_NAMES.m.get(rid) || null; };
+const recName = (rid) => { const r = recOf(rid); return r ? plainName(r.name) : null; };
+// A match report's short form: the given name's initial and the surname.
+const recShort = (rid) => { const r = recOf(rid); if (!r) return null; const g = givenOf(r); return (g ? g[0] + ". " : "") + surnameOf(r); };
+const relinkBoards = (boards, long, ids) => {
+  if (!ids) return;
+  for (const list of Object.values(boards || {})) for (const x of list) { const rid = ids[x.player]; if (rid) { x.rid = rid; x.player = recName(rid) || x.player; } }
+  for (const x of long || []) { const rid = ids[x.name]; if (rid) { x.rid = rid; x.name = recName(rid) || x.name; } }
+};
+// A file's own squads name their men by record: the map for a season filed without one.
+const sideIds = (doc) => ({ ...Object.fromEntries((doc?.sides || []).flatMap(x => (x.squad || []).filter(m => m[0] && m[1]).map(m => [m[1], m[0]]))), ...(doc?.ids || {}) });
+// A filed match's men by their records: their rows, and the scorers and assists the report names by the same men.
+const relinkResult = (r) => {
+  if (!r?.playerData) return r;
+  const full = new Map(), short = new Map();
+  for (const sd of ["home", "away"]) for (const p of r.playerData[sd] || []) {
+    const nm = recName(p.rid); if (!nm || nm === p.fullName) continue;
+    const sn = recShort(p.rid); full.set(p.fullName, nm); short.set(p.name, sn); p.fullName = nm; p.name = sn; }
+  if (!full.size) return r;
+  for (const k of ["scorers", "ogs"]) for (const sd of ["home", "away"]) for (const g of r[k]?.[sd] || []) {
+    if (full.has(g.full)) g.full = full.get(g.full); if (short.has(g.name)) g.name = short.get(g.name); if (short.has(g.assist)) g.assist = short.get(g.assist); }
+  return r;
+};
 // What was saved here and is not in those records yet, laid over them, dropped field by field once they carry it.
 const baseOver = (built) => {
   const pend = readPatch(PENDING_KEY);
@@ -224,7 +259,7 @@ const readSession = () => { try {
   return { token, login: String(o.login) };
 } catch { return null; } };
 // The record fields as the cart and the requests name them.
-const FIELD_LBL = { tier: "Tier", cup: "Cup", ovr: "Rating", nat: "Nationality", born: "Date Of Birth", badges: "Badges", retired: "Status", name: "Name", code: "Code", home: "Home Kit",
+const FIELD_LBL = { hof: "Hall Of Fame", died: "Died", tier: "Tier", cup: "Cup", ovr: "Rating", nat: "Nationality", born: "Date Of Birth", badges: "Badges", retired: "Status", name: "Name", code: "Code", home: "Home Kit",
                     away: "Away Kit", stadium: "Stadium", location: "City", formation: "Formation", style: "Style", manager: "Manager", squad: "Squad",
                     pos: "Positions", timeWasting: "Time Wasting", group: "League", file: "Sheet", removed: "Status",
                     legs: "Legs", up: "Promoted", down: "Relegated", playoff: "Playoff Places", cwc: "CWC Places", cws: "CWS Places", cupLegs: "Cup Legs", cupFixed: "Cup Bracket" };
@@ -3100,8 +3135,7 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       apl: "Antiqan Premier League", anc: "Antiqan National Cup", ncup: "Northern Cup", scup: "Southern Cup",
                       // Alemannia: the cup all four divisions enter.
                       afv: "AFV-Pokal",
-                      natl: "Nations League", eufa: "EUFA Championship", pfa: "PFA Championship",
-                      vafc: "VAFC Championship", conseaf: "CONSEAF Championship",
+                      natl: "Nations League",
                       // Filed under the year of the World Cup it qualifies FOR (the 1937 campaign, played in 1936, is
                       // wcq/1937). One competition with both conferences in it (user, 4 December 2026: "merge past WC
                       // qualifiers into a single competition"); 1935 and 1936 were filed a conference to a folder.
@@ -3124,10 +3158,8 @@ const pstatsYear = (yy) => (+yy >= 50 ? 1800 : 1900) + +yy;
 // Sorts a season within its year in the order it was played: the World Cup, the leagues and cups, the Club World Cup
 // and Shield, then the Nations League (Moukden and Kirin, 24 October 2026: "World Cup -> League = Cup -> CWC = CWS ->
 // Nations League -> WC Qualifiers"). Qualifiers file under the year of the tournament they feed and uxWhen plays them the
-// year before, after everything else that year. A continental championship comes after the league seasons and before the
-// Club World Cup, as a summer tournament does, and as the 1934 refresh made its changes (1 December 2026, "make sure
-// everything makes sense chronologically"); before, it sorted among the leagues by name.
-const PSTATS_KIND = { wc: 0, wcq: 0.5, eufa: 1.5, vafc: 1.5, pfa: 1.5, conseaf: 1.5, cwc: 2, cws: 2.5, natl: 3 };
+// year before, after everything else that year.
+const PSTATS_KIND = { wc: 0, wcq: 0.5, cwc: 2, cws: 2.5, natl: 3 };
 // WHAT AN INJURY IS CALLED on screen (user, 2 December 2026: "Lower Leg Fracture", and "use more common names for stuff
 // like ACL tears, MCL"): the name a football reader knows it by, in Title Case. The engine's own table (config.ts
 // ME_INJURY) keeps its part and label for the match feed; anything not named here is its part and label, capitalised.
@@ -3151,8 +3183,10 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
 const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", CRO: "Croblade", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
   : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI",
-  BRE: "Brestovi XI" };
+  BRE: "Brestovi XI", HEE: "Holy Evrian Empire", NMK: "Nordmark", ARL: "Arlbern", YMI: "Ymiria", USE: "U.S.E." };
 const formerName = (code) => FORMER_TEAMS[code] || code;
+// A side the sheets no longer carry keeps its badge wherever its name is printed (public/avium/badges/<CODE>.png), unlinked.
+const formerCrest = (code, size) => (FORMER_TEAMS[code] ? <TeamCrest team={{ code }} size={size} /> : <span className="ux-crest-gap" style={{ width: size }} />);
 // A former side's badge outlives its preset row, so a report naming one still gets its crest.
 const FORMER_BY_NAME = Object.fromEntries(Object.entries(FORMER_TEAMS).map(([c, n]) => [n, c]));
 // What a side was called in a season. A retconned side carries the name it went by in each (src/data/spells.js, `as`), and has
@@ -3246,21 +3280,13 @@ function seasonMVP(boards, only, pick) {
 function parseChangelog(text) {
   const rows = text.replace(/\r\n/g, "\n").split("\n").filter(r => r.trim()).map(r => r.split("\t"));
   return rows.slice(1)
-    .map(r => ({ season: r[0], comp: PSTATS_COMP[r[1]] || r[1], player: r[2], team: r[3], pos: r[4], old: +r[5], neu: +r[6], batch: (r[7] || "").trim() }))
+    .map(r => { const rid = (r[8] || "").trim() || null;
+      return { season: r[0], comp: PSTATS_COMP[r[1]] || r[1], player: recName(rid) || r[2], rid, team: r[3], pos: r[4], old: +r[5], neu: +r[6], batch: (r[7] || "").trim() }; })
     .filter(c => c.player && Number.isFinite(c.old) && Number.isFinite(c.neu));
 }
 // BATCH, when a row has one, names the refresh it belongs to: the 1935 refresh's rows each keep their own league as
 // COMPETITION, so a man's history shows the change under his league's season, and the Rating Changes page shows the
 // refresh as one batch (Moukden and Kirin, 14 October 2026: "one rebalance in the rebalance page").
-// hof.tsv: PLAYER / POS / NAT / CLUB / OVR / INDUCTED. The snapshot is what the Player
-// page falls back on once the man has left every preset; his career and changelog still come
-// from the archive like anyone else's.
-function parseHof(text) {
-  const rows = text.replace(/\r\n/g, "\n").split("\n").filter(r => r.trim()).map(r => r.split("\t"));
-  return rows.slice(1)
-    .map(r => ({ player: r[0], pos: r[1] || "", nat: r[2] || "", club: r[3] || "", ovr: +r[4] || null, inducted: r[5] || "" }))
-    .filter(h => h.player);
-}
 // A minute, written the way football writes it: 45+2 and 90+4 rather than 45 and 90. `add` is the
 // board, stamped beside the minute by the engine, so a stoppage-time goal can be told apart from
 // one on the whistle -- three in a row all reading 90' was the bug this fixes.
@@ -3507,14 +3533,7 @@ const INTL_COMPS = ARTERRA ? [{ name: "Arterra Cup", scope: "intl" }] : [
   { name: "Club World Cup", scope: "clubs" },
   { name: "Club World Shield", scope: "clubs" },
 ];
-// RETIRED COMPETITIONS, named outright because nothing in the roster generates them any more.
-// The four confederation championships were built off the conference column, which now carries the
-// two Avium conferences instead -- so CONFERENCE_NAMES no longer produces them and their thirteen
-// seasons apiece would drop off the rail entirely. They keep their own section under Miscellaneous:
-// no field, no roster, nothing but the record of what was played.
-const ARCHIVED_COMPS = ARTERRA ? [] : ["CONSEAF Championship", "EUFA Championship", "PFA Championship", "VAFC Championship"];
-const COMP_SCOPE = Object.fromEntries([...INTL_COMPS.map(c => [c.name, c.scope]),
-                                       ...ARCHIVED_COMPS.map(n => [n, "archive"])]);
+const COMP_SCOPE = Object.fromEntries(INTL_COMPS.map(c => [c.name, c.scope]));
 const railLeague = (t) =>
   (isIntlLeague(t.league) && (t.conference || CONF_BY_CODE.get(t.code))) || t.league;
 const TRIM_SIZES = [2, 4, 8, 16, 20, 24, 32, 36, 48];
@@ -3644,12 +3663,12 @@ const UX_HOME_PAGES = [["home", "Overview"], ["teams", "Teams"], ["players", "Pl
   ...(ARTERRA ? [] : [["finances", "Finances"]]), ["changes", "Rating Changes"]];
 // THE ARCHIVE'S COMPETITIONS (Competitions, 9 October 2026): what kind each is, the nation a domestic one belongs to, and
 // every name one goes by, for an address read before the archive's index has arrived.
-const UX_KINDS = [["league", "Leagues"], ["cup", "Cups"], ["intl", "International"], ["retired", "Retired"]];
-const uxKindOf = (c) => (ARCHIVED_COMPS.includes(c) ? "retired" : COMP_SCOPE[c] ? "intl" : Object.values(LEAGUE_CUPS).includes(c) || CONF_CUPS.has(c) ? "cup" : "league");
+const UX_KINDS = [["league", "Leagues"], ["cup", "Cups"], ["intl", "International"]];
+const uxKindOf = (c) => (COMP_SCOPE[c] ? "intl" : Object.values(LEAGUE_CUPS).includes(c) || CONF_CUPS.has(c) ? "cup" : "league");
 const uxNatOf = (c) => LEAGUE_NAT[c] || LEAGUE_NAT[Object.keys(LEAGUE_CUPS).find(l => LEAGUE_CUPS[l] === c)] || LEAGUE_NAT[CONF_CUPS.get(c)] || null;
-const UX_COMP_NAMES = [...new Set([...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS, ...Object.keys(LEAGUE_NAT), ...Object.values(LEAGUE_CUPS), ...CONF_CUPS.keys(), ...Object.values(PSTATS_COMP)])];
-// Head To Head pairs national sides in the international calendar and the retired championships, and clubs everywhere else.
-const uxH2hKindOf = (c) => ((COMP_SCOPE[c] && COMP_SCOPE[c] !== "clubs") || ARCHIVED_COMPS.includes(c) ? "nt" : "clubs");
+const UX_COMP_NAMES = [...new Set([...INTL_COMPS.map(c => c.name), ...Object.keys(LEAGUE_NAT), ...Object.values(LEAGUE_CUPS), ...CONF_CUPS.keys(), ...Object.values(PSTATS_COMP)])];
+// Head To Head pairs national sides in the international calendar, and clubs everywhere else.
+const uxH2hKindOf = (c) => (COMP_SCOPE[c] && COMP_SCOPE[c] !== "clubs" ? "nt" : "clubs");
 // A stage reached as a rank, the further the lower: a winner 1, a runner-up 2, a round of sixteen 16, a group 100.
 const uxStageRank = (st) => {
   const s = String(st || "");
@@ -3664,7 +3683,8 @@ const uxTitle = (x) => String(x || "").replace(/(^|[\s-])([a-z])/g, (_, a, c) =>
 // The Players page (FM's Player Search): three views of the same men, and the age bands and position groups it filters on.
 // An open club bench place has no group to show (positions.js SUB).
 const labTxt = (l) => (l === SUB ? "–" : l);
-const UX_PS_VIEWS = [["career", "Career"], ["season", "Season"]];
+const UX_PS_VIEWS = [["career", "Career"], ["season", "Season"], ["retired", "Retired"]];
+const UX_MG_VIEWS = [["active", "Active"], ["retired", "Retired"]];
 const UX_AGES = [["", "All Ages"], ["u21", "Under 21"], ["u23", "Under 23"], ["24", "24 To 29"], ["30", "30 And Over"]];
 const uxAgeOk = (k, a) => !k || (a != null && (k === "u21" ? a < 21 : k === "u23" ? a < 23 : k === "24" ? a >= 24 && a <= 29 : a >= 30));
 const UX_POS_GROUPS = [["GK", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
@@ -3676,10 +3696,10 @@ const UX_SEATS = [["", "All Seats"], ["club", "Clubs"], ["nt", "National Teams"]
 // A list table's row height (ux-tbl's): the Players table draws only the rows in view, and arrow keys keep the picked
 // row in view.
 const UX_ROW_H = 24;
-// The titles still contested: the four confederation championships are retired (ARCHIVED_COMPS).
+// The titles contested.
 const UX_TITLES = ARTERRA ? [WORLD_CUP] : ["World Cup", "Nations League", "Club World Cup", "Club World Shield"];
-// A national side's honours: every title it can win, the retired championships with them, in this order.
-const UX_HONOURS = ARTERRA ? [WORLD_CUP] : ["World Cup", "Nations League", ...ARCHIVED_COMPS];
+// A national side's honours: every title it can win, in this order.
+const UX_HONOURS = ARTERRA ? [WORLD_CUP] : ["World Cup", "Nations League"];
 // The home's Leaders, in FM's order and words. GA (goals and assists) and GP (appearances) are added up from the boards.
 // Everything but appearances is per game (the user, 28 November 2026: "some of these should be per-game (with a game
 // quota as % of season ofc)", then "...not goals, assists, goal contributions?").
@@ -4103,9 +4123,8 @@ function UxLightbox({ name, sub, onClose, children }) {
         <svg className="ux-i" viewBox="0 0 24 24" aria-hidden="true">{UX_ICON.close}</svg></button>
     </div>);
 }
-// What a nation's international honours are read off: the international calendar less its qualifiers, and the
-// retired championships.
-const REG_HONOUR_COMPS = [...INTL_COMPS.filter(c => !/Qualifiers$/.test(c.name)).map(c => c.name), ...ARCHIVED_COMPS];
+// What a nation's international honours are read off: the international calendar less its qualifiers.
+const REG_HONOUR_COMPS = INTL_COMPS.filter(c => !/Qualifiers$/.test(c.name)).map(c => c.name);
 // A team's nation: a national side is its own code, a club the nation its sheet names.
 const nationCodeOf = (t) => (!t ? null : isIntlLeague(t.league) ? t.code : t.nat || LEAGUE_NAT[t.league] || null);
 const confLabel = (c) => (!c ? null : /conference/i.test(c) ? c : c + " Conference");
@@ -4133,6 +4152,10 @@ class ArchMap extends Map {
   set(k, x) { this.sync(); return super.set(k, x); }
 }
 const archKey = (s) => { const k = pFold(String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim()); return CLUB_WAS.get(k) || k; };
+// A side's own history counts only the side itself: a former nation filed under it (the Holy Evrian Empire under
+// Alemannia, Calveria under the E.S.U.) shares its head-to-heads and its record against others, never its seasons or titles.
+const histKey = (s) => { const n = String(s || "").replace(/\*+/g, "").replace(/\s*\([A-Za-z]{1,3}\)\s*$/, "").trim();
+  return FORMER_BY_NAME[n] ? "former:" + pFold(n) : archKey(n); };
 setClubWas(RECORDS.teams);
 // The latest CWC and CWS winners, in the next CWC as holders (zonesOf, in the app).
 const HOLDERS_NOW = (() => { const ys = Object.keys(CWC_HOLDERS).map(Number); return new Set(ys.length ? (CWC_HOLDERS[Math.max(...ys)] || []).map(archKey) : []); })();
@@ -4182,7 +4205,7 @@ function confTables(text) {
   return out.filter(t => t.rows.length);
 }
 // The records a report gives only as table lines, each team's added up by its archive key: every table of a stage filed
-// with none of its matches (the 1932 and 1933 confederation championships' groups), and the whole report when it lists
+// with none of its matches, and the whole report when it lists
 // no matches at all (the oldest league seasons, final tables alone). A final table over matches the report lists is a
 // summary of them and does not count.
 function reportTableRecs(text) {
@@ -4229,13 +4252,13 @@ function confLine(text, key) {
   }
   return null;
 }
-function archResult(text, name) {
-  const key = archKey(name);
+function archResult(text, name, kf = archKey) {
+  const key = kf(name);
   const F = parseSeasonReport(text).final;
   if (F && F.body.length) {
     const col = (re) => F.head.findIndex(h => re.test(String(h).trim()));
     const ti = col(/^(team|club)$/i), pi = col(/^(#|pos|position)$/i);
-    const i = ti < 0 ? -1 : F.body.findIndex(r => archKey(r[ti]) === key);
+    const i = ti < 0 ? -1 : F.body.findIndex(r => kf(r[ti]) === key);
     if (i >= 0) {
       const r = F.body[i], at = (re) => { const j = col(re); return j >= 0 ? r[j] : null; };
       return { league: true, pos: (pi >= 0 && parseInt(r[pi], 10)) || i + 1, of: F.body.length,
@@ -4249,7 +4272,7 @@ function archResult(text, name) {
     if (!L.trim().startsWith("|")) continue;
     const cs = L.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
     const vs = /\svs\.?\s/i.test(cs[0]), sides = vs ? cs[0].split(/\s+vs\.?\s+/i) : cs;
-    const hit = sides.findIndex(c => archKey(c) === key);
+    const hit = sides.findIndex(c => kf(c) === key);
     const stage = h3 || h2;
     if (hit < 0 || /standing|statistic|scorer|award|team of|final table/i.test(stage)) continue;
     last = { h2, stage, won: vs && /^\*\*.*\*\*$/.test(sides[hit].trim()) };
@@ -4273,8 +4296,8 @@ function archResult(text, name) {
       if (!L.trim().startsWith("|")) continue;
       const cs = L.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(c => c.trim());
       // The final table, or since the conferences were merged into one report (4 December 2026) a table per conference.
-      if (/group/i.test(a) && !/^round\b/i.test(b) && /^\d+$/.test(cs[0])) table.push({ pos: +cs[0], key: archKey(cs[1].replace(/\*/g, "")), t: b });
-      if (/play-?off/i.test(b) && /\svs\.?\s/i.test(cs[0])) for (const sd of cs[0].split(/\s+vs\.?\s+/i)) po.push({ key: archKey(sd.replace(/\*/g, "")), won: /^\*\*.*\*\*$/.test(sd.trim()) });
+      if (/group/i.test(a) && !/^round\b/i.test(b) && /^\d+$/.test(cs[0])) table.push({ pos: +cs[0], key: kf(cs[1].replace(/\*/g, "")), t: b });
+      if (/play-?off/i.test(b) && /\svs\.?\s/i.test(cs[0])) for (const sd of cs[0].split(/\s+vs\.?\s+/i)) po.push({ key: kf(sd.replace(/\*/g, "")), won: /^\*\*.*\*\*$/.test(sd.trim()) });
     }
     if (!po.length) return null;
     const mine = po.find(x => x.key === key);
@@ -4285,9 +4308,9 @@ function archResult(text, name) {
   }
   function stageOf(x) {
     let stated = false;
-    for (const [lab, st] of MEDALS) { const n = reportMedal(text, lab); if (n) stated = true; if (n && archKey(n) === key) return st; }
+    for (const [lab, st] of MEDALS) { const n = reportMedal(text, lab); if (n) stated = true; if (n && kf(n) === key) return st; }
     if (stated && /^(grand\s+)?final$|3rd|third/i.test(x.stage)) return "Final";   // reached it, holds no medal
-    if (/^(grand\s+)?final$/i.test(x.stage)) { const w = tournWinner(text); return !w ? "Final" : archKey(w) === key ? "Winner" : "Runner-up"; }
+    if (/^(grand\s+)?final$/i.test(x.stage)) { const w = tournWinner(text); return !w ? "Final" : kf(w) === key ? "Winner" : "Runner-up"; }
     if (/3rd|third/i.test(x.stage)) return x.won ? "Third" : "Fourth";
     if (/group/i.test(x.h2) || /^(group\b|round\s+\d+$)/i.test(x.stage)) return "Group Stage";
     return x.stage;
@@ -9654,7 +9677,7 @@ export default function App() {
     if ((tab !== "leagues" && tab !== "live" && tab !== "editor") || pstats) return;
     let dead = false;
     (async () => {
-      const seasons = [], changelog = [], hof = [], winnersRaw = [], trades = [], finance = [];
+      const seasons = [], changelog = [], winnersRaw = [], trades = [], finance = [];
       // The seasons: one file each (src/data/seasonfile.js), their boards read off the archive's index at once and their
       // reports fetched when opened. A season's id stays its old .tsv name, which every page keys on.
       const index = await fetch(PSTATS_DIR + "index.json", NO_STALE).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -9662,9 +9685,11 @@ export default function App() {
         const m = f.match(/^(.+)\/(?:(\d{2})-(\d{2})|(\d{4}))\.json$/i);
         if (!m) continue;
         const yr = m[4] ? +m[4] : pstatsYear(m[3]), tsv = e.st ? seasonTsv({ stats: e.st }) : null;
+        const boards = tsv ? parseStatBoards(tsv) : {}, long = tsv ? parseLongBlock(tsv) : null;
+        relinkBoards(boards, long, e.ids);
         seasons.push({ id: f.replace(/\.json$/i, ".tsv"), md: !!e.r, matches: !!e.m, comp: PSTATS_COMP[m[1]] || m[1].toUpperCase(),
                        season: m[4] || (m[2] + "/" + m[3]), ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1),
-                       boards: tsv ? parseStatBoards(tsv) : {}, ...(tsv ? { long: parseLongBlock(tsv) } : null) });
+                       boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null) });
       }
       await Promise.all(PSTATS_HERE.map(async (f) => {
         if (/\.(md|json)$/i.test(f)) return;                      // seasons come off the index
@@ -9675,7 +9700,6 @@ export default function App() {
         const text = await res.text();
         if (/(^|\/)changelog\.tsv$/i.test(f)) { changelog.push(...parseChangelog(text)); return; }
         if (/(^|\/)winners\.tsv$/i.test(f)) { winnersRaw.push([f.split("/")[0], text]); return; }
-        if (/(^|\/)hof\.tsv$/i.test(f)) { hof.push(...parseHof(text)); return; }
         if (/^trades\.tsv$/i.test(f)) { trades.push(...parseTrades(text)); return; }
         if (/^finance\.tsv$/i.test(f)) { finance.push(...parseLedger(text)); return; }
       }));
@@ -9719,7 +9743,7 @@ export default function App() {
       if (dead) return;
       seasons.sort((a, b) => a.ord - b.ord || a.comp.localeCompare(b.comp));   // chronological, as the changelog is
       if (Object.keys(mdSeed).length) setLgMd(m => ({ ...mdSeed, ...m }));
-      setPstats({ seasons, changelog, hof, trades, finance });
+      setPstats({ seasons, changelog, trades, finance });
     })();
     return () => { dead = true; };
   }, [tab, pstats]);
@@ -9785,13 +9809,11 @@ export default function App() {
     const natNames = new Map(intl.map(tm => [tm.code, tm.name]));
     const allClubs = worldTeams.filter(tm => !isIntlLeague(tm.league));
     const scopeTeams = (sc) => sc === "intl" ? intl : sc === "clubs" ? allClubs : intl.filter(tm => railLeague(tm) === sc);
-    // INTL_COMPS and ARCHIVED_COMPS are already this universe's own: Avium's calendar, or the Arterra Cup.
+    // INTL_COMPS is already this universe's own: Avium's calendar, or the Arterra Cup.
     return [
       ...INTL_COMPS.map(c => { const ts = scopeTeams(c.scope);
         return { name: c.name, intl: true, scope: c.scope, nTeams: ts.length, avg: avgOf(ts),
                  caption: c.scope === "intl" || c.scope === "clubs" ? "International" : c.scope }; }),
-      ...ARCHIVED_COMPS.map(n =>
-        ({ name: n, intl: false, arch: true, scope: "archive", nTeams: 0, avg: 0, caption: "Retired" })),
       ...clubLeagues.map(l => { const ts = worldTeams.filter(tm => tm.league === l), nat = natNames.get(LEAGUE_NAT[l]);
         // The tier is the section the card sits in, so the caption carries the nation alone; a
         // league with no nation of its own -- the pool -- says how many clubs it holds.
@@ -10712,7 +10734,8 @@ export default function App() {
     return { avium: nts.filter(t => t.league === AVIUM_LEAGUE).map(t => [t.code, t.name]).sort(byName),
              arterra: nts.filter(t => t.league === ARTERRA_LEAGUE).map(t => [t.code, t.name]).sort(byName),
              other: [...new Set(RECORDS_BUILT.players.map(r => r.nat).filter(c => c && !named.has(c)))].sort().map(c => [c, c]),
-             name: new Map(nts.map(t => [t.code, t.name])) };
+             // A former nation (Arlbern, Slytlia) is named too, for the men and managers who still carry its code.
+             name: new Map([...Object.entries(FORMER_TEAMS), ...nts.map(t => [t.code, t.name])]) };
   }, []);
   const artNats = useMemo(() => new Set(natOptions.arterra.map(([c]) => c)), [natOptions]);
   // Every preset team rebuilt from these records exactly as the load builds them; the ones that changed go onto the
@@ -10726,7 +10749,16 @@ export default function App() {
       return { ...n, strategy: { ...(n.strategy || {}) }, squad: n.squad ? n.squad.map(p => ({ ...p })) : null }; }));
     for (const [was, n] of moved) if (n.id !== was) { setReg(r => (r.team === was ? { ...r, team: n.id } : r)); }
   };
-  const commitDraft = (d) => { saveDraft(d); showRecords(applyDraft(recBase, d)); };
+  // A player's name is his alone (src/data/schema.js recordProblems: the archive, careers and pages join a man under his
+  // name). A rename onto another player's name is refused where it is made (user, 6 December 2026: a historical man renamed
+  // Jim Milton opened the Jim Milton in play), instead of the page taking the other man and the send failing later.
+  const commitDraft = (d) => {
+    const next = applyDraft(recBase, d), was = new Map(applyDraft(recBase, draft).players.map(r => [r.id, r.name]));
+    const fold = (n) => String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), held = new Map();
+    for (const r of next.players) { const k = fold(r.name); held.set(k, (held.get(k) || 0) + 1); }
+    const clash = next.players.find(r => was.get(r.id) !== r.name && held.get(fold(r.name)) > 1);
+    if (clash) { uxToast(`Name Taken: ${fullDisplayName(clash.name)}`); return; }
+    saveDraft(d); showRecords(next); };
   const styleKeyOf = (label) => Object.keys(STYLE_LBL).find(k => STYLE_LBL[k].toLowerCase() === String(label || "").trim().toLowerCase()) || null;
   // A squad's places (src/data/positions.js slotLabels): the eleven's positions, then each bench place's group.
   // club: a club's squad, whose bench keeps its old five first (src/data/positions.js); a national side's mirrors its eleven.
@@ -10747,7 +10779,17 @@ export default function App() {
   };
   // TRANSFERS. Where each man is now (the records with the cart over them), the position he plays (for placing a
   // signing), and the squad moves themselves (src/data/squads.js): a starter leaving is replaced from his side's bench.
-  const curRecs = useMemo(() => { const r = applyDraft(recBase, draft); setNicks(r.players); setClubWas(r.teams); return r; }, [recBase, draft]);
+  const curRecs = useMemo(() => { const r = applyDraft(recBase, draft); REC_LIVE = r; setNicks(r.players); setClubWas(r.teams); return r; }, [recBase, draft]);
+  // The archive as loaded follows the cart too (THE ARCHIVE BY RECORD): a line linked to a record is renamed when the cart
+  // renames him, and back when the change leaves the cart.
+  useEffect(() => {
+    if (!pstats) return;
+    let hit = false;
+    const fix = (x, k) => { const nm = x.rid && recName(x.rid); if (nm && nm !== x[k]) { x[k] = nm; hit = true; } };
+    for (const s of pstats.seasons) { for (const list of Object.values(s.boards || {})) for (const x of list) fix(x, "player"); for (const x of s.long || []) fix(x, "name"); }
+    for (const c of pstats.changelog || []) fix(c, "player");
+    if (hit) setPstats(p => ({ ...p, seasons: [...p.seasons], changelog: [...(p.changelog || [])] }));
+  }, [curRecs, pstats]);
   // Who is hidden, and whether this person sees them (DESIGN.md, The ANCC): the men at a college, from all but the overseer.
   // THE COLLEGE DRAFT (DESIGN.md, The ANCC, The draft): the drafts as the server keeps them (src/data/drafts.json), the one
   // being run, and the clubs in it this editor picks for. Its board is the Editor's Draft page, for the overseer and the
@@ -11031,6 +11073,7 @@ export default function App() {
       </span>);
     }
     if (c.field === "retired") return <span className={c.to ? "ux-chg-dn" : undefined}>{c.to ? "Retired" : "Active"}</span>;
+    if (c.field === "hof") return <span style={mono}>{c.to || "–"}</span>;
     if (c.field === "removed") return <span className={c.to ? "ux-chg-dn" : undefined}>{c.to ? "Removed" : "Kept"}</span>;
     if (c.field === "pos") return pair(posText(c.from) || "–", posText(c.to) || "–", true);
     if (!Array.isArray(c.to) && !Array.isArray(c.from)) return pair(String(c.from ?? "–"), String(c.to ?? "–"));
@@ -11158,7 +11201,7 @@ export default function App() {
     const pad = (w, k) => <span key={k} style={{ flexShrink: 0, width: w }} />;
     const side = (raw, right) => {
       const nm = strip(raw), won = /\*\*/.test(raw || ""), tm = teamByName.get(nm);
-      const crest = tm || { code: FORMER_BY_NAME[nm] || "" };
+      const crest = FORMER_BY_NAME[nm] ? { code: FORMER_BY_NAME[nm] } : tm || { code: "" };
       const name = <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: won ? 700 : 400, color: won ? "var(--ui-text)" : undefined }}>{nm}</span>;
       return (
         <span onClick={() => tm && openTeam(tm)} className={tm ? "cell-link" : undefined}
@@ -11216,7 +11259,7 @@ export default function App() {
                 <td key={j} className={tm ? "cell-link" : undefined} onClick={() => tm && openTeam(tm)}
                      style={{ ...tdCell, fontSize: 11, cursor: tm ? "pointer" : "default" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
-                    <TeamCrest team={tm || { code: FORMER_BY_NAME[nm] || "" }} size={18} />
+                    <TeamCrest team={FORMER_BY_NAME[nm] ? { code: FORMER_BY_NAME[nm] } : tm || { code: "" }} size={18} />
                     <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 400, color: "var(--ui-text)" }}>{nm}</span>
                   </span></td>); }
               return <td key={j} style={{ ...tdCell, fontSize: 11, whiteSpace: "nowrap", color: j === 0 ? "var(--chrome-muted)" : undefined,
@@ -12728,6 +12771,17 @@ export default function App() {
 
   // ...and the men on no team at all: released players the records keep as free agents (a retired man is out). Each
   // carries his record ID, so his page offers the editor like anyone else's.
+  // THE RETIRED (user, 6 December 2026: "Add retired as a filter to Ages, and make the old Hall of Fame a status
+  // instead"): every man the records keep as retired in this world, as the list carries a man, his record with him; the
+  // Hall of Fame is those of them with an induction year.
+  const uxRetired = useMemo(() => {
+    const art = new Set(natOptions.arterra.map(([c]) => c));
+    return applyDraft(recBase, draft).players.filter(r => r.retired && (world === "arterra") === art.has(r.nat)).map(r => {
+      const nm = fullDisplayName(r.name);
+      return { name: nm, fullName: nm, ovr: r.ovr, pos: (r.pos || []).join("/") || "?", nationality: natOptions.name.get(r.nat) || r.nat, natCode: r.nat,
+               capped: false, clubs: [], clubSkill: 0, natSkill: 0, rid: r.id, ret: r };
+    });
+  }, [recBase, draft, world, natOptions]);
   const freeAgents = useMemo(() => {
     const recs = applyDraft(recBase, draft), on = new Set(recs.teams.flatMap(t => t.squad.map(v => idOf(v)).filter(Boolean)));
     const art = new Set(natOptions.arterra.map(([c]) => c));
@@ -12753,13 +12807,21 @@ export default function App() {
     const art = new Set(natOptions.arterra.map(([c]) => c));
     return applyDraft(recBase, draft).managers.map(r => {
       const name = fullDisplayName(r.name), key = pFold(name), st = seats.get(key) || { club: null, nt: null }, side = st.club || st.nt;
-      return { id: r.id, name, key, ovr: r.ovr, nat: r.nat, born: r.born || null, club: st.club, nt: st.nt,
+      return { id: r.id, name, key, ovr: r.ovr, nat: r.nat, born: r.born || null, club: st.club, nt: st.nt, retired: !!r.retired, player: r.player || null,
                // His side's style; a manager out of work, the style on his record (a sheet's name, as the teams carry it).
                style: side?.style || (r.style ? Object.keys(STYLE_LBL).find(k => STYLE_LBL[k] === r.style) || null : null),
                world: side ? worldOf(side) : art.has(r.nat) ? "arterra" : "avium" };
     });
   }, [teams, recBase, draft, natOptions]);
   const uxMgrBy = useMemo(() => new Map(uxManagers.map(m => [m.key, m])), [uxManagers]);
+  // A MAN WHO PLAYED AND MANAGED (user, 6 December 2026: "For managers who used to be players, merge their player and
+  // manager pages somehow?"): his manager record names his player record, and each page carries the other as a tab.
+  const uxMgrOfPlayer = useMemo(() => new Map(uxManagers.filter(m => m.player).map(m => [m.player, m])), [uxManagers]);
+  const uxPlayerOfMgr = (m) => { if (!m?.player) return null;
+    const r = applyDraft(recBase, draft).players.find(x => x.id === m.player); return r ? fullDisplayName(r.name) : null; };
+  // His player page from his manager page: a retired man too, whom the players list keeps apart.
+  const openPlayerPage = (name) => { if (!name) return;
+    setReg({ ...REG_HOME, sec: "players" }); setLgComp(LG_ALL_PLAYERS); setLgSub("players"); setLgSeason(null); setPlayerOpen(name); setTab("leagues"); };
   // A manager's page, from wherever his name is shown.
   const openManager = (m) => {
     if (!m) return;
@@ -12785,16 +12847,38 @@ export default function App() {
     const next = stamp && sidesMoved(recBase, recs).length ? withSpells(recBase, recs, stamp) : recBase;
     return new Map((ARTERRA ? [] : managerHistory(next.teams)).map(h => [h.side || "former:" + (h.former.key || h.former.code), { ...h, cuts: h.spells.map(([m, p]) => [m, point(p)]) }]));
   }, [pstats, recBase, draft]);
-  // The manager a side had in an archive season: its listed one where it has a history, else its manager now; nobody
-  // before tracking began, or in a spell nobody recorded.
+  // THE SIDES A MANAGER RAN BEFORE TRACKING BEGAN, as the season files name them (the World Cups of 1900-1931): his name,
+  // folded, to each side he led there, a side the sheets carry as itself and a former nation as its name.
+  const uxFiledSides = useMemo(() => {
+    const out = new Map(), byArch = new Map(teams.map(t => [archKey(t.name), t]));
+    for (const s of pstats?.seasons || []) {
+      if (!s.mgrs || uxYearOf(s) >= TRACKED_FROM) continue;
+      for (const [side, name] of Object.entries(s.mgrs)) {
+        const code = FORMER_BY_NAME[side];
+        const t = !name ? null : code ? { name: side, code, league: AVIUM_LEAGUE, rkey: "former:" + code, former: true } : byArch.get(archKey(side)) || null;
+        if (!t) continue;
+        const k = pFold(name); let m = out.get(k); if (!m) out.set(k, m = new Map());
+        if (!m.has(t.rkey)) m.set(t.rkey, t);
+      }
+    }
+    return out;
+  }, [pstats, teams]);
+  // The manager a side had in an archive season: its listed one where it has a history, else its manager now; before
+  // tracking began, the one the season's file names (the World Cups of 1900-1931), else nobody; nobody in a spell nobody
+  // recorded. uxMgrFiled gives the name as filed, for a manager with no record.
+  const uxMgrFiled = (x, name) => (x?.mgrs && name ? x.mgrs[name] || null : null);
   const uxMgrAt = (t, x) => {
-    if (!t || !x || uxYearOf(x) < TRACKED_FROM) return null;
+    if (!t || !x) return null;
+    if (uxYearOf(x) < TRACKED_FROM) {
+      const nm = x.mgrs ? uxMgrFiled(x, t.name) || Object.entries(x.mgrs).find(([k]) => k !== t.name && !FORMER_BY_NAME[k] && teamByArch.get(archKey(k)) === t)?.[1] : null;
+      return nm ? uxMgrBy.get(pFold(nm)) || null : null;
+    }
     const h = uxTenures.get(t.rkey);
     if (h) { const w = uxWhen(x); let id = null; for (const [m, c] of h.cuts) if (w > c) id = m; return id ? uxMgrById.get(id) || null : null; }
     return t.manager ? uxMgrBy.get(pFold(t.manager)) || null : null;
   };
-  // Every side a manager has run since tracking began: his sides now and each listed side that names him. A side the
-  // sheets no longer carry stands in as its name.
+  // Every side a manager has run: his sides now, each listed side that names him, and the sides the files before tracking
+  // name him at. A side the sheets no longer carry stands in as its name.
   const uxMgrSides = (m) => {
     const out = new Map();
     for (const t of [m.club, m.nt]) if (t) out.set(t.rkey, t);
@@ -12803,6 +12887,7 @@ export default function App() {
         : { name: h.former.name, code: h.former.code, as: h.former.as, league: h.former.nt ? AVIUM_LEAGUE : null, rkey: k, former: true };
       if (t) out.set(k, t);
     }
+    for (const [k, t] of uxFiledSides.get(m.key) || []) if (!out.has(k)) out.set(k, t);
     return [...out.values()];
   };
   // A player's transfer value (src/data/value.js): his position, club and league strength off the records with the cart
@@ -12934,11 +13019,11 @@ export default function App() {
   // Same guard as the nation filter: a club that leaves the roster would otherwise strand the
   // list empty with no way back. "FA" is not a club and is always valid.
   useEffect(() => {
-    if (!playerClubs.length || !playerClubFilter || playerClubFilter === "FA" || playerClubFilter === "HOF") return;
+    if (!playerClubs.length || !playerClubFilter || playerClubFilter === "FA") return;
     if (!playerClubs.some(([, cs]) => cs.includes(playerClubFilter))) setPlayerClubFilter("");
   }, [playerClubs, playerClubFilter]);
   // Every team has its page in the Registry's Nations section, from wherever it is named.
-  const openTeam = (t0) => { if (!t0) return;
+  const openTeam = (t0) => { if (!t0 || t0.former) return;
     const t = teams.find(x => x.id === t0.id) || t0;               // a saved tournament can hold a copy
     if (worldOf(t) !== world) setWorld(worldOf(t));
     regGo({ nation: nationCodeOf(t), team: t.id }); };
@@ -12955,6 +13040,9 @@ export default function App() {
     setLgComp(LG_ALL_PLAYERS); setLgSub("players"); setLgSeason(null);
     setPlayerOpen(name); setTab("leagues"); };
   const natTeamByCode = useMemo(() => new Map(teams.filter(t => isIntlLeague(t.league)).map(t => [t.code, t])), [teams]);
+  // A man's country by its code: its national side, or a nation gone since (Arlbern, the U.S.E.) as a former side, its
+  // badge shown and nothing opened.
+  const natSideOf = (code) => (code ? natTeamByCode.get(code) || (FORMER_TEAMS[code] ? { id: null, code, name: FORMER_TEAMS[code], former: true } : null) : null);
   const teamByName = useMemo(() => { const m = new Map(teams.map(t => [t.name, t]));
     for (const t of teams) for (const f of (t.rkey && recTeam.get(t.rkey)?.formerly) || []) if (!m.has(f)) m.set(f, t);
     return m; }, [teams, recTeam]);
@@ -13023,6 +13111,24 @@ export default function App() {
   // those rows pointed at the wrong man. playerIndex is keyed by fullName throughout; this map was
   // the one place that disagreed.
   const playerByName = useMemo(() => new Map(playerIndex.map(p => [p.fullName || p.name, p])), [playerIndex]);
+  // EVERY PAGE FOLLOWS ITS RECORD (user, 6 December 2026: "I renamed Hieronymus Schott and his page didnt fucking follow
+  // him", then "AND MANAGERS. AND TEAMS." and "ANYTHING THATS EDITABLE NEEDS TO BE THE SAME AFTER IT IS EDITED!"). A page
+  // is opened and addressed by its record: a player's and a manager's address carry the record id after the name, a
+  // side's after its code, and a page whose name or code changes under it moves to the record's new one. An address
+  // from before still opens by name or code, a league by any name in its `formerly`.
+  const plIds = useMemo(() => {
+    const byName = new Map(), byRid = new Map();
+    const put = (nm, rid) => { if (!nm || !rid) return; if (!byName.has(nm)) byName.set(nm, rid); if (!byRid.has(rid)) byRid.set(rid, nm); };
+    for (const t of teams) for (const e of t.squad || []) if (e) put(e.fullName || e.name, e.rid);
+    for (const p of freeAgents) put(p.fullName || p.name, p.rid);
+    for (const p of uxRetired) put(p.fullName, p.rid);
+    return { byName, byRid };
+  }, [teams, freeAgents, uxRetired]);
+  // A league by a name it had, as the build now names it.
+  const compNow = (name) => { if (!name || UX_COMP_NAMES.includes(name)) return name;
+    const l = (BUILT_NOW.leagues || []).find(x => (x.formerly || []).includes(name)); return l && UX_COMP_NAMES.includes(l.name) ? l.name : null; };
+  const compBySlug = (slug) => UX_COMP_NAMES.find(c => compSlug(c) === slug)
+    || compNow((BUILT_NOW.leagues || []).flatMap(l => l.formerly || []).find(n => compSlug(n) === slug) || null);
   // ── THE ADDRESS BAR ─────────────────────────────────────────────────────────────────────────
   // The URL is read off the state that draws the page, never kept beside it, so it cannot drift
   // from what is on screen. Opening a page pushes an entry; stepping through a season's rounds
@@ -13131,10 +13237,10 @@ export default function App() {
   const compSlug = (c) => DIR_SLUG[c] || urlSlug(c);
   // Every competition a world's rail can carry, so an address can name one from the other world.
   const compsOf = (w) => [LG_ALL_NATS, LG_ALL_CLUBS, LG_ALL_PLAYERS,
-    ...(w === WORLD ? [...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS] : []),
+    ...(w === WORLD ? INTL_COMPS.map(c => c.name) : []),
     ...new Set(teams.filter(t => inWorld(t, w) && t.league && !isIntlLeague(t.league)).map(t => t.league))];
   // The faces a competition has: the same list its header draws chips for, default first.
-  const facesOf = (c) => c === LG_ALL_PLAYERS ? ["players", "managers", "changelog", "hof"]
+  const facesOf = (c) => c === LG_ALL_PLAYERS ? ["players", "managers", "changelog"]
     : lgIsDir(c) ? ["teams"]
     : COMP_SCOPE[c] ? ["seasons", "winners"]
     : ["teams", "players", "seasons", ...(LEAGUE_CUPS[c] ? ["cup"] : []), "winners"];
@@ -13171,7 +13277,7 @@ export default function App() {
     // with the earlier view's own address under it.
     if (tab === "leagues" && reg.sec === "nations") {
       const tm = reg.team ? teams.find(x => x.id === reg.team) : null;
-      if (tm) { segs.push(isIntlLeague(tm.league) ? "national-teams" : "clubs", String(tm.code || urlSlug(tm.name)).toLowerCase());
+      if (tm) { segs.push(isIntlLeague(tm.league) ? "national-teams" : "clubs", String(tm.code || urlSlug(tm.name)).toLowerCase() + (/^t\d+$/.test(tm.rkey || "") ? "-" + tm.rkey : ""));
                 if (reg.tab === "history" || reg.tab === "honours") segs.push("history"); else if (reg.tab === "finances") segs.push("finances"); }
       else if (reg.nation) segs.push("nations", reg.nation.toLowerCase());
     }
@@ -13182,14 +13288,13 @@ export default function App() {
     if (tab === "leagues" && reg.sec === "managers") {
       segs.push("managers");
       const m = reg.mgr ? uxManagers.find(x => x.id === reg.mgr) : null;
-      if (m) { segs.push(urlSlug(m.name)); if (reg.tab === "history" && (m.club || m.nt)) segs.push("history"); }
+      if (m) { segs.push(urlSlug(m.name) + "-" + m.id); if (reg.tab === "history" && (m.club || m.nt)) segs.push("history"); }
     }
     if (tab === "leagues" && reg.sec === "players") {
       segs.push("players");
       if (lgSubEff === "changelog") { segs.push("rating-changelog"); if (clOpen) segs.push(urlSlug(clOpen.replace("\u0000", " "))); }
-      else if (lgSubEff === "hof") { segs.push("hall-of-fame"); if (playerOpen) segs.push(urlSlug(playerOpen)); }
-      else if (playerOpen) segs.push(urlSlug(playerOpen));
-      if (playerOpen && (lgSubEff === "players" || lgSubEff === "hof") && reg.tab === "history") segs.push("history");
+      else if (playerOpen) { const rid = plIds.byName.get(playerOpen); segs.push(urlSlug(playerOpen) + (rid ? "-" + rid : "")); }
+      if (playerOpen && lgSubEff === "players" && reg.tab === "history") segs.push("history");
     }
     // Competitions: its Overview; Head To Head and its two sides; a year; a competition's page (a season by its own name,
     // then the stage on show and the round in Results, each when it is not the first).
@@ -13212,11 +13317,38 @@ export default function App() {
       if (sl) { segs.push(urlSlug(sl.name)); if (T_VIEW_SLUG[tView]) segs.push(T_VIEW_SLUG[tView]); }
     }
     // Play Match: the fixture, by its two sides' names.
-    if (tab === "live" && meView === "setup") { const h = teamById(lmH), a = teamById(lmA); if (h && a) segs.push(urlSlug(h.name), urlSlug(a.name)); }
+    if (tab === "live" && meView === "setup") { const h = teamById(lmH), a = teamById(lmA), at = (t) => urlSlug(t.name) + (/^t\d+$/.test(t.rkey || "") ? "-" + t.rkey : "");
+      if (h && a) segs.push(at(h), at(a)); }
     if (tab === "docs") { segs.push((DOCS.find(p => p.id === docPage) || DOCS[0]).id); if (docSec) segs.push(docSec); }
     if (tab === "editor") segs.push(edSec);
     return "#/" + segs.map(encodeURIComponent).join("/") + (ARTERRA ? "?world=arterra" : "");
-  }, [tab, reg, teams, lgComp, lgSubEff, playerOpen, lgSeasonObj, lgSeasonView, lgTTab, lgRound, clOpen, tLeaderboard, docSec, docPage, edSec, world, uxManagers, tPage, tView, tSlots, tActiveSlot, meView, lmH, lmA, teamById, uxTmView]);
+  }, [tab, reg, teams, lgComp, lgSubEff, playerOpen, plIds, lgSeasonObj, lgSeasonView, lgTTab, lgRound, clOpen, tLeaderboard, docSec, docPage, edSec, world, uxManagers, tPage, tView, tSlots, tActiveSlot, meView, lmH, lmA, teamById, uxTmView]);
+  // A page whose record changes under it moves with the record (EVERY PAGE FOLLOWS ITS RECORD, above): the player renamed,
+  // the side recoded, the league renamed; the address is rewritten in place.
+  const followPl = useRef(null), followTm = useRef(null);
+  useEffect(() => {
+    if (!playerOpen) { followPl.current = null; return; }
+    const rid = plIds.byName.get(playerOpen);
+    if (rid) { followPl.current = { name: playerOpen, rid }; return; }
+    const f = followPl.current, now = f?.name === playerOpen ? plIds.byRid.get(f.rid) : null;
+    if (now && now !== playerOpen) { routeReplace.current = true; setPlayerOpen(now); }
+  }, [playerOpen, plIds]);
+  useEffect(() => {
+    if (!reg.team) { followTm.current = null; return; }
+    const t = teams.find(x => x.id === reg.team);
+    if (t) { followTm.current = { id: reg.team, rkey: t.rkey }; return; }
+    const f = followTm.current, now = f?.id === reg.team && f.rkey ? teams.find(x => x.rkey === f.rkey) : null;
+    if (now) { routeReplace.current = true; setReg(r => ({ ...r, team: now.id, nation: nationCodeOf(now) })); }
+  }, [reg.team, teams]);
+  useEffect(() => { const now = compNow(reg.comp); if (reg.comp && now && now !== reg.comp) { routeReplace.current = true; setReg(r => ({ ...r, comp: now })); } }, [reg.comp]);
+  // Play Match's two sides, the same way.
+  const followLm = useRef({});
+  useEffect(() => { for (const [k, id, set] of [["h", lmH, setLmH], ["a", lmA, setLmA]]) {
+    if (!id) { followLm.current[k] = null; continue; }
+    const t = teams.find(x => x.id === id);
+    if (t) { followLm.current[k] = { id, rkey: t.rkey }; continue; }
+    const f = followLm.current[k], now = f?.id === id && f.rkey ? teams.find(x => x.rkey === f.rkey) : null;
+    if (now) set(now.id); } }, [lmH, lmA, teams]);
   // An address, opened. Anything it names that the app cannot place now is parked in routePend
   // for the resolver below. A name that matches nothing is dropped, and the bar is then rewritten
   // to the page that did open.
@@ -13235,7 +13367,8 @@ export default function App() {
       setTab(t);
       // Play Match's address names its two sides, and sets them unless a fixture or a parked match holds the page.
       if (t === "live" && segs[1] && segs[2] && !tPendingPlayLive && !(meRef.current && !meRef.current.ftDone)) {
-        const bySlug = (x) => teams.find(tm => sideShown(tm) && urlSlug(tm.name) === urlSlug(x)) || null, h = bySlug(segs[1]), a = bySlug(segs[2]);
+        const bySlug = (x) => { const id = /-(t\d+)$/i.exec(x)?.[1]?.toLowerCase();
+          return (id && teams.find(tm => sideShown(tm) && tm.rkey === id)) || teams.find(tm => sideShown(tm) && urlSlug(tm.name) === urlSlug(x)) || null; }, h = bySlug(segs[1]), a = bySlug(segs[2]);
         if (h && a && h.id !== a.id) { setLmH(h.id); setLmA(a.id); }
       }
       if (t === "tournament") {
@@ -13264,9 +13397,9 @@ export default function App() {
                tab: tb === "history" || tb === "honours" ? "history" : tb === "finances" ? "finances" : null }); };
     const people = (face, item, sub) => {
       setReg({ ...REG_HOME, sec: face === "managers" ? "managers" : "players", tab: String(sub || "").toLowerCase() === "history" ? "history" : null });
-      setLgComp(LG_ALL_PLAYERS); setLgSub(face);
-      // The Hall of Fame is a choice in the Players page's Club filter now; its own address opens the page on it.
-      if (face === "hof" && !item) { setLgSub("players"); setPlayerClubFilter("HOF"); }
+      setLgComp(LG_ALL_PLAYERS); setLgSub(face === "hof" ? "players" : face);
+      // The Hall of Fame is a filter of the Players page's Retired view now; its old address opens the view on it.
+      if (face === "hof" && !item) { setUxPsView("retired"); setUxPsHof("hof"); }
       // A player waits for the roster of the world just switched to; a batch and a Hall of Fame name wait for the
       // archive, which loads on the Registry's first visit.
       if (item) routePend.current = { comp: LG_ALL_PLAYERS, face, item: urlSlug(item), sub: null, kick: routeKick + 1 };
@@ -13284,7 +13417,7 @@ export default function App() {
       if (a === "years") { const y = parseInt(cs[1], 10); go({ page: "years", year: Number.isFinite(y) ? y : null }); return; }
       if (a === "afa-rankings" && ARTERRA) { go({}); return; }
       if (a === "afa-rankings") { const v = cs[1] === "clubs" || cs[1] === "leagues" ? cs[1] : null, y = parseInt(cs[v ? 2 : 1], 10); go({ page: "afa", afaView: v, afaYear: Number.isFinite(y) ? y : null }); return; }
-      const comp0 = UX_COMP_NAMES.find(c => compSlug(c) === urlSlug(cs[0])) || null;
+      const comp0 = compBySlug(urlSlug(cs[0])) || null;
       if (!comp0) { go({}); return; }
       const f = (cs[1] || "").toLowerCase(), comp = f === "cup" && LEAGUE_CUPS[comp0] ? LEAGUE_CUPS[comp0] : comp0;
       if (f === "teams") { const nat = uxNatOf(comp); if (nat) setReg({ ...REG_HOME, nation: nat }); else go({ comp }); return; }
@@ -13307,7 +13440,8 @@ export default function App() {
       setReg(nt ? { ...REG_HOME, nation: nt.code } : REG_PORTAL);
       return;
     }
-    if (s1 === "clubs" || s1 === "national-teams") { const tm = byCode(s1 === "national-teams", s2); if (tm) teamPage(tm, s3); else setReg(REG_HOME); return; }
+    if (s1 === "clubs" || s1 === "national-teams") { const id = /-(t\d+)$/i.exec(s2)?.[1]?.toLowerCase();
+      const tm = (id && teams.find(x => x.rkey === id && sideShown(x))) || byCode(s1 === "national-teams", s2.replace(/-t\d+$/i, "")); if (tm) teamPage(tm, s3); else setReg(REG_HOME); return; }
     if (s1 === "teams") { setReg({ ...REG_HOME, sec: "teams" }); setUxTmView(s2.toLowerCase() === "national-teams" ? "nt" : s2.toLowerCase() === "clubs" ? "clubs" : TM_VIEW0); return; }
     if (s1 === "trades") { setReg({ ...REG_HOME, sec: "trades", trSeason: /^\d{4}$/.test(s2) ? +s2 : null }); return; }
     if (s1 === "finances") { setReg({ ...REG_HOME, sec: "finances" }); return; }
@@ -13320,7 +13454,8 @@ export default function App() {
     if (s1 === "managers") {
       people("managers");
       // A manager by name: his page, in his own world.
-      const m = s2 ? uxManagers.find(x => (arterraOn || x.world === "avium") && urlSlug(x.name) === urlSlug(s2)) : null;
+      const id = /-(m\d+)$/i.exec(s2)?.[1]?.toLowerCase();
+      const m = (id && uxManagers.find(x => x.id === id)) || (s2 ? uxManagers.find(x => (arterraOn || x.world === "avium") && urlSlug(x.name) === urlSlug(s2.replace(/-m\d+$/i, ""))) : null);
       if (m) { if (m.world !== w) setWorld(m.world); setReg({ ...REG_HOME, sec: "managers", mgr: m.id, tab: s3 === "history" ? "history" : null }); }
       return;
     }
@@ -13351,11 +13486,9 @@ export default function App() {
     // Moved on before it could open: the new page is the user's, and gets its own entry.
     if (tab !== "leagues" || lgComp !== p.comp || lgSubEff !== p.face) { routePend.current = null; routeReplace.current = false; return; }
     if (p.face === "players" || p.face === "hof") {
-      const hit = playerIndex.find(x => urlSlug(x.fullName || x.name) === p.item);
-      if (hit) { setPlayerOpen(hit.fullName || hit.name); settle(); return; }
-      if (!pstats) return;
-      const h = (pstats.hof || []).find(x => urlSlug(x.player) === p.item);
-      if (h) setPlayerOpen(h.player);
+      const rid = /-(p\d+)$/.exec(p.item)?.[1], item = p.item.replace(/-p\d+$/, ""), byRid = rid ? plIds.byRid.get(rid) : null;
+      const hit = byRid ? { fullName: byRid } : playerIndex.find(x => urlSlug(x.fullName || x.name) === item) || uxRetired.find(x => urlSlug(x.fullName) === item);
+      if (hit) setPlayerOpen(hit.fullName || hit.name);
       settle(); return;
     }
     if (!pstats) return;
@@ -13520,7 +13653,7 @@ export default function App() {
     const lgOrd = new Map(LEAGUE_ORDER.filter(Boolean).map((l, i) => [l, i])), intlOrd = new Map(INTL_COMPS.map((c, i) => [c.name, i])), natRank = new Map();
     for (const c of by.keys()) { const n = uxNatOf(c); if (n && uxKindOf(c) === "league") natRank.set(n, Math.min(natRank.get(n) ?? 999, lgOrd.get(c) ?? 999)); }
     const rank = (c) => { const k = uxKindOf(c), n = uxNatOf(c);
-      return k === "intl" ? [0, intlOrd.get(c) ?? 99, 0] : k === "retired" ? [3, ARCHIVED_COMPS.indexOf(c), 0] : [n ? 1 : 2, natRank.get(n) ?? 999, k === "cup" ? 9 : leagueTier(c) || 1]; };
+      return k === "intl" ? [0, intlOrd.get(c) ?? 99, 0] : [n ? 1 : 2, natRank.get(n) ?? 999, k === "cup" ? 9 : leagueTier(c) || 1]; };
     return [...by.entries()].map(([name, ss]) => ({ name, kind: uxKindOf(name), nat: uxNatOf(name), college: COLLEGE_COMPS.has(name) || CONF_COMPS.has(name), seasons: ss.slice().sort((a, b) => a.ord - b.ord) }))
       .sort((a, b) => { const x = rank(a.name), y = rank(b.name); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.name.localeCompare(b.name); });
   }, [pstats]);
@@ -13544,7 +13677,7 @@ export default function App() {
       ...best(managerIndex.map(m => ({ kind: "Manager", key: "m:" + m.key, label: m.name, player: m.name, s: score(m.name),
         sub: [m.club?.name, m.nat?.name].filter(Boolean).join(" · ") || "Unemployed", go: () => { const u = uxMgrBy.get(m.key) || uxMgrBy.get(pFold(fullDisplayName(m.name))); if (u) openManager(u); else { openSection("managers"); setMgrSearch(m.name); } } })), 3),
       ...best(uxArc.map(c => ({ kind: "Competition", key: "k:" + c.name, label: c.name, comp: c.name, s: score(c.name),
-        sub: c.nat ? natTeamByCode.get(c.nat)?.name || c.nat : (UX_KINDS.find(([k]) => k === c.kind) || [])[1] || "", go: () => openComp(c.name) })), 3),
+        sub: c.nat ? natTeamByCode.get(c.nat)?.name || formerName(c.nat) : (UX_KINDS.find(([k]) => k === c.kind) || [])[1] || "", go: () => openComp(c.name) })), 3),
     ];
   }, [regQ, regNations, teams, playerIndex, managerIndex, uxMgrBy, uxArc, natTeamByCode, arterraOn]);
   useEffect(() => { setRegQIdx(0); }, [regQ]);
@@ -13552,10 +13685,10 @@ export default function App() {
 
   // ── A team in the archive ──
   // The competitions a team could have played: a club, every league of its nation with their cups and the two club
-  // world competitions; a national side, the international calendar and the retired championships.
+  // world competitions; a national side, the international calendar.
   const regRecordComps = (t) => {
     if (!t) return [];
-    if (isIntlLeague(t.league)) return [...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS];
+    if (isIntlLeague(t.league)) return INTL_COMPS.map(c => c.name);
     const nat = nationCodeOf(t), lgs = Object.keys(LEAGUE_NAT).filter(l => leagueIn(l, nat));
     return [...new Set([...lgs, ...lgs.map(l => LEAGUE_CUPS[l]).filter(Boolean), ...(t.league === MISC_LEAGUE ? [MISC_LEAGUE] : []), "Club World Cup", "Club World Shield"])];
   };
@@ -13592,11 +13725,11 @@ export default function App() {
       const m = uxManagers.find(x => x.id === reg.mgr), comps = new Set(m ? uxMgrSides(m).flatMap(regRecordComps) : []);
       return pstats.seasons.filter(s => s.md && comps.has(s.comp)).map(s => s.id.replace(/\.tsv$/i, ".md"));
     }
-    // The Managers page reads every report since tracking began that one of the world's managers' sides could be in, for
-    // their win rates.
+    // The Managers page reads every report since tracking began that one of the world's managers' sides could be in, and
+    // the files before it that name their managers, for their win rates.
     if (reg.sec === "managers") {
       const comps = new Set(uxManagers.filter(m => m.world === world).flatMap(m => uxMgrSides(m).flatMap(regRecordComps)));
-      return pstats.seasons.filter(s => s.md && comps.has(s.comp) && uxYearOf(s) >= TRACKED_FROM).map(s => s.id.replace(/\.tsv$/i, ".md"));
+      return pstats.seasons.filter(s => s.md && comps.has(s.comp) && (uxYearOf(s) >= TRACKED_FROM || s.mgrs)).map(s => s.id.replace(/\.tsv$/i, ".md"));
     }
     // Competitions: its Overview, a year and Head To Head read every report; a competition its own, and its nation's other
     // divisions' and cup's (where its clubs went the season after, and whether a club gone from them still played).
@@ -13617,7 +13750,7 @@ export default function App() {
     // A nation's overview reads its leagues and cups (the pyramid, the champions) and the international calendar (its
     // record and honours); the front page reads the World Cup and the Club World Cup for their bands.
     const natComps = (code) => { const lgs = Object.keys(LEAGUE_NAT).filter(l => leagueIn(l, code));
-      return [...lgs, ...lgs.map(l => LEAGUE_CUPS[l]).filter(Boolean), ...INTL_COMPS.map(c => c.name), ...ARCHIVED_COMPS]; };
+      return [...lgs, ...lgs.map(l => LEAGUE_CUPS[l]).filter(Boolean), ...INTL_COMPS.map(c => c.name)]; };
     const overview = !!regTeamObj;
     const comps = regTeamObj ? (reg.tab === "history" || reg.tab === "honours" || overview ? regRecordComps(regTeamObj) : [])
       : reg.nation ? natComps(reg.nation) : [];
@@ -13638,11 +13771,11 @@ export default function App() {
   const regLoading = (pstats ? 0 : 1) + regWant.filter(p => lgMd[p] === undefined).length;
   // What each report says about one team, worked out once per report and team.
   const archMemo = useRef(new ArchMap());
-  const archOf = (s, name) => {
+  const archOf = (s, name, kf) => {
     const path = s.id.replace(/\.tsv$/i, ".md"), text = lgMd[path];
     if (typeof text !== "string") return null;
-    const k = path + "\u0000" + name;
-    if (!archMemo.current.has(k)) archMemo.current.set(k, archResult(text, name));
+    const k = path + "\u0000" + name + (kf ? "\u0000own" : "");
+    if (!archMemo.current.has(k)) archMemo.current.set(k, archResult(text, name, kf || archKey));
     return archMemo.current.get(k);
   };
   // Who won a season, read once per report.
@@ -13656,13 +13789,13 @@ export default function App() {
   };
   // A team's seasons, newest first, and its titles by competition.
   const regRecord = (t) => {
-    const comps = regRecordComps(t), key = archKey(t.name), rows = [], titles = new Map();
+    const comps = regRecordComps(t), key = histKey(t.name), rows = [], titles = new Map();
     for (const s of (pstats?.seasons || []).filter(x => comps.includes(x.comp))) {
-      const res = !s.hist ? (sideNameIn(t, s) ? archOf(s, sideNameIn(t, s)) : null) : t.as ? null : archKey(s.winner) === key ? { stage: "Winner" }
-        : s.runnerUp && archKey(s.runnerUp) === key ? { stage: "Runner-up" } : s.third && archKey(s.third) === key ? { stage: "Third" } : null;
+      const res = !s.hist ? (sideNameIn(t, s) ? archOf(s, sideNameIn(t, s), histKey) : null) : t.as ? null : histKey(s.winner) === key ? { stage: "Winner" }
+        : s.runnerUp && histKey(s.runnerUp) === key ? { stage: "Runner-up" } : s.third && histKey(s.third) === key ? { stage: "Third" } : null;
       if (res) rows.push({ s, res });
       const w = winnerOfSeason(s);
-      if (w && archKey(w) === key) { if (!titles.has(s.comp)) titles.set(s.comp, []); titles.get(s.comp).push(s); }
+      if (w && histKey(w) === key) { if (!titles.has(s.comp)) titles.set(s.comp, []); titles.get(s.comp).push(s); }
     }
     rows.sort((a, b) => b.s.ord - a.s.ord);
     for (const ss of titles.values()) ss.sort((a, b) => b.ord - a.ord);
@@ -13827,7 +13960,7 @@ export default function App() {
     if (!seasons.length) return null;
     const rows = seasons.map(s => { const w = winnerOfSeason(s); return { s, w, t: w ? teamByArch.get(archKey(w)) || null : null }; });
     const tally = new Map();
-    for (const r of rows) if (r.w) { const k = archKey(r.w), e = tally.get(k) || { w: r.w, t: r.t, n: 0 }; e.n++; tally.set(k, e); }
+    for (const r of rows) if (r.w) { const k = archKey(r.w), e = tally.get(k) || { w: r.t?.name || r.w, t: r.t, n: 0 }; e.n++; tally.set(k, e); }
     const top = [...tally.values()].sort((a, b) => b.n - a.n || a.w.localeCompare(b.w)).slice(0, 6);
     const pending = rows.some(r => !r.s.hist && r.s.md && lgMd[r.s.id.replace(/\.tsv$/i, ".md")] === undefined);
     const hi = dynHover && dynHover.startsWith(comp + "|") ? rows.find(r => r.s.id === dynHover.slice(comp.length + 1)) || null : null;
@@ -14093,6 +14226,9 @@ export default function App() {
   const [uxPsAge, setUxPsAge] = useState("");
   const [uxPsStatus, setUxPsStatus] = useState("");
   const [uxPsTrait, setUxPsTrait] = useState("");   // a trait's id: only the men who carry it
+  // The Retired view's own filters: the Hall of Fame, and the decade a man last played in.
+  const [uxPsHof, setUxPsHof] = useState("");
+  const [uxPsEra, setUxPsEra] = useState("");
   const [uxPsPick, setUxPsPick] = useState(null);
   const [uxPsTop, setUxPsTop] = useState(0);
   const uxPsBox = useRef(null), uxPsRaf = useRef(0);
@@ -14102,6 +14238,8 @@ export default function App() {
   const [uxMgStyle, setUxMgStyle] = useState("");
   const [uxMgSeat, setUxMgSeat] = useState("");
   const [uxMgNat, setUxMgNat] = useState("");
+  const [uxMgView, setUxMgView] = useState("active");   // managers in the game, or the retired
+  const [uxMgEra, setUxMgEra] = useState("");           // the Retired view: the decade he last managed in
   const [uxMgSort, setUxMgSort] = useState({ k: "ovr", asc: false });
   const [uxMgSide, setUxMgSide] = useState({ id: null, k: "club" });
   const [uxMgPick, setUxMgPick] = useState(null);
@@ -14123,7 +14261,7 @@ export default function App() {
   const [uxBarTip, setUxBarTip] = useState(null);                 // the bar a history chart is showing the card of
   const uxIcon = (k, cls = "") => <svg className={"ux-i " + cls} viewBox="0 0 24 24" aria-hidden="true">{UX_ICON[k]}</svg>;
   // A player's page, opened from the Players section or a competition's Players face.
-  const uxPlayerName = tab === "leagues" && playerOpen && (reg.sec === "players" || reg.sec === "competitions") && (lgSubEff === "players" || lgSubEff === "hof") ? playerOpen : null;
+  const uxPlayerName = tab === "leagues" && playerOpen && (reg.sec === "players" || reg.sec === "competitions") && lgSubEff === "players" ? playerOpen : null;
   // A manager's page, opened from the Managers page or wherever his name is shown.
   const uxMgr = tab === "leagues" && reg.sec === "managers" && reg.mgr ? uxManagers.find(m => m.id === reg.mgr) || null : null;
   const uxScreen = tab !== "leagues" ? null : uxPlayerName ? (reg.tab === "history" ? "playerhist" : "player")
@@ -14211,11 +14349,13 @@ export default function App() {
     if (typeof text !== "string") return null;
     const k = path + "\u0000" + key;
     if (!uxMatchMemo.current.has(k)) {
-      if (!uxMatchMemo.current.has(path)) uxMatchMemo.current.set(path, reportMatches(text).map(m => ({ ...m, hk: archKey(m.home), ak: archKey(m.away) })));
-      const out = [];
+      if (!uxMatchMemo.current.has(path)) uxMatchMemo.current.set(path, reportMatches(text).map(m => ({ ...m, hk: archKey(m.home), ak: archKey(m.away), hh: histKey(m.home), ha: histKey(m.away) })));
+      const out = [], own = key.startsWith("former:");
       for (const m of uxMatchMemo.current.get(path)) {
-        const h = m.hk === key;
-        if (!h && m.ak !== key) continue;
+        // A former nation's key (histKey) is that nation alone; any other key takes the sides filed under it.
+        const h = own ? m.hh === key : m.hk === key, a = own ? m.ha === key : m.ak === key;
+        // Two former nations now filed as one side (Arlbern and Ymiria, both Alemannia) met each other: no match of its own.
+        if ((!h && !a) || (!own && m.hk === m.ak)) continue;
         const us = h ? m.hg : m.ag, them = h ? m.ag : m.hg, pens = m.pens && (h ? m.pens : [m.pens[1], m.pens[0]]);
         out.push({ x: m, stage: m.stage, h2: m.h2, t: m.t, cup: /^Round\s+\d+$/i.test(m.stage) ? 0 : 1, home: h, opp: h ? m.away : m.home, us, them, pens,
                    o: us > them ? "w" : us < them ? "l" : pens ? (pens[0] > pens[1] ? "w" : "l") : "d" });
@@ -14230,7 +14370,7 @@ export default function App() {
   const uxTableMemo = useRef(new ArchMap());
   const uxSeasonRec = (s, t) => {
     const nm = sideNameIn(t, s); if (!nm) return null;
-    const key = archKey(nm), ms = uxClubRows(s, key), path = s.id.replace(/\.tsv$/i, ".md");
+    const key = histKey(nm), ms = uxClubRows(s, key), path = s.id.replace(/\.tsv$/i, ".md");
     if (!ms) return null;
     if (!uxTableMemo.current.has(path)) uxTableMemo.current.set(path, reportTableRecs(lgMd[path]));
     const r = { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, ...uxTableMemo.current.get(path).get(key) };
@@ -14250,7 +14390,7 @@ export default function App() {
   // with (uxMgrAt), the matches his History's Career adds up, and the years they fall in. The Managers page holds every
   // one of the world's managers', once the reports are in.
   const uxMgrRec = (m) => {
-    const part = () => ({ p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, yrs: new Set() }), r = { club: part(), nt: part() };
+    const part = () => ({ p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, yrs: new Set() }), r = { club: part(), nt: part(), by: new Map() };
     for (const t of pstats ? uxMgrSides(m) : []) {
       const comps = regRecordComps(t), into = isIntlLeague(t.league) ? r.nt : r.club;
       for (const s of pstats.seasons) {
@@ -14259,6 +14399,7 @@ export default function App() {
         if (!x?.p) continue;
         into.yrs.add(uxYearOf(s));
         for (const k of ["p", "w", "d", "l", "gf", "ga"]) into[k] += x[k];
+        const b = r.by.get(t.rkey) || { t, p: 0 }; b.p += x.p; r.by.set(t.rkey, b);
       }
     }
     return r;
@@ -14456,38 +14597,61 @@ export default function App() {
   }, [uxScreen, uxWAvg, uxLeaders]);
   // The Season view's bar for an average rating, the way Leaders sets it.
   const uxPsMinGp = useMemo(() => uxRtgMinOf([...uxPsSeason.values()].map(a => a.rg)), [uxPsSeason]);
-  // The rows: the world's players, or the Hall of Fame's when the Club filter asks for it, filtered and then sorted. A
-  // figure a man has too few games for (an average rating) sorts below the rest either way, as the old list did.
+  // A man's rating at his last change and the best he ever had, off the changelog in season order: the Retired view's OVR
+  // and Peak OVR.
+  const uxClOvr = useMemo(() => {
+    const m = new Map();
+    if (uxScreen !== "players" || uxPsView !== "retired") return m;
+    const rows = (pstats?.changelog || []).map((c, i) => [c, i]).sort((a, b) => (+a[0].season || 0) - (+b[0].season || 0) || a[1] - b[1]);
+    for (const [c] of rows) { const k = pFold(c.player), x = m.get(k) || { last: null, peak: 0 }; x.last = c.neu; x.peak = Math.max(x.peak, c.old, c.neu); m.set(k, x); }
+    return m;
+  }, [uxScreen, uxPsView, pstats]);
+  // The rows: the world's players, or its retired men in the Retired view, filtered and then sorted. A figure a man has
+  // too few games for (an average rating) sorts below the rest either way, as the old list did.
   const uxPsRows = useMemo(() => {
     if (uxScreen !== "players") return [];
-    const hof = playerClubFilter === "HOF";
-    const base = hof ? (pstats?.hof || []).map(h => ({ name: h.player, fullName: h.player, pos: h.pos || "", ovr: h.ovr, natCode: h.nat,
-      nationality: natTeamByCode.get(h.nat)?.name || h.nat, clubs: [], hof: h })) : playerIndex;
-    const q = pFold(playerSearch), pf = playerPosFilter, nf = playerNatFilter, cf = playerClubFilter, lf = playerCompFilter, view = uxPsView;
+    const view = uxPsView, retired = view === "retired", base = retired ? uxRetired : playerIndex;
+    const q = pFold(playerSearch), pf = playerPosFilter, nf = playerNatFilter, cf = playerClubFilter, lf = playerCompFilter;
     const out = [];
     // HIS STATUS (user, 2 December 2026: "add filter for injured, suspended, or other statuses"): out with a long injury on
     // file (longIdx), or out on loan (a loan in the records not yet due back). Bans live only in a tournament or a season
     // being played, so there are none to filter on here.
     const onLoan = new Set((RAW.loans || []).filter(l => !l.due).map(l => l.id));
-    const hurt = (p, rid, nm) => { if (p.hof) return false; const e = longIdx.of(rid, nm); return !!e && e.span.to > longIdx.now; };
+    const hurt = (p, rid, nm) => { if (p.ret) return false; const e = longIdx.of(rid, nm); return !!e && e.span.to > longIdx.now; };
     for (const p of base) {
       const nm = p.fullName || p.name, disp = fullDisplayName(nm), key = pFold(disp);
       if (q && !pFold(p.name).includes(q) && !key.includes(q)) continue;
       if (pf !== "ALL") { const pl = String(p.pos || "").split("/"); if (!(["DEF", "MID", "FWD"].includes(pf) ? pl.some(x => POS_GROUP[x] === pf) : pl.includes(pf))) continue; }
       if (nf.startsWith("C|") ? CONF_BY_CODE.get(p.natCode) !== nf.slice(2) : nf && (p.nationality || "Unaffiliated") !== nf) continue;
-      if (cf === "FA" ? p.clubs.length > 0 : cf && !hof && !p.clubs.some(c => c.name === cf)) continue;
-      if (lf && !hof && !p.clubs.some(c => c.league === lf)) continue;
+      // RETIRED (user, 6 December 2026: "Build a separate set of filters for retired players and managers, specifically for
+      // their retirement"): the Hall of Fame and the decade he last played in; his age now, his most capped club (the club
+      // he played most games for in the archive), his rating at his last change and his best.
+      if (retired) {
+        if (uxPsHof && (uxPsHof === "hof") !== !!p.ret.hof) continue;
+        const c = uxCareers.get(key) || null, last = c ? Math.max(...c.seasons.map(x => uxYearOf(x.s))) : null;
+        if (uxPsEra && (last == null || Math.floor(last / 10) * 10 !== +uxPsEra)) continue;
+        const gp = new Map();
+        for (const x of c?.seasons || []) { if (COMP_SCOPE[x.s.comp] && COMP_SCOPE[x.s.comp] !== "clubs") continue;
+          const t = uxClubOf.get(x.s.comp + "|" + x.team) || uxClubOf.get(x.team) || null, k2 = t ? t.id : x.team, g = gp.get(k2) || { t, name: t?.name || x.team, gp: 0 };
+          g.gp += x.gp; gp.set(k2, g); }
+        const cl = uxClOvr.get(key), w = uxWAvg?.career?.get(key) || null;
+        out.push({ p, nm, disp, key, f: null, se: null, c, w, clubT: null, natT: natSideOf(p.natCode), yrs: 0, last,
+                   age: lifeAge(p.ret.born, p.ret.died), died: p.ret.died || null, mc: [...gp.values()].sort((x, y) => y.gp - x.gp)[0] || null,
+                   ro: cl?.last ?? p.ovr, pk: Math.max(p.ovr || 0, cl?.peak || 0) || null });
+        continue;
+      }
+      if (cf === "FA" ? p.clubs.length > 0 : cf && !p.clubs.some(c => c.name === cf)) continue;
+      if (lf && !p.clubs.some(c => c.league === lf)) continue;
       const f = uxPsFacts.get(nm) || null;
       if (!uxAgeOk(uxPsAge, f?.age)) continue;
       if (uxPsTrait && !(f?.badges || []).some(k => traitId(k) === uxPsTrait)) continue;
       if (uxPsStatus) { const rid = f?.rid || null, h = hurt(p, rid, nm);
-        if (uxPsStatus === "inj" ? !h : uxPsStatus === "fit" ? h || !!p.hof : uxPsStatus === "loan" ? !rid || !onLoan.has(rid) : false) continue; }
+        if (uxPsStatus === "inj" ? !h : uxPsStatus === "fit" ? h || !!p.ret : uxPsStatus === "loan" ? !rid || !onLoan.has(rid) : false) continue; }
       const se = uxPsSeason.get(key) || null, c = uxCareers.get(key) || null;
       if (view === "season" && !se) continue;
-      const clubT = p.clubs[0] ? teamByName.get(p.clubs[0].name) || null
-        : p.hof?.club ? teams.find(t => t.code === p.hof.club && !isIntlLeague(t.league)) || null : null;
+      const clubT = p.clubs[0] ? teamByName.get(p.clubs[0].name) || null : null;
       const w = (view === "season" ? uxWAvg?.year : uxWAvg?.career)?.get(key) || null;
-      out.push({ p, nm, disp, key, f, se, c, w, clubT, natT: p.natCode ? natTeamByCode.get(p.natCode) || null : null,
+      out.push({ p, nm, disp, key, f, se, c, w, clubT, natT: natSideOf(p.natCode),
                  yrs: c ? new Set(c.seasons.map(x => uxYearOf(x.s))).size : 0 });
     }
     // A MAN HIDDEN AT A COLLEGE TAKES NO PART IN THE SORT (Moukden and Kirin, 29 November 2026: "Make sort not work at all
@@ -14495,16 +14659,16 @@ export default function App() {
     // the sort is stable, so any tie, and every blank his rating and value leave, would hand his place back in that order.
     // So those who cannot see them get them after everyone else, by name and record alone, whatever the column or
     // direction. A man with no record at a college club counts as hidden. The overseer sorts them like anyone.
-    const hidRow = (r) => !overseer && !r.p.hof && (r.f?.rid ? veiled(r.f.rid) : r.p.clubs.some(c => collegeNames.has(c.league)));
+    const hidRow = (r) => !overseer && !r.p.ret && (r.f?.rid ? veiled(r.f.rid) : r.p.clubs.some(c => collegeNames.has(c.league)));
     const hidden = out.filter(r => (r.hid = hidRow(r))).sort((a, b) => a.disp.localeCompare(b.disp) || String(a.f?.rid || "").localeCompare(String(b.f?.rid || "")));
     if (hidden.length) { const hs = new Set(hidden); out.splice(0, out.length, ...out.filter(r => !hs.has(r))); }
     const { k, asc } = uxPsSort, dir = asc ? 1 : -1;
     const fig = (r) => (view === "season" ? r.se : r.c);
     const ok = (r) => (view === "season" ? (r.se?.rg || 0) >= uxPsMinGp : (r.c?.rg || 0) >= careerRtg.minGp) ? 1 : 0;
     const wOk = (r) => (r.w?.min || 0) >= (view === "season" ? 900 : uxWAvg?.careerMin ?? 900) ? 1 : 0;
-    const val = (r) => k === "name" ? r.disp : k === "pos" ? String(r.p.pos || "").split("/")[0] : k === "age" ? r.f?.age
-      : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (view === "season" ? r.se?.club : r.clubT)?.name || null
-      : k === "ovr" ? (r.f ? r.f.ovr : r.p.ovr) : k === "value" ? r.f?.value : k === "yrs" ? r.yrs : k === "avg" ? fig(r)?.RTG ?? null
+    const val = (r) => k === "name" ? r.disp : k === "pos" ? String(r.p.pos || "").split("/")[0] : k === "age" ? (retired ? r.age : r.f?.age)
+      : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (retired ? r.mc?.name : (view === "season" ? r.se?.club : r.clubT)?.name) || null
+      : k === "ovr" ? (retired ? r.ro : r.f ? r.f.ovr : r.p.ovr) : k === "peak" ? r.pk : k === "value" ? r.f?.value : k === "yrs" ? r.yrs : k === "avg" ? fig(r)?.RTG ?? null
       : k === "wavg" ? r.w?.v ?? null
       : k === "gp" ? fig(r)?.gp : fig(r)?.[k];
     out.sort((a, b) => {
@@ -14517,13 +14681,13 @@ export default function App() {
       return d ? d * dir : ro(b) - ro(a) || a.disp.localeCompare(b.disp);
     });
     return hidden.length ? out.concat(hidden) : out;
-  }, [uxScreen, pstats, playerIndex, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
-      uxPsFacts, uxPsSeason, uxPsMinGp, uxWAvg, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
+  }, [uxScreen, pstats, playerIndex, uxRetired, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
+      uxPsHof, uxPsEra, uxClOvr, uxClubOf, uxPsFacts, uxPsSeason, uxPsMinGp, uxWAvg, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
   // A new list starts at its top; coming back to the page (Back from a player) finds it where it was left.
   useEffect(() => { if (uxPsBox.current) uxPsBox.current.scrollTop = 0; setUxPsTop(0); },
-    [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsView, uxPsY, uxPsSort, world]);
+    [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, uxPsHof, uxPsEra, uxPsView, uxPsY, uxPsSort, world]);
   useLayoutEffect(() => { if (uxScreen === "players" && uxPsBox.current) uxPsBox.current.scrollTop = uxPsTop; }, [uxScreen]);
-  useEffect(() => { if (uxMgBox.current) uxMgBox.current.scrollTop = 0; uxMgTop.current = 0; }, [uxMgQ, uxMgStyle, uxMgSeat, uxMgNat, uxMgSort, world]);
+  useEffect(() => { if (uxMgBox.current) uxMgBox.current.scrollTop = 0; uxMgTop.current = 0; }, [uxMgQ, uxMgStyle, uxMgSeat, uxMgNat, uxMgView, uxMgEra, uxMgSort, world]);
   useLayoutEffect(() => { if (uxScreen === "managers" && uxMgBox.current) uxMgBox.current.scrollTop = uxMgTop.current; }, [uxScreen]);
   useLayoutEffect(() => { if (uxScreen === "teams" && uxTmBox.current) uxTmBox.current.scrollTop = uxTmTop.current; }, [uxScreen]);
   useEffect(() => { if (uxRcBox.current) uxRcBox.current.scrollTop = 0; setUxRcTop(0); }, [clOpen, uxRcQ, uxRcSide, uxRcDir, uxRcSort, world]);
@@ -16650,7 +16814,7 @@ export default function App() {
   const drClubGroups = useMemo(() => {
     const by = new Map();
     for (const t of curRecs.teams) { if (isNational(t) || t.removed) continue;
-      const n = natTeamByCode.get(t.nation)?.name || t.nation || "Other";
+      const n = natTeamByCode.get(t.nation)?.name || formerName(t.nation) || "Other";
       if (!by.has(n)) by.set(n, []);
       by.get(n).push({ k: teamKey(t), name: t.name.trim(), team: teamOfKey(teamKey(t)), code: t.code }); }
     return [...by.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, l]) => [n, l.sort((a, b) => a.name.localeCompare(b.name))]);
@@ -18371,8 +18535,9 @@ export default function App() {
       seasonDocs.set(id + ".json", Promise.resolve(doc));
       const md = seasonMd(doc), tsv = doc.stats ? seasonTsv(doc) : null;
       setLgMd(m => ({ ...m, [id + ".md"]: md ?? false }));
-      const s = { id: id + ".tsv", md: md != null, matches: true, comp: subLabel(e.comp), season: e.season, ord: 0,
-                  boards: tsv ? parseStatBoards(tsv) : {}, ...(tsv ? { long: parseLongBlock(tsv) } : null) };
+      const boards = tsv ? parseStatBoards(tsv) : {}, long = tsv ? parseLongBlock(tsv) : null;
+      relinkBoards(boards, long, sideIds(doc));
+      const s = { id: id + ".tsv", md: md != null, matches: true, comp: subLabel(e.comp), season: e.season, ord: 0, boards, ...(long ? { long } : null) };
       setSubOpen({ e, doc, c: { name: s.comp, seasons: [s] } });
     } catch (x) { setSubOpen(null); uxToast(`Not Opened: ${x?.message || x}`); }
   };
@@ -18632,8 +18797,12 @@ export default function App() {
         {up && <button type="button" className="ux-btnreset ux-pb-up" onClick={() => openTeam(up)}><TeamCrest team={up} size={18} />{up.name}{uxIcon("fwd", "ux-s")}</button>}
         <h1>{uxMgr.name}</h1></>);
       // In work, Overview and History; out of it, his history is the whole page.
+      const asPl = uxPlayerOfMgr(uxMgr);
       if (uxMgr.club || uxMgr.nt) { const cur = reg.tab === "history" ? "history" : "overview";
         [["overview", "Overview"], ["history", "History"]].forEach(([id, label]) => tabs.push(pageTab(id, label, cur === id, () => setReg(r => ({ ...r, tab: id === "history" ? "history" : null }))))); }
+      else if (asPl) tabs.push(pageTab("overview", "Overview", true, null));
+      // A manager who played: his player page, as one of his own.
+      if (asPl) tabs.push(pageTab("asplayer", "Player Career", false, () => openPlayerPage(asPl)));
       // His editor, as a player's: his record is the overseer's (src/data/rules.js).
       if (overseer && (!(uxMgr.club || uxMgr.nt) || reg.tab !== "history"))
         right = <button type="button" className={"ux-btnreset ux-btn ux-uce-tog" + (mgEdit ? " ux-on" : "")} aria-pressed={mgEdit}
@@ -18682,15 +18851,17 @@ export default function App() {
       }
     } else if (tab === "leagues" && uxPl) {
       // A player: his club (his country when he has none) as the step up, his name, his two pages, and his editor.
-      const up = uxPl.clubT || uxPl.natT, cur = reg.tab === "history" ? "history" : "overview";
+      const up = uxPl.clubT || (uxPl.natT?.former ? null : uxPl.natT), cur = reg.tab === "history" ? "history" : "overview";
       title = (<>
         {up && <button type="button" className="ux-btnreset ux-pb-up" onClick={() => openTeam(up)}><TeamCrest team={up} size={18} />{up.name}{uxIcon("fwd", "ux-s")}</button>}
         <h1>{uxPl.disp}</h1>
         {/* A man known by one word carries his whole name beside it (src/data/draft.js, full). */}
         {uxPl.rec?.nick && <span className="ux-pb-full">({plainName(uxPl.rec.name)})</span>}</>);
       [["overview", "Overview"], ["history", "History"]].forEach(([id, label]) => tabs.push(pageTab(id, label, cur === id, () => setReg(r => ({ ...r, tab: id === "history" ? "history" : null })))));
+      // A player who went on to manage: his manager page, as one of his own.
+      const asMg = uxPl.rid ? uxMgrOfPlayer.get(uxPl.rid) : null;
+      if (asMg) tabs.push(pageTab("asmanager", "Manager Career", false, () => openManager(asMg)));
       right = (<>
-        {uxPl.hofRow && <span className="ux-chip ux-hof">Hall Of Fame <span style={mono}>{uxPl.hofRow.inducted}</span></span>}
         {uxPl.rid && plMine(uxPl.rid) && cur === "overview" && <button type="button" className={"ux-btnreset ux-btn ux-uce-tog" + (plEdit ? " ux-on" : "")} aria-pressed={plEdit}
           onClick={() => { setPlEdit(!plEdit); setPlSlot(0); }}>{uxIcon("edit", "ux-s")}{plEdit ? "Editing" : "Edit Player"}</button>}</>);
     } else if (tab === "leagues" && reg.sec === "nations") {
@@ -19128,7 +19299,7 @@ export default function App() {
     const shown = q ? list.filter(n => pFold(n.nt.name).includes(q) || pFold(n.code).includes(q)) : list;
     const conf = (nt) => String(nt.conference || CONF_BY_CODE.get(nt.code) || "").replace(/ Conference$/, "");
     const my = uxMy?.nt || null;
-    const held = my ? uxTitles.filter(s => { const w = winnerOfSeason(s); return w && archKey(w) === archKey(my.name); }) : [];
+    const held = my ? uxTitles.filter(s => { const w = winnerOfSeason(s); return w && histKey(w) === histKey(my.name); }) : [];
     return (
       <div className="ux-body" style={{ gridTemplateColumns: ARTERRA ? "300px minmax(0, 1fr)" : "300px 380px minmax(0, 1fr)" }}>
         <div className="ux-col">
@@ -19515,17 +19686,15 @@ export default function App() {
     const cups = new Set(Object.values(LEAGUE_CUPS));
     const byYear = new Map();
     for (const { s, res } of record.rows) {
-      const y = uxYearOf(s), r = byYear.get(y) || { y, league: null, cup: null, intl: null, wc: null, q: null, nl: null, ch: null };
+      const y = uxYearOf(s), r = byYear.get(y) || { y, league: null, cup: null, intl: null, wc: null, q: null, nl: null };
       const x = { s, res };
       if (isNT) { if (s.comp === WORLD_CUP) r.wc = r.wc || x; else if (/Qualifiers$/.test(s.comp)) r.q = r.q || x;
-                  else if (s.comp === "Nations League") r.nl = r.nl || x; else if (ARCHIVED_COMPS.includes(s.comp)) r.ch = r.ch || x; }
+                  else if (s.comp === "Nations League") r.nl = r.nl || x; }
       else if (COMP_SCOPE[s.comp] === "clubs") r.intl = r.intl || x;
       else if (cups.has(s.comp)) r.cup = r.cup || x;
       else r.league = r.league || x;
       byYear.set(y, r);
     }
-    // The old confederation championships have no column, so a year a national side played nothing else has no row; they
-    // still count toward who managed it.
     const years = [...byYear.values()].filter(r => r.league || r.cup || r.intl || r.wc || r.q || r.nl).sort((a, b) => b.y - a.y);
     const titles = isNT ? record.titles.filter(([c]) => UX_HONOURS.includes(c)) : record.titles;
     // Up or down at the end of a season, as its table marks it (uxSeasonMoves): the next season its nation has on file, a
@@ -19547,7 +19716,7 @@ export default function App() {
       {x.res.of && <span className="ux-dim" style={mono}>/{x.res.of}</span>}</span> : stage(x));
     const NT_COLS = [["wc", WORLD_CUP], ["q", "Qualifying"], ["nl", "Nations League"]].filter(([k]) => years.some(r => r[k]));
     // Who managed it that season (src/data/spells.js), both where a year had two.
-    const mgrs = (r) => { const ms = [...new Set([r.league, r.cup, r.intl, r.wc, r.q, r.nl, r.ch].filter(Boolean).map(x => uxMgrAt(t, x.s)).filter(Boolean))];
+    const mgrs = (r) => { const ms = [...new Set([r.league, r.cup, r.intl, r.wc, r.q, r.nl].filter(Boolean).map(x => uxMgrAt(t, x.s)).filter(Boolean))];
       return <td>{ms.length ? ms.map((m, i) => <Fragment key={m.id}>{i > 0 && ", "}<button type="button" className="ux-btnreset ux-a" onClick={() => openManager(m)}>{m.name}</button></Fragment>)
         : <span className="ux-dim">&#8211;</span>}</td>; };
     const stat = (res, k) => { if (!res?.league) return null;
@@ -19693,7 +19862,7 @@ export default function App() {
     const form = (pstats?.seasons || []).filter(s => s.md && ntComps.includes(s.comp))
       .flatMap(s => (uxClubRows(s, ntKey) || []).map(m => ({ ...m, s, comp: uxCompAbbr(s) })))
       .sort((a, b) => uxWhen(b.s) - uxWhen(a.s) || b.t - a.t || b.cup - a.cup).slice(0, 5).reverse();
-    // Every title the national side has won, the retired championships with them.
+    // Every title the national side has won.
     const titles = pstats ? regRecord(nt).titles.filter(([c]) => UX_HONOURS.includes(c)).sort((a, b) => UX_HONOURS.indexOf(a[0]) - UX_HONOURS.indexOf(b[0])) : [];
     const { pools, lasts, rows } = uxNatLayout(n);
     // ITS LEAGUES AND CLUBS (Moukden and Kirin, 1 December 2026; design/mock/nation-leagues.html): each division's last
@@ -19914,14 +20083,13 @@ export default function App() {
       </button>))}</div>);
   const uxPlayerData = (name) => {
     const disp = fullDisplayName(name), key = pFold(disp), p = playerByName.get(name) || null;
-    const hofRow = (pstats?.hof || []).find(h => pFold(h.player) === key) || null;
-    // His record: a free agent carries its id, anyone else's comes off the squads that name him.
+    // His record: a free agent carries its id, anyone else's comes off the squads that name him, a retired man's is his own.
     let rid = p?.rid || null;
     for (const t of teams) { if (rid) break; for (const e of t.squad || []) if (e?.rid && (e.fullName || e.name) === name) { rid = e.rid; break; } }
+    if (!rid) rid = uxRetired.find(x => x.fullName === name)?.rid || null;
     const rec = rid ? recNow(rid) : null;
-    const natCode = p?.natCode || hofRow?.nat || rec?.nat || null, natT = natCode ? natTeamByCode.get(natCode) || null : null;
-    const clubT = p ? (p.clubs[0] && teamByName.get(p.clubs[0].name)) || null
-      : hofRow?.club ? teams.find(t => t.code === hofRow.club && !isIntlLeague(t.league)) || null : null;
+    const natCode = p?.natCode || rec?.nat || null, natT = natSideOf(natCode);
+    const clubT = p ? (p.clubs[0] && teamByName.get(p.clubs[0].name)) || null : null;
     const intl = (c) => !!COMP_SCOPE[c] && COMP_SCOPE[c] !== "clubs";
     const by = new Map();
     for (const [s, k, e] of uxBoardIdx.get(key) || []) {
@@ -19931,8 +20099,8 @@ export default function App() {
     }
     const rows = [...by.values()].sort((a, b) => uxWhen(b.s) - uxWhen(a.s) || a.s.comp.localeCompare(b.s.comp));
     for (const x of rows) x.side = x.intl ? natTeamByCode.get(x.team) || null : uxClubOf.get(x.s.comp + "|" + x.team) || uxClubOf.get(x.team) || null;
-    const pos = String(p?.pos || hofRow?.pos || rec?.pos || "").split("/").filter(x => x && x !== "?");
-    return { name, disp, key, p, hofRow, rid, rec, natT, clubT, rows, pos };
+    const pos = String(p?.pos || (Array.isArray(rec?.pos) ? rec.pos.join("/") : rec?.pos) || "").split("/").filter(x => x && x !== "?");
+    return { name, disp, key, p, rid, rec, natT, clubT, rows, pos };
   };
   const uxRtg = (v) => v.toFixed(2).replace(/0$/, "");
   const uxNone = <span className="ux-dim">&#8211;</span>;
@@ -20008,7 +20176,7 @@ export default function App() {
   const lgEditNext = useRef(false);
   useEffect(() => { setLgEdit(lgEditNext.current); lgEditNext.current = false; }, [reg.comp]);
   const renderUxPlayer = (d) => {
-    const { name, disp, p, hofRow, rid, rec, natT, clubT, rows, pos } = d;
+    const { name, disp, p, rid, rec, natT, clubT, rows, pos } = d;
     // EDITING HIS PAGE (DESIGN.md, the Editor organised): his record, positions and traits where they read. The overseer
     // changes all of it; an editor asks for positions and a portrait.
     const ed = plEdit && !!rid && plMine(rid), R = ed ? recNow(rid) : null;
@@ -20019,8 +20187,8 @@ export default function App() {
     // Behind everything, his surname huge in the kit's second colour (the ink where the kit has none).
     const word = splitSurname(disp, p?.name).last.toUpperCase();
     const wordClr = kit?.secondaryColor && String(kit.secondaryColor).toLowerCase() !== String(kit.primaryColor || "").toLowerCase() ? kit.secondaryColor : ink;
-    const ovr = ed ? R?.ovr ?? null : seen(rid, p?.ovr ?? hofRow?.ovr ?? rec?.ovr ?? null), born = (ed ? R : rec)?.born || null, age = born ? ageOf(born) : null;
-    const value = rec && pstats && !veiled(rid) ? valueOf(valueInputs(rec, uxValueCtx, uxTrends)) : null, retired = !p && !!hofRow;
+    const ovr = ed ? R?.ovr ?? null : seen(rid, p?.ovr ?? rec?.ovr ?? null), born = (ed ? R : rec)?.born || null, died = (ed ? R : rec)?.died || null, age = lifeAge(born, died);
+    const value = rec && pstats && !veiled(rid) ? valueOf(valueInputs(rec, uxValueCtx, uxTrends)) : null, retired = !p && !!rec?.retired;
     // A man at a college (DESIGN.md, The ANCC) shows his year where another man's value stands.
     const course = hidMan(rid) ? yearOf(rec?.grad) : null;
     // Positions: each spot he plays on a club sheet or in his country's eleven, with the side that plays him there; a
@@ -20044,7 +20212,7 @@ export default function App() {
     const roles = uxRoleRows(sheets), oops = uxOopSides(sheets, ownPos, ovr);
     const traits = badgeOrder((ed ? R?.badges : seen(rid, rec?.badges)) || []).filter(id => badgeOf(id));
     // The season picked, his newest by default.
-    const years = [...new Set(rows.map(x => x.y))].sort((a, b) => b - a);
+    const years = [...new Set(rows.map(x => x.y))].sort((a, b) => b - a), retYear = years[0] ?? icNow().getUTCFullYear();
     const year = uxPlSel.who === name && years.includes(uxPlSel.y) ? uxPlSel.y : years[0] ?? null;
     const yr = rows.filter(x => x.y === year);
     // The year's total: a figure no row has stays blank.
@@ -20076,7 +20244,7 @@ export default function App() {
     const spellRow = (x, i) => (
       <tr key={i} className={x.side ? "ux-link" : undefined} onClick={() => x.side && openTeam(x.side)}>
         <td className="ux-dim" style={mono}>{x.from === x.to ? uxSeasonLabel(x.from) : `${x.from}–${x.to}`}</td>
-        <td><div className="ux-tc">{x.side ? <TeamCrest team={x.side} size={16} /> : null}<span>{x.side ? x.side.name : formerName(x.code)}</span></div></td>
+        <td><div className="ux-tc">{x.side ? <TeamCrest team={x.side} size={16} /> : formerCrest(x.code, 16)}<span>{x.side ? x.side.name : formerName(x.code)}</span></div></td>
         <td className="ux-n" style={mono}>{x.gp}</td><td className="ux-n" style={mono}>{x.g}</td>
       </tr>);
     // Honours: a title is a season he played for its winner. Qualifying groups are not titles.
@@ -20106,9 +20274,10 @@ export default function App() {
             <div className="ux-plb-face"><UxFace key={disp} name={disp} /></div>
             {(natT || clubT) && (
               <div className="ux-plb-crests">
-                {[natT, clubT].filter(Boolean).map(t => (
-                  <button key={t.id} type="button" className="ux-btnreset ux-plb-crest" aria-label={t.name} title={t.name} onClick={() => openTeam(t)}>
-                    <TeamCrest team={t} size={96} /></button>))}
+                {[natT, clubT].filter(Boolean).map(t => t.former
+                  ? <span key={t.code} className="ux-plb-crest" title={t.name}><TeamCrest team={t} size={96} /></span>
+                  : <button key={t.id} type="button" className="ux-btnreset ux-plb-crest" aria-label={t.name} title={t.name} onClick={() => openTeam(t)}>
+                    <TeamCrest team={t} size={96} /></button>)}
               </div>)}
             <dl className="ux-plb-facts">
               <div className={ed && overseer ? "ux-np-ed" : undefined}><dt>OVR</dt><dd>{ed && overseer ? <input className="ux-np-ovr" style={{ ...mono, background: ovr ? ovrSheen(ovrMetal(ovr)) : undefined }} inputMode="numeric" aria-label="Rating"
@@ -20117,9 +20286,10 @@ export default function App() {
                 style={{ background: ovrSheen(ovrMetal(ovr)) }}>{showOvr(ovr)}</span> : "–"}</dd></div>
               <div><dt>{shown.length > 1 ? "Positions" : "Position"}</dt>
                 <dd>{shown.length ? shown.map(x => <span key={x} style={{ color: POS_CLR[x] || "inherit" }}>{x}</span>) : "–"}</dd></div>
-              <div><dt>Age</dt><dd>{age ?? "–"}{born && <small style={mono}>{uxDate(born)}</small>}</dd></div>
+              <div title={died ? "Died " + uxDate(died) : undefined}><dt>Age</dt><dd>{died ? uxDied(age) : age ?? "–"}{born && <small style={mono}>{uxDate(born)}</small>}</dd></div>
               {hidMan(rid) ? <div><dt>Year</dt><dd>{course ? YEARS[course - 1] : "–"}</dd></div>
-                : <div><dt>Value</dt><dd>{retired ? "Retired" : value != null ? moneyLabel(value) : "–"}</dd></div>}
+                : retired ? <div><dt>Status</dt><dd>{rec?.hof ? <span className="ux-gold">Hall Of Fame</span> : "Retired"}<small style={mono}>{rec?.hof || years[0] || ""}</small></dd></div>
+                : <div><dt>Value</dt><dd>{value != null ? moneyLabel(value) : "–"}</dd></div>}
               {!retired && !hidMan(rid) && finWage(rid) != null && <div><dt>Wage</dt><dd>{finM(finWage(rid))}</dd></div>}
             </dl>
           </div>
@@ -20135,7 +20305,17 @@ export default function App() {
               <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />
                 : <span className="ux-uce-ro">{R.born ? uxDate(R.born) : "–"}{edLock}</span>}</div>
               {hidMan(rid) && overseer && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(R.grad) || ""), [...(yearOf(R.grad) ? [] : [["", "None"]]), ...YEARS.map((y, i) => [String(i + 1), y])], v => v && putP({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
-              {overseer && <div className="ux-uce-f"><span>Retire</span>{uxArmBtn("retire:" + rid, "Retire Player", "Confirm Retire", () => edRetire(rid))}</div>}
+              {/* RETIRED (user, 6 December 2026: "Retire button should function as if it was already pressed for retired players,
+                  and move HOF marker next to it"): Retire stays pressed, a second press and a confirm bring him back as a
+                  free agent; the Hall of Fame beside it, inducted the year he retired. */}
+              {overseer && <div className="ux-uce-f"><span>Retire</span>{R.retired
+                ? <button type="button" className={"ux-btnreset ux-btn ux-uce-tog" + (reqArm === "unretire:" + rid ? " ux-arm" : " ux-on")} aria-pressed="true" disabled={!!reqBusy || !!reqRun}
+                    onClick={() => (reqArm === "unretire:" + rid ? putP({ retired: false }) : setReqArm("unretire:" + rid))}
+                    onBlur={() => setReqArm(a => (a === "unretire:" + rid ? null : a))}>{reqArm === "unretire:" + rid ? "Confirm Unretire" : "Retired"}</button>
+                : uxArmBtn("retire:" + rid, "Retire Player", "Confirm Retire", () => edRetire(rid))}</div>}
+              {overseer && R.retired && <div className="ux-uce-f"><span>Hall Of Fame</span>
+                <button type="button" className={"ux-btnreset ux-btn ux-uce-tog" + (R.hof ? " ux-on" : "")} aria-pressed={!!R.hof}
+                  onClick={() => putP({ hof: R.hof ? null : retYear })}>{R.hof ? <>Inducted <span style={mono}>{R.hof}</span></> : "Induct"}</button></div>}
             </div>), false)}
           {ed ? uxPosPitch(ownPos, (ps) => putP({ pos: ps }), plSlot, setPlSlot) : uxPanel("Positions", null, (<>
             <div className="ux-pitch-wrap"><div className="ux-pitch" role="img" aria-label={[...spots.keys()].join(", ")}>
@@ -20253,6 +20433,8 @@ export default function App() {
       onClick={(e) => { e.stopPropagation(); setListLim(m => ({ ...m, [key]: { sig, n: shown + LIST_STEP } })); }}>Load More</button></td></tr>) : null);
   const uxGapTop = (n, cols) => [<tr key="g0" className="ux-gap" style={{ height: n * UX_ROW_H }}><td colSpan={cols} /></tr>,
     <tr key="g1" className="ux-gap" aria-hidden="true"><td colSpan={cols} /></tr>];
+  // The age a man died at, with a cross that takes no width, so the column stays lined up.
+  const uxDied = (age) => <span className="ux-died">{age ?? "–"}<span className="ux-dag" aria-label="Died">&#8224;</span></span>;
   const uxNum = (v, c = "ux-n") => <td className={c + (v == null ? " ux-dim" : "")} style={mono}>{v ?? "–"}</td>;
   // An average rating: in its colour once he has the games to count, in grey below that.
   const uxAvgTd = (v, ok) => <td className="ux-n" style={mono}>{v == null ? <span className="ux-dim">&#8211;</span>
@@ -20274,30 +20456,48 @@ export default function App() {
     const VIEW_H = 1400, top = Math.max(0, Math.min(uxPsTop, rows.length * UX_ROW_H - 200));
     const i0 = Math.max(0, (Math.floor(top / UX_ROW_H) - 10) & ~1), i1 = Math.min(rows.length, Math.ceil((top + VIEW_H) / UX_ROW_H) + 10);
     const S = (k, label, cls, text, title) => uxSortTh(uxPsSort, setUxPsSort, k, label, cls, text, title);
-    const setView = (v) => { setUxPsView(v); setUxPsSort(v === "career" ? { k: "ovr", asc: false } : { k: "avg", asc: false }); };
+    const setView = (v) => { setUxPsView(v); setUxPsSort(v === "career" ? { k: "ovr", asc: false } : v === "retired" ? { k: "peak", asc: false } : { k: "avg", asc: false }); };
     const nations = [...playerNations].sort((a, b) => a.name.localeCompare(b.name)).map(n => [n.name, n.name]);
+    // The decades the retired last played in, for Last Played.
+    const eras = retiredEras(uxRetired.map(p => uxCareers.get(pFold(fullDisplayName(p.fullName || p.name)))));
     // His own positions, and the alert when a side plays him out of position (uxOopMarkAll).
     const oopIdx = uxOopIdx();
     const poss = (r) => { const p = r.p, ps = String(p.pos || "").split("/").filter(x => x && x !== "?");
-      const oo = p.hof ? [] : uxOopSides(r.f?.rid ? oopIdx.get(r.f.rid) : oopIdx.get(r.nm), ps, seen(r.f?.rid, p.ovr));
+      const oo = p.ret ? [] : uxOopSides(r.f?.rid ? oopIdx.get(r.f.rid) : oopIdx.get(r.nm), ps, seen(r.f?.rid, p.ovr));
       return <td><span className="ux-poss" style={mono}>{ps.map(x => <b key={x} style={{ color: POS_CLR[x] || "var(--ux-text-2)" }}>{x}</b>)}{uxOopMarkAll(oo, ps)}</span></td>; };
     const side = (t, none) => <td title={t?.name}><div className="ux-tc">{t && <TeamCrest team={t} size={16} />}<span className={t ? undefined : "ux-dim"}>{t ? uxTeamLink(t, t.name) : none}</span></div></td>;
     // CAREER AND SEASON LINE UP (user, 2 December 2026: "Merge career and overview player list. Keep everything lined up
     // with season whenever possible."): the same columns in both, OVR and Value included, the club taking what is left.
     // Career's Seasons sits between the club and OVR, so from OVR to Avg every column is in the same place in both.
-    const career = view === "career", STATS = [48, 44, 44, 48, 48, 48];
+    const career = view === "career", retired = view === "retired", STATS = [48, 44, 44, 48, 48, 48];
     // FIT AT 1512 (Moukden and Kirin, 2 December 2026): the name 160, Nat 68 (a crest and a code), Value 72 ($199.8M), and the
     // club 110 before the list scrolls; a long name slides or fades instead of widening the list for everyone.
     const COLS = [40, 160, 88, 52, 68, null, 60, 72, ...STATS, 60, 60];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 110;
+    // The Retired view keeps the columns in place: the club is the one he played most for, Value is his best rating.
     const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
-      S("club", "Club", null, true), S("ovr", "OVR", "ux-c"), S("value", "Value", "ux-n"),
+      retired ? S("club", "Most Capped Club", null, true) : S("club", "Club", null, true), S("ovr", "OVR", "ux-c", false, retired ? "Rating At His Last Change" : undefined),
+      retired ? S("peak", "Peak OVR", "ux-c") : S("value", "Value", "ux-n"),
       ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
         .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
-      S("avg", "Avg", "ux-n", false, career ? "Career Average Rating" : "Average Rating"),
+      S("avg", "Avg", "ux-n", false, view === "season" ? "Average Rating" : "Career Average Rating"),
       S("wavg", "WAvg", "ux-n", false, "Weighted Average Rating: league form as it predicts against the best opposition")];
     const row = (r, i) => {
       const fg = view === "season" ? r.se : r.c;
+      if (retired) return (
+        <tr key={r.nm} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxPsPick(r.nm)} onDoubleClick={() => uxPsGo(r)}>
+          <td className="ux-dim" style={mono}>{i + 1}</td>
+          <td><button type="button" className="ux-btnreset ux-a ux-nm" onClick={(e) => { e.stopPropagation(); uxPsGo(r); }}>{r.disp}</button></td>
+          {poss(r)}
+          {r.died ? <td className="ux-c" style={mono} title={"Died " + uxDate(r.died)}>{uxDied(r.age)}</td> : uxNum(r.age, "ux-c")}
+          <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{uxTeamLink(r.natT, r.p.natCode || "–")}</b></div></td>
+          {r.mc?.t ? side(r.mc.t, "") : <td title={r.mc?.name}><div className="ux-tc"><span className="ux-dim">{r.mc ? r.mc.name : "–"}</span></div></td>}
+          <td className="ux-c">{r.ro != null ? uxBadge(r.ro) : <span className="ux-dim">&#8211;</span>}</td>
+          <td className="ux-c">{r.pk != null ? uxBadge(r.pk) : <span className="ux-dim">&#8211;</span>}</td>
+          {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
+          {uxAvgTd(fg?.RTG ?? null, (fg?.rg || 0) >= careerRtg.minGp)}
+          {uxAvgTd(r.w?.v ?? null, (r.w?.min || 0) >= (uxWAvg?.careerMin ?? 900))}
+        </tr>);
       return (
         <tr key={r.nm} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxPsPick(r.nm)} onDoubleClick={() => uxPsGo(r)}>
           <td className="ux-dim" style={mono}>{i + 1}</td>
@@ -20305,9 +20505,9 @@ export default function App() {
           {poss(r)}
           {uxNum(r.f?.age, "ux-c")}
           <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{uxTeamLink(r.natT, r.p.natCode || "–")}</b></div></td>
-          {view === "season" ? side(r.se?.club || null, "") : side(r.clubT, r.p.hof ? "Retired" : "Free Agent")}
+          {view === "season" ? side(r.se?.club || null, "") : side(r.clubT, r.p.ret ? "Retired" : "Free Agent")}
           <td className="ux-c">{!r.hid && seen(r.f?.rid, r.p.ovr) != null ? manBadge(r.f?.rid, r.p.ovr) : <span className="ux-dim">&#8211;</span>}</td>
-          <td className="ux-n" style={mono}>{r.p.hof ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
+          <td className="ux-n" style={mono}>{r.p.ret ? <span className="ux-dim">Retired</span> : r.f?.value != null ? moneyLabel(r.f.value) : <span className="ux-dim">&#8211;</span>}</td>
           {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
           {uxAvgTd(fg?.RTG ?? null, career ? (fg?.rg || 0) >= careerRtg.minGp : (fg?.rg || 0) >= uxPsMinGp)}
           {uxAvgTd(r.w?.v ?? null, (r.w?.min || 0) >= (career ? uxWAvg?.careerMin ?? 900 : 900))}
@@ -20319,24 +20519,26 @@ export default function App() {
           <div className="ux-ph"><h2 className="ux-pt">Players</h2>
             <span className="ux-fcount ux-ph-count"><span style={mono}>{rows.length.toLocaleString("en-US")}</span> {rows.length === 1 ? "Player" : "Players"}</span>
             <div className="ux-ph-ctl">
+              {view === "season" && uxYears.length > 0 && uxPick("Season", String(uxPsY), uxYears.map(([y]) => [String(y), uxSeasonLabel(y)]), v => setUxPsYear(+v))}
               <div className="ux-seg" role="group" aria-label="View">
                 {UX_PS_VIEWS.map(([v, l]) => (
                   <button key={v} type="button" className={"ux-btnreset" + (view === v ? " ux-on" : "")} aria-pressed={view === v} onClick={() => view !== v && setView(v)}>{l}</button>))}
               </div>
-              {view === "season" && uxYears.length > 0 && uxPick("Season", String(uxPsY), uxYears.map(([y]) => [String(y), uxSeasonLabel(y)]), v => setUxPsYear(+v))}
             </div></div>
           <div className="ux-filters">
             <label className="ux-search">{uxIcon("search", "ux-s")}<input value={playerSearch} onChange={e => setPlayerSearch(e.target.value)} placeholder="Search Players" aria-label="Search Players" /></label>
             {uxPickG("Position", playerPosFilter, [[null, [["ALL", "All Positions"]]], ["Groups", UX_POS_GROUPS], ["Positions", POS_SPECIFIC.filter(x => x !== "GK").map(x => [x, x])]], setPlayerPosFilter)}
             {uxPickG("Nationality", playerNatFilter, [[null, [["", "All Nationalities"]]], ...(world === "avium" ? [["Conferences", CONFERENCE_NAMES.map(c => ["C|" + c, c])]] : []), ["Nations", nations]], setPlayerNatFilter)}
-            {uxPickG("Competition", playerCompFilter, [[null, [["", "All Competitions"]]], ["Leagues", playerClubs.map(([lg]) => [lg, lg])]],
-              v => { setPlayerCompFilter(v); if (v && playerClubFilter && playerClubFilter !== "FA" && playerClubFilter !== "HOF" && !(playerClubs.find(([lg]) => lg === v)?.[1] || []).includes(playerClubFilter)) setPlayerClubFilter(""); })}
+            {retired && uxPickG("Hall Of Fame", uxPsHof, [[null, [["", "All Players"], ["hof", "Inducted"], ["out", "Not Inducted"]]]], setUxPsHof)}
+            {retired && uxPickG("Last Played", uxPsEra, [[null, [["", "All Decades"], ...eras.map(d => [String(d), d + "s"])]]], setUxPsEra)}
+            {!retired && <>{uxPickG("Competition", playerCompFilter, [[null, [["", "All Competitions"]]], ["Leagues", playerClubs.map(([lg]) => [lg, lg])]],
+              v => { setPlayerCompFilter(v); if (v && playerClubFilter && playerClubFilter !== "FA" && !(playerClubs.find(([lg]) => lg === v)?.[1] || []).includes(playerClubFilter)) setPlayerClubFilter(""); })}
             <UxSidePick label="Club" value={playerClubFilter} placeholder="Search Clubs" onPick={it => setPlayerClubFilter(it.k)}
-              groups={[[null, [{ k: "", name: "All Clubs" }, { k: "FA", name: "Free Agents" }, { k: "HOF", name: "Hall Of Fame" }]],
+              groups={[[null, [{ k: "", name: "All Clubs" }, { k: "FA", name: "Free Agents" }]],
                 ...playerClubItems.filter(([lg]) => !playerCompFilter || lg === playerCompFilter)]} />
             {uxPickG("Age", uxPsAge, [[null, UX_AGES]], setUxPsAge)}
             {uxPickG("Trait", uxPsTrait, [[null, [["", "All Traits"]]], ...FAMILIES.map(f => [f, BADGES.filter(b => b.fam === f && !b.flaw).map(b => [b.id, b.name])]), ["Flaws", BADGES.filter(b => b.flaw).map(b => [b.id, b.name])]], setUxPsTrait)}
-            {uxPickG("Status", uxPsStatus, [[null, [["", "All Statuses"], ["fit", "Available"], ["inj", "Injured"], ["loan", "On Loan"]]]], setUxPsStatus)}
+            {uxPickG("Status", uxPsStatus, [[null, [["", "All Statuses"], ["fit", "Available"], ["inj", "Injured"], ["loan", "On Loan"]]]], setUxPsStatus)}</>}
             {warnChips.map(c => (
               <button key={c.key} type="button" className="ux-btnreset ux-fault" style={{ color: c.color }} title={c.title} onClick={() => setWarnOpen(w => (w === c.key ? null : c.key))}>
                 <span style={mono}>{c.lines.length}</span> {c.label[0].toUpperCase() + c.label.slice(1)}</button>))}
@@ -20366,7 +20568,7 @@ export default function App() {
   // The card: his banner in small, the four banner facts, View Player; then his roles, this season, his career and his
   // traits (in a line, each opening its card on hover).
   const uxPsCard = (r) => {
-    const { p, nm, disp, natT, clubT } = r, hof = p.hof || null;
+    const { p, nm, disp, natT, clubT } = r, hof = p.ret || null;
     const kit = clubT || natT, c1 = kit?.primaryColor || "var(--ux-panel-3)", c2 = kit?.secondaryColor || c1;
     const ink = kit?.primaryColor && (lumOf(kit.primaryColor) ?? 0) > 0.55 ? "#101418" : "#ffffff";
     const { first, last } = splitSurname(disp, p.name), pos = String(p.pos || "").split("/").filter(x => x && x !== "?");
@@ -20389,13 +20591,14 @@ export default function App() {
               {first && <span className="ux-plc-first">{first}</span>}
               <span className="ux-plc-last">{last}</span>
               {(natT || clubT) && <div className="ux-plc-crests">{[natT, clubT].filter(Boolean).map(t => (
-                <button key={t.id} type="button" className="ux-btnreset" aria-label={t.name} title={t.name} onClick={() => openTeam(t)}><TeamCrest team={t} size={30} /></button>))}</div>}
+                t.former ? <span key={t.code} title={t.name}><TeamCrest team={t} size={30} /></span>
+                : <button key={t.id} type="button" className="ux-btnreset" aria-label={t.name} title={t.name} onClick={() => openTeam(t)}><TeamCrest team={t} size={30} /></button>))}</div>}
             </div>
           </div>
           <dl className="ux-plc-facts">
             <div><dt>OVR</dt><dd>{!r.hid && seen(r.f?.rid, p.ovr) != null ? manBadge(r.f?.rid, p.ovr) : "–"}</dd></div>
             <div><dt>{pos.length > 1 ? "Positions" : "Position"}</dt><dd style={mono}>{pos.length ? pos.map(x => <span key={x} style={{ color: POS_CLR[x] || "inherit" }}>{x}</span>) : "–"}</dd></div>
-            <div><dt>Age</dt><dd style={mono}>{r.f?.age ?? "–"}</dd></div>
+            <div><dt>Age</dt><dd style={mono}>{r.died ? uxDied(r.age) : r.f?.age ?? r.age ?? "–"}</dd></div>
             <div><dt>Value</dt><dd style={mono}>{hof ? "Retired" : r.f?.value != null ? moneyLabel(r.f.value) : "–"}</dd></div>
           </dl>
           <div className="ux-plc-foot"><button type="button" className="ux-btnreset ux-btn" onClick={() => uxPsGo(r)}>View Player{uxIcon("fwd", "ux-s")}</button></div>
@@ -20410,33 +20613,49 @@ export default function App() {
   };
 
   // ════ MANAGERS: the same panel for managers, his card down the right ════
+  // The decades a list of careers last played or managed in, newest first.
+  const retiredEras = (cs) => [...new Set(cs.flatMap(c => c?.seasons?.length ? [Math.floor(Math.max(...c.seasons.map(x => uxYearOf(x.s))) / 10) * 10] : c?.to ? [Math.floor(c.to / 10) * 10] : []))].sort((a, b) => b - a);
   const renderUxManagers = () => {
     const q = pFold(uxMgQ), styles = [...new Set(uxManagers.filter(m => m.world === world && m.style).map(m => m.style))].sort((a, b) => STYLE_LBL[a].localeCompare(STYLE_LBL[b]));
-    const nats = [...new Set(uxManagers.filter(m => m.world === world && m.nat).map(m => m.nat))].map(c => [c, natTeamByCode.get(c)?.name || c]).sort((a, b) => a[1].localeCompare(b[1]));
-    const rows = uxManagers.filter(m => m.world === world && (!q || m.key.includes(q)) && (!uxMgStyle || m.style === uxMgStyle) && (!uxMgNat || m.nat === uxMgNat)
-      && (!uxMgSeat || (uxMgSeat === "club" ? !!m.club : uxMgSeat === "nt" ? !!m.nt : uxMgSeat === "both" ? !!(m.club && m.nt) : !m.club && !m.nt)))
-      .map(m => { const rec = uxMgrRecs.get(m.id) || null;
-        return { m, rec, cw: uxWinOf(rec?.club), nw: uxWinOf(rec?.nt), age: m.born ? ageOf(m.born) : null, natT: natTeamByCode.get(m.nat) || null }; });
+    const nats = [...new Set(uxManagers.filter(m => m.world === world && m.nat).map(m => m.nat))].map(c => [c, natTeamByCode.get(c)?.name || formerName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
+    // RETIRED (user, 6 December 2026: "For both players and managers: Add retired as a third toggle"): the managers the
+    // records keep as retired, with their own filters (the decade he last managed in) and his whole career in one line:
+    // the years he managed, his matches club and country together, and the side he managed most.
+    const retired = uxMgView === "retired";
+    const recOf = (m) => { const rec = uxMgrRecs.get(m.id) || null, all = { p: 0, w: 0, d: 0, l: 0 }, yrs = [...(rec?.club.yrs || []), ...(rec?.nt.yrs || [])];
+      for (const x of [rec?.club, rec?.nt]) if (x) for (const k2 of ["p", "w", "d", "l"]) all[k2] += x[k2];
+      return { rec, all, from: yrs.length ? Math.min(...yrs) : null, to: yrs.length ? Math.max(...yrs) : null,
+               main: [...(rec?.by?.values() || [])].sort((a, b) => b.p - a.p)[0]?.t || null }; };
+    const mine = uxManagers.filter(m => m.world === world && m.retired === retired), eras = retired ? retiredEras(mine.map(recOf)) : [];
+    const rows = mine.filter(m => (!q || m.key.includes(q)) && (!uxMgStyle || m.style === uxMgStyle) && (!uxMgNat || m.nat === uxMgNat)
+      && (retired || !uxMgSeat || (uxMgSeat === "club" ? !!m.club : uxMgSeat === "nt" ? !!m.nt : uxMgSeat === "both" ? !!(m.club && m.nt) : !m.club && !m.nt)))
+      .map(m => { const x = recOf(m), rec = x.rec;
+        return { m, rec, cw: uxWinOf(rec?.club), nw: uxWinOf(rec?.nt), aw: uxWinOf(x.all), all: x.all, from: x.from, to: x.to, main: x.main,
+                 age: m.born ? ageOf(m.born) : null, natT: natSideOf(m.nat) }; })
+      .filter(r => !retired || !uxMgEra || (r.to != null && Math.floor(r.to / 10) * 10 === +uxMgEra));
     const { k, asc } = uxMgSort, dir = asc ? 1 : -1;
     const val = (r) => k === "name" ? r.m.name : k === "age" ? r.age : k === "nat" ? r.natT?.name || r.m.nat : k === "ovr" ? r.m.ovr
       : k === "style" ? (r.m.style ? STYLE_LBL[r.m.style] : null) : k === "cwin" ? r.cw.win : k === "nwin" ? r.nw.win
+      : k === "win" ? r.aw.win : k === "yrs" ? r.to : ["p", "w", "d", "l"].includes(k) ? r.all[k] || null : k === "main" ? r.main?.name
       : k === "club" ? r.m.club?.name : r.m.nt?.name;
     // A win rate he has too few matches for sorts below the rest either way, as a player's average rating does.
-    const wk = k === "cwin" ? "cw" : k === "nwin" ? "nw" : null;
+    const wk = k === "cwin" ? "cw" : k === "nwin" ? "nw" : k === "win" ? "aw" : null;
     rows.sort((a, b) => { if (wk && a[wk].ok !== b[wk].ok) return a[wk].ok ? -1 : 1;
       const va = val(a), vb = val(b), na = va == null, nb = vb == null;
       if (na || nb) return na === nb ? b.m.ovr - a.m.ovr : na ? 1 : -1;
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb; return d ? d * dir : b.m.ovr - a.m.ovr || a.m.name.localeCompare(b.m.name); });
     const pick = rows.find(r => r.m.id === uxMgPick) || rows[0] || null;
-    const mgSig = [uxMgSort.k, uxMgSort.asc, rows.length, q, uxMgStyle, uxMgSeat, uxMgNat].join("|"), mgN = listN("mg", mgSig);
+    const mgSig = [uxMgSort.k, uxMgSort.asc, rows.length, q, uxMgStyle, uxMgSeat, uxMgNat, uxMgView, uxMgEra].join("|"), mgN = listN("mg", mgSig);
     const S = (key, label, cls, text, title) => uxSortTh(uxMgSort, setUxMgSort, key, label, cls, text, title);
     const seat = (t, cls) => (
       <td className={cls} title={t?.name}>
-        <div className="ux-tc">{t ? <button type="button" className="ux-btnreset ux-a ux-seat" onClick={(e) => { e.stopPropagation(); openTeam(t); }}><TeamCrest team={t} size={16} /><SlideName text={t.name} /></button>
+        <div className="ux-tc">{t?.former ? <>{formerCrest(t.code, 16)}<SlideName text={t.name} /></>
+          : t ? <button type="button" className="ux-btnreset ux-a ux-seat" onClick={(e) => { e.stopPropagation(); openTeam(t); }}><TeamCrest team={t} size={16} /><SlideName text={t.name} /></button>
           : <span className="ux-dim">–</span>}</div></td>);
     // Lined up with the players list where the two share a column (user, 2 December 2026): #, the name, Age, Nat and OVR
     // take the players' widths; Club and National Team split what is left, and never drop under 140 each.
-    const COLS = [40, 200, 52, 80, 118, 60, 72, 64, null, null];
+    // Retired: Years, Played, Won, Drawn, Lost and Win % where the win rates and the club stand, his side the rest.
+    const COLS = retired ? [40, 200, 52, 80, 118, 60, 96, 48, 44, 44, 44, 64, null] : [40, 200, 52, 80, 118, 60, 72, 64, null, null];
     const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 280;
     // A win rate: white once he has the matches for it to count, grey below that; the record it is off on hover.
     const winTd = (x, w) => (
@@ -20445,12 +20664,20 @@ export default function App() {
     return (
       <div className="ux-body" style={{ gridTemplateColumns: "minmax(0, 1fr) 340px" }}>
         <section className="ux-panel">
-          <div className="ux-ph"><h2 className="ux-pt">Managers</h2></div>
+          <div className="ux-ph"><h2 className="ux-pt">Managers</h2>
+            <div className="ux-ph-ctl">
+              <div className="ux-seg" role="group" aria-label="View">
+                {UX_MG_VIEWS.map(([v, l]) => (
+                  <button key={v} type="button" className={"ux-btnreset" + (uxMgView === v ? " ux-on" : "")} aria-pressed={uxMgView === v}
+                    onClick={() => { if (uxMgView === v) return; setUxMgView(v); setUxMgSort(v === "retired" ? { k: "p", asc: false } : { k: "ovr", asc: false }); }}>{l}</button>))}
+              </div>
+            </div></div>
           <div className="ux-filters">
             <label className="ux-search">{uxIcon("search", "ux-s")}<input value={uxMgQ} onChange={e => setUxMgQ(e.target.value)} placeholder="Search Managers" aria-label="Search Managers" /></label>
             {uxPickG("Style", uxMgStyle, [[null, [["", "All Styles"], ...styles.map(x => [x, STYLE_LBL[x]])]]], setUxMgStyle)}
-            {uxPickG("Seat", uxMgSeat, [[null, UX_SEATS]], setUxMgSeat)}
+            {!retired && uxPickG("Seat", uxMgSeat, [[null, UX_SEATS]], setUxMgSeat)}
             {uxPickG("Nationality", uxMgNat, [[null, [["", "All Nationalities"], ...nats]]], setUxMgNat)}
+            {retired && uxPickG("Last Managed", uxMgEra, [[null, [["", "All Decades"], ...eras.map(d => [String(d), d + "s"])]]], setUxMgEra)}
             <span className="ux-fcount"><span style={mono}>{rows.length}</span> {rows.length === 1 ? "Manager" : "Managers"}</span>
           </div>
           <div className="ux-pbody ux-ps" ref={uxMgBox} tabIndex={0} aria-label="Managers"
@@ -20459,8 +20686,11 @@ export default function App() {
             <table className="ux-tbl ux-mgt" style={{ minWidth: minW }}>
               <colgroup>{COLS.map((w, i) => <col key={i} style={{ width: w }} />)}</colgroup>
               <thead><tr><th>#</th>{S("name", "Manager", null, true)}{S("age", "Age", "ux-c")}{S("nat", "Nat", null, true, "Nationality")}{S("style", "Style", null, true)}
-                {S("ovr", "OVR", "ux-c")}{S("cwin", "Club Win %", "ux-n", false, "Club Win Rate")}{S("nwin", "NT Win %", "ux-n", false, "National Team Win Rate")}
-                {S("club", "Club", "ux-sep", true)}{S("nt", "National Team", null, true)}</tr></thead>
+                {S("ovr", "OVR", "ux-c")}
+                {retired ? <>{S("yrs", "Years", "ux-n", false, "Years Managed")}{S("p", "P", "ux-n", false, "Played")}{S("w", "W", "ux-n", false, "Won")}{S("d", "D", "ux-n", false, "Drawn")}{S("l", "L", "ux-n", false, "Lost")}
+                  {S("win", "Win %", "ux-n", false, "Win Rate")}{S("main", "Most Managed Side", "ux-sep", true)}</>
+                : <>{S("cwin", "Club Win %", "ux-n", false, "Club Win Rate")}{S("nwin", "NT Win %", "ux-n", false, "National Team Win Rate")}
+                  {S("club", "Club", "ux-sep", true)}{S("nt", "National Team", null, true)}</>}</tr></thead>
               <tbody>{rows.slice(0, mgN).map((r, i) => (
                 <tr key={r.m.id} className={"ux-link" + (r === pick ? " ux-sel" : "")} onClick={() => setUxMgPick(r.m.id)} onDoubleClick={() => openManager(r.m)}>
                   <td className="ux-dim" style={mono}>{i + 1}</td>
@@ -20469,8 +20699,13 @@ export default function App() {
                   <td title={r.natT?.name || r.m.nat}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{uxTeamLink(r.natT, r.m.nat || "–")}</b></div></td>
                   <td>{r.m.style ? uxStyleName(r.m.style) : <span className="ux-dim">&#8211;</span>}</td>
                   <td className="ux-c">{uxBadge(r.m.ovr)}</td>
-                  {winTd(r.rec?.club, r.cw)}{winTd(r.rec?.nt, r.nw)}
-                  {seat(r.m.club, "ux-sep")}{seat(r.m.nt)}
+                  {retired ? <>
+                    <td className="ux-n" style={mono}>{r.from == null ? <span className="ux-dim">&#8211;</span> : r.from === r.to ? r.from : `${r.from}\u2013${r.to}`}</td>
+                    {uxNum(r.all.p || null)}{uxNum(r.all.p ? r.all.w : null)}{uxNum(r.all.p ? r.all.d : null)}{uxNum(r.all.p ? r.all.l : null)}
+                    {winTd(r.all, r.aw)}
+                    {seat(r.main, "ux-sep")}</>
+                  : <>{winTd(r.rec?.club, r.cw)}{winTd(r.rec?.nt, r.nw)}
+                  {seat(r.m.club, "ux-sep")}{seat(r.m.nt)}</>}
                 </tr>))}
                 {listMore("mg", mgSig, mgN, rows.length, COLS.length)}
                 {!rows.length && <tr><td colSpan={COLS.length} className="ux-dim">No Managers Found</td></tr>}</tbody>
@@ -20496,7 +20731,8 @@ export default function App() {
               {first && <span className="ux-plc-first">{first}</span>}
               <span className="ux-plc-last">{last}</span>
               {crests.length > 0 && <div className="ux-plc-crests">{crests.map(t => (
-                <button key={t.id} type="button" className="ux-btnreset" aria-label={t.name} title={t.name} onClick={() => openTeam(t)}><TeamCrest team={t} size={30} /></button>))}</div>}
+                t.former ? <span key={t.code} title={t.name}><TeamCrest team={t} size={30} /></span>
+                : <button key={t.id} type="button" className="ux-btnreset" aria-label={t.name} title={t.name} onClick={() => openTeam(t)}><TeamCrest team={t} size={30} /></button>))}</div>}
             </div>
           </div>
           <dl className="ux-plc-facts ux-mgf">
@@ -20540,7 +20776,7 @@ export default function App() {
   // table", with the image as its own column.
   const renderUxStadiums = () => {
     const q = pFold(uxStQ);
-    const nats = [...new Set(uxStRows.map(r => r.natCode).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || c]).sort((a, b) => a[1].localeCompare(b[1]));
+    const nats = [...new Set(uxStRows.map(r => r.natCode).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || formerName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
     const rows = uxStRows.filter(r => (!uxStNat || r.natCode === uxStNat) && (!q || r.key.includes(q)));
     const { k, asc } = uxStSort, dir = asc ? 1 : -1;
     const val = (r) => k === "name" ? r.name : k === "img" ? (r.photo ? 1 : 0) : k === "nat" ? r.natT?.name || r.natCode : k === "city" ? r.city || null
@@ -20629,7 +20865,7 @@ export default function App() {
     const nt = uxTmView === "nt", q = pFold(uxTmQ);
     const base = uxTmRows.filter(r => r.nt === nt);
     const nats = nt ? [...new Set(base.map(r => r.conf).filter(Boolean))].sort().map(c => [c, c])
-      : [...new Set(base.map(r => r.natCode).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || c]).sort((a, b) => a[1].localeCompare(b[1]));
+      : [...new Set(base.map(r => r.natCode).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || formerName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
     const lgs = nt ? [] : [...new Set(base.filter(r => !uxTmNat || r.natCode === uxTmNat).map(r => r.t.league))].sort((a, b) => a.localeCompare(b));
     const rows = base.filter(r => (!q || r.key.includes(q) || String(r.t.code || "").toLowerCase() === q)
       && (!uxTmNat || (nt ? r.conf === uxTmNat : r.natCode === uxTmNat)) && (nt || !uxTmLg || r.t.league === uxTmLg));
@@ -20882,7 +21118,7 @@ export default function App() {
     // Its sides: each one's rises, falls and net, highest net first.
     const sides = new Map();
     for (const r of scope) {
-      const k = uxRcSideKey(r), s = sides.get(k) || { k, t: r.t, name: r.t ? r.t.name : formerName(r.team), up: 0, down: 0, net: 0 };
+      const k = uxRcSideKey(r), s = sides.get(k) || { k, t: r.t, code: r.team, name: r.t ? r.t.name : formerName(r.team), up: 0, down: 0, net: 0 };
       if (r.d > 0) s.up += 1; else if (r.d < 0) s.down += 1;
       s.net += r.d; sides.set(k, s);
     }
@@ -20904,8 +21140,8 @@ export default function App() {
     const pickBatch = (b) => { setClOpen(b.key); if (uxRcSide && !b.rows.some(r => uxRcSideKey(r) === uxRcSide)) setUxRcSide(null); };
     const setDir = (v) => { setUxRcDir(v); setUxRcSort({ k: "d", asc: v === "down" }); };
     const loading = !pstats ? <div className="ux-empty">Loading</div> : null;
-    const sideCell = (t, name) => (
-      <div className="ux-tc">{t ? <TeamCrest team={t} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}
+    const sideCell = (t, name, code) => (
+      <div className="ux-tc">{t ? <TeamCrest team={t} size={16} /> : formerCrest(code, 16)}
         <span>{t ? <button type="button" className="ux-btnreset ux-a" onClick={(e) => { e.stopPropagation(); openTeam(t); }}>{name}</button> : name}</span></div>);
     const poss = (p) => { const ps = String(p || "").split("/").filter(x => x && x !== "?");
       return <td><span className="ux-poss" style={mono}>{ps.map(x => <b key={x} style={{ color: POS_CLR[x] || "var(--ux-text-2)" }}>{x}</b>)}</span></td>; };
@@ -20917,7 +21153,7 @@ export default function App() {
           <td>{go ? <button type="button" className="ux-btnreset ux-a ux-nm" onClick={(e) => { e.stopPropagation(); openPlayer(r.player); }}>{r.disp}</button>
             : <span className="ux-nm">{r.disp}</span>}</td>
           {poss(exactPos(r.player, r.pos))}
-          <td title={sn}>{sideCell(r.t, sn)}</td>
+          <td title={sn}>{sideCell(r.t, sn, r.team)}</td>
           <td className="ux-c ux-dim" style={mono}>{showOvr(r.old)}</td>
           <td className="ux-c">{uxBadge(r.neu)}</td>
           <td className="ux-n">{uxRcFig(r.d)}</td>
@@ -20974,7 +21210,7 @@ export default function App() {
                   <th className="ux-n">Net</th></tr></thead>
                 <tbody>{sideRows.map(s => (
                   <tr key={s.k} className={"ux-link" + (s.k === side ? " ux-sel" : "")} aria-selected={s.k === side} onClick={() => setUxRcSide(s.k === side ? null : s.k)}>
-                    <td title={s.name}>{sideCell(s.t, s.name)}</td>
+                    <td title={s.name}>{sideCell(s.t, s.name, s.code)}</td>
                     <td className={"ux-n" + (s.up ? "" : " ux-dim")} style={mono}>{s.up}</td>
                     <td className={"ux-n" + (s.down ? "" : " ux-dim")} style={mono}>{s.down}</td>
                     <td className="ux-n">{uxRcFig(s.net)}</td>
@@ -21250,7 +21486,7 @@ export default function App() {
     const clubKeys = [...new Set(inS.flatMap(r => [r.from, r.to]).filter(Boolean))].map(k => [k, clubName(k, inS.find(r => r.from === k)?.fromClub || inS.find(r => r.to === k)?.toClub)])
       .sort((a, b) => a[1].localeCompare(b[1]));
     const leagues = [...new Set(inS.flatMap(r => [leagueOf(r.from), leagueOf(r.to)]).filter(Boolean))].sort().map(l => [l, l]);
-    const nats = [...new Set(inS.map(natOf).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || c]).sort((a, b) => a[1].localeCompare(b[1]));
+    const nats = [...new Set(inS.map(natOf).filter(Boolean))].map(c => [c, natTeamByCode.get(c)?.name || formerName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
     const F = uxTrF, setF = (patch) => setUxTrF(f => ({ ...f, ...patch }));
     const club = uxTrClub && clubKeys.some(([k]) => k === uxTrClub) ? uxTrClub : null, q = pFold(uxTrQ.trim());
     const lg = leagues.some(([l]) => l === F.league) ? F.league : "", nat = nats.some(([c]) => c === F.nat) ? F.nat : "";
@@ -21411,7 +21647,7 @@ export default function App() {
   // A side as the archive names it: its crest and name, the name opening its page while the sheets still carry the side.
   const uxArcT = (name) => (name ? teamByArch.get(archKey(name)) || null : null);
   const uxArcCrest = (name, size = 16) => { const t = uxArcT(name), fc = FORMER_BY_NAME[name];
-    return t || fc ? <TeamCrest team={t || { code: fc }} size={size} /> : <span className="ux-crest-gap" style={{ width: size }} />; };
+    return t || fc ? <TeamCrest team={fc ? { code: fc } : t} size={size} /> : <span className="ux-crest-gap" style={{ width: size }} />; };
   const uxArcSide = (name, bold, right, after) => {
     if (!name) return <span className="ux-dim">&#8211;</span>;
     const t = uxArcT(name), go = (e) => { e.stopPropagation(); openTeam(t); };
@@ -21504,7 +21740,7 @@ export default function App() {
       const sum = uxArcSum(s); if (!sum) continue;
       for (const [nm, k] of [[sum.champ, "n"], [sum.runner, "ru"]]) {
         if (!nm) continue;
-        const key = archKey(nm), e = by.get(key) || { name: nm, n: 0, ru: 0, last: null };
+        const key = archKey(nm), e = by.get(key) || { name: teamByArch.get(key)?.name || nm, n: 0, ru: 0, last: null };
         e[k]++; if (k === "n" && (!e.last || s.ord > e.last.ord)) e.last = s; by.set(key, e);
       }
     }
@@ -21566,7 +21802,7 @@ export default function App() {
   // ── Overview: every competition on file, a row each ──
   const renderUxComps = () => {
     const q = pFold(uxArcQ.trim());
-    const nats = [...new Set(uxArc.map(c => c.nat).filter(Boolean))].map(code => [code, natTeamByCode.get(code)?.name || code]).sort((a, b) => a[1].localeCompare(b[1]));
+    const nats = [...new Set(uxArc.map(c => c.nat).filter(Boolean))].map(code => [code, natTeamByCode.get(code)?.name || formerName(code)]).sort((a, b) => a[1].localeCompare(b[1]));
     const rows = uxArc.filter(c => (!q || pFold(c.name).includes(q)) && (!uxArcKind || c.kind === uxArcKind) && (!uxArcNat || c.nat === uxArcNat));
     return (
       <div className="ux-body">
@@ -21939,7 +22175,7 @@ export default function App() {
     // The World Cup's first column names each edition by its host, mark first.
     const hosted = c.seasons[0]?.comp === "World Cup";
     const COLS = league ? [76, 200, 52, 200, 64, 200, 170] : [hosted ? 180 : 76, 200, 72, 200, 200, 170];
-    const mgrOf = (s, nm) => { const t = uxArcT(nm); return t && uxYearOf(s) >= TRACKED_FROM ? uxMgrAt(t, s) : null; };
+    const mgrOf = (s, nm) => { const t = uxArcT(nm); return uxYearOf(s) < TRACKED_FROM ? uxMgrFiled(s, nm) : t ? uxMgrAt(t, s)?.name || null : null; };
     return (
       <div className="ux-body ux-split">
         {uxPanel("Roll Of Honour", null, (
@@ -21969,8 +22205,7 @@ export default function App() {
                       <td>{uxArcSide(sum?.runner)}</td>
                     </>)}
                     <td className="ux-sep">{uxArcMan(sum?.top, sum?.top?.v)}</td>
-                    <td>{m ? <button type="button" className="ux-btnreset ux-a" onClick={e => { e.stopPropagation(); openManager(m); }}>{m.name}</button>
-                           : <span className="ux-dim">&#8211;</span>}</td>
+                    <td onClick={e => e.stopPropagation()}>{m ? uxMgrLink(m) : <span className="ux-dim">&#8211;</span>}</td>
                   </tr>); })}
             </tbody>
           </table></div>), true)}
@@ -22238,7 +22473,7 @@ export default function App() {
                 <td><div className="ux-tc"><PlayerShot name={r.player} size={18} />
                   {go ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openPlayer(r.player)}>{r.player}</button></span> : <span>{r.player}</span>}</div></td>
                 <td style={{ ...mono, color: POS_CLR[r.pos] || "var(--ux-text-2)", fontWeight: 700, fontSize: 11 }}>{r.pos}</td>
-                <td><div className="ux-tc">{t ? <TeamCrest team={t} size={16} /> : <span className="ux-crest-gap" style={{ width: 16 }} />}
+                <td><div className="ux-tc">{t ? <TeamCrest team={t} size={16} /> : formerCrest(r.team, 16)}
                   {t ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(t)}>{t.name}</button></span> : <span>{formerName(r.team)}</span>}</div></td>
                 {STATS.map(([k]) => <td key={k} className={"ux-n" + (k === sort.k ? " ux-strong" : "") + (r[k] == null ? " ux-dim" : "")} style={{ ...mono, ...(k === "RTG" && r[k] != null ? { color: r.ok ? ratingColor(r[k]) : "var(--ux-text-3)" } : null) }}>
                   {r[k] == null ? "–" : k === "RTG" ? Number(r[k]).toFixed(2).replace(/0$/, "") : r[k]}</td>)}
@@ -22276,16 +22511,28 @@ export default function App() {
     const all = (d.matches || []).filter(x => x.h === home && x.a === away), fit = (x) => { const r = unpackResult(x.r); return r && r.ftHome + (r.et?.home || 0) === hg && r.ftAway + (r.et?.away || 0) === ag; };
     const x = (rd && all.find(y => y.rd === rd && fit(y))) || all.find(fit) || all[0];
     if (!x) { uxToast("No Report"); return; }
-    const r = unpackResult(x.r);
-    if (!meOpenArchived(s, x, r)) setUxMRep({ title: `${s.comp} ${s.season}`, m: { ...x, r } });
+    const r = relinkResult(unpackResult(x.r));
+    if (!meOpenArchived(s, x, r, d)) setUxMRep({ title: `${s.comp} ${s.season}`, m: { ...x, r } });
   }).catch(() => uxToast("No Report")));
   // AN ARCHIVED MATCH OPENS THE FULL-TIME PAGE (user, 5 December 2026: "The archived match report dialog is meant to just
   // be the same as the match report"): the result's own record (src/sim/core.ts repOf) stood up as a finished match in the
   // match screen, its kits and ground set while it is open, and whatever the screen held put back when it closes. Its
-  // goals have no replays, which only a watched match records. A result filed before the record was kept, or one whose
-  // sides are no longer in the records, keeps the plain report below. Returns whether it opened.
-  const meOpenArchived = (s, x, r) => {
-    const rep = r?.rep, hT = teamByName.get(x.h), aT = teamByName.get(x.a);
+  // goals have no replays, which only a watched match records. A side no longer in the records (the Holy Evrian Empire, the
+  // U.S.E.) is stood up from the season file's own sides as a former side, under its former badge, so its matches open the
+  // same page (user, 6 December 2026). Only a result filed before the record was kept, or a two-legged tie, keeps the plain
+  // report below. Returns whether it opened.
+  const meOpenArchived = (s, x, r, d) => {
+    const filed = (nm) => { const f = (d?.sides || []).find(y => y.name === nm);
+      return f || FORMER_BY_NAME[nm] ? { id: null, name: nm, code: FORMER_BY_NAME[nm] || f?.code || "", skill: f?.skill ?? null, style: f?.style || null,
+        formation: f?.formation || null, manager: f?.manager || null, mgmt: f?.manager ? uxMgrBy.get(pFold(f.manager))?.ovr ?? null : null, former: true } : null; };
+    // A side still playing keeps its page, under the manager and style it had that season where the file names them.
+    const asFiled = (nm) => { const t = teamByName.get(nm), f = (d?.sides || []).find(y => y.name === nm);
+      if (!t) return filed(nm);
+      if (t.name !== nm && FORMER_BY_NAME[nm]) return { ...filed(nm), id: t.id, rkey: t.rkey, former: false };
+      if (!f?.manager) return t;
+      const mr = uxMgrBy.get(pFold(f.manager));
+      return { ...t, manager: f.manager, managerAbbr: null, style: f.style || t.style, mgmt: mr?.ovr ?? null }; };
+    const rep = r?.rep, hT = asFiled(x.h), aT = asFiled(x.a);
     if (!rep || r.twoLeg || !hT || !aT) return false;
     const players = {}, subbedOff = {}, bench = {};
     for (const sd of ["home", "away"]) {
@@ -22445,8 +22692,10 @@ export default function App() {
     if (uxScreen !== "calltime" || !reg.comp) return null;
     const c = uxArcBy.get(reg.comp); if (!c) return null;
     const league = c.kind === "league" && !c.college, by = new Map();
+    // A side's row goes by the name it has now: a renamed club's, and a former nation's successor's (Alemannia over the Holy
+    // Evrian Empire), whichever name it first appears under.
     const row = (nm) => { const k = archKey(nm); let r = by.get(k);
-      if (!r) by.set(k, r = { name: nm, seasons: 0, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0, titles: 0, finals: 0, best: Infinity, bestLbl: null }); return r; };
+      if (!r) by.set(k, r = { name: teamByArch.get(k)?.name || nm, seasons: 0, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0, titles: 0, finals: 0, best: Infinity, bestLbl: null }); return r; };
     const better = (r, rank, lbl) => { if (rank < r.best) { r.best = rank; r.bestLbl = lbl; } };
     const rec = {}, keep = (k, v, x, most = true) => { if (v == null || !Number.isFinite(v)) return; if (!rec[k] || (most ? v > rec[k].v : v < rec[k].v)) rec[k] = { v, ...x }; };
     let hasGF = true, run = null;
@@ -22480,7 +22729,8 @@ export default function App() {
         const recs = new Map(), add = (nm, a, b, pen) => { const k = archKey(nm); let x = recs.get(k);
           if (!x) recs.set(k, x = { name: nm, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 });
           x.p++; x.gf += a; x.ga += b; if (a > b) x.w++; else if (a < b) x.l++; else if (pen) { if (pen[0] > pen[1]) x.w++; else x.l++; } else x.d++; };
-        for (const m of uxAllRows(s) || []) { add(m.home, m.hg, m.ag, m.pens); add(m.away, m.ag, m.hg, m.pens && [m.pens[1], m.pens[0]]); }
+        // Two former nations now one side (Arlbern and Ymiria, both Alemannia) meeting is no match of its own.
+        for (const m of uxAllRows(s) || []) { if (m.hk === m.ak) continue; add(m.home, m.hg, m.ag, m.pens); add(m.away, m.ag, m.hg, m.pens && [m.pens[1], m.pens[0]]); }
         for (const [k, t] of reportTableRecs(lgMd[s.id.replace(/\.tsv$/i, ".md")])) {
           const x = recs.get(k) || { name: t.name, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
           for (const f of ["p", "w", "d", "l", "gf", "ga"]) x[f] += t[f]; recs.set(k, x);
@@ -24333,7 +24583,8 @@ export default function App() {
     const banSide = (t, side) => {
       const away = side === "away", other = away ? hT : aT, set = away ? setLmA : setLmH;
       const lg = t ? railLeague(t) : "";
-      const crest = t ? <button key="c" type="button" className="ux-btnreset ux-mban-crest" onClick={() => openTeam(t)} aria-label={t.name}><TeamCrest team={t} size={64} /></button>
+      const crest = t?.former ? <span key="c" className="ux-mban-crest" aria-label={t.name}><TeamCrest team={t} size={64} /></span>
+        : t ? <button key="c" type="button" className="ux-btnreset ux-mban-crest" onClick={() => openTeam(t)} aria-label={t.name}><TeamCrest team={t} size={64} /></button>
         : <span key="c" className="ux-mban-crest ux-none" />;
       const name = lock ? <span key="n" className="ux-mban-name">{uxTeamLink(t, <SlideName text={t?.name || ""} />, true)}</span>
         : <UxSidePick key="n" label={away ? "Pick Away Side" : "Pick Home Side"} value={t?.id} groups={groupsBut(other)} onPick={it => set(it.k)}
@@ -24422,10 +24673,13 @@ export default function App() {
     // Head To Head: their record together and every meeting on record, a shoot-out deciding a match level after play.
     const h2h = (() => {
       if (!hT || !aT) return uxPanel("Head To Head", null, <div className="ux-empty">Pick Two Sides</div>, true, "m-h2h");
-      const kA = archKey(hT.name), kB = archKey(aT.name), meets = [], comps = new Set([...regRecordComps(hT), ...regRecordComps(aT)]);
+      // Two former nations filed under one side (Arlbern against Ymiria) meet under their own names.
+      const one = archKey(hT.name) === archKey(aT.name), kOf = (nm) => (one ? pFold(String(nm).replace(/\*+/g, "").trim()) : archKey(nm));
+      const kA = kOf(hT.name), kB = kOf(aT.name), meets = [], comps = new Set([...regRecordComps(hT), ...regRecordComps(aT)]);
       for (const s of pstats?.seasons || []) {
         if (s.hist || !s.md || !comps.has(s.comp)) continue;
-        for (const r of uxAllRows(s) || []) if ((r.hk === kA && r.ak === kB) || (r.hk === kB && r.ak === kA)) meets.push({ s, r });
+        for (const r0 of uxAllRows(s) || []) { const r = one ? { ...r0, hk: kOf(r0.home), ak: kOf(r0.away) } : r0;
+          if ((r.hk === kA && r.ak === kB) || (r.hk === kB && r.ak === kA)) meets.push({ s, r }); }
       }
       meets.sort((x, y) => uxWhen(y.s) - uxWhen(x.s) || y.r.t - x.r.t);
       const rec = { a: 0, d: 0, b: 0 };
@@ -24582,7 +24836,7 @@ export default function App() {
         comps.push({ t, s: r.s, res: r.res, rec });
         if (!!COMP_SCOPE[r.s.comp] && COMP_SCOPE[r.s.comp] !== "clubs" && !UX_HONOURS.includes(r.s.comp)) continue;
         const w = winnerOfSeason(r.s);
-        if (w && archKey(w) === archKey(sideNameIn(t, r.s) || "")) { const a = won.get(r.s.comp) || []; a.push(r.s); won.set(r.s.comp, a); }
+        if (w && histKey(w) === histKey(sideNameIn(t, r.s) || "")) { const a = won.get(r.s.comp) || []; a.push(r.s); won.set(r.s.comp, a); }
       }
       spells.push(sp);
     }
@@ -24609,7 +24863,7 @@ export default function App() {
     const pct = (r) => <td className="ux-n" style={mono}>{r.p ? (100 * r.w / r.p).toFixed(1) : none}</td>;
     const yrs = (a, b) => (a === b ? String(a) : `${a}\u2013${String(b).slice(2)}`);
     const side = (t, small) => (
-      <div className="ux-tc">{t.former ? <span className="ux-crest-gap" /> : <TeamCrest team={t} size={small ? 16 : 24} />}
+      <div className="ux-tc">{t.former ? formerCrest(t.code, small ? 16 : 24) : <TeamCrest team={t} size={small ? 16 : 24} />}
         {small ? <b className="ux-code" style={mono}>{t.code}</b>
           : <span><b>{t.name}</b><small className="ux-dim">{isIntlLeague(t.league) ? "National Team" : lgShort(t.league)}</small></span>}</div>);
     const finish = (x) => { const r = x.res; if (!r) return none;
@@ -24655,7 +24909,7 @@ export default function App() {
       </div>];
   };
   const renderUxManager = (m) => {
-    const natT = natTeamByCode.get(m.nat) || null, sides = [m.club, m.nt].filter(Boolean);
+    const natT = natSideOf(m.nat), sides = [m.club, m.nt].filter(Boolean);
     // EDITING HIS PAGE, as a player's: his record where it reads, the overseer's alone. His style is his side's while he has
     // one; out of work it is his own.
     const ed = mgEdit && overseer, M = ed ? mgrNow(m.id) : null;
@@ -24826,7 +25080,7 @@ export default function App() {
                   <td><div className="ux-tc">{x.pure ? <span className="ux-crest-gap" style={{ width: 16 }} /> : <LeagueCrest league={comp} size={16} />}
                     {uxCanOpenSeason(x.s) ? <span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openSeasonPage(x.s)}>{lgShort(comp)}</button></span> : <span>{lgShort(comp)}</span>}</div></td>
                   <td>{x.side ? <div className="ux-tc"><TeamCrest team={x.side} size={16} /><span className="ux-hist-lg"><button type="button" className="ux-btnreset ux-a" onClick={() => openTeam(x.side)}>{x.side.name}</button></span></div>
-                    : <span className="ux-dim">{formerName(x.team)}</span>}</td>
+                    : <div className="ux-tc">{formerCrest(x.team, 16)}<span>{formerName(x.team)}</span></div>}</td>
                   {x.s ? <>{num(x.gp)}{num(x.G)}{num(x.A)}{num(x.CC)}{num(x.DC)}{num(x.SV)}
                     <td className="ux-n" style={mono}>{x.RTG != null ? <span className="ux-strong" style={{ color: ratingColor(x.RTG) }}>{uxRtg(x.RTG)}</span> : uxNone}</td></>
                     : <td colSpan={7} />}
@@ -24953,7 +25207,7 @@ export default function App() {
               // One section a kind, one card a competition. The tiers are read off the leagues
               // themselves, so a nation that files a third division gets a Division Three section
               // without anyone naming it here.
-              const real = lgRail.filter(c => !c.intl && !c.misc && !c.arch);
+              const real = lgRail.filter(c => !c.intl && !c.misc);
               const tiers = [...new Set(real.map(c => c.tier))].sort((a, b) => a - b);
               const ORDINAL = ["One", "Two", "Three", "Four"];
               // The directories that led this rail are the Registry's Nations, Players and Managers sections now.
@@ -24961,7 +25215,6 @@ export default function App() {
                 ["International", lgRail.filter(c => c.intl)],
                 ...tiers.map(t => [`Division ${ORDINAL[t - 1] || t}`, real.filter(c => c.tier === t)]),
                 ["Miscellaneous", lgRail.filter(c => c.misc)],
-                ["Archive", lgRail.filter(c => c.arch)],
               ];
               return sections.map(([label, cs]) => !cs.length ? null : (
               <Fragment key={label}>
@@ -25001,7 +25254,7 @@ export default function App() {
           <div style={{ ...panelBox, padding: 0, marginBottom: 0, overflow: "hidden", minWidth: 0, height: "100%", display: "flex", flexDirection: "column" }}>
             {lgComp && (<>
             <div style={{ display: reg.sec === "managers" || reg.sec === "players" || lgIsDir(lgComp) ? "none" : "flex", alignItems: "stretch", flexShrink: 0, background: "var(--chrome-bg-08)", borderBottom: "1px solid var(--chrome-border)" }}>
-              {(lgComp === LG_ALL_PLAYERS ? [["players", "Players"], ["changelog", "Rating Changelog"], ["hof", "Hall of Fame"]]
+              {(lgComp === LG_ALL_PLAYERS ? [["players", "Players"], ["changelog", "Rating Changelog"]]
                 : lgIsDir(lgComp) ? []
                 : lgIntlComp ? [["seasons", "Seasons"], ["winners", "Winners"]]
                 : [["teams", "Teams"], ["players", "Players"], ["seasons", "Seasons"],
@@ -25200,7 +25453,7 @@ export default function App() {
                 return [...m].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0])); };
               // A name outlives the roster that carried it: Calveria and Slytlia won things and have
               // no preset row now, so the crest falls back on the former-side code rather than blank.
-              const crestOf = (nm) => teamByName.get(nm) || { code: FORMER_BY_NAME[nm] || "" };
+              const crestOf = (nm) => (FORMER_BY_NAME[nm] ? { code: FORMER_BY_NAME[nm] } : teamByName.get(nm) || { code: "" });
               const goSeason = (c) => { if (!c?.id) return;
                 setTournQ(""); setTournPosF("ALL"); setTournTeamF(""); setTournSort({ k: "RTG", asc: false });
                 setLgRound(null); setLgTTab(0); setLgSub(c.face); setLgSeason(c.id); };
@@ -25464,60 +25717,7 @@ export default function App() {
                   </div>
                 </div>
               </div>); })()}
-            {/* ── HALL OF FAME ────────────────────────────────────────────────────────
-                Players the presets no longer carry, kept on the record by hof.tsv with the
-                identity the roster last held. Same table as the player list, the club column
-                giving way to the year; a row opens the same Player page as anyone else's. */}
-            {lgSubEff === "hof" && !playerOpen && (() => {
-              const hof = pstats?.hof || [];
-              return (
-              <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
-                <div style={{ ...panelHead, margin: 0, padding: `0 20px 0 ${20 - PANEL_HEAD_INSET}px`, height: ROSTER_HEAD_H, flexShrink: 0, borderBottom: "1px solid var(--chrome-border)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-                  <PanelTitle sub={`${hof.length}`}>Hall of Fame</PanelTitle>
-                </div>
-                <div style={{ flex: 1, minHeight: 0, overflowY: "auto", scrollbarGutter: "stable" }}>
-                  {!pstats && <div style={{ padding: 20, fontSize: 10, color: "var(--chrome-muted-66)", textAlign: "center" }}>Loading&hellip;</div>}
-                  {pstats && !hof.length && <div style={{ padding: 20, fontSize: 10, color: "var(--chrome-muted-66)", textAlign: "center" }}>None</div>}
-                  {hof.length > 0 && (
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11, tableLayout: "fixed" }}>
-                    <colgroup>
-                      <col style={{ width: 44 }} /><col style={{ width: 34 }} /><col style={{ width: "34%" }} /><col style={{ width: 75 }} /><col style={{ width: 75 }} /><col style={{ width: 74 }} /><col style={{ width: "26%" }} /><col style={{ width: "30%" }} />
-                    </colgroup>
-                    <thead><tr>
-                      <th style={thCellSticky}>#</th>
-                      <th style={thCellSticky} />
-                      <th style={thCellSticky}>Player</th>
-                      <th style={{ ...thCellSticky, textAlign: "center" }}>OVR</th>
-                      <th style={{ ...thCellSticky, textAlign: "center" }}>RTG</th>
-                      <th style={{ ...thCellSticky, textAlign: "center" }}>POS</th>
-                      <th style={{ ...thCellSticky, paddingLeft: 8 }}>Nationality</th>
-                      <th style={{ ...thCellSticky, paddingLeft: 8 }}>Inducted</th>
-                    </tr></thead>
-                    <tbody>
-                      {hof.map((h, i) => {
-                        const natT = h.nat ? natTeamByCode.get(h.nat) : null;
-                        return (
-                        <tr key={h.player} onClick={() => showPlayer(h.player)} style={{ cursor: "pointer", background: i % 2 ? "transparent" : "var(--chrome-bg-08)" }}>
-                          <td style={{ ...tdCell, color: "var(--chrome-muted)", fontSize: 10, whiteSpace: "nowrap", ...mono, borderLeft: "2px solid transparent" }}>{i + 1}</td>
-                          <td style={{ ...tdCell, paddingRight: 0 }}><PlayerShot name={h.player} size={24} /></td>
-                          <td style={{ ...tdCell, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{boldSurname(h.player, h.player)}</td>
-                          <td style={{ ...tdCell, textAlign: "center", whiteSpace: "nowrap" }}>
-                            {h.ovr ? <span style={{ ...ovrBlock(h.ovr), ...mono }}>{showOvr(h.ovr)}</span> : <span style={{ color: "var(--chrome-muted-66)", ...mono }}>{"\u2013"}</span>}</td>
-                          {rtgCell(h.player, tdCell)}
-                          <td style={{ ...tdCell, textAlign: "center", whiteSpace: "nowrap", color: POS_CLR[h.pos.split("/")[0]] || "var(--chrome-muted)", fontSize: 9, fontWeight: 600, ...mono }}>{h.pos}</td>
-                          <td className={natT ? "cell-link" : undefined} onClick={(e) => { e.stopPropagation(); if (natT) openTeam(natT); }}
-                            style={{ ...tdCell, paddingLeft: 8, color: "var(--chrome-muted)", fontSize: 10, cursor: natT ? "pointer" : "default" }}>
-                            <span style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
-                              {natT ? <TeamCrest team={natT} size={15} /> : <span style={{ width: 15, flexShrink: 0 }} />}
-                              <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{natT ? natT.name : formerName(h.nat)}</span>
-                            </span></td>
-                          <td style={{ ...tdCell, paddingLeft: 8, color: "var(--chrome-muted)", fontSize: 10, whiteSpace: "nowrap", ...mono }}>{h.inducted}</td>
-                        </tr>); })}
-                    </tbody>
-                  </table>)}
-                </div>
-              </div>); })()}
-            {(lgSubEff === "players" || (lgSubEff === "hof" && playerOpen)) && (<>
+            {lgSubEff === "players" && (<>
         {/* The old Players tab, scoped to the open competition by the filter below. The nations
             rail died with the tab; nationality still shows on every row. */}
 
@@ -25577,7 +25777,7 @@ export default function App() {
                     else if (!p.clubs.some(c => c.league === lgComp)) return false; }
                   if (playerLeagueFilter && !p.clubs.some(c => c.league === playerLeagueFilter)) return false;
                   if (playerClubFilter === "FA") { if (p.clubs.length) return false; }
-                  else if (playerClubFilter && playerClubFilter !== "HOF" && !p.clubs.some(c => c.name === playerClubFilter)) return false;
+                  else if (playerClubFilter && !p.clubs.some(c => c.name === playerClubFilter)) return false;
                   if (q && !pFold(p.name).includes(q) && !pFold(p.fullName || "").includes(q)) return false;
                   return true;
                 });

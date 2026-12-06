@@ -268,6 +268,11 @@
 /* A college season's playoff under its conference (DESIGN.md, The ANCC). */
 .ux-hero .ux-t2 { font-size: 12px; font-weight: 600; color: var(--ux-text-2); white-space: nowrap; }
 .ux-hero .ux-t2.ux-gold { color: var(--ux-gold); }
+/* A retired man's banner: the Hall of Fame in gold. */
+.ux-plb-facts .ux-gold { color: var(--ux-gold); }
+/* A man who has died: his age, and a small cross beside it that takes no width. */
+.ux-died { position: relative; }
+.ux-dag { position: absolute; left: 100%; top: 0; margin-left: 1px; font-size: .62em; line-height: 1; font-weight: 500; opacity: .8; }
 .ux-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0 12px; border-top: 1px solid var(--ux-line); border-bottom: 1px solid var(--ux-line); }
 .ux-strip div { padding: 7px 0 6px; text-align: center; }
 .ux-strip b { display: block; font-size: 15px; font-weight: 600; }

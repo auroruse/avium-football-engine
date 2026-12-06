@@ -17,6 +17,7 @@ const BANNED = [
   /\bAnd Next\b/i, /\bHas To\b/i, /\bNeeds Its\b/i, /\bAsked For\b/i, /\bThe Rules Say\b/i, /\bEvery \w+ Is\b/i,
   /\bOne A Line\b/i, /\bBut You\b/i, /\bStill Without\b/i, /\bHow To\b/i, /\bWho (Goes|Makes)\b/i, /\bLegs Gone\b/i,
   /\bWith The Ball\b/i, /\bWithout It\b/i, /\bPart Of The\b/i, /\bRead Of\b/i, /\bFrom The (Dugout|Next)\b/i,
+  /^As [A-Z]/, /^(Viewing|Switch To|Go To) /i,
   /\bNothing To\b(?! Do| Send)/i, /\bon record\b/i, /\byet\b/, /\bplease\b/i, /\bclick\b/i, /\btap\b/i,
 ];
 // Short readouts that are fine as phrases (football and app vocabulary).
@@ -27,7 +28,8 @@ const pats = [
   /(?:^|[^=])>([A-Za-z][^<>{}\n]*[A-Za-z.:])</g,                                    // JSX text
   /(?:title|aria-label|placeholder|label)=\{?"([^"]{2,})"/g,                         // attributes
   /\b(?:uxPanel|uxFRow|kv|shSay|uxMini|uxAct|setTScoreError|setTNotice|empty|card|line|uxPick|uxPickG|uxSegIn|uxNumIn|uxFRow|uxCbRow|uxTCan|probs\.push)\(\s*["`]([^"`]{2,})["`]/g,
-  /\?\s*"([A-Z][^"]{2,})"\s*:\s*"([A-Z][^"]{2,})"/g,                                 // a ? "X" : "Y"
+  /\?\s*"([A-Z][^"]{2,})"\s*:\s*"([A-Z][^"]{2,})"/g,
+  /\bpageTab\(\s*"[^"]*",\s*"([^"]{2,})"/g,                                        // a page's tabs                                 // a ? "X" : "Y"
 ];
 src.forEach((l, i) => {
   const t = l.trim();

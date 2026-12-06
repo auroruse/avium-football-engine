@@ -1,0 +1,263 @@
+{
+ "1900": {
+  "k": 28,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ELV",
+  "ru": "HEE",
+  "third": "TUR",
+  "nch": "QF"
+ },
+ "1901": {
+  "k": 11,
+  "src": "cloud",
+  "deep": 0,
+  "win": "HEE",
+  "ru": "RUD",
+  "third": "ELV",
+  "nch": "QF"
+ },
+ "1902": {
+  "k": 23,
+  "src": "cloud",
+  "deep": 0,
+  "win": "VIC",
+  "ru": "SKJ",
+  "third": "ELV",
+  "nch": "QF"
+ },
+ "1903": {
+  "k": 2000020,
+  "src": "cloud",
+  "deep": 1,
+  "win": "TUR",
+  "ru": "ASK",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1904": {
+  "k": 3,
+  "src": "cloud",
+  "deep": 0,
+  "win": "KAR",
+  "ru": "SKJ",
+  "third": "TUR",
+  "nch": "QF"
+ },
+ "1905": {
+  "k": 22,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ARV",
+  "ru": "HEE",
+  "third": "ELV",
+  "nch": "QF"
+ },
+ "1906": {
+  "k": 28,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ARV",
+  "ru": "ELV",
+  "third": "HEE",
+  "nch": "QF"
+ },
+ "1907": {
+  "k": 30,
+  "src": "cloud",
+  "deep": 0,
+  "win": "SKJ",
+  "ru": "ARV",
+  "third": "HEE",
+  "nch": "G"
+ },
+ "1908": {
+  "k": 9,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ARV",
+  "ru": "KAR",
+  "third": "SKJ",
+  "nch": "QF"
+ },
+ "1909": {
+  "k": 3000000,
+  "src": "mac",
+  "deep": 1,
+  "win": "ELV",
+  "ru": "ARV",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1910": {
+  "k": 33,
+  "src": "cloud",
+  "deep": 0,
+  "win": "HEE",
+  "ru": "TUR",
+  "third": "KAR",
+  "nch": "QF"
+ },
+ "1911": {
+  "k": 24,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ASK",
+  "ru": "TUR",
+  "third": "HEE",
+  "nch": "QF"
+ },
+ "1912": {
+  "k": 2000024,
+  "src": "cloud",
+  "deep": 1,
+  "win": "ELV",
+  "ru": "ESU",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1913": {
+  "k": 7,
+  "src": "cloud",
+  "deep": 0,
+  "win": "RUD",
+  "ru": "ASK",
+  "third": "TUR",
+  "nch": "G"
+ },
+ "1914": {
+  "k": 3000003,
+  "src": "mac",
+  "deep": 1,
+  "win": "ASK",
+  "ru": "RUD",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1918": {
+  "k": 25,
+  "src": "cloud",
+  "deep": 0,
+  "win": "YMI",
+  "ru": "ELV",
+  "third": "VIC",
+  "nch": "4th"
+ },
+ "1919": {
+  "k": 2000033,
+  "src": "cloud",
+  "deep": 1,
+  "win": "CAL",
+  "ru": "NMK",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1920": {
+  "k": 9,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ESU",
+  "ru": "VIC",
+  "third": "HOL",
+  "nch": "QF"
+ },
+ "1921": {
+  "k": 2000020,
+  "src": "cloud",
+  "deep": 1,
+  "win": "ARL",
+  "ru": "AUR",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1922": {
+  "k": 2000005,
+  "src": "cloud",
+  "deep": 1,
+  "win": "PON",
+  "ru": "NCH",
+  "third": "VIC",
+  "nch": "F"
+ },
+ "1923": {
+  "k": 2,
+  "src": "cloud",
+  "deep": 0,
+  "win": "VIC",
+  "ru": "TUR",
+  "third": "ASK",
+  "nch": "QF"
+ },
+ "1924": {
+  "k": 16,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ESU",
+  "ru": "COR",
+  "third": "CAL",
+  "nch": "QF"
+ },
+ "1925": {
+  "k": 2000029,
+  "src": "cloud",
+  "deep": 1,
+  "win": "COR",
+  "ru": "ARV",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1926": {
+  "k": 17,
+  "src": "cloud",
+  "deep": 0,
+  "win": "NCH",
+  "ru": "SGD",
+  "third": "ARL",
+  "nch": "W"
+ },
+ "1927": {
+  "k": 2000026,
+  "src": "cloud",
+  "deep": 1,
+  "win": "KMT",
+  "ru": "NCH",
+  "third": "YMI",
+  "nch": "F"
+ },
+ "1928": {
+  "k": 2000039,
+  "src": "cloud",
+  "deep": 1,
+  "win": "ELV",
+  "ru": "NMK",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1929": {
+  "k": 3000001,
+  "src": "mac",
+  "deep": 1,
+  "win": "AUR",
+  "ru": "VIC",
+  "third": "NCH",
+  "nch": "3rd"
+ },
+ "1930": {
+  "k": 2,
+  "src": "cloud",
+  "deep": 0,
+  "win": "NCH",
+  "ru": "KAR",
+  "third": "ANT",
+  "nch": "W"
+ },
+ "1931": {
+  "k": 16,
+  "src": "cloud",
+  "deep": 0,
+  "win": "ASK",
+  "ru": "AUR",
+  "third": "NCH",
+  "nch": "3rd"
+ }
+}
