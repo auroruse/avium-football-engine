@@ -13110,7 +13110,10 @@ export default function App() {
   // resolving to whichever squad the index happened to see first — so the club/nationality link on
   // those rows pointed at the wrong man. playerIndex is keyed by fullName throughout; this map was
   // the one place that disagreed.
-  const playerByName = useMemo(() => new Map(playerIndex.map(p => [p.fullName || p.name, p])), [playerIndex]);
+  // The retired are in it too (user, 6 December 2026: "Links for retired players don't work?"): every name printed links
+  // through this, so a man filed in the archive opens his page wherever he is named.
+  const playerByName = useMemo(() => { const m = new Map(playerIndex.map(p => [p.fullName || p.name, p]));
+    for (const p of uxRetired) if (!m.has(p.fullName)) m.set(p.fullName, p); return m; }, [playerIndex, uxRetired]);
   // EVERY PAGE FOLLOWS ITS RECORD (user, 6 December 2026: "I renamed Hieronymus Schott and his page didnt fucking follow
   // him", then "AND MANAGERS. AND TEAMS." and "ANYTHING THATS EDITABLE NEEDS TO BE THE SAME AFTER IT IS EDITED!"). A page
   // is opened and addressed by its record: a player's and a manager's address carry the record id after the name, a
@@ -19888,7 +19891,7 @@ export default function App() {
               <button type="button" className="ux-btnreset ux-nlg-mvp" disabled={!go} onClick={() => go && openPlayer(m.player)} title={"MVP " + s.season}>
                 <svg className="ux-nlg-star" viewBox="0 0 24 24" aria-label="MVP" role="img"><title>MVP</title>
                   <path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z" /></svg>
-                <b>{m.player}</b>{mt && <TeamCrest team={mt} size={13} />}
+                <b>{m.player}</b>{mt ? <TeamCrest team={mt} size={13} /> : FORMER_TEAMS[m.team] && formerCrest(m.team, 13)}
                 <span style={mono}>{Number(m.v).toFixed(2).replace(/0$/, "")}</span></button>)}
           </div>
         </div>);
@@ -22677,7 +22680,7 @@ export default function App() {
                 <div key={x.k} className="ux-ldr ux-sm" role={go ? "link" : undefined} tabIndex={go ? 0 : undefined}
                   onClick={() => go && (x.man ? openPlayer(x.man.player) : openTeam(t))} onKeyDown={e => { if (go && e.key === "Enter") (x.man ? openPlayer(x.man.player) : openTeam(t)); }}>
                   <span className="ux-ldr-cat">{x.label}</span>
-                  <span className="ux-ldr-who">{x.man ? <><PlayerShot name={x.man.player} size={20} />{t && <TeamCrest team={t} size={14} />}<span className="ux-ldr-nm">{x.man.player}</span></>
+                  <span className="ux-ldr-who">{x.man ? <><PlayerShot name={x.man.player} size={20} />{t ? <TeamCrest team={t} size={14} /> : FORMER_TEAMS[x.man.team] && formerCrest(x.man.team, 14)}<span className="ux-ldr-nm">{x.man.player}</span></>
                     : <>{uxArcCrest(x.side, 18)}<span className="ux-ldr-nm">{x.side}</span></>}</span>
                   <span className="ux-ldr-v" style={{ ...mono, ...(x.clr ? { color: x.clr } : null) }}>{x.v ?? ""}</span>
                 </div>); })}</div>))}
