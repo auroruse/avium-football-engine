@@ -27,6 +27,8 @@ import { AFA_RANKINGS, AFA_YEARS } from "./data/afa.js";
 import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF, CWC_HOLDERS, CWC_FIELDS } from "./data/coeff.js";
 import { TRACKED_FROM, managerHistory, sidesMoved, spellStamp, withSpells } from "./data/spells.js";
 import { fromPair, jobOf, packJobs, packResult, seasonMd, seasonTsv, unpackResult } from "./data/seasonfile.js";
+import { packClip, unpackClip } from "./data/clipcodec.js";
+import { packStill, stillOf, unpackStill, clipFrom } from "./data/goalstill.js";
 import { jobsFor, keepJobs, pruneJobs } from "./data/jobstore.js";
 import { ageOf, birthDateOk, icNow, setClockWorld, yearsBetween } from "./data/icclock.js";
 // A man's age: today's, or for a man who has died the age he died at (`died` on his record).
@@ -3181,7 +3183,7 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Albinya's World Cup and the scratch side of the early tournaments are the Independent XI. Nitravia played the 1934
 // qualifiers and has no side since.
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
-const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", CRO: "Croblade", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
+const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
   : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI",
   BRE: "Brestovi XI", HEE: "Holy Evrian Empire", NMK: "Nordmark", ARL: "Arlbern", YMI: "Ymiria", USE: "U.S.E." };
 const formerName = (code) => FORMER_TEAMS[code] || code;
@@ -3505,7 +3507,7 @@ const FACE_SLUG = { teams: "teams", players: "players", seasons: "seasons", cup:
                     managers: "managers", changelog: "rating-changelog", hof: "hall-of-fame" };
 const FACE_OF_SLUG = Object.fromEntries(Object.entries(FACE_SLUG).map(([k, v]) => [v, k]));
 // A tournament's pages by address (DESIGN.md, Tournaments). Overview is the tournament's own address.
-const T_VIEW_SLUG = { fixtures: "fixtures", stats: "player-stats", rules: "rules" };
+const T_VIEW_SLUG = { fixtures: "fixtures", stats: "player-stats", goals: "saved-goals", rules: "rules" };
 // The stages between, each a page of its own with its own name in the page bar.
 const UX_T_STAGES = new Set(["tdraw", "tkodraw", "tbyhand", "tbyes", "tties"]);
 const T_VIEW_OF_SLUG = Object.fromEntries(Object.entries(T_VIEW_SLUG).map(([k, v]) => [v, k]));
@@ -5799,90 +5801,70 @@ function PitchGround({ bulge = null }) {
         <circle cx={cx} cy={cy} r={0.13} fill="#fff" /></g>))}
   </>);
 }
-// A GOAL CARD: the move as a still, the passes and the shot drawn on it, with a button that opens the goal's full-pitch
-// replay as a match does (user, 23 November 2026: "there should be a replay button, like in matches"; asked, the full-screen
-// one, and the card stops playing itself under the pointer).
-function GoalReplay({ clip, hc, ac, onReplay }) {
-  const F = clip.frames, last = F.length - 1, pos = last;
+// A GOAL CARD: the move as a still, the passes and the shot drawn on it (src/data/goalstill.js stillOf: the shot alone a
+// gold line, each pass the scoring side played in the move a chain of white dots, each run with the ball a faint line;
+// user, 23 and 24 November 2026). Every goal has one; a goal kept whole (watched, or starred: user, 6 December 2026, "an
+// option to save specific goals' replays") has a replay as well: onReplay opens it on the whole pitch as a match does,
+// and where there is no match to open (a Saved Goals list) the card plays it in place. `star` ({ on, flip }) is the
+// Save Goal button beside Save GIF, on a match being played for a tournament.
+function GoalReplay({ clip, hc, ac, onReplay, star }) {
+  const g = clip.still || clip._st || (clip._st = stillOf(clip));
+  const F = clip.frames || null, last = F ? F.length - 1 : 0;
+  const [pos, setPos] = useState(null);                  // where an in-place replay has reached, in slices
+  useEffect(() => {
+    if (pos === null || !F) return;
+    let raf = 0, t0 = performance.now(), p0 = pos;
+    const go = (t) => { const p = Math.min(last, p0 + (t - t0) / 1000 / ME_DT);
+      if (p >= last) { setPos(null); return; } setPos(p); raf = requestAnimationFrame(go); };
+    raf = requestAnimationFrame(go);
+    return () => cancelAnimationFrame(raf);
+  }, [pos === null, F]);                                  // eslint-disable-line react-hooks/exhaustive-deps
   const flip = meGoalX(clip.side) < 52.5;
   const X = (v) => flip ? 105 - v : v, Y = (v) => flip ? 68 - v : v;
-  const i = Math.min(last, Math.floor(pos)), a = i >= last ? 1 : pos - i;
-  const A = F[i], B = F[Math.min(last, i + 1)];
-  const L = (u, v) => u + (v - u) * a;
-  const pt = (f) => `${X(f.bx).toFixed(1)},${Y(f.by).toFixed(1)}`;
+  const P = (pts) => pts.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
   const sw = 0.26;
-  // THE SHOT AND THE PASSES (user, 23 November 2026: "'The Goals:' should only highlight the path of the SHOT. Indicate passes
-  // better (dots?)"). The ball's whole path used to be drawn, faint, with its last stretch bright: a dribble, a pass and the
-  // finish all one line. Now only the shot is a line, gold, from where it was struck along the ball's own flight into the
-  // net; every pass the scoring side played before it is a chain of white dots from the passer to where it was played,
-  // with a dot on the man who played it. The engine's own events say which is which (a frame's ev: k "pass", "head", "shot").
-  // Each appears as the replay reaches it.
-  const ev = clip._ev || (clip._ev = F.flatMap((f, j) => (f.ev || []).map(e => ({ ...e, t: j - 0.5 }))));
-  const shotE = [...ev].reverse().find(e => e.side === clip.side && e.k === "shot")
-             || [...ev].reverse().find(e => e.side === clip.side && e.k === "head");
-  const shotT = shotE ? shotE.t : Math.max(0, last - 6);
-  // THE MOVE THAT SCORED (user, 24 November 2026: the passes on the cards "seem to be broken"). Each pass was drawn from
-  // the passer to where it was AIMED, with nothing between one pass and the next, so a run with the ball left a gap and
-  // every pass seemed to start metres from where the last one went; passes played before the side lost the ball and won it
-  // back were drawn as well. Now only the move, from the slice the side last won the ball (the tape's sd): each pass from
-  // where it was struck to where it was taken (the first slice one of ours has it, or the next touch for a ball played
-  // first time), and each run with it along the ball's own path.
-  const move = clip._mv || (clip._mv = (() => {
-    const jS = shotE ? Math.round(shotT + 0.5) : last, side = clip.side, at = (e) => Math.round(e.t + 0.5);
-    let s0 = 0;
-    for (let j = Math.min(jS, last); j >= 0; j--) if (F[j].sd && F[j].sd !== side) { s0 = j + 1; break; }
-    const evs = ev.filter(e => e.side === side && (e.k === "pass" || e.k === "head") && at(e) >= s0 && e.t < shotT);
-    const ps = [], runs = [];
-    const run = (j0, j1, end) => {            // the ball while one of ours has it, slices j0..j1-1, then onto `end`
-      const pts = [];
-      for (let j = j0; j < j1 && j <= last; j++) if (F[j].ix >= 0 && F[j].sd === side) pts.push([F[j].bx, F[j].by]);
-      if (pts.length && end) pts.push(end);
-      if (pts.length > 1) runs.push(pts);
-    };
-    run(s0, evs.length ? at(evs[0]) : jS, evs.length ? [evs[0].x0, evs[0].y0] : shotE ? [shotE.x0, shotE.y0] : null);
-    evs.forEach((e, n) => {
-      const nx = n + 1 < evs.length ? evs[n + 1] : shotE, jN = n + 1 < evs.length ? at(evs[n + 1]) : jS;
-      let jt = -1;
-      for (let j = at(e) + 1; j < jN && j <= last; j++) if (F[j].ix >= 0 && F[j].sd === side) { jt = j; break; }
-      const end = jt >= 0 ? [F[jt].bx, F[jt].by] : nx ? [nx.x0, nx.y0] : [e.x1, e.y1];
-      ps.push({ x0: e.x0, y0: e.y0, x1: end[0], y1: end[1] });
-      if (jt >= 0) run(jt, jN, nx ? [nx.x0, nx.y0] : null);
-    });
-    return { ps, runs };
-  })());
-  const shotPts = pos < shotT ? null : [shotE ? `${X(shotE.x0).toFixed(1)},${Y(shotE.y0).toFixed(1)}` : null,
-    ...F.slice(Math.ceil(shotT), i + 1).map(pt), `${X(L(A.bx, B.bx)).toFixed(1)},${Y(L(A.by, B.by)).toFixed(1)}`].filter(Boolean);
+  // Playing: the twenty-two and the ball off the frames, the ball's path so far behind it; still: the picture.
+  let men, gk = g.gk, ball, trail = null;
+  if (pos !== null && F) {
+    const i = Math.min(last, Math.floor(pos)), a = i >= last ? 1 : pos - i, A = F[i], B = F[Math.min(last, i + 1)], L = (u, v) => u + (v - u) * a;
+    men = Array.from({ length: 44 }, (_, j) => (A.xy[j] < -50 || B.xy[j] < -50 ? -99 : L(A.xy[j], B.xy[j])));
+    ball = [L(A.bx, B.bx), L(A.by, B.by), L(A.bz ?? 0, B.bz ?? 0)];
+    trail = [...F.slice(0, i + 1).map(f => [f.bx, f.by]), [ball[0], ball[1]]];
+  } else { men = g.men; ball = g.ball; }
+  const play = F ? (onReplay || (() => setPos(0))) : null;
   return (
     <div className="goal-play" style={{ position: "relative" }}>
       <svg viewBox="-2.6 -1.7 110.2 71.4" style={{ width: "100%", display: "block", background: "var(--ui-stand)" }}>
         <PitchGround />
-        {move.runs.map((r, k) => (
-          <polyline key={"rn" + k} points={r.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(" ")} fill="none"
-                    stroke="#fff" strokeOpacity={0.4} strokeWidth={0.3} strokeLinecap="round" strokeLinejoin="round" />))}
-        {move.ps.map((e, k) => (
-          <g key={"ps" + k}>
-            <line x1={X(e.x0)} y1={Y(e.y0)} x2={X(e.x1)} y2={Y(e.y1)} stroke="#fff" strokeOpacity={0.8} strokeWidth={0.42}
-                  strokeLinecap="round" strokeDasharray="0 1.15" />
-            <circle cx={X(e.x0)} cy={Y(e.y0)} r={0.5} fill="#fff" fillOpacity={0.9} />
-          </g>))}
-        {shotPts && shotPts.length > 1 && <polyline points={shotPts.join(" ")} fill="none" stroke="#ffd166"
-                            strokeOpacity={0.95} strokeWidth={sw * 2} strokeLinecap="round" strokeLinejoin="round" />}
+        {trail ? <polyline points={P(trail)} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={0.3} strokeLinecap="round" strokeLinejoin="round" /> : <>
+          {g.runs.map((r, k) => (
+            <polyline key={"rn" + k} points={P(r)} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={0.3} strokeLinecap="round" strokeLinejoin="round" />))}
+          {g.ps.map(([x0, y0, x1, y1], k) => (
+            <g key={"ps" + k}>
+              <line x1={X(x0)} y1={Y(y0)} x2={X(x1)} y2={Y(y1)} stroke="#fff" strokeOpacity={0.8} strokeWidth={0.42} strokeLinecap="round" strokeDasharray="0 1.15" />
+              <circle cx={X(x0)} cy={Y(y0)} r={0.5} fill="#fff" fillOpacity={0.9} />
+            </g>))}
+          {g.shot && <polyline points={P(g.shot)} fill="none" stroke="#ffd166" strokeOpacity={0.95} strokeWidth={sw * 2} strokeLinecap="round" strokeLinejoin="round" />}</>}
         {[0, 1].map(sd => Array.from({ length: 11 }, (_, k) => {
           const j = sd * 22 + k * 2;
-          if (A.xy[j] < -50 || B.xy[j] < -50) return null;
-          const cx = X(L(A.xy[j], B.xy[j])), cy = Y(L(A.xy[j + 1], B.xy[j + 1]));
+          if (men[j] < -50) return null;
+          const cx = X(men[j]), cy = Y(men[j + 1]);
           return <g key={"p" + sd + k}><ellipse cx={cx + 0.26} cy={cy + 0.38} rx={1.02} ry={0.9} fill="#000" fillOpacity={0.28} />
-            <circle cx={cx} cy={cy} r={0.98} fill={clip.gk && clip.gk[sd * 11 + k] ? "#f5e663" : sd ? ac : hc} stroke="rgba(0,0,0,.6)" strokeWidth={sw * 0.6} /></g>;
+            <circle cx={cx} cy={cy} r={0.98} fill={gk[sd * 11 + k] ? "#f5e663" : sd ? ac : hc} stroke="rgba(0,0,0,.6)" strokeWidth={sw * 0.6} /></g>;
         }))}
-        {(() => { const bz = L(A.bz ?? 0, B.bz ?? 0), up = Math.max(0, bz - 0.11), cx = X(L(A.bx, B.bx)), cy = Y(L(A.by, B.by));
+        {(() => { const up = Math.max(0, ball[2] - 0.11), cx = X(ball[0]), cy = Y(ball[1]);
           return <g><ellipse cx={cx + 0.2 + up * 0.16} cy={cy + 0.3 + up * 0.24} rx={0.7} ry={0.55} fill="#000" fillOpacity={0.34} />
             <circle cx={cx} cy={cy} r={0.66 * (1 + Math.min(1, up / 6) * 0.9)} fill="#fff" stroke="#000" strokeWidth={sw * 0.6} /></g>; })()}
       </svg>
-      {onReplay && (
-        <button type="button" className="ux-btnreset ux-gr-play" title="Replay" aria-label="Replay" onClick={onReplay}>
+      {play && pos === null && (
+        <button type="button" className="ux-btnreset ux-gr-play" title="Replay" aria-label="Replay" onClick={play}>
           <svg viewBox="-1 -1 2 2" width={9} height={9} aria-hidden="true"><path d="M -0.45 -0.65 L 0.7 0 L -0.45 0.65 Z" fill="currentColor" /></svg>
         </button>)}
-      <button type="button" title="Save GIF" aria-label="Save GIF"
+      {star && (
+        <button type="button" className={"ux-btnreset ux-gr-star" + (star.on ? " ux-on" : "")} title="Save Goal" aria-label="Save Goal" aria-pressed={!!star.on}
+                onClick={(e) => { e.stopPropagation(); star.flip(); }} onKeyDown={(e) => e.stopPropagation()}
+                style={{ right: F ? 29 : 5 }}>{starIcon(!!star.on)}</button>)}
+      {F && <button type="button" title="Save GIF" aria-label="Save GIF"
               onClick={(e) => { e.stopPropagation(); meClipGif(clip, hc, ac); }}
               onKeyDown={(e) => e.stopPropagation()}
               style={{ position: "absolute", right: 5, top: 5, width: 20, height: 20, padding: 0, display: "grid", placeItems: "center",
@@ -5891,8 +5873,29 @@ function GoalReplay({ clip, hc, ac, onReplay }) {
              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M 0 -0.6 L 0 0.25 M -0.36 -0.1 L 0 0.27 L 0.36 -0.1 M -0.5 0.6 L 0.5 0.6" />
         </svg>
-      </button>
+      </button>}
     </div>);
+}
+// THE TWO KITS ON THE GRASS (the match screen's rule, lifted so a Saved Goals card draws its sides as the match did): each
+// side's kit for where it plays (the host at home, the visitor in its away kit, a neutral clash settled by the away slot),
+// a clash between the two resolved, and a floor on how dark a dot may be, the separation checked again after the lift.
+// Two dark kits can be distinct at their own luminance and land on top of each other once both are lifted (Kogelland's and
+// Aphirica del Nord's blues arrive eight apart on a threshold of sixty); the away side's other kit first, because a real
+// change of strip beats a smeared one, and only then lighten.
+function pitchKits(hHomeClr, hAwayClr, aHomeClr, aAwayClr, homeAdv) {
+  const clash = colorsClash(hHomeClr, aHomeClr);
+  const hPre = homeAdv === "away" ? hAwayClr : hHomeClr, aPre = homeAdv === "home" ? aAwayClr : (homeAdv == null && clash) ? aAwayClr : aHomeClr;
+  const h2 = ensureMaxLum(hPre); let a2 = ensureMaxLum(aPre);
+  if (colorsClash(h2, a2)) { const o = a2 === aHomeClr ? aAwayClr : aHomeClr; a2 = !colorsClash(h2, o) ? o : ensureMaxLum(lightenUntil(a2, h2, 0.35)); }
+  const h = ensureMinLum(h2); let a = ensureMinLum(a2);
+  if (colorsClash(h, a)) { const o = ensureMinLum(ensureMaxLum(a2 === aHomeClr ? aAwayClr : aHomeClr)); a = !colorsClash(h, o) ? o : ensureMinLum(lightenUntil(a, h, 0.35)); }
+  return [h, a];
+}
+// The Save Goal star: hollow, or filled gold once the goal is kept.
+const STAR_D = "M 0 -0.72 L 0.21 -0.24 L 0.72 -0.22 L 0.33 0.11 L 0.45 0.62 L 0 0.34 L -0.45 0.62 L -0.33 0.11 L -0.72 -0.22 L -0.21 -0.24 Z";
+function starIcon(on, size = 12) {
+  return (<svg viewBox="-1 -1 2 2" width={size} height={size} aria-hidden="true">
+    <path d={STAR_D} fill={on ? "#ffd166" : "none"} stroke={on ? "#ffd166" : "currentColor"} strokeWidth={0.13} strokeLinejoin="round" /></svg>);
 }
 // ONE SCALE, EVERY SHAPE. Scales a layout designed around a w x h page by as much as the window
 // can hold of that page, then hands the layout the window's own shape in those units -- w by h at
@@ -7330,7 +7333,8 @@ const T_PRESETS = {
 const ME_TAPE = 80;                            // slices kept: twenty seconds, longer than any replay shows
 // max/min: how much build-up a replay may show. max 26 -> 60 (user, 22 November 2026: replays "should also be longer";
 // fifteen seconds of play at most). Every replay plays at the speed of the match (meCelStep, CLIP_MS, meClipGif).
-const ME_CLIP = { max: 60, min: 8 };   // tail is gone: the viewer decides when it ends
+// (Kept as CLIP_SPAN in src/data/goalstill.js, which the headless match cuts its goals by too. The tail is gone: the viewer
+// decides when it ends.)
 export const meSnap = (s, tln) => {
   const mp = s.mePos, xy = new Float32Array(44), fc = new Float32Array(22);
   let k = 0, q = 0;
@@ -7365,16 +7369,7 @@ export const meSnap = (s, tln) => {
 // ride along. Only as far as the minimum needs -- never further.
 // The two clamps do not commute with a short tape, which is why the floor is asserted last: in the
 // opening seconds `length - min` is negative, and a replay of frame minus six is not a thing.
-export const meClipFrom = (tape, side) => {
-  let from = tape.length - 1;
-  for (let i = tape.length - 1; i >= 0; i--) {
-    if (tape[i].sd && tape[i].sd !== side) break;
-    from = i;
-  }
-  from = Math.max(from, tape.length - ME_CLIP.max);        // no sixty-second replays
-  from = Math.min(from, tape.length - ME_CLIP.min);        // ...and never a two-frame flicker
-  return Math.max(0, from);
-};
+export const meClipFrom = (tape, side) => clipFrom(tape, side);   // no sixty-second replays, and never a two-frame flicker
 
 // THE TOUCH CHAIN: who actually had the ball during the move, in order, and where he was standing
 // when he got it. Walked straight off the same tape the replay uses -- mp.idx names the man in
@@ -8540,8 +8535,12 @@ export default function App() {
       homePlayers: men("home"), awayPlayers: men("away"),
       penalties: m.pens ? { homeScore: m.pens.home ?? 0, awayScore: m.pens.away ?? 0, ...(m.pens.seq?.length ? { seq: m.pens.seq } : null) } : null,
       scorers: m.out.scorers, ogs: m.out.ogs,
+      gs: (m.clips || []).map(packStill), sv: (m.clips || []).filter(c => c.star).map(packClip),
     });
   };
+  // SAVE GOAL: a goal starred keeps its whole replay when the match is imported (meReport), with the two sides' colours on
+  // the pitch as it was watched, for a Saved Goals list that draws it away from its match.
+  const meStar = (c, hc, ac) => { c.star = !c.star; c.kc = [hc, ac]; setMeFrame(f => f + 1); };
 
   // ── AFTER THE WHISTLE ───────────────────────────────────────────────────────────────────────
   // Three ways out of a fixture you have just watched, and the tournament only hears about the one
@@ -9689,7 +9688,7 @@ export default function App() {
         relinkBoards(boards, long, e.ids);
         seasons.push({ id: f.replace(/\.json$/i, ".tsv"), md: !!e.r, matches: !!e.m, comp: PSTATS_COMP[m[1]] || m[1].toUpperCase(),
                        season: m[4] || (m[2] + "/" + m[3]), ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1),
-                       boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null) });
+                       boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null), ...(e.sv ? { saved: e.sv } : null) });
       }
       await Promise.all(PSTATS_HERE.map(async (f) => {
         if (/\.(md|json)$/i.test(f)) return;                      // seasons come off the index
@@ -10080,6 +10079,11 @@ export default function App() {
     const flipSides = (o) => { const h = o?.home || [], a = o?.away || [];
       return isFlipped ? { home: a, away: h } : { home: h, away: a }; };
     const goalLedger = flipSides(lr.scorers), ogLedger = flipSides(lr.ogs);
+    // THE GOALS (user, 6 December 2026): every goal's still, and the whole replay of each one starred, kept with the result
+    // as a simmed match keeps its stills (src/sim/core.ts). A still is drawn from the match's own sides, so a second leg,
+    // whose sides are the bracket's the other way round, keeps only its starred goals, marked as played that way (fl).
+    const keep = { ...(!isFlipped && lr.gs?.length ? { gs: lr.gs } : null),
+                   ...(lr.sv?.length ? { sv: isFlipped ? lr.sv.map(c => ({ ...c, fl: 1 })) : lr.sv } : null) };
 
     const buildStatsUpdate = (teamObj, players) => {
       if (!teamObj || !players?.length) return {};
@@ -10101,7 +10105,7 @@ export default function App() {
     if (target.type === "group") {
       const ng = structuredClone(tGroups);
       const gm = ng[target.gi].schedule[target.ri][target.mi];
-      gm.result = { ftHome: hg, ftAway: ag };
+      gm.result = { ftHome: hg, ftAway: ag, ...keep };
       if (penData) { gm.result.penHome = penData.homeScore; gm.result.penAway = penData.awayScore; }
       homeTeamObj = gm.home;
       awayTeamObj = gm.away;
@@ -10116,15 +10120,16 @@ export default function App() {
       awayTeamObj = m.away;
       const isTwoLeg = tConfig.koLegs === 2 && !tOneLegFinal(target);
       if (!isTwoLeg) {
-        const res = { ftHome: hg, ftAway: ag };
+        const res = { ftHome: hg, ftAway: ag, ...keep };
         if (penData) { res.pen = { home: penData.homeScore, away: penData.awayScore, ...(penData.seq ? { seq: penData.seq } : null) }; }
         m.result = res;
       } else if (target.leg === 1) {
-        m.result = { twoLeg: true, partial: true, leg1: { home: hg, away: ag } };
+        m.result = { twoLeg: true, partial: true, leg1: { home: hg, away: ag }, ...(keep.sv ? { sv: keep.sv } : null) };
       } else if (target.leg === 2 && m.result?.leg1) {
         const l1 = m.result.leg1;
         const aggH = l1.home + ag, aggA = l1.away + hg;
-        const res = { twoLeg: true, leg1: l1, leg2: { home: hg, away: ag }, agg: { home: aggH, away: aggA } };
+        const sv = [...(m.result.sv || []), ...(keep.sv || [])];
+        const res = { twoLeg: true, leg1: l1, leg2: { home: hg, away: ag }, agg: { home: aggH, away: aggA }, ...(sv.length ? { sv } : null) };
         if (aggH === aggA) {
           res.awayGoals = { home: ag, away: l1.away };
           res.awayGoalsRule = !!tConfig.koAwayGoals;
@@ -12735,17 +12740,7 @@ export default function App() {
   // the two of THEM and no panel-contrast swap. All the pitch has to add is a floor, because dark
   // navy on dark grass is its own kind of invisible. ensureMinLum scales the channels instead of
   // blending toward white, so a navy comes out as a brighter navy rather than as a pale nothing.
-  let hPitchClr = ensureMinLum(hClr2), aPitchClr = ensureMinLum(aClr2);
-  // Two dark kits can be distinct at their own luminance and land on top of each other once both
-  // are lifted -- Kogelland's and Aphirica del Nord's blues arrive eight apart on a threshold of
-  // sixty -- so the separation is re-checked AFTER the lift rather than assumed to survive it.
-  // Same order as the two resolutions above: the away side's other kit first, because a real
-  // change of strip beats a smeared one, and only then lighten.
-  if (colorsClash(hPitchClr, aPitchClr)) {
-    const aOther = ensureMinLum(ensureMaxLum(aClr2 === aHomeClr ? aAwayClr : aHomeClr));
-    aPitchClr = !colorsClash(hPitchClr, aOther) ? aOther
-              : ensureMinLum(lightenUntil(aPitchClr, hPitchClr, 0.35));
-  }
+  let [hPitchClr, aPitchClr] = pitchKits(hHomeClr, hAwayClr, aHomeClr, aAwayClr, lmHomeAdv);
 
   // Venue only reflects a real team's stadium when that team was actually assigned home advantage
   // — a fixture with no HA (or a set-piece neutral venue name) shows that instead, rather than
@@ -14288,7 +14283,7 @@ export default function App() {
     : tPhase === "manual" && tManual ? "tbyhand"
     : tPhase === "ko_byes" && tByeManual ? "tbyes"
     : tPhase === "ko_manual" && tKOManual ? "tties"
-    : ((tPhase === "groups" || tPhase === "season") && tGroups.length > 0) || ((tPhase === "knockout" || tPhase === "complete") && tKO) ? ({ fixtures: "tfix", stats: "tstats", rules: "trules" }[tView] || "tover")
+    : ((tPhase === "groups" || tPhase === "season") && tGroups.length > 0) || ((tPhase === "knockout" || tPhase === "complete") && tKO) ? ({ fixtures: "tfix", stats: "tstats", goals: "tgoals", rules: "trules" }[tView] || "tover")
     : null;
   // The signed-in editor's nation: what the server says they edit, or failing that the editors file.
   const uxMyCode = session && !asViewer ? ((scope.nations || [])[0] || (EDITORS.editors?.[session.login] || [])[0] || null) : null;
@@ -18919,7 +18914,7 @@ export default function App() {
           <h1>{sl.name}</h1></>);
         if (uxTScreen === "tsetup") tabs.push(pageTab("setup", { season: "Season", comp: "Competition", custom: "Custom Tournament" }[tKind] || "New", true));
         else if (UX_T_STAGES.has(uxTScreen)) tabs.push(pageTab(uxTScreen, uxTStageTitle(), true));
-        else if (uxTScreen) [[null, "Overview"], ["fixtures", "Fixtures"], ["stats", "Player Stats"], ["rules", "Rules"]].forEach(([id, label]) =>
+        else if (uxTScreen) [[null, "Overview"], ["fixtures", "Fixtures"], ["stats", "Player Stats"], ...(tSavedGoals().length || tView === "goals" ? [["goals", "Saved Goals"]] : []), ["rules", "Rules"]].forEach(([id, label]) =>
           tabs.push(pageTab(id || "overview", label, tView === id, () => setTView(id))));
         right = uxTScreen === "tsetup" ? renderUxTSetupBar() : UX_T_STAGES.has(uxTScreen) ? renderUxTStageBar() : uxTScreen ? renderUxTRunBar() : null;
       }
@@ -22270,6 +22265,40 @@ export default function App() {
       </div>);
   };
 
+  // THE SAVED GOALS LIST, a tournament's tab and a season's view alike: a card a goal (the minute, the scorer and who made
+  // it, the score it made; the match and its round under it, which opens the match's report where there is one) and its
+  // replay on the card, played in place. `items`: { c (the packed clip), h, a, st, rd, open }.
+  const savedUnpacked = useRef(new WeakMap());
+  const uxSavedGoals = (items) => {
+    if (!items.length) return <div className="ux-empty">No Saved Goals</div>;
+    const full = (c) => { let u = savedUnpacked.current.get(c); if (!u) { u = unpackClip(c); savedUnpacked.current.set(c, u); } return u; };
+    return (
+      <div className="ux-pbody ux-sg">{items.map((x, k) => { const c = x.c, [who, ast] = c.txt ? clipNames(c.txt) : [c.og ? shortName(c.og) : "", c.og ? "OG" : null];
+        const H = teamByName.get(x.h), A = teamByName.get(x.a);
+        const [hc, ac] = c.kc || pitchKits(H?.primaryColor || "#e6e6e6", H?.secondaryColor || H?.primaryColor || "#e6e6e6",
+                                           A?.primaryColor || "#3a3f4a", A?.secondaryColor || A?.primaryColor || "#3a3f4a", x.ha === undefined ? "home" : x.ha);
+        return (
+          <div key={k} className="ux-sg-c">
+            <div className="ux-sg-h"><span className="ux-sg-min" style={mono}>{fmtMin(c.min, c.add)}</span>
+              <span className="ux-sg-who"><b>{who}</b>{ast && <span className="ux-dim"> {ast}</span>}</span><span className="ux-sg-sc" style={mono}>{c.score}</span></div>
+            <div className={"ux-sg-m" + (x.open ? " ux-sg-go" : "")} role={x.open ? "link" : undefined} tabIndex={x.open ? 0 : undefined}
+                 onClick={x.open} onKeyDown={x.open ? (e) => { if (e.key === "Enter") x.open(); } : undefined}>
+              <span className="ux-sg-sides">{x.h} v {x.a}</span><span className="ux-dim">{[x.st, x.rd].filter(Boolean).join(", ")}</span></div>
+            <GoalReplay clip={full(c)} hc={hc} ac={ac} />
+          </div>); })}</div>);
+  };
+  // A season's saved goals, off its file, fetched when the view is opened.
+  const [seasonSaved, setSeasonSaved] = useState({}), seasonSavedAsked = useRef(new Set());
+  const uxSeasonSaved = (s) => {
+    const got = seasonSaved[s.id];
+    if (!got) { if (!seasonSavedAsked.current.has(s.id)) { seasonSavedAsked.current.add(s.id);
+      fetchSeason(s.id).then(d => setSeasonSaved(o => ({ ...o, [s.id]: (d.matches || []).flatMap(x => { const r = unpackResult(x.r);
+        const hg = r ? r.ftHome + (r.et?.home || 0) : 0, ag = r ? r.ftAway + (r.et?.away || 0) : 0;
+        return (r?.sv || []).map(c => ({ c, h: c.fl ? x.a : x.h, a: c.fl ? x.h : x.a, st: x.st, rd: x.rd, open: uxRepOpener(s, x.h, x.a, hg, ag, x.rd) })); }) })))
+        .catch(() => setSeasonSaved(o => ({ ...o, [s.id]: [] }))); }
+      return <div className="ux-empty">Loading</div>; }
+    return uxSavedGoals(got);
+  };
   // ── A competition: Season ──
   // What its main panel switches between: a league's Table (its rounds and final table), else the report's own stages; then
   // its Player Stats.
@@ -22284,6 +22313,7 @@ export default function App() {
       else for (const tb of parseTournTabs(text).tabs) views.push({ id: urlSlug(tb.name), name: uxTitle(tb.name), body: tb.body });
     }
     if (Object.keys(s.boards || {}).length) views.push({ id: "player-stats", name: "Player Stats", stats: true });
+    if (s.saved) views.push({ id: "saved-goals", name: "Saved Goals", saved: true });
     return views;
   };
   // A stage's tables, each with the caption above it: standings (a Team column) and fixtures (a Match column).
@@ -22520,7 +22550,8 @@ export default function App() {
   // AN ARCHIVED MATCH OPENS THE FULL-TIME PAGE (user, 5 December 2026: "The archived match report dialog is meant to just
   // be the same as the match report"): the result's own record (src/sim/core.ts repOf) stood up as a finished match in the
   // match screen, its kits and ground set while it is open, and whatever the screen held put back when it closes. Its
-  // goals have no replays, which only a watched match records. A side no longer in the records (the Holy Evrian Empire, the
+  // goals are their stills (r.gs, src/data/goalstill.js), and a goal starred when it was played keeps its replay (r.sv).
+  // A side no longer in the records (the Holy Evrian Empire, the
   // U.S.E.) is stood up from the season file's own sides as a former side, under its former badge, so its matches open the
   // same page (user, 6 December 2026). Only a result filed before the record was kept, or a two-legged tie, keeps the plain
   // report below. Returns whether it opened.
@@ -22552,10 +22583,19 @@ export default function App() {
                 clips: [], tape: [], cel: null, tourn: null, agg: null, ftDone: true, brk: null,
                 arch: { comp: s.comp, year: s.season, rest: [s.season, x.rd].filter(Boolean).join(", "),
                         venue: { stadium: host?.stadium || "", city: host?.city || "" } } };
+    m.clips = archClips(r, m, s.comp);
     if (!meArchPrev.current) meArchPrev.current = { m: meRef.current, view: meView, panel: mePanel, tab, h: lmH, a: lmA, ha: lmHomeAdv };
     meStop(); meRef.current = m;
     setLmH(hT.id); setLmA(aT.id); setLmHomeAdv(ha); setTab("live"); setMeView("post"); setMePanel("stats"); setMeFrame(f => f + 1);
     return true;
+  };
+  // A filed match's goals: each its still, and the whole clip of one starred when it was played, which carries its replay.
+  const archClips = (r, m, comp) => {
+    const sv = (r.sv || []).filter(c => !c.fl).map(unpackClip), same = (a, b) => a.min === b.min && (a.add || 0) === (b.add || 0) && a.side === b.side && a.score === b.score;
+    const whole = (c) => ({ ...c, hn: m.hT?.name, an: m.aT?.name, comp, hb: meCrestOf(m.hT), ab: meCrestOf(m.aT), star: true });
+    const out = (r.gs || []).map(g => { const st = unpackStill(g), c = sv.find(x => same(x, st)); return c ? whole(c) : st; });
+    for (const c of sv) if (!out.some(x => x.frames && same(x, c))) out.push(whole(c));
+    return out.sort((a, b) => a.min - b.min || (a.add || 0) - (b.add || 0));
   };
   const meCloseArchived = () => {
     const p = meArchPrev.current; meArchPrev.current = null;
@@ -22666,7 +22706,7 @@ export default function App() {
                 <button key={x.id} type="button" className={"ux-btnreset" + (x === v ? " ux-on" : "")} aria-pressed={x === v} onClick={() => x !== v && setView(x.id)}>{x.name}</button>))}</div>)}</div>
           {!v ? <div className="ux-empty">None</div>
             : v.league ? uxLeagueTable(s, v.league, rounds.length ? results?.ri ?? null : null)
-            : v.stats ? uxSeasonStats(s) : uxStageView(v, s)}
+            : v.stats ? uxSeasonStats(s) : v.saved ? uxSeasonSaved(s) : uxStageView(v, s)}
         </section>
         <div className="ux-col">
           {results && uxPanel("Results", results.control, (
@@ -24002,6 +24042,20 @@ export default function App() {
       </div>);
   };
   // What it was set up with, and what can still change from the next match.
+  // SAVED GOALS (user, 6 December 2026: "a list of saved goals as a tab in tournaments"): every goal starred while a
+  // match was played for this tournament, in the order the fixtures were played, each card playing its replay in place.
+  const tSavedGoals = () => {
+    const out = [], add = (st, rd, m) => { for (const c of m?.result?.sv || []) out.push({ c, h: c.fl ? m.away?.name : m.home?.name, a: c.fl ? m.home?.name : m.away?.name, st, rd }); };
+    tGroups.forEach(g => g.schedule?.forEach((rd, ri) => rd.forEach(m => add(g.name, `Round ${ri + 1}`, m))));
+    tGroups.forEach(g => g.post?.rounds?.forEach(rd => rd.matches.forEach(m => add(g.post.spec.name, rd.name, m))));
+    if (tKO) { const n = (tKO.rounds?.[0]?.matches?.length || 0) * 2;
+      (tKO.rounds || []).forEach((r, ri) => r.matches?.forEach(m => add("Knockout", koRoundName(n, ri), m)));
+      (tKO.losers || []).forEach((r, ri) => r.matches?.forEach(m => add("Losers", `Round ${ri + 1}`, m)));
+      add("Knockout", "Third Place", tKO.thirdPlace); add("Knockout", "Grand Final", tKO.grandFinal); add("Knockout", "Reset", tKO.reset); }
+    return out;
+  };
+  const renderUxTGoals = () => (
+    <div className="ux-body">{uxPanel("Saved Goals", null, uxSavedGoals(tSavedGoals()), true)}</div>);
   const renderUxTRules = () => {
     const c = tConfig, fact = (label, v) => <div key={label} className="ux-frow"><span className="ux-frow-l">{label}</span><div className="ux-frow-c ux-fval">{v}</div></div>;
     const alloc = { seed: "Seed", random: "Random", manual: "By Hand", draw: "Draw", preset: "As Drawn", crossover: "Crossover" };
@@ -24819,6 +24873,7 @@ export default function App() {
     {uxTScreen === "tover" && renderUxTOverview()}
     {uxTScreen === "tfix" && renderUxTFixtures()}
     {uxTScreen === "tstats" && renderUxTStats()}
+    {uxTScreen === "tgoals" && renderUxTGoals()}
     {uxTScreen === "trules" && renderUxTRules()}
   </>);
 
@@ -26241,6 +26296,11 @@ export default function App() {
                 <title>Save GIF</title>
                 <path d="M 0 -0.52 L 0 0.22 M -0.32 -0.08 L 0 0.24 L 0.32 -0.08 M -0.44 0.52 L 0.44 0.52" />
               </g>))}
+            {/* Save Goal, beside Save GIF, on a match played for a tournament (user, 6 December 2026). */}
+            {m?.tourn && !m.arch && btn(rep.c.done ? 11.7 : 8.4, () => meStar(rep.c.clip, hPitchClr, aPitchClr), (
+              <g><title>Save Goal</title>
+                <path d={STAR_D} transform="scale(0.72)" fill={rep.c.clip.star ? "#ffd166" : "none"} stroke={rep.c.clip.star ? "#ffd166" : "#fff"}
+                      strokeOpacity={0.85} strokeWidth={0.2} strokeLinejoin="round" /></g>))}
             {rep.c.done ? btn(5.1, () => meCelReplay(m), (
               <path d="M -0.32 -0.49 L 0.47 0 L -0.32 0.49 Z" fill="#fff" fillOpacity={0.85} />)) : null}
             {btn(1.8, () => meCelClose(m), (
@@ -26901,8 +26961,9 @@ export default function App() {
                 }
                 inj.sort((a, b) => a.min - b.min || a.add - b.add);
                 // Under the away side's sheet, at its width (ux-ft2-band: 470 wide, 24 apart), and only when there are any.
-                // An archived match has no goal replays (only a watched match records them), so its injuries are the whole strip.
-                const INJW = m.arch ? TW : inj.length ? 470 : 0, GW = TW - (INJW ? INJW + 24 : 0);
+                // An archived match with no goals on file (a goalless one, or one filed before goals kept their stills) has its
+                // injuries as the whole strip (user, 6 December 2026).
+                const n = clips.length, noReel = m.arch && !n, INJW = noReel ? TW : inj.length ? 470 : 0, GW = TW - (INJW ? INJW + 24 : 0);
                 const injuries = inj.length > 0 && (
                   <div className="ux-ft2-ij" style={{ width: INJW }}>
                   {head(inj.length === 1 ? "Injury" : "Injuries")}
@@ -26915,7 +26976,7 @@ export default function App() {
                       </div>))}
                   </div></div>);
                 const top0 = BAN + TH + 8 + bandH + 12, goalsH = dh - top0 - HH - 6 - 14;
-                const n = clips.length, HEAD = 8 + 22 + 8 + 8, PA = 110.2 / 71.4;
+                const HEAD = 8 + 22 + 8 + 8, PA = 110.2 / 71.4;
                 let fit = { cw: 0, per: n };
                 const CARD_MIN = 96;
                 for (let rows = 1; rows <= 4 && n; rows++) { const per = Math.ceil(n / rows);
@@ -26930,13 +26991,20 @@ export default function App() {
                   return (<>{plate(c.side, fmtMin(c.min, c.add))}
                     <span className="ux-ft2-gw">{narrow ? <b>{sn(who, who)}</b> : boldSurname(who, who)}{ast && !narrow && <span className="ux-ft2-ga"> {ast}</span>}</span></>); };
                 const gifBtn = (c) => (
-                  <button type="button" className="ux-btnreset ux-ft2-ib" title="Save GIF" aria-label="Save GIF" onClick={() => meClipGif(c, HC, AC)}>
+                  <button type="button" className="ux-btnreset ux-ft2-ib" title="Save GIF" aria-label="Save GIF" onClick={(e) => { e.stopPropagation(); meClipGif(c, HC, AC); }}>
                     <svg viewBox="-1 -1 2 2" width={10} height={10} fill="none" stroke="currentColor" strokeWidth={0.22} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M 0 -0.6 L 0 0.25 M -0.36 -0.1 L 0 0.27 L 0.36 -0.1 M -0.5 0.6 L 0.5 0.6" /></svg></button>);
+                // SAVE GOAL (user, 6 December 2026: "an option to save specific goals' replays while playing a season"): on a
+                // match played for a tournament, a goal starred here keeps its whole replay when the result is imported
+                // (meReport); every other goal keeps its still.
+                const starOf = (c) => (m.tourn && !m.arch && c.frames ? { on: !!c.star, flip: () => meStar(c, HC, AC) } : null);
+                const starBtn = (c) => { const st = starOf(c); return st && (
+                  <button type="button" className={"ux-btnreset ux-ft2-ib ux-ft2-star" + (st.on ? " ux-on" : "")} title="Save Goal" aria-label="Save Goal" aria-pressed={st.on}
+                          onClick={(e) => { e.stopPropagation(); st.flip(); }}>{starIcon(st.on, 10)}</button>); };
                 const repBtn = (c) => (
-                  <button type="button" className="ux-btnreset ux-ft2-ib" title="Replay" aria-label="Replay" onClick={() => meCelOpen(m, c)}>
+                  <button type="button" className="ux-btnreset ux-ft2-ib" title="Replay" aria-label="Replay" onClick={(e) => { e.stopPropagation(); meCelOpen(m, c); }}>
                     <svg viewBox="-1 -1 2 2" width={8} height={8} aria-hidden="true"><path d="M -0.45 -0.65 L 0.7 0 L -0.45 0.65 Z" fill="currentColor" /></svg></button>);
-                const goals = m.arch ? <div className="ux-ft2-goals">{injuries || head("No Injuries")}</div> : (
+                const goals = noReel ? <div className="ux-ft2-goals">{injuries || head("No Injuries")}</div> : (
                   <div className="ux-ft2-goals" style={inj.length ? { display: "flex", gap: 24 } : undefined}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                     {head(n === 1 ? "The Goal" : n ? "The Goals" : "No Goals")}
@@ -26945,15 +27013,18 @@ export default function App() {
                         {clips.map((c, gi) => (
                           <div key={gi} className="ux-ft2-gc" style={{ width: cw, boxShadow: `inset 3px 0 0 ${rd[c.side]}` }}>
                             <div className="ux-ft2-gh">{cardHead(c)}{!tiny && <span className="ux-ft2-gs" style={mono}>{c.score}</span>}</div>
-                            <div className="ux-ft2-gp"><GoalReplay clip={c} hc={HC} ac={AC} onReplay={() => meCelOpen(m, c)} />
+                            <div className="ux-ft2-gp"><GoalReplay clip={c} hc={HC} ac={AC} onReplay={c.frames ? () => meCelOpen(m, c) : undefined} star={starOf(c)} />
                               {tiny && <span className="ux-ft2-gsc" style={mono}>{c.score}</span>}</div>
                           </div>))}
                       </div>) : (
                       <div className="ux-ft2-list">
+                        {/* A row opens its goal's card over the page (user, 6 December 2026: "the list of goals ... opens the
+                            static upon click"). */}
                         {clips.map((c, gi) => (
-                          <div key={gi} className="ux-ft2-gx" style={{ boxShadow: `inset 3px 0 0 ${rd[c.side]}` }}>
+                          <div key={gi} className="ux-ft2-gx ux-ft2-gxo" role="button" tabIndex={0} style={{ boxShadow: `inset 3px 0 0 ${rd[c.side]}` }}
+                               onClick={() => { m.peek = c; setMeFrame(f => f + 1); }} onKeyDown={(e) => { if (e.key === "Enter") { m.peek = c; setMeFrame(f => f + 1); } }}>
                             {plate(c.side, fmtMin(c.min, c.add))}<span className="ux-ft2-gw"><b>{sn(goalWho(c).who, goalWho(c).who)}</b></span>
-                            <span className="ux-ft2-gs" style={mono}>{c.score}</span>{gifBtn(c)}{repBtn(c)}
+                            <span className="ux-ft2-gs" style={mono}>{c.score}</span>{starBtn(c)}{c.frames && gifBtn(c)}{c.frames && repBtn(c)}
                           </div>))}
                       </div>))}
                     </div>
@@ -26962,6 +27033,15 @@ export default function App() {
                 return (
                   <div className="ux-ft2" style={{ width: dw, height: dh }}>
                     {banner}{timeline}{middle}{goals}
+                    {!shot && m.peek && clips.includes(m.peek) && (() => { const c = m.peek, close = () => { m.peek = null; setMeFrame(f => f + 1); };
+                      return (<>
+                        <div className="ux-ft2-pkscrim" onClick={close} />
+                        <div className="ux-ft2-pk ux-ft2-gc" role="dialog" aria-modal="true" aria-label="Goal" style={{ boxShadow: `inset 3px 0 0 ${rd[c.side]}` }}
+                             onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
+                          <div className="ux-ft2-gh">{cardHead(c)}<span className="ux-ft2-gs" style={mono}>{c.score}</span>
+                            <button type="button" className="ux-btnreset ux-cb-x" aria-label="Close" autoFocus onClick={close}>{uxIcon("close", "ux-s")}</button></div>
+                          <div className="ux-ft2-gp"><GoalReplay clip={c} hc={HC} ac={AC} onReplay={c.frames ? () => { close(); meCelOpen(m, c); } : undefined} star={starOf(c)} /></div>
+                        </div></>); })()}
                     {!shot && <HoverDock style={{ position: "absolute", right: 24, bottom: 16, zIndex: 2, display: "flex",
                                         alignItems: "center", gap: 8, padding: 8, background: "var(--chrome-panel)", border: "1px solid var(--chrome-border)",
                                         boxShadow: "0 8px 28px rgba(0,0,0,.5)" }}>
@@ -27279,7 +27359,8 @@ export default function App() {
                                     </span>
                                     <span style={{ ...mono, fontSize: 11, color: "var(--chrome-muted)", flexShrink: 0 }}>{c.score}</span>
                                   </div>
-                                  <GoalReplay clip={c} hc={HC} ac={AC} onReplay={() => meCelOpen(m, c)} />
+                                  <GoalReplay clip={c} hc={HC} ac={AC} onReplay={() => meCelOpen(m, c)}
+                                              star={m.tourn && !m.arch ? { on: !!c.star, flip: () => meStar(c, HC, AC) } : null} />
                                 </div>); })}
                             </div>
                           </>)}
