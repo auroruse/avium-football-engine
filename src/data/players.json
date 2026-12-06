@@ -8385,5 +8385,6 @@
 {"id":"p8474","name":"Emil ANDOR","nat":"AVZ","ovr":77,"born":"2016-08-16","world":"arterra","pos":["ST"],"badges":["strong:2"]},
 {"id":"p8475","name":"Ragnar ORATT","nat":"AVZ","ovr":81,"born":"2017-07-07","world":"arterra","pos":["ST"],"badges":["crosser:3"]},
 {"id":"p8476","name":"Thanos KIRIKI","nat":"ANT","ovr":77,"born":"1918-05-09","pos":["LW"]},
-{"id":"p8477","name":"Tuso WAMA","nat":"ANT","ovr":76,"born":"1920-01-26","pos":["RW"],"badges":["trickster:1","firsttouch:1"]}
+{"id":"p8477","name":"Tuso WAMA","nat":"ANT","ovr":76,"born":"1920-01-26","pos":["RW"],"badges":["trickster:1","firsttouch:1"]},
+{"id":"p8478","name":"Aylla WAYRIQI","nat":"ANT","ovr":76,"born":"1916-12-27","pos":["RW"],"badges":["ontherun:2"]}
 ]
