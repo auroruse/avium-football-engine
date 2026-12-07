@@ -12854,5 +12854,6 @@
 {"id":"p12943","name":"Shōzō SUMIHASHI","nat":"NCH","ovr":61,"born":"1862-01-07","died":"1934-01-18","pos":["CB"],"retired":true},
 {"id":"p12944","name":"Norio KŌDA","nat":"NCH","ovr":59,"born":"1861-11-20","died":"1928-11-20","pos":["CM"],"retired":true},
 {"id":"p12945","name":"Takejirō YASUHARA","nat":"NCH","ovr":60,"born":"1861-05-25","died":"1916-04-26","pos":["ST"],"retired":true},
-{"id":"p12946","name":"Pacho GADIQA","nat":"ANT","ovr":77,"born":"1916-06-09","pos":["CM"],"badges":["ontherun:2"]}
+{"id":"p12946","name":"Pacho GADIQA","nat":"ANT","ovr":77,"born":"1916-06-09","pos":["CM"],"badges":["ontherun:2"]},
+{"id":"p12947","name":"Pacho CHUKO","nat":"ANT","ovr":77,"born":"1917-07-16","pos":["LB","RB"],"badges":["crosser:2"]}
 ]
