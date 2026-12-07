@@ -12858,5 +12858,6 @@
 {"id":"p12947","name":"Pacho CHUKO","nat":"ANT","ovr":77,"born":"1917-07-16","pos":["LB","RB"],"badges":["crosser:2"]},
 {"id":"p12948","name":"Edson CHASQAMENTO","nat":"ANT","ovr":77,"born":"1918-08-10","pos":["RW"],"badges":["crosser","ontherun:1"]},
 {"id":"p12949","name":"Atahualpa SULPAY","nat":"ANT","ovr":78,"born":"1918-06-27","pos":["LW","RW"],"badges":["firsttouch","passandmove:2","losesman"]},
-{"id":"p12950","name":"Auqui CALCUCHIMA","nat":"ANT","ovr":76,"born":"1917-02-11","pos":["DM"],"badges":["relentless:1","closesdown:1"]}
+{"id":"p12950","name":"Auqui CALCUCHIMA","nat":"ANT","ovr":76,"born":"1917-02-11","pos":["DM"],"badges":["relentless:1","closesdown:1"]},
+{"id":"p12951","name":"Pachakutiy INKA YUPANKI","nat":"ANT","ovr":75,"born":"1914-02-25","pos":["ST"],"badges":["ontherun:2"]}
 ]
