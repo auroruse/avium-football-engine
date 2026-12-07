@@ -11,9 +11,16 @@
 // rating changelog's rows for those competitions and its league. A code is not unique across leagues, so nowhere else.
 //
 // An old name or code another club now bears is left alone. Run by .github/workflows/renames.yml whenever the records change.
+//
+// A RENAMED PLAYER IS RENAMED IN THE ARCHIVE TOO (user, 7 December 2026, after 33 retired World Cup men renamed in the
+// Registry kept their old names in 29 Cup files: "Yeah sure"). A season file names a man beside his record id (its squads,
+// its ids map); where that name is no longer the record's, his full name and his short name ("M. Rousset") become the
+// record's wherever the file has them, and his rating changelog rows follow. A file is left alone, and named, where the
+// rename could touch another man: someone else in it under the old name, or a man of his own side with the new short name.
 import { readFileSync, readdirSync, writeFileSync, existsSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { givenOf, surnameOf } from "../src/data/schema.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), check = process.argv[2] === "check";
 const teams = JSON.parse(readFileSync(join(ROOT, "src/data/teams.json"), "utf8"));
@@ -84,6 +91,59 @@ for (const r of recoded) {
       return c[ti] === r.old && lgs.has(String(c[ci]).toLowerCase()) ? (c[ti] = r.code, c.join("\t")) : ln; }).join("\n"));
   }
 }
+// THE PLAYERS: every season file's names against the records, by id.
+const nfc = (v) => String(v ?? "").normalize("NFC");
+const players = JSON.parse(readFileSync(join(ROOT, "src/data/players.json"), "utf8"));
+const pName = new Map(players.map(r => { const g = nfc(givenOf(r) || ""), sn = nfc(surnameOf(r) || "");
+  return [r.id, { full: g ? g + " " + sn : sn, short: g ? [...g][0] + ". " + sn : sn, nick: r.nick ? nfc(r.nick) : null }]; }));
+const nameRe = (old) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(old)}(?![\\p{L}\\p{N}])`, "gu");
+// (a new name that holds the old one, "Red Barlow" for "Barlow", is stepped over the way a club's is above)
+const swapOne = (o, re, to, old) => (to.includes(old) ? o.split(to).map(part => part.replace(re, to)).join(to) : o.replace(re, to));
+const swapNames = (v, rs, keys) => (typeof v === "string" ? rs.reduce((o, [re, to, old]) => (o.includes(old) ? swapOne(o, re, to, old) : o), v)
+  : Array.isArray(v) ? v.map(x => swapNames(x, rs)) : v && typeof v === "object"
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [keys ? swapNames(k, rs) : k, swapNames(x, rs, k === "ids")])) : v);
+const rowsOf = (pd) => (Array.isArray(pd) ? pd : pd && Array.isArray(pd.k) && Array.isArray(pd.v) ? pd.v.map(v => Object.fromEntries(pd.k.map((k, i) => [k, v[i]]))) : []);
+const renamedMen = new Map(), leftAlone = [];
+for (const world of ["avium", "arterra"]) {
+  const dir = join(ROOT, "public", world, "pstats");
+  if (!existsSync(dir)) continue;
+  for (const comp of readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name))
+    for (const f of readdirSync(join(dir, comp)).filter(x => /^\d{4}\.json$/.test(x))) {
+      const p = join(dir, comp, f), t = readFileSync(p, "utf8"), d = JSON.parse(t);
+      // each man the file names beside his id, and the side he is in (null: named in the ids map alone)
+      const named = [];
+      for (const s of d.sides || []) for (const x of s.squad || []) if (x && x[0] && x[1]) named.push([x[0], nfc(x[1]), s.name]);
+      for (const [nm, id] of Object.entries(d.ids || {})) if (id && !named.some(n => n[0] === id && n[1] === nfc(nm))) named.push([id, nfc(nm), null]);
+      // a man the file names by his nickname ("Quico") is named right; a one-word name that is not the record's is an old
+      // nickname and is left for a person to settle
+      const todo = named.filter(([id, nm]) => pName.has(id) && nm !== pName.get(id).full && nm !== pName.get(id).nick && nm.includes(" "));
+      if (!todo.length) continue;
+      const fulls = new Map(), shorts = new Map(), sideShort = new Map(), add = (m, k, id) => (m.get(k) || m.set(k, new Set()).get(k)).add(id);
+      for (const [id, nm] of named) add(fulls, nm, id);
+      for (const m of d.matches || []) for (const [sd, pd] of Object.entries(m.r?.playerData || {})) for (const r of rowsOf(pd)) if (r.rid && r.name) {
+        add(shorts, nfc(r.name), r.rid); add(sideShort, (sd === "home" ? m.h : m.a) + "|" + nfc(r.name), r.rid); }
+      const rs = []; let clash = null;
+      for (const [id, old, side] of todo) {
+        const to = pName.get(id), os = [...shorts].find(([, ids]) => ids.has(id))?.[0] || null, others = (set) => [...(set || [])].some(v => v !== id);
+        // his short name follows only where it was made off his name the plain way ("M. Rousset"); a nickname stays
+        const plain = os && (os === old || (/^\p{L}\. /u.test(os) && old.endsWith(" " + os.slice(3))));
+        if (others(fulls.get(old)) || (plain && others(shorts.get(os)))) { clash = `${old}: another man in the file has the old name`; break; }
+        if (others(fulls.get(to.full)) || (plain && side && others(sideShort.get(side + "|" + to.short)))) { clash = `${old}: ${to.full} is taken in the file`; break; }
+        rs.push([nameRe(old), to.full, old]); if (plain && os !== old && os !== to.short) rs.push([nameRe(os), to.short, os]);
+        renamedMen.set(id, `${old} -> ${to.full}`);
+      }
+      if (clash) { leftAlone.push(`${p.slice(ROOT.length)} (${clash})`); continue; }
+      put(p, t, JSON.stringify(swapNames(d, rs)));
+    }
+  const cl = join(dir, "changelog.tsv");
+  if (existsSync(cl)) {
+    const t = readFileSync(cl, "utf8"), lines = t.split("\n"), h = lines[0].split("\t"), pi = h.indexOf("PLAYER"), ri = h.indexOf("RID");
+    if (pi >= 0 && ri >= 0) put(cl, t, lines.map((ln, i) => { if (!i) return ln; const c = ln.split("\t"), to = pName.get(c[ri]);
+      return to && c[pi] && nfc(c[pi]) !== to.full ? (c[pi] = to.full, c.join("\t")) : ln; }).join("\n"));
+  }
+}
+if (renamedMen.size) console.log(`players renamed in the archive: ${renamedMen.size}\n  ${[...renamedMen.values()].join("\n  ")}`);
+if (leftAlone.length) console.log(`left alone, a rename there could touch another man:\n  ${leftAlone.join("\n  ")}`);
 if (recoded.length) console.log(recoded.map(r => `${r.old} -> ${r.code} (${r.t.name})`).join("\n"));
 console.log(rules.length ? rules.map(r => `${r.old} -> ${r.name}`).join("\n") : "no renamed clubs");
 console.log(changed.length ? `${check ? "would change" : "changed"} ${changed.length} files:\n  ${changed.join("\n  ")}` : "archive already up to date");

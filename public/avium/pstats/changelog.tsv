@@ -2522,14 +2522,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1899	nl1	Toyoji Sadakubo	VIR	DEF	53	55		p11402
 1899	nl1	Yoshirō Izumikawa	VIR	FWD	67	68		p11172
 1899	nl1	Yūsaku Umeda	VIR	DEF	57	60		p11470
-1900	World Cup	Antoine Zenner	ARV	MID	82	83		p8719
+1900	World Cup	Antoine Bastianich	ARV	MID	82	83		p8719
 1900	World Cup	Benoît Plouvier	ARV	MID	80	81		p8716
 1900	World Cup	Bernard Minet	ARV	FWD	73	74		p8715
 1900	World Cup	Charles Bonhomme	ARV	DEF	82	83		p8711
 1900	World Cup	Germain Wuyts	ARV	MID	80	79		p8701
 1900	World Cup	Henri Toussaint	ARV	MID	78	77		p8700
 1900	World Cup	Hubert Sabatier	ARV	FWD	74	75		p8717
-1900	World Cup	Maxime Rousset	ARV	GK	83	86		p8714
+1900	World Cup	Jean-Baptiste Fontaine	ARV	GK	83	86		p8714
 1900	World Cup	Oscar Giraud	ARV	DEF	80	79		p8699
 1900	World Cup	Philippe Humbert	ARV	GK	78	79		p8709
 1900	World Cup	Pierre-Marie Troisfontaines	ARV	DEF	79	81		p8713
@@ -2545,7 +2545,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1900	World Cup	Félix Caamaño	ASK	MID	76	75		p8851
 1900	World Cup	Genaro Marcos	ASK	DEF	82	80		p8845
 1900	World Cup	Heliodoro Soler	ASK	MID	75	77		p8866
-1900	World Cup	Hipólito Cantero	ASK	FWD	75	78		p8872
+1900	World Cup	Francisco Javier Escolar	ASK	FWD	75	78		p8872
 1900	World Cup	Isidro Pastor	ASK	DEF	79	80		p8860
 1900	World Cup	Jacinto Vázquez	ASK	FWD	73	75		p8868
 1900	World Cup	Manex Aldekoa	ASK	GK	71	70		p8840
@@ -2596,15 +2596,15 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1900	World Cup	Arthur Prideaux	ELV	DEF	85	84		p8545
 1900	World Cup	Fred Denby	ELV	FWD	80	79		p8543
 1900	World Cup	Gerald Sugden	ELV	FWD	82	83		p8559
-1900	World Cup	Idris Jeffreys	ELV	GK	87	86		p8541
-1900	World Cup	Iorwerth Harries	ELV	DEF	83	85		p8563
+1900	World Cup	Sammy Grimshaw	ELV	GK	87	86		p8541
+1900	World Cup	Chuck Smythe	ELV	DEF	83	85		p8563
 1900	World Cup	Joshua Rowntree	ELV	DEF	83	82		p8542
 1900	World Cup	Morgan Carter	ELV	DEF	82	83		p8557
 1900	World Cup	Roland Oakes	ELV	FWD	79	78		p8540
 1900	World Cup	Silas Walker	ELV	FWD	84	85		p8556
-1900	World Cup	Theophilus Rawlinson	ELV	MID	86	87		p8560
+1900	World Cup	Isaiah Matthews	ELV	MID	86	87		p8560
 1900	World Cup	Thomas Hoskins	ELV	GK	86	85		p8538
-1900	World Cup	Wilfrid Barlow	ELV	DEF	83	85		p8551
+1900	World Cup	Red Barlow	ELV	DEF	83	85		p8551
 1900	World Cup	Alfred Hurst	ESU	GK	72	73		p9802
 1900	World Cup	Alton Prescott	ESU	DEF	64	62		p9798
 1900	World Cup	Bertram Fahey	ESU	MID	80	81		p9807
@@ -2644,7 +2644,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1900	World Cup	Tremaine Deveraux	HOL	DEF	71	70		p9890
 1900	World Cup	Woodrow Bagwell	HOL	MID	76	77		p9894
 1900	World Cup	Eino Impivaara	KAR	DEF	60	59		p8922
-1900	World Cup	Elias Kuronen	KAR	DEF	85	87		p8934
+1900	World Cup	Joakim Raikkonen	KAR	DEF	85	87		p8934
 1900	World Cup	Kaapo Laakso	KAR	MID	68	69		p8938
 1900	World Cup	Lasse Lukkarinen	KAR	DEF	73	75		p8943
 1900	World Cup	Lassi Hietala	KAR	DEF	81	82		p8935
@@ -2687,14 +2687,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1900	World Cup	Jens Nilsson	SKJ	DEF	83	84		p8785
 1900	World Cup	Niels Petersen	SKJ	MID	78	80		p8796
 1900	World Cup	Otto Ågren	SKJ	FWD	75	74		p8774
-1900	World Cup	Ture Marklund	SKJ	FWD	80	82		p8794
+1900	World Cup	Torsten Vinter	SKJ	FWD	80	82		p8794
 1900	World Cup	Waldemar Bergström	SKJ	DEF	78	79		p8792
 1900	World Cup	Åke Larsson	SKJ	FWD	77	76		p8776
-1900	World Cup	Dezső Máté	TUR	MID	82	83		p8642
+1900	World Cup	Csobán Orugán	TUR	MID	82	83		p8642
 1900	World Cup	Dániel Tarnai	TUR	GK	81	80		p8625
 1900	World Cup	Ede Sághy	TUR	DEF	79	78		p8628
 1900	World Cup	Gellért Margitai	TUR	DEF	78	79		p8636
-1900	World Cup	Gyula Zombori	TUR	DEF	87	86		p8629
+1900	World Cup	Levente Gyula	TUR	DEF	87	86		p8629
 1900	World Cup	Hubert Szilágyi	TUR	FWD	80	81		p8638
 1900	World Cup	Konrád Pataki	TUR	DEF	82	81		p8623
 1900	World Cup	László Czakó	TUR	MID	79	78		p8626
@@ -3006,14 +3006,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1900	nl1	Toyoji Sadakubo	VIR	DEF	55	57		p11402
 1900	nl1	Yoshirō Izumikawa	VIR	FWD	68	69		p11172
 1900	nl1	Yūsaku Umeda	VIR	DEF	60	62		p11470
-1901	World Cup	Antoine Zenner	ARV	MID	83	84		p8719
+1901	World Cup	Antoine Bastianich	ARV	MID	83	84		p8719
 1901	World Cup	Benoît Plouvier	ARV	MID	81	82		p8716
 1901	World Cup	Bernard Minet	ARV	FWD	74	75		p8715
 1901	World Cup	Didier Mathieu	ARV	MID	78	77		p8702
 1901	World Cup	Germain Wuyts	ARV	MID	79	78		p8701
 1901	World Cup	Henri Toussaint	ARV	MID	77	76		p8700
 1901	World Cup	Hubert Sabatier	ARV	FWD	75	76		p8717
-1901	World Cup	Maxime Rousset	ARV	GK	86	88		p8714
+1901	World Cup	Jean-Baptiste Fontaine	ARV	GK	86	88		p8714
 1901	World Cup	Philippe Humbert	ARV	GK	79	80		p8709
 1901	World Cup	Roland Garcia	ARV	FWD	72	73		p8723
 1901	World Cup	Sauveur Moretti	ARV	DEF	78	79		p8706
@@ -3023,14 +3023,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Albert Cabré	ASK	MID	76	74		p8850
 1901	World Cup	Benito Galán	ASK	DEF	78	77		p8847
 1901	World Cup	Bernardo Gallego	ASK	DEF	77	78		p8861
-1901	World Cup	Cipriano Moreno	ASK	FWD	87	84		p8849
+1901	World Cup	Abraham Del Rey	ASK	FWD	87	84		p8849
 1901	World Cup	Climent Garriga	ASK	FWD	75	77		p8869
 1901	World Cup	Domingo Pascual	ASK	DEF	71	72		p8859
 1901	World Cup	Duarte Figueiredo	ASK	GK	77	76		p8841
 1901	World Cup	Félix Caamaño	ASK	MID	75	74		p8851
 1901	World Cup	Genaro Marcos	ASK	DEF	80	78		p8845
 1901	World Cup	Heliodoro Soler	ASK	MID	77	78		p8866
-1901	World Cup	Hipólito Cantero	ASK	FWD	78	81		p8872
+1901	World Cup	Francisco Javier Escolar	ASK	FWD	78	81		p8872
 1901	World Cup	Isidro Pastor	ASK	DEF	80	81		p8860
 1901	World Cup	Jacinto Vázquez	ASK	FWD	75	77		p8868
 1901	World Cup	Joaquín Gil	ASK	FWD	78	77		p8852
@@ -3079,16 +3079,16 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Wilfrith Barleybury	EIV	MID	68	69		p10476
 1901	World Cup	Wulfgar Tinthorpe	EIV	MID	65	62		p10469
 1901	World Cup	Æthelnoth Tunthorpe	EIV	MID	65	66		p10477
-1901	World Cup	Cornelius Hawksworth	ELV	FWD	86	87		p8561
+1901	World Cup	Michael Beal	ELV	FWD	86	87		p8561
 1901	World Cup	Dewi Roberts	ELV	FWD	83	82		p8547
 1901	World Cup	Ezra Turner	ELV	DEF	82	83		p8564
 1901	World Cup	Fred Denby	ELV	FWD	79	77		p8543
 1901	World Cup	Gerald Sugden	ELV	FWD	83	84		p8559
-1901	World Cup	Idris Jeffreys	ELV	GK	86	85		p8541
+1901	World Cup	Sammy Grimshaw	ELV	GK	86	85		p8541
 1901	World Cup	Marmaduke Wilkinson	ELV	DEF	86	85		p8539
 1901	World Cup	Silas Walker	ELV	FWD	85	84		p8556
-1901	World Cup	Theophilus Rawlinson	ELV	MID	87	88		p8560
-1901	World Cup	Wilfrid Barlow	ELV	DEF	85	86		p8551
+1901	World Cup	Isaiah Matthews	ELV	MID	87	88		p8560
+1901	World Cup	Red Barlow	ELV	DEF	85	86		p8551
 1901	World Cup	Alfred Hurst	ESU	GK	73	72		p9802
 1901	World Cup	Bertram Fahey	ESU	MID	81	79		p9807
 1901	World Cup	Carlo Mazzone	ESU	MID	73	72		p9806
@@ -3111,12 +3111,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Jakob Fischer	HEE	MID	80	81		p8505
 1901	World Cup	Jörg Kraus	HEE	MID	77	79		p8507
 1901	World Cup	Mathias Hinz	HEE	MID	80	81		p8500
-1901	World Cup	Moritz Staudt	HEE	GK	87	88		p8486
+1901	World Cup	Idris König	HEE	GK	87	88		p8486
 1901	World Cup	Rainer Ulrich	HEE	MID	82	83		p8502
 1901	World Cup	Tobias Knoll	HEE	DEF	82	81		p8483
 1901	World Cup	Viktor Müller	HEE	MID	79	80		p8499
 1901	World Cup	Winfried Lenz	HEE	DEF	84	83		p8484
-1901	World Cup	Elias Kuronen	KAR	DEF	87	89		p8934
+1901	World Cup	Joakim Raikkonen	KAR	DEF	87	89		p8934
 1901	World Cup	Juhani Korpelainen	KAR	MID	79	78		p8929
 1901	World Cup	Kaapo Laakso	KAR	MID	69	70		p8938
 1901	World Cup	Lasse Lukkarinen	KAR	DEF	75	77		p8943
@@ -3159,7 +3159,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Svyatoslav Solovyov	RUD	DEF	74	75		p9186
 1901	World Cup	Valentin Veselov	RUD	FWD	69	68		p9180
 1901	World Cup	Yegor Sobolev	RUD	FWD	68	70		p9196
-1901	World Cup	August Armstark	SKJ	MID	77	79		p8799
+1901	World Cup	Sigurd Stålhandske	SKJ	MID	77	79		p8799
 1901	World Cup	Börje Liljequist	SKJ	MID	82	83		p8790
 1901	World Cup	Halvor Brandsdal	SKJ	GK	77	78		p8787
 1901	World Cup	Holger Nielsen	SKJ	FWD	80	78		p8772
@@ -3170,7 +3170,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Otto Ågren	SKJ	FWD	74	73		p8774
 1901	World Cup	Tage Ohlsson	SKJ	DEF	79	80		p8793
 1901	World Cup	Tobias Eklund	SKJ	DEF	76	77		p8784
-1901	World Cup	Ture Marklund	SKJ	FWD	82	83		p8794
+1901	World Cup	Torsten Vinter	SKJ	FWD	82	83		p8794
 1901	World Cup	Waldemar Bergström	SKJ	DEF	79	80		p8792
 1901	World Cup	Åke Larsson	SKJ	FWD	76	75		p8776
 1901	World Cup	Bolesław Dawid	SYL	MID	68	67		p9322
@@ -3187,7 +3187,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Wawrzyniec Dolny	SYL	DEF	63	65		p9344
 1901	World Cup	Łukasz Kretek	SYL	MID	69	67		p9318
 1901	World Cup	Boldizsár Szabados	TUR	MID	74	76		p8651
-1901	World Cup	Dezső Máté	TUR	MID	83	84		p8642
+1901	World Cup	Csobán Orugán	TUR	MID	83	84		p8642
 1901	World Cup	Ede Sághy	TUR	DEF	78	77		p8628
 1901	World Cup	Fábián Kassai	TUR	MID	76	73		p8631
 1901	World Cup	Gellért Margitai	TUR	DEF	79	80		p8636
@@ -3695,7 +3695,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	nl2	Tadashi Ōyama	VAL	MID	64	67		p10224
 1901	nl2	Tokuji Takazawa	VAL	FWD	57	58		p11645
 1901	nl2	Wataru Hoshizawa	VAL	MID	56	54		p11320
-1902	World Cup	Antoine Zenner	ARV	MID	84	86		p8719
+1902	World Cup	Antoine Bastianich	ARV	MID	84	86		p8719
 1902	World Cup	Charles Bonhomme	ARV	DEF	83	82		p8711
 1902	World Cup	Didier Mathieu	ARV	MID	77	76		p8702
 1902	World Cup	Germain Wuyts	ARV	MID	78	77		p8701
@@ -3708,13 +3708,13 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Roland Garcia	ARV	FWD	73	74		p8723
 1902	World Cup	Étienne Santoni	ARV	MID	78	79		p8718
 1902	World Cup	Camilo Amézaga	ASK	MID	74	76		p8871
-1902	World Cup	Cipriano Moreno	ASK	FWD	84	83		p8849
+1902	World Cup	Abraham Del Rey	ASK	FWD	84	83		p8849
 1902	World Cup	Climent Garriga	ASK	FWD	77	79		p8869
 1902	World Cup	Domingo Pascual	ASK	DEF	72	73		p8859
 1902	World Cup	Duarte Figueiredo	ASK	GK	76	74		p8841
 1902	World Cup	Gabriel Olivé	ASK	DEF	78	77		p8857
 1902	World Cup	Heliodoro Soler	ASK	MID	78	80		p8866
-1902	World Cup	Hipólito Cantero	ASK	FWD	81	83		p8872
+1902	World Cup	Francisco Javier Escolar	ASK	FWD	81	83		p8872
 1902	World Cup	Isidro Pastor	ASK	DEF	81	80		p8860
 1902	World Cup	Jacinto Vázquez	ASK	FWD	77	78		p8868
 1902	World Cup	Joaquín Gil	ASK	FWD	77	76		p8852
@@ -3757,19 +3757,19 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Tonin Lespinasse	CRS	DEF	65	67		p9628
 1902	World Cup	Vincenç Abadie	CRS	MID	71	75		p9632
 1902	World Cup	Arthur Prideaux	ELV	DEF	84	83		p8545
-1902	World Cup	Basil Mortlock	ELV	FWD	77	79		p8571
-1902	World Cup	Cornelius Hawksworth	ELV	FWD	87	88		p8561
+1902	World Cup	Shane Maguire	ELV	FWD	77	79		p8571
+1902	World Cup	Michael Beal	ELV	FWD	87	88		p8561
 1902	World Cup	Dewi Roberts	ELV	FWD	82	81		p8547
 1902	World Cup	Ezra Turner	ELV	DEF	83	84		p8564
 1902	World Cup	Ifor Powell	ELV	DEF	80	79		p8548
-1902	World Cup	Iorwerth Harries	ELV	DEF	85	86		p8563
+1902	World Cup	Chuck Smythe	ELV	DEF	85	86		p8563
 1902	World Cup	Isaac Cranmer	ELV	FWD	84	83		p8549
 1902	World Cup	Marmaduke Wilkinson	ELV	DEF	85	84		p8539
 1902	World Cup	Sidney Danvers	ELV	MID	86	85		p8552
 1902	World Cup	Stanley Foxcroft	ELV	DEF	81	83		p8568
-1902	World Cup	Theophilus Rawlinson	ELV	MID	88	89		p8560
-1902	World Cup	Washington Boothroyd	ELV	FWD	83	84		p8566
-1902	World Cup	Wilfrid Barlow	ELV	DEF	86	87		p8551
+1902	World Cup	Isaiah Matthews	ELV	MID	88	89		p8560
+1902	World Cup	Marion Williamson	ELV	FWD	83	84		p8566
+1902	World Cup	Red Barlow	ELV	DEF	86	87		p8551
 1902	World Cup	Alden Driscoll	ESU	MID	72	73		p9822
 1902	World Cup	Alfred Hurst	ESU	GK	72	70		p9802
 1902	World Cup	Bertram Fahey	ESU	MID	79	77		p9807
@@ -3793,11 +3793,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Justus Becker	HEE	FWD	78	79		p8506
 1902	World Cup	Knut Wolff	HEE	FWD	81	80		p8488
 1902	World Cup	Mathias Hinz	HEE	MID	81	82		p8500
-1902	World Cup	Moritz Staudt	HEE	GK	88	87		p8486
+1902	World Cup	Idris König	HEE	GK	88	87		p8486
 1902	World Cup	Rainer Ulrich	HEE	MID	83	84		p8502
 1902	World Cup	Tassilo Steiner	HEE	DEF	83	82		p8494
 1902	World Cup	Tobias Knoll	HEE	DEF	81	80		p8483
-1902	World Cup	Xaver Engel	HEE	DEF	81	83		p8510
+1902	World Cup	Hermann Teuteberg	HEE	DEF	81	83		p8510
 1902	World Cup	Zeger Van Dongen	HEE	FWD	77	76		p8489
 1902	World Cup	Algernon Whitfield	HOL	MID	65	69		p9909
 1902	World Cup	Beauregard Boykin	HOL	GK	73	76		p9892
@@ -3847,7 +3847,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Valentin Veselov	RUD	FWD	68	67		p9180
 1902	World Cup	Vladimir Karamzin	RUD	DEF	72	75		p9206
 1902	World Cup	Yegor Sobolev	RUD	FWD	70	71		p9196
-1902	World Cup	August Armstark	SKJ	MID	79	81		p8799
+1902	World Cup	Sigurd Stålhandske	SKJ	MID	79	81		p8799
 1902	World Cup	Börje Liljequist	SKJ	MID	83	85		p8790
 1902	World Cup	Hallvard Bergersen	SKJ	FWD	74	76		p8804
 1902	World Cup	Halvor Brandsdal	SKJ	GK	78	79		p8787
@@ -3858,7 +3858,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Otto Ågren	SKJ	FWD	73	71		p8774
 1902	World Cup	Tage Ohlsson	SKJ	DEF	80	82		p8793
 1902	World Cup	Tobias Eklund	SKJ	DEF	77	78		p8784
-1902	World Cup	Ture Marklund	SKJ	FWD	83	85		p8794
+1902	World Cup	Torsten Vinter	SKJ	FWD	83	85		p8794
 1902	World Cup	Waldemar Bergström	SKJ	DEF	80	82		p8792
 1902	World Cup	Åke Larsson	SKJ	FWD	75	74		p8776
 1902	World Cup	Bernard Fajkis	SYL	MID	65	64		p9332
@@ -3873,7 +3873,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Boldizsár Szabados	TUR	MID	76	78		p8651
 1902	World Cup	Dániel Tarnai	TUR	GK	80	79		p8625
 1902	World Cup	Dénes Pozsonyi	TUR	MID	77	78		p8650
-1902	World Cup	Gyula Zombori	TUR	DEF	86	85		p8629
+1902	World Cup	Levente Gyula	TUR	DEF	86	85		p8629
 1902	World Cup	Hubert Szilágyi	TUR	FWD	81	80		p8638
 1902	World Cup	Konrád Pataki	TUR	DEF	79	78		p8623
 1902	World Cup	Manó Komlós	TUR	FWD	81	82		p8643
@@ -4354,14 +4354,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1903	World Cup	Ulysse Leclercq	ARV	FWD	80	79		p8708
 1903	World Cup	Bernardo Gallego	ASK	DEF	78	79		p8861
 1903	World Cup	Camilo Amézaga	ASK	MID	76	77		p8871
-1903	World Cup	Cipriano Moreno	ASK	FWD	83	81		p8849
+1903	World Cup	Abraham Del Rey	ASK	FWD	83	81		p8849
 1903	World Cup	Climent Garriga	ASK	FWD	79	80		p8869
 1903	World Cup	Domingo Pascual	ASK	DEF	73	74		p8859
 1903	World Cup	Duarte Figueiredo	ASK	GK	74	73		p8841
 1903	World Cup	Evaristo Aguilar	ASK	FWD	75	74		p8856
 1903	World Cup	Gabriel Olivé	ASK	DEF	77	78		p8857
 1903	World Cup	Heliodoro Soler	ASK	MID	80	82		p8866
-1903	World Cup	Hipólito Cantero	ASK	FWD	83	85		p8872
+1903	World Cup	Francisco Javier Escolar	ASK	FWD	83	85		p8872
 1903	World Cup	Jacinto Vázquez	ASK	FWD	78	79		p8868
 1903	World Cup	Joaquín Gil	ASK	FWD	76	75		p8852
 1903	World Cup	Mattin Lazkano	ASK	MID	78	79		p8867
@@ -4408,18 +4408,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1903	World Cup	Torhtwulf Scearpe	EIV	FWD	70	67		p10465
 1903	World Cup	Æscwulf Salmonleah	EIV	DEF	67	68		p10487
 1903	World Cup	Aidan Murphy	ELV	FWD	82	81		p8554
-1903	World Cup	Basil Mortlock	ELV	FWD	79	81		p8571
-1903	World Cup	Clarence Dunkley	ELV	MID	88	87		p8553
-1903	World Cup	Cornelius Hawksworth	ELV	FWD	88	89		p8561
+1903	World Cup	Shane Maguire	ELV	FWD	79	81		p8571
+1903	World Cup	Jim Milton III	ELV	MID	88	87		p8553
+1903	World Cup	Michael Beal	ELV	FWD	88	89		p8561
 1903	World Cup	Dewi Roberts	ELV	FWD	81	79		p8547
 1903	World Cup	Ezra Turner	ELV	DEF	84	85		p8564
-1903	World Cup	Idris Jeffreys	ELV	GK	85	84		p8541
+1903	World Cup	Sammy Grimshaw	ELV	GK	85	84		p8541
 1903	World Cup	Isaac Cranmer	ELV	FWD	83	82		p8549
 1903	World Cup	Percy Ridgway	ELV	FWD	78	79		p8565
 1903	World Cup	Sidney Danvers	ELV	MID	85	84		p8552
 1903	World Cup	Stanley Foxcroft	ELV	DEF	83	84		p8568
-1903	World Cup	Washington Boothroyd	ELV	FWD	84	85		p8566
-1903	World Cup	Wilfrid Barlow	ELV	DEF	87	85		p8551
+1903	World Cup	Marion Williamson	ELV	FWD	84	85		p8566
+1903	World Cup	Red Barlow	ELV	DEF	87	85		p8551
 1903	World Cup	Alfred Hurst	ESU	GK	70	69		p9802
 1903	World Cup	Bertram Fahey	ESU	MID	77	75		p9807
 1903	World Cup	Francis Connolly	ESU	DEF	76	75		p9812
@@ -4440,9 +4440,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1903	World Cup	Justus Becker	HEE	FWD	79	80		p8506
 1903	World Cup	Jörg Kraus	HEE	MID	79	81		p8507
 1903	World Cup	Knut Wolff	HEE	FWD	80	79		p8488
-1903	World Cup	Moritz Staudt	HEE	GK	87	86		p8486
-1903	World Cup	Xaver Engel	HEE	DEF	83	85		p8510
-1903	World Cup	Elias Kuronen	KAR	DEF	89	88		p8934
+1903	World Cup	Idris König	HEE	GK	87	86		p8486
+1903	World Cup	Hermann Teuteberg	HEE	DEF	83	85		p8510
+1903	World Cup	Joakim Raikkonen	KAR	DEF	89	88		p8934
 1903	World Cup	Juhani Korpelainen	KAR	MID	78	77		p8929
 1903	World Cup	Lasse Lukkarinen	KAR	DEF	78	79		p8943
 1903	World Cup	Lassi Hietala	KAR	DEF	83	84		p8935
@@ -4476,7 +4476,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1903	World Cup	Stepan Mashkov	RUD	MID	74	73		p9184
 1903	World Cup	Vladimir Karamzin	RUD	DEF	75	77		p9206
 1903	World Cup	Arvid Bengtsson	SKJ	MID	81	80		p8788
-1903	World Cup	August Armstark	SKJ	MID	81	83		p8799
+1903	World Cup	Sigurd Stålhandske	SKJ	MID	81	83		p8799
 1903	World Cup	Hallvard Bergersen	SKJ	FWD	76	78		p8804
 1903	World Cup	Halvor Brandsdal	SKJ	GK	79	80		p8787
 1903	World Cup	Ivar Forsberg	SKJ	MID	77	78		p8798
@@ -4488,11 +4488,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1903	World Cup	Åke Larsson	SKJ	FWD	74	72		p8776
 1903	World Cup	Boldizsár Szabados	TUR	MID	78	79		p8651
 1903	World Cup	Cirill Szakács	TUR	MID	78	80		p8654
-1903	World Cup	Dezső Máté	TUR	MID	84	85		p8642
+1903	World Cup	Csobán Orugán	TUR	MID	84	85		p8642
 1903	World Cup	Dániel Tarnai	TUR	GK	79	78		p8625
 1903	World Cup	Dénes Pozsonyi	TUR	MID	78	79		p8650
 1903	World Cup	Ernő Dudás	TUR	MID	78	79		p8646
-1903	World Cup	Gyula Zombori	TUR	DEF	85	84		p8629
+1903	World Cup	Levente Gyula	TUR	DEF	85	84		p8629
 1903	World Cup	Ottó Vámos	TUR	FWD	83	84		p8647
 1903	World Cup	Samu Kisfaludy	TUR	FWD	83	81		p8633
 1903	World Cup	Szaniszló Illés	TUR	MID	76	75		p8630
@@ -4949,7 +4949,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1904	World Cup	Benoît Plouvier	ARV	MID	82	83		p8716
 1904	World Cup	Damien Verdon	ARV	FWD	76	77		p8727
 1904	World Cup	Joachim Ollivier	ARV	MID	75	76		p8726
-1904	World Cup	Maxime Rousset	ARV	GK	88	89		p8714
+1904	World Cup	Jean-Baptiste Fontaine	ARV	GK	88	89		p8714
 1904	World Cup	Petrus Willems	ARV	DEF	80	81		p8722
 1904	World Cup	Pierre-Marie Troisfontaines	ARV	DEF	81	82		p8713
 1904	World Cup	Pierre-Paul Faraut	ARV	MID	78	79		p8728
@@ -4963,7 +4963,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1904	World Cup	Evaristo Aguilar	ASK	FWD	74	73		p8856
 1904	World Cup	Gabriel Olivé	ASK	DEF	78	77		p8857
 1904	World Cup	Heliodoro Soler	ASK	MID	82	83		p8866
-1904	World Cup	Hipólito Cantero	ASK	FWD	85	86		p8872
+1904	World Cup	Francisco Javier Escolar	ASK	FWD	85	86		p8872
 1904	World Cup	Jacinto Vázquez	ASK	FWD	79	80		p8868
 1904	World Cup	Joaquín Gil	ASK	FWD	75	73		p8852
 1904	World Cup	Peru Mendizábal	ASK	DEF	64	67		p8876
@@ -5005,14 +5005,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1904	World Cup	Sæwulf Swanhurst	EIV	DEF	75	77		p10484
 1904	World Cup	Æscwulf Salmonleah	EIV	DEF	68	69		p10487
 1904	World Cup	Aidan Murphy	ELV	FWD	81	80		p8554
-1904	World Cup	Basil Mortlock	ELV	FWD	81	82		p8571
+1904	World Cup	Shane Maguire	ELV	FWD	81	82		p8571
 1904	World Cup	Bryan Marshall	ELV	DEF	58	61		p8586
-1904	World Cup	Clarence Dunkley	ELV	MID	87	86		p8553
-1904	World Cup	Iorwerth Harries	ELV	DEF	86	85		p8563
+1904	World Cup	Jim Milton III	ELV	MID	87	86		p8553
+1904	World Cup	Chuck Smythe	ELV	DEF	86	85		p8563
 1904	World Cup	Percy Ridgway	ELV	FWD	79	80		p8565
 1904	World Cup	Selwyn Morris	ELV	GK	83	84		p8562
 1904	World Cup	Stanley Foxcroft	ELV	DEF	84	85		p8568
-1904	World Cup	Washington Boothroyd	ELV	FWD	85	86		p8566
+1904	World Cup	Marion Williamson	ELV	FWD	85	86		p8566
 1904	World Cup	Alden Driscoll	ESU	MID	73	74		p9822
 1904	World Cup	Bertram Fahey	ESU	MID	75	74		p9807
 1904	World Cup	Hastiin Notah	ESU	DEF	64	66		p9824
@@ -5026,12 +5026,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1904	World Cup	August Bode	HEE	MID	81	82		p8508
 1904	World Cup	Florian Bieber	HEE	FWD	76	79		p8516
 1904	World Cup	Gotthard Schulz	HEE	DEF	81	82		p8511
-1904	World Cup	Hieronymus Schott	HEE	MID	81	84		p8518
+1904	World Cup	Hieronymus Koch	HEE	MID	81	84		p8518
 1904	World Cup	Jakob Fischer	HEE	MID	83	82		p8505
 1904	World Cup	Justus Becker	HEE	FWD	80	81		p8506
 1904	World Cup	Jörg Kraus	HEE	MID	81	82		p8507
 1904	World Cup	Knut Wolff	HEE	FWD	79	78		p8488
-1904	World Cup	Moritz Staudt	HEE	GK	86	84		p8486
+1904	World Cup	Idris König	HEE	GK	86	84		p8486
 1904	World Cup	Rainer Ulrich	HEE	MID	84	83		p8502
 1904	World Cup	Tassilo Steiner	HEE	DEF	82	81		p8494
 1904	World Cup	Algernon Whitfield	HOL	MID	69	71		p9909
@@ -5074,7 +5074,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1904	World Cup	Vladimir Karamzin	RUD	DEF	77	79		p9206
 1904	World Cup	Yakov Avaiyak	RUD	MID	72	71		p9187
 1904	World Cup	Arvid Bengtsson	SKJ	MID	80	81		p8788
-1904	World Cup	August Armstark	SKJ	MID	83	84		p8799
+1904	World Cup	Sigurd Stålhandske	SKJ	MID	83	84		p8799
 1904	World Cup	Börje Liljequist	SKJ	MID	85	84		p8790
 1904	World Cup	Hallvard Bergersen	SKJ	FWD	78	79		p8804
 1904	World Cup	Ingemar Stolt	SKJ	MID	81	80		p8791
@@ -5098,10 +5098,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1904	World Cup	Artúr Keszthelyi	TUR	FWD	80	81		p8652
 1904	World Cup	Boldizsár Szabados	TUR	MID	79	81		p8651
 1904	World Cup	Cirill Szakács	TUR	MID	80	81		p8654
-1904	World Cup	Dezső Máté	TUR	MID	85	86		p8642
+1904	World Cup	Csobán Orugán	TUR	MID	85	86		p8642
 1904	World Cup	Dénes Pozsonyi	TUR	MID	79	80		p8650
 1904	World Cup	Fábián Kassai	TUR	MID	73	71		p8631
-1904	World Cup	Gyula Zombori	TUR	DEF	84	82		p8629
+1904	World Cup	Levente Gyula	TUR	DEF	84	82		p8629
 1904	World Cup	Hubert Szilágyi	TUR	FWD	80	79		p8638
 1904	World Cup	Hugó Kalmár	TUR	DEF	79	78		p8637
 1904	World Cup	Ottó Vámos	TUR	FWD	84	85		p8647
@@ -5581,7 +5581,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	Camilo Amézaga	ASK	MID	79	81		p8871
 1905	World Cup	Cristóbal Toledo	ASK	MID	75	76		p8875
 1905	World Cup	Evaristo Aguilar	ASK	FWD	73	71		p8856
-1905	World Cup	Hipólito Cantero	ASK	FWD	86	87		p8872
+1905	World Cup	Francisco Javier Escolar	ASK	FWD	86	87		p8872
 1905	World Cup	Jon Elizalde	ASK	FWD	71	72		p8870
 1905	World Cup	Juan Ledesma	ASK	MID	73	74		p8873
 1905	World Cup	Mattin Lazkano	ASK	MID	79	78		p8867
@@ -5609,7 +5609,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	Ælfric Woolworth	EIV	DEF	70	73		p10492
 1905	World Cup	Æscwulf Salmonleah	EIV	DEF	69	70		p10487
 1905	World Cup	Aidan Murphy	ELV	FWD	80	79		p8554
-1905	World Cup	Basil Mortlock	ELV	FWD	82	83		p8571
+1905	World Cup	Shane Maguire	ELV	FWD	82	83		p8571
 1905	World Cup	Benjamin Wigglesworth	ELV	FWD	80	81		p8572
 1905	World Cup	Bryan Marshall	ELV	DEF	61	64		p8586
 1905	World Cup	Edward Hallam	ELV	DEF	84	83		p8550
@@ -5618,11 +5618,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	Morgan Carter	ELV	DEF	83	82		p8557
 1905	World Cup	Nathaniel Robinson	ELV	DEF	82	83		p8567
 1905	World Cup	Percy Ridgway	ELV	FWD	80	81		p8565
-1905	World Cup	Rufus Varley	ELV	FWD	82	84		p8578
+1905	World Cup	Duke Vanderlinde	ELV	FWD	82	84		p8578
 1905	World Cup	Selwyn Morris	ELV	GK	84	85		p8562
 1905	World Cup	Silas Walker	ELV	FWD	84	82		p8556
 1905	World Cup	Stanley Foxcroft	ELV	DEF	85	86		p8568
-1905	World Cup	Washington Boothroyd	ELV	FWD	86	87		p8566
+1905	World Cup	Marion Williamson	ELV	FWD	86	87		p8566
 1905	World Cup	Bernard O'Donnell	ESU	DEF	69	68		p9810
 1905	World Cup	Cornelis Dietrich	ESU	MID	73	75		p9832
 1905	World Cup	Harlan Barlow	ESU	MID	64	66		p9833
@@ -5638,14 +5638,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	August Bode	HEE	MID	82	83		p8508
 1905	World Cup	Florian Bieber	HEE	FWD	79	81		p8516
 1905	World Cup	Gotthard Schulz	HEE	DEF	82	83		p8511
-1905	World Cup	Hieronymus Schott	HEE	MID	84	85		p8518
+1905	World Cup	Hieronymus Koch	HEE	MID	84	85		p8518
 1905	World Cup	Jakob Fischer	HEE	MID	82	81		p8505
 1905	World Cup	Lorenz Ludwig	HEE	DEF	80	79		p8490
 1905	World Cup	Magnus Auer	HEE	MID	77	76		p8496
-1905	World Cup	Moritz Staudt	HEE	GK	84	83		p8486
+1905	World Cup	Idris König	HEE	GK	84	83		p8486
 1905	World Cup	Tassilo Steiner	HEE	DEF	81	80		p8494
 1905	World Cup	Viktor Müller	HEE	MID	80	81		p8499
-1905	World Cup	Xaver Engel	HEE	DEF	85	86		p8510
+1905	World Cup	Hermann Teuteberg	HEE	DEF	85	86		p8510
 1905	World Cup	Emil Lappalainen	KAR	GK	76	75		p8923
 1905	World Cup	Erkki Tammi	KAR	MID	74	75		p8949
 1905	World Cup	Heimo Korpela	KAR	MID	72	71		p8930
@@ -5696,7 +5696,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	Siklab Miranda	SGD	FWD	63	66		p10279
 1905	World Cup	Sinag Macaraeg	SGD	MID	70	66		p10269
 1905	World Cup	Arvid Bengtsson	SKJ	MID	81	80		p8788
-1905	World Cup	August Armstark	SKJ	MID	84	85		p8799
+1905	World Cup	Sigurd Stålhandske	SKJ	MID	84	85		p8799
 1905	World Cup	Christian Hultman	SKJ	DEF	78	80		p8801
 1905	World Cup	Edvin Jonsson	SKJ	MID	81	82		p8805
 1905	World Cup	Hallvard Bergersen	SKJ	FWD	79	80		p8804
@@ -5705,7 +5705,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	Magnus Lindahl	SKJ	FWD	74	76		p8811
 1905	World Cup	Niels Petersen	SKJ	MID	82	84		p8796
 1905	World Cup	Troels Ree	SKJ	FWD	70	71		p8806
-1905	World Cup	Ture Marklund	SKJ	FWD	85	86		p8794
+1905	World Cup	Torsten Vinter	SKJ	FWD	85	86		p8794
 1905	World Cup	Vilhelm Norling	SKJ	FWD	74	75		p8802
 1905	World Cup	Waldemar Bergström	SKJ	DEF	82	81		p8792
 1905	World Cup	Alajos Fodor	TUR	MID	77	79		p8659
@@ -5729,7 +5729,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	World Cup	Odoacre Lancia	VIC	DEF	77	78		p9023
 1905	World Cup	Paolo Fiorentino	VIC	GK	71	74		p9024
 1905	World Cup	Taddeo Marino	VIC	DEF	69	68		p9000
-1905	World Cup	Tito Tornabuoni	VIC	DEF	77	79		p9028
+1905	World Cup	Tito Dalmata	VIC	DEF	77	79		p9028
 1905	World Cup	Venanzio Cacciatore	VIC	MID	79	78		p9011
 1905	nl1	Akira Kawamura	ASH	MID	60	58		p11293
 1905	nl1	Bernhard Donaumann	ASH	DEF	64	65		p11612
@@ -6190,7 +6190,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1905	nl2	Yasujirō Takeyama	UNT	FWD	49	54		p11824
 1905	nl2	Yasukichi Umeoka	UNT	DEF	54	57		p11946
 1906	World Cup	Adolphe Barre	ARV	MID	78	80		p8734
-1906	World Cup	Antoine Zenner	ARV	MID	86	87		p8719
+1906	World Cup	Antoine Bastianich	ARV	MID	86	87		p8719
 1906	World Cup	Charles Bonhomme	ARV	DEF	82	80		p8711
 1906	World Cup	Louis Costa	ARV	MID	79	81		p8736
 1906	World Cup	Prosper Deleplanque	ARV	DEF	79	78		p8710
@@ -6201,7 +6201,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1906	World Cup	Cristóbal Toledo	ASK	MID	76	77		p8875
 1906	World Cup	Esteban Miranda	ASK	DEF	77	79		p8882
 1906	World Cup	Gaietà Alsina	ASK	MID	74	76		p8879
-1906	World Cup	Hipólito Cantero	ASK	FWD	87	88		p8872
+1906	World Cup	Francisco Javier Escolar	ASK	FWD	87	88		p8872
 1906	World Cup	Isidro Pastor	ASK	DEF	80	78		p8860
 1906	World Cup	Joxe Zugasti	ASK	MID	76	75		p8862
 1906	World Cup	Juan Ledesma	ASK	MID	74	75		p8873
@@ -6243,14 +6243,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1906	World Cup	Otto Mackiewicz	COR	DEF	68	67		p9258
 1906	World Cup	Samuel Varga	COR	DEF	65	67		p9279
 1906	World Cup	Wiesław Jaworski	COR	MID	75	74		p9263
-1906	World Cup	Basil Mortlock	ELV	FWD	83	85		p8571
+1906	World Cup	Shane Maguire	ELV	FWD	83	85		p8571
 1906	World Cup	Benjamin Wigglesworth	ELV	FWD	81	82		p8572
 1906	World Cup	Bryan Marshall	ELV	DEF	64	72		p8586
 1906	World Cup	Edwin Broadbent	ELV	DEF	81	82		p8576
 1906	World Cup	Gerald Sugden	ELV	FWD	84	82		p8559
 1906	World Cup	Nathaniel Robinson	ELV	DEF	83	84		p8567
 1906	World Cup	Percy Ridgway	ELV	FWD	81	80		p8565
-1906	World Cup	Rufus Varley	ELV	FWD	84	86		p8578
+1906	World Cup	Duke Vanderlinde	ELV	FWD	84	86		p8578
 1906	World Cup	Silas Walker	ELV	FWD	82	80		p8556
 1906	World Cup	Walter Blackwell	ELV	DEF	79	81		p8579
 1906	World Cup	Bernard O'Donnell	ESU	DEF	68	66		p9810
@@ -6269,14 +6269,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1906	World Cup	Florian Bieber	HEE	FWD	81	83		p8516
 1906	World Cup	Gotthard Schulz	HEE	DEF	83	84		p8511
 1906	World Cup	Gregor Schuster	HEE	DEF	84	85		p8503
-1906	World Cup	Hieronymus Schott	HEE	MID	85	88		p8518
+1906	World Cup	Hieronymus Koch	HEE	MID	85	88		p8518
 1906	World Cup	Jörg Kraus	HEE	MID	82	81		p8507
 1906	World Cup	Lorenz Ludwig	HEE	DEF	79	78		p8490
 1906	World Cup	Mathias Hinz	HEE	MID	82	83		p8500
-1906	World Cup	Moritz Staudt	HEE	GK	83	82		p8486
-1906	World Cup	Rupert Mayr	HEE	FWD	79	81		p8520
+1906	World Cup	Idris König	HEE	GK	83	82		p8486
+1906	World Cup	Balthasar Adenauer	HEE	FWD	79	81		p8520
 1906	World Cup	Tassilo Steiner	HEE	DEF	80	79		p8494
-1906	World Cup	Xaver Engel	HEE	DEF	86	87		p8510
+1906	World Cup	Hermann Teuteberg	HEE	DEF	86	87		p8510
 1906	World Cup	Algernon Whitfield	HOL	MID	71	72		p9909
 1906	World Cup	Bernard Holcomb	HOL	MID	70	76		p9920
 1906	World Cup	Ciro Dugarte	HOL	MID	76	79		p9916
@@ -6287,7 +6287,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1906	World Cup	Luther Wofford	HOL	FWD	69	74		p9917
 1906	World Cup	Nicanor Camacho	HOL	DEF	72	71		p9903
 1906	World Cup	Wilbur Rumph	HOL	MID	72	74		p9911
-1906	World Cup	Elias Kuronen	KAR	DEF	88	87		p8934
+1906	World Cup	Joakim Raikkonen	KAR	DEF	88	87		p8934
 1906	World Cup	Emil Lappalainen	KAR	GK	75	74		p8923
 1906	World Cup	Erkki Tammi	KAR	MID	75	76		p8949
 1906	World Cup	Jalmari Kauppila	KAR	FWD	72	74		p8957
@@ -6366,7 +6366,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1906	World Cup	Palmiro Fortunato	VIC	DEF	77	78		p9017
 1906	World Cup	Paolo Fiorentino	VIC	GK	74	76		p9024
 1906	World Cup	Taddeo Marino	VIC	DEF	68	67		p9000
-1906	World Cup	Tito Tornabuoni	VIC	DEF	79	82		p9028
+1906	World Cup	Tito Dalmata	VIC	DEF	79	82		p9028
 1906	World Cup	Ugo Dragotta	VIC	MID	71	72		p9026
 1906	nl1	Arsenio Tomasi	ASR	MID	56	57		p11774
 1906	nl1	Bernhard Donaumann	ASR	DEF	65	68		p11612
@@ -6808,7 +6808,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1906	nl2	Yasukichi Umeoka	UNT	DEF	57	60		p11946
 1906	nl2	Zenji Umebara	UNT	DEF	63	66		p10234
 1907	World Cup	Adolphe Barre	ARV	MID	80	81		p8734
-1907	World Cup	Antoine Zenner	ARV	MID	87	86		p8719
+1907	World Cup	Antoine Bastianich	ARV	MID	87	86		p8719
 1907	World Cup	Aristide Gaillard	ARV	MID	73	76		p8743
 1907	World Cup	Benoît Plouvier	ARV	MID	84	83		p8716
 1907	World Cup	Bernard Minet	ARV	FWD	74	73		p8715
@@ -6855,19 +6855,19 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1907	World Cup	Teofile Séguier	CRS	MID	77	79		p9638
 1907	World Cup	Tomàs Labadie	CRS	DEF	67	68		p9627
 1907	World Cup	Vincenç Abadie	CRS	MID	75	76		p9632
-1907	World Cup	Basil Mortlock	ELV	FWD	85	86		p8571
-1907	World Cup	Cornelius Hawksworth	ELV	FWD	89	88		p8561
+1907	World Cup	Shane Maguire	ELV	FWD	85	86		p8571
+1907	World Cup	Michael Beal	ELV	FWD	89	88		p8561
 1907	World Cup	Gilbert Thornber	ELV	MID	68	71		p8589
 1907	World Cup	Haydn Heap	ELV	FWD	78	79		p8574
-1907	World Cup	Iorwerth Harries	ELV	DEF	85	84		p8563
+1907	World Cup	Chuck Smythe	ELV	DEF	85	84		p8563
 1907	World Cup	Matthew Midgley	ELV	DEF	71	74		p8587
 1907	World Cup	Morgan Carter	ELV	DEF	82	81		p8557
 1907	World Cup	Nathaniel Robinson	ELV	DEF	84	85		p8567
 1907	World Cup	Ronald Mallinson	ELV	FWD	80	82		p8580
-1907	World Cup	Rufus Varley	ELV	FWD	86	87		p8578
-1907	World Cup	Theophilus Rawlinson	ELV	MID	89	88		p8560
+1907	World Cup	Duke Vanderlinde	ELV	FWD	86	87		p8578
+1907	World Cup	Isaiah Matthews	ELV	MID	89	88		p8560
 1907	World Cup	Walter Blackwell	ELV	DEF	81	82		p8579
-1907	World Cup	Washington Boothroyd	ELV	FWD	87	86		p8566
+1907	World Cup	Marion Williamson	ELV	FWD	87	86		p8566
 1907	World Cup	Arthur Sumner	ESU	DEF	68	71		p9834
 1907	World Cup	Cornelis Dietrich	ESU	MID	75	76		p9832
 1907	World Cup	Cyrus Kimball	ESU	MID	67	69		p9837
@@ -6893,14 +6893,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1907	World Cup	Florian Bieber	HEE	FWD	83	84		p8516
 1907	World Cup	Franz Thomas	HEE	MID	70	73		p8524
 1907	World Cup	Gerardus Van Gelder	HEE	MID	83	84		p8509
-1907	World Cup	Hieronymus Schott	HEE	MID	88	89		p8518
+1907	World Cup	Hieronymus Koch	HEE	MID	88	89		p8518
 1907	World Cup	Josef Veselý	HEE	DEF	78	80		p8521
 1907	World Cup	Kurt Schmitt	HEE	DEF	74	76		p8513
 1907	World Cup	Lorenz Ludwig	HEE	DEF	78	77		p8490
 1907	World Cup	Mathias Hinz	HEE	MID	83	82		p8500
-1907	World Cup	Moritz Staudt	HEE	GK	82	80		p8486
+1907	World Cup	Idris König	HEE	GK	82	80		p8486
 1907	World Cup	Rainer Ulrich	HEE	MID	83	82		p8502
-1907	World Cup	Rupert Mayr	HEE	FWD	81	83		p8520
+1907	World Cup	Balthasar Adenauer	HEE	FWD	81	83		p8520
 1907	World Cup	Emil Lappalainen	KAR	GK	74	72		p8923
 1907	World Cup	Erkki Tammi	KAR	MID	76	77		p8949
 1907	World Cup	Heinrich Kont	KAR	FWD	70	71		p8951
@@ -6958,10 +6958,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1907	World Cup	Olle Ekström	SKJ	MID	80	81		p8810
 1907	World Cup	Orvar Björk	SKJ	DEF	78	79		p8807
 1907	World Cup	Tage Ohlsson	SKJ	DEF	82	80		p8793
-1907	World Cup	Ture Marklund	SKJ	FWD	86	85		p8794
+1907	World Cup	Torsten Vinter	SKJ	FWD	86	85		p8794
 1907	World Cup	Waldemar Bergström	SKJ	DEF	80	78		p8792
 1907	World Cup	Alajos Fodor	TUR	MID	80	81		p8659
-1907	World Cup	Dezső Máté	TUR	MID	86	85		p8642
+1907	World Cup	Csobán Orugán	TUR	MID	86	85		p8642
 1907	World Cup	Gellért Margitai	TUR	DEF	79	78		p8636
 1907	World Cup	Kolos Tóth	TUR	MID	73	75		p8665
 1907	World Cup	Manó Komlós	TUR	FWD	82	81		p8643
@@ -6978,7 +6978,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1907	World Cup	Odoacre Lancia	VIC	DEF	80	82		p9023
 1907	World Cup	Paolo Fiorentino	VIC	GK	76	78		p9024
 1907	World Cup	Salvatore Ambrosini	VIC	DEF	78	80		p9030
-1907	World Cup	Tito Tornabuoni	VIC	DEF	82	85		p9028
+1907	World Cup	Tito Dalmata	VIC	DEF	82	85		p9028
 1907	World Cup	Ugo Dragotta	VIC	MID	72	73		p9026
 1907	World Cup	Venanzio Cacciatore	VIC	MID	78	77		p9011
 1907	nl1	Arsenio Tomasi	ASR	MID	57	58		p11774
@@ -7435,7 +7435,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1908	World Cup	Dominique Marchetti	ARV	DEF	77	78		p8735
 1908	World Cup	Hubert Sabatier	ARV	FWD	76	75		p8717
 1908	World Cup	Louis Costa	ARV	MID	82	83		p8736
-1908	World Cup	Maxime Rousset	ARV	GK	89	91		p8714
+1908	World Cup	Jean-Baptiste Fontaine	ARV	GK	89	91		p8714
 1908	World Cup	Olivier Lhoest	ARV	DEF	77	76		p8721
 1908	World Cup	Petrus Willems	ARV	DEF	82	81		p8722
 1908	World Cup	Philippe Humbert	ARV	GK	80	79		p8709
@@ -7500,16 +7500,16 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1908	World Cup	Wulfric Pikestead	EIV	FWD	50	53		p10511
 1908	World Cup	Ælfweard Bardene	EIV	FWD	69	70		p10495
 1908	World Cup	Æscwulf Salmonleah	EIV	DEF	70	69		p10487
-1908	World Cup	Cornelius Hawksworth	ELV	FWD	88	87		p8561
+1908	World Cup	Michael Beal	ELV	FWD	88	87		p8561
 1908	World Cup	Ezra Turner	ELV	DEF	85	83		p8564
 1908	World Cup	Gilbert Thornber	ELV	MID	71	74		p8589
 1908	World Cup	Hector Tidswell	ELV	FWD	77	79		p8582
-1908	World Cup	Iorwerth Harries	ELV	DEF	84	82		p8563
+1908	World Cup	Chuck Smythe	ELV	DEF	84	82		p8563
 1908	World Cup	Matthew Midgley	ELV	DEF	74	77		p8587
 1908	World Cup	Nathaniel Robinson	ELV	DEF	85	84		p8567
 1908	World Cup	Ronald Mallinson	ELV	FWD	82	83		p8580
 1908	World Cup	Stanley Foxcroft	ELV	DEF	86	85		p8568
-1908	World Cup	Theophilus Rawlinson	ELV	MID	88	87		p8560
+1908	World Cup	Isaiah Matthews	ELV	MID	88	87		p8560
 1908	World Cup	Walter Blackwell	ELV	DEF	82	83		p8579
 1908	World Cup	Aloysius Lynch	ESU	DEF	68	70		p9843
 1908	World Cup	Arthur Sumner	ESU	DEF	71	73		p9834
@@ -7534,10 +7534,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1908	World Cup	Kurt Schmitt	HEE	DEF	76	77		p8513
 1908	World Cup	Markus Wiese	HEE	DEF	72	73		p8519
 1908	World Cup	Mathias Hinz	HEE	MID	82	81		p8500
-1908	World Cup	Moritz Staudt	HEE	GK	80	79		p8486
+1908	World Cup	Idris König	HEE	GK	80	79		p8486
 1908	World Cup	Rainer Ulrich	HEE	MID	82	81		p8502
-1908	World Cup	Rupert Mayr	HEE	FWD	83	84		p8520
-1908	World Cup	Elias Kuronen	KAR	DEF	87	86		p8934
+1908	World Cup	Balthasar Adenauer	HEE	FWD	83	84		p8520
+1908	World Cup	Joakim Raikkonen	KAR	DEF	87	86		p8934
 1908	World Cup	Emil Lappalainen	KAR	GK	72	71		p8923
 1908	World Cup	Juho Vainio	KAR	MID	74	75		p8955
 1908	World Cup	Lasse Lukkarinen	KAR	DEF	78	77		p8943
@@ -7568,7 +7568,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1908	World Cup	Vladimir Karamzin	RUD	DEF	81	82		p9206
 1908	World Cup	Vukol Mishin	RUD	MID	70	69		p9194
 1908	World Cup	Zinovy Seleznev	RUD	MID	74	75		p9215
-1908	World Cup	August Armstark	SKJ	MID	85	86		p8799
+1908	World Cup	Sigurd Stålhandske	SKJ	MID	85	86		p8799
 1908	World Cup	Christian Hultman	SKJ	DEF	82	83		p8801
 1908	World Cup	Edvin Jonsson	SKJ	MID	85	84		p8805
 1908	World Cup	Emil Ekelund	SKJ	FWD	73	75		p8818
@@ -7579,11 +7579,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1908	World Cup	Niels Petersen	SKJ	MID	84	82		p8796
 1908	World Cup	Olle Ekström	SKJ	MID	81	82		p8810
 1908	World Cup	Sigurd Vik	SKJ	DEF	79	80		p8812
-1908	World Cup	Ture Marklund	SKJ	FWD	85	84		p8794
+1908	World Cup	Torsten Vinter	SKJ	FWD	85	84		p8794
 1908	World Cup	Waldemar Bergström	SKJ	DEF	78	77		p8792
 1908	World Cup	Alajos Fodor	TUR	MID	81	82		p8659
-1908	World Cup	Bonifác Bakó	TUR	MID	75	78		p8670
-1908	World Cup	Dezső Máté	TUR	MID	85	84		p8642
+1908	World Cup	Peter Genosa	TUR	MID	75	78		p8670
+1908	World Cup	Csobán Orugán	TUR	MID	85	84		p8642
 1908	World Cup	Gedeon Gyárfás	TUR	DEF	78	77		p8640
 1908	World Cup	Gellért Margitai	TUR	DEF	78	77		p8636
 1908	World Cup	Kolos Tóth	TUR	MID	75	77		p8665
@@ -8070,7 +8070,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Jean-Baptiste Clément	ARV	FWD	73	75		p8740
 1909	World Cup	Louis Costa	ARV	MID	83	84		p8736
 1909	World Cup	Léandre Bouvier	ARV	DEF	79	81		p8741
-1909	World Cup	Maxime Rousset	ARV	GK	91	90		p8714
+1909	World Cup	Jean-Baptiste Fontaine	ARV	GK	91	90		p8714
 1909	World Cup	Olivier Lhoest	ARV	DEF	76	75		p8721
 1909	World Cup	Petrus Willems	ARV	DEF	81	80		p8722
 1909	World Cup	Philibert Lallemand	ARV	MID	77	78		p8733
@@ -8084,7 +8084,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Domingo Pascual	ASK	DEF	72	71		p8859
 1909	World Cup	Esteban Miranda	ASK	DEF	81	82		p8882
 1909	World Cup	Heliodoro Soler	ASK	MID	82	81		p8866
-1909	World Cup	Hipólito Cantero	ASK	FWD	88	87		p8872
+1909	World Cup	Francisco Javier Escolar	ASK	FWD	88	87		p8872
 1909	World Cup	Jacinto Vázquez	ASK	FWD	82	81		p8868
 1909	World Cup	Leandro Caballero	ASK	DEF	78	80		p8890
 1909	World Cup	Mattin Lazkano	ASK	MID	76	75		p8867
@@ -8132,18 +8132,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Sæwulf Swanhurst	EIV	DEF	77	75		p10484
 1909	World Cup	Wulfric Pikestead	EIV	FWD	53	58		p10511
 1909	World Cup	Ælfred Rushwood	EIV	MID	72	75		p10505
-1909	World Cup	Basil Mortlock	ELV	FWD	86	85		p8571
+1909	World Cup	Shane Maguire	ELV	FWD	86	85		p8571
 1909	World Cup	Bryan Marshall	ELV	DEF	72	74		p8586
 1909	World Cup	Ezra Turner	ELV	DEF	83	82		p8564
 1909	World Cup	Gilbert Thornber	ELV	MID	74	76		p8589
 1909	World Cup	Hector Tidswell	ELV	FWD	79	80		p8582
-1909	World Cup	Iorwerth Harries	ELV	DEF	82	81		p8563
+1909	World Cup	Chuck Smythe	ELV	DEF	82	81		p8563
 1909	World Cup	Matthew Midgley	ELV	DEF	77	79		p8587
 1909	World Cup	Noel Ormerod	ELV	DEF	82	81		p8558
 1909	World Cup	Ronald Mallinson	ELV	FWD	83	84		p8580
-1909	World Cup	Rufus Varley	ELV	FWD	87	89		p8578
-1909	World Cup	Theophilus Rawlinson	ELV	MID	87	86		p8560
-1909	World Cup	Washington Boothroyd	ELV	FWD	86	85		p8566
+1909	World Cup	Duke Vanderlinde	ELV	FWD	87	89		p8578
+1909	World Cup	Isaiah Matthews	ELV	MID	87	86		p8560
+1909	World Cup	Marion Williamson	ELV	FWD	86	85		p8566
 1909	World Cup	Alden Driscoll	ESU	MID	74	72		p9822
 1909	World Cup	Aloysius Lynch	ESU	DEF	70	72		p9843
 1909	World Cup	Arthur Sumner	ESU	DEF	73	75		p9834
@@ -8166,7 +8166,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Gerardus Van Gelder	HEE	MID	84	83		p8509
 1909	World Cup	Gotthard Schulz	HEE	DEF	84	85		p8511
 1909	World Cup	Gregor Schuster	HEE	DEF	84	83		p8503
-1909	World Cup	Hieronymus Schott	HEE	MID	89	90		p8518
+1909	World Cup	Hieronymus Koch	HEE	MID	89	90		p8518
 1909	World Cup	Josef Veselý	HEE	DEF	81	83		p8521
 1909	World Cup	Julius Dušek	HEE	MID	76	75		p8504
 1909	World Cup	Justus Becker	HEE	FWD	81	80		p8506
@@ -8174,8 +8174,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Kurt Schmitt	HEE	DEF	77	78		p8513
 1909	World Cup	Markus Wiese	HEE	DEF	73	74		p8519
 1909	World Cup	Rudolf Brandt	HEE	DEF	77	78		p8512
-1909	World Cup	Rupert Mayr	HEE	FWD	84	86		p8520
-1909	World Cup	Elias Kuronen	KAR	DEF	86	84		p8934
+1909	World Cup	Balthasar Adenauer	HEE	FWD	84	86		p8520
+1909	World Cup	Joakim Raikkonen	KAR	DEF	86	84		p8934
 1909	World Cup	Jalmari Kauppila	KAR	FWD	76	77		p8957
 1909	World Cup	Juho Vainio	KAR	MID	75	76		p8955
 1909	World Cup	Kaarel Aavik	KAR	FWD	72	74		p8964
@@ -8210,7 +8210,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Vladimir Karamzin	RUD	DEF	82	81		p9206
 1909	World Cup	Vukol Mishin	RUD	MID	69	68		p9194
 1909	World Cup	Zinovy Seleznev	RUD	MID	75	76		p9215
-1909	World Cup	August Armstark	SKJ	MID	86	85		p8799
+1909	World Cup	Sigurd Stålhandske	SKJ	MID	86	85		p8799
 1909	World Cup	Emil Ekelund	SKJ	FWD	75	77		p8818
 1909	World Cup	Ingemar Stolt	SKJ	MID	76	74		p8791
 1909	World Cup	Ivar Forsberg	SKJ	MID	78	77		p8798
@@ -8221,7 +8221,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Orvar Björk	SKJ	DEF	79	80		p8807
 1909	World Cup	Sigurd Vik	SKJ	DEF	80	81		p8812
 1909	World Cup	Sven Hagberg	SKJ	MID	79	81		p8808
-1909	World Cup	Ture Marklund	SKJ	FWD	84	82		p8794
+1909	World Cup	Torsten Vinter	SKJ	FWD	84	82		p8794
 1909	World Cup	Waldemar Bergström	SKJ	DEF	77	75		p8792
 1909	World Cup	Emanuel Respondek	SYL	FWD	71	72		p9354
 1909	World Cup	Ewald Schindler	SYL	MID	74	72		p9348
@@ -8235,7 +8235,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Wawrzyniec Dolny	SYL	DEF	69	64		p9344
 1909	World Cup	Wincenty Rogoż	SYL	GK	74	75		p9345
 1909	World Cup	Wojciech Szołtysek	SYL	GK	73	76		p9350
-1909	World Cup	Bonifác Bakó	TUR	MID	78	81		p8670
+1909	World Cup	Peter Genosa	TUR	MID	78	81		p8670
 1909	World Cup	Cirill Szakács	TUR	MID	83	84		p8654
 1909	World Cup	Dénes Pozsonyi	TUR	MID	80	79		p8650
 1909	World Cup	Gedeon Gyárfás	TUR	DEF	77	76		p8640
@@ -8261,7 +8261,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1909	World Cup	Paolo Fiorentino	VIC	GK	79	80		p9024
 1909	World Cup	Renato Pisano	VIC	DEF	72	73		p9032
 1909	World Cup	Salvatore Ambrosini	VIC	DEF	81	82		p9030
-1909	World Cup	Tito Tornabuoni	VIC	DEF	85	86		p9028
+1909	World Cup	Tito Dalmata	VIC	DEF	85	86		p9028
 1909	World Cup	Valente Pulizzi	VIC	DEF	74	73		p9015
 1909	World Cup	Venanzio Cacciatore	VIC	MID	76	75		p9011
 1909	nl1	Alfredo Rocca	ASR	MID	53	56		p12148
@@ -8705,7 +8705,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1910	World Cup	Hubert Sabatier	ARV	FWD	74	72		p8717
 1910	World Cup	Jean-Baptiste Clément	ARV	FWD	75	76		p8740
 1910	World Cup	Louis Costa	ARV	MID	84	85		p8736
-1910	World Cup	Maxime Rousset	ARV	GK	90	88		p8714
+1910	World Cup	Jean-Baptiste Fontaine	ARV	GK	90	88		p8714
 1910	World Cup	Olivier Lhoest	ARV	DEF	75	74		p8721
 1910	World Cup	Petrus Willems	ARV	DEF	80	79		p8722
 1910	World Cup	Philippe Humbert	ARV	GK	78	76		p8709
@@ -8747,22 +8747,22 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1910	World Cup	Samuel Varga	COR	DEF	71	72		p9279
 1910	World Cup	Tomasz Piątek	COR	MID	69	71		p9289
 1910	World Cup	Wawrzyniec Wróbel	COR	MID	66	68		p9288
-1910	World Cup	Basil Mortlock	ELV	FWD	85	84		p8571
+1910	World Cup	Shane Maguire	ELV	FWD	85	84		p8571
 1910	World Cup	Benjamin Wigglesworth	ELV	FWD	82	81		p8572
 1910	World Cup	Bryan Marshall	ELV	DEF	74	77		p8586
-1910	World Cup	Cornelius Hawksworth	ELV	FWD	87	85		p8561
+1910	World Cup	Michael Beal	ELV	FWD	87	85		p8561
 1910	World Cup	Ezra Turner	ELV	DEF	82	80		p8564
 1910	World Cup	Gilbert Thornber	ELV	MID	76	78		p8589
 1910	World Cup	Hector Tidswell	ELV	FWD	80	81		p8582
-1910	World Cup	Iorwerth Harries	ELV	DEF	81	80		p8563
+1910	World Cup	Chuck Smythe	ELV	DEF	81	80		p8563
 1910	World Cup	Matthew Midgley	ELV	DEF	79	81		p8587
 1910	World Cup	Noel Ormerod	ELV	DEF	81	80		p8558
 1910	World Cup	Ronald Mallinson	ELV	FWD	84	85		p8580
 1910	World Cup	Selwyn Morris	ELV	GK	85	84		p8562
 1910	World Cup	Stanley Foxcroft	ELV	DEF	85	84		p8568
-1910	World Cup	Theophilus Rawlinson	ELV	MID	86	84		p8560
+1910	World Cup	Isaiah Matthews	ELV	MID	86	84		p8560
 1910	World Cup	Walter Blackwell	ELV	DEF	83	82		p8579
-1910	World Cup	Washington Boothroyd	ELV	FWD	85	84		p8566
+1910	World Cup	Marion Williamson	ELV	FWD	85	84		p8566
 1910	World Cup	Aloysius Lynch	ESU	DEF	72	73		p9843
 1910	World Cup	Arthur Sumner	ESU	DEF	75	76		p9834
 1910	World Cup	Cyrus Kimball	ESU	MID	72	73		p9837
@@ -8789,8 +8789,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1910	World Cup	Kurt Schmitt	HEE	DEF	78	79		p8513
 1910	World Cup	Markus Wiese	HEE	DEF	74	75		p8519
 1910	World Cup	Rudolf Brandt	HEE	DEF	78	79		p8512
-1910	World Cup	Rupert Mayr	HEE	FWD	86	88		p8520
-1910	World Cup	Xaver Engel	HEE	DEF	87	88		p8510
+1910	World Cup	Balthasar Adenauer	HEE	FWD	86	88		p8520
+1910	World Cup	Hermann Teuteberg	HEE	DEF	87	88		p8510
 1910	World Cup	Ciro Dugarte	HOL	MID	79	78		p9916
 1910	World Cup	Clyde Faulkner	HOL	DEF	71	72		p9926
 1910	World Cup	Eli Kilgore	HOL	DEF	69	70		p9924
@@ -8825,7 +8825,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1910	World Cup	Ukallaq Tagarook	RUD	FWD	73	75		p9219
 1910	World Cup	Vukol Mishin	RUD	MID	68	66		p9194
 1910	World Cup	Zinovy Seleznev	RUD	MID	76	77		p9215
-1910	World Cup	August Armstark	SKJ	MID	85	84		p8799
+1910	World Cup	Sigurd Stålhandske	SKJ	MID	85	84		p8799
 1910	World Cup	Christian Hultman	SKJ	DEF	83	84		p8801
 1910	World Cup	Edvin Jonsson	SKJ	MID	84	83		p8805
 1910	World Cup	Emil Ekelund	SKJ	FWD	77	78		p8818
@@ -8835,11 +8835,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1910	World Cup	Olle Ekström	SKJ	MID	82	81		p8810
 1910	World Cup	Orvar Björk	SKJ	DEF	80	79		p8807
 1910	World Cup	Sigmund Mjøs	SKJ	MID	75	76		p8813
-1910	World Cup	Ture Marklund	SKJ	FWD	82	81		p8794
+1910	World Cup	Torsten Vinter	SKJ	FWD	82	81		p8794
 1910	World Cup	Waldemar Bergström	SKJ	DEF	75	74		p8792
 1910	World Cup	Aladár Nyári	TUR	MID	79	80		p8655
 1910	World Cup	Alfréd Dessewffy	TUR	DEF	76	75		p8644
-1910	World Cup	Bonifác Bakó	TUR	MID	81	83		p8670
+1910	World Cup	Peter Genosa	TUR	MID	81	83		p8670
 1910	World Cup	Bódog Vadász	TUR	MID	79	81		p8666
 1910	World Cup	Cirill Szakács	TUR	MID	84	85		p8654
 1910	World Cup	Gedeon Gyárfás	TUR	DEF	76	75		p8640
@@ -9322,7 +9322,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Jean-Baptiste Clément	ARV	FWD	76	77		p8740
 1911	World Cup	Louis Costa	ARV	MID	85	86		p8736
 1911	World Cup	Léandre Bouvier	ARV	DEF	81	83		p8741
-1911	World Cup	Maxime Rousset	ARV	GK	88	89		p8714
+1911	World Cup	Jean-Baptiste Fontaine	ARV	GK	88	89		p8714
 1911	World Cup	Pierre-Paul Faraut	ARV	MID	81	80		p8728
 1911	World Cup	Roland Garcia	ARV	FWD	76	74		p8723
 1911	World Cup	Théodule Valette	ARV	MID	77	78		p8738
@@ -9333,7 +9333,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Climent Garriga	ASK	FWD	79	78		p8869
 1911	World Cup	Domingo Pascual	ASK	DEF	70	68		p8859
 1911	World Cup	Heliodoro Soler	ASK	MID	80	78		p8866
-1911	World Cup	Hipólito Cantero	ASK	FWD	87	86		p8872
+1911	World Cup	Francisco Javier Escolar	ASK	FWD	87	86		p8872
 1911	World Cup	Jacinto Vázquez	ASK	FWD	80	79		p8868
 1911	World Cup	Leandro Caballero	ASK	DEF	82	83		p8890
 1911	World Cup	Burton Francisco	CAL	FWD	69	71		p10004
@@ -9369,20 +9369,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Wulfric Pikestead	EIV	FWD	58	61		p10511
 1911	World Cup	Wærstan Burhbrook	EIV	FWD	56	61		p10515
 1911	World Cup	Ælfred Rushwood	EIV	MID	75	77		p10505
-1911	World Cup	Basil Mortlock	ELV	FWD	84	82		p8571
+1911	World Cup	Shane Maguire	ELV	FWD	84	82		p8571
 1911	World Cup	Benjamin Wigglesworth	ELV	FWD	81	80		p8572
 1911	World Cup	Edwin Broadbent	ELV	DEF	82	81		p8576
 1911	World Cup	George Clifford	ELV	FWD	80	81		p8584
 1911	World Cup	Gilbert Thornber	ELV	MID	78	79		p8589
 1911	World Cup	Hector Tidswell	ELV	FWD	81	82		p8582
-1911	World Cup	Iorwerth Harries	ELV	DEF	80	77		p8563
+1911	World Cup	Chuck Smythe	ELV	DEF	80	77		p8563
 1911	World Cup	Lionel Byrne	ELV	MID	75	77		p8590
 1911	World Cup	Matthew Midgley	ELV	DEF	81	82		p8587
-1911	World Cup	Rufus Varley	ELV	FWD	89	90		p8578
+1911	World Cup	Duke Vanderlinde	ELV	FWD	89	90		p8578
 1911	World Cup	Selwyn Morris	ELV	GK	84	83		p8562
-1911	World Cup	Theophilus Rawlinson	ELV	MID	84	83		p8560
+1911	World Cup	Isaiah Matthews	ELV	MID	84	83		p8560
 1911	World Cup	Walter Blackwell	ELV	DEF	82	83		p8579
-1911	World Cup	Washington Boothroyd	ELV	FWD	84	82		p8566
+1911	World Cup	Marion Williamson	ELV	FWD	84	82		p8566
 1911	World Cup	Aloysius Lynch	ESU	DEF	73	74		p9843
 1911	World Cup	Arthur Sumner	ESU	DEF	76	78		p9834
 1911	World Cup	Delbert Delaney	ESU	MID	74	75		p9842
@@ -9404,7 +9404,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Paul Zbinden	HEE	DEF	73	75		p8532
 1911	World Cup	Theodor Kühn	HEE	MID	82	83		p8527
 1911	World Cup	Walther Krüger	HEE	DEF	68	71		p8534
-1911	World Cup	Xaver Engel	HEE	DEF	88	87		p8510
+1911	World Cup	Hermann Teuteberg	HEE	DEF	88	87		p8510
 1911	World Cup	Algernon Whitfield	HOL	MID	72	71		p9909
 1911	World Cup	Clyde Faulkner	HOL	DEF	72	73		p9926
 1911	World Cup	Emmett Yancey	HOL	DEF	69	71		p9934
@@ -9448,7 +9448,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Terenty Sivugaq	RUD	DEF	67	68		p9220
 1911	World Cup	Ukallaq Tagarook	RUD	FWD	75	77		p9219
 1911	World Cup	Vukol Mishin	RUD	MID	66	65		p9194
-1911	World Cup	August Armstark	SKJ	MID	84	83		p8799
+1911	World Cup	Sigurd Stålhandske	SKJ	MID	84	83		p8799
 1911	World Cup	Christian Hultman	SKJ	DEF	84	83		p8801
 1911	World Cup	Emil Ekelund	SKJ	FWD	78	79		p8818
 1911	World Cup	Hallvard Bergersen	SKJ	FWD	80	79		p8804
@@ -9456,12 +9456,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Rasmus Nørgaard	SKJ	MID	78	77		p8803
 1911	World Cup	Sven Hagberg	SKJ	MID	81	82		p8808
 1911	World Cup	Torstein Dybvik	SKJ	DEF	80	79		p8795
-1911	World Cup	Ture Marklund	SKJ	FWD	81	79		p8794
+1911	World Cup	Torsten Vinter	SKJ	FWD	81	79		p8794
 1911	World Cup	Vilhelm Norling	SKJ	FWD	76	75		p8802
 1911	World Cup	Aladár Nyári	TUR	MID	80	79		p8655
 1911	World Cup	Alfréd Dessewffy	TUR	DEF	75	74		p8644
 1911	World Cup	Artúr Keszthelyi	TUR	FWD	82	81		p8652
-1911	World Cup	Bonifác Bakó	TUR	MID	83	84		p8670
+1911	World Cup	Peter Genosa	TUR	MID	83	84		p8670
 1911	World Cup	Bódog Vadász	TUR	MID	81	82		p8666
 1911	World Cup	Cirill Szakács	TUR	MID	85	84		p8654
 1911	World Cup	Dávid Ürmös	TUR	MID	78	79		p8671
@@ -9485,7 +9485,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Nazario Palumbo	VIC	MID	77	76		p9019
 1911	World Cup	Osvaldo Varvaro	VIC	FWD	75	76		p9034
 1911	World Cup	Teodoro Magro	VIC	DEF	72	73		p9033
-1911	World Cup	Tito Tornabuoni	VIC	DEF	86	87		p9028
+1911	World Cup	Tito Dalmata	VIC	DEF	86	87		p9028
 1911	World Cup	Virgilio Caló	VIC	DEF	70	72		p9039
 1911	nl1	Eikichi Takamori	BGE	DEF	69	68		p11282
 1911	nl1	Hisao Takahashi	BGE	DEF	78	77		p11413
@@ -9947,7 +9947,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1912	World Cup	Guy Charles	ARV	MID	76	78		p8746
 1912	World Cup	Jean-Baptiste Clément	ARV	FWD	77	78		p8740
 1912	World Cup	Louis Costa	ARV	MID	86	85		p8736
-1912	World Cup	Maxime Rousset	ARV	GK	89	88		p8714
+1912	World Cup	Jean-Baptiste Fontaine	ARV	GK	89	88		p8714
 1912	World Cup	Patrice Nicolas	ARV	DEF	77	78		p8745
 1912	World Cup	Pierre-Paul Faraut	ARV	MID	80	78		p8728
 1912	World Cup	Roland Garcia	ARV	FWD	74	72		p8723
@@ -9957,7 +9957,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1912	World Cup	Cristóbal Toledo	ASK	MID	77	76		p8875
 1912	World Cup	Domingo Pascual	ASK	DEF	68	67		p8859
 1912	World Cup	Gaietà Alsina	ASK	MID	77	76		p8879
-1912	World Cup	Hipólito Cantero	ASK	FWD	86	85		p8872
+1912	World Cup	Francisco Javier Escolar	ASK	FWD	86	85		p8872
 1912	World Cup	Jacinto Vázquez	ASK	FWD	79	77		p8868
 1912	World Cup	Joan Sunyer	ASK	MID	75	76		p8892
 1912	World Cup	Leandro Caballero	ASK	DEF	83	84		p8890
@@ -10013,15 +10013,15 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1912	World Cup	Franz Thomas	HEE	MID	79	80		p8524
 1912	World Cup	Gotthard Schulz	HEE	DEF	84	83		p8511
 1912	World Cup	Gustav Strauss	HEE	GK	84	85		p8523
-1912	World Cup	Hieronymus Schott	HEE	MID	90	91		p8518
+1912	World Cup	Hieronymus Koch	HEE	MID	90	91		p8518
 1912	World Cup	Hubert Ott	HEE	MID	84	85		p8526
 1912	World Cup	Ingo Maier	HEE	FWD	82	83		p8529
 1912	World Cup	Paul Zbinden	HEE	DEF	75	76		p8532
-1912	World Cup	Rupert Mayr	HEE	FWD	88	87		p8520
+1912	World Cup	Balthasar Adenauer	HEE	FWD	88	87		p8520
 1912	World Cup	Theodor Kühn	HEE	MID	83	84		p8527
 1912	World Cup	Walther Krüger	HEE	DEF	71	74		p8534
 1912	World Cup	Willem Dekker	HEE	MID	81	82		p8525
-1912	World Cup	Xaver Engel	HEE	DEF	87	86		p8510
+1912	World Cup	Hermann Teuteberg	HEE	DEF	87	86		p8510
 1912	World Cup	Clyde Faulkner	HOL	DEF	73	74		p9926
 1912	World Cup	Emmett Yancey	HOL	DEF	71	73		p9934
 1912	World Cup	Evaristo Elam	HOL	MID	73	72		p9912
@@ -10072,7 +10072,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1912	World Cup	Christian Hultman	SKJ	DEF	83	84		p8801
 1912	World Cup	Edvin Jonsson	SKJ	MID	83	82		p8805
 1912	World Cup	Emil Ekelund	SKJ	FWD	79	80		p8818
-1912	World Cup	Filip Hård	SKJ	DEF	77	80		p8829
+1912	World Cup	Didrik Hård	SKJ	DEF	77	80		p8829
 1912	World Cup	Gorm Kofoed	SKJ	MID	75	77		p8828
 1912	World Cup	Hallvard Bergersen	SKJ	FWD	79	78		p8804
 1912	World Cup	Jesper Thygesen	SKJ	DEF	83	84		p8814
@@ -10084,7 +10084,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1912	World Cup	Aladár Nyári	TUR	MID	79	78		p8655
 1912	World Cup	Alfréd Dessewffy	TUR	DEF	74	73		p8644
 1912	World Cup	Artúr Keszthelyi	TUR	FWD	81	80		p8652
-1912	World Cup	Bonifác Bakó	TUR	MID	84	86		p8670
+1912	World Cup	Peter Genosa	TUR	MID	84	86		p8670
 1912	World Cup	Bonifác Kardos	TUR	FWD	78	77		p8656
 1912	World Cup	Bódog Vadász	TUR	MID	82	83		p8666
 1912	World Cup	Dávid Ürmös	TUR	MID	79	80		p8671
@@ -10573,7 +10573,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Gabriel Besson	ARV	MID	80	81		p8744
 1913	World Cup	Georges Verdier	ARV	DEF	75	74		p8724
 1913	World Cup	Guy Charles	ARV	MID	78	79		p8746
-1913	World Cup	Karel Seghers	ARV	DEF	73	76		p8757
+1913	World Cup	Karel Châtenay	ARV	DEF	73	76		p8757
 1913	World Cup	Patrice Nicolas	ARV	DEF	78	79		p8745
 1913	World Cup	Roland Garcia	ARV	FWD	72	71		p8723
 1913	World Cup	Antxon Jiménez	ASK	FWD	81	83		p8893
@@ -10582,7 +10582,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Cristóbal Toledo	ASK	MID	76	75		p8875
 1913	World Cup	Erasmo Godoy	ASK	MID	76	78		p8895
 1913	World Cup	Gaietà Alsina	ASK	MID	76	75		p8879
-1913	World Cup	Hipólito Cantero	ASK	FWD	85	84		p8872
+1913	World Cup	Francisco Javier Escolar	ASK	FWD	85	84		p8872
 1913	World Cup	Joan Sunyer	ASK	MID	76	77		p8892
 1913	World Cup	Leandro Caballero	ASK	DEF	84	85		p8890
 1913	World Cup	Raul Rocha	ASK	FWD	74	76		p8896
@@ -10607,7 +10607,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Tidwulf Wooling	EIV	MID	70	69		p10503
 1913	World Cup	Wihtred Wickham	EIV	DEF	75	69		p10496
 1913	World Cup	Ælfred Rushwood	EIV	MID	77	76		p10505
-1913	World Cup	Basil Mortlock	ELV	FWD	82	80		p8571
+1913	World Cup	Shane Maguire	ELV	FWD	82	80		p8571
 1913	World Cup	Douglas Atkinson	ELV	DEF	79	78		p8575
 1913	World Cup	Duncan Harrison	ELV	MID	81	82		p8595
 1913	World Cup	Edwin Broadbent	ELV	DEF	81	80		p8576
@@ -10617,7 +10617,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Lionel Byrne	ELV	MID	78	79		p8590
 1913	World Cup	Matthew Midgley	ELV	DEF	83	85		p8587
 1913	World Cup	Nathaniel Robinson	ELV	DEF	83	82		p8567
-1913	World Cup	Rufus Varley	ELV	FWD	90	89		p8578
+1913	World Cup	Duke Vanderlinde	ELV	FWD	90	89		p8578
 1913	World Cup	Terence Casey	ELV	FWD	81	82		p8592
 1913	World Cup	Thaddeus Eccles	ELV	DEF	78	79		p8593
 1913	World Cup	Thaddeus Murray	ELV	FWD	81	82		p8588
@@ -10638,17 +10638,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Gebhard Holzer	HEE	MID	68	71		p8537
 1913	World Cup	Gotthard Schulz	HEE	DEF	83	82		p8511
 1913	World Cup	Gustav Strauss	HEE	GK	85	86		p8523
-1913	World Cup	Hieronymus Schott	HEE	MID	91	90		p8518
+1913	World Cup	Hieronymus Koch	HEE	MID	91	90		p8518
 1913	World Cup	Hubert Ott	HEE	MID	85	86		p8526
 1913	World Cup	Ingo Maier	HEE	FWD	83	84		p8529
 1913	World Cup	Karl Bauermeister	HEE	DEF	79	81		p8528
 1913	World Cup	Klaas Hendriks	HEE	MID	82	83		p8530
 1913	World Cup	Nikolaus Kellner	HEE	GK	80	81		p8522
-1913	World Cup	Rupert Mayr	HEE	FWD	87	88		p8520
+1913	World Cup	Balthasar Adenauer	HEE	FWD	87	88		p8520
 1913	World Cup	Sigmund Specht	HEE	MID	81	80		p8514
 1913	World Cup	Theodor Kühn	HEE	MID	84	85		p8527
 1913	World Cup	Walther Krüger	HEE	DEF	74	76		p8534
-1913	World Cup	Xaver Engel	HEE	DEF	86	84		p8510
+1913	World Cup	Hermann Teuteberg	HEE	DEF	86	84		p8510
 1913	World Cup	Zacharias Friedrich	HEE	FWD	81	82		p8531
 1913	World Cup	Ciro Dugarte	HOL	MID	78	77		p9916
 1913	World Cup	Clyde Faulkner	HOL	DEF	74	73		p9926
@@ -10704,7 +10704,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Edvin Jonsson	SKJ	MID	82	81		p8805
 1913	World Cup	Eigil Kjær	SKJ	DEF	80	79		p8800
 1913	World Cup	Fabian Brandt	SKJ	DEF	77	79		p8830
-1913	World Cup	Filip Hård	SKJ	DEF	80	82		p8829
+1913	World Cup	Didrik Hård	SKJ	DEF	80	82		p8829
 1913	World Cup	Gorm Kofoed	SKJ	MID	77	79		p8828
 1913	World Cup	Jesper Thygesen	SKJ	DEF	84	83		p8814
 1913	World Cup	Olle Ekström	SKJ	MID	80	79		p8810
@@ -10714,7 +10714,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Aladár Nyári	TUR	MID	78	77		p8655
 1913	World Cup	Alajos Fodor	TUR	MID	82	80		p8659
 1913	World Cup	Alfréd Dessewffy	TUR	DEF	73	71		p8644
-1913	World Cup	Bonifác Bakó	TUR	MID	86	87		p8670
+1913	World Cup	Peter Genosa	TUR	MID	86	87		p8670
 1913	World Cup	Dávid Ürmös	TUR	MID	80	81		p8671
 1913	World Cup	Gusztáv Váradi	TUR	DEF	54	57		p8683
 1913	World Cup	Ignác Mézga	TUR	MID	73	74		p8675
@@ -10733,7 +10733,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1913	World Cup	Paolo Fiorentino	VIC	GK	81	82		p9024
 1913	World Cup	Rosario Terranova	VIC	MID	74	73		p9025
 1913	World Cup	Salvatore Ambrosini	VIC	DEF	84	83		p9030
-1913	World Cup	Tito Tornabuoni	VIC	DEF	87	86		p9028
+1913	World Cup	Tito Dalmata	VIC	DEF	87	86		p9028
 1913	World Cup	Ugo Dragotta	VIC	MID	74	73		p9026
 1913	World Cup	Virgilio Caló	VIC	DEF	73	74		p9039
 1913	nl1	Arsenio Tomasi	AYA	MID	56	55		p11774
@@ -11190,7 +11190,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1914	World Cup	Guy Charles	ARV	MID	79	81		p8746
 1914	World Cup	Jean Philippe	ARV	MID	72	73		p8748
 1914	World Cup	Jean-Baptiste Clément	ARV	FWD	78	77		p8740
-1914	World Cup	Karel Seghers	ARV	DEF	76	84		p8757
+1914	World Cup	Karel Châtenay	ARV	DEF	76	84		p8757
 1914	World Cup	Louis Costa	ARV	MID	85	82		p8736
 1914	World Cup	Léandre Bouvier	ARV	DEF	83	82		p8741
 1914	World Cup	Patrice Nicolas	ARV	DEF	79	80		p8745
@@ -11282,7 +11282,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1914	World Cup	Dag Strøm	SKJ	DEF	76	77		p8823
 1914	World Cup	Emil Ekelund	SKJ	FWD	80	79		p8818
 1914	World Cup	Fabian Brandt	SKJ	DEF	79	84		p8830
-1914	World Cup	Filip Hård	SKJ	DEF	82	87		p8829
+1914	World Cup	Didrik Hård	SKJ	DEF	82	87		p8829
 1914	World Cup	Gorm Kofoed	SKJ	MID	79	82		p8828
 1914	World Cup	Ingvar Östlund	SKJ	MID	74	73		p8817
 1914	World Cup	Jesper Thygesen	SKJ	DEF	83	79		p8814
@@ -11636,14 +11636,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1918	World Cup	Amédée Dethier	ARV	MID	81	83		p8762
 1918	World Cup	Aristide Gaillard	ARV	MID	84	83		p8743
 1918	World Cup	Armand Mathot	ARV	DEF	73	74		p8749
-1918	World Cup	Arthur Dufour	ARV	GK	81	82		p8751
+1918	World Cup	Alphonse Holmar	ARV	GK	81	82		p8751
 1918	World Cup	Césaire Meunier	ARV	FWD	72	75		p8766
 1918	World Cup	Didier Adam	ARV	FWD	77	78		p8760
 1918	World Cup	Fulgence Bazin	ARV	FWD	78	79		p8756
 1918	World Cup	Gabriel Besson	ARV	MID	82	81		p8744
 1918	World Cup	Guy Charles	ARV	MID	81	80		p8746
 1918	World Cup	Jean-Baptiste Clément	ARV	FWD	77	76		p8740
-1918	World Cup	Karel Seghers	ARV	DEF	84	85		p8757
+1918	World Cup	Karel Châtenay	ARV	DEF	84	85		p8757
 1918	World Cup	Louis Costa	ARV	MID	82	80		p8736
 1918	World Cup	Léandre Bouvier	ARV	DEF	82	81		p8741
 1918	World Cup	Marius Jacquet	ARV	MID	80	82		p8761
@@ -11707,7 +11707,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1918	World Cup	Victor Brindle	ELV	FWD	83	85		p8607
 1918	World Cup	Warren Marshall	ELV	MID	77	79		p1150
 1918	World Cup	Arthur Sumner	ESU	DEF	76	75		p9834
-1918	World Cup	Barnabas Egan	ESU	MID	75	78		p9873
+1918	World Cup	De'Vaughn Rice	ESU	MID	75	78		p9873
 1918	World Cup	Donato Redmond	ESU	GK	78	79		p9851
 1918	World Cup	Emmett Quigley	ESU	MID	79	77		p9846
 1918	World Cup	Hugh Mahoney	ESU	MID	80	82		p9866
@@ -11779,7 +11779,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1918	World Cup	Albin Bäckström	SKJ	FWD	72	71		p8815
 1918	World Cup	Bjørn Fjeld	SKJ	FWD	75	76		p8834
 1918	World Cup	Emil Ekelund	SKJ	FWD	79	78		p8818
-1918	World Cup	Filip Hård	SKJ	DEF	87	88		p8829
+1918	World Cup	Didrik Hård	SKJ	DEF	87	88		p8829
 1918	World Cup	Gabriel Idestam	SKJ	MID	75	76		p8833
 1918	World Cup	Gustaf Sköldberg	SKJ	FWD	72	73		p8836
 1918	World Cup	Hjalmar Karlsson	SKJ	DEF	73	74		p8825
@@ -11797,7 +11797,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1918	World Cup	Miklós Nagy	TUR	GK	67	70		p1239
 1918	World Cup	Márk Jeszenszky	TUR	DEF	83	82		p8668
 1918	World Cup	Olivér Szűcs	TUR	FWD	83	82		p8669
-1918	World Cup	Pál Bozsik	TUR	MID	74	77		p8692
+1918	World Cup	Ádám Széchenyi	TUR	MID	74	77		p8692
 1918	World Cup	Remig Bokor	TUR	DEF	76	74		p8662
 1918	World Cup	Vencel Takács	TUR	DEF	64	66		p8682
 1918	World Cup	Bonifacio Pellegrino	VIC	DEF	79	81		p9052
@@ -11837,7 +11837,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1919	World Cup	Zeno Mayrhofer	ARL	MID	73	76		p9101
 1919	World Cup	Aristide Gaillard	ARV	MID	83	82		p8743
 1919	World Cup	Armand Mathot	ARV	DEF	74	75		p8749
-1919	World Cup	Arthur Dufour	ARV	GK	82	83		p8751
+1919	World Cup	Alphonse Holmar	ARV	GK	82	83		p8751
 1919	World Cup	Césaire Meunier	ARV	FWD	75	77		p8766
 1919	World Cup	Didier Adam	ARV	FWD	78	79		p8760
 1919	World Cup	Gabriel Besson	ARV	MID	81	80		p8744
@@ -11901,7 +11901,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1919	World Cup	Thaddeus Murray	ELV	FWD	81	80		p8588
 1919	World Cup	Warren Marshall	ELV	MID	79	81		p1150
 1919	World Cup	Arthur Sumner	ESU	DEF	75	74		p9834
-1919	World Cup	Barnabas Egan	ESU	MID	78	80		p9873
+1919	World Cup	De'Vaughn Rice	ESU	MID	78	80		p9873
 1919	World Cup	Bartholomew Beaumont	ESU	FWD	74	75		p9859
 1919	World Cup	Chester Finnegan	ESU	FWD	76	75		p9847
 1919	World Cup	Dennis Newhall	ESU	DEF	77	78		p9852
@@ -11969,7 +11969,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1919	World Cup	Carl Lauritzen	SKJ	DEF	72	71		p8822
 1919	World Cup	Dag Strøm	SKJ	DEF	77	76		p8823
 1919	World Cup	Emil Ekelund	SKJ	FWD	78	77		p8818
-1919	World Cup	Filip Hård	SKJ	DEF	88	87		p8829
+1919	World Cup	Didrik Hård	SKJ	DEF	88	87		p8829
 1919	World Cup	Gustaf Sköldberg	SKJ	FWD	73	74		p8836
 1919	World Cup	Ingvar Östlund	SKJ	MID	72	71		p8817
 1919	World Cup	Kenneth Haugland	SKJ	DEF	85	87		p1183
@@ -12000,7 +12000,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1919	World Cup	Miklós Nagy	TUR	GK	70	75		p1239
 1919	World Cup	Márk Jeszenszky	TUR	DEF	82	78		p8668
 1919	World Cup	Mózes Hodosi	TUR	FWD	77	76		p8676
-1919	World Cup	Pál Bozsik	TUR	MID	77	81		p8692
+1919	World Cup	Ádám Széchenyi	TUR	MID	77	81		p8692
 1919	World Cup	Vencel Takács	TUR	DEF	66	68		p8682
 1919	World Cup	Ábrahám Orosz	TUR	FWD	84	82		p8672
 1919	World Cup	Amleto Grimaldi	VIC	DEF	75	76		p9058
@@ -12047,7 +12047,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1920	World Cup	Vojtěch Novotný	ARL	MID	78	80		p1062
 1920	World Cup	Willibald Freisinger	ARL	DEF	73	75		p9093
 1920	World Cup	Zeno Mayrhofer	ARL	MID	76	77		p9101
-1920	World Cup	Arthur Dufour	ARV	GK	83	84		p8751
+1920	World Cup	Alphonse Holmar	ARV	GK	83	84		p8751
 1920	World Cup	Césaire Meunier	ARV	FWD	77	79		p8766
 1920	World Cup	Didier Adam	ARV	FWD	79	80		p8760
 1920	World Cup	Gabriel Besson	ARV	MID	80	79		p8744
@@ -12099,7 +12099,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1920	World Cup	Norman Oldfield	ELV	DEF	83	84		p8610
 1920	World Cup	Terence Casey	ELV	FWD	81	80		p8592
 1920	World Cup	Warren Marshall	ELV	MID	81	82		p1150
-1920	World Cup	Barnabas Egan	ESU	MID	80	82		p9873
+1920	World Cup	De'Vaughn Rice	ESU	MID	80	82		p9873
 1920	World Cup	Bartholomew Beaumont	ESU	FWD	75	76		p9859
 1920	World Cup	Floyd Tilden	ESU	FWD	76	77		p9869
 1920	World Cup	Frank Kingsley	ESU	FWD	79	80		p9861
@@ -12180,7 +12180,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1920	World Cup	Carl Lauritzen	SKJ	DEF	71	70		p8822
 1920	World Cup	Emil Ekelund	SKJ	FWD	77	74		p8818
 1920	World Cup	Fabian Brandt	SKJ	DEF	84	83		p8830
-1920	World Cup	Filip Hård	SKJ	DEF	87	86		p8829
+1920	World Cup	Didrik Hård	SKJ	DEF	87	86		p8829
 1920	World Cup	Kent Forsberg	SKJ	MID	81	82		p1190
 1920	World Cup	Sigfrid Klinga	SKJ	FWD	67	69		p4016
 1920	World Cup	Stig Lundberg	SKJ	MID	80	79		p8824
@@ -12224,7 +12224,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1921	World Cup	Vojtěch Novotný	ARL	MID	80	82		p1062
 1921	World Cup	Willibald Freisinger	ARL	DEF	75	76		p9093
 1921	World Cup	Zeno Mayrhofer	ARL	MID	77	80		p9101
-1921	World Cup	Arthur Dufour	ARV	GK	84	85		p8751
+1921	World Cup	Alphonse Holmar	ARV	GK	84	85		p8751
 1921	World Cup	Casimir Dewez	ARV	FWD	76	77		p8764
 1921	World Cup	Césaire Meunier	ARV	FWD	79	80		p8766
 1921	World Cup	Gabriel Besson	ARV	MID	79	78		p8744
@@ -12299,7 +12299,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1921	World Cup	Warren Marshall	ELV	MID	82	83		p1150
 1921	World Cup	Adolph Seidel	ESU	DEF	75	78		p9871
 1921	World Cup	Alton Begay	ESU	MID	74	77		p1070
-1921	World Cup	Barnabas Egan	ESU	MID	82	84		p9873
+1921	World Cup	De'Vaughn Rice	ESU	MID	82	84		p9873
 1921	World Cup	Dennis Newhall	ESU	DEF	78	77		p9852
 1921	World Cup	Ellison Gallagher	ESU	MID	77	79		p9874
 1921	World Cup	Enoch Stoddard	ESU	DEF	77	79		p9875
@@ -12380,7 +12380,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1921	World Cup	Jusztin Gombos	TUR	MID	75	73		p8677
 1921	World Cup	Jónás Szántó	TUR	FWD	78	74		p8673
 1921	World Cup	Miklós Nagy	TUR	GK	75	79		p1239
-1921	World Cup	Pál Bozsik	TUR	MID	81	83		p8692
+1921	World Cup	Ádám Széchenyi	TUR	MID	81	83		p8692
 1921	World Cup	Sebestyén Baranyai	TUR	FWD	73	74		p8688
 1921	World Cup	Titusz Tallér	TUR	DEF	78	77		p8681
 1921	World Cup	Vencel Takács	TUR	DEF	68	69		p8682
@@ -12847,13 +12847,13 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1922	World Cup	Ignaz Hofmann	ARL	DEF	80	81		p9100
 1922	World Cup	Jakub Burian	ARL	MID	66	69		p9105
 1922	World Cup	Jakub Dvořák	ARL	MID	81	82		p0006
-1922	World Cup	Jindřich Kratochvíl	ARL	DEF	79	82		p10612
+1922	World Cup	Leopold Schuster	ARL	DEF	79	82		p10612
 1922	World Cup	Luitpold Daxenberger	ARL	MID	81	82		p9098
 1922	World Cup	Manfred Holzer	ARL	DEF	80	78		p9083
 1922	World Cup	Markus Haslinger	ARL	FWD	74	72		p9088
 1922	World Cup	Willibald Freisinger	ARL	DEF	76	77		p9093
 1922	World Cup	Zeno Mayrhofer	ARL	MID	80	81		p9101
-1922	World Cup	Arthur Dufour	ARV	GK	85	86		p8751
+1922	World Cup	Alphonse Holmar	ARV	GK	85	86		p8751
 1922	World Cup	Casimir Dewez	ARV	FWD	77	78		p8764
 1922	World Cup	Césaire Meunier	ARV	FWD	80	81		p8766
 1922	World Cup	Fabien Jacquemin	ARV	DEF	73	74		p8765
@@ -12861,7 +12861,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1922	World Cup	Gabriel Besson	ARV	MID	78	76		p8744
 1922	World Cup	Honoré Stassin	ARV	MID	79	78		p8750
 1922	World Cup	Jef Verbeke	ARV	DEF	78	77		p8753
-1922	World Cup	Karel Seghers	ARV	DEF	85	86		p8757
+1922	World Cup	Karel Châtenay	ARV	DEF	85	86		p8757
 1922	World Cup	Louis-Philippe Huet	ARV	DEF	78	80		p8767
 1922	World Cup	Afonso Quintáns	ASK	DEF	80	81		p8910
 1922	World Cup	Antxon Jiménez	ASK	FWD	82	80		p8893
@@ -12928,7 +12928,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1922	World Cup	Zachariah Burrows	ELV	FWD	78	77		p8600
 1922	World Cup	Adolph Seidel	ESU	DEF	78	80		p9871
 1922	World Cup	Alton Begay	ESU	MID	77	79		p1070
-1922	World Cup	Barnabas Egan	ESU	MID	84	85		p9873
+1922	World Cup	De'Vaughn Rice	ESU	MID	84	85		p9873
 1922	World Cup	Ellison Gallagher	ESU	MID	79	80		p9874
 1922	World Cup	Enoch Stoddard	ESU	DEF	79	80		p9875
 1922	World Cup	Fabian McGuire	ESU	MID	78	79		p9872
@@ -12985,7 +12985,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1922	World Cup	Willibald Brunnhuber	PON	FWD	73	74		p10096
 1922	World Cup	Daniel Malm	SKJ	DEF	73	72		p8831
 1922	World Cup	Fabian Brandt	SKJ	DEF	83	82		p8830
-1922	World Cup	Filip Hård	SKJ	DEF	86	85		p8829
+1922	World Cup	Didrik Hård	SKJ	DEF	86	85		p8829
 1922	World Cup	Gorm Kofoed	SKJ	MID	81	80		p8828
 1922	World Cup	Hjalmar Lindström	SKJ	FWD	72	75		p1191
 1922	World Cup	Kent Forsberg	SKJ	MID	83	85		p1190
@@ -13496,7 +13496,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1923	World Cup	Ignaz Hofmann	ARL	DEF	81	82		p9100
 1923	World Cup	Jakub Burian	ARL	MID	69	71		p9105
 1923	World Cup	Jakub Dvořák	ARL	MID	82	83		p0006
-1923	World Cup	Jindřich Kratochvíl	ARL	DEF	82	83		p10612
+1923	World Cup	Leopold Schuster	ARL	DEF	82	83		p10612
 1923	World Cup	Luitpold Daxenberger	ARL	MID	82	83		p9098
 1923	World Cup	Sebastian Rührnschopf	ARL	DEF	72	74		p10610
 1923	World Cup	Vilém Svoboda	ARL	MID	75	76		p9103
@@ -13506,7 +13506,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1923	World Cup	Fabien Blanchet	ARV	DEF	72	75		p0753
 1923	World Cup	Fabien Jacquemin	ARV	DEF	74	75		p8765
 1923	World Cup	Hugo Saint-Laurent	ARV	DEF	73	76		p0755
-1923	World Cup	Karel Seghers	ARV	DEF	86	87		p8757
+1923	World Cup	Karel Châtenay	ARV	DEF	86	87		p8757
 1923	World Cup	Louis-Philippe Huet	ARV	DEF	80	81		p8767
 1923	World Cup	Médard Dufour	ARV	DEF	83	82		p8754
 1923	World Cup	Paul Ferrand	ARV	MID	76	75		p8755
@@ -13635,7 +13635,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1923	World Cup	Bernhard Berggren	SKJ	DEF	69	71		p4049
 1923	World Cup	Bjørn Fjeld	SKJ	FWD	76	75		p8834
 1923	World Cup	Daniel Malm	SKJ	DEF	72	71		p8831
-1923	World Cup	Filip Hård	SKJ	DEF	85	83		p8829
+1923	World Cup	Didrik Hård	SKJ	DEF	85	83		p8829
 1923	World Cup	Gabriel Idestam	SKJ	MID	76	74		p8833
 1923	World Cup	Gorm Kofoed	SKJ	MID	80	77		p8828
 1923	World Cup	Hjalmar Karlsson	SKJ	DEF	74	73		p8825
@@ -13663,7 +13663,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1923	World Cup	Jusztin Gombos	TUR	MID	73	72		p8677
 1923	World Cup	Lukács Garai	TUR	DEF	76	77		p8695
 1923	World Cup	Miklós Nagy	TUR	GK	79	81		p1239
-1923	World Cup	Pál Bozsik	TUR	MID	83	85		p8692
+1923	World Cup	Ádám Széchenyi	TUR	MID	83	85		p8692
 1923	World Cup	Titusz Tallér	TUR	DEF	77	76		p8681
 1923	World Cup	Vince Teleki	TUR	MID	76	77		p8691
 1923	World Cup	Zsigmond Csikós	TUR	DEF	80	82		p8694
@@ -14185,7 +14185,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	World Cup	Ignaz Hofmann	ARL	DEF	82	83		p9100
 1924	World Cup	Isidor Nagl	ARL	DEF	84	82		p9091
 1924	World Cup	Jakub Burian	ARL	MID	71	73		p9105
-1924	World Cup	Jindřich Kratochvíl	ARL	DEF	83	85		p10612
+1924	World Cup	Leopold Schuster	ARL	DEF	83	85		p10612
 1924	World Cup	Luitpold Daxenberger	ARL	MID	83	84		p9098
 1924	World Cup	Radim Mueller	ARL	DEF	65	68		p0081
 1924	World Cup	Sebastian Rührnschopf	ARL	DEF	74	75		p10610
@@ -14197,12 +14197,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	World Cup	Zeno Mayrhofer	ARL	MID	83	85		p9101
 1924	World Cup	Alexandre Gagnon	ARV	MID	77	78		p10594
 1924	World Cup	Amédée Dethier	ARV	MID	83	84		p8762
-1924	World Cup	Arthur Dufour	ARV	GK	86	87		p8751
+1924	World Cup	Alphonse Holmar	ARV	GK	86	87		p8751
 1924	World Cup	Césaire Meunier	ARV	FWD	81	80		p8766
 1924	World Cup	Fabien Blanchet	ARV	DEF	75	77		p0753
 1924	World Cup	Fulgence Bazin	ARV	FWD	80	79		p8756
 1924	World Cup	Hugo Saint-Laurent	ARV	DEF	76	79		p0755
-1924	World Cup	Karel Seghers	ARV	DEF	87	86		p8757
+1924	World Cup	Karel Châtenay	ARV	DEF	87	86		p8757
 1924	World Cup	Louis-Philippe Huet	ARV	DEF	81	82		p8767
 1924	World Cup	Pascal Pons	ARV	DEF	77	79		p8769
 1924	World Cup	Émile D'Artagnan	ARV	MID	71	74		p0754
@@ -14315,7 +14315,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	World Cup	Wilfred Kershaw	ELV	DEF	71	73		p10579
 1924	World Cup	Adolph Seidel	ESU	DEF	82	83		p9871
 1924	World Cup	Alton Begay	ESU	MID	81	82		p1070
-1924	World Cup	Barnabas Egan	ESU	MID	85	86		p9873
+1924	World Cup	De'Vaughn Rice	ESU	MID	85	86		p9873
 1924	World Cup	Brock Fairweather	ESU	DEF	76	78		p1071
 1924	World Cup	Donato Redmond	ESU	GK	80	79		p9851
 1924	World Cup	Ellison Gallagher	ESU	MID	81	82		p9874
@@ -14497,7 +14497,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	World Cup	Ya'ir Ben-Moshe	SHI	GK	67	66		p9741
 1924	World Cup	Alfred Varde	SKJ	FWD	72	74		p3886
 1924	World Cup	Bernhard Berggren	SKJ	DEF	71	72		p4049
-1924	World Cup	Filip Hård	SKJ	DEF	83	82		p8829
+1924	World Cup	Didrik Hård	SKJ	DEF	83	82		p8829
 1924	World Cup	Gustaf Sköldberg	SKJ	FWD	74	73		p8836
 1924	World Cup	Hjalmar Karlsson	SKJ	DEF	73	72		p8825
 1924	World Cup	Hjalmar Lindström	SKJ	FWD	78	79		p1191
@@ -15082,21 +15082,21 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	World Cup	Isidor Nagl	ARL	DEF	82	80		p9091
 1925	World Cup	Jakub Burian	ARL	MID	73	74		p9105
 1925	World Cup	Jakub Dvořák	ARL	MID	83	84		p0006
-1925	World Cup	Jindřich Kratochvíl	ARL	DEF	85	86		p10612
-1925	World Cup	Paul Edtmayer	ARL	DEF	81	83		p10617
+1925	World Cup	Leopold Schuster	ARL	DEF	85	86		p10612
+1925	World Cup	Paul Hartmann	ARL	DEF	81	83		p10617
 1925	World Cup	Radim Mueller	ARL	DEF	68	71		p0081
 1925	World Cup	Sebastian Rührnschopf	ARL	DEF	75	76		p10610
 1925	World Cup	Vilém Svoboda	ARL	MID	77	78		p9103
 1925	World Cup	Vladimír Doležal	ARL	FWD	76	77		p9102
 1925	World Cup	Wolfgang Reisinger	ARL	MID	80	81		p10611
 1925	World Cup	Amédée Dethier	ARV	MID	84	83		p8762
-1925	World Cup	Arthur Dufour	ARV	GK	87	86		p8751
+1925	World Cup	Alphonse Holmar	ARV	GK	87	86		p8751
 1925	World Cup	Didier Adam	ARV	FWD	80	79		p8760
 1925	World Cup	Fabien Blanchet	ARV	DEF	77	79		p0753
 1925	World Cup	Fulgence Bazin	ARV	FWD	79	77		p8756
 1925	World Cup	Hadrien Deschamps	ARV	MID	73	75		p2288
 1925	World Cup	Hugo Saint-Laurent	ARV	DEF	79	80		p0755
-1925	World Cup	Karel Seghers	ARV	DEF	86	85		p8757
+1925	World Cup	Karel Châtenay	ARV	DEF	86	85		p8757
 1925	World Cup	Louis-Philippe Huet	ARV	DEF	82	81		p8767
 1925	World Cup	Mattieu Donnadieu	ARV	DEF	73	76		p0003
 1925	World Cup	Maurice Quentin	ARV	GK	81	78		p8752
@@ -15257,7 +15257,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	World Cup	Ricardo Sherman	HOL	MID	77	79		p1107
 1925	World Cup	Simón Arismendi	HOL	FWD	75	77		p0042
 1925	World Cup	Tomás Uzcátegui	HOL	DEF	80	81		p1102
-1925	World Cup	Walter Thurmund Iii	HOL	MID	74	76		p1108
+1925	World Cup	Walter Thurmund III	HOL	MID	74	76		p1108
 1925	World Cup	Alvar Lyytikäinen	KAR	FWD	78	79		p8988
 1925	World Cup	Antti Kauppinen	KAR	GK	79	78		p8983
 1925	World Cup	Aslak Siri	KAR	GK	78	80		p10601
@@ -15449,7 +15449,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	World Cup	Kelemen Társas	TUR	DEF	69	70		p4224
 1925	World Cup	Lukács Garai	TUR	DEF	78	79		p8695
 1925	World Cup	Marcell Mezei	TUR	MID	75	76		p8697
-1925	World Cup	Pál Bozsik	TUR	MID	85	86		p8692
+1925	World Cup	Ádám Széchenyi	TUR	MID	85	86		p8692
 1925	World Cup	Titusz Tallér	TUR	DEF	75	73		p8681
 1925	World Cup	Zsolt Vadász	TUR	FWD	74	75		p4121
 1925	World Cup	Alberto Calabrese	VIC	GK	82	83		p9062
@@ -15974,21 +15974,21 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	World Cup	Georg Feichtinger	ARL	FWD	81	83		p9106
 1926	World Cup	Isidor Nagl	ARL	DEF	80	78		p9091
 1926	World Cup	Jakub Burian	ARL	MID	74	75		p9105
-1926	World Cup	Jindřich Kratochvíl	ARL	DEF	86	89		p10612
-1926	World Cup	Paul Edtmayer	ARL	DEF	83	85		p10617
+1926	World Cup	Leopold Schuster	ARL	DEF	86	89		p10612
+1926	World Cup	Paul Hartmann	ARL	DEF	83	85		p10617
 1926	World Cup	Přemysl Novák	ARL	DEF	82	83		p10614
 1926	World Cup	Radim Mueller	ARL	DEF	71	74		p0081
 1926	World Cup	Sebastian Rührnschopf	ARL	DEF	76	77		p10610
 1926	World Cup	Vojtěch Novotný	ARL	MID	85	86		p1062
 1926	World Cup	Wolfgang Reisinger	ARL	MID	81	82		p10611
 1926	World Cup	Alexandre Gagnon	ARV	MID	78	79		p10594
-1926	World Cup	Arthur Dufour	ARV	GK	86	85		p8751
+1926	World Cup	Alphonse Holmar	ARV	GK	86	85		p8751
 1926	World Cup	Clément Desrosiers	ARV	MID	71	73		p0837
 1926	World Cup	Didier Adam	ARV	FWD	79	78		p8760
 1926	World Cup	Fabien Blanchet	ARV	DEF	79	80		p0753
 1926	World Cup	Hadrien Deschamps	ARV	MID	75	77		p2288
 1926	World Cup	Hugo Saint-Laurent	ARV	DEF	80	82		p0755
-1926	World Cup	Karel Seghers	ARV	DEF	85	84		p8757
+1926	World Cup	Karel Châtenay	ARV	DEF	85	84		p8757
 1926	World Cup	Léon Chastellain	ARV	DEF	76	77		p0817
 1926	World Cup	Marie-Joseph Moxhet	ARV	MID	80	79		p8763
 1926	World Cup	Marius Jacquet	ARV	MID	85	84		p8761
@@ -16105,7 +16105,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	World Cup	Wilfred Kershaw	ELV	DEF	75	76		p10579
 1926	World Cup	Adolph Seidel	ESU	DEF	84	85		p9871
 1926	World Cup	Alton Begay	ESU	MID	83	84		p1070
-1926	World Cup	Barnabas Egan	ESU	MID	86	85		p9873
+1926	World Cup	De'Vaughn Rice	ESU	MID	86	85		p9873
 1926	World Cup	Bradley Sheehan	ESU	FWD	77	78		p10684
 1926	World Cup	Enoch Stoddard	ESU	DEF	83	82		p9875
 1926	World Cup	Fabian McGuire	ESU	MID	80	82		p9872
@@ -16178,7 +16178,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	World Cup	Roscoe Pittman	HOL	MID	72	73		p9957
 1926	World Cup	Simón Arismendi	HOL	FWD	77	79		p0042
 1926	World Cup	Tomás Uzcátegui	HOL	DEF	81	82		p1102
-1926	World Cup	Walter Thurmund Iii	HOL	MID	76	78		p1108
+1926	World Cup	Walter Thurmund III	HOL	MID	76	78		p1108
 1926	World Cup	Aatos Niemelä	KAR	MID	71	73		p3515
 1926	World Cup	Alvar Lyytikäinen	KAR	FWD	79	78		p8988
 1926	World Cup	Anton Lehtoranten	KAR	MID	72	73		p2574
@@ -16860,9 +16860,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Georg Feichtinger	ARL	FWD	83	84		p9106
 1927	World Cup	Jakub Burian	ARL	MID	75	76		p9105
 1927	World Cup	Jakub Dvořák	ARL	MID	84	85		p0006
-1927	World Cup	Jindřich Kratochvíl	ARL	DEF	89	90		p10612
+1927	World Cup	Leopold Schuster	ARL	DEF	89	90		p10612
 1927	World Cup	Maximilian Strasser	ARL	MID	74	76		p10619
-1927	World Cup	Paul Edtmayer	ARL	DEF	85	86		p10617
+1927	World Cup	Paul Hartmann	ARL	DEF	85	86		p10617
 1927	World Cup	Přemysl Novák	ARL	DEF	83	84		p10614
 1927	World Cup	Radim Mueller	ARL	DEF	74	76		p0081
 1927	World Cup	Amédée Dethier	ARV	MID	83	82		p8762
@@ -16872,7 +16872,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Hadrien Deschamps	ARV	MID	77	78		p2288
 1927	World Cup	Hugo Saint-Laurent	ARV	DEF	82	84		p0755
 1927	World Cup	Jean-Pierre Susilovic	ARV	MID	77	79		p0759
-1927	World Cup	Karel Seghers	ARV	DEF	84	82		p8757
+1927	World Cup	Karel Châtenay	ARV	DEF	84	82		p8757
 1927	World Cup	Marius Jacquet	ARV	MID	84	83		p8761
 1927	World Cup	Mattieu Donnadieu	ARV	DEF	78	80		p0003
 1927	World Cup	Octave Étienne	ARV	FWD	74	75		p0816
@@ -16968,7 +16968,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Warren Marshall	ELV	MID	84	83		p1150
 1927	World Cup	Wilfred Kershaw	ELV	DEF	76	77		p10579
 1927	World Cup	Alton Begay	ESU	MID	84	83		p1070
-1927	World Cup	Barnabas Egan	ESU	MID	85	84		p9873
+1927	World Cup	De'Vaughn Rice	ESU	MID	85	84		p9873
 1927	World Cup	Bradley Sheehan	ESU	FWD	78	80		p10684
 1927	World Cup	Fabian McGuire	ESU	MID	82	81		p9872
 1927	World Cup	Hugh Mahoney	ESU	MID	84	83		p9866
@@ -17217,7 +17217,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Jeromos Várnagy	TUR	DEF	75	76		p10591
 1927	World Cup	József Antall	TUR	FWD	76	77		p1248
 1927	World Cup	Marcell Mezei	TUR	MID	77	78		p8697
-1927	World Cup	Pál Bozsik	TUR	MID	86	87		p8692
+1927	World Cup	Ádám Széchenyi	TUR	MID	86	87		p8692
 1927	World Cup	Saša Radović	TUR	GK	71	73		p1249
 1927	World Cup	Szilárd Cseh	TUR	FWD	77	78		p10590
 1927	World Cup	Zsigmond Fekete	TUR	DEF	71	72		p4097
@@ -17232,7 +17232,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Ludovico Riggio	VIC	MID	75	76		p2453
 1927	World Cup	Luigi Savoca	VIC	FWD	79	80		p9069
 1927	World Cup	Onorato Salamone	VIC	MID	79	80		p9070
-1927	World Cup	Sandro Antonelli	VIC	DEF	77	80		p10608
+1927	World Cup	Angelino Brontesi	VIC	DEF	77	80		p10608
 1927	World Cup	Zakaria Gallazzi	VIC	FWD	76	77		p7787
 1927	World Cup	Erni Bachmann	YMI	MID	75	76		p0259
 1927	World Cup	Florian Van Can	YMI	FWD	78	80		p1065
@@ -17293,7 +17293,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	nl1	Mário Amaral	DYM	FWD	74	77		p12503
 1927	World Cup	Rudy Gizinski	SYL	DEF	78	81		p1422
 1927	nl1	Sōsuke Kudō	DYM	MID	76	74		p12509
-1927	nl1	Walter Thurmund Iii	DYM	MID	78	79		p1108
+1927	nl1	Walter Thurmund III	DYM	MID	78	79		p1108
 1927	nl1	Yūjirō Haramoto	DYM	GK	80	82		p12507
 1927	nl1	Alexandre Thiry	FCH	FWD	79	80		p12602
 1927	nl1	Daisuke Unagami	FCH	MID	64	66		p3300
@@ -17738,7 +17738,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Luitpold Daxenberger	ARL	MID	84	83		p9098
 1928	World Cup	Matěj Křížek	ARL	MID	76	77		p0013
 1928	World Cup	Maximilian Strasser	ARL	MID	76	78		p10619
-1928	World Cup	Paul Edtmayer	ARL	DEF	86	87		p10617
+1928	World Cup	Paul Hartmann	ARL	DEF	86	87		p10617
 1928	World Cup	Radim Mueller	ARL	DEF	76	78		p0081
 1928	World Cup	Rudolf Soukup	ARL	DEF	83	84		p10615
 1928	World Cup	Zeno Mayrhofer	ARL	MID	85	86		p9101
@@ -17747,7 +17747,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Hadrien Deschamps	ARV	MID	78	79		p2288
 1928	World Cup	Hugo Saint-Laurent	ARV	DEF	84	85		p0755
 1928	World Cup	Jean-Pierre Susilovic	ARV	MID	79	81		p0759
-1928	World Cup	Karel Seghers	ARV	DEF	82	81		p8757
+1928	World Cup	Karel Châtenay	ARV	DEF	82	81		p8757
 1928	World Cup	Léandre Pochard	ARV	MID	75	76		p0790
 1928	World Cup	Léon Mazet	ARV	MID	79	82		p0024
 1928	World Cup	Marius Jacquet	ARV	MID	83	81		p8761
@@ -17874,7 +17874,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Wilfred Kershaw	ELV	DEF	77	78		p10579
 1928	World Cup	Adolph Seidel	ESU	DEF	85	86		p9871
 1928	World Cup	Alton Begay	ESU	MID	83	82		p1070
-1928	World Cup	Barnabas Egan	ESU	MID	84	83		p9873
+1928	World Cup	De'Vaughn Rice	ESU	MID	84	83		p9873
 1928	World Cup	Brock Fairweather	ESU	DEF	81	80		p1071
 1928	World Cup	Conrad Bauer	ESU	MID	75	78		p0038
 1928	World Cup	Elliot Farnsworth	ESU	DEF	76	78		p1069
@@ -18100,7 +18100,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Imre Kárpáti	TUR	MID	73	74		p2438
 1928	World Cup	Jeromos Várnagy	TUR	DEF	76	77		p10591
 1928	World Cup	József Antall	TUR	FWD	77	78		p1248
-1928	World Cup	Pál Bozsik	TUR	MID	87	86		p8692
+1928	World Cup	Ádám Széchenyi	TUR	MID	87	86		p8692
 1928	World Cup	Saša Radović	TUR	GK	73	75		p1249
 1928	World Cup	Szilárd Cseh	TUR	FWD	78	79		p10590
 1928	World Cup	Vilmos Paraszt	TUR	MID	69	72		p4162
@@ -18114,7 +18114,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Danilo Catalano	VIC	DEF	87	86		p9059
 1928	World Cup	Egeo Scalera	VIC	MID	77	78		p2429
 1928	World Cup	Gino Mazzola	VIC	MID	82	81		p9061
-1928	World Cup	Sandro Antonelli	VIC	DEF	80	83		p10608
+1928	World Cup	Angelino Brontesi	VIC	DEF	80	83		p10608
 1928	World Cup	Zakaria Gallazzi	VIC	FWD	77	78		p7787
 1928	World Cup	Egon Wirthensohn	YMI	MID	74	75		p7628
 1928	World Cup	Erni Bachmann	YMI	MID	76	77		p0259
@@ -18189,7 +18189,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Rudy Gizinski	SYL	DEF	81	83		p1422
 1928	World Cup	Silvio Caruso	ESU	MID	78	82		p0763
 1928	nl1	Tadao Haratani	DYM	MID	72	73		p12514
-1928	nl1	Walter Thurmund Iii	DYM	MID	79	80		p1108
+1928	nl1	Walter Thurmund III	DYM	MID	79	80		p1108
 1928	nl1	Yoshikazu Takanen	DYM	DEF	79	81		p10575
 1928	nl1	Yūjirō Haramoto	DYM	GK	82	83		p12507
 1928	nl1	Akihisa Kubo	FCH	GK	74	76		p1051
@@ -18722,12 +18722,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1929	World Cup	Ivo Haldane	ELV	FWD	76	80		p1145
 1929	World Cup	Matt Saltmarsh	ELV	FWD	76	77		p2323
 1929	World Cup	Oliver Harcourt	ELV	DEF	82	81		p8612
-1929	World Cup	Sidney Bradshaw	ELV	DEF	83	86		p10585
+1929	World Cup	Lenny Summerfield	ELV	DEF	83	86		p10585
 1929	World Cup	Thomas Hargreaves	ELV	FWD	78	79		p1143
 1929	World Cup	Tobias Hall	ELV	FWD	80	81		p8619
 1929	World Cup	Warren Marshall	ELV	MID	82	80		p1150
 1929	World Cup	Alton Begay	ESU	MID	82	81		p1070
-1929	World Cup	Barnabas Egan	ESU	MID	83	82		p9873
+1929	World Cup	De'Vaughn Rice	ESU	MID	83	82		p9873
 1929	World Cup	Clayton Caldwell	ESU	MID	75	77		p0005
 1929	World Cup	Conrad Bauer	ESU	MID	78	80		p0038
 1929	World Cup	Elliot Farnsworth	ESU	DEF	78	80		p1069
@@ -18950,7 +18950,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1929	World Cup	Attila D'Ambrosi	VIC	DEF	77	78		p1121
 1929	World Cup	Goffredo Sammartino	VIC	FWD	80	82		p10607
 1929	World Cup	Rocco Bongiorno	VIC	FWD	82	84		p10605
-1929	World Cup	Sandro Antonelli	VIC	DEF	83	87		p10608
+1929	World Cup	Angelino Brontesi	VIC	DEF	83	87		p10608
 1929	World Cup	Vincenzo Sorrentino	VIC	DEF	80	79		p9064
 1929	World Cup	Didi Kröger	YMI	FWD	76	78		p7841
 1929	World Cup	Dieter Schwinghammer	YMI	MID	74	76		p0182
@@ -19571,7 +19571,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1930	World Cup	Ishmael Merrick	ELV	GK	82	81		p8606
 1930	World Cup	Ivo Haldane	ELV	FWD	80	83		p1145
 1930	World Cup	Percy Ward	ELV	DEF	80	81		p10583
-1930	World Cup	Sidney Bradshaw	ELV	DEF	86	88		p10585
+1930	World Cup	Lenny Summerfield	ELV	DEF	86	88		p10585
 1930	World Cup	Thomas Hargreaves	ELV	FWD	79	80		p1143
 1930	World Cup	Warren Marshall	ELV	MID	80	79		p1150
 1930	World Cup	Wesley Wetherby	ELV	DEF	78	81		p1140
@@ -19783,7 +19783,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1930	World Cup	Enzo Bellomo	VIC	MID	77	79		p7837
 1930	World Cup	Goffredo Sammartino	VIC	FWD	82	85		p10607
 1930	World Cup	Massimo Visconti	VIC	DEF	80	82		p1119
-1930	World Cup	Sandro Antonelli	VIC	DEF	87	89		p10608
+1930	World Cup	Angelino Brontesi	VIC	DEF	87	89		p10608
 1930	World Cup	Silvio Amodei	VIC	DEF	78	79		p10606
 1930	World Cup	Valentino Zaccagni	VIC	FWD	77	80		p1126
 1930	World Cup	Adi Maurer	YMI	MID	77	78		p0393
@@ -23184,12 +23184,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	2. Alemannische Oberliga	Dietrich Manz	MAI	DEF	67	68		p0530
 1935	2. Alemannische Oberliga	Knut Kruse	MAI	DEF	67	68		p0533
 1935	2. Alemannische Oberliga	Tim Schuchard	MAI	DEF	64	66		p0541
-1935	2. Alemannische Oberliga	Frank GROßEL	MAI	FWD	63	64		p0544
+1935	2. Alemannische Oberliga	Frank Großel	MAI	FWD	63	64		p0544
 1935	2. Alemannische Oberliga	Gerhard Süss	RBZ	FWD	82	80		p0298
 1935	2. Alemannische Oberliga	Immanuel Hasenkamp	RBZ	MID	80	81		p0294
 1935	2. Alemannische Oberliga	Christof Dunst	RBZ	FWD	75	74		p0299
 1935	2. Alemannische Oberliga	Thorben Arbeit	RBZ	DEF	75	76		p0291
-1935	2. Alemannische Oberliga	Artur KRAUß	RBZ	GK	74	75		p0289
+1935	2. Alemannische Oberliga	Artur Krauß	RBZ	GK	74	75		p0289
 1935	2. Alemannische Oberliga	Theophil Wild	RBZ	MID	74	73		p0295
 1935	2. Alemannische Oberliga	Ingolf Schnur	RBZ	FWD	72	73		p0304
 1935	2. Alemannische Oberliga	Arno Janson	RBZ	DEF	72	71		p0292
@@ -23218,7 +23218,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	2. Alemannische Oberliga	Armin Weiner	SAA	MID	67	68		p0488
 1935	2. Alemannische Oberliga	Gabriel Siebert	SAA	MID	67	66		p0489
 1935	2. Alemannische Oberliga	Hermann Raimund Behrends	SAA	DEF	67	66		p0482
-1935	2. Alemannische Oberliga	Émilien WEIß	SAA	MID	67	68		p0487
+1935	2. Alemannische Oberliga	Émilien Weiß	SAA	MID	67	68		p0487
 1935	2. Alemannische Oberliga	Toussaint Jessy Guérin	SAA	MID	64	65		p0495
 1935	2. Alemannische Oberliga	Stephan Lewerenz	SFF	DEF	69	68		p0547
 1935	2. Alemannische Oberliga	Sören Kundert	SFF	DEF	68	69		p0548
@@ -25932,7 +25932,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	1. Alemannische Amateursliga	Hasso Reuter	BLF	MID	58	59		p6339
 1936	1. Alemannische Amateursliga	Siegmund Brand	BLF	MID	60	61		p6340
 1936	1. Alemannische Amateursliga	Ueli Kröger	BLF	DEF	55	56		p6344
-1936	1. Alemannische Amateursliga	Hauke VOß	BLF	GK	59	58		p6332
+1936	1. Alemannische Amateursliga	Hauke Voß	BLF	GK	59	58		p6332
 1936	1. Alemannische Amateursliga	Paul Taube	CHK	MID	44	45		p6477
 1936	1. Alemannische Amateursliga	Tobias Siegel	CHK	GK	52	53		p6463
 1936	1. Alemannische Amateursliga	Heiko Kröger	CHK	MID	51	50		p6470
@@ -26054,8 +26054,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	2. Alemannische Oberliga	Jannis Leverenz	M95	FWD	74	75		p0346
 1936	2. Alemannische Oberliga	Karl-Heinz Sorg	M95	MID	75	76		p0342
 1936	2. Alemannische Oberliga	Konstantin Rose	M95	GK	69	70		p0337
-1936	2. Alemannische Oberliga	Christoph GROß	M95	FWD	70	69		p0352
-1936	2. Alemannische Oberliga	Frank GROßEL	MAI	FWD	64	65		p0544
+1936	2. Alemannische Oberliga	Christoph Groß	M95	FWD	70	69		p0352
+1936	2. Alemannische Oberliga	Frank Großel	MAI	FWD	64	65		p0544
 1936	2. Alemannische Oberliga	Norbert Steinbrück	MAI	MID	61	62		p0543
 1936	2. Alemannische Oberliga	Gregor Krämer	MAI	MID	67	66		p0537
 1936	2. Alemannische Oberliga	Michi Messer	MAI	MID	67	66		p0536
@@ -26094,7 +26094,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	2. Alemannische Oberliga	Stéphane Klassen	SAA	FWD	66	67		p0496
 1936	2. Alemannische Oberliga	Toussaint Jessy Guérin	SAA	MID	65	66		p0495
 1936	2. Alemannische Oberliga	Zacharie Gerst	SAA	DEF	69	70		p0493
-1936	2. Alemannische Oberliga	Émilien WEIß	SAA	MID	68	69		p0487
+1936	2. Alemannische Oberliga	Émilien Weiß	SAA	MID	68	69		p0487
 1936	2. Alemannische Oberliga	Armin Weiner	SAA	MID	68	67		p0488
 1936	2. Alemannische Oberliga	Reiner Schiss	SAA	GK	70	69		p0481
 1936	2. Alemannische Oberliga	Alwin Kunz	SFF	FWD	64	66		p0560
@@ -26237,7 +26237,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	3. Liga	Vinzenz Grünewald	SVA	FWD	67	68		p6210
 1936	3. Liga	Roman Stoppelbein	SVA	FWD	61	60		p6216
 1936	3. Liga	Ralph Wilmer	SVA	MID	62	60		p6207
-1936	3. Liga	Bertram VOß	SVG	GK	58	60		p6299
+1936	3. Liga	Bertram Voß	SVG	GK	58	60		p6299
 1936	3. Liga	Jörn Ludwig	SVG	MID	50	52		p6312
 1936	3. Liga	Tilo Dreyer	SVG	FWD	53	55		p6314
 1936	3. Liga	Hermann Krauss	SVG	DEF	50	51		p6311
@@ -27752,10 +27752,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Antiqan Premier League	Qhuri Mayu	RQH	DEF	72	73		p6761
 1936	Antiqan Premier League	Kallari Quranca	RQH	MID	71	70		p6831
 1936	Antiqan Premier League	Wiraqucha Rumi	RQH	MID	68	67		p6590
-1936	Antiqan Premier League	Sinchi Ch'aska Rumi	RQH	DEF	71	67		p6577
+1936	Antiqan Premier League	Sinchi Ch'Aska Rumi	RQH	DEF	71	67		p6577
 1936	Antiqan Premier League	Kuntur Yana Qhapaq	TBQ	DEF	74	75		p6566
 1936	Antiqan Premier League	Auki Illapa	TBQ	MID	71	72		p6567
-1936	Antiqan Premier League	Amaru Ch'illka	TBQ	DEF	75	76		p6564
+1936	Antiqan Premier League	Amaru Ch'Illka	TBQ	DEF	75	76		p6564
 1936	Antiqan Premier League	Qhapaq Tiksi	TBQ	GK	72	73		p6562
 1936	Antiqan Premier League	Suyay Qullqi	TBQ	MID	72	73		p6569
 1936	Antiqan Premier League	Wari Puka Chaska	TBQ	FWD	72	73		p6571
@@ -28387,7 +28387,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1937	World Cup Qualifiers	Pierre-Jean Gide	CRS	GK	79	78		p6895
 1937	World Cup Qualifiers	Elek Schwartz	CRS	DEF	78	76		p7071
 1937	World Cup Qualifiers	Gimli Vanadzor	DEM	MID	71	72		p6512
-1937	World Cup Qualifiers	Tasâl Azsâlul'abad	DEM	MID	70	71		p6516
+1937	World Cup Qualifiers	Tasâl Azsâlul'Abad	DEM	MID	70	71		p6516
 1937	World Cup Qualifiers	Bodruith Ithhêrdum	DEM	MID	75	74		p6501
 1937	World Cup Qualifiers	Kíli Algânhund	DEM	GK	76	75		p6496
 1937	World Cup Qualifiers	Reklar Luzunkuzru	DEM	MID	71	70		p6503

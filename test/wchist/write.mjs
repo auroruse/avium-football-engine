@@ -76,9 +76,13 @@ for (const ys of Object.keys(FINAL)) {
   ko.rounds.forEach(r => r.matches.forEach(m => played.push({ st: "Knockout", rd: r.name, m })));
   played.push({ st: "Knockout", rd: "Third Place", m: ko.thirdPlace });
   let stats = {};
+  // Two men of one side with the same initial and surname share a short name, and the boards key a man by his side and
+  // short name: they are counted under their full names (boards.mjs, 7 December 2026: Karjania 1921, Demâruz 1930).
+  const apart = (t, rows) => { const c = new Map(); for (const p of t.squad) c.set(p.name, (c.get(p.name) || 0) + 1);
+    return rows.map(p => (c.get(p.name) > 1 && p.fullName ? { ...p, name: p.fullName } : p)); };
   for (const { m } of played) {
-    E.statsAccum(stats, m.home, m.result.playerData.home, { bans: false, tired: false, cup: false });
-    E.statsAccum(stats, m.away, m.result.playerData.away, { bans: false, tired: false, cup: false });
+    E.statsAccum(stats, m.home, apart(m.home, m.result.playerData.home), { bans: false, tired: false, cup: false });
+    E.statsAccum(stats, m.away, apart(m.away, m.result.playerData.away), { bans: false, tired: false, cup: false });
   }
   const doc = fromPair(md, E.buildSeasonStatsTsv(stats));
   const sides = new Map();

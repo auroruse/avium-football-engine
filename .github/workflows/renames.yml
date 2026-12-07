@@ -1,13 +1,15 @@
-name: Rename and recode clubs in the archive
+name: Rename clubs and players in the archive
 
 # A club renamed or recoded in the registry keeps its old name in `formerly` and its old code in `formerCodes`
 # (src/data/draft.js); this writes the new ones over the old in the archive and moves its badge to the new code
-# (scripts/renames.mjs). The commit is made here, so the site is redeployed from here too.
+# (scripts/renames.mjs). A player renamed in the registry is renamed the same way: wherever a season file names him beside
+# his record id, and in his rating changelog rows. The commit is made here, so the site is redeployed from here too.
 on:
   push:
     branches: [main]
     paths:
       - "src/data/teams.json"
+      - "src/data/players.json"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24.18.0
-      - name: Write every renamed club's name over its old ones
+      - name: Write every renamed club's and player's name over the old ones
         run: |
           for try in 1 2 3; do
             git pull --rebase --quiet origin main
@@ -35,7 +37,7 @@ jobs:
             git config user.name "avium-archive"
             git config user.email "avium-archive@users.noreply.github.com"
             git add -A public src/data/coeff.js
-            git commit --quiet -m "Archive: renamed clubs"
+            git commit --quiet -m "Archive: renames"
             if git push --quiet origin HEAD:main; then echo "renamed=1" >> "$GITHUB_ENV"; exit 0; fi
             git reset --quiet --hard HEAD~1
           done
