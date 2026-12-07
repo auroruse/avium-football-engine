@@ -25,7 +25,9 @@ todo = []
 for name in sorted(led):
     if fold(name) in have or name not in men: continue
     sp = men[name]; m = sp[0]
-    if max(x["to"] for x in sp) >= 1931 and 1936 - m["born"] < oldest: continue
+    # GAP_ALL=1 (7 December 2026): the nine whose last spell ran to 1931 and who were young enough to be in work were left
+    # for "active" records that were never made; nobody manages in their name today, so they are filed retired too.
+    if max(x["to"] for x in sp) >= 1931 and 1936 - m["born"] < oldest and not os.environ.get("GAP_ALL"): continue
     todo.append(m)
 first, last = zip(*[m["name"].rsplit(" ", 1) for m in todo]) if todo else ((), ())
 caps = lambda w: w.upper()

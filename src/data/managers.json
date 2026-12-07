@@ -779,5 +779,14 @@
 {"id":"m0784","name":"Sybren VAN DAM","nat":"ALE","ovr":72,"born":"1882-07-09","style":"Vertical Tiki-Taka","retired":true},
 {"id":"m0785","name":"Jindřich KREJČÍ","nat":"RUD","ovr":69,"born":"1882-07-20","style":"Park the Bus","retired":true},
 {"id":"m0786","name":"Ienori SHIRONUMA","nat":"NCH","ovr":59,"born":"1880-07-12","died":"1931-03-17","style":"Gegenpressing","retired":true},
-{"id":"m0787","name":"Varlam TOLSTIKOV","nat":"RUD","ovr":73,"born":"1882-12-22","style":"Wing Play","retired":true}
+{"id":"m0787","name":"Varlam TOLSTIKOV","nat":"RUD","ovr":73,"born":"1882-12-22","style":"Wing Play","retired":true},
+{"id":"m0788","name":"Azriel BAR-ILAN","nat":"SHI","ovr":71,"born":"1888-02-11","style":"Counter-Attack","retired":true},
+{"id":"m0789","name":"Earl HARDY","nat":"ESU","ovr":75,"born":"1887-01-08","style":"Balanced","retired":true},
+{"id":"m0790","name":"František CHARVÁT","nat":"ARL","ovr":83,"born":"1886-07-21","style":"Wing Play","retired":true},
+{"id":"m0791","name":"Heikki RÄSÄNEN","nat":"KAR","ovr":77,"born":"1885-04-26","style":"Counter-Attack","retired":true},
+{"id":"m0792","name":"Heinrich MATHYS","nat":"YMI","ovr":79,"born":"1890-12-18","style":"Vertical Tiki-Taka","retired":true},
+{"id":"m0793","name":"Kazimierz BEDNAREK","nat":"COR","ovr":74,"born":"1881-08-22","style":"Counter-Attack","retired":true},
+{"id":"m0794","name":"Manole ALEXANDRESCU","nat":"SLY","ovr":73,"born":"1886-11-11","style":"Vertical Tiki-Taka","retired":true},
+{"id":"m0795","name":"Martin WENNBERG","nat":"SKJ","ovr":82,"born":"1882-08-17","style":"Vertical Tiki-Taka","retired":true},
+{"id":"m0796","name":"Přemysl ŠEBESTA","nat":"TUR","ovr":74,"born":"1881-09-02","style":"Juego de Posición","retired":true}
 ]
