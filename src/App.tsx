@@ -25214,7 +25214,9 @@ export default function App() {
         {ed && <div className="ux-col">{uxChangesPanel(cartList.filter(it => it.groups.some(g => g.kind === "managers" && g.id === m.id)))}</div>}
         {!ed && side && (
           <div className="ux-col">
-            {uxPanel("Tactics", two ? (
+            {/* The toggle is for a man with two sides now; `two` above counts the sides his results came at, a side he
+                has left among them (Godfrey Tudor, 7 December 2026: Elvester behind him, one club, and the page broke). */}
+            {uxPanel("Tactics", sides.length > 1 ? (
               <div className="ux-seg" role="group" aria-label="Side">
                 {[["club", m.club], ["nt", m.nt]].map(([k2, t]) => (
                   <button key={k2} type="button" className={"ux-btnreset" + (side === t ? " ux-on" : "")} aria-pressed={side === t}
