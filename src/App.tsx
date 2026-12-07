@@ -15117,6 +15117,9 @@ export default function App() {
     return curRecs.managers.filter(m => (arterraOn || !artNats.has(m.nat))
       && (overseer || (scope.nations || []).includes(m.nat) || (at.get(m.id) || []).some(k => keys.has(k))));
   }, [curRecs, overseer, scope, arterraOn, artNats]);
+  // The managers a side may take: a retired man is out of every list one is picked from (user, 7 December 2026: "Why are
+  // retired managers hirable").
+  const hireMgrs = useMemo(() => curRecs.managers.filter(m => !m.retired), [curRecs]);
   const edSidesOfMgr = (id) => curRecs.teams.filter(t => idOf(t.manager) === id);
   // A manager's style, his record's: every side he runs plays it (src/data/draft.js byManager).
   const edStyleOfMgr = (id) => { const m = curRecs.managers.find(x => x.id === id), t = edSidesOfMgr(id)[0];
@@ -15258,7 +15261,7 @@ export default function App() {
     // A national side's eligible nationals, strongest first, and the managers it may appoint.
     const pool = nat && mine ? curRecs.players.filter(p => !p.retired && p.nat === r.code && !sq.includes(p.id) && edHit(edNatQ, p.name))
       .sort((a, b) => b.ovr - a.ovr).slice(0, 60) : [];
-    const mgrChoices = nat && mine ? [[null, curRecs.managers.filter(m => m.id !== idOf(r.manager) && !edLockedMen.has("m:" + m.id))
+    const mgrChoices = nat && mine ? [[null, hireMgrs.filter(m => m.id !== idOf(r.manager) && !edLockedMen.has("m:" + m.id))
       .sort((a, b) => b.ovr - a.ovr).map(m => ({ k: m.id, name: fullDisplayName(m.name) }))]] : [];
     const placeCls = (i) => "ux-ed-pl" + (edSel === i ? " ux-sel" : "") + (call && sq[i] ? " ux-out" : "") + (edDrag != null && edDrag !== i ? " ux-tgt" : "") + (held(sq[i]) ? " ux-held" : "");
     const dnd = (i) => mine ? {
@@ -15652,7 +15655,7 @@ export default function App() {
     const squad = padSq(f.squad), slabs = slotLabels(f.formation || "4-3-3", SQUAD_PLACES, true);
     const pool = k !== "teams" || (f.q || "").trim().length < 2 ? [] : curRecs.players.filter(p => !p.retired && !artNats.has(p.nat) && !squad.includes(p.id) && edHit(f.q, p.name)
       && (overseer || !whereIs.get(p.id)?.club || edMine(whereIs.get(p.id).club.key)) && !edLockedMen.has("p:" + p.id)).sort((a, b) => b.ovr - a.ovr).slice(0, 8);
-    const mgrPool = k !== "teams" ? [] : [[null, [{ k: "", name: "No Manager" }, ...curRecs.managers.filter(m => { const at = edSidesOfMgr(m.id).find(t => !isNational(t));
+    const mgrPool = k !== "teams" ? [] : [[null, [{ k: "", name: "No Manager" }, ...hireMgrs.filter(m => { const at = edSidesOfMgr(m.id).find(t => !isNational(t));
       return (!at || edMine(teamKey(at))) && !edLockedMen.has("m:" + m.id) && !artNats.has(m.nat); }).sort((a, b) => b.ovr - a.ovr).map(m => ({ k: m.id, name: fullDisplayName(m.name) }))]]];
     const fieldsOf = () => {
       const base = { what: k, name: (f.name || "").trim(), ...(k !== "teams" && f.surname ? { surname: f.surname } : null) };
@@ -15926,7 +15929,7 @@ export default function App() {
       && (overseer || !whereIs.get(p.id)?.club || edMine(whereIs.get(p.id).club.key)) && !edLockedMen.has("p:" + p.id)).sort((a, b) => b.ovr - a.ovr).slice(0, 6);
     const usedMgr = new Set(clubs.map(cl => cl.manager).filter(v => typeof v === "string"));
     const mgrChoices = [[null, [{ k: "", name: "No Manager" }, { k: "__new", name: "New Manager" },
-      ...curRecs.managers.filter(m => !artNats.has(m.nat) && !edSidesOfMgr(m.id).some(t => !isNational(t)) && !edLockedMen.has("m:" + m.id) && (!usedMgr.has(m.id) || c?.manager === m.id))
+      ...hireMgrs.filter(m => !artNats.has(m.nat) && !edSidesOfMgr(m.id).some(t => !isNational(t)) && !edLockedMen.has("m:" + m.id) && (!usedMgr.has(m.id) || c?.manager === m.id))
         .sort((a, b) => b.ovr - a.ovr).map(m => ({ k: m.id, name: fullDisplayName(m.name) }))]]];
     const np = f.np, setNp = (p) => upd({ np: { ...np, ...p } });
     const swap = (a, b) => { if (a == null || b == null || a === b || !c) return; const s2 = [...c.squad]; [s2[a], s2[b]] = [s2[b], s2[a]];
@@ -16327,7 +16330,7 @@ export default function App() {
     const clubMgr = new Set(curRecs.teams.filter(t => !isNational(t)).map(t => idOf(t.manager)).filter(Boolean));
     const ps = curRecs.players.filter(p => !p.retired && !whereIs.get(p.id)?.club && !artNats.has(p.nat) && (signed.has("player" + p.id) || !q || edHit(q, p.name)))
       .sort((a, b) => (signed.has("player" + b.id) - signed.has("player" + a.id)) || b.ovr - a.ovr).slice(0, 80);
-    const ms = curRecs.managers.filter(m => !clubMgr.has(m.id) && !artNats.has(m.nat) && (signed.has("manager" + m.id) || !q || edHit(q, m.name)))
+    const ms = hireMgrs.filter(m => !clubMgr.has(m.id) && !artNats.has(m.nat) && (signed.has("manager" + m.id) || !q || edHit(q, m.name)))
       .sort((a, b) => (signed.has("manager" + b.id) - signed.has("manager" + a.id)) || b.ovr - a.ovr).slice(0, q ? 20 : 6);
     return (<>
       <div className="ux-tr-h">
@@ -17612,7 +17615,7 @@ export default function App() {
     const secH = (title, sec, init, lockIt) => (
       <h3 className="ux-psec-h ux-uce-sh">{title}{lockIt ? <span className="ux-uce-lk">{edLock}</span>
         : <button type="button" className="ux-btnreset ux-uce-edit" onClick={() => setUcDet(det?.sec === sec ? null : { sec, ...init })}>{uxIcon("edit", "ux-xs")}{det?.sec === sec ? "Close" : "Edit"}</button>}</h3>);
-    const freeMgrs = det?.sec === "manager" ? curRecs.managers.filter(m => !edSidesOfMgr(m.id).some(x => isNational(x) === nt && teamKey(x) !== k) && (arterraOn || !artNats.has(m.nat)) && !edLockedMen.has("m:" + m.id)
+    const freeMgrs = det?.sec === "manager" ? hireMgrs.filter(m => !edSidesOfMgr(m.id).some(x => isNational(x) === nt && teamKey(x) !== k) && (arterraOn || !artNats.has(m.nat)) && !edLockedMen.has("m:" + m.id)
       && (!det.q || (" " + edFold(m.name)).includes(" " + edFold(det.q)))).sort((a, b) => b.ovr - a.ovr).slice(0, 30) : [];
     // The man the side will have: one picked here, or a new one made for it and waiting to go in, shown with his style
     // (Skjarnland, 5 December 2026: picking a new manager showed the old one and his style, or Balanced on a new club).

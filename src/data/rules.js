@@ -123,7 +123,7 @@ const sur = (m) => ({ ...(typeof m?.surname === "string" && m.surname ? { surnam
 const posOk = (v) => { const raw = Array.isArray(v) ? v : typeof v === "string" && v ? v.split("/") : [];
   return raw.length >= 1 && raw.length <= 2 && posList(raw).length === raw.length; };
 function valueProblems(rec, next, changes) {
-  const out = [], mgrs = new Set(next.managers.map(m => m.id)), nextBy = new Map(next.teams.map(t => [teamKey(t), t]));
+  const out = [], mgrs = new Set(next.managers.map(m => m.id)), goneM = new Set(next.managers.filter(m => m.retired).map(m => m.id)), nextBy = new Map(next.teams.map(t => [teamKey(t), t]));
   for (const c of changes) {
     const bad = (what) => out.push(`${c.name}: ${what}`);
     if (c.kind === "players" || c.kind === "managers") {
@@ -160,6 +160,8 @@ function valueProblems(rec, next, changes) {
     if (TEAM_VALUE[c.field] && !TEAM_VALUE[c.field](c.to)) { const why = typeof c.to === "string" && TEAM_WHY[c.field]?.(c.to);
       bad(why ? `${TEAM_FIELD[c.field]}: ${why}` : `not a usable ${TEAM_FIELD[c.field]}`); }
     if (c.field === "manager" && c.to != null && !mgrs.has(c.to)) bad("no such manager");
+    // A retired manager takes no side (user, 7 December 2026: "Why are retired managers hirable").
+    else if (c.field === "manager" && goneM.has(c.to)) bad(`${next.managers.find(m => m.id === c.to).name} has retired`);
     if (c.field === "removed" && isNational(rec.teams.find(t => teamKey(t) === c.id))) bad("a national side is never removed");
     if (c.field === "code" && TEAM_VALUE.code(c.to)) {
       const clash = codeClash(next.teams, c.to, nextBy.get(c.id));
@@ -291,7 +293,7 @@ function newProblems(rec, n, scope, over, h) {
     // A manager made for the new club on the Sheet comes in it as a new man, the way a new league's clubs carry theirs.
     if (isNew(n.manager)) newManProblems(rec, n.manager, "managers", scope, over, bad, worldFor(rec, nation));
     else if (n.manager) { const m = rec.managers.find(x => x.id === n.manager), at = mgrClubOf.get(n.manager);
-      if (!m) bad("no such manager"); else if (at && !owns(scope, rec.teams.find(t => teamKey(t) === at))) bad(`${m.name} manages another nation's club`); }
+      if (!m) bad("no such manager"); else if (m.retired) bad(`${m.name} has retired`); else if (at && !owns(scope, rec.teams.find(t => teamKey(t) === at))) bad(`${m.name} manages another nation's club`); }
   }
   return out;
 }
@@ -381,6 +383,7 @@ function leagueProblems(rec, n, scope, over) {
     else if (c.manager != null) {
       const m = rec.managers.find(x => x.id === c.manager);
       if (!m) bad(C, "no such manager");
+      else if (m.retired) bad(C, `${m.name} has retired`);
       else {
         if (mgrs.has(c.manager)) bad(C, `${m.name} manages two of its clubs`); mgrs.add(c.manager);
         if (!ownedAt(mgrClubOf.get(c.manager))) bad(C, `${m.name} manages another nation's club`);
@@ -701,7 +704,7 @@ function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISO
     if (!tr.ins.length && !tr.outs.length) { errors.push(`${label}: a trade moves somebody`); continue; }
     const men = menLocks(tr);
     for (const l of men) if (lockedMen.has(l)) errors.push(`${who(l)}: waiting on a request`);
-    for (const m of tr.ins) if (m.kind === "player" && playerBy.get(m.id)?.retired) errors.push(`${who("p:" + m.id)} has retired`);
+    for (const m of tr.ins) if ((m.kind === "player" ? playerBy : mgrBy).get(m.id)?.retired) errors.push(`${who((m.kind === "player" ? "p:" : "m:") + m.id)} has retired`);
     // Whether it would fit both squads as they will stand once this cart is in.
     const fit = tradeDraft(rec, live, tr, h2);
     if (fit.errors.length) { errors.push(...fit.errors.map(e => `${label}: ${e}`)); continue; }

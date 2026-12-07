@@ -85,7 +85,7 @@ export function dealPlan(rec, draft, deal, h) {
     if (!r) { errors.push(`No such ${kind}`); continue; }
     if (seen.has(kind + raw.id)) { errors.push(`${r.name} is in the deal twice`); continue; }
     seen.add(kind + raw.id);
-    if (kind === "player" && r.retired) { errors.push(`${r.name} has retired`); continue; }
+    if (r.retired && (kind === "player" || raw.to)) { errors.push(`${r.name} has retired`); continue; }
     const from = (kind === "manager" ? mgrOf : clubOf).get(raw.id) || null, to = raw.to || null;
     if (from && !keys.includes(from)) { errors.push(`${r.name} is at ${nm(byKey.get(from))}, which is not in the deal`); continue; }
     if (to && !keys.includes(to)) { errors.push(`${r.name} can only go to a side in the deal`); continue; }

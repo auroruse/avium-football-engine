@@ -788,5 +788,13 @@
 {"id":"m0793","name":"Kazimierz BEDNAREK","nat":"COR","ovr":74,"born":"1881-08-22","style":"Counter-Attack","retired":true},
 {"id":"m0794","name":"Manole ALEXANDRESCU","nat":"SLY","ovr":73,"born":"1886-11-11","style":"Vertical Tiki-Taka","retired":true},
 {"id":"m0795","name":"Martin WENNBERG","nat":"SKJ","ovr":82,"born":"1882-08-17","style":"Vertical Tiki-Taka","retired":true},
-{"id":"m0796","name":"Přemysl ŠEBESTA","nat":"TUR","ovr":74,"born":"1881-09-02","style":"Juego de Posición","retired":true}
+{"id":"m0796","name":"Přemysl ŠEBESTA","nat":"TUR","ovr":74,"born":"1881-09-02","style":"Juego de Posición","retired":true},
+{"id":"m0797","name":"Cornel FERETTI","nat":"MSK","ovr":69,"born":"1892-11-12","style":"Route One"},
+{"id":"m0798","name":"Benedettu PADEL","nat":"MSK","ovr":68,"born":"1879-02-17","style":"Route One"},
+{"id":"m0799","name":"Pasquale MORSEANU","nat":"MSK","ovr":68,"born":"1877-06-22","style":"La Nuestra"},
+{"id":"m0800","name":"Victor CASANOVA","nat":"MSK","ovr":66,"born":"1876-10-01","style":"La Nuestra"},
+{"id":"m0801","name":"Sebastiu LUCIANI","nat":"MSK","ovr":66,"born":"1891-08-20","style":"Vertical Tiki-Taka"},
+{"id":"m0802","name":"Bohdan GAREK","nat":"MSK","ovr":65,"born":"1879-07-03","style":"Catenaccio"},
+{"id":"m0803","name":"Vlado ALBANEK","nat":"MSK","ovr":66,"born":"1886-03-24","style":"Catenaccio"},
+{"id":"m0804","name":"Andreu VESCANI","nat":"MSK","ovr":62,"born":"1879-01-03","style":"Kick and Rush"}
 ]

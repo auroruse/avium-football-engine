@@ -177,6 +177,12 @@ export function recordProblems(rec, { only = null, teamKey = (t) => t.id, worldO
     const same = names.get(worldOf(t) + "|" + String(t.name || "").trim().toLowerCase()) || [];
     if (same.length > 1) out.push(`${String(t.name).trim()}: another side is called that`);
   }
+  // A retired man is at no side, in a squad or in a dugout (user, 7 December 2026: "Why are retired managers hirable").
+  // Every save is sealed through here and so is the records check, so no list or form can put one back.
+  const gone = { players: new Map(), managers: new Map() };
+  for (const k of ["players", "managers"]) for (const r of rec[k] || []) if (r.retired) gone[k].set(r.id, r.name);
+  for (const t of rec.teams || []) for (const [id, k] of [[idIn(t.manager), "managers"], ...(t.squad || []).map(v => [idIn(v), "players"])])
+    if (id && gone[k].has(id) && (want("teams", teamKey(t)) || want(k, id))) out.push(`${String(t.name || t.id).trim()}: ${gone[k].get(id)} has retired`);
   for (const l of rec.leagues || []) if (want("leagues", l.id)) for (const why of leagueProblems(l)) out.push(`${l.name || l.id}: ${why}`);
   return out;
 }

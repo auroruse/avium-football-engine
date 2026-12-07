@@ -422,6 +422,12 @@ console.log("the sheet (12 October 2026)");
     && club.style === "Counter-Attack" && n.teams.filter(t => idOf(t.manager) === was).every(t => t.file === "AVIUM"), [yes?.errors, club?.manager, club?.style]);
   const no = plan(ED, { new: [{ id: "n8", what: "managers", name: "Karl NEUMANN", nat: "ALE", born: "1885-04-04", style: "balanced", ovr: null, side: teamKey(B) }] });
   ok("not for another nation's side", no.errors.some(e => /not one of your sides/.test(e)), no.errors); }
+{ // A retired manager takes no side (user, 7 December 2026: "Why are retired managers hirable").
+  const at = new Set(rec.teams.map(t => idOf(t.manager))), free = rec.managers.filter(m => !at.has(m.id) && m.world !== "arterra");
+  const gone = rec.managers.find(m => m.retired && !at.has(m.id)), live = free.find(m => !m.retired);
+  const hire = (m) => plan(OV, { teams: { [teamKey(A)]: { manager: m.id, style: m.style } } }).errors;
+  ok("a retired manager is not appointed", hire(gone).some(e => /has retired/.test(e)), hire(gone));
+  ok("a free one still is", !!live && !hire(live).some(e => /has retired/.test(e)), live && hire(live)); }
 
 console.log("removing a club (12 October 2026)");
 { const X = rec.teams.find(t => t.file === "ALE" && t.code === "BTV"), K = teamKey(X), men = ids(X).filter(Boolean), mgr = idOf(X.manager);
