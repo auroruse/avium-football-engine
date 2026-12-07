@@ -1,4 +1,5 @@
 [
+{"id":"a0a995b9","by":"cornafiable","at":"2026-12-07T13:07:31.626Z","what":"save","changes":[{"kind":"teams","id":"t0406","name":"FK Urkurunakuna","field":"manager","from":"m0347","to":"m0163"}]},
 {"id":"a75ecb5d","by":"SwiftorArrow","at":"2026-12-07T12:51:07.995Z","what":"save","changes":[{"kind":"teams","id":"t0072","name":"Skjarnland","field":"manager","from":"m0351","to":"m0359"}]},
 {"id":"3c06fb60","by":"SwiftorArrow","at":"2026-12-07T12:45:49.594Z","what":"save","changes":[{"kind":"teams","id":"t0072","name":"Skjarnland","field":"manager","from":"m0583","to":"m0795"}]},
 {"id":"c8665cea","by":"SwiftorArrow","at":"2026-12-07T12:37:06.126Z","what":"save","changes":[{"kind":"teams","id":"t0072","name":"Skjarnland","field":"squad","from":["p1193","p3880","p3927","p1185","p1186","p1188","p1199","p3681","p7785","p1191","p3949","p1182","p1194","p3863","p1184","p1197","p1187","p3944","p1198","p4089","p1192","p1202"],"to":["p1193","p1194","p3927","p1185","p1186","p1188","p1199","p3681","p7785","p1191","p3949","p1182","p3880","p3863","p1184","p1197","p1187","p3944","p1198","p4089","p1192","p1202"]}]},
