@@ -15,7 +15,7 @@
 //   events     [{ side, min, add, k, who, det }]   k: goal pen og penmiss yellow red red2 injury (the page's timeline)
 //   kicks      [[ "h" | "a", name, scored ]]
 //   stats      [{ head, rows: [[label, home, away]] }]   one or two groups, set side by side
-//   sheets     [{ name, code, cols: ["G", ...], rows: [{ pos, ovr, name, marks: [], vals: [], rtg, sub, bench }] }]
+//   sheets     [{ name, code, cols: ["G", ...], rows: [{ pos, ovr, name, vals: [], rtg, sub, bench }] }]
 //   injuries   [{ side, min, add, who, dx, len }]
 export const REPORT_W = 68;
 const W = REPORT_W, IN = W - 2;
@@ -51,22 +51,33 @@ const rule = (a, b) => a + "\u2500".repeat(W) + b;
 const lanes = (l, c, r, cw) => { const L = (IN - cw) >> 1, R = IN - cw - L; return " " + right(l, L) + mid(c, cw) + left(r, R) + " "; };
 const laneW = (cw) => (IN - cw) >> 1;
 const minute = (e) => `${e.min ?? 0}${e.add ? "+" + e.add : ""}'`;
+// A name shortened before it is cut: each forename to its initial, first to last ("Juan Carlos Ibanez" as "J. Carlos
+// Ibanez", then "J. C. Ibanez"), a lower-case particle kept ("V. van Dijk"), the surname never.
+const nameWays = (s) => { const t = clean(s).split(" "), out = [t.join(" ")];
+  for (let i = 0; i < t.length - 1; i++) if (/^\p{Lu}/u.test(t[i]) && !/^\p{L}\.$/u.test(t[i])) { t[i] = [...t[i]][0] + "."; out.push(t.join(" ")); }
+  return out; };
+// A name with what happened after it ("Ibanez, Yellow"): the name gives way, never what happened (user, 9 December 2026:
+// "Any other things that just disappear when they're too long").
+const tagged = (who, tag, w) => { const ways = nameWays(who);
+  return ways.map(n => n + tag).find(x => cells(x) <= w) ?? fit(ways[ways.length - 1], w - cells(tag)) + tag; };
 // When it happened, a half's added time before the next half's first minute.
 const period = (e) => { const m = e.min ?? 0; return m <= 45 ? 0 : m <= 90 ? 1 : m <= 105 ? 2 : 3; };
 const byTime = (a, b) => period(a) - period(b) || (a.min ?? 0) - (b.min ?? 0) || (a.add || 0) - (b.add || 0);
 const GOAL = new Set(["goal", "pen", "og"]);
-// An event's line, longest first.
+// An event's line in w cells: the whole of it if it fits, else without its assist, its reason or the keeper who saved
+// it, then the name shortened; what happened (P, OG, Yellow, Red, Injured, Pen Missed) is always kept.
 // (a name as the timeline writes it, without its initial)
 const bare = (s) => clean(s).replace(/^\p{L}\.\s+/u, "");
-const eventWays = (e) => { const who = bare(e.who), det = clean(e.det);
-  if (e.k === "goal") { const ast = bare(det.replace(/^\(|\)$/g, "")); return ast ? [`${who} (${ast})`, who] : [who]; }
-  if (e.k === "pen") return [`${who} (P)`, who];
-  if (e.k === "og") return [`${who} (OG)`, who];
-  if (e.k === "penmiss") { const by = /^saved by (.+)$/i.exec(det); return by ? [`${who}, Pen Saved (${bare(by[1])})`, `${who}, Pen Saved`] : [`${who}, Pen Missed`]; }
-  if (e.k === "yellow") return [`${who}, Yellow`];
-  if (e.k === "red" || e.k === "red2") return det && !/^sent off$/i.test(det) ? [`${who}, Red (${det})`, `${who}, Red`] : [`${who}, Red`];
-  if (e.k === "injury") return [`${who}, Injured`];
-  return [who]; };
+const eventText = (e, w) => { const who = bare(e.who), det = clean(e.det), whole = (x) => (cells(x) <= w ? x : null);
+  if (e.k === "goal") { const ast = bare(det.replace(/^\(|\)$/g, "")); return (ast && whole(`${who} (${ast})`)) || tagged(who, "", w); }
+  if (e.k === "pen") return tagged(who, " (P)", w);
+  if (e.k === "og") return tagged(who, " (OG)", w);
+  if (e.k === "penmiss") { const by = /^saved by (.+)$/i.exec(det);
+    return by ? whole(`${who}, Pen Saved (${bare(by[1])})`) || tagged(who, ", Pen Saved", w) : tagged(who, ", Pen Missed", w); }
+  if (e.k === "yellow") return tagged(who, ", Yellow", w);
+  if (e.k === "red" || e.k === "red2") return (det && !/^sent off$/i.test(det) && whole(`${who}, Red (${det})`)) || tagged(who, ", Red", w);
+  if (e.k === "injury") return tagged(who, ", Injured", w);
+  return tagged(who, "", w); };
 
 function headPart(d) {
   const L = [], h = d.home || {}, a = d.away || {}, g = d.goals || {};
@@ -74,16 +85,23 @@ function headPart(d) {
   if (clean(d.comp)) L.push(row(centred(clean(d.comp))), row());
   L.push(row(lanes(clean(h.name), score, clean(a.name), cw)));
   const lw = laneW(cw), under = (f) => { const x = best(f(h), lw), y = best(f(a), lw); if (x || y) L.push(row(lanes(x, "", y, cw))); };
-  under(t => [clean(t.manager)]);
-  under(t => { const id = [t.code, t.ovr].map(clean).filter(Boolean).join(" "), st = clean(t.style); return id && st ? [`${id} \u00b7 ${st}`, id] : [id || st]; });
-  const foot = [(d.status || []).map(clean).filter(Boolean).join(" \u00b7 "), clean(d.venue), d.top ? "Top Player: " + clean(d.top) : ""].filter(Boolean);
+  under(t => nameWays(t.manager));
+  // A style too long for its lane is written by its initials, Vertical Tiki-Taka as VTT, before it is left out (user, 9
+  // December 2026: "If something too long give it an abbreviation. Like VTT").
+  const initials = (s) => s.split(/[\s-]+/).filter(Boolean).map(w => [...w][0].toUpperCase()).join("");
+  under(t => { const id = [t.code, t.ovr].map(clean).filter(Boolean).join(" "), st = clean(t.style);
+    return id && st ? [`${id} \u00b7 ${st}`, `${id} \u00b7 ${initials(st)}`, id] : [id || st]; });
+  // The ground loses its nation, then its city; the top man his forenames, never his side or rating.
+  const v = clean(d.venue), top = /^(.*?)( \(.+\) [\d.]+)$/.exec(clean(d.top));
+  const foot = [(d.status || []).map(clean).filter(Boolean).join(" \u00b7 "), v && best([v, v.replace(/, [^,\u00b7]*$/, ""), v.split(" \u00b7 ")[0]], IN - 2),
+    d.top ? "Top Player: " + (top ? tagged(top[1], top[2], IN - 2 - 12) : clean(d.top)) : ""].filter(Boolean);
   if (foot.length) L.push(row(), ...foot.map(x => row(centred(x))));
   return L;
 }
 function timelinePart(d) {
   const evs = [...(d.events || [])].sort(byTime); if (!evs.length) return null;
   const n = { home: 0, away: 0 }, MW = 9, SW = 7, cw = MW + SW, lw = laneW(cw);
-  return evs.map(e => { const sd = e.side === "away" ? "away" : "home", txt = best(eventWays(e), lw);
+  return evs.map(e => { const sd = e.side === "away" ? "away" : "home", txt = eventText(e, lw);
     if (GOAL.has(e.k)) n[sd]++;
     const c = right(minute(e), MW - 1) + " " + mid(GOAL.has(e.k) ? `${n.home}-${n.away}` : "", SW);
     return row(lanes(sd === "home" ? txt : "", c, sd === "away" ? txt : "", cw)); });
@@ -92,7 +110,7 @@ function kicksPart(d) {
   const ks = d.kicks || []; if (!ks.length) return null;
   const n = { h: 0, a: 0 }, cw = 9, lw = laneW(cw), L = [row(centred("Penalties"))];
   for (const k of ks) { const sd = k[0] === "a" ? "a" : "h", who = clean(k[1]); if (k[2]) n[sd]++;
-    const txt = best([`${who}, ${k[2] ? "Scored" : "Missed"}`], lw);
+    const txt = tagged(who, `, ${k[2] ? "Scored" : "Missed"}`, lw);
     L.push(row(lanes(sd === "h" ? txt : "", `${n.h}-${n.a}`, sd === "a" ? txt : "", cw))); }
   return L;
 }
@@ -121,23 +139,24 @@ function sheetPart(s, all) {
   const cols = (s.cols || []).map(clean), hasOvr = any("ovr"), hasSub = any("sub");
   const PW = 3, OW = hasOvr ? 4 : 0, VW = 3, RW = 5, SW = hasSub ? 12 : 0, NW = IN - PW - 1 - OW - cols.length * VW - RW - SW;
   const line = (pos, ovr, name, vals, rtg, sub) => row(" " + left(pos, PW) + " " + (hasOvr ? right(ovr, 3) + " " : "") + left(name, NW - 1) + " "
-    + cols.map((_, i) => right(vals[i] ?? "", VW)).join("") + right(rtg, RW) + (hasSub ? " " + right(sub, SW - 1) : "") + " ");
+    + cols.map((_, i) => right(vals[i] ?? "", VW)).join("") + right(rtg, RW) + (hasSub ? " " + right(best([sub, sub.replace(/'/g, "")], SW - 1), SW - 1) : "") + " ");
   const dash = (v) => (v == null || v === "" || v === 0 || v === "0" ? "-" : clean(v));
   const L = [row(" " + left(clean(s.name), IN - 6) + right(clean(s.code), 6) + " "), line("", hasOvr ? "OVR" : "", "PLAYER", cols, "RTG", "")];
   let bench = false;
   for (const r of rows) {
     if (r.bench && !bench) { bench = true; L.push(row()); }
-    const marks = (r.marks || []).map(clean).filter(Boolean).join(" "), mw = marks ? cells(marks) + 1 : 0;
-    const name = mw && mw < NW - 5 ? fit(clean(r.name), NW - 1 - mw) + " " + marks : clean(r.name);
-    L.push(line(clean(r.pos), clean(r.ovr), name, cols.map((_, i) => dash(r.vals?.[i])), dash(r.rtg), clean(r.sub)));
+    // A man's name stands alone (user, 9 December 2026: "You don't have to display out of position or Y/R/stuff next to
+    // players"): his cards and injury are in the timeline.
+    L.push(line(clean(r.pos), clean(r.ovr), best(nameWays(r.name), NW - 1), cols.map((_, i) => dash(r.vals?.[i])), dash(r.rtg), clean(r.sub)));
   }
   return L;
 }
 function injuriesPart(d) {
   const inj = d.injuries || []; if (!inj.length) return null;
-  const MW = 8, LW = 12, WW = 26, DW = IN - MW - 1 - WW - 1 - LW;
+  // A diagnosis gets 24 cells, the longest (Dislocated Shoulder, Hamstring Tightness) 19.
+  const MW = 8, LW = 10, WW = 22, DW = IN - MW - 1 - WW - 1 - LW;
   return [row(centred(inj.length === 1 ? "Injury" : "Injuries")), ...inj.map(e => { const t = e.side === "away" ? d.away : d.home, code = clean(t?.code);
-    const who = code ? fit(clean(e.who), WW - cells(code) - 3) + ` (${code})` : clean(e.who);
+    const who = tagged(e.who, code ? ` (${code})` : "", WW);
     return row(" " + right(minute(e), MW - 1) + "  " + left(who, WW) + " " + left(clean(e.dx), DW) + right(clean(e.len), LW) + " "); })];
 }
 // The report's lines, the box included: every one W + 2 cells.

@@ -887,12 +887,18 @@ window's zoom, carried into the copy, had drawn it 2.5% small inside its own fra
 **Copy Text** sits beside it (user, 8 December 2026, for the Arterra Cup, whose results go on a NationStates message
 board: "is it possible to export match reports in a fully text-based format?", "aligned like a match report", "Add a box
 around it", "Copy Text should carry everything"). `src/data/reporttext.js` writes the page as text in a drawn box, 70
-cells wide, inside `[pre]`: the competition, the result with each side's manager, code, eleven and style, the venue and
-the Top Player; the timeline with the minute and the running score down the middle, home's events to its left and
+cells wide, inside `[pre]`: the competition, the result with each side's manager, code, eleven and style (a style too long
+for its lane by its initials, Vertical Tiki-Taka as VTT), the venue and the Top Player; the timeline with the minute and the running score down the middle, home's events to its left and
 away's to its right; the shootout the same way; Possession and the two groups of numbers side by side; a sheet a side,
-one under the other; the injuries. The momentum chart and the replays stay the picture's. Every line leaves through one
+one under the other, a man's name with nothing beside it (9 December 2026: his cards are in the timeline); the injuries. The momentum chart and the replays stay the picture's. Every line leaves through one
 function that cuts and pads it to the box's width, counted in cells, so no name or number of goals can bend the right
-edge ("make sure that nothing ruins the format"); `node test/reporttext.mjs` holds it to that. The older Match Report
+edge ("make sure that nothing ruins the format"); `node test/reporttext.mjs` holds it to that. What does not fit is shortened
+before it is cut, and the part that says what happened is never the part cut (9 December 2026: "Any other things that
+just disappear when they're too long"): a name gives way to its forenames' initials (J. C. Ibanez) and then an ellipsis,
+never its Yellow, Red, Injured, (P), (OG), Pen Missed, Scored or Missed, or an injured man's side code; a goal drops its
+assist, a red card its reason and a saved penalty its keeper before the name shrinks; the ground drops its nation, then
+its city; the Top Player keeps his side and rating; a sub's minutes drop their apostrophes (105+2-120+3). The injury
+diagnosis has room for the longest the engine gives (Dislocated Shoulder). The older Match Report
 dialog has Copy Text too, with what its record keeps. **Copy Shortcut** in Settings (Image or Text, kept in the
 browser) names which of the two Command-C copies ("the setting's toggle should be whether Ctrl/Cmd + C copies the text
 or image match report").

@@ -22798,7 +22798,7 @@ export default function App() {
         kicks, poss: T?.home ? [T.home.poss + "%", T.away.poss + "%"] : null,
         stats: T?.home ? [{ rows: STAT.filter(([k]) => k !== "poss").map(([k, l]) => [l, T.home[k], T.away[k]]) }] : [],
         sheets: sides.map(([sd, nm]) => ({ name: nm, code: "", cols: ["MIN", "G", "A"], rows: men(sd).map(p => ({ pos: p.pos, name: p.fullName || p.name, bench: !!p.sub,
-          marks: [p.rc ? "R" : p.yc ? "Y" : ""], vals: [p.mins, p.goals, p.assists], rtg: p.rating ? p.rating.toFixed(1) : null })) })) });
+          vals: [p.mins, p.goals, p.assists], rtg: p.rating ? p.rating.toFixed(1) : null })) })) });
       let w; try { w = navigator.clipboard.writeText(text); } catch (e) { w = Promise.reject(e); }
       w.then(() => uxToast("Copied", false), () => uxToast("Copy Failed"));
     };
@@ -27045,12 +27045,10 @@ export default function App() {
                 const stat = ([lab, h0, a0, dp, pc]) => { const f = (v) => (dp ? num(v).toFixed(dp) : num(v)) + (pc ? "%" : ""); return [lab, f(h0), f(a0)]; };
                 const sheet = (sd) => { const { start, rest, sat } = MEN[sd];
                   const one = (q, bench) => { const played = !sat.has(q), place = q.inGoal ? "GK" : q.spos;
-                    const lab = q.own?.length ? (played && POS_ROLE[q.spos] ? place : q.own[0]) : q.pos, oop = played && uxOop(q.own, place);
+                    const lab = q.own?.length ? (played && POS_ROLE[q.spos] ? place : q.own[0]) : q.pos;
                     const ovr = hidMan(q.rid ?? ridByName.get(pFold(q.fullName || q.name))) ? null : q.inGoal ? q.ovr : (q.ovr0 ?? q.ovr ?? 70);
-                    const drop = oop ? uxOopRow(q.ovr0 ?? q.ovr ?? 70, q.own, place).d : null;
                     const on = played && q._onAt !== undefined, off = played && !q.rc && q._offAt !== undefined;
                     return { pos: lab, ovr: ovr == null ? "" : showOvr(ovr), name: q.fullName || q.name, bench,
-                      marks: [q.rc ? "R" : q.yc ? "Y" : "", q.inj ? "INJ" : "", oop ? "OOP" + (drop ? " -" + drop : "") : ""],
                       vals: played ? [q.goals, q.assists, q.cc, q.defActs, q.pos === "GK" ? q.saves : 0] : [],
                       rtg: played ? (q.rating ?? 6.5).toFixed(1) : null,
                       sub: on && off ? `${mn(q._onAt)}-${mn(q._offAt)}` : on ? "on " + mn(q._onAt) : off ? "off " + mn(q._offAt) : "" }; };

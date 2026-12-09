@@ -4,7 +4,7 @@
 //   node test/reporttext.mjs show     a sample report as well
 import { reportLines, reportText, cells, REPORT_W } from "../src/data/reporttext.js";
 
-const man = (pos, name, o = {}) => ({ pos, ovr: 70, name, marks: [], vals: [0, 0, 1, 3, 0], rtg: "6.8", sub: "", ...o });
+const man = (pos, name, o = {}) => ({ pos, ovr: 70, name, vals: [0, 0, 1, 3, 0], rtg: "6.8", sub: "", ...o });
 const sheet = (name, code, names, extra = []) => ({ name, code, cols: ["G", "A", "CC", "DC", "SV"],
   rows: [...names.map((n, i) => man(["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"][i % 11], n)), ...extra] });
 const base = () => ({
@@ -33,7 +33,7 @@ const cases = {
     d.home.name = "Frederikka Islands Wildflowers Athletic And Sporting Association"; d.away.name = "Shinkeisei Tech Giant Hornets Football Club 1888";
     d.home.manager = d.away.manager = LONG; d.venue = "Estadi Olimpic de Pestelliére Memorial Coliseum · " + LONG; d.top = LONG + " (SUR) 9.9";
     d.events = d.events.map(e => ({ ...e, who: LONG, det: e.k === "goal" ? `(${LONG})` : e.k === "penmiss" ? "saved by " + LONG : e.det }));
-    d.sheets.forEach(s => { s.name = d.home.name; s.code = "LONGCODE"; s.rows.forEach((r, i) => { r.name = LONG; r.marks = ["R", "INJ", "OOP -12"]; r.sub = i % 2 ? "90+12'-120+15'" : "off 120+15'"; r.pos = "CAMX"; r.ovr = 1234; r.vals = [12, 345, 6789, 1, 0]; }); });
+    d.sheets.forEach(s => { s.name = d.home.name; s.code = "LONGCODE"; s.rows.forEach((r, i) => { r.name = LONG; r.sub = i % 2 ? "90+12'-120+15'" : "off 120+15'"; r.pos = "CAMX"; r.ovr = 1234; r.vals = [12, 345, 6789, 1, 0]; }); });
     d.injuries = [{ side: "home", min: 120, add: 15, who: LONG, dx: "Anterior Cruciate Ligament Rupture Of The Left Knee", len: "Rest Of The Season" }];
     d.stats[0].rows.push(["A Statistic With A Very Long Name", "123456789", "987654321"]); d.poss = ["100.00%", "0.00%"]; d.played = "Played Live ×123456";
     return d; })(),
@@ -50,6 +50,21 @@ const cases = {
   "no optional columns": (() => { const d = base(); d.sheets = [{ name: "Old Result", code: "", cols: ["Min", "G", "A"], rows: [{ pos: "GK", name: "Keeper", vals: [90, 0, 0], rtg: "7.0" }] }]; d.stats = [d.stats[0]]; d.poss = null; return d; })(),
 };
 let bad = 0;
+// A style too long for its lane goes by its initials before it is left out; one that fits is written whole.
+{ const d = base(); d.home.style = "Vertical Tiki-Taka"; d.home.code = "ETA"; d.home.ovr = "78.2"; d.away.style = "La Nuestra"; d.away.code = "BFL"; d.away.ovr = "83.2";
+  const L = reportLines(d).join("\n"), fine = L.includes("ETA 78.2 \u00b7 VTT") && L.includes("BFL 83.2 \u00b7 La Nuestra") && !L.includes("Vertical");
+  if (!fine) { bad++; console.log("FAIL long style: not written by its initials"); } else console.log("ok   long style: Vertical Tiki-Taka as VTT"); }
+// A long name gives way to what happened: every card, penalty, own goal, injury and kick keeps its word, every sheet
+// name its surname, every diagnosis its whole name.
+{ const d = cases["long names"], L = reportLines(d).join("\n"), want = ["(P)", "(OG)", "Yellow", "Red", "Pen Saved", "Injured", "Scored", "Missed"];
+  d.events.push({ side: "home", min: 80, k: "og", who: LONG, det: "" }, { side: "away", min: 81, k: "injury", who: LONG, det: "" });
+  d.kicks = [["h", LONG, true], ["a", LONG, false]]; d.injuries[0].dx = "Dislocated Shoulder"; d.injuries[0].len = "2-4 Games";
+  d.sheets[0].rows[0].name = "Juan Carlos Alberto Rodriguez-Ibanez";
+  d.sheets[0].rows[1].sub = "105+2'-120+3'"; d.top = LONG + " (SUR) 9.9"; d.venue = "Giuse II Stadium \u00b7 Rasallo, The Most Serene Republic Of Surpantaria";
+  const T = reportLines(d).join("\n"), lost = want.filter(w => !T.includes(w));
+  if (!T.includes("105+2-120+3") || !T.includes("(SUR) 9.9") || !T.includes("Giuse II Stadium \u00b7 Rasallo ")) lost.push("sub, top or venue");
+  if (!T.includes("J. C. A. Rodriguez-Ibanez") || !T.includes("Dislocated Shoulder") || !T.includes("2-4 Games")) lost.push("names or diagnosis");
+  if (lost.length) { bad++; console.log("FAIL long tags: lost " + lost.join(", ")); } else console.log("ok   long tags: what happened kept, names shortened"); }
 for (const [name, d] of Object.entries(cases)) {
   const L = reportLines(d), off = L.filter(l => cells(l) !== REPORT_W + 2 || /[\n\r\t]/.test(l) || !/^[│┌├└]/.test(l) || !/[│┐┤┘]$/.test(l));
   const txt = reportText(d), tags = (txt.match(/\[/g) || []).length;
