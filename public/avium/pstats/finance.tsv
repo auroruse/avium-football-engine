@@ -5856,3 +5856,75 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-12-06T18:49:11.306Z	t0482	CF Vitoria	ops	-210000	admin	books
 1936	2026-12-06T18:49:11.306Z	t0482	CF Vitoria	ops	-272000	staff	books
 1936	2026-12-06T18:49:11.306Z	t0482	CF Vitoria	ops	-176000	travel	books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	gate	260000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	tv	856000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	prize	326000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	commercial	59000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	wages	-1000000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	staff	-423000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	ground	-225000		books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	ops	-57000	matchday	books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	ops	-18000	selling	books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	ops	-95000	admin	books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	ops	-96000	staff	books
+1936	2026-12-09T01:42:00.658Z	t0486	Dynamo Drevanesti	ops	-55000	travel	books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	gate	260000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	tv	856000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	prize	652000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	commercial	59000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	wages	-1271000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	staff	-397000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	ground	-225000		books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	ops	-57000	matchday	books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	ops	-18000	selling	books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	ops	-121000	admin	books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	ops	-96000	staff	books
+1936	2026-12-09T01:42:00.658Z	t0487	Spartak Drevanesti	ops	-55000	travel	books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	gate	406000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	tv	856000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	prize	163000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	commercial	100000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	wages	-1043000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	staff	-279000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	ground	-49000		books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	ops	-89000	matchday	books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	ops	-30000	selling	books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	ops	-82000	admin	books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	ops	-98000	staff	books
+1936	2026-12-09T01:42:00.658Z	t0488	1925 Unitas	ops	-57000	travel	books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	gate	2032000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	tv	856000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	prize	978000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	commercial	388000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	wages	-2558000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	staff	-278000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	ground	-244000		books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	ops	-447000	matchday	books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	ops	-116000	selling	books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	ops	-147000	admin	books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	ops	-106000	staff	books
+1936	2026-12-09T01:42:00.658Z	t0489	Aviadores	ops	-39000	travel	books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	gate	1074000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	tv	856000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	prize	815000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	commercial	197000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	wages	-1830000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	staff	-87000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	ground	-307000		books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	ops	-236000	matchday	books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	ops	-59000	selling	books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	ops	-134000	admin	books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	ops	-99000	staff	books
+1936	2026-12-09T01:42:00.658Z	t0490	CF Canopus	ops	-47000	travel	books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	gate	391000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	tv	856000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	prize	489000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	commercial	74000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	wages	-1279000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	staff	-121000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	ground	-65000		books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	ops	-86000	matchday	books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	ops	-22000	selling	books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	ops	-108000	admin	books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	ops	-79000	staff	books
+1936	2026-12-09T01:42:00.658Z	t0491	Orizontu CF	ops	-46000	travel	books
