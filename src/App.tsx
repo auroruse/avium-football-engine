@@ -28,8 +28,10 @@ import { COEFF_YEARS, CLUB_RANKINGS, LEAGUE_COEFF, CWC_HOLDERS, CWC_FIELDS } fro
 import { TRACKED_FROM, managerHistory, sidesMoved, spellStamp, withSpells } from "./data/spells.js";
 import { fromPair, jobOf, packJobs, packResult, seasonMd, seasonTsv, unpackResult } from "./data/seasonfile.js";
 import { packClip, unpackClip } from "./data/clipcodec.js";
+import { reportText } from "./data/reporttext.js";
 import { packStill, stillOf, unpackStill, clipFrom } from "./data/goalstill.js";
 import { jobsFor, keepJobs, pruneJobs } from "./data/jobstore.js";
+import { keepSheets, pruneSheets, sheetKey, sheetsFor } from "./data/sheetstore.js";
 import { ageOf, birthDateOk, icNow, setClockWorld, yearsBetween } from "./data/icclock.js";
 // A man's age: today's, or for a man who has died the age he died at (`died` on his record).
 const lifeAge = (born, died) => (!born ? null : died ? yearsBetween(born, new Date(died + "T00:00:00Z")) : ageOf(born));
@@ -61,7 +63,7 @@ import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, Reference
 import { CLUB_BENCH, SUB, GROUP_NAME, POSITIONS, POS_GROUP as GROUP_OF, POS_ROLE, clubBench, fitsPlace, ovrAt, ownFor, posDrop, posFitCost, posList, posText } from "./data/positions.js";
 import stadiumsTSV from "./stadiums.tsv?raw";
 import { makePool, jobSeed, poolSize } from "./sim/pool";
-import { REP_C, CM, FORMATIONS, FORM_SPOS, FPOS2, R, RNG, STRAT_DEF, buildSquad, createMatchState, fill, flipUrg, meBench, meFreshOut, meSide, meStrategyFor, parseOvr, pick, pitchSlots, quickPenShootout, runPositionalMatch, simFirstLeg, simJob, simPositionalMatch, simSecondLeg, simTwoLegMatch, sposFor, rolesFor, subCapFor } from "./sim/core";
+import { REP_C, matchRecord, CM, FORMATIONS, FORM_SPOS, FPOS2, R, RNG, STRAT_DEF, buildSquad, createMatchState, fill, flipUrg, meBench, meFreshOut, meSide, meStrategyFor, parseOvr, pick, pitchSlots, quickPenShootout, runPositionalMatch, simFirstLeg, simJob, simPositionalMatch, simSecondLeg, simTwoLegMatch, sposFor, rolesFor, subCapFor } from "./sim/core";
 import participantsTSV from "./participants.tsv?raw";
 import { toBlob } from "html-to-image";
 import { groundBg } from "./groundArt.js";
@@ -2099,6 +2101,56 @@ function buildKnockoutCrossover(teams, hasTP) {
   for (let i = 0; i < labels.length; i += 2) { top.push(tie(labels[i], labels[i + 1])); bottom.push(tie(labels[i + 1], labels[i])); }
   return buildKOShell([...top, ...bottom], hasTP);
 }
+// QUSMA SEEDING (Moukden and Kirin, 9 December 2026: "Implement Qusma seeding", for the Arterra Cup and for Avium alike). The
+// bracket is the seeded one, filled a finishing place at a time. The group winners are ranked against each other and take
+// the top seeds. The runners-up take the next seeds, each in the half its group's winner is not in, so the two can meet again
+// only in the final or the third-place match; each half's runners-up are seeded among themselves. A third-placed side takes
+// one of the seeds left, in a quarter neither of its group's two is in, so it meets them again no sooner than a semi-final.
+// Where more than one such bracket exists, the best group winners get the weakest of them: the seeds are filled from the
+// last, each with the weakest side that still leaves a bracket as good.
+// "As good" is counted, so a field the rule was not written for (five groups, best runners-up, fourth places) still gets
+// the bracket with the fewest early rematches: a side in a slot costs more the sooner it could meet a side of its own group
+// again, one earlier rematch outweighing any number of later ones, and each place is given the cheapest assignment there is.
+// Byes go to the best group winners, as seeding gives them. Null for a field with no groups to keep apart (one table, a
+// straight knockout), and the caller seeds instead.
+function buildKnockoutQusma(teams, hasTP) {
+  if (teams.some(t => t.groupLabel == null || !t.groupPos) || new Set(teams.map(t => t.groupLabel)).size < 2) return null;
+  const rank = (a, b) => (b.pts??0) - (a.pts??0) || ((b.gf??0) - (b.ga??0)) - ((a.gf??0) - (a.ga??0)) || (b.gf??0) - (a.gf??0) || b.skill - a.skill;
+  let n2 = 1; while (n2 < teams.length) n2 *= 2;
+  const seeds = bracketSeeds(n2), slotOf = new Map(seeds.map((sd, i) => [sd, i])), slots = new Array(n2).fill(null);
+  const R = Math.round(Math.log2(n2)), W = teams.length + 1;
+  // The round two bracket slots first meet in (1, the first round), and what a side costs in a slot.
+  const meet = (i, j) => { let r = 1; while ((i >> r) !== (j >> r)) r++; return r; };
+  const cost = (t, i) => slots.reduce((c, o, j) => (o && o.groupLabel === t.groupLabel ? c + W ** (R - meet(i, j)) : c), 0);
+  // The cheapest way to give every row a column (the Hungarian method); its total.
+  const cheapest = (c) => { const n = c.length, u = new Array(n + 1).fill(0), v = new Array(n + 1).fill(0), p = new Array(n + 1).fill(0), way = new Array(n + 1).fill(0);
+    for (let i = 1; i <= n; i++) { p[0] = i; let j0 = 0; const minv = new Array(n + 1).fill(Infinity), used = new Array(n + 1).fill(false);
+      do { used[j0] = true; const i0 = p[j0]; let d = Infinity, j1 = 0;
+        for (let j = 1; j <= n; j++) if (!used[j]) { const cur = c[i0 - 1][j - 1] - u[i0] - v[j]; if (cur < minv[j]) { minv[j] = cur; way[j] = j0; } if (minv[j] < d) { d = minv[j]; j1 = j; } }
+        for (let j = 0; j <= n; j++) { if (used[j]) { u[p[j]] += d; v[j] -= d; } else minv[j] -= d; }
+        j0 = j1; } while (p[j0] !== 0);
+      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0); }
+    let total = 0; for (let j = 1; j <= n; j++) total += c[p[j] - 1][j - 1];
+    return total; };
+  let next = 1;
+  for (const pos of [...new Set(teams.map(t => t.groupPos))].sort((a, b) => a - b)) {
+    let tier = teams.filter(t => t.groupPos === pos).sort(rank), open = tier.map((_, k) => slotOf.get(next + k));
+    next += tier.length;
+    const c = new Map(tier.map(t => [t, new Map(open.map(i => [i, cost(t, i)]))]));
+    const rest = (ts, os) => cheapest(ts.map(t => os.map(i => c.get(t).get(i))));
+    let best = rest(tier, open);
+    while (open.length) {
+      const i = open[open.length - 1], os = open.slice(0, -1);
+      let pick = tier[0];
+      for (let k = tier.length - 1; k >= 0; k--) { const t = tier[k];
+        if (c.get(t).get(i) + rest(tier.filter(x => x !== t), os) === best) { pick = t; break; } }
+      slots[i] = pick; best -= c.get(pick).get(i); tier = tier.filter(x => x !== pick); open = os;
+    }
+  }
+  const first = [];
+  for (let i = 0; i < n2; i += 2) { const h = slots[i], a = slots[i + 1]; first.push({ home: h || a, away: h && a ? a : null, result: null, ...((!h || !a) ? { bye: true } : {}) }); }
+  return buildKOShell(first, hasTP);
+}
 // A SEASON'S CUP (src/data/season.js): `order` is the sides best first. The best of them sit the first round out where the
 // field is short of a power of two; the rest are paired by a draw, or by seeding when the cup keeps a fixed bracket.
 function seasonCupBuild(order, hasTP, drawn, rng) {
@@ -2648,9 +2700,10 @@ function collegeFormat(n) {
 }
 const PARTICIPANT_PRESETS = (() => {
   const m = new Map();
-  for (const line of (ARTERRA ? "" : participantsTSV).split("\n").slice(1)) {
-    const [preset, team, group, format] = line.split("\t").map(c => (c || "").trim());
-    if (!preset || !team) continue;
+  // WORLD is the universe a field belongs to, blank for Avium: a universe is shown its own fields and no other's.
+  for (const line of participantsTSV.split("\n").slice(1)) {
+    const [preset, team, group, format, world] = line.split("\t").map(c => (c || "").trim());
+    if (!preset || !team || (world || "avium") !== WORLD) continue;
     if (!m.has(preset)) m.set(preset, { teams: [], groups: {}, format: null });
     const p = m.get(preset);
     p.teams.push(team);
@@ -5095,9 +5148,10 @@ const panelHead = { display: "flex", alignItems: "center", justifyContent: "spac
 // deliberate record: STADIUM, NATION, CITY, CAPACITY, HOSTS. It is authoritative where it speaks, because it was
 // written by hand for exactly this, and a tenant fills in whatever it leaves out. HOSTS names the field (src/participants.tsv)
 // whose tournament this ground hosts: loading that field brings its grounds as the host venues and its nation as the host
-// side (Cortesia's eight for the 1936 World Cup, 20 November 2026).
-const STADIUM_ROWS = (ARTERRA ? "" : stadiumsTSV).split("\n").slice(1).map(l => l.split("\t").map(c => (c || "").trim()))
-  .filter(c => c[0]).map(([stadium, nation, city, cap, hosts]) => ({ stadium, nation: nation || "", city: city || "", cap: cap || null, hosts: hosts || "" }));
+// side (Cortesia's eight for the 1936 World Cup, 20 November 2026; Ostrovskiy's eight for the 2044 Arterra Cup, 9 December
+// 2026). WORLD is the universe a ground is in, blank for Avium: a universe has its own grounds and no other's.
+const STADIUM_ROWS = stadiumsTSV.split("\n").slice(1).map(l => l.split("\t").map(c => (c || "").trim()))
+  .filter(c => c[0] && (c[5] || "avium") === WORLD).map(([stadium, nation, city, cap, hosts]) => ({ stadium, nation: nation || "", city: city || "", cap: cap || null, hosts: hosts || "" }));
 const STADIUM_META = new Map(STADIUM_ROWS.map(r => [r.stadium.normalize("NFC"), r]));
 
 // Four candidates layered as one background: CSS paints the first that loads and silently skips the
@@ -6063,8 +6117,15 @@ const unpackDiffs = (c) => {
 };
 const mapStatDiffs = (sd, f) => !sd ? sd : sd.leg1 ? { leg1: { home: f(sd.leg1.home), away: f(sd.leg1.away) }, leg2: sd.leg2 ? { home: f(sd.leg2.home), away: f(sd.leg2.away) } : sd.leg2 }
   : { home: f(sd.home), away: f(sd.away) };
+// THE SHEET IS KEPT BESIDE THE SAVE (src/data/sheetstore.js; Moukden and Kirin, 9 December 2026: "Make match reports viewable
+// during live tournaments"). A save left it out and kept nothing of it, so a tournament reopened on another day had no
+// report behind any score and its season file went out without its matches' men. A result now names its sheet (`pk`), and
+// the sheet is written to the sheet store the first time the result is saved, to be read back when its report is opened
+// or its season file is written (tSheeted).
+const SHEETS_KEPT = new Set();
 function slimResult(r) {
   if (!r || r.partial || (!r.playerData && !r.statDiffs)) return r;
+  if (r.playerData) { r.pk ||= sheetKey(); if (!SHEETS_KEPT.has(r.pk)) { SHEETS_KEPT.add(r.pk); keepSheets([[r.pk, r.playerData]]); } }
   const { playerData, ...rest } = r;
   if (rest.statDiffs) rest.statDiffs = mapStatDiffs(rest.statDiffs, packDiffs);
   return rest;
@@ -7314,6 +7375,11 @@ const T_PRESETS = {
   wcq1937: { label: "1937 World Cup Qualifiers", field: true, config: { stages: ["Conferences"], mode: "single", singleType: "groups", numGroups: 2, matchFormat: "drawnSwiss", swissRounds: 10, crossRounds: 2, rrLegs: 1, allocMode: "preset", homeAdvGroup: "first", homeAdvKO: "off", thirdPlace: false, koLegs: 1, koAwayGoals: false, koFormat: "single", homeAdvTeams: [], preQualified: [], advPerGroup: 1, numPots: 4, koAllocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [],
     groupZones: { "Western Conference": [{ anchor: "top", from: 1, to: 15, label: "Qualification", color: "#5e9c6b", type: "cosmetic" }], "Eastern Conference": [{ anchor: "top", from: 1, to: 16, label: "Qualification", color: "#5e9c6b", type: "cosmetic" }] } } },
   wcq1936w: { label: "1936 Western Qualifiers", field: true, config: { mode: "double", singleType: "groups", numGroups: 1, matchFormat: "drawnSwiss", swissRounds: 10, rrLegs: 1, allocMode: "seed", homeAdvGroup: "first", homeAdvKO: "first", thirdPlace: false, koLegs: 1, koAwayGoals: false, koFormat: "single", koFirstOnly: true, homeAdvTeams: [], preQualified: [], advPerGroup: 1, numPots: 4, koAllocMode: "seed", koByeMode: "auto", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 8, label: "Direct Qualification", color: "#5e9c6b", type: "cosmetic" }, { anchor: "top", from: 9, to: 24, label: "Playoff", color: "#4a7ab5", type: "advance" }] } },
+  // THE 2044 ARTERRA CUP (Moukden and Kirin, 9 December 2026: "add the preset/field for the Arterra Cup"), the third: sixteen
+  // sides in four groups drawn from four pots, each side once against the other three; the top two of each to a knockout
+  // by Qusma seeding (buildKnockoutQusma), single matches, with a third-place match. Ostrovskiy hosts it at eight grounds
+  // (src/stadiums.tsv), which loading the field brings with it, Ostrovskiy the host side.
+  ac2044: { label: "2044 Arterra Cup", field: true, config: { mode: "double", singleType: "groups", numGroups: 4, matchFormat: "roundRobin", rrLegs: 1, allocMode: "draw", homeAdvGroup: "off", homeAdvKO: "off", thirdPlace: true, koLegs: 1, koAwayGoals: true, koFormat: "single", homeAdvTeams: [], advPerGroup: 2, numPots: 4, swissRounds: 5, koAllocMode: "qusma", koDrawRounds: [], koByeMode: "manual", injuries: true, tiebreakers: ['gd', 'gf', 'h2h', 'wins', 'manual'], qualZones: [{ anchor: "top", from: 1, to: 2, label: "Qualification", color: "#5e9c6b", type: "advance" }] } },
   // THE 1935 NATIONS LEAGUE (Moukden and Kirin, 15 October 2026: "One-legged HA, weaker team gets it, but grand final is neutral
   // HA"): the Nations League's double elimination of one-leg ties, the weaker side at home in every one, and the grand final at
   // a neutral ground. No reset match, as in 1934, when the lower bracket's winner beat the upper's in a single grand final.
@@ -8187,6 +8253,12 @@ export default function App() {
   // longer than screenshotting"); html-to-image, which copies every style onto every element, is only the fallback.
   const [ftShot, setFtShot] = useState(null);
   const [ftCopied, setFtCopied] = useState("");
+  // COPY TEXT (src/data/reporttext.js) has its own Copied, and which of the two Command-C (Ctrl-C) copies is the viewer's
+  // own setting, kept in the browser (user, 8 December 2026: "the setting's toggle should be whether Ctrl/Cmd + C copies
+  // the text or image match report").
+  const [ftTxt, setFtTxt] = useState("");
+  const [ftKey, setFtKey] = useState(() => { try { return localStorage.getItem(ukey("avium-ftcopy")) === "text" ? "text" : "image"; } catch { return "image"; } });
+  useEffect(() => { try { localStorage.setItem(ukey("avium-ftcopy"), ftKey); } catch {} }, [ftKey]);
   const ftShotRef = useRef(null);
   useEffect(() => {
     if (!ftShot) return;
@@ -8537,7 +8609,17 @@ export default function App() {
         // array and the subbed-off array at once.
         sub: p._onAt !== undefined, mins: p.mins || 0,
       }));
+    // THE WHOLE RECORD, as a simmed match leaves it (src/sim/core.ts matchRecord; Moukden and Kirin, 9 December 2026), so a
+    // match watched and imported has its report. The clock is the one it was watched on: a watched match stops for its
+    // interval and holds its clock while a goal is celebrated, so the record keeps where the second half began (ht) and
+    // how far the engine's own count ran ahead of the clock (lag, one entry a celebration), which meTickMin reads.
+    const rec = matchRecord(m.s, m.out, m.mom || { b: [], g: [] }, m.et && m.etAt != null ? m.etAt : null);
+    rec.rep.t = m.t; rec.rep.ht = m.htAt ?? (ME_MATCH_TICKS >> 1);
+    const lag = [];
+    for (const [tk, d] of m.lagLog || []) { const l = lag[lag.length - 1]; if (l && tk - l[2] <= 1) { l[1] = d; l[2] = tk; } else lag.push([tk, d, tk]); }
+    if (lag.length) rec.rep.lag = lag.map(([tk, d]) => [tk, Math.round(d * 100) / 100]);
     importLiveToMatch(tn.target, {
+      rec,
       homeScore: m.out.goals.home, awayScore: m.out.goals.away,
       homePlayers: men("home"), awayPlayers: men("away"),
       penalties: m.pens ? { homeScore: m.pens.home ?? 0, awayScore: m.pens.away ?? 0, ...(m.pens.seq?.length ? { seq: m.pens.seq } : null) } : null,
@@ -10092,6 +10174,8 @@ export default function App() {
     // whose sides are the bracket's the other way round, keeps only its starred goals, marked as played that way (fl).
     const keep = { ...(!isFlipped && lr.gs?.length ? { gs: lr.gs } : null),
                    ...(lr.sv?.length ? { sv: isFlipped ? lr.sv.map(c => ({ ...c, fl: 1 })) : lr.sv } : null) };
+    // The match's whole record (meReport), on a single match: a two-legged tie's result is the tie's, and holds no one leg's.
+    const whole = !isFlipped && lr.rec ? lr.rec : null;
 
     const buildStatsUpdate = (teamObj, players) => {
       if (!teamObj || !players?.length) return {};
@@ -10113,7 +10197,7 @@ export default function App() {
     if (target.type === "group") {
       const ng = structuredClone(tGroups);
       const gm = ng[target.gi].schedule[target.ri][target.mi];
-      gm.result = { ftHome: hg, ftAway: ag, ...keep };
+      gm.result = { ftHome: hg, ftAway: ag, ...whole, ...keep };
       if (penData) { gm.result.penHome = penData.homeScore; gm.result.penAway = penData.awayScore; }
       homeTeamObj = gm.home;
       awayTeamObj = gm.away;
@@ -10128,7 +10212,7 @@ export default function App() {
       awayTeamObj = m.away;
       const isTwoLeg = tConfig.koLegs === 2 && !tOneLegFinal(target);
       if (!isTwoLeg) {
-        const res = { ftHome: hg, ftAway: ag, ...keep };
+        const res = { ftHome: hg, ftAway: ag, ...whole, ...keep };
         if (penData) { res.pen = { home: penData.homeScore, away: penData.awayScore, ...(penData.seq ? { seq: penData.seq } : null) }; }
         m.result = res;
       } else if (target.leg === 1) {
@@ -11470,8 +11554,13 @@ export default function App() {
     }
     return out;
   };
+  // Results as they were played: one reopened from a save has its sheet read back from the sheet store (slimResult).
+  const tSheeted = async (results) => {
+    const need = results.filter(r => r && !r.playerData && r.pk).map(r => r.pk), got = need.length ? await sheetsFor(need) : new Map();
+    return results.map(r => { if (!r) return r; const { pk, ...x } = r; return !x.playerData && got.has(pk) ? { ...x, playerData: got.get(pk) } : x; });
+  };
   const tSeasonFile = async (name, md, stats, played) => {
-    const doc = fromPair(md, tStatsTsv(stats));
+    const doc = fromPair(md, tStatsTsv(stats)), whole = await tSheeted(played.map(x => x.m.result));
     const keys = [...new Set(played.flatMap(x => x.m.result.jk || []))], got = await jobsFor(keys), sides = new Map();
     for (const { m } of played) for (const t of [m.home, m.away]) if (!sides.has(t.name))
       sides.set(t.name, { name: t.name, code: t.code || null, id: t.rkey || null, skill: t.skill, style: t.style || null, formation: t.formation || null,
@@ -11480,7 +11569,7 @@ export default function App() {
     Object.assign(doc, {
       made: { app: import.meta.env?.VITE_BUILT_SHA || null, engine: ENGINE_HASH, at: new Date().toISOString(), by: scope?.login || null },
       rules: (({ setup, setupPick, ...r }) => r)(tConfig), sides: [...sides.values()],
-      matches: played.map(({ st, rd, m }) => ({ st, rd, h: m.home.name, a: m.away.name, r: packResult(m.result) })),
+      matches: played.map(({ st, rd, m }, i) => ({ st, rd, h: m.home.name, a: m.away.name, r: packResult(whole[i]) })),
       jobs: packJobs(Object.fromEntries(keys.map(k => [k, got.get(k) || null]))) });
     dlText(`${name}.json`, JSON.stringify(doc), "application/json;charset=utf-8");
   };
@@ -11506,12 +11595,17 @@ export default function App() {
     const played = cup ? tPlayed([], tKO) : conf ? tPlayed(conf, fko) : tPlayed([g], null, tPostOf(+which));
     tSeasonFile(name, md, compPlayerStats(tPlayerStats, cup ? koMatches(tKO) : conf ? [...conf.flatMap(groupMatches), ...koMatches(fko)] : groupMatches(g), !cup), played);
   };
-  const slotExport = (id) => {
+  // The file carries its matches' sheets (src/data/sheetstore.js), which the save itself leaves out, so a tournament
+  // brought to another browser has its match reports; importing it keeps them there.
+  const slotExport = async (id) => {
     const payload = id === tActiveSlot ? buildSlotPayload() : readSlot(id);
     if (!payload) { setSlotMsg("That save could not be read."); return; }
     const meta = tSlots.find(s => s.id === id);
     const name = meta?.name || "tournament";
-    const body = JSON.stringify({ kind: SLOT_FILE_KIND, v: 1, world: WORLD, name, exported: new Date().toISOString(), payload: packPayload(payload) });
+    const packed = packPayload(payload), pks = [];
+    JSON.stringify(packed, (k, v) => { if (k === "pk" && typeof v === "string") pks.push(v); return v; });
+    const sheets = Object.fromEntries(pks.length ? await sheetsFor(pks) : []);
+    const body = JSON.stringify({ kind: SLOT_FILE_KIND, v: 1, world: WORLD, name, exported: new Date().toISOString(), payload: packed, sheets });
     const blob = new Blob([body], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -11534,6 +11628,7 @@ export default function App() {
         const other = (j && j.kind === SLOT_FILE_KIND && (j.world || "avium") !== WORLD) || foreignSides(payload).size;
         if (other) throw new Error(`that tournament is ${WORLD_NAME[ARTERRA ? "avium" : "arterra"]}'s`);
         const id = newSlotId();
+        if (j?.kind === SLOT_FILE_KIND && j.sheets && typeof j.sheets === "object") keepSheets(Object.entries(j.sheets));
         if (!writeSlot(id, payload)) throw new Error("browser storage is full");
         // The save imported is the one opened, as a switch would (Moukden and Kirin, 14 October 2026: "Your import just puts me
         // back into the same knockout?"): the one open is kept first, then the new one shown.
@@ -11709,8 +11804,8 @@ export default function App() {
         setTGroups([]); setTKoDrawSetup({ teams: genTeams, hasTP, bracket: koSize, source: "cup" });
         setTPhase("ko_draw_setup"); setLoading(false); return;
       }
-      // Crossover needs groups to cross, and a straight knockout has none, so it seeds.
-      if (km === "seed" || km === "crossover") { const ko=buildKnockoutSeeded(genTeams, hasTP); applyDE(ko); propagateKO(ko); setTKO(ko); setTPhase("knockout"); }
+      // Crossover and Qusma need groups, and a straight knockout has none, so they seed.
+      if (km === "seed" || km === "crossover" || km === "qusma") { const ko=buildKnockoutSeeded(genTeams, hasTP); applyDE(ko); propagateKO(ko); setTKO(ko); setTPhase("knockout"); }
       else if (km === "random") { const ko=buildKnockoutRandom(genTeams, hasTP, new RNG(Date.now())); applyDE(ko); propagateKO(ko); setTKO(ko); setTPhase("knockout"); }
       else if (km === "manual") { let n2=1; while(n2<genTeams.length)n2*=2; setTKOManual({ pool: [...genTeams], matches: Array.from({ length: n2/2 }, () => ({ home: null, away: null })), numByes: n2-genTeams.length }); setTPhase("ko_manual"); }
       setTGroups([]); setLoading(false); return;
@@ -12344,7 +12439,8 @@ export default function App() {
   const tProceedKO = () => {
     const qualified = tUseZones ? collectKOTeamsFromZones(tGroups, tConfig.qualZones, tConfig.preQualified).all : collectKOTeams(tGroups, tConfig.advPerGroup);
     let n2p=1; while(n2p<qualified.length)n2p*=2; const nbp=n2p-qualified.length;
-    if (nbp > 0 && tConfig.koByeMode === "manual") {
+    // Qusma seeding gives its byes to the best group winners itself.
+    if (nbp > 0 && tConfig.koByeMode === "manual" && tConfig.koAllocMode !== "qusma") {
       const sorted = [...qualified].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.skill-a.skill);
       const hasTP = tConfig.thirdPlace && qualified.length >= 4;
       setTByeManual({ pool: sorted, numByes: nbp, selected: [], hasTP, onConfirm: "double" });
@@ -12361,8 +12457,8 @@ export default function App() {
       setTKoDrawSetup({ teams: qualified, hasTP, bracket: firstSize, source: "groups" });
       setTPhase("ko_draw_setup"); return;
     }
-    if (km === "seed" || km === "crossover") {
-      const ko = (km === "crossover" && buildKnockoutCrossover(qualified, hasTP)) || buildKnockoutSeeded(qualified, hasTP);
+    if (km === "seed" || km === "crossover" || km === "qusma") {
+      const ko = (km === "crossover" && buildKnockoutCrossover(qualified, hasTP)) || (km === "qusma" && buildKnockoutQusma(qualified, hasTP)) || buildKnockoutSeeded(qualified, hasTP);
       applyDE(ko); propagateKO(ko); setTKO(ko); setTPhase("knockout");
     } else {
       if (km === "random") { const ko=buildKnockoutRandom(qualified, hasTP, new RNG(Date.now())); applyDE(ko); propagateKO(ko); setTKO(ko); setTPhase("knockout"); }
@@ -14503,7 +14599,7 @@ export default function App() {
       if (v && (g.capN == null || v > g.capN)) g.capN = v;
       (isIntlLeague(t.league) ? g.nts : g.clubs).push(t);
     }
-    if (world === "avium") for (const r of STADIUM_ROWS) if (!by.has(r.stadium)) by.set(r.stadium, { name: r.stadium, capN: r.cap ? +r.cap.replace(/,/g, "") : null, clubs: [], nts: [], meta: r });
+    for (const r of STADIUM_ROWS) if (!by.has(r.stadium)) by.set(r.stadium, { name: r.stadium, capN: r.cap ? +r.cap.replace(/,/g, "") : null, clubs: [], nts: [], meta: r });
     const rows = [...by.values()].map(g => {
       const host = g.clubs[0] || g.nts[0] || null, meta = g.meta || STADIUM_META.get(g.name.normalize("NFC"));
       const natCode = (host && nationCodeOf(host)) || meta?.nation || null;
@@ -16765,7 +16861,7 @@ export default function App() {
   const [drMsg, setDrMsg] = useState("");
   // Every refusal and failure below goes to a toast (UxNotices) and is cleared, so nothing waits inline beside a button.
   useEffect(() => { if (drMsg) { uxToast(drMsg); setDrMsg(""); } }, [drMsg]);
-  useEffect(() => { pruneJobs(); }, []);                     // match jobs past their keeping (src/data/jobstore.js)
+  useEffect(() => { pruneJobs(); pruneSheets(); }, []);                     // match jobs past their keeping (src/data/jobstore.js)
   useEffect(() => { if (edMsg) { uxToast(edMsg); setEdMsg(""); } }, [edMsg]);
   useEffect(() => { if (presetMsg) { uxToast(presetMsg); setPresetMsg(""); } }, [presetMsg]);
   useEffect(() => { if (tNotice) { uxToast(tNotice); setTNotice(""); } }, [tNotice]);
@@ -18752,6 +18848,11 @@ export default function App() {
                 <span className="ux-seg">{WORLDS.map(([w, l]) => (
                   <button key={w} type="button" className={"ux-btnreset" + (WORLD === w ? " ux-on" : "")} aria-pressed={WORLD === w}
                     onClick={() => { setUxMenu(null); goUniverse(w); }}>{l}</button>))}</span></div>
+              {/* What Command-C (Ctrl-C) copies at Full Time: the picture or the text (src/data/reporttext.js). */}
+              <div className="ux-menu-item" role="group" aria-label="Copy Shortcut">Copy Shortcut
+                <span className="ux-seg">{[["image", "Image"], ["text", "Text"]].map(([k, l]) => (
+                  <button key={k} type="button" className={"ux-btnreset" + (ftKey === k ? " ux-on" : "")} aria-pressed={ftKey === k}
+                    onClick={() => setFtKey(k)}>{l}</button>))}</span></div>
               {scope.role === "overseer" && (
                 <button type="button" role="menuitemcheckbox" aria-checked={viewMode} className="ux-btnreset ux-menu-item" onClick={() => { closeCart(); closeInbox(); setViewMode(v => !v); }}>
                   Viewer Mode<span className={"ux-tog" + (viewMode ? " ux-on" : "")} aria-hidden="true"><i /></span></button>)}
@@ -22647,8 +22748,9 @@ export default function App() {
     const ex = r.et || { home: 0, away: 0 }, ha = rep.ha || null, host = ha === "home" ? hT : ha === "away" ? aT : null;
     const out = { goals: { home: r.ftHome + (ex.home || 0), away: r.ftAway + (ex.away || 0) }, scorers: r.scorers || { home: [], away: [] },
                   ogs: r.ogs || { home: [], away: [] }, ...(rep.c || {}), ...(rep.ev || {}), feed: [] };
-    const m = { s: { players, subbedOff, bench, homeAdv: ha, mePos: {}, venue: null }, out, hT, aT, t: rep.t, hl: 1,
-                htAt: ME_MATCH_TICKS / 2, htDone: true, et: rep.etAt != null ? 1 : 0, etAt: rep.etAt ?? null, pens: r.pen || null,
+    // A match that was watched keeps the clock it was watched on (meReport): its interval and its celebrations.
+    const m = { s: { players, subbedOff, bench, homeAdv: ha, mePos: {}, venue: null }, out, hT, aT, t: rep.t, hl: rep.ht == null ? 1 : 0, lagLog: rep.lag || null,
+                htAt: rep.ht ?? ME_MATCH_TICKS / 2, htDone: true, et: rep.etAt != null ? 1 : 0, etAt: rep.etAt ?? null, pens: r.pen || null,
                 mom: { b: (rep.mom?.b || []).map(([h, a]) => ({ h, a })), g: rep.mom?.g || [], xg: { home: 0, away: 0 }, gs: { home: 0, away: 0 } },
                 clips: [], tape: [], cel: null, tourn: null, agg: null, ftDone: true, brk: null,
                 arch: { comp: s.comp, year: s.season, rest: [s.season, x.rd].filter(Boolean).join(", "),
@@ -22687,11 +22789,24 @@ export default function App() {
     // goals, just with the penalty scored/missed icon"): each kick listed after its side's goals, a tick or a cross where a
     // goal's minute goes. A result filed before the kicks were kept shows the shootout's score by the scoreline instead.
     const kicks = r.pen?.seq || [];
+    // COPY TEXT, as the full-time page has it (src/data/reporttext.js), with what this older record keeps.
+    const copyText = () => {
+      const text = reportText({ comp: [title, m.rd].filter(Boolean).join(" \u00b7 "), home: { name: m.h }, away: { name: m.a },
+        goals: { home: r.ftHome + (r.et?.home || 0), away: r.ftAway + (r.et?.away || 0) },
+        status: ["Full Time", r.et ? "AET" : "", r.pen && !kicks.length ? `${r.pen.home}-${r.pen.away} Pens` : ""],
+        events: sides.flatMap(([sd]) => goals(sd).map(g => ({ side: sd, min: g.min, add: g.add, k: g.pen ? "pen" : g.og ? "og" : "goal", who: g.full || g.name, det: "" }))),
+        kicks, poss: T?.home ? [T.home.poss + "%", T.away.poss + "%"] : null,
+        stats: T?.home ? [{ rows: STAT.filter(([k]) => k !== "poss").map(([k, l]) => [l, T.home[k], T.away[k]]) }] : [],
+        sheets: sides.map(([sd, nm]) => ({ name: nm, code: "", cols: ["MIN", "G", "A"], rows: men(sd).map(p => ({ pos: p.pos, name: p.fullName || p.name, bench: !!p.sub,
+          marks: [p.rc ? "R" : p.yc ? "Y" : ""], vals: [p.mins, p.goals, p.assists], rtg: p.rating ? p.rating.toFixed(1) : null })) })) });
+      let w; try { w = navigator.clipboard.writeText(text); } catch (e) { w = Promise.reject(e); }
+      w.then(() => uxToast("Copied", false), () => uxToast("Copy Failed"));
+    };
     return (<>
       <div className="ux-dr-scrim" onClick={close} />
       <div className="ux-dr-dlg ux-mr" role="dialog" aria-modal="true" aria-label="Match Report" onKeyDown={e => { if (e.key === "Escape") close(); }}>
         <div className="ux-ph"><h2 className="ux-pt">Match Report</h2><span className="ux-tc">{title} · {m.rd}</span>
-          <span className="ux-ph-gap" /><button type="button" className="ux-btnreset ux-cb-x" aria-label="Close" autoFocus onClick={close}>{uxIcon("close", "ux-s")}</button></div>
+          <span className="ux-ph-gap" />{uxMini("Copy Text", copyText)}<button type="button" className="ux-btnreset ux-cb-x" aria-label="Close" autoFocus onClick={close}>{uxIcon("close", "ux-s")}</button></div>
         <div className="ux-mr-head">
           <div className="ux-mr-side">{uxArcSide(m.h, false, true)}</div>
           <b className="ux-mr-score" style={mono}>{r.ftHome + (r.et?.home || 0)}-{r.ftAway + (r.et?.away || 0)}{r.pen && !kicks.length && <small> ({r.pen.home}-{r.pen.away} P)</small>}{r.et && <small> AET</small>}</b>
@@ -23492,9 +23607,9 @@ export default function App() {
         {tConfig.koLegs === 2 && tConfig.koFormat !== "double_elim" && uxTog("One-Leg Final", !!tConfig.koFinalOneLeg, v => setTConfig(c => ({ ...c, koFinalOneLeg: v })))}
         {tConfig.koFormat === "double_elim" && uxTog("Reset Match", tConfig.koReset !== false, v => setTConfig(c => ({ ...c, koReset: v })))}
         {tConfig.koFormat === "double_elim" && tConfig.koLegs !== 2 && uxTog("Neutral Grand Final", !!tConfig.koGFNeutral, v => setTConfig(c => ({ ...c, koGFNeutral: v })))}</>)}
-      {tNumByes > 0 && uxFRow(tNumByes === 1 ? "1 Bye" : tNumByes + " Byes", uxSegIn("Byes", tConfig.koByeMode, [["auto", "By Ranking"], ["manual", "By Hand"]], v => setTConfig(c => ({ ...c, koByeMode: v }))))}
+      {tNumByes > 0 && !(tConfig.mode === "double" && tConfig.koAllocMode === "qusma") && uxFRow(tNumByes === 1 ? "1 Bye" : tNumByes + " Byes", uxSegIn("Byes", tConfig.koByeMode, [["auto", "By Ranking"], ["manual", "By Hand"]], v => setTConfig(c => ({ ...c, koByeMode: v }))))}
       {uxFRow("Allocation", uxSegIn("Knockout Allocation", tConfig.koAllocMode, [["seed", "Seed"], ["random", "Random"], ["manual", "By Hand"], ["draw", "Draw"],
-        ...(tConfig.mode === "double" ? [["crossover", "Crossover"]] : [])], v => setTConfig(c => ({ ...c, koAllocMode: v }))))}
+        ...(tConfig.mode === "double" ? [["crossover", "Crossover"], ["qusma", "Qusma"]] : [])], v => setTConfig(c => ({ ...c, koAllocMode: v }))))}
       <div className="ux-fsec">Home Advantage</div>
       {uxTHaKo()}
     </>);
@@ -23694,7 +23809,7 @@ export default function App() {
   };
   // ── A COMPETITION: a ready-made field and the format it was played under, as it stands; Customise to change it ──
   const renderUxTCompSetup = () => {
-    const c = tConfig, alloc = { seed: "Seed", random: "Random", manual: "By Hand", draw: "Draw", preset: "As Drawn", crossover: "Crossover" };
+    const c = tConfig, alloc = { seed: "Seed", random: "Random", manual: "By Hand", draw: "Draw", preset: "As Drawn", crossover: "Crossover", qusma: "Qusma" };
     const ha = { off: "Off", first: "First Listed", weak_skill: "Weaker Side", weak_group: "Fewer Group Points", host: "Host Side" };
     const rules = [["injuries", "Injuries"], ["longInjuries", "Long Injuries"], ["suspensions", "Suspensions"], ["staminaCarry", "Tiredness"]].filter(([k]) => c[k] !== false).map(([, l]) => l);
     const pre = tActivePreset;
@@ -23806,7 +23921,7 @@ export default function App() {
     </>);
   };
   // A knockout tie's line in the bracket: crest, name, the legs in small, the score, a shoot-out's in brackets.
-  const uxTTieSide = (m, home, fit) => {
+  const uxTTieSide = (m, home, fit, rep) => {
     const t = home ? m.home : m.away, r = m.result, w = r && !r.partial ? koWinner(m) : null;
     let g = null, legs = null, pen = null;
     if (r) {
@@ -23821,7 +23936,7 @@ export default function App() {
         {fit && t ? <span className="ux-fx" title={t.name}>{uxTeamLink(t, <><span className="ux-tie-nm">{t.name}</span><span className="ux-tie-cd">{abbr(t.name, t.code)}</span></>)}</span>
           : <span className="ux-fx">{t ? uxTeamLink(t, t.name) : m.bye ? "Bye" : "TBD"}</span>}
         {legs ? <small style={mono}>{legs.join(" ")}</small> : <span />}
-        <b style={mono} title={legs ? `Leg 1 ${legs[0]}, Leg 2 ${legs[1]}` : undefined}>{g ?? ""}{pen != null && <small> ({pen})</small>}</b>
+        <b style={mono} title={legs ? `Leg 1 ${legs[0]}, Leg 2 ${legs[1]}` : undefined}>{rep && g != null ? <span className="ux-rep-u">{g}</span> : g ?? ""}{pen != null && <small> ({pen})</small>}</b>
       </div>);
   };
   // EVERY BRACKET WHOLE ON ONE SCREEN (Moukden and Kirin, 3 December 2026: "always show the whole bracket, kind of like the
@@ -23834,11 +23949,13 @@ export default function App() {
     const ko = tKO, wb = ko.rounds || [], half = shot?.half || tBrkHalf;
     let first = 0; if (!ko.losers) for (let ri = 0; ri < wb.length - 1; ri++) if (wb[ri].matches.some(m => !m.bye)) { first = ri; break; }
     const reset = ko.reset && (ko.reset.home || ko.reset.away);
-    const fitTie = (m, key, fin, nil) => (
-      <div key={key} className={"ux-tie" + (fin ? " ux-tie-f" : "") + (nil ? " ux-tie-nil" : "")}>{uxTTieSide(m, true, true)}{uxTTieSide(m, false, true)}</div>);
-    const fitCol = (title, matches, key, nil) => (
+    // The whole box opens the tie's report where there is one (tRepOpen), as an archived bracket's does; a name opens its side.
+    const fitTie = (m, key, fin, nil, ref) => { const open = shot || !ref ? undefined : tRepOpen(m, tKoRd(ref)); return (
+      <div key={key} className={"ux-tie" + (fin ? " ux-tie-f" : "") + (nil ? " ux-tie-nil" : "") + (open ? " ux-tie-go" : "")} onClick={open} data-tip={open ? "Match Report" : undefined}>
+        {uxTTieSide(m, true, true, !!open)}{uxTTieSide(m, false, true, !!open)}</div>); };
+    const fitCol = (title, matches, key, nil, refOf) => (
       <div key={key} className="ux-brk-col"><div className="ux-brk-h">{title}</div>
-        <div className="ux-brk-ties">{matches.map((m, i) => fitTie(m, i, false, nil(m, i)))}</div></div>);
+        <div className="ux-brk-ties">{matches.map((m, i) => fitTie(m, i, false, nil(m, i), refOf?.(i)))}</div></div>);
     const fitBox = (n, cols) => shot
       ? <div className="ux-brk ux-brk-fit ux-brk-full" style={{ "--n": Math.max(2, n) }}>{cols}</div>
       : <div className="ux-pbody ux-brk-box"><div className="ux-brk ux-brk-fit" style={{ "--n": Math.max(2, n) }}>{cols}</div></div>;
@@ -23847,18 +23964,18 @@ export default function App() {
       const w0 = wb[0].matches, nil = (ri) => (m, i) => !!m.bye || (ri === 0 && !!(w0[i]?.bye || w0[w0.length - 1 - i]?.bye));
       const rds = ko.losers.map((r, ri) => ({ r, ri })).filter(({ r, ri }) => !r.matches.every(nil(ri)));
       return fitBox(Math.max(...rds.map(({ r }) => r.matches.length)),
-        rds.map(({ r, ri }) => fitCol(uxTitle(r.name).replace(/^LB /, ""), r.matches, "l" + ri, nil(ri))));
+        rds.map(({ r, ri }) => fitCol(uxTitle(r.name).replace(/^LB /, ""), r.matches, "l" + ri, nil(ri), (mi) => ({ ri, mi, bracket: "lb" }))));
     }
     const early = wb.slice(first, -1), last = wb[wb.length - 1], bye = (m) => !!m.bye;
-    const side = (k) => early.map((r, i) => { const h = r.matches.length / 2; return fitCol(uxTitle(r.name), r.matches.slice(k * h, (k + 1) * h), k + "w" + i, bye); });
+    const side = (k) => early.map((r, i) => { const h = r.matches.length / 2; return fitCol(uxTitle(r.name), r.matches.slice(k * h, (k + 1) * h), k + "w" + i, bye, (mi) => ({ ri: first + i, mi: k * h + mi })); });
     const under = ko.losers
-      ? <>{ko.grandFinal && <><div className="ux-brk-h ux-brk-sub">Grand Final</div>{fitTie(ko.grandFinal, "gf", !reset)}</>}
-          {reset && <><div className="ux-brk-h ux-brk-sub">Reset Match</div>{fitTie(ko.reset, "rs", true)}</>}</>
-      : ko.thirdPlace ? <><div className="ux-brk-h ux-brk-sub">Third Place</div>{fitTie(ko.thirdPlace, "tp")}</> : null;
+      ? <>{ko.grandFinal && <><div className="ux-brk-h ux-brk-sub">Grand Final</div>{fitTie(ko.grandFinal, "gf", !reset, false, { ri: 0, mi: 0, bracket: "gf" })}</>}
+          {reset && <><div className="ux-brk-h ux-brk-sub">Reset Match</div>{fitTie(ko.reset, "rs", true, false, { ri: 0, mi: 0, bracket: "reset" })}</>}</>
+      : ko.thirdPlace ? <><div className="ux-brk-h ux-brk-sub">Third Place</div>{fitTie(ko.thirdPlace, "tp", false, false, { tp: true })}</> : null;
     return fitBox((early[0]?.matches.length || 2) / 2, <>
       {side(0)}
       <div className="ux-brk-col ux-brk-mid"><div className="ux-brk-h">{uxTitle(last.name)}</div>
-        <div className="ux-brk-ties"><span />{fitTie(last.matches[0], "f", !ko.losers)}<div>{under}</div></div></div>
+        <div className="ux-brk-ties"><span />{fitTie(last.matches[0], "f", !ko.losers, false, { ri: wb.length - 1, mi: 0 })}<div>{under}</div></div></div>
       {side(1).reverse()}
     </>);
   };
@@ -23875,6 +23992,22 @@ export default function App() {
     }
     return uxScore(`${r.ftHome + (r.et?.home || 0)}-${r.ftAway + (r.et?.away || 0)}`, r.pen ? [r.pen.home, r.pen.away] : null, !!r.et);
   };
+  // A TOURNAMENT'S OWN MATCH REPORTS (Moukden and Kirin, 9 December 2026: "Make match reports viewable during live
+  // tournaments"). A played match's score opens the full-time page it was played to, as an archived season's does
+  // (meOpenArchived), from the result the tournament holds: there was no way to see one until the season file had been
+  // exported and filed. A score typed by hand has no report, and a two-legged tie's is the tie's, with no one match behind
+  // it. A tournament reopened from its save reads the match's sheet back from the sheet store (slimResult).
+  const tRepOpen = (m, rd) => {
+    const r = m?.result;
+    if (!r || r.partial || r.twoLeg || !r.rep || !(r.playerData || r.pk) || !m.home || !m.away) return undefined;
+    const side = (t) => ({ name: t.name, code: t.code || null, skill: t.skill, style: t.style || null, formation: t.formation || null,
+      manager: typeof t.manager === "object" ? t.manager?.name || null : t.manager || null });
+    return () => tSheeted([r]).then(([x]) => {
+      if (!x?.playerData || !meOpenArchived({ comp: tSlotName(), season: "" }, { h: m.home.name, a: m.away.name, rd }, x, { sides: [side(m.home), side(m.away)] })) uxToast("No Report");
+    }).catch(() => uxToast("No Report"));
+  };
+  const tKoRd = (ref) => (ref.tp ? "Third Place" : ref.bracket === "gf" ? "Grand Final" : ref.bracket === "reset" ? "Reset" : ref.bracket === "lb" ? `Losers, Round ${ref.ri + 1}`
+    : koRoundName((tKO?.rounds?.[0]?.matches?.length || 0) * 2, ref.ri));
   // The stages' rounds in order: the group stage's (every group's matches together), then the knockout's.
   const uxTRounds = (only) => {
     if (tCal) return tCal.map((md, i) => {
@@ -23923,7 +24056,7 @@ export default function App() {
       <tr key={key}>
         {gcell}
         <td>{uxTSide(m.home, r && r.ftHome > r.ftAway, true, haVal === "home", !wide)}</td>
-        <td className="ux-c ux-strong" style={mono}>{editing ? uxTScoreIn(tEdit, setTEdit, save) : r ? `${r.ftHome}-${r.ftAway}` : <span className="ux-dim">v</span>}</td>
+        <td className="ux-c ux-strong" style={mono}>{editing ? uxTScoreIn(tEdit, setTEdit, save) : r ? uxRepLink(tRepOpen(m, `Round ${ri + 1}`), `${r.ftHome}-${r.ftAway}`) : <span className="ux-dim">v</span>}</td>
         <td>{uxTSide(m.away, r && r.ftAway > r.ftHome, false, haVal === "away", !wide)}</td>
         <td><div className="ux-tacts">
           {editing ? <>{uxAct(wide, "Save", "check", save, "pri")}{uxAct(wide, "Cancel", "close", () => { setTEdit(null); setTScoreError(""); })}</>
@@ -23947,7 +24080,7 @@ export default function App() {
       <tr key={key}>
         {gcell}
         <td>{uxTSide(m.home, !!w && w === m.home, true, haVal === "home", !wide)}</td>
-        <td className="ux-c ux-strong" style={mono}>{editing ? uxTScoreIn(tKoEdit, setTKoEdit, tSetKoManualScore) : r ? uxTKoScore(m) : <span className="ux-dim">{m.bye ? "Bye" : "v"}</span>}</td>
+        <td className="ux-c ux-strong" style={mono}>{editing ? uxTScoreIn(tKoEdit, setTKoEdit, tSetKoManualScore) : r ? uxRepLink(tRepOpen(m, tKoRd(ref)), uxTKoScore(m)) : <span className="ux-dim">{m.bye ? "Bye" : "v"}</span>}</td>
         <td>{uxTSide(m.away, !!w && w === m.away, false, haVal === "away", !wide)}</td>
         <td><div className="ux-tacts">
           {editing ? <>{step && wide && <span className="ux-tstep">{step}</span>}{uxAct(wide, "Save", "check", tSetKoManualScore, "pri", step ? "Save " + step : null)}
@@ -24227,7 +24360,7 @@ export default function App() {
     <div className="ux-body">{uxPanel("Saved Goals", null, uxSavedGoals(tSavedGoals()), true)}</div>);
   const renderUxTRules = () => {
     const c = tConfig, fact = (label, v) => <div key={label} className="ux-frow"><span className="ux-frow-l">{label}</span><div className="ux-frow-c ux-fval">{v}</div></div>;
-    const alloc = { seed: "Seed", random: "Random", manual: "By Hand", draw: "Draw", preset: "As Drawn", crossover: "Crossover" };
+    const alloc = { seed: "Seed", random: "Random", manual: "By Hand", draw: "Draw", preset: "As Drawn", crossover: "Crossover", qusma: "Qusma" };
     const rules = [["injuries", "Injuries"], ["longInjuries", "Long Injuries"], ["suspensions", "Suspensions"], ["staminaCarry", "Tiredness"]].filter(([k]) => c[k] !== false).map(([, l]) => l);
     return (
       <div className="ux-body ux-tsplit">
@@ -26874,7 +27007,71 @@ export default function App() {
                 w.then(() => setFtCopied("ok"), () => setFtCopied("fail"))
                  .finally(() => setTimeout(() => setFtCopied(""), 2400));
               };
-              ftCopyRef.current = ftCopy;
+              // WHAT THE PAGE AND ITS TEXT BOTH READ (src/data/reporttext.js), worked out once: the result's tags, each side's men,
+              // the numbers and the injuries. They were the page's own until Copy Text needed the same ones.
+              const sn = (full, short) => splitSurname(full || short || "", short).last;
+              const xs = [], pk = m.pens, agg = m.tourn?.agg || m.agg;
+              if (m.et) xs.push("AET");
+              if (pk && !pk.seq?.length) xs.push(`${pk.home}–${pk.away} Pens`);
+              if (agg) xs.push(`Agg ${out.goals.home + agg[0]}–${out.goals.away + agg[1]}`);
+              const menOf = (sd) => { const all = [...(m.s.players[sd] || []), ...(m.s.subbedOff?.[sd] || [])], bd = (q) => q._bd0 ?? q._bd ?? 0;
+                const unused = (m.s.bench?.[sd] || []).filter(Boolean);
+                return { start: all.filter(q => q._onAt === undefined).sort((u, v) => bd(u) - bd(v)),
+                         rest: [...all.filter(q => q._onAt !== undefined).sort((u, v) => bd(u) - bd(v)), ...unused], sat: new Set(unused) }; };
+              const MEN = { home: menOf("home"), away: menOf("away") };
+              const ON = [["xG", out.xgS?.home, out.xgS?.away, 2], ["Shots", out.shots.home, out.shots.away], ["On Target", out.onTarget.home, out.onTarget.away],
+                ["Woodwork", out.woodworkSide?.home, out.woodworkSide?.away], ["Corners", out.corners.home, out.corners.away], ["Passes", out.passSide?.home, out.passSide?.away],
+                ["Pass %", pctOf(out.passOkSide?.home, out.passSide?.home), pctOf(out.passOkSide?.away, out.passSide?.away), 0, 1], ["Carries", out.carriesSide?.home, out.carriesSide?.away],
+                ["Offsides", out.offside?.home, out.offside?.away]];
+              const OFF = [["Saves", out.saves.home, out.saves.away], ["Blocks", out.blockedSide?.home, out.blockedSide?.away], ["Clearances", out.clearsSide?.home, out.clearsSide?.away],
+                ["Tackles Won", out.tackleWonSide?.home, out.tackleWonSide?.away], ["Tackle %", pctOf(out.tackleWonSide?.home, out.tackleTrySide?.home), pctOf(out.tackleWonSide?.away, out.tackleTrySide?.away), 0, 1],
+                ["Fouls", out.fouls.home, out.fouls.away], ["Yellows", out.yellows?.home, out.yellows?.away], ["Reds", out.reds?.home, out.reds?.away]];
+              const inj = [];
+              for (const sd of ["home", "away"]) for (const q of [...(m.s.players[sd] || []), ...(m.s.subbedOff?.[sd] || [])]) {
+                const nm = q.fullName || q.name;
+                if (q.inj) { const sev = ME_INJURY.find(v => v.id === q.injSev), j = (out.injured?.[sd] || []).find(e => (e.full || e.name) === nm);
+                  inj.push({ sd, min: j?.min ?? 0, add: j?.add || 0, who: sn(nm, q.name), dx: sev ? injName(sev, q.injPart) : "Injured",
+                             len: sev?.long ? "ROS" : q.injLen ? `${q.injLen} ${q.injLen === 1 ? "Game" : "Games"}` : sev ? `${sev.dur[0]}–${sev.dur[1]} Games` : "", dbt: false }); }
+                else if (q.hurt) inj.push({ sd, min: q.hurtMin ?? 0, add: q.hurtAdd || 0, who: sn(nm, q.name), dx: q.hurtDx || "Hurt", len: "Doubtful", dbt: true });
+              }
+              inj.sort((a, b) => a.min - b.min || a.add - b.add);
+              // COPY TEXT (user, 8 December 2026): the page as text in a drawn box, for a message board. Everything the page
+              // shows that text can carry, in the page's order; the momentum chart and the goals' replays are the picture's.
+              const ftText = () => {
+                const tm = { home: m.hT, away: m.aT }, codeOf = (sd) => tm[sd]?.code || abbr(tm[sd]?.name, tm[sd]?.code);
+                const mn = (tk) => { const x = meTickMin(m, tk); return fmtMin(x.min, x.add); };
+                const sideOf = (sd) => { const t = tm[sd];
+                  return { name: t?.name || "", code: codeOf(sd), manager: t?.manager || "", style: t?.manager ? STYLE_LBL[t.style || "balanced"] : "", ovr: xiOvr(sd).toFixed(1) }; };
+                const stat = ([lab, h0, a0, dp, pc]) => { const f = (v) => (dp ? num(v).toFixed(dp) : num(v)) + (pc ? "%" : ""); return [lab, f(h0), f(a0)]; };
+                const sheet = (sd) => { const { start, rest, sat } = MEN[sd];
+                  const one = (q, bench) => { const played = !sat.has(q), place = q.inGoal ? "GK" : q.spos;
+                    const lab = q.own?.length ? (played && POS_ROLE[q.spos] ? place : q.own[0]) : q.pos, oop = played && uxOop(q.own, place);
+                    const ovr = hidMan(q.rid ?? ridByName.get(pFold(q.fullName || q.name))) ? null : q.inGoal ? q.ovr : (q.ovr0 ?? q.ovr ?? 70);
+                    const drop = oop ? uxOopRow(q.ovr0 ?? q.ovr ?? 70, q.own, place).d : null;
+                    const on = played && q._onAt !== undefined, off = played && !q.rc && q._offAt !== undefined;
+                    return { pos: lab, ovr: ovr == null ? "" : showOvr(ovr), name: q.fullName || q.name, bench,
+                      marks: [q.rc ? "R" : q.yc ? "Y" : "", q.inj ? "INJ" : "", oop ? "OOP" + (drop ? " -" + drop : "") : ""],
+                      vals: played ? [q.goals, q.assists, q.cc, q.defActs, q.pos === "GK" ? q.saves : 0] : [],
+                      rtg: played ? (q.rating ?? 6.5).toFixed(1) : null,
+                      sub: on && off ? `${mn(q._onAt)}-${mn(q._offAt)}` : on ? "on " + mn(q._onAt) : off ? "off " + mn(q._offAt) : "" }; };
+                  return { name: tm[sd]?.name || "", code: codeOf(sd), cols: ["G", "A", "CC", "DC", "SV"], rows: [...start.map(q => one(q, false)), ...rest.map(q => one(q, true))] }; };
+                return reportText({ comp: compLine, home: sideOf("home"), away: sideOf("away"), goals: out.goals, status: ["Full Time", ...xs],
+                  venue: [venue || "Neutral Venue", [_v.city, venueNat].filter(Boolean).join(", ")].filter(Boolean).join(" · "),
+                  top: topMan ? `${topMan[0].fullName || topMan[0].name} (${codeOf(topMan[1])}) ${(topMan[0].rating ?? 6.5).toFixed(1)}` : null,
+                  events: evs, kicks: m.pens?.seq || [], poss: [pcH + "%", pcA + "%"],
+                  stats: [{ head: "On The Ball", rows: ON.map(stat) }, { head: "Off The Ball", rows: OFF.map(stat) }],
+                  played: m.tourn && !m.arch ? "Played Live ×" + _rc.get(rk) : "",
+                  sheets: [sheet("home"), sheet("away")], injuries: inj.map(e => ({ side: e.sd, min: e.min, add: e.add, who: e.who, dx: e.dx, len: e.len })) });
+              };
+              const ftCopyText = () => {
+                let w;
+                try { w = navigator.clipboard.writeText(ftText()); }
+                catch (e) { w = Promise.reject(e); }
+                w.then(() => setFtTxt("ok"), () => setFtTxt("fail"))
+                 .finally(() => setTimeout(() => setFtTxt(""), 2400));
+              };
+              // Command-C (Ctrl-C) copies whichever the viewer's Copy Shortcut setting names.
+              ftCopyRef.current = ftKey === "text" ? ftCopyText : ftCopy;
               // THE PAGE, REDESIGNED (user, 23-24 November 2026; design/mock/fulltime.mjs is the mock it was approved from):
               // the sidebar's language, the scorebug's slant and plates and the title face trimmed to its capitals, over the
               // page's order: the result, the timeline, the two sheets with the numbers between them, every goal. On the screen
@@ -26884,7 +27081,6 @@ export default function App() {
               const page = (k, dw, dh, shot) => {
                 const kit = { home: hClr2, away: aClr2 }, rd = { home: HC, away: AC }, tm = { home: m.hT, away: m.aT };
                 const ink = (sd) => (lumOf(kit[sd]) ?? 0) > 0.6 ? " ux-ink" : "";
-                const sn = (full, short) => splitSurname(full || short || "", short).last;
                 const plate = (sd, txt, key) => <span key={key} className={"ux-ft2-mk" + ink(sd)} style={{ background: kit[sd], "--ux-ft2-edge": rd[sd] }}><span>{txt}</span></span>;
                 const CX = dw / 2;
                 // ── THE BANNER ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -26931,10 +27127,6 @@ export default function App() {
                          style={{ top: SC0, left: sd === "home" ? CX - 18 - (c + 1) * cw : CX + 18 + c * cw, width: cw, gap: SROW - 13 }}>
                       {cols[c].map(([w, ms], i) => <div key={i} className="ux-ft2-sr"><b>{w}</b><span style={mono}>{msNodes(ms)}</span></div>)}
                     </div>)); };
-                const xs = [], pk = m.pens, agg = m.tourn?.agg || m.agg;
-                if (m.et) xs.push("AET");
-                if (pk && !pk.seq?.length) xs.push(`${pk.home}–${pk.away} Pens`);
-                if (agg) xs.push(`Agg ${out.goals.home + agg[0]}–${out.goals.away + agg[1]}`);
                 const banner = (
                   <div className="ux-ft2-ban" style={{ height: BAN }}>
                     {/* The ground's photo, or the two kits, stop short of the banner's foot under a veil that is solid there:
@@ -27026,11 +27218,6 @@ export default function App() {
                 // Off The Ball on the sheets' last lines, Possession three above their head, Momentum the rest, so the column
                 // ends with the player list however long it is.
                 const RH = 17, HH = 26, CH = 20, RULE = 7;
-                const menOf = (sd) => { const all = [...(m.s.players[sd] || []), ...(m.s.subbedOff?.[sd] || [])], bd = (q) => q._bd0 ?? q._bd ?? 0;
-                  const unused = (m.s.bench?.[sd] || []).filter(Boolean);
-                  return { start: all.filter(q => q._onAt === undefined).sort((u, v) => bd(u) - bd(v)),
-                           rest: [...all.filter(q => q._onAt !== undefined).sort((u, v) => bd(u) - bd(v)), ...unused], sat: new Set(unused) }; };
-                const MEN = { home: menOf("home"), away: menOf("away") };
                 const nStart = Math.max(MEN.home.start.length, MEN.away.start.length);
                 const nRows = Math.max(MEN.home.start.length + MEN.home.rest.length, MEN.away.start.length + MEN.away.rest.length);
                 const rowTop = (i) => HH + CH + i * RH + (i >= nStart ? RULE : 0);
@@ -27065,13 +27252,6 @@ export default function App() {
                       {rest.length > 0 && <div className="ux-ft2-rule" style={{ height: RULE }} />}
                       {rest.map((q, i) => row(q, 100 + i))}
                     </div>); };
-                const ON = [["xG", out.xgS?.home, out.xgS?.away, 2], ["Shots", out.shots.home, out.shots.away], ["On Target", out.onTarget.home, out.onTarget.away],
-                  ["Woodwork", out.woodworkSide?.home, out.woodworkSide?.away], ["Corners", out.corners.home, out.corners.away], ["Passes", out.passSide?.home, out.passSide?.away],
-                  ["Pass %", pctOf(out.passOkSide?.home, out.passSide?.home), pctOf(out.passOkSide?.away, out.passSide?.away), 0, 1], ["Carries", out.carriesSide?.home, out.carriesSide?.away],
-                  ["Offsides", out.offside?.home, out.offside?.away]];
-                const OFF = [["Saves", out.saves.home, out.saves.away], ["Blocks", out.blockedSide?.home, out.blockedSide?.away], ["Clearances", out.clearsSide?.home, out.clearsSide?.away],
-                  ["Tackles Won", out.tackleWonSide?.home, out.tackleWonSide?.away], ["Tackle %", pctOf(out.tackleWonSide?.home, out.tackleTrySide?.home), pctOf(out.tackleWonSide?.away, out.tackleTrySide?.away), 0, 1],
-                  ["Fouls", out.fouls.home, out.fouls.away], ["Yellows", out.yellows?.home, out.yellows?.away], ["Reds", out.reds?.home, out.reds?.away]];
                 const stRow = ([lab, h0, a0, dp, pc]) => { const h = num(h0), a = num(a0), mx = pc ? 100 : Math.max(h, a, 1), f = (v) => (dp ? v.toFixed(dp) : v) + (pc ? "%" : ""), hi = h > a, ai = a > h;
                   return (
                     <div key={lab} className="ux-ft2-st" style={{ height: RH }}>
@@ -27123,15 +27303,6 @@ export default function App() {
                 // what he has, and the games it costs him (engine/injury.ts injLen), ROS for one that outlasts the competition
                 // (a long injury), Doubtful for a man who played on hurt. Treated and back on costs nothing and is in the feed.
                 const tcase = (s) => String(s || "").replace(/(^|\s)\S/g, c => c.toUpperCase());
-                const inj = [];
-                for (const sd of ["home", "away"]) for (const q of [...(m.s.players[sd] || []), ...(m.s.subbedOff?.[sd] || [])]) {
-                  const nm = q.fullName || q.name;
-                  if (q.inj) { const sev = ME_INJURY.find(v => v.id === q.injSev), j = (out.injured?.[sd] || []).find(e => (e.full || e.name) === nm);
-                    inj.push({ sd, min: j?.min ?? 0, add: j?.add || 0, who: sn(nm, q.name), dx: sev ? injName(sev, q.injPart) : "Injured",
-                               len: sev?.long ? "ROS" : q.injLen ? `${q.injLen} ${q.injLen === 1 ? "Game" : "Games"}` : sev ? `${sev.dur[0]}–${sev.dur[1]} Games` : "", dbt: false }); }
-                  else if (q.hurt) inj.push({ sd, min: q.hurtMin ?? 0, add: q.hurtAdd || 0, who: sn(nm, q.name), dx: q.hurtDx || "Hurt", len: "Doubtful", dbt: true });
-                }
-                inj.sort((a, b) => a.min - b.min || a.add - b.add);
                 // Under the away side's sheet, at its width (ux-ft2-band: 470 wide, 24 apart), and only when there are any.
                 // An archived match with no goals on file (a goalless one, or one filed before goals kept their stills) has its
                 // injuries as the whole strip (user, 6 December 2026).
@@ -27220,6 +27391,8 @@ export default function App() {
                       {/* The picture, without these buttons: the page as it stands, at 1920 wide. */}
                       <button onClick={ftCopy} disabled={!!ftShot} style={{ ...btn, minWidth: 116 }}>
                         {ftCopied === "ok" ? "Copied" : ftCopied === "fail" ? "Copy Failed" : ftShot ? "Copying" : "Copy Image"}</button>
+                      <button onClick={ftCopyText} style={{ ...btn, minWidth: 108 }}>
+                        {ftTxt === "ok" ? "Copied" : ftTxt === "fail" ? "Copy Failed" : "Copy Text"}</button>
                       {m.arch ? (
                         <button onClick={meCloseArchived} style={{ ...btn, border: "none", color: "var(--ui-on-accent)", background: "var(--chrome-brand)" }}>Close</button>
                       ) : m.tourn ? (<>

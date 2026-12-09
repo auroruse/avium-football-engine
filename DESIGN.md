@@ -884,6 +884,19 @@ asked for the copied report to be fixed dimensions"): the same page as the scree
 window's zoom, carried into the copy, had drawn it 2.5% small inside its own frame; the copy now sets --app-zoom to 1
 (shot.js `vars`).
 
+**Copy Text** sits beside it (user, 8 December 2026, for the Arterra Cup, whose results go on a NationStates message
+board: "is it possible to export match reports in a fully text-based format?", "aligned like a match report", "Add a box
+around it", "Copy Text should carry everything"). `src/data/reporttext.js` writes the page as text in a drawn box, 70
+cells wide, inside `[pre]`: the competition, the result with each side's manager, code, eleven and style, the venue and
+the Top Player; the timeline with the minute and the running score down the middle, home's events to its left and
+away's to its right; the shootout the same way; Possession and the two groups of numbers side by side; a sheet a side,
+one under the other; the injuries. The momentum chart and the replays stay the picture's. Every line leaves through one
+function that cuts and pads it to the box's width, counted in cells, so no name or number of goals can bend the right
+edge ("make sure that nothing ruins the format"); `node test/reporttext.mjs` holds it to that. The older Match Report
+dialog has Copy Text too, with what its record keeps. **Copy Shortcut** in Settings (Image or Text, kept in the
+browser) names which of the two Command-C copies ("the setting's toggle should be whether Ctrl/Cmd + C copies the text
+or image match report").
+
 ### Editor
 
 For the ACU's editors and the overseer (Moukden and Kirin, 10 October 2026, over five rounds of questions; rebuilt as a
@@ -1174,6 +1187,64 @@ padding every side, 25px white outline, named by code, zipped and DMed to Kirin 
 without one.
 
 The Sheet stays in the desk for what no page does yet: new managers, conferences, and promotion by dragging rows.
+
+### Match reports in a running tournament
+
+A played match's score opens its match report while the tournament is still running (Moukden and Kirin, 9 December 2026:
+"Make match reports viewable during live tournaments"). Until then a report could be opened only from the archive, after
+the season file had been exported and filed. The score in a fixture row and a tie's box in the bracket open the full-time
+page through the archive's own opener (`meOpenArchived`), from the result the tournament holds (`tRepOpen`). A typed
+score has no report; a two-legged tie's result is the tie's and has no single match behind it.
+
+Two things had to change for that to hold for a tournament played over several days:
+
+- **A watched match keeps its whole record.** A match played live and imported came back as a scoreline, its goals and its
+  men's totals, so it had no report, in the tournament or in its season file. The import now carries what a simmed match
+  leaves: `matchRecord` in src/sim/core.ts builds the cards, each side's figures, every man's sheet and the report record
+  for both. A watched match's record also keeps the clock it was watched on (`rep.ht`, where the second half began, and
+  `rep.lag`, how far the engine's count ran ahead of the clock after each celebration), which the full-time page reads.
+- **A sheet outlives the session.** A save leaves every man's sheet out of a result (`slimResult`, for room), and nothing
+  else kept it, so a tournament reopened another day had no men to show and its season file went out without them. A
+  result now names its sheet (`pk`) and the sheet is written to IndexedDB the first time the result is saved
+  (src/data/sheetstore.js, as jobs are kept in jobstore.js). It is read back when a report opens and when a season file
+  is written (`tSheeted`). An exported tournament file carries its sheets, and importing one keeps them. A sheet goes
+  400 days after it was written.
+
+Matches played before this build keep what they had: a match watched and imported earlier has no report, and one simmed
+in an earlier session has lost its sheet.
+
+**Checked.** The type scan, the labels and `npx vite build`. Not seen in a browser, and no match was played to check it.
+
+### Qusma seeding
+
+A sixth Knockout Allocation for a tournament of groups then a knockout, beside Crossover (Moukden and Kirin, 9 December
+2026: "Implement Qusma seeding", "Qusma seeding is for Arterra too"). It is the seeding of the NationStates World Cups and
+Copas Rushmori, taken from Qusmo's guide to it, and the Arterra Cup's from 2044. `buildKnockoutQusma` in App.tsx.
+
+The bracket is the seeded one (1 against 16, 8 against 9), filled a finishing place at a time:
+
+1. The group winners are ranked against each other (points, goal difference, goals, rating) and take the top seeds.
+2. The runners-up take the next seeds. Each goes in the half its group's winner is not in, so the two meet again only in
+   the final or the third-place match, and each half's runners-up are seeded among themselves.
+3. Third-placed sides take the seeds left. Each goes in a quarter with neither of its group's two, so it meets them again
+   no sooner than a semi-final. Where several brackets do that, the best group winners get the weakest third-placed sides.
+
+A field the guide does not cover (five groups, best runners-up only, fourth places) gets the bracket with the fewest early
+rematches: a side in a slot costs more the sooner it could meet a side of its own group, one earlier rematch outweighing
+any number of later ones, and each place is given the cheapest assignment there is. The seeds are then filled from the
+last, each with the weakest side that still allows a bracket as cheap. Byes go to the top seeds, the best group winners,
+so the Byes row is hidden while Qusma is chosen. One table has no groups to keep apart and is seeded.
+
+`node test/qusma.mjs` checks the guide's own example (six groups, four third places) tie for tie, the Arterra Cup's shape,
+and on random fields of seven shapes that no runner-up shares a half with its winner and that no other sharing of the
+third places has fewer early rematches (every sharing is tried).
+
+**Fields by universe.** `src/participants.tsv` has a fifth column, WORLD, blank for Avium. A universe lists its own fields
+only. Arterra's first is the 2044 Arterra Cup (format `ac2044`): sixteen sides in the four groups Fernia drew, each side
+once against the other three, the top two of each to a Qusma-seeded knockout of single matches with a third-place match.
+Ostrovskiy hosts it: its eight grounds are in `src/stadiums.tsv`, which has a sixth column, WORLD, to the same rule, so
+loading the field deals every match one of them and gives Ostrovskiy the host's advantage, as Cortesia's eight do for the
+1936 World Cup. The dispatch's match zones (a group to a pair of grounds) are not kept: a match's ground is changed by hand.
 
 ### The ANCC
 

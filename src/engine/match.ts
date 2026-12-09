@@ -696,12 +696,20 @@ export function meMove(s, rng) {
         if (dm > sp) { dvx *= sp / dm; dvy *= sp / dm; }   // his legs are the only limit
         // ...and the line coming at him (CFG.lineStop): no quicker toward it than he can stop lineStop inside it.
         // Along it he runs as he likes; toward the goal he is attacking, between the posts, he is shooting, not stopping.
+        // A BALL AT REST NEARER THE LINE THAN THAT IS STILL HIS TO FETCH (8 December 2026). He stopped lineStop short of
+        // every line whatever lay beyond it, so a ball that came to rest within lineStop less his reach of a line, and
+        // out of that reach, could never be touched by the man it was credited to. A keeper's is credited to him out to
+        // gkKeepR and nobody presses it: traced, one threw it short, it stopped 12 cm inside his own goal line, and he
+        // stood 1.2 m from it for the 78 minutes left (NL1 1935/36 round 9, Sumerajima SIPG 0-0 Orughan FC; 65 of
+        // 19,162 filed matches had ten dead minutes or more, a few of them the whole match). Fetching one, he stops
+        // where the ball is. The brake is unchanged for a ball he has at his feet or one still rolling.
         {
-          const cap = (dl) => Math.max(0, dl - CFG.lineStop) / CFG.lineT;
-          if (dvy > 0) dvy = Math.min(dvy, cap(PITCH_W - p.y)); else if (dvy < 0) dvy = Math.max(dvy, -cap(p.y));
+          const fetch = Math.hypot(mp.bvx, mp.bvy) <= 0.5 && Math.hypot(p.x - mp.bx, p.y - mp.by) > CFG.reach * CFG.playReach;
+          const cap = (dl, bl) => Math.max(0, dl - (fetch ? Math.min(CFG.lineStop, Math.max(0, bl)) : CFG.lineStop)) / CFG.lineT;
+          if (dvy > 0) dvy = Math.min(dvy, cap(PITCH_W - p.y, PITCH_W - mp.by)); else if (dvy < 0) dvy = Math.max(dvy, -cap(p.y, mp.by));
           const gA = meGoalX(side), mouth = Math.abs(p.y - ME_HALF_W) < GOAL_HALF_W + 1;
-          if (dvx > 0 && !(mouth && gA > PITCH_L / 2)) dvx = Math.min(dvx, cap(PITCH_L - p.x));
-          else if (dvx < 0 && !(mouth && gA < PITCH_L / 2)) dvx = Math.max(dvx, -cap(p.x));
+          if (dvx > 0 && !(mouth && gA > PITCH_L / 2)) dvx = Math.min(dvx, cap(PITCH_L - p.x, PITCH_L - mp.bx));
+          else if (dvx < 0 && !(mouth && gA < PITCH_L / 2)) dvx = Math.max(dvx, -cap(p.x, mp.bx));
         }
         wx = dvx * ME_DT; wy = dvy * ME_DT;
       }

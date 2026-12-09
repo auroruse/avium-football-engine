@@ -24,7 +24,7 @@ export const DOCS = [
       { dl: [
         ["1 Sections", "Registry, Competitions and Tournaments, and Editor for a signed-in editor."],
         ["2 Search", "Finds nations, clubs, players, managers and competitions by the start of any word in the name, and a side by its code. The arrow keys move through the results and Enter opens one."],
-        ["3 Settings", "The colour theme, the Universe switch and this Documentation. Kirin's menu also has Viewer Mode, which shows the app as someone signed out sees it."],
+        ["3 Settings", "The colour theme, the Universe switch, Copy Shortcut (whether Command-C at Full Time copies the picture or the text) and this Documentation. Kirin's menu also has Viewer Mode, which shows the app as someone signed out sees it."],
         ["4 Sign In", "With a GitHub account, for Avium's editors. Signed in, an editor has Requests and the Cart beside it: what is waiting on an answer, and the changes not yet saved. See Editing."],
         ["5 Play Match", "Opens the match screen. See Matches."],
         ["6 Page Bar", "Names the page you are on and lists the section's pages as tabs. On a page about one club, nation, player, manager or competition it starts with that name, and with the step above it where there is one: a club's nation, a player's club."],
@@ -35,7 +35,7 @@ export const DOCS = [
         "Press Play Match, on the right of the top bar.",
         "Pick two sides by searching for their names, or press the die for a random one.",
         "Press Kick Off to watch it, about fifteen minutes at normal speed, or Sim To End for the result at once.",
-        "At Full Time, Copy Image puts the whole match on the clipboard as a picture.",
+        "At Full Time, Copy Image puts the whole match on the clipboard as a picture, and Copy Text puts it there as text in a drawn box for a message board.",
       ] },
       "A friendly starts on neutral ground with injuries on, and goes to extra time and penalties if it ends level.",
     ] },
@@ -151,12 +151,12 @@ export const DOCS = [
     { id: "full-time", title: "Full Time", body: [
       "Full Time puts the whole match on one page, made to be screenshotted. The result sits in big type over the whole of the ground's photograph, uncropped. Down the middle come the theme's competition mark, drawn large over a tournament's fixture, then the competition and round, the score level with the names, FULL TIME level with the managers, Pens, AET or Agg where they apply, and the ground. Each side has its code, its eleven's rating, its shape, and its manager with his style.",
       "Below come the timeline of cards, injuries and missed or saved penalties, then both team sheets, with every player's figures and the minute each substitute came on or went off. The match's top player has a star by his name. Then the momentum chart, with the minute of every goal, over possession and seventeen more numbers, and every goal along the bottom, replayed on hover.",
-      "Copy Image, or Command-C (Ctrl-C) with nothing selected, puts the page on the clipboard as a 1920 by 1310 picture, ready to paste into Discord. A friendly then offers New and Replay, and a tournament's fixture Import, Replay and Abandon.",
+      "Copy Image, or Command-C (Ctrl-C) with nothing selected, puts the page on the clipboard as a 1920 by 1310 picture, ready to paste into Discord. Copy Text puts the same report there as text: the result, the timeline, the shootout, the numbers, both sheets and the injuries in a drawn box, wrapped in [pre] so a message board shows it in a fixed-width face. Copy Shortcut in Settings names which of the two Command-C copies. A friendly then offers New and Replay, and a tournament's fixture Import, Replay and Abandon.",
     ] },
   ] },
   { id: "tournaments", title: "Tournaments", sections: [
     { id: "saved", title: "Saved Tournaments", body: [
-      "Tournaments are kept in this browser and save themselves a moment after every change. Saved lists them newest first, with the stage each has reached, its leader or winner and the matches played. Each row has Rename, Copy, Export and Delete, and New Tournament and Import are in the page bar.",
+      "Tournaments are kept in this browser and save themselves a moment after every change. Saved lists them newest first, with the stage each has reached, its leader or winner and the matches played. Each row has Rename, Copy, Export and Delete, and New Tournament and Import are in the page bar. An exported tournament carries its match reports with it.",
       "An exported tournament is a file another browser can import. A tournament copies its sides' squads when it is made, so later changes to a squad never reach it.",
     ] },
     { id: "formats", title: "Formats", body: [
@@ -169,7 +169,8 @@ export const DOCS = [
         ["Drawn Swiss", "A Swiss whose whole schedule is drawn before a ball is kicked. Each group is cut into pots by rating, one pot for every two rounds, and every side plays two from each pot, its own included, one at home and one away. Every side hosts half its matches and never plays three at home or three away in a row."],
         ["Group Allocation", "As Drawn, Seed (snake order by rating), Random, By Hand or Draw."],
         ["Knockout", "Single or double elimination, with a third-place match, two legs with away goals, a reset match, and byes by ranking or by hand. First Round Only stops it after its first round, the Playoff: every winner goes through and there is no champion."],
-        ["Knockout Allocation", "Seed, Random, By Hand, Draw or Crossover. Crossover pairs group winners with other groups' runners-up (1A against 2B), and works when exactly the top two of an even number of groups go through."],
+        ["Knockout Allocation", "Seed, Random, By Hand, Draw, Crossover or Qusma. Crossover pairs group winners with other groups' runners-up (1A against 2B), and works when exactly the top two of an even number of groups go through."],
+        ["Qusma", "Seeds the bracket so that sides from one group meet again as late as it allows. The group winners are ranked against each other and take the top seeds. Each runner-up goes in the half its group's winner is not in, and each half's runners-up are seeded among themselves. A third-placed side goes in a quarter with neither of its group's two, and the best group winners get the weakest of them. Byes go to the best group winners. It works with any number of groups."],
       ] },
       "The Format panel shows one stage at a time, as tabs: Groups (League, with one group), Knockout and Match Rules. A stage's tab holds everything about that stage: how it is played, who goes through, its zones and tiebreakers, and its home advantage.",
       "Sides has two tabs: Picked, the sides in it by league, each with a cross to take it out, and By League, every league to pick from, a whole league at once or its top few by rating.",
@@ -226,6 +227,7 @@ export const DOCS = [
       "A running tournament has four pages: Overview (the stage, its fixtures and its leaders, and a summary once it is over), Fixtures, Player Stats and Rules, where the tiebreakers and home advantage can still change and Rebuild recounts the tables and player figures.",
       "Group matches open a round at a time; a knockout tie opens once both its sides are known. Each match has Sim, to play it out at once, Score, to type a result, and Live, to watch it in Play Match. A typed score is played out with scorers to match, and a level knockout score goes to extra time and then penalties.",
       "A played match can be edited or deleted. Deleting a knockout result clears the rounds after it, and editing one clears them only if the winner changes.",
+      "A played match's score opens its match report, in the fixtures and in the bracket: the full-time page as it stood when the match ended, whether it was simmed or watched. A typed score has no report, and a two-legged tie has none.",
       { dl: [
         ["Sim Round", "Plays every match left in the round."],
         ["Sim All", "Plays on until the end, or to a round that still has to be drawn."],

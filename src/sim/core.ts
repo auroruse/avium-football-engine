@@ -479,6 +479,12 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   meFinalise(st);
   globalThis.__mgrLog?.(out.mgrLog || null);            // a harness reading the dugout log (the result does not carry it)
   globalThis.__simOut?.(out);                           // ...or the match's own counters (test/lab.mjs: corners, shots)
+  return { ftHome: ftH, ftAway: ftA, et, pen, ...matchRecord(st, out, mom, repEtAt), ...(gs.length ? { gs } : null) };
+}
+// WHAT A RESULT KEEPS OF A FINISHED MATCH BEYOND ITS SCORE: the cards, each side's figures, the goals, every man's sheet and
+// the report record (repOf). One function for a match played headless (above) and one watched in the app and imported
+// into its tournament (App.tsx meReport), so both leave the same record and both open the same full-time page.
+export function matchRecord(st, out, mom, etAt) {
   const allP = (sd) => [...st.players[sd], ...((st.subbedOff && st.subbedOff[sd]) || [])];
   // A second yellow shows up in the engine as a red on a man already booked, so it is counted rather
   // than reported -- accumulateMatchStats needs it separately for the suspension rules.
@@ -500,13 +506,12 @@ export function simPositionalMatch(rng, homeSkill, awaySkill, forceResult, homeS
   const pt = (out.poss.home + out.poss.away) || 1;
   const teamOf = (sd) => ({ sh: out.shots[sd], sot: out.onTarget[sd], xg: Math.round(out.xgS[sd] * 100) / 100,
     poss: Math.round(100 * out.poss[sd] / pt), cor: out.corners[sd], fls: out.fouls[sd], pas: out.passSide[sd], pok: out.passOkSide[sd] });
-  return { ftHome: ftH, ftAway: ftA, et, pen,
-           cards: { home: cardsOf("home"), away: cardsOf("away") },
+  return { cards: { home: cardsOf("home"), away: cardsOf("away") },
            team: { home: teamOf("home"), away: teamOf("away") },
            scorers: out.scorers || { home: [], away: [] },
            ogs: out.ogs || { home: [], away: [] },
            playerData: { home: allP("home").map(pdOf), away: allP("away").map(pdOf) },
-           rep: repOf(st, out, mom, repEtAt, pdOf), ...(gs.length ? { gs } : null) };
+           rep: repOf(st, out, mom, etAt, pdOf) };
 }
 
 // THE ONE DOOR INTO THE ENGINE FROM ANOTHER THREAD. Everything a fixture needs arrives as plain
