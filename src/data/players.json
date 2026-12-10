@@ -1202,7 +1202,7 @@
 {"id":"p1223","name":"Vitali KOROVIN","nat":"RUD","ovr":79,"born":"1911-05-14","pos":["RM","RWB"],"badges":["tightmarker:2"]},
 {"id":"p1224","name":"Kakha KVERNADZE","nat":"RUD","ovr":77,"born":"1907-02-13","pos":["LM","CM"],"badges":["blocker:2"]},
 {"id":"p1225","name":"Hayk KHITARYAN","nat":"RUD","ovr":78,"born":"1910-01-31","pos":["CM"],"badges":["interceptor:2"]},
-{"id":"p1226","name":"Denis KUZNETSOV","nat":"RUD","ovr":90,"born":"1904-08-07","pos":["AM","ST"],"badges":["rapid:1","quickstep:1","poacher:2"]},
+{"id":"p1226","name":"Denis KUZNETSOV","nat":"RUD","ovr":90,"born":"1904-08-07","pos":["AM","ST"],"badges":["rapid:2","quickstep:2","poacher:2"]},
 {"id":"p1227","name":"Karel ČERNÝ","nat":"RUD","ovr":78,"born":"1913-01-30","pos":["ST"],"badges":["trickster"]},
 {"id":"p1228","name":"Mona ZHURAVLYOV","nat":"RUD","ovr":73,"born":"1908-09-12","pos":["GK"],"badges":["commanding"]},
 {"id":"p1229","name":"Toivo GRIGOROVIC","nat":"RUD","ovr":77,"born":"1908-05-02","pos":["CB","LWB"],"badges":["crosser:2"]},
