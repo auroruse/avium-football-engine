@@ -2413,6 +2413,13 @@ plan a club runs on what its figures suggest.
    not in the squad and not retiring, a keeper's place only to a keeper. A man whose nation has nobody to replace him (or
    no spare keeper) plays on.
 
+**Benches** (Moukden and Kirin, 11 December 2026: "the bench players are too far below the starters, so a lot of transfers
+are detrimental for them. Upgrade them (manipulate rating changelog to match appropriately) on the condition that they
+don't make their national team"): `node test/offseason.mjs benchlift WORK`. NPC benches sat 5.6 under their elevens against
+3 to 5 in the editors' leagues. Each NPC bench man closes three quarters of the way to his eleven's average less 4, never to
+his national squad's weakest man in his line, and a man in a national squad not at all; his changelog rows move with him.
+Run once on 11 December: 524 men, the gap 5.6 to 4.0.
+
 **Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
 (BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,
 requests.json the offers. A call-up and a retirement write no trades row. Then records export and check.

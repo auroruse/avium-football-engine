@@ -650,6 +650,50 @@ if (cmd === "run") {
   process.exit(0);
 }
 
+// ── BENCHLIFT: NPC BENCHES BROUGHT UP TOWARD THEIR ELEVENS ───────────────────────────────────────────────────────────
+// Moukden and Kirin, 11 December 2026: "throughout a lot of NPCs clubs, the bench players are too far below the starters, so
+// a lot of transfers are detrimental for them. Upgrade them (manipulate rating changelog to match appropriately) on the
+// condition that they don't make their national team." Measured that day: NPC benches sat 5.6 under their elevens, editors'
+// leagues 3 to 5 (NL2 4.0, Allskyärnskan 3.7). Each man on an NPC bench closes three quarters of the way to his eleven's
+// average less 4, never to his national squad's weakest man in his line or past it, and a man in a national squad not at
+// all. His changelog rows move with him, so his history ends on his new figure as if he had always been that good.
+if (cmd === "benchlift") {
+  const dry = REST.includes("--dry") || ARG === "--dry", TARGET = 4, CLOSE = 0.75;
+  const capped = new Set(), natMin = new Map();
+  for (const t of rec.teams.filter(t => t.file === "AVIUM")) { const m = {};
+    for (const v of t.squad) { const id = idOf(v), p = id && P.get(id); if (!p) continue; capped.add(id); const g = grp(p.pos); m[g] = Math.min(m[g] ?? 99, p.ovr); }
+    natMin.set(t.nation, m); }
+  const lift = new Map(); let held = 0;
+  for (const t of npcTeams) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean);
+    if (!xi.length) continue; const xm = mean(xi.map(id => P.get(id).ovr));
+    for (const id of sq.slice(11).filter(Boolean)) { const p = P.get(id); if (!p || capped.has(id) || collegeMen.has(id) || p.retired) continue;
+      const gap = xm - TARGET - p.ovr; if (gap <= 0) continue;
+      let d = Math.round(CLOSE * gap); const cap = natMin.get(p.nat)?.[grp(p.pos)];
+      if (cap != null && p.ovr + d > cap - 1) { held++; d = Math.max(0, cap - 1 - p.ovr); }
+      if (d > 0) lift.set(id, { d, club: t.name.trim(), name: p.name, from: p.ovr, to: p.ovr + d }); } }
+  // The records, through the draft so traits follow the rating as they do for any change.
+  let d = null; for (const [id, x] of lift) d = draftWith(d, rec, id, { ovr: x.to }, "players");
+  const next = applyDraft(rec, d);
+  // The changelog: every row of a lifted man, by his id (by name where an old row has none), moved by his lift.
+  const CL = join(ROOT, "public/avium/pstats/changelog.tsv"), lines = readFileSync(CL, "utf8").split("\n"), head = lines[0].split("\t");
+  const ci = (k) => head.indexOf(k), iO = ci("OLD"), iN = ci("NEW"), iR = ci("RID"), iP = ci("PLAYER");
+  const byName = new Map([...lift].map(([id, x]) => [nameKey(x.name), id])); let rows = 0; const shifted = new Set();
+  for (let i = 1; i < lines.length; i++) { if (!lines[i]) continue; const c = lines[i].split("\t");
+    const id = c[iR] ? (lift.has(c[iR]) ? c[iR] : null) : byName.get(nameKey(c[iP]));
+    if (!id) continue; const x = lift.get(id); c[iO] = String(+c[iO] + x.d); c[iN] = String(+c[iN] + x.d); lines[i] = c.join("\t"); rows++; shifted.add(id); }
+  const by = new Map(); for (const x of lift.values()) by.set(x.d, (by.get(x.d) || 0) + 1);
+  console.log(`${lift.size} men lifted (${[...by].sort((a, b) => a[0] - b[0]).map(([k, v]) => `+${k} x${v}`).join(", ")}), ${held} held under their national squads; ${rows} changelog rows moved for ${shifted.size} men`);
+  const gapOf = (players) => { const PP = new Map(players.map(p => [p.id, p])), g = [];
+    for (const t of npcTeams) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean), bn = sq.slice(11).filter(Boolean);
+      if (xi.length && bn.length) g.push(mean(xi.map(id => PP.get(id).ovr)) - mean(bn.map(id => PP.get(id).ovr))); } return mean(g); };
+  console.log(`NPC bench under its eleven: ${gapOf(rec.players).toFixed(2)} -> ${gapOf(next.players).toFixed(2)}`);
+  if (process.env.BL_TOP) for (const [id, x] of [...lift].sort((a, b) => b[1].d - a[1].d).slice(0, +process.env.BL_TOP)) console.log(`  ${x.club}: ${x.name} ${x.from} -> ${x.to}, ${ageNow(P.get(id))}`);
+  if (!dry) { writeFileSync(join(ROOT, "src/data/players.json"), dumpRecords(next.players)); writeFileSync(CL, lines.join("\n"));
+    wj("benchlift.json", Object.fromEntries(lift)); }
+  else console.log("(dry run: nothing written)");
+  process.exit(0);
+}
+
 // ── REROOM: OPEN OFFSEASON OFFERS GIVEN THE RELEASES THEY NEED ───────────────────────────────────────────────────────
 // For offers already filed: every open one from the offseason window whose NPC club would be overfull gets its releases,
 // then each is checked as an accept would check it.

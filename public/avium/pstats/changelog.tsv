@@ -14454,7 +14454,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	World Cup	Abdullah Çakır	SEL	FWD	70	69		p9606
 1924	World Cup	Ahmet Aydin	SEL	GK	63	66		p0801
 1924	World Cup	Ahmet Ekşi̇	SEL	GK	56	59		p7957
-1924	World Cup	Alparslan Kiliçarslan	SEL	DEF	66	68		p7368
+1924	World Cup	Alparslan Kiliçarslan	SEL	DEF	67	69		p7368
 1924	World Cup	Cevdet Akgül	SEL	DEF	61	64		p7923
 1924	World Cup	Darven Miçkas	SEL	MID	68	70		p1298
 1924	World Cup	Doğan Oral	SEL	MID	61	64		p7941
@@ -14933,7 +14933,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	nl2	Yūshin Takamura	CHU	MID	61	64		p3307
 1924	nl2	Alberto Della Torre	HEI	MID	57	56		p12316
 1924	nl2	Fusakichi Ueda	HEI	GK	61	60		p11904
-1924	nl2	Hisayuki Okuno	HEI	MID	50	53		p3655
+1924	nl2	Hisayuki Okuno	HEI	MID	54	57		p3655
 1924	nl2	Itsuki Tsukahara	HEI	FWD	53	56		p3637
 1924	nl2	Katsura Mitsumori	HEI	DEF	56	59		p3553
 1924	nl2	Masato Hirayama	HEI	MID	68	69		p3490
@@ -15360,7 +15360,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	World Cup	Marshall Montgomery	SAL	DEF	73	74		p10184
 1925	World Cup	Ahmet Aydin	SEL	GK	66	68		p0801
 1925	World Cup	Ahmet Ekşi̇	SEL	GK	59	62		p7957
-1925	World Cup	Alparslan Kiliçarslan	SEL	DEF	68	69		p7368
+1925	World Cup	Alparslan Kiliçarslan	SEL	DEF	69	70		p7368
 1925	World Cup	Cevdet Akgül	SEL	DEF	64	67		p7923
 1925	World Cup	Darven Miçkas	SEL	MID	70	71		p1298
 1925	World Cup	Doğan Oral	SEL	MID	64	71		p7941
@@ -15440,7 +15440,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	World Cup	Rudy Gizinski	SYL	DEF	72	75		p1422
 1925	World Cup	Teofil Urbaś	SYL	FWD	73	74		p9391
 1925	World Cup	Toma Piecha	SYL	MID	67	69		p1428
-1925	World Cup	András Kelemen	TUR	MID	71	73		p2365
+1925	World Cup	András Kelemen	TUR	MID	74	76		p2365
 1925	World Cup	Benedek Jámbor	TUR	MID	78	77		p8684
 1925	World Cup	Egon Kaszás	TUR	DEF	77	75		p8680
 1925	World Cup	Flórián Losonczy	TUR	FWD	72	73		p4138
@@ -15812,7 +15812,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	nl2	Akira Kinoshita	IFK	MID	60	63		p12817
 1925	nl2	Eiichi Fujimori	IFK	FWD	57	66		p2376
 1925	nl2	Eisuke Tatebayashi	IFK	MID	62	66		p3322
-1925	nl2	Hisayuki Okuno	IFK	MID	53	56		p3655
+1925	nl2	Hisayuki Okuno	IFK	MID	57	60		p3655
 1925	nl2	Kanji Tsukibara	IFK	MID	62	64		p12805
 1925	nl2	Mizuki Hoshizaki	IFK	FWD	56	71		p3398
 1925	nl2	Nobuhiko Segawa	IFK	MID	55	58		p3717
@@ -16258,7 +16258,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	World Cup	Vsevolod Krestovsky	RUD	MID	67	69		p1222
 1926	World Cup	Ahmet Aydin	SEL	GK	68	71		p0801
 1926	World Cup	Ahmet Ekşi̇	SEL	GK	62	65		p7957
-1926	World Cup	Alparslan Kiliçarslan	SEL	DEF	69	70		p7368
+1926	World Cup	Alparslan Kiliçarslan	SEL	DEF	70	71		p7368
 1926	World Cup	Bahadır Ersoy	SEL	MID	66	68		p8038
 1926	World Cup	Cevdet Akgül	SEL	DEF	67	69		p7923
 1926	World Cup	Darven Miçkas	SEL	MID	71	72		p1298
@@ -16324,7 +16324,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	World Cup	Manfred Rosner	SYL	FWD	70	72		p10631
 1926	World Cup	Rudy Gizinski	SYL	DEF	75	78		p1422
 1926	World Cup	Toma Piecha	SYL	MID	69	71		p1428
-1926	World Cup	András Kelemen	TUR	MID	73	74		p2365
+1926	World Cup	András Kelemen	TUR	MID	76	77		p2365
 1926	World Cup	Egon Kaszás	TUR	DEF	75	74		p8680
 1926	World Cup	Flórián Balassa	TUR	MID	77	78		p8698
 1926	World Cup	Flórián Losonczy	TUR	FWD	73	74		p4138
@@ -16651,7 +16651,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	nl2	Bilan Terauchi	IFK	DEF	60	63		p1389
 1926	nl2	Eisuke Tatebayashi	IFK	MID	66	68		p3322
 1926	nl2	Hidenori Nishizawa	IFK	MID	55	58		p3635
-1926	nl2	Hisayuki Okuno	IFK	MID	56	59		p3655
+1926	nl2	Hisayuki Okuno	IFK	MID	60	63		p3655
 1926	nl2	Kaname Yokote	IFK	FWD	57	67		p3730
 1926	nl2	Kaoru Nishimori	IFK	MID	55	58		p3575
 1926	nl2	Kazutoshi Hōjō	IFK	MID	52	55		p3457
@@ -16788,7 +16788,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	nl2	Kiyotaka Munemasa	SSG	DEF	60	63		p3646
 1926	nl2	Musashi Tatsunami	SSG	MID	61	64		p7427
 1926	nl2	Naoto Kasugai	SSG	GK	61	64		p3270
-1926	nl2	Nobuo Takeshima	SSG	FWD	58	68		p3746
+1926	nl2	Nobuo Takeshima	SSG	FWD	59	69		p3746
 1926	nl2	Nobuyoshi Takeshita	SSG	MID	53	56		p3584
 1926	nl2	Sakuji Morooka	SSG	FWD	62	64		p3593
 1926	nl2	Shin Ebihara	SSG	DEF	58	61		p3406
@@ -17138,7 +17138,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Zebulon Jackson	SAL	MID	73	74		p10191
 1927	World Cup	Ahmet Aydin	SEL	GK	71	73		p0801
 1927	World Cup	Ahmet Ekşi̇	SEL	GK	65	67		p7957
-1927	World Cup	Alparslan Kiliçarslan	SEL	DEF	70	71		p7368
+1927	World Cup	Alparslan Kiliçarslan	SEL	DEF	71	72		p7368
 1927	World Cup	Bahadır Ersoy	SEL	MID	68	69		p8038
 1927	World Cup	Cevdet Akgül	SEL	DEF	69	71		p7923
 1927	World Cup	Darven Miçkas	SEL	MID	72	73		p1298
@@ -17209,7 +17209,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Piotr Hajduk	SYL	MID	70	71		p9394
 1927	World Cup	Toma Piecha	SYL	MID	71	72		p1428
 1927	World Cup	Albert Aczél	TUR	MID	81	80		p8693
-1927	World Cup	András Kelemen	TUR	MID	74	75		p2365
+1927	World Cup	András Kelemen	TUR	MID	77	78		p2365
 1927	World Cup	Attila Hegedűs	TUR	MID	74	76		p1246
 1927	World Cup	Csaba Mészáros	TUR	MID	77	76		p8696
 1927	World Cup	Flórián Balassa	TUR	MID	78	80		p8698
@@ -17229,7 +17229,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Diego Montenegro	VIC	DEF	74	75		p3449
 1927	World Cup	Egeo Scalera	VIC	MID	76	77		p2429
 1927	World Cup	Gino Mazzola	VIC	MID	83	82		p9061
-1927	World Cup	Ludovico Riggio	VIC	MID	75	76		p2453
+1927	World Cup	Ludovico Riggio	VIC	MID	76	77		p2453
 1927	World Cup	Luigi Savoca	VIC	FWD	79	80		p9069
 1927	World Cup	Onorato Salamone	VIC	MID	79	80		p9070
 1927	World Cup	Angelino Brontesi	VIC	DEF	77	80		p10608
@@ -17587,7 +17587,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	nl2	Bilan Terauchi	IFK	DEF	63	65		p1389
 1927	nl2	Eisuke Tatebayashi	IFK	MID	68	70		p3322
 1927	nl2	Hidenori Nishizawa	IFK	MID	58	61		p3635
-1927	nl2	Hisayuki Okuno	IFK	MID	59	62		p3655
+1927	nl2	Hisayuki Okuno	IFK	MID	63	66		p3655
 1927	nl2	Iwasaki Masayuki	IFK	MID	56	59		p8120
 1927	nl2	Kaoru Nishimori	IFK	MID	58	61		p3575
 1927	nl2	Kazutoshi Hōjō	IFK	MID	55	58		p3457
@@ -17602,7 +17602,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	nl2	Takahiro Chikaraishi	IFK	DEF	56	59		p3634
 1927	nl2	Tarō Akashiba	IFK	DEF	55	58		p3627
 1927	nl2	Tomoyuki Akizuki	IFK	DEF	68	70		p3531
-1927	nl2	Tsutomu Arisaka	IFK	FWD	57	67		p3500
+1927	nl2	Tsutomu Arisaka	IFK	FWD	60	70		p3500
 1927	nl2	Unosuke Kameyama	IFK	MID	64	66		p7846
 1927	nl2	Yūhei Samukawa	IFK	FWD	55	58		p3443
 1927	nl2	Eeriks Uđđi	KAM	MID	69	70		p3881
@@ -18093,7 +18093,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Pater Dyrda	SYL	MID	66	68		p1439
 1928	World Cup	Piotr Hajduk	SYL	MID	71	72		p9394
 1928	World Cup	Toma Piecha	SYL	MID	72	73		p1428
-1928	World Cup	András Kelemen	TUR	MID	75	76		p2365
+1928	World Cup	András Kelemen	TUR	MID	78	79		p2365
 1928	World Cup	Attila Hegedűs	TUR	MID	76	78		p1246
 1928	World Cup	Flórián Balassa	TUR	MID	80	81		p8698
 1928	World Cup	Gergő Tóth	TUR	DEF	72	74		p1244
@@ -18444,7 +18444,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	nl2	Eiichi Fujimori	IFK	FWD	66	69		p2376
 1928	nl2	Eisuke Tatebayashi	IFK	MID	70	72		p3322
 1928	nl2	Hidenori Nishizawa	IFK	MID	61	64		p3635
-1928	nl2	Hisayuki Okuno	IFK	MID	62	65		p3655
+1928	nl2	Hisayuki Okuno	IFK	MID	66	69		p3655
 1928	nl2	Iwasaki Masayuki	IFK	MID	59	62		p8120
 1928	nl2	Kaoru Nishimori	IFK	MID	61	64		p3575
 1928	nl2	Kazuma Shiomi	IFK	MID	63	66		p3696
@@ -19258,7 +19258,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1929	nl2	Hidenori Nishizawa	IFK	MID	64	67		p3635
 1929	nl2	Hiroki Tsugawa	IFK	MID	62	65		p3705
 1929	nl2	Hisashi Endō	IFK	MID	61	64		p3497
-1929	nl2	Hisayuki Okuno	IFK	MID	65	67		p3655
+1929	nl2	Hisayuki Okuno	IFK	MID	69	71		p3655
 1929	nl2	Iwasaki Masayuki	IFK	MID	62	64		p8120
 1929	nl2	Kaoru Nishimori	IFK	MID	64	66		p3575
 1929	nl2	Kazuma Shiomi	IFK	MID	66	68		p3696
@@ -19863,7 +19863,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1930	World Cup	Íker Olabarría	ASK	MID	78	81		p1088
 1930	nl1	Liam Bopp	KAN	DEF	75	76		p1271
 1930	nl1	Masanori Hirose	KAN	MID	70	68		p3598
-1930	nl1	Nikhil Chatterjee	KAN	DEF	65	66		p1475
+1930	nl1	Nikhil Chatterjee	KAN	DEF	66	67		p1475
 1930	nl1	Psote Neferhotep	KAN	MID	74	75		p1507
 1930	nl1	Reinhardt Auerbach	KAN	GK	74	73		p3485
 1930	nl1	Sagip Gatmaitan	KAN	DEF	77	76		p1352
@@ -20848,7 +20848,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1931	nl2	Tetsuya Kazehaya	ASH	DEF	70	73		p5724
 1931	nl2	Toshikazu Mitsuya	ASH	MID	72	75		p5573
 1931	nl2	Toshiyuki Ōgaki	ASH	DEF	67	70		p3704
-1931	nl2	Tsutomu Arisaka	ASH	FWD	67	68		p3500
+1931	nl2	Tsutomu Arisaka	ASH	FWD	70	71		p3500
 1931	nl2	Tsutomu Misawa	ASH	MID	66	68		p3693
 1931	nl2	Yasuhiro Furuhashi	ASH	DEF	72	75		p7853
 1931	nl2	Yasunobu Narita	ASH	FWD	69	71		p3732
@@ -20893,7 +20893,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1931	nl2	Hayate Togakure	IFK	FWD	68	71		p5690
 1931	nl2	Hidetaka Kuribayashi	IFK	DEF	69	72		p3692
 1931	nl2	Isamu Kotobuki	IFK	MID	67	70		p3523
-1931	nl2	Kagetsuna Yugami	IFK	FWD	70	73		p5430
+1931	nl2	Kagetsuna Yugami	IFK	FWD	74	77		p5430
 1931	nl2	Katsumasa Ōmori	IFK	MID	67	70		p3727
 1931	nl2	Keigo Katsuragi	IFK	DEF	65	68		p3321
 1931	nl2	Kōhei Itagaki	IFK	MID	67	70		p3663
@@ -20912,7 +20912,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1931	nl2	Fumito Katagiri	KAM	FWD	73	75		p3274
 1931	nl2	Fumiya Habiro	KAM	FWD	70	72		p3639
 1931	nl2	Hidenori Nishizawa	KAM	MID	69	71		p3635
-1931	nl2	Hisayuki Okuno	KAM	MID	67	68		p3655
+1931	nl2	Hisayuki Okuno	KAM	MID	71	72		p3655
 1931	nl2	Keisuke Nozawa	KAM	MID	72	74		p3329
 1931	nl2	Kōichi Shimonaga	KAM	GK	69	72		p3333
 1931	nl2	Masaru Niinuma	KAM	MID	68	70		p3571
@@ -20929,7 +20929,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1931	nl2	Kōichi Ide	KAN	MID	69	72		p5263
 1931	nl2	Masanori Hirose	KAN	MID	68	66		p3598
 1931	nl2	Naoya Kumazawa	KAN	FWD	66	69		p3643
-1931	nl2	Nikhil Chatterjee	KAN	DEF	66	67		p1475
+1931	nl2	Nikhil Chatterjee	KAN	DEF	67	68		p1475
 1931	nl2	Psote Neferhotep	KAN	MID	75	76		p1507
 1931	nl2	Reinhardt Auerbach	KAN	GK	73	72		p3485
 1931	nl2	Ryōhei Ikegaya	KAN	DEF	67	70		p3407
@@ -21365,7 +21365,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	nl2	Kazutoshi Hōjō	IFK	DEF	68	69		p3457
 1934	nl2	Takahiro Chikaraishi	IFK	DEF	67	68		p3634
 1934	nl2	Ren Ikegami	BGE	GK	73	74		p3435
-1934	nl2	Toshiya Kogure	BGE	DEF	70	71		p3442
+1934	nl2	Toshiya Kogure	BGE	DEF	71	72		p3442
 1934	nl2	Hoàng Ly Ngô	RYO	MID	77	78		p1490
 1934	nl2	Eren Peretz	RYO	MID	74	75		p1675
 1934	nl2	Kentarō Ishizuka	RYO	DEF	71	72		p3474
@@ -22025,7 +22025,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Otto Manteuffel	LVO	MID	70	71		p1551
 1934	Nations League	Reinhold Von Ungern	LVO	MID	71	70		p1561
 1934	Nations League	Ulrik Zilinkas	LVO	MID	73	74		p1550
-1934	Nations League	Woldemar Wrangell	LVO	FWD	67	68		p1563
+1934	Nations League	Woldemar Wrangell	LVO	FWD	68	69		p1563
 1934	Hagbia Haleumi Hashiboniti	Itamar Ben-Zaken	MGN	MID	63	61		p3757
 1934	Hagbia Haleumi Hashiboniti	Erez Malka	MGN	FWD	63	62		p3759
 1934	Hagbia Haleumi Hashiboniti	Kyrillos Sennefer	MGN	DEF	64	63		p3756
@@ -22040,7 +22040,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Eben Nageak	BRE	DEF	63	62		p1853
 1934	Nations League	Feoktist Shishkoff	BRE	FWD	62	63		p1869
 1934	Nations League	Katlian Kadashan	BRE	MID	67	66		p1857
-1934	Nations League	Levi Kignak	BRE	FWD	64	63		p1859
+1934	Nations League	Levi Kignak	BRE	FWD	68	67		p1859
 1934	Nations League	Nanuq Oyagak	BRE	MID	68	67		p1855
 1934	Nations League	Piquk Ipalook	BRE	DEF	63	64		p1852
 1934	Nations League	Qillaq Nutaaq	BRE	MID	62	61		p1866
@@ -22116,7 +22116,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Platon Denisov	PER	FWD	65	66		p1716
 1934	Nations League	Sevastyan Roshchin	PER	FWD	70	71		p1715
 1934	Nations League	Matěj Skočdopole	MIR	DEF	72	69		
-1934	Nations League	Vilém Zlatohlavý	MIR	FWD	70	67		p3210
+1934	Nations League	Vilém Zlatohlavý	MIR	FWD	73	70		p3210
 1934	Nations League	Radim Vohánka	MIR	MID	69	70		p3203
 1934	Nations League	Aleš Nejezchleb	MIR	FWD	69	68		p3204
 1934	Nations League	Dušan Tóth	MIR	DEF	69	68		
@@ -22188,10 +22188,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Club World Cup	Flórián Losonczy	TTK	FWD	73	72		p4138
 1934	Club World Cup	Péter Mákos	TTK	DEF	69	70		p4131
 1934	Club World Cup	Valter Fehér	TTK	FWD	70	69		p4143
-1934	Club World Cup	Ákos Tanyasi	TTK	DEF	68	67		p4132
+1934	Club World Cup	Ákos Tanyasi	TTK	DEF	69	68		p4132
 1934	Nations League	István Magvasi	TUR	FWD	74	76		p4137
 1934	Nations League	Zsolt Vadász	TUR	FWD	73	74		p4121
-1934	Club World Cup	Evgeny Pletnev	UKA	MID	69	68		p3223
+1934	Club World Cup	Evgeny Pletnev	UKA	MID	70	69		p3223
 1934	Club World Cup	Lavr Vronsky	UKA	MID	73	74		p3216
 1934	Club World Cup	Osip Yudin	UKA	FWD	71	72		p3219
 1934	Nations League	Bienvenu Wongo	VAN	FWD	46	43		p2209
@@ -22338,7 +22338,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Sheng Huang	FUR	MID	78	79		p1526
 1934	Nations League	Yang Chen	FUR	GK	73	74		p1521
 1934	Nations League	Zemin Mao	FUR	FWD	77	78		p1530
-1934	Elvesterian Premier League	András Kelemen	GAL	DEF	76	74		p2365
+1934	Elvesterian Premier League	András Kelemen	GAL	DEF	79	77		p2365
 1934	Elvesterian Premier League	Ayato Hachikawa	GAL	MID	76	77		p2360
 1934	Elvesterian Premier League	Ellis West	GAL	FWD	79	80		p2362
 1934	Elvesterian Premier League	Findlay Brodick	GAL	FWD	77	75		p2361
@@ -22380,8 +22380,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Club World Cup	Emil Lehner	INT	FWD	77	75		p3174
 1934	Club World Cup	Ettore Longobardi	INT	MID	76	73		p3178
 1934	Club World Cup	Jack Kershaw	INT	DEF	75	73		p3176
-1934	Club World Cup	Rafferty Tinsley	INT	MID	75	73		p3177
-1934	Elvesterian Premier League	Detlef Lorenz	BIX	FWD	75	73		p3258
+1934	Club World Cup	Rafferty Tinsley	INT	MID	76	74		p3177
+1934	Elvesterian Premier League	Detlef Lorenz	BIX	FWD	79	77		p3258
 1934	Nichirin League One	Keigo Machida	ISS	DEF	78	77		p3254
 1934	Nichirin League One	Nicolas Bellamy	ISS	DEF	77	78		p1098
 1934	World Cup	Ovidio Vico	ISS	MID	74	73		p3335
@@ -22441,7 +22441,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Elvesterian Premier League	Dario Prado	MYH	DEF	77	74		p2449
 1934	Elvesterian Premier League	Duarte Vasques	MYH	MID	75	76		p2450
 1934	Club World Cup	Íñigo Basterretxea	MYH	DEF	75	76		p2448
-1934	Elvesterian Premier League	Ludovico Riggio	MYH	MID	76	74		p2453
+1934	Elvesterian Premier League	Ludovico Riggio	MYH	MID	77	75		p2453
 1934	Elvesterian Premier League	Marcus Wright	MYH	MID	77	76		p2451
 1934	Nations League	Eisuke Sato	NCH	GK	80	81		p1041
 1934	Nations League	Ganzorig Erdene	NCH	FWD	84	85		p1050
@@ -22760,10 +22760,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Club World Shield	Dénes Kender	SZT	DEF	66	67		p4195
 1934	Club World Shield	Árpád Halasdy	SZT	DEF	68	67		p4193
 1934	Club World Shield	Rajmond Bácszegi	SZT	MID	70	69		p4197
-1934	Club World Shield	Balázs Givrocsics	SZT	MID	65	64		p4205
+1934	Club World Shield	Balázs Givrocsics	SZT	MID	66	65		p4205
 1934	Club World Shield	Klim Zaytsev	KRK	MID	72	73		p1700
 1934	Club World Shield	Miron Sviridov	KRK	DEF	71	70		p3227
-1934	Club World Shield	Yakov Myshkin	KRK	DEF	70	69		p3226
+1934	Club World Shield	Yakov Myshkin	KRK	DEF	71	70		p3226
 1934	Club World Shield	Ilarion Trubetskoy	KRK	MID	71	70		p3229
 1934	Club World Shield	Terenty Batyushkov	KRK	MID	71	70		p3228
 1934	Club World Shield	Fedor Frolov	KRK	FWD	72	71		p1705
@@ -23615,8 +23615,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Championnat Arvernois	Stijn Delvaux	BLG	MID	73	74		p0871
 1935	Championnat Arvernois	Kobe Servais	BLG	MID	73	74		p0873
 1935	Championnat Arvernois	Émile Vandersteen	BLG	DEF	71	69		p0877
-1935	Championnat Arvernois	Ruben Decoster	BLG	DEF	71	70		p0878
-1935	Championnat Arvernois	Joris Lambrechts	BLG	MID	71	69		p0879
+1935	Championnat Arvernois	Ruben Decoster	BLG	DEF	72	71		p0878
+1935	Championnat Arvernois	Joris Lambrechts	BLG	MID	73	71		p0879
 1935	Championnat Arvernois	Marc-Antoine Peyrefitte	BOR	FWD	76	75		p0858
 1935	Championnat Arvernois	Loïc Tardiveau	BOR	MID	76	75		p0856
 1935	Championnat Arvernois	Grégoire Sauveterre	BOR	MID	75	76		p0854
@@ -23700,15 +23700,15 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Elvesterian Premier League	Martino Marrese	AFC	MID	76	77		p1125
 1935	Elvesterian Premier League	Parker Turner	AFC	GK	77	76		p1077
 1935	Elvesterian Premier League	Bogumił Cieślak	AFC	DEF	76	75		p1299
-1935	Elvesterian Premier League	Colin Bruguiére	AFC	MID	76	75		p2427
-1935	Elvesterian Premier League	Ottavio Scarlatti	AFC	FWD	76	74		p2431
+1935	Elvesterian Premier League	Colin Bruguiére	AFC	MID	77	76		p2427
+1935	Elvesterian Premier League	Ottavio Scarlatti	AFC	FWD	78	76		p2431
 1935	Elvesterian Premier League	Egeo Scalera	AFC	MID	76	73		p2429
 1935	Elvesterian Premier League	Teddy Varnham	AFC	MID	75	72		p2428
 1935	Elvesterian Premier League	Xander Bennett	AFC	MID	76	74		p2430
-1935	Elvesterian Premier League	Anacleto Figueiró	AFC	DEF	74	73		p2435
-1935	Elvesterian Premier League	Kilian Reuther	AFC	DEF	75	74		p2433
-1935	Elvesterian Premier League	Tyler Aldridge	AFC	MID	74	73		p2434
-1935	Elvesterian Premier League	Fergus Dunbroch	AFC	DEF	73	74		p2426
+1935	Elvesterian Premier League	Anacleto Figueiró	AFC	DEF	75	74		p2435
+1935	Elvesterian Premier League	Kilian Reuther	AFC	DEF	77	76		p2433
+1935	Elvesterian Premier League	Tyler Aldridge	AFC	MID	76	75		p2434
+1935	Elvesterian Premier League	Fergus Dunbroch	AFC	DEF	75	76		p2426
 1935	Elvesterian Premier League	Martim Duarte	BIX	MID	79	80		p2408
 1935	Elvesterian Premier League	Sōta Akutagawa	BIX	FWD	80	81		p2409
 1935	Elvesterian Premier League	Dario Moretti	BIX	DEF	78	79		p1130
@@ -23759,9 +23759,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Elvesterian Premier League	Zalán Váradi	GAL	DEF	76	77		p1241
 1935	Elvesterian Premier League	Cael Cunningham	GAL	MID	76	75		p2359
 1935	Elvesterian Premier League	Tyson Yazzie	GAL	DEF	77	78		p2358
-1935	Elvesterian Premier League	Cael Price	GAL	FWD	75	74		p2367
+1935	Elvesterian Premier League	Cael Price	GAL	FWD	76	75		p2367
 1935	Elvesterian Premier League	Luke Fanshawe	GAL	MID	75	76		p2366
-1935	Elvesterian Premier League	András Kelemen	GAL	DEF	74	72		p2365
+1935	Elvesterian Premier League	András Kelemen	GAL	DEF	77	75		p2365
 1935	Elvesterian Premier League	Masaru Jakamarra	MNC	FWD	84	82		p1388
 1935	Elvesterian Premier League	Sawyer Pinkerton	MNC	FWD	79	77		p2308
 1935	Elvesterian Premier League	Tsutomu Hagiwara	MNC	DEF	78	76		p2302
@@ -23788,7 +23788,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Elvesterian Premier League	Marcus Wright	MYH	MID	76	77		p2451
 1935	Elvesterian Premier League	Íñigo Basterretxea	MYH	DEF	76	77		p2448
 1935	Elvesterian Premier League	Simon Schulhof	MYH	DEF	78	79		p1263
-1935	Elvesterian Premier League	Ludovico Riggio	MYH	MID	74	72		p2453
+1935	Elvesterian Premier League	Ludovico Riggio	MYH	MID	75	73		p2453
 1935	Elvesterian Premier League	Colwyn Powell	MYH	MID	72	71		p2458
 1935	Elvesterian Premier League	Olegario Pérez	PCH	MID	79	80		p1207
 1935	Elvesterian Premier League	Alejandro Varga	PCH	DEF	80	82		p2326
@@ -24616,7 +24616,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	nl2	Fábio Pintassilgo	BGE	MID	73	75		p3439
 1935	nl2	Yūsuke Konparu	BGE	MID	72	73		p3438
 1935	nl2	Khagendra Mitra	BGE	DEF	72	71		p1467
-1935	nl2	Toshiya Kogure	BGE	DEF	71	72		p3442
+1935	nl2	Toshiya Kogure	BGE	DEF	72	73		p3442
 1935	nl2	Alarico Canavese	CHU	MID	74	73		p3451
 1935	nl2	Diego Montenegro	CHU	DEF	76	75		p3449
 1935	nl2	Naoya Kurihara	CHU	DEF	75	76		p3448
@@ -24711,7 +24711,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	nl2	Tadashi Anegawa	MYK	GK	70	71		p3736
 1935	nl2	Yasunari Komiya	MYK	DEF	69	70		p3740
 1935	nl2	Kunio Shirakawa	MYK	DEF	70	69		p3737
-1935	nl2	Nobuo Takeshima	MYK	FWD	68	69		p3746
+1935	nl2	Nobuo Takeshima	MYK	FWD	69	70		p3746
 1935	nl2	Norihisa Kameda	MYK	FWD	69	68		p3751
 1935	nl2	Kiyotaka Shirane	MYK	MID	68	69		p3749
 1935	nl2	Shigeru Kanemaru	MYK	GK	69	68		p3747
@@ -24763,7 +24763,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	nl2	Katsumi Umehara	OTA	FWD	69	70		p3670
 1935	nl2	Nobuo Shindō	OTA	FWD	70	69		p3675
 1935	nl2	Kōhei Itagaki	OTA	DEF	70	71		p3663
-1935	nl2	Yasuharu Katsuragawa	OTA	GK	69	71		p3660
+1935	nl2	Yasuharu Katsuragawa	OTA	GK	72	74		p3660
 1935	nl2	Eren Peretz	RYO	MID	76	77		p1675
 1935	nl2	Hoàng Ly Ngô	RYO	MID	76	77		p1490
 1935	nl2	Yūya Tachikawa	RYO	GK	75	76		p3473
@@ -24852,7 +24852,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Primera División	Zakaria Bouhaddou	ATO	FWD	76	75		p0944
 1935	Primera División	Shenoute Nebamun	ATO	GK	75	74		p0929
 1935	Primera División	Thạch Lam Trương	ATO	MID	74	75		p0934
-1935	Primera División	Bento Seixas	ATO	MID	72	73		p0942
+1935	Primera División	Bento Seixas	ATO	MID	73	74		p0942
 1935	Primera División	Matías Salcedo	CA	FWD	82	81		p0922
 1935	Primera División	Andrés Tarazona	CA	MID	84	86		p0918
 1935	Primera División	Duarte Magalhães	CA	DEF	79	78		p0915
@@ -24861,7 +24861,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Primera División	Aristides Pimentel	CA	FWD	77	76		p0928
 1935	Primera División	Aleix Benimaclet	CA	DEF	79	81		p0914
 1935	Primera División	Volkmar Scherer	CA	FWD	76	75		p0921
-1935	Primera División	Rodrigo Benavente	CA	MID	74	73		p0927
+1935	Primera División	Rodrigo Benavente	CA	MID	75	74		p0927
 1935	Primera División	Dinis Estrela	CCF	MID	80	81		p0968
 1935	Primera División	Ilídio Paradela	CCF	GK	79	78		p0961
 1935	Primera División	Hugo Vilarinho	CCF	MID	78	79		p0969
@@ -24871,7 +24871,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Primera División	Emídio Campelo	CCF	DEF	75	73		p0974
 1935	Primera División	Jehezkiel Lawai	CCF	DEF	75	74		p0964
 1935	Primera División	Simão Azevedo	CCF	FWD	73	71		p0976
-1935	Primera División	Leandro Boavida	CCF	DEF	73	72		p0973
+1935	Primera División	Leandro Boavida	CCF	DEF	76	75		p0973
 1935	Primera División	Yeray Bengoetxea	CGV	MID	81	82		p0952
 1935	Primera División	Koldo Aranburu	CGV	FWD	77	78		p0954
 1935	Primera División	Patxi Elorriaga	CGV	FWD	77	76		p0955
@@ -24897,7 +24897,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Primera División	Faustino Orgaz	RT	MID	72	73		p1029
 1935	Primera División	Ambrosio Polán	RT	MID	71	70		p1033
 1935	Primera División	Aniceto Menasalbas	RT	FWD	70	71		p1037
-1935	Primera División	Higinio Villaseca	RT	MID	69	70		p1038
+1935	Primera División	Higinio Villaseca	RT	MID	70	71		p1038
 1935	Primera División	Casimiro Belchite	SRK	DEF	76	75		p0994
 1935	Primera División	Gaudioso Ejea	SRK	MID	74	73		p1000
 1935	Primera División	Titus Calloway	SRK	MID	73	74		p1002
@@ -24919,8 +24919,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Norbert Petrezselyem	CNV	DEF	63	65		p4274
 1935	Turulországi Felsőliga	Zoltán Ezüst	CNV	GK	63	64		p4283
 1935	Turulországi Felsőliga	Nándor Telekes	CNV	DEF	62	64		p4275
-1935	Turulországi Felsőliga	Károly Szidány	CNV	FWD	61	60		p4287
-1935	Turulországi Felsőliga	Róbert Barcsay	CNV	DEF	61	60		p4276
+1935	Turulországi Felsőliga	Károly Szidány	CNV	FWD	62	61		p4287
+1935	Turulországi Felsőliga	Róbert Barcsay	CNV	DEF	62	61		p4276
 1935	Turulországi Felsőliga	Csanád Apáca	DBZ	MID	68	67		p4261
 1935	Turulországi Felsőliga	John Poacher	DBZ	FWD	67	70		p4266
 1935	Turulországi Felsőliga	István Tóth	DBZ	MID	67	68		p4262
@@ -24932,8 +24932,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Frigyes Kenyeres	DBZ	MID	63	66		p4270
 1935	Turulországi Felsőliga	Pál Gerendásy	DBZ	DEF	63	67		p4259
 1935	Turulországi Felsőliga	Aladár Mézga	DBZ	MID	63	65		p4269
-1935	Turulországi Felsőliga	Bendegúz Nagy	DBZ	DEF	62	63		p4260
-1935	Turulországi Felsőliga	Ernő Nemecsek	DBZ	DEF	60	61		p4268
+1935	Turulországi Felsőliga	Bendegúz Nagy	DBZ	DEF	64	65		p4260
+1935	Turulországi Felsőliga	Ernő Nemecsek	DBZ	DEF	62	63		p4268
 1935	Turulországi Felsőliga	Zsolt Vadász	DTK	FWD	74	72		p4121
 1935	Turulországi Felsőliga	Zsombor Nyitráv	DTK	MID	74	75		p4118
 1935	Turulországi Felsőliga	György Erdős	DTK	MID	73	74		p4117
@@ -24960,13 +24960,13 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Bertalan Kormos	MTZ	DEF	68	66		p4241
 1935	Turulországi Felsőliga	Ajnár Szilaj	MTZ	FWD	66	64		p4255
 1935	Turulországi Felsőliga	Péter Márványos	MTZ	DEF	65	60		p4244
-1935	Turulországi Felsőliga	Márton Szénás	MTZ	MID	64	61		p4246
+1935	Turulországi Felsőliga	Márton Szénás	MTZ	MID	66	63		p4246
 1935	Turulországi Felsőliga	Roland Kardos	MTZ	DEF	64	62		p4245
 1935	Turulországi Felsőliga	Huba Tornácz	MTZ	DEF	63	64		p4252
 1935	Turulországi Felsőliga	Csaba Dobozos	MTZ	MID	63	60		p4247
 1935	Turulországi Felsőliga	Ezrael Vízszegi	MTZ	MID	62	63		p4248
-1935	Turulországi Felsőliga	Farkas Vadász	MTZ	MID	60	62		p4253
-1935	Turulországi Felsőliga	Elek Árpás	MTZ	MID	59	60		p4254
+1935	Turulországi Felsőliga	Farkas Vadász	MTZ	MID	61	63		p4253
+1935	Turulországi Felsőliga	Elek Árpás	MTZ	MID	62	63		p4254
 1935	Turulországi Felsőliga	Károly Nedváry	PSK	DEF	71	69		p4178
 1935	Turulországi Felsőliga	László Báthory	PSK	GK	71	70		p4176
 1935	Turulországi Felsőliga	Balázs Halász	PSK	DEF	70	67		p4179
@@ -24975,20 +24975,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Zsigmond Zászlós	PSK	MID	68	66		p4181
 1935	Turulországi Felsőliga	Gyula Almán	PSK	MID	67	65		p4182
 1935	Turulországi Felsőliga	Nándor Bölcs	PSK	DEF	67	65		p4188
-1935	Turulországi Felsőliga	Bencze Rudán	PSK	FWD	66	63		p4185
+1935	Turulországi Felsőliga	Bencze Rudán	PSK	FWD	67	64		p4185
 1935	Turulországi Felsőliga	Dömötör Borostyán	PSK	FWD	65	63		p4186
-1935	Turulországi Felsőliga	Zalán Tresznyik	PSK	MID	63	62		p4190
+1935	Turulországi Felsőliga	Zalán Tresznyik	PSK	MID	64	63		p4190
 1935	Turulországi Felsőliga	Kelemen Társas	SBE	GK	70	69		p4224
 1935	Turulországi Felsőliga	Ödön Kolostoros	SBE	DEF	68	70		p4227
 1935	Turulországi Felsőliga	Rezső Szalkay	SBE	DEF	67	66		p4228
 1935	Turulországi Felsőliga	Tivadar Szercseny	SBE	MID	66	65		p4231
-1935	Turulországi Felsőliga	Sebestyén Fábián	SBE	DEF	66	65		p4229
+1935	Turulországi Felsőliga	Sebestyén Fábián	SBE	DEF	67	66		p4229
 1935	Turulországi Felsőliga	Péter Takács	SBE	GK	66	67		p4235
 1935	Turulországi Felsőliga	Ferenc Szabó	SBE	MID	65	63		p4232
 1935	Turulországi Felsőliga	László Molnár	SBE	FWD	64	67		p4233
 1935	Turulországi Felsőliga	Dezső Balogh	SBE	FWD	63	64		p4234
 1935	Turulországi Felsőliga	János Vitéz	SBE	MID	63	65		p4238
-1935	Turulországi Felsőliga	Elemér Balázs	SBE	MID	63	62		p4237
+1935	Turulországi Felsőliga	Elemér Balázs	SBE	MID	65	64		p4237
 1935	Turulországi Felsőliga	Nimród Szegvári	SZT	FWD	72	73		p4202
 1935	Turulországi Felsőliga	Yriö Pohjolainen	SZT	FWD	69	70		p4207
 1935	Turulországi Felsőliga	Márk Vígh	SZT	MID	69	71		p4199
@@ -24999,10 +24999,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Dénes Kender	SZT	DEF	67	69		p4195
 1935	Turulországi Felsőliga	Árpád Halasdy	SZT	DEF	67	68		p4193
 1935	Turulországi Felsőliga	Leó Császár	SZT	MID	66	69		p4200
-1935	Turulországi Felsőliga	Vilmos Ács	SZT	MID	64	65		p4206
-1935	Turulországi Felsőliga	Balázs Givrocsics	SZT	MID	64	66		p4205
-1935	Turulországi Felsőliga	Baltazár Németh	SZT	GK	64	65		p4203
-1935	Turulországi Felsőliga	Vilmos Kovácsevics	SZT	DEF	63	64		p4204
+1935	Turulországi Felsőliga	Vilmos Ács	SZT	MID	66	67		p4206
+1935	Turulországi Felsőliga	Balázs Givrocsics	SZT	MID	65	67		p4205
+1935	Turulországi Felsőliga	Baltazár Németh	SZT	GK	66	67		p4203
+1935	Turulországi Felsőliga	Vilmos Kovácsevics	SZT	DEF	65	66		p4204
 1935	Turulországi Felsőliga	Viktor Hentes	SZV	FWD	74	73		p4168
 1935	Turulországi Felsőliga	Olivér Selymes	SZV	DEF	73	71		p4161
 1935	Turulországi Felsőliga	Máté Szalka	SZV	GK	73	71		p4160
@@ -25012,11 +25012,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Luca Bareghi	SZV	DEF	70	68		p4172
 1935	Turulországi Felsőliga	Ármin Rácz	SZV	DEF	70	67		p4164
 1935	Turulországi Felsőliga	Bálint Sándor	SZV	MID	69	68		p4165
-1935	Turulországi Felsőliga	Bertód Lakatos	SZV	MID	68	65		p4166
+1935	Turulországi Felsőliga	Bertód Lakatos	SZV	MID	70	67		p4166
 1935	Turulországi Felsőliga	Tibor Pintér	SZV	MID	67	62		p4167
-1935	Turulországi Felsőliga	Boldizsár Mátrai	SZV	FWD	65	63		p4170
-1935	Turulországi Felsőliga	Jakab Kürtös	SZV	MID	65	63		p4173
-1935	Turulországi Felsőliga	Ferenc Keresztes	SZV	FWD	63	64		p4175
+1935	Turulországi Felsőliga	Boldizsár Mátrai	SZV	FWD	67	65		p4170
+1935	Turulországi Felsőliga	Jakab Kürtös	SZV	MID	67	65		p4173
+1935	Turulországi Felsőliga	Ferenc Keresztes	SZV	FWD	64	65		p4175
 1935	Turulországi Felsőliga	István Magvasi	TTK	FWD	76	77		p4137
 1935	Turulországi Felsőliga	Lajos Nagy	TTK	MID	72	71		p4133
 1935	Turulországi Felsőliga	Ferencz Tóth	TTK	GK	73	74		p4128
@@ -25025,10 +25025,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Attila Kovács	TTK	DEF	71	72		p4129
 1935	Turulországi Felsőliga	Árpád Gulyás	TTK	MID	70	71		p4135
 1935	Turulországi Felsőliga	Péter Mákos	TTK	DEF	70	71		p4131
-1935	Turulországi Felsőliga	Márk Tapolczai	TTK	MID	68	67		p4141
+1935	Turulországi Felsőliga	Márk Tapolczai	TTK	MID	69	68		p4141
 1935	Turulországi Felsőliga	Dominik Délvölgyi	TTK	MID	68	69		p4142
 1935	Turulországi Felsőliga	Károly Patakos	TTK	GK	67	68		p4139
-1935	Turulországi Felsőliga	Ákos Tanyasi	TTK	DEF	67	68		p4132
+1935	Turulországi Felsőliga	Ákos Tanyasi	TTK	DEF	68	69		p4132
 1935	Turulországi Felsőliga	Márton Mészáros	TTK	DEF	66	65		p4140
 1935	Turulországi Felsőliga	Kornél Sós	UKH	MID	74	75		p4149
 1935	Turulországi Felsőliga	Zoltán Nagyfalvi	UKH	MID	73	74		p4150
@@ -25037,11 +25037,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Rajmond Kondács	UKH	GK	71	72		p4144
 1935	Turulországi Felsőliga	Dániel Almády	UKH	DEF	70	68		p4145
 1935	Turulországi Felsőliga	Péter Lipót	UKH	FWD	69	71		p4154
-1935	Turulországi Felsőliga	Attila Sluszter	UKH	MID	69	68		p4158
+1935	Turulországi Felsőliga	Attila Sluszter	UKH	MID	70	69		p4158
 1935	Turulországi Felsőliga	Marczell Szatmári	UKH	DEF	69	71		p4146
-1935	Turulországi Felsőliga	Henrik Szűcs	UKH	DEF	68	69		p4147
-1935	Turulországi Felsőliga	Márton Herczeg	UKH	GK	67	66		p4155
-1935	Turulországi Felsőliga	Ferenc Lisztes	UKH	DEF	65	67		p4156
+1935	Turulországi Felsőliga	Henrik Szűcs	UKH	DEF	69	70		p4147
+1935	Turulországi Felsőliga	Márton Herczeg	UKH	GK	69	68		p4155
+1935	Turulországi Felsőliga	Ferenc Lisztes	UKH	DEF	67	69		p4156
 1935	Turulországi Felsőliga	Rudolf Szimondy	VTC	FWD	69	67		p4217
 1935	Turulországi Felsőliga	Róbert Szivacsos	VTC	MID	69	67		p4213
 1935	Turulországi Felsőliga	Albert Orvos	VTC	DEF	69	68		p4209
@@ -25050,9 +25050,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Turulországi Felsőliga	Sándor Veres	VTC	DEF	67	65		p4211
 1935	Turulországi Felsőliga	Simon Gabonás	VTC	MID	66	65		p4215
 1935	Turulországi Felsőliga	Patrik Csillag	VTC	DEF	66	63		p4212
-1935	Turulországi Felsőliga	Szilárd Sertés	VTC	FWD	65	64		p4223
-1935	Turulországi Felsőliga	Szilveszter Nádor	VTC	MID	65	63		p4216
-1935	Turulországi Felsőliga	Noel Karácsony	VTC	DEF	64	63		p4220
+1935	Turulországi Felsőliga	Szilárd Sertés	VTC	FWD	66	65		p4223
+1935	Turulországi Felsőliga	Szilveszter Nádor	VTC	MID	67	65		p4216
+1935	Turulországi Felsőliga	Noel Karácsony	VTC	DEF	66	65		p4220
 1935	Turulországi Felsőliga	Antall Kerekes	VTC	MID	63	64		p4222
 1935	Club World Cup	Miltiadis Galanis	VIR	FWD	86	88		p1409
 1935	Club World Cup	Valentino Zaccagni	WIN	FWD	87	88		p1126
@@ -25143,7 +25143,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Club World Cup	Dirk Platz	BRU	FWD	77	76		p2320
 1935	Club World Cup	Emilio Escalona	BRU	DEF	76	75		p1110
 1935	Club World Cup	Giacomo Russo	TOT	DEF	76	75		p1131
-1935	Club World Cup	Ruggero Spadafora	TOT	DEF	76	75		p2297
+1935	Club World Cup	Ruggero Spadafora	TOT	DEF	77	76		p2297
 1935	Club World Cup	Reuben Ashton	WIN	FWD	76	75		p2290
 1935	Club World Cup	Yūki Hattori	MRJ	FWD	76	75		p2581
 1935	Club World Cup	Ephraim Snyder	HAN	DEF	75	74		p0021
@@ -25280,12 +25280,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Club World Shield	Amichai Shtern	HET	DEF	70	69		p1686
 1935	Club World Shield	Junjie Xu	BNG	MID	70	69		p1623
 1935	Club World Shield	Denis Karpov	SKM	MID	70	69		p4893
-1935	Club World Shield	Higinio Villaseca	RT	MID	70	69		p1038
+1935	Club World Shield	Higinio Villaseca	RT	MID	71	70		p1038
 1935	Club World Shield	Ivan Sitnikov	UKA	DEF	69	68		p3221
 1935	Club World Shield	Faisal Al-Dosari	NSR	GK	68	67		p4299
 1935	Club World Shield	Flórián Losonczy	TTK	FWD	69	68		p4138
 1935	Club World Shield	Marwan Touma	AIS	FWD	69	68		p3811
-1935	Club World Shield	Ákos Tanyasi	TTK	DEF	68	67		p4132
+1935	Club World Shield	Ákos Tanyasi	TTK	DEF	69	68		p4132
 1935	Club World Shield	Moritz Müller	HAG	DEF	68	67		p1554
 1935	Club World Shield	Weilin Fu	BNG	MID	68	67		p1624
 1935	Club World Shield	Kanë Dabá	SVP	DEF	67	66		p1743
@@ -25838,7 +25838,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	nl2	Séverin Laubresse	OTA	MID	75	76		p3667
 1936	nl2	Anders Lundvik	OTA	FWD	73	72		p3669
 1936	nl2	Kōhei Itagaki	OTA	DEF	71	70		p3663
-1936	nl2	Yasuharu Katsuragawa	OTA	GK	71	70		p3660
+1936	nl2	Yasuharu Katsuragawa	OTA	GK	74	73		p3660
 1936	nl2	Hiroaki Mashimo	OTA	DEF	70	68		p3661
 1936	nl2	Yoshinori Tsujimoto	OTA	MID	69	67		p3674
 1936	nl2	Daisuke Imaoka	RYO	MID	72	73		p3482
@@ -27009,9 +27009,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Liga-ye Mellī	Ubayd Al-Daftar	TAR	MID	58	59		p4449
 1936	Liga-ye Mellī	Esmaeel Bayat	TAR	DEF	61	60		p6916
 1936	Liga-ye Mellī	Sabah Jumruk	TAR	DEF	61	59		p4446
-1936	Turulországi Felsőliga	Károly Szidány	CNV	DEF	60	62		p4287
+1936	Turulországi Felsőliga	Károly Szidány	CNV	DEF	61	63		p4287
 1936	Turulországi Felsőliga	Norbert Petrezselyem	CNV	DEF	65	67		p4274
-1936	Turulországi Felsőliga	Róbert Barcsay	CNV	DEF	60	62		p4276
+1936	Turulországi Felsőliga	Róbert Barcsay	CNV	DEF	61	63		p4276
 1936	Turulországi Felsőliga	Ferencz Ács	CNV	MID	68	69		p4277
 1936	Turulországi Felsőliga	Nándor Telekes	CNV	DEF	64	65		p4275
 1936	Turulországi Felsőliga	Zoltán Ezüst	CNV	GK	64	65		p4283
@@ -27021,12 +27021,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	Benjámin Dreimann	DBZ	GK	66	69		p4256
 1936	Turulországi Felsőliga	John Poacher	DBZ	MID	70	72		p4266
 1936	Turulországi Felsőliga	Barna Tölgyessy	DBZ	DEF	64	65		p4258
-1936	Turulországi Felsőliga	Ernő Nemecsek	DBZ	DEF	61	62		p4268
+1936	Turulországi Felsőliga	Ernő Nemecsek	DBZ	DEF	63	64		p4268
 1936	Turulországi Felsőliga	Frigyes Kenyeres	DBZ	MID	66	67		p4270
 1936	Turulországi Felsőliga	István Tóth	DBZ	MID	68	69		p4262
-1936	Turulországi Felsőliga	János Vadász	DBZ	GK	62	63		p4267
+1936	Turulországi Felsőliga	János Vadász	DBZ	GK	64	65		p4267
 1936	Turulországi Felsőliga	Pál Gerendásy	DBZ	DEF	67	68		p4259
-1936	Turulországi Felsőliga	Bendegúz Nagy	DBZ	DEF	63	62		p4260
+1936	Turulországi Felsőliga	Bendegúz Nagy	DBZ	DEF	65	64		p4260
 1936	Turulországi Felsőliga	Botond Szarvasy	DBZ	FWD	67	66		p4265
 1936	Turulországi Felsőliga	Erik Baltás	DBZ	DEF	66	65		p4257
 1936	Turulországi Felsőliga	Szabolcs Mezei	DBZ	MID	67	66		p4263
@@ -27043,11 +27043,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	Ottó Tavasy	KDH	MID	72	71		p4109
 1936	Turulországi Felsőliga	Roland Demjén	KDH	FWD	71	70		p4111
 1936	Turulországi Felsőliga	Zsigmond Fekete	KDH	GK	73	71		p4097
-1936	Turulországi Felsőliga	Csanád Vinposzics	MBT	MID	58	61		p6001
+1936	Turulországi Felsőliga	Csanád Vinposzics	MBT	MID	61	64		p6001
 1936	Turulországi Felsőliga	Ervin Csikós	MBT	FWD	71	72		p5997
 1936	Turulországi Felsőliga	Pista Orbán	MBT	MID	65	66		p5993
 1936	Turulországi Felsőliga	Tibor Benkő	MBT	MID	67	68		p5995
-1936	Turulországi Felsőliga	Zoltán Koncz	MBT	DEF	61	62		p5999
+1936	Turulországi Felsőliga	Zoltán Koncz	MBT	DEF	64	65		p5999
 1936	Turulországi Felsőliga	Árpád Papucs	MBT	DEF	68	69		p5990
 1936	Turulországi Felsőliga	Árvin Keldházi	MBT	GK	67	68		p5987
 1936	Turulországi Felsőliga	Boldizsár Gelegonya	MBT	DEF	73	71		p5992
@@ -27055,7 +27055,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	Alvin Búzás	MTZ	MID	68	70		p4249
 1936	Turulországi Felsőliga	Ernő Erdős	MTZ	DEF	66	67		p4243
 1936	Turulországi Felsőliga	Ajnár Szilaj	MTZ	FWD	64	63		p4255
-1936	Turulországi Felsőliga	Alpár Zakosdy	MTZ	GK	63	62		p4251
+1936	Turulországi Felsőliga	Alpár Zakosdy	MTZ	GK	64	63		p4251
 1936	Turulországi Felsőliga	Bertalan Kormos	MTZ	DEF	66	64		p4241
 1936	Turulországi Felsőliga	Péter Márványos	MTZ	DEF	60	58		p4244
 1936	Turulországi Felsőliga	Roland Kardos	MTZ	DEF	62	59		p4245
@@ -27064,7 +27064,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	Dezső Makkos	PSK	MID	64	65		p4189
 1936	Turulországi Felsőliga	István Vakond	PSK	DEF	71	72		p4177
 1936	Turulországi Felsőliga	Kálmán Poczkay	PSK	FWD	68	69		p4183
-1936	Turulországi Felsőliga	Zalán Tresznyik	PSK	MID	62	63		p4190
+1936	Turulországi Felsőliga	Zalán Tresznyik	PSK	MID	63	64		p4190
 1936	Turulországi Felsőliga	Dömötör Borostyán	PSK	FWD	63	62		p4186
 1936	Turulországi Felsőliga	László Báthory	PSK	GK	70	69		p4176
 1936	Turulországi Felsőliga	Zsigmond Zászlós	PSK	MID	66	65		p4181
@@ -27077,9 +27077,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	János Vitéz	SBE	MID	65	64		p4238
 1936	Turulországi Felsőliga	Titusz Poracsek	SBE	MID	68	67		p4230
 1936	Turulországi Felsőliga	Tivadar Szercseny	SBE	MID	65	64		p4231
-1936	Turulországi Felsőliga	Sebestyén Fábián	SBE	DEF	65	63		p4229
+1936	Turulországi Felsőliga	Sebestyén Fábián	SBE	DEF	66	64		p4229
 1936	Turulországi Felsőliga	Benedek Détáry	STE	DEF	69	70		p6021
-1936	Turulországi Felsőliga	Dezső Nagy	STE	MID	62	63		p6032
+1936	Turulországi Felsőliga	Dezső Nagy	STE	MID	65	66		p6032
 1936	Turulországi Felsőliga	Móricz Tóth	STE	DEF	71	72		p6022
 1936	Turulországi Felsőliga	Nándor Virág	STE	DEF	66	67		p6020
 1936	Turulországi Felsőliga	Zsolt Orosz	STE	MID	69	70		p6024
@@ -27091,16 +27091,16 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	Cuauhtémoc Moctezuma	SZT	MID	75	76		p5234
 1936	Turulországi Felsőliga	Dénes Kender	SZT	DEF	70	71		p4195
 1936	Turulországi Felsőliga	Nimród Szegvári	SZT	FWD	74	75		p4202
-1936	Turulországi Felsőliga	Vilmos Kovácsevics	SZT	DEF	64	65		p4204
+1936	Turulországi Felsőliga	Vilmos Kovácsevics	SZT	DEF	66	67		p4204
 1936	Turulországi Felsőliga	Árvin Kodály	SZT	GK	71	72		p4192
 1936	Turulországi Felsőliga	Mátyás Havasy	SZV	DEF	69	72		p4163
 1936	Turulországi Felsőliga	Gergely Farkas	SZV	FWD	66	68		p4169
 1936	Turulországi Felsőliga	Iván Petrovics	SZV	GK	69	71		p4171
 1936	Turulországi Felsőliga	Vilmos Paraszt	SZV	DEF	71	73		p4162
-1936	Turulországi Felsőliga	Boldizsár Mátrai	SZV	FWD	63	64		p4170
-1936	Turulországi Felsőliga	Ferenc Keresztes	SZV	FWD	64	65		p4175
-1936	Turulországi Felsőliga	Bertód Lakatos	SZV	MID	65	64		p4166
-1936	Turulországi Felsőliga	Endre Szent	SZV	MID	64	63		p4174
+1936	Turulországi Felsőliga	Boldizsár Mátrai	SZV	FWD	65	66		p4170
+1936	Turulországi Felsőliga	Ferenc Keresztes	SZV	FWD	65	66		p4175
+1936	Turulországi Felsőliga	Bertód Lakatos	SZV	MID	67	66		p4166
+1936	Turulországi Felsőliga	Endre Szent	SZV	MID	66	65		p4174
 1936	Turulországi Felsőliga	Luca Bareghi	SZV	DEF	68	67		p4172
 1936	Turulországi Felsőliga	Tibor Pintér	SZV	MID	62	61		p4167
 1936	Turulországi Felsőliga	Máté Szalka	SZV	GK	71	67		p4160
@@ -27120,21 +27120,21 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Turulországi Felsőliga	Kornél Sós	UKH	MID	75	76		p4149
 1936	Turulországi Felsőliga	Marczell Szatmári	UKH	DEF	71	72		p4146
 1936	Turulországi Felsőliga	Zoltán Nagyfalvi	UKH	MID	74	75		p4150
-1936	Turulországi Felsőliga	Attila Sluszter	UKH	MID	68	67		p4158
+1936	Turulországi Felsőliga	Attila Sluszter	UKH	MID	69	68		p4158
 1936	Turulországi Felsőliga	Béla Kun	UKH	FWD	70	69		p4153
-1936	Turulországi Felsőliga	Ferenc Lisztes	UKH	DEF	67	66		p4156
-1936	Turulországi Felsőliga	Henrik Szűcs	UKH	DEF	69	67		p4147
+1936	Turulországi Felsőliga	Ferenc Lisztes	UKH	DEF	69	68		p4156
+1936	Turulországi Felsőliga	Henrik Szűcs	UKH	DEF	70	68		p4147
 1936	Turulországi Felsőliga	Lajos Szalay	UKH	DEF	67	65		p4148
 1936	Turulországi Felsőliga	Dániel Kormányos	VII	GK	65	67		p6003
 1936	Turulországi Felsőliga	Attila Gyöngy	VII	FWD	69	70		p6011
-1936	Turulországi Felsőliga	Gábor Gyalogos	VII	MID	61	62		p6016
+1936	Turulországi Felsőliga	Gábor Gyalogos	VII	MID	63	64		p6016
 1936	Turulországi Felsőliga	Gáspár Holtági	VII	DEF	68	69		p6005
 1936	Turulországi Felsőliga	Jóska Nádas	VII	DEF	65	66		p6004
-1936	Turulországi Felsőliga	Zsigmond Mórócz	VII	MID	62	63		p6015
+1936	Turulországi Felsőliga	Zsigmond Mórócz	VII	MID	63	64		p6015
 1936	Turulországi Felsőliga	Bence Tászvári	VII	MID	67	66		p6007
 1936	Turulországi Felsőliga	Miklós Cár	VII	MID	66	65		p6009
 1936	Turulországi Felsőliga	Richárd Mezei	VII	DEF	70	69		p6006
-1936	Turulországi Felsőliga	Mátyás Varjas	VII	GK	63	61		p6014
+1936	Turulországi Felsőliga	Mátyás Varjas	VII	GK	66	64		p6014
 1936	Turulországi Felsőliga	Ernő Bádogos	VII	FWD	68	65		p6018
 1936	Turulországi Felsőliga	Rudolf Szimondy	VTC	FWD	67	70		p4217
 1936	Turulországi Felsőliga	Sándor Veres	VTC	DEF	65	68		p4211
@@ -27147,7 +27147,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Championnat Arvernois	Stijn Delvaux	BLG	MID	74	75		p0871
 1936	Championnat Arvernois	Aurélien Vanhecke	BLG	MID	75	74		p0872
 1936	Championnat Arvernois	Jonas Verstraete	BLG	DEF	77	76		p0867
-1936	Championnat Arvernois	Joris Lambrechts	BLG	MID	69	68		p0879
+1936	Championnat Arvernois	Joris Lambrechts	BLG	MID	71	70		p0879
 1936	Championnat Arvernois	Kobe Servais	BLG	MID	74	73		p0873
 1936	Championnat Arvernois	Émile Vandersteen	BLG	DEF	69	68		p0877
 1936	Championnat Arvernois	Gauthier Dewinter	BLG	FWD	75	73		p0874
@@ -27197,11 +27197,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Elvesterian Premier League	Leonardo Urdaneta	AFC	DEF	80	81		p1103
 1936	Elvesterian Premier League	Parker Turner	AFC	GK	76	77		p1077
 1936	Elvesterian Premier League	Bogumił Cieślak	AFC	DEF	75	74		p1299
-1936	Elvesterian Premier League	Colin Bruguiére	AFC	MID	75	74		p2427
+1936	Elvesterian Premier League	Colin Bruguiére	AFC	MID	76	75		p2427
 1936	Elvesterian Premier League	Egeo Scalera	AFC	MID	73	72		p2429
-1936	Elvesterian Premier League	Fergus Dunbroch	AFC	DEF	74	73		p2426
-1936	Elvesterian Premier League	Kilian Reuther	AFC	DEF	74	73		p2433
-1936	Elvesterian Premier League	Ottavio Scarlatti	AFC	FWD	74	73		p2431
+1936	Elvesterian Premier League	Fergus Dunbroch	AFC	DEF	76	75		p2426
+1936	Elvesterian Premier League	Kilian Reuther	AFC	DEF	76	75		p2433
+1936	Elvesterian Premier League	Ottavio Scarlatti	AFC	FWD	76	75		p2431
 1936	Elvesterian Premier League	Malik Oussekine	AFC	FWD	82	80		p6894
 1936	Elvesterian Premier League	Mehdi Belhaj	AFC	MID	79	76		p6902
 1936	Elvesterian Premier League	Peter Selhorst	BIX	FWD	82	84		p1084
@@ -27210,7 +27210,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Elvesterian Premier League	Cihan Kartaca	BIX	MID	73	74		p1296
 1936	Elvesterian Premier League	Finn Hathaway	BIX	MID	74	75		p2412
 1936	Elvesterian Premier League	Martim Duarte	BIX	MID	80	81		p2408
-1936	Elvesterian Premier League	Lachlan Barwick	BIX	DEF	76	75		p2403
+1936	Elvesterian Premier League	Lachlan Barwick	BIX	DEF	77	76		p2403
 1936	Elvesterian Premier League	Sonny Horwich	BIX	DEF	75	74		p2411
 1936	Elvesterian Premier League	Callum Davies	BRI	DEF	77	78		p1142
 1936	Elvesterian Premier League	Genzō Ariyoshi	BRI	DEF	76	77		p3436
@@ -27238,7 +27238,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Elvesterian Premier League	Tyson Yazzie	GAL	DEF	78	79		p2358
 1936	Elvesterian Premier League	Colibyr Burhtun	GAL	MID	76	77		p1325
 1936	Elvesterian Premier League	Ellis West	GAL	FWD	81	82		p2362
-1936	Elvesterian Premier League	András Kelemen	GAL	DEF	72	70		p2365
+1936	Elvesterian Premier League	András Kelemen	GAL	DEF	75	73		p2365
 1936	Elvesterian Premier League	Findlay Brodick	GAL	FWD	75	73		p2361
 1936	Elvesterian Premier League	Rory Kincardine	GAL	DEF	78	76		p1152
 1936	Elvesterian Premier League	Mateo Calderón	MNC	MID	77	78		p2312
@@ -27267,7 +27267,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Elvesterian Premier League	Íñigo Basterretxea	MYH	DEF	78	79		p2448
 1936	Elvesterian Premier League	Colwyn Powell	MYH	MID	71	70		p2458
 1936	Elvesterian Premier League	Ladislav Kučera	MYH	DEF	74	73		p1233
-1936	Elvesterian Premier League	Ludovico Riggio	MYH	MID	72	71		p2453
+1936	Elvesterian Premier League	Ludovico Riggio	MYH	MID	73	72		p2453
 1936	Elvesterian Premier League	Simon Schulhof	MYH	DEF	78	77		p1263
 1936	Elvesterian Premier League	Alejandro Varga	PCH	DEF	81	83		p2326
 1936	Elvesterian Premier League	Hans-Jürgen Hōnigsberg	PCH	FWD	77	78		p1268
@@ -27340,7 +27340,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Elvesterian Premier League	Sterling Caulfield	WNC	DEF	76	75		p2483
 1936	Elvesterian Premier League	Bobby Croxteth	WNC	DEF	73	71		p2489
 1936	Primera División	Francisco Alameda	ATO	DEF	82	83		p0930
-1936	Primera División	Bento Seixas	ATO	MID	73	74		p0942
+1936	Primera División	Bento Seixas	ATO	MID	74	75		p0942
 1936	Primera División	Tatsuya Shirakawa	ATO	DEF	76	77		p0933
 1936	Primera División	Teotónio Cavaco	ATO	FWD	78	79		p0937
 1936	Primera División	Thạch Lam Trương	ATO	MID	75	76		p0934
@@ -27360,7 +27360,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Primera División	Jao Macaraeg	CCF	FWD	74	72		p0971
 1936	Primera División	Simão Azevedo	CCF	FWD	71	69		p0976
 1936	Primera División	Jehezkiel Lawai	CCF	DEF	74	71		p0964
-1936	Primera División	Leandro Boavida	CCF	DEF	72	69		p0973
+1936	Primera División	Leandro Boavida	CCF	DEF	75	72		p0973
 1936	Primera División	Yeray Bengoetxea	CGV	MID	82	83		p0952
 1936	Primera División	Ander Zumalde	CGV	DEF	75	76		p0949
 1936	Primera División	Gorka Agirretxe	CGV	GK	77	78		p0945
@@ -27483,7 +27483,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Allskyärnskan	Albin Dahl	SDG	MID	69	71		p4014
 1936	Allskyärnskan	Vilgot Pihl	SDG	MID	73	74		p4007
 1936	Allskyärnskan	Trygve Ødegaard	SDG	MID	73	74		p4006
-1936	Allskyärnskan	Bror Lindqvist	SDG	DEF	68	67		p4013
+1936	Allskyärnskan	Bror Lindqvist	SDG	DEF	69	68		p4013
 1936	Allskyärnskan	Göran Holmqvist	SDG	FWD	74	73		p4010
 1936	Allskyärnskan	Đại Đông Nguyễn	SDG	FWD	72	70		p0811
 1936	Allskyärnskan	Sigfrid Klinga	SDG	FWD	66	63		p4016
@@ -27519,7 +27519,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Division d'Onor	Joan Cornilli	CAN	MID	74	75		p7077
 1936	Division d'Onor	Károly Kovács	CAN	MID	78	79		p7078
 1936	Division d'Onor	Maurici Torniaire	CAN	DEF	74	75		p7074
-1936	Division d'Onor	Andrieu Caleca	CAN	DEF	70	69		p7083
+1936	Division d'Onor	Andrieu Caleca	CAN	DEF	72	71		p7083
 1936	Division d'Onor	Josèp Beraudo	CAN	DEF	73	71		p7073
 1936	Division d'Onor	Loís Cler	CAN	MID	76	74		p7075
 1936	Division d'Onor	Zsolt Dobó	CAV	DEF	70	71		p5787
@@ -27595,7 +27595,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Livländische Liga	Andrīvs Kaupužs	MIT	FWD	59	60		p4806
 1936	Livländische Liga	Jezups Trūps	MIT	DEF	65	66		p4801
 1936	Livländische Liga	Vincents Zeps	MIT	DEF	61	62		p4797
-1936	Livländische Liga	Christoph Szillis	NEP	MID	62	63		p4761
+1936	Livländische Liga	Christoph Szillis	NEP	MID	63	64		p4761
 1936	Livländische Liga	Erdmann Jurgeit	NEP	MID	69	70		p4757
 1936	Livländische Liga	Edmund Wiemer	NEP	DEF	61	60		p4760
 1936	Livländische Liga	Klaus Naujoks	NEP	DEF	65	64		p4749
@@ -27623,16 +27623,16 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Livländische Liga	Visvaldis Zariņš	RIE	FWD	66	69		p4699
 1936	Livländische Liga	Fricis Avotiņš	RIE	FWD	69	71		p4694
 1936	Livländische Liga	Dennis Seck	RIE	DEF	71	72		p6933
-1936	Livländische Liga	Žanis Rozenbergs	RIE	GK	66	65		p4695
+1936	Livländische Liga	Žanis Rozenbergs	RIE	GK	68	67		p4695
 1936	Livländische Liga	Andrejs Celms	RIE	MID	70	67		p4690
 1936	Livländische Liga	Erdvilas Strelčiūnas	SAU	FWD	64	67		p4741
 1936	Livländische Liga	Aleksas Liaudanskas	SAU	FWD	66	67		p6978
 1936	Livländische Liga	Danielius Jonušas	SAU	MID	52	53		p4746
-1936	Livländische Liga	Daumantas Lankauskas	SAU	FWD	61	62		p4742
+1936	Livländische Liga	Daumantas Lankauskas	SAU	FWD	62	63		p4742
 1936	Livländische Liga	Rokas Mažeika	SAU	FWD	66	67		p4740
 1936	Livländische Liga	Tomas Kesminas	SAU	DEF	60	61		p4744
 1936	Livländische Liga	Juras Gedvilas	SAU	MID	65	64		p4738
-1936	Livländische Liga	Klemensas Budrys	SAU	DEF	63	62		p4734
+1936	Livländische Liga	Klemensas Budrys	SAU	DEF	64	63		p4734
 1936	Livländische Liga	Albinas Lukoševičius	TAU	MID	65	67		p4713
 1936	Livländische Liga	Naglis Duda	TAU	GK	70	71		p7003
 1936	Livländische Liga	Domas Urbonas	TAU	DEF	71	72		p4704
@@ -27644,7 +27644,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Livländische Liga	Pranas Žukauskas	TAU	DEF	67	65		p4712
 1936	Livländische Liga	Wacław Malinowski	TAU	FWD	71	69		p4710
 1936	Livländische Liga	Harijs Pūce	WND	DEF	69	72		p4765
-1936	Livländische Liga	Uldis Ģērmanis	WND	MID	58	60		p4777
+1936	Livländische Liga	Uldis Ģērmanis	WND	MID	60	62		p4777
 1936	Livländische Liga	Arkady Vorobyov	WND	MID	63	64		p4769
 1936	Livländische Liga	Leif Sandvik	WND	MID	63	64		p4773
 1936	Livländische Liga	Otto Suwen	WND	MID	65	66		p4772
@@ -27656,7 +27656,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Livländische Liga	Eduars Zariņš	WOL	MID	58	60		p6994
 1936	Livländische Liga	Ferdinands Bite	WOL	MID	58	60		p4816
 1936	Livländische Liga	Gunnar Schulz	WOL	FWD	60	61		p6997
-1936	Livländische Liga	Kristians Rozītis	WOL	MID	58	59		p4820
+1936	Livländische Liga	Kristians Rozītis	WOL	MID	59	60		p4820
 1936	Livländische Liga	Hermanis Baltiņš	WOL	DEF	57	56		p4824
 1936	Antiqan Premier League	Esko Grefa	CQA	MID	74	75		p7021
 1936	Antiqan Premier League	Ch'aska Sallqa	CQA	GK	70	71		p6573
@@ -27977,7 +27977,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Club World Cup	Przemysław Nowak	AVK	GK	73	72		p1309
 1936	Club World Cup	Peter Selhorst	BIX	FWD	84	85		p1084
 1936	Club World Cup	Sōta Akutagawa	BIX	MID	82	83		p2409
-1936	Club World Cup	Lachlan Barwick	BIX	DEF	75	73		p2403
+1936	Club World Cup	Lachlan Barwick	BIX	DEF	76	74		p2403
 1936	Club World Cup	Alilang Calamba	BRT	DEF	76	77		p1345
 1936	Club World Cup	Alexandr Matveyev	BRT	MID	72	71		p4832
 1936	Club World Cup	Tadros Amenemhat	BRT	MID	72	71		p1509
@@ -28145,7 +28145,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Club World Shield	Fedor Frolov	KRK	FWD	73	74		p1705
 1936	Club World Shield	Miron Sviridov	KRK	DEF	70	72		p3227
 1936	Club World Shield	Osman Mamut	KRK	DEF	76	75		p1697
-1936	Club World Shield	Yakov Myshkin	KRK	DEF	69	67		p3226
+1936	Club World Shield	Yakov Myshkin	KRK	DEF	70	68		p3226
 1936	Club World Shield	Cesare Castaldo	LA	DEF	75	76		p3185
 1936	Club World Shield	Ali Macalipay	LA	DEF	73	74		p1351
 1936	Club World Shield	Gaspare Torlonia	LA	MID	74	75		p3186
