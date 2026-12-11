@@ -14731,14 +14731,15 @@ export default function App() {
       // he played most games for in the archive), his rating at his last change and his best.
       if (retired) {
         if (uxPsHof && (uxPsHof === "hof") !== !!p.ret.hof) continue;
-        const c = uxCareers.get(key) || null, last = c ? Math.max(...c.seasons.map(x => uxYearOf(x.s))) : null;
+        const c = uxCareers.get(key) || null, yrs = c ? c.seasons.map(x => uxYearOf(x.s)).filter(Number.isFinite) : [];
+        const first = yrs.length ? Math.min(...yrs) : null, last = yrs.length ? Math.max(...yrs) : null;
         if (uxPsEra && (last == null || Math.floor(last / 10) * 10 !== +uxPsEra)) continue;
         const gp = new Map();
         for (const x of c?.seasons || []) { if (COMP_SCOPE[x.s.comp] && COMP_SCOPE[x.s.comp] !== "clubs") continue;
           const t = uxClubOf.get(x.s.comp + "|" + x.team) || uxClubOf.get(x.team) || null, k2 = t ? t.id : x.team, g = gp.get(k2) || { t, name: t?.name || x.team, gp: 0 };
           g.gp += x.gp; gp.set(k2, g); }
         const cl = uxClOvr.get(key), w = uxWAvg?.career?.get(key) || null;
-        out.push({ p, nm, disp, key, f: null, se: null, c, w, clubT: null, natT: natSideOf(p.natCode), yrs: 0, last,
+        out.push({ p, nm, disp, key, f: null, se: null, c, w, clubT: null, natT: natSideOf(p.natCode), yrs: 0, first, last,
                    age: lifeAge(p.ret.born, p.ret.died), died: p.ret.died || null, mc: [...gp.values()].sort((x, y) => y.gp - x.gp)[0] || null,
                    ro: cl?.last ?? p.ovr, pk: Math.max(p.ovr || 0, cl?.peak || 0) || null });
         continue;
@@ -14776,7 +14777,8 @@ export default function App() {
     // weighted average ranks only a man whose plain one does, and who has its own minutes besides.
     const wOk = (r) => ok(r) && (r.w?.min || 0) >= (view === "season" ? 900 : uxWAvg?.careerMin ?? 900) ? 1 : 0;
     const val = (r) => k === "name" ? r.disp : k === "pos" ? String(r.p.pos || "").split("/")[0] : k === "age" ? (retired ? r.age : r.f?.age)
-      : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (retired ? r.mc?.name : (view === "season" ? seClub(r) : r.clubT)?.name) || null
+      : k === "nat" ? r.natT?.name || r.p.nationality || null : k === "club" ? (retired ? r.mc?.t?.code || r.mc?.name : (view === "season" ? seClub(r) : r.clubT)?.name) || null
+      : k === "from" ? r.first : k === "to" ? r.last
       : k === "ovr" ? (retired ? r.ro : r.f ? r.f.ovr : r.p.ovr) : k === "peak" ? r.pk : k === "value" ? r.f?.value : k === "yrs" ? r.yrs : k === "avg" ? fig(r)?.RTG ?? null
       : k === "wavg" ? r.w?.v ?? null
       : k === "gp" ? fig(r)?.gp : fig(r)?.[k];
@@ -20605,11 +20607,15 @@ export default function App() {
     const career = view === "career", retired = view === "retired", STATS = [48, 44, 44, 48, 48, 48];
     // FIT AT 1512 (Moukden and Kirin, 2 December 2026): the name 160, Nat 68 (a crest and a code), Value 72 ($199.8M), and the
     // club 110 before the list scrolls; a long name slides or fades instead of widening the list for everyone.
-    const COLS = [40, 160, 88, 52, 68, null, 60, 72, ...STATS, 60, 60];
-    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + 110;
+    // RETIRED: HIS CLUB AS A CODE, HIS FIRST AND LAST SEASONS BESIDE IT (Moukden and Kirin, 11 December 2026: "make most capped
+    // club a code so that you can add the starting / final year that the players played, sortable. Keep everything
+    // aligned."). The club takes Nat's width and look, and the name takes what is left.
+    const COLS = retired ? [40, null, 88, 52, 68, 68, 52, 52, 60, 60, ...STATS, 60, 60] : [40, 160, 88, 52, 68, null, 60, 72, ...STATS, 60, 60];
+    const minW = COLS.reduce((a, w) => a + (w || 0), 0) + (retired ? 160 : 110);
     // The Retired view keeps the columns in place: the club is the one he played most for, Value is his best rating.
     const head = [S("name", "Player", null, true), S("pos", "Pos", null, true), S("age", "Age", "ux-c"), S("nat", "Nat", null, true, "Nationality"),
-      retired ? S("club", "Most Capped Club", null, true) : S("club", "Club", null, true), S("ovr", "OVR", "ux-c", false, retired ? "Rating At His Last Change" : undefined),
+      ...(retired ? [S("club", "Club", null, true, "Most Capped Club"), S("from", "From", "ux-c", false, "First Season Played"), S("to", "To", "ux-c", false, "Last Season Played")] : [S("club", "Club", null, true)]),
+      S("ovr", "OVR", "ux-c", false, retired ? "Rating At His Last Change" : undefined),
       retired ? S("peak", "Peak OVR", "ux-c") : S("value", "Value", "ux-n"),
       ...[["gp", "GP", "Games Played"], ["G", "G", "Goals"], ["A", "A", "Assists"], ["CC", "CC", "Chances Created"], ["DC", "DC", "Defensive Actions"], ["SV", "SV", "Saves"]]
         .map(([k, l, t]) => S(k, l, "ux-n", false, t)),
@@ -20624,7 +20630,9 @@ export default function App() {
           {poss(r)}
           {r.died ? <td className="ux-c" style={mono} title={"Died " + uxDate(r.died)}>{uxDied(r.age)}</td> : uxNum(r.age, "ux-c")}
           <td title={r.natT?.name || r.p.nationality}><div className="ux-tc">{r.natT && <TeamCrest team={r.natT} size={16} />}<b className="ux-code" style={mono}>{uxTeamLink(r.natT, r.p.natCode || "–")}</b></div></td>
-          {r.mc?.t ? side(r.mc.t, "") : <td title={r.mc?.name}><div className="ux-tc"><span className="ux-dim">{r.mc ? r.mc.name : "–"}</span></div></td>}
+          <td title={r.mc?.name}><div className="ux-tc">{r.mc?.t && <TeamCrest team={r.mc.t} size={16} />}{r.mc?.t
+            ? <b className="ux-code" style={mono}>{uxTeamLink(r.mc.t, r.mc.t.code || r.mc.t.name)}</b> : <span className="ux-dim">{r.mc ? r.mc.name : "–"}</span>}</div></td>
+          {uxNum(r.first, "ux-c")}{uxNum(r.last, "ux-c")}
           <td className="ux-c">{r.ro != null ? uxBadge(r.ro) : <span className="ux-dim">&#8211;</span>}</td>
           <td className="ux-c">{r.pk != null ? uxBadge(r.pk) : <span className="ux-dim">&#8211;</span>}</td>
           {uxNum(fg?.gp)}{uxNum(fg?.G)}{uxNum(fg?.A)}{uxNum(fg?.CC)}{uxNum(fg?.DC)}{uxNum(fg?.SV)}
