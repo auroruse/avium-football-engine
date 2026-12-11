@@ -2418,7 +2418,8 @@ are detrimental for them. Upgrade them (manipulate rating changelog to match app
 don't make their national team"): `node test/offseason.mjs benchlift WORK`. NPC benches sat 5.6 under their elevens against
 3 to 5 in the editors' leagues. Each NPC bench man closes three quarters of the way to his eleven's average less 4, never to
 his national squad's weakest man in his line, and a man in a national squad not at all; his changelog rows move with him.
-Run once on 11 December: 524 men, the gap 5.6 to 4.0.
+Run once on 11 December: 524 men, the gap 5.6 to 4.0. Then "This should be around 2 to 3": run again with the target at
+the eleven's average less 2 (`BL_TARGET=2`, three quarters of the way still), 790 men, the gap 4.0 to 2.6.
 
 **Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
 (BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,

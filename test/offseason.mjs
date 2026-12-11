@@ -658,7 +658,7 @@ if (cmd === "run") {
 // average less 4, never to his national squad's weakest man in his line or past it, and a man in a national squad not at
 // all. His changelog rows move with him, so his history ends on his new figure as if he had always been that good.
 if (cmd === "benchlift") {
-  const dry = REST.includes("--dry") || ARG === "--dry", TARGET = 4, CLOSE = 0.75;
+  const dry = REST.includes("--dry") || ARG === "--dry", TARGET = +(process.env.BL_TARGET ?? 4), CLOSE = +(process.env.BL_CLOSE ?? 0.75);
   const capped = new Set(), natMin = new Map();
   for (const t of rec.teams.filter(t => t.file === "AVIUM")) { const m = {};
     for (const v of t.squad) { const id = idOf(v), p = id && P.get(id); if (!p) continue; capped.add(id); const g = grp(p.pos); m[g] = Math.min(m[g] ?? 99, p.ovr); }
