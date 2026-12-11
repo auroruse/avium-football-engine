@@ -1438,20 +1438,20 @@
   "note": "Offseason window 1937: 4.8 better at RB as the scouts read him (82.8)"
  },
  {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
+  "by": "cornafiable",
+  "at": "2026-12-11T16:05:57.651Z",
   "approved": [],
   "id": "a5a3c8ec",
   "kind": "deal",
-  "team": "t0425",
-  "teamName": "Athletic Becedo",
+  "team": "t0404",
+  "teamName": "FTK Maqarqa",
   "sides": [
-   "t0425",
-   "t0404"
+   "t0404",
+   "t0425"
   ],
   "names": {
-   "t0425": "Athletic Becedo",
-   "t0404": "FTK Maqarqa"
+   "t0404": "FTK Maqarqa",
+   "t0425": "Athletic Becedo"
   },
   "moves": [
    {
@@ -1459,16 +1459,20 @@
     "id": "p7012",
     "to": "t0425",
     "fee": 10400000
+   },
+   {
+    "kind": "player",
+    "id": "p13171",
+    "to": null
    }
   ],
-  "rounds": 1,
+  "rounds": 2,
   "needs": {
-   "t0404": [
-    "cornafiable"
-   ]
+   "t0425": []
   },
   "locks": [
-   "p:p7012"
+   "p:p7012",
+   "p:p13171"
   ],
   "note": "Offseason window 1937: 6.4 better at RW as the scouts read him (77.4)"
  },
