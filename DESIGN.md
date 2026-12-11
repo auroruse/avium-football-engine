@@ -2404,6 +2404,11 @@ plan a club runs on what its figures suggest.
    the prospect's position and sentence only (Moukden and Kirin, 11 December 2026: "Academy callups use our name pool
    right? The creative one").
 
+6. National sides (Moukden and Kirin, 11 December 2026: "they can retire. Pick a replacement for this automatically"): a
+   capped man retires like anyone, and his place in the national squad goes to the best man of that nation at it who is
+   not in the squad and not retiring, a keeper's place only to a keeper. A man whose nation has nobody to replace him (or
+   no spare keeper) plays on.
+
 **Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
 (BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,
 requests.json the offers. A call-up and a retirement write no trades row. Then records export and check.
