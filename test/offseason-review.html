@@ -1,0 +1,426 @@
+<title>{TITLE}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: one working desk, as the 1936 Trade Window page. Clubs left, the window's moves centre by kind, the picked move or club right; stacks on a phone. */
+:root {
+  --bg: #0a0e17; --bar: #060b14; --panel: #141c2b; --panel-2: #182134; --panel-3: #1e2a3d;
+  --line: #2a3a50; --line-2: #3a4d66;
+  --text: #ffffff; --text-2: #b3bfcf; --text-3: #7889a0;
+  --accent: #e4002b; --accent-ink: #ff5c73;
+  --ok: #a3be8c; --no: #e06c75; --edit: #ebcb8b;
+  --f-text: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --f-title: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #eef1f6; --bar: #0d1626; --panel: #ffffff; --panel-2: #f5f7fa; --panel-3: #e7ecf3;
+  --line: #d3dbe6; --line-2: #b7c3d3;
+  --text: #0d1626; --text-2: #3c4a5e; --text-3: #6b7a90;
+  --accent: #c8002a; --accent-ink: #c8002a;
+  --ok: #3f7d2c; --no: #b8323d; --edit: #946b00; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #eef1f6; --bar: #0d1626; --panel: #ffffff; --panel-2: #f5f7fa; --panel-3: #e7ecf3;
+  --line: #d3dbe6; --line-2: #b7c3d3;
+  --text: #0d1626; --text-2: #3c4a5e; --text-3: #6b7a90;
+  --accent: #c8002a; --accent-ink: #c8002a;
+  --ok: #3f7d2c; --no: #b8323d; --edit: #946b00; color-scheme: light }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 14px/1.4 var(--f-text); font-variant-numeric: tabular-nums; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bar); color: #fff;
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; border-bottom: 2px solid var(--accent); }
+.brand { font: 700 22px/1 var(--f-title); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.brand b { color: #ff5c73; font-weight: 700; }
+.read { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; font: 600 15px/1 var(--f-title); letter-spacing: .03em; text-transform: uppercase; }
+.read span { display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; color: #b3bfcf; }
+.read em { font-style: normal; color: #fff; font-size: 17px; }
+.read .no em { color: #e06c75; }
+.read .sv { color: #7889a0; } .read .sv.bad { color: #ff5c73; }
+
+.wrap { padding-block: 14px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 280px minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line);
+  font: 600 14px/1.2 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.ph small { font: 500 12px/1 var(--f-text); letter-spacing: 0; text-transform: none; color: var(--text-3); }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); align-items: center; }
+.search { flex: 1 1 200px; min-width: 0; height: 32px; padding: 0 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.search::placeholder { color: var(--text-3); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); }
+.seg button { height: 30px; padding: 0 10px; border: 0; border-right: 1px solid var(--line); background: var(--panel-2);
+  font: 600 13px/1 var(--f-title); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); white-space: nowrap; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button small { font: 500 11px/1 var(--f-text); opacity: .75; margin-left: 3px; }
+.kinds { padding: 0; border: 0; border-bottom: 1px solid var(--line); display: flex; width: 100%; overflow-x: auto; }
+.kinds button { flex: 1 0 auto; height: 38px; border-right: 1px solid var(--line); }
+select.lg { height: 32px; background: var(--panel-2); border: 1px solid var(--line); padding: 0 8px; font: 600 13px/1 var(--f-title); letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); max-width: 100%; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 10px; border: 1px solid var(--accent); color: var(--text);
+  font: 600 13px/1 var(--f-title); letter-spacing: .04em; text-transform: uppercase; background: var(--panel-2); }
+.chip button { border: 0; background: none; color: var(--text-3); width: 20px; height: 20px; padding: 0; }
+
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 820px; }
+th, td { height: 34px; padding: 0 8px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+th { height: 32px; text-align: left; font: 600 13px/1 var(--f-title); letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); background: var(--panel-2); position: sticky; top: 0; }
+th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th[aria-sort] { color: var(--text); }
+th.n, td.n { text-align: right; } th.n button { justify-content: flex-end; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--panel-2); }
+tbody tr.sel td { background: var(--panel-3); }
+tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+tr.st-reject td:not(.act) { color: var(--text-3); text-decoration: line-through; text-decoration-color: var(--no); }
+.pl { font-weight: 600; }
+.x { color: var(--text-3); }
+.fee { font-weight: 600; } .fee.ed { color: var(--edit); }
+.kid { font: 600 11px/1 var(--f-title); letter-spacing: .06em; color: var(--edit); border: 1px solid var(--edit); padding: 2px 4px; margin-left: 6px; vertical-align: 1px; }
+.act { overflow: visible; text-align: right; }
+.dec { display: inline-flex; border: 1px solid var(--line); }
+.dec button { height: 26px; padding: 0 8px; border: 0; background: var(--panel-2); color: var(--text-3); font: 600 12px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; }
+.dec button[aria-pressed="true"] { background: var(--no); color: #0a0e17; }
+.none { padding: 24px 12px; color: var(--text-3); text-align: center; }
+
+.clubs { max-height: calc(100vh - 120px); overflow-y: auto; }
+.lgh { padding: 10px 12px 4px; font: 600 12px/1 var(--f-title); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.club { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; align-items: baseline; }
+.club:hover { background: var(--panel-2); }
+.club[aria-pressed="true"] { background: var(--panel-3); box-shadow: inset 3px 0 0 var(--accent); }
+.club .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.club .xi { font: 600 14px/1 var(--f-title); letter-spacing: .02em; }
+.club .xi.up { color: var(--ok); } .club .xi.dn { color: var(--no); }
+.club .sub { grid-column: 1 / 3; font-size: 12px; color: var(--text-3); display: flex; gap: 10px; flex-wrap: wrap; }
+.club .sub .bad { color: var(--no); font-weight: 600; }
+
+.card { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.cb { padding: 12px; display: grid; gap: 12px; }
+.hd h2 { margin: 0; font: 700 24px/1.05 var(--f-title); letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+.hd .meta { margin-top: 4px; color: var(--text-2); font-size: 13px; }
+.route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.route .side { background: var(--panel-2); border: 1px solid var(--line); padding: 8px; min-width: 0; }
+.route .side b { display: block; font: 700 16px/1.1 var(--f-title); letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.route .side span { display: block; font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.route .side.to { border-color: var(--accent); }
+.arr { color: var(--text-3); }
+.kv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0; }
+.kv div { background: var(--panel-2); padding: 6px 8px; min-width: 0; }
+.kv dt { font: 600 11px/1 var(--f-title); letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); }
+.kv dd { margin: 4px 0 0; font: 600 17px/1 var(--f-title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kv dd.bad { color: var(--no); } .kv dd.good { color: var(--ok); }
+.why h3 { margin: 0 0 4px; font: 600 13px/1 var(--f-title); letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); }
+.why p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.bids { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.bids span { font: 600 13px/1 var(--f-title); letter-spacing: .03em; padding: 4px 6px; background: var(--panel-2); border: 1px solid var(--line); }
+.bids span.ask { color: var(--text-3); }
+.bids span.last { border-color: var(--accent); }
+.edit { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.big { display: inline-flex; border: 1px solid var(--line); }
+.big button { height: 34px; padding: 0 14px; border: 0; background: var(--panel-2); font: 600 14px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.big button + button { border-left: 1px solid var(--line); }
+.big button[data-s=""][aria-pressed="true"] { background: var(--ok); color: #0a0e17; }
+.big button[data-s="reject"][aria-pressed="true"] { background: var(--no); color: #0a0e17; }
+label.fl { font: 600 13px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.money { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--panel-2); height: 34px; }
+.money span { padding: 0 6px 0 8px; color: var(--text-3); }
+.money input { width: 70px; border: 0; background: none; height: 32px; padding: 0 4px; text-align: right; }
+.money i { font-style: normal; padding: 0 8px 0 2px; color: var(--text-3); }
+.link { border: 0; background: none; color: var(--text-3); text-decoration: underline; padding: 0; font-size: 12px; }
+textarea { width: 100%; min-height: 60px; resize: vertical; padding: 8px; background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; }
+.hint { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+.mv { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); }
+.mv li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); align-items: baseline; font-size: 13px; }
+.mv li:last-child { border-bottom: 0; }
+.mv li.off { color: var(--text-3); text-decoration: line-through; }
+.mv .tag { font: 600 12px/1 var(--f-title); letter-spacing: .05em; color: var(--text-3); }
+.mv .tag.in { color: var(--ok); } .mv .tag.out { color: var(--no); }
+.mv button { all: unset; cursor: pointer; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv button:hover { text-decoration: underline; }
+.note { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+@media (max-width: 1200px) { .wrap { grid-template-columns: 250px minmax(0, 1fr); } .card { position: static; grid-column: 1 / -1; } }
+@media (max-width: 800px) { .wrap { grid-template-columns: minmax(0, 1fr); } .clubs { max-height: 300px; } .read { margin-left: 0; } .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="top">
+  <div class="brand" id="brand">{TITLE}</div>
+  <div class="read">
+    <span>Moves <em id="rN">0</em></span>
+    <span class="no">Rejected <em id="rR">0</em></span>
+    <span>Fees <em id="rF">$0M</em></span>
+    <span class="sv" id="sv">Connecting</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-label="Clubs">
+    <div class="ph">Clubs <small>eleven before and after the window</small></div>
+    <div class="clubs" id="clubs"></div>
+  </section>
+
+  <section class="panel" aria-label="Moves">
+    <div class="seg kinds" id="kind" role="group" aria-label="Kind"></div>
+    <div class="bar">
+      <input class="search" id="q" type="search" placeholder="Search player or club" aria-label="Search player or club">
+      <select class="lg" id="lg" aria-label="League"></select>
+      <div class="seg" id="show" role="group" aria-label="Status">
+        <button data-v="" aria-pressed="true">All</button><button data-v="reject" aria-pressed="false">Rejected</button><button data-v="edited" aria-pressed="false">Changed</button>
+      </div>
+      <span class="chip" id="chip" hidden><span id="chipT"></span><button id="chipX" aria-label="Show every club">✕</button></span>
+    </div>
+    <div class="tw">
+      <table>
+        <colgroup><col style="width:180px"><col style="width:64px"><col style="width:46px"><col style="width:48px"><col style="width:140px"><col style="width:140px"><col style="width:76px"><col style="width:72px"><col style="width:84px"></colgroup>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="none" id="none" hidden>Nothing matches.</div>
+  </section>
+
+  <aside class="panel card" aria-label="Detail">
+    <div class="ph" id="cardH">Detail</div>
+    <div class="cb" id="cb"><p class="note">Pick a move to read why it happened, or a club to see its whole window.</p></div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const M = (v) => { v = (v || 0) / 1e6; return (v < 0 ? "-" : "") + "$" + (Math.abs(v) >= 100 ? Math.round(Math.abs(v)) : Math.round(Math.abs(v) * 10) / 10).toLocaleString("en-US") + "M"; };
+  const CARET = (dir) => `<svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="${dir === "asc" ? "M1 5.5 4 2.5l3 3" : "M1 2.5 4 5.5l3-3"}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const KINDS = [["deal", "Transfers"], ["offer", "Offers To Editors"], ["free", "Free Agents"], ["loan", "Loans"], ["release", "Releases"], ["retire", "Retirements"], ["academy", "Academy"]];
+  const AIM = { "contender": "Contender", "mid-table": "Mid-Table", "rebuilder": "Rebuilder", "survival": "Survival", "seller": "Seller" };
+
+  let R = [], CLUBS = [], CL = {}, BY = {};
+  const dec = {}, local = {}, timers = {}, chain = {};
+  let db = null, saving = 0, saveErr = "";
+  const st = { q: "", lg: "", show: "", club: "", kind: "deal", sort: "fee", dir: "desc", sel: null, selClub: null };
+  try { const s = JSON.parse(localStorage.getItem("off-view") || "null"); if (s) Object.assign(st, s, { sel: null, selClub: null, q: "" }); } catch (e) {}
+  const keep = () => { try { localStorage.setItem("off-view", JSON.stringify({ lg: st.lg, show: st.show, club: st.club, kind: st.kind, sort: st.sort, dir: st.dir })); } catch (e) {} };
+
+  const cur = (k) => local[k] || dec[k] || { s: "", fee: null, note: "" };
+  const rejected = (k) => cur(k).s === "reject";
+  const fee = (r) => { const f = cur(r.id).fee; return f == null ? r.fee || 0 : f; };
+  const edited = (r) => cur(r.id).fee != null && cur(r.id).fee !== r.fee;
+  const nm = (k) => (k && CL[k] ? CL[k].name : k ? (R.find((r) => r.from === k)?.fromName || R.find((r) => r.to === k)?.toName || k) : "");
+  const fromOf = (r) => r.type === "academy" ? "Academy" : r.type === "free" ? "Free agent" : nm(r.from || r.club) || "Free agent";
+  const toOf = (r) => r.type === "retire" ? "Retires" : r.type === "release" ? "Released" : nm(r.to || r.club);
+
+  const COLS = [
+    { k: "p", t: "Player", g: (r) => fold(r.name) },
+    { k: "pos", t: "Pos", g: (r) => r.pos || "" },
+    { k: "age", t: "Age", g: (r) => r.age || 0, n: 1 },
+    { k: "ovr", t: "OVR", g: (r) => r.ovr || 0, n: 1 },
+    { k: "from", t: "From", g: (r) => fold(fromOf(r)) },
+    { k: "to", t: "To", g: (r) => fold(toOf(r)) },
+    { k: "fee", t: "Fee", g: (r) => fee(r), n: 1 },
+    { k: "val", t: "Value", g: (r) => r.value || 0, n: 1 },
+    { k: "s", t: "" },
+  ];
+  function head() {
+    $("head").innerHTML = COLS.map((c) => c.k === "s" ? `<th></th>` : `<th class="${c.n ? "n" : ""}"${st.sort === c.k ? ` aria-sort="${st.dir === "asc" ? "ascending" : "descending"}"` : ""}><button data-k="${c.k}">${c.t}${st.sort === c.k ? CARET(st.dir) : ""}</button></th>`).join("");
+  }
+  const touches = (r, k) => r.from === k || r.to === k || r.club === k || (r.out || []).some(() => r.to === k);
+  function filtered(kind = st.kind) {
+    const q = fold(st.q.trim());
+    const out = R.filter((r) => {
+      if (r.type !== kind) return false;
+      if (st.lg && r.league !== st.lg && !(CL[r.from]?.league === st.lg)) return false;
+      if (st.club && !touches(r, st.club)) return false;
+      if (q && !r._q.includes(q)) return false;
+      if (st.show === "reject" && !rejected(r.id)) return false;
+      if (st.show === "edited" && !edited(r)) return false;
+      return true;
+    });
+    const c = COLS.find((x) => x.k === st.sort && x.g) || COLS[6], m = st.dir === "asc" ? 1 : -1;
+    return out.sort((a, b) => { const x = c.g(a), y = c.g(b); return (x < y ? -1 : x > y ? 1 : (b.ovr || 0) - (a.ovr || 0)) * m; });
+  }
+  const decBtn = (k) => `<span class="dec"><button data-k="${k}" aria-pressed="${rejected(k)}" title="${rejected(k) ? "Put it back" : "Reject"}">${rejected(k) ? "Rejected" : "Reject"}</button></span>`;
+
+  // A club's window, with whatever is rejected left out: the fees each way, the men in and out.
+  function ledger(k) {
+    const mine = R.filter((r) => touches(r, k) && !rejected(r.id)), C = CL[k];
+    const paid = mine.filter((r) => (r.type === "deal") && r.to === k).reduce((a, r) => a + fee(r), 0);
+    const got = mine.filter((r) => r.type === "deal" && r.from === k).reduce((a, r) => a + fee(r), 0);
+    const held = mine.filter((r) => r.type === "offer" && r.to === k).reduce((a, r) => a + fee(r), 0);
+    const ins = mine.filter((r) => ["deal", "free", "loan", "academy"].includes(r.type) && (r.to === k || (r.type === "academy" && r.club === k))).length;
+    const outs = mine.filter((r) => (["deal", "loan"].includes(r.type) && r.from === k) || (["release", "retire"].includes(r.type) && r.club === k)).length
+      + mine.filter((r) => r.to === k).reduce((a, r) => a + (r.out || []).length, 0);
+    return { paid, got, held, ins, outs, left: C.balance0 - paid + got, men: C.men };
+  }
+  function clubs() {
+    let h = "";
+    const lgs = [...new Set(CLUBS.map((c) => c.league))];
+    for (const L of lgs) {
+      if (st.lg && st.lg !== L) continue;
+      h += `<div class="lgh">${esc(L)}</div>`;
+      for (const C of CLUBS.filter((x) => x.league === L)) {
+        const g = ledger(C.key), d = C.after - C.before;
+        h += `<button class="club" data-c="${C.key}" aria-pressed="${st.club === C.key}"><span class="nm">${esc(C.name)}</span>
+          <span class="xi ${d > 0.2 ? "up" : d < -0.2 ? "dn" : ""}">${C.before.toFixed(1)} → ${C.after.toFixed(1)}</span>
+          <span class="sub"><span>${esc(AIM[C.aim] || C.aim)}</span><span>${g.ins} in, ${g.outs} out</span><span>${M(g.left)} left</span>${g.left < 0 ? '<span class="bad">in the red</span>' : ""}${C.planned ? "" : '<span class="bad">no plan</span>'}</span></button>`;
+      }
+    }
+    $("clubs").innerHTML = h;
+  }
+  function kinds() {
+    $("kind").innerHTML = KINDS.map(([k, t]) => `<button data-v="${k}" aria-pressed="${st.kind === k}">${t}<small>${filtered(k).length}</small></button>`).join("");
+  }
+  function readouts() {
+    const live = R.filter((r) => !rejected(r.id));
+    $("rN").textContent = live.length; $("rR").textContent = R.length - live.length;
+    $("rF").textContent = M(live.filter((r) => r.type === "deal").reduce((a, r) => a + fee(r), 0));
+    const sv = $("sv"); sv.classList.toggle("bad", !!saveErr || db === false);
+    sv.textContent = db === false ? "Not Saving: Sign In" : saveErr ? saveErr : saving ? "Saving" : db ? "Saved" : "Connecting";
+  }
+  function render() {
+    const rows = filtered();
+    $("tb").innerHTML = rows.map((r) => `<tr data-i="${esc(r.id)}" class="${rejected(r.id) ? "st-reject" : ""}${st.sel === r.id ? " sel" : ""}">
+      <td class="pl" title="${esc(r.name)}">${esc(r.name)}${r.kid ? '<span class="kid">Rare</span>' : ""}</td><td>${esc(r.pos || "")}</td><td class="n">${r.age ?? ""}</td><td class="n">${r.ovr ?? ""}</td>
+      <td title="${esc(fromOf(r))}">${esc(fromOf(r))}</td><td title="${esc(toOf(r))}">${esc(toOf(r))}</td>
+      <td class="n fee${edited(r) ? " ed" : ""}">${r.type === "deal" || r.type === "offer" ? M(fee(r)) : '<span class="x">–</span>'}</td><td class="n x">${r.value ? M(r.value) : "–"}</td><td class="act">${decBtn(r.id)}</td></tr>`).join("");
+    $("none").hidden = rows.length > 0;
+    $("chip").hidden = !st.club; if (st.club) $("chipT").textContent = nm(st.club);
+    kinds(); clubs(); card(); readouts();
+  }
+  function card() {
+    if (st.sel && BY[st.sel]) return moveCard(BY[st.sel]);
+    if (st.selClub && CL[st.selClub]) return clubCard(CL[st.selClub]);
+    $("cardH").textContent = "Detail"; $("cb").innerHTML = '<p class="note">Pick a move to read why it happened, or a club to see its whole window.</p>';
+  }
+  const kv = (pairs) => `<dl class="kv">${pairs.map(([t, v, c]) => `<div><dt>${t}</dt><dd class="${c || ""}">${v}</dd></div>`).join("")}</dl>`;
+  function moveCard(r) {
+    const c = cur(r.id), kind = KINDS.find((x) => x[0] === r.type)[1];
+    $("cardH").innerHTML = `${esc(kind)}${r.round ? ` <small>round ${r.round}</small>` : ""}`;
+    const active = document.activeElement && document.activeElement.id;
+    const stats = r.type === "academy" ? [["OVR", r.ovr], ["Age", r.age], ["Born", esc(r.born)], ["Nation", esc(r.nat)]]
+      : r.type === "retire" || r.type === "release" ? [["OVR", r.ovr], ["Age", r.age], ["Value", r.value ? M(r.value) : "–"], ["Wage", r.wage ? M(r.wage) : "–"]]
+      : [["OVR", r.ovr], ["Scouts read", r.seen ?? "–"], ["Better by", r.gain != null ? "+" + r.gain : "–", "good"], ["Age", r.age]];
+    const money = r.type === "deal" || r.type === "offer" ? kv([["Fee", M(fee(r))], ["Value", M(r.value)], ["Asked", r.ask ? M(r.ask) : "–"], ["Wage", r.wage ? M(r.wage) : "–"]]) : r.type === "free" ? kv([["Wage", M(r.wage)], ["Clubs after him", (r.rivals || 0) + 1], ["Place", esc(r.place || "")], ["Fee", "none"]]) : "";
+    const trail = (r.trail || []).map(([w, v], i, a) => `<span class="${w}${i === a.length - 1 ? " last" : ""}">${w === "bid" ? "Bid" : "Ask"} ${M(v)}</span>`).join("");
+    $("cb").innerHTML = `
+      <div class="hd"><h2>${esc(r.name)}</h2><div class="meta">${esc(r.pos || "")}${r.place ? `, for the ${esc(r.place)} place` : ""}${r.league ? `. ${esc(r.league)}` : ""}</div></div>
+      <div class="route"><div class="side"><b>${esc(fromOf(r))}</b><span>${r.from || r.club ? esc(CL[r.from || r.club]?.league || "") : ""}</span></div><span class="arr">→</span><div class="side to"><b>${esc(toOf(r))}</b><span>${esc(CL[r.to]?.league || "")}</span></div></div>
+      ${kv(stats)}
+      ${money}
+      <div class="why"><h3>Why</h3><p>${esc(r.why || "")}</p></div>
+      ${trail ? `<div class="why"><h3>The haggle${r.rivals ? `, against ${r.rivals} other bid${r.rivals > 1 ? "s" : ""}` : ""}</h3><div class="bids">${trail}</div></div>` : ""}
+      ${(r.out || []).length ? `<div class="why"><h3>Makes room by releasing</h3><p>${r.out.map((o) => esc(o.name)).join(", ")}</p></div>` : ""}
+      ${r.type === "offer" ? `<p class="hint">Goes to the editor's Requests as an offer when the window is applied. The buyer holds the fee back until it is answered.</p>` : ""}
+      <div class="edit">
+        <div class="row"><span class="big" role="group" aria-label="Decision"><button data-s="" aria-pressed="${!rejected(r.id)}">Keep</button><button data-s="reject" aria-pressed="${rejected(r.id)}">Reject</button></span></div>
+        ${r.type === "deal" || r.type === "offer" ? `<div class="row"><label class="fl" for="feeIn">Fee</label><span class="money"><span>$</span><input id="feeIn" type="number" step="0.1" min="0" inputmode="decimal" value="${Math.round(fee(r) / 1e5) / 10}"><i>M</i></span>
+          ${edited(r) ? `<button class="link" id="feeReset">Back to ${M(r.fee)}</button>` : `<span class="hint">Haggled to ${M(r.fee)}</span>`}</div>` : ""}
+        <textarea id="noteIn" placeholder="Note">${esc(c.note || "")}</textarea>
+        <div class="hint">Rejecting takes it out. Running the window again then works around it: the club looks elsewhere. Keys: R reject or put back, ↑ ↓ next.</div>
+      </div>`;
+    if (active === "feeIn" || active === "noteIn") { const el = $(active); el.focus(); if (active === "noteIn") el.setSelectionRange(el.value.length, el.value.length); }
+  }
+  function clubCard(C) {
+    const g = ledger(C.key);
+    $("cardH").innerHTML = `${esc(C.code)} <small>${esc(C.league)}</small>`;
+    const tag = (r) => {
+      const into = r.to === C.key || (r.type === "academy" && r.club === C.key);
+      const t = { deal: into ? "IN" : "OUT", free: "FREE", loan: into ? "LOAN" : "LENT", release: "REL", retire: "RET", academy: "YTH", offer: "BID" }[r.type];
+      return `<li class="${rejected(r.id) ? "off" : ""}"><span class="tag ${into || r.type === "academy" ? "in" : "out"}">${t}</span><button data-i="${esc(r.id)}">${esc(r.name)} <span class="x">${esc(r.pos || "")} ${r.ovr ?? ""}${r.type === "deal" ? (into ? ", from " + esc(nm(r.from)) : ", to " + esc(nm(r.to))) : ""}</span></button><span>${r.type === "deal" || r.type === "offer" ? M(fee(r)) : ""}</span></li>`;
+    };
+    const order = ["deal", "offer", "free", "loan", "academy", "release", "retire"];
+    const all = R.filter((r) => touches(r, C.key)).sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || (b.ovr || 0) - (a.ovr || 0)).map(tag);
+    const d = C.after - C.before;
+    $("cb").innerHTML = `
+      <div class="hd"><h2>${esc(C.name)}</h2><div class="meta">${esc(AIM[C.aim] || C.aim)}. Eleven ${C.before.toFixed(1)} → ${C.after.toFixed(1)}, as the window ran${C.withOffers != null && C.withOffers !== C.after ? `; ${C.withOffers.toFixed(1)} if its offers to editors' clubs are accepted` : ""}.</div></div>
+      ${kv([["Balance", M(C.balance0)], ["Bought", M(g.paid)], ["Sold", M(g.got)], ["Left", M(g.left), g.left < 0 ? "bad" : ""], ["Offers held", M(g.held)], ["In", g.ins], ["Out", g.outs], ["Eleven", (d >= 0 ? "+" : "") + d.toFixed(1), d > 0.2 ? "good" : d < -0.2 ? "bad" : ""]])}
+      ${C.summary ? `<div class="why"><h3>The front office</h3><p>${esc(C.summary)}</p></div>` : '<p class="hint">No plan from the front office: the window ran on what the figures suggest.</p>'}
+      ${all.length ? `<ul class="mv">${all.join("")}</ul>` : '<p class="note">No moves.</p>'}
+      <div class="hint">The money counts every move you have not rejected. The eleven is the window's own figure; run it again after rejecting to see it move.</div>`;
+  }
+
+  function set(k, patch, wait) { local[k] = { ...cur(k), ...patch }; render(); clearTimeout(timers[k]); timers[k] = setTimeout(() => flush(k), wait ?? 50); }
+  function flush(k) {
+    delete timers[k];
+    const v = local[k]; if (!v) return;
+    if (!db) { readouts(); return; }
+    const r = BY[k], ref = db.collection("decisions").doc(k);
+    const f = v.fee == null || v.fee === r.fee ? null : v.fee;
+    const empty = !v.s && f == null && !v.note;
+    const doc = { s: v.s || "", fee: f, note: v.note || "", kind: r.type, player: r.name, from: r.from || r.club || null, to: r.to || null };
+    saving++; readouts();
+    chain[k] = (chain[k] || Promise.resolve()).then(() => empty ? ref.delete() : ref.set(doc))
+      .then(() => { saveErr = ""; }, (e) => { saveErr = e && e.code === "quota_exceeded" ? "Store Full" : "Not Saved"; })
+      .finally(() => { saving--; readouts(); });
+  }
+  function step(dir) { const o = filtered().map((r) => r.id); if (!o.length) return; const i = o.indexOf(st.sel); st.sel = o[Math.max(0, Math.min(o.length - 1, i < 0 ? 0 : i + dir))]; st.selClub = null; render();
+    const tr = document.querySelector(`tr[data-i="${CSS.escape(st.sel)}"]`); if (tr) tr.scrollIntoView({ block: "nearest" }); }
+
+  $("q").addEventListener("input", (e) => { st.q = e.target.value; render(); });
+  $("lg").addEventListener("change", (e) => { st.lg = e.target.value; keep(); render(); });
+  $("show").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.show = b.dataset.v;
+    $("show").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); keep(); render(); });
+  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.kind = b.dataset.v; st.sel = null; keep(); render(); });
+  $("head").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k;
+    if (st.sort === k) st.dir = st.dir === "asc" ? "desc" : "asc"; else { st.sort = k; st.dir = ["p", "pos", "from", "to"].includes(k) ? "asc" : "desc"; }
+    head(); keep(); render(); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".dec button"); if (b) { const k = b.dataset.k; set(k, { s: rejected(k) ? "" : "reject" }); return; }
+    const big = e.target.closest(".big button"); if (big && st.sel) { set(st.sel, { s: big.dataset.s }); return; }
+    if (e.target.closest("#feeReset")) { set(st.sel, { fee: null }); return; }
+    const tr = e.target.closest("#tb tr"); if (tr) { st.sel = tr.dataset.i; st.selClub = null; render(); return; }
+    const cl = e.target.closest(".club"); if (cl) { const c = cl.dataset.c; const same = st.club === c; st.club = same ? "" : c; st.selClub = same ? null : c; st.sel = null; keep(); render(); return; }
+    const mv = e.target.closest(".mv button"); if (mv) { st.sel = mv.dataset.i; st.selClub = null; const r = BY[st.sel]; if (r) st.kind = r.type; render(); return; }
+    if (e.target.closest("#chipX")) { st.club = ""; st.selClub = null; keep(); render(); }
+  });
+  $("cb").addEventListener("input", (e) => {
+    if (!st.sel) return;
+    if (e.target.id === "feeIn") { const v = parseFloat(e.target.value); if (!isFinite(v) || v < 0) return; set(st.sel, { fee: Math.round(v * 10) * 1e5 }, 700); }
+    if (e.target.id === "noteIn") set(st.sel, { note: e.target.value }, 900);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, textarea, select")) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); step(1); return; }
+    if (e.key === "ArrowUp") { e.preventDefault(); step(-1); return; }
+    if (st.sel && e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey) set(st.sel, { s: rejected(st.sel) ? "" : "reject" });
+  });
+
+  fetch("rows.json").then((x) => x.json()).then((w) => {
+    CLUBS = w.clubs; for (const c of CLUBS) CL[c.key] = c;
+    R = w.rows; for (const r of R) { BY[r.id] = r; r._q = fold([r.name, fromOf(r), toOf(r)].join(" ")); }
+    const lgs = [...new Set(CLUBS.map((c) => c.league))];
+    $("lg").innerHTML = `<option value="">Every League</option>` + lgs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+    if (st.lg && !lgs.includes(st.lg)) st.lg = ""; $("lg").value = st.lg;
+    if (st.club && !CL[st.club]) st.club = "";
+    $("show").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === st.show));
+    head(); render();
+  }).catch(() => { $("none").hidden = false; $("none").textContent = "The window did not load. Reload the page."; });
+
+  (async () => {
+    let got = null;
+    try { got = await claude.use("db"); } catch (e) { got = null; }
+    if (!got) { db = false; readouts(); return; }
+    db = got;
+    const t = setTimeout(() => { if (!saveErr) { saveErr = "Store Not Reached"; readouts(); } }, 10000);
+    db.collection("decisions").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { clearTimeout(t); if (saveErr === "Store Not Reached") saveErr = ""; }
+      for (const k of Object.keys(dec)) delete dec[k];
+      for (const d of snap.docs) { const x = d.data(); if (!x) continue;
+        dec[d.id] = { s: x.s === "reject" ? "reject" : "", fee: typeof x.fee === "number" ? x.fee : null, note: typeof x.note === "string" ? x.note : "" }; }
+      for (const k of Object.keys(local)) if (!timers[k] && !snap.metadata.hasPendingWrites) {
+        const a = local[k], b = dec[k] || { s: "", fee: null, note: "" }, fa = a.fee == null || (BY[k] && a.fee === BY[k].fee) ? null : a.fee;
+        if ((a.s || "") === b.s && fa === b.fee && (a.note || "") === b.note) delete local[k];
+      }
+      if (R.length) render(); else readouts();
+    }, () => { clearTimeout(t); saveErr = "Not Saved"; readouts(); });
+  })();
+})();
+</script>

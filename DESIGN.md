@@ -2334,3 +2334,76 @@ says of cash and of the Editor's Trades screen.
   lists Bought and Sold, the man, the other club and the fee.
 - **Checked**: `node test/rules.mjs`, `node test/tdz.mjs`, `npx vite build`. Not seen in a browser. The worker needs a
   deploy for the server to take a pick's fee and refuse cash.
+
+## The offseason window (11 December 2026)
+
+Moukden and Kirin: "automate NPC clubs using their money to improve their squad, and calling up new players from their
+youth academy", then "I want all of the NPCs to do their best to spend their money and improve their squad, with youth
+players filling up the gaps. Like real life. A realistic offseason window." Their answers:
+
+- **Which clubs.** Every club not controlled directly by a player: a nation in editors.json `editors` is a player's, and a
+  club-only grant (Turulia's, Livonia's) still counts as NPC. On 11 December that was 102 clubs: the Superliga Coronarum,
+  the Elvesterian Premier League, the Hellenican Championship, the Felsőliga, the Livländische Liga, Rudania's three and
+  Guandong.
+- **Review first.** Nothing goes live until the overseer applies it from a review page.
+- **Editors' men only as offers.** An NPC club's bid for an editor's man goes to the editor's Requests, an ordinary deal
+  request the overseer makes for the NPC club.
+- **Sonnet plans, rules trade.** One Sonnet reader per club writes its plan; the rules carry it out.
+
+It runs from the NICHIRIN workspace on the user's word, once a season after the NPC leagues file and their books close
+(the `avium-offseason` skill): `node test/offseason.mjs packets`, the plans workflow, `plans`, `run`, the review page,
+`apply`. Everything is seeded by the season, so the same plans give the same window, and a rejection on the page makes
+the next `run` work around it.
+
+**The plan** (test/offseason-brief.md): the club's aim (contender, mid-table, rebuilder, survival, seller), the share of its
+balance it spends, how many men it signs, two to five places it wants with a profile (ready, young, any), who it sells,
+keeps (three at most) and lends, eight academy prospects named from its nation's names today, and a summary. Without a
+plan a club runs on what its figures suggest.
+
+**The window** (test/offseason.mjs, figures in `W` and `AIMS`, mine):
+
+1. Retirements: a man of 38 (a keeper 40), or of 34 (36) whose rating fell at the last refresh or who is out of the
+   eleven; a free agent of 33 or more.
+2. Who goes: the plan's sell list, and the release candidates, ranked on rating and on value against wage half each
+   (the user: "not weakest extras, least valuable should be considered too"). A candidate is listed for sale and let go
+   at the end if nobody buys him. A club in the red lists its dearest man.
+3. Eight rounds, then up to four for clubs still weaker than they started. Each round each club makes one move: the
+   target that most improves a place of its eleven for what he costs, weighed by its aim and the plan's wants.
+   - Scouting: a club sees its own nation and league in full and other leagues as far as its wealth reaches; its scouts
+     read a man's rating with an error from 0.75 to 3 points by what it spends on staff, so a small club sometimes buys
+     a dud and sometimes a bargain. A man it has signed it goes on rating as its scouts read him, so it does not buy
+     twice for one place on a misread.
+   - The man: he goes up a league or to a richer club for what he is offered, otherwise for no less than 70% of his wage.
+   - The price: the seller asks his value, more for a starter (1.15) or one of its best three (1.35), a league rival
+     (1.1) or a rich seller (1.1), less for a man it listed (0.85), when it is in the red (0.8) or for a man of 31 or
+     more (0.9); a kept man 2.2. The buyer opens at 80% of value and goes up to value times its aim's ambition, 8% more
+     for every point the man improves its eleven past the first, at most twice his value and never past its budget. Three
+     exchanges, then the buyer meets the ask if it is within his limit, or the seller takes the bid if it is above his
+     floor. A man with several bidders goes to the best fee, a close second losing to the bigger club.
+   - A club out to improve (any aim but seller, and not in the red) asks 1.4 times value for a starter it has not listed
+     and 1.7 for one of its best three, so a sale pays for a better man. A man counts as a starter if he was one when
+     the window opened or is one now, and the limits on starters sold hold across a round, not only bid by bid. It
+     refuses a sale when its scouts see nobody on the market it could sign with the fee to replace him, and the place a
+     sold starter leaves comes first in what it buys next (Moukden and Kirin, 11 December 2026: "It's ok to end up with
+     more money, but clubs who want to go on an upward trajectory should at least be trying to improve OVR wise").
+   - Unsold: a listed man nobody has bought by a round's end costs 10% less the next round, down to half his first ask
+     at a club in the red or selling up and 65% at any other (Moukden and Kirin, 11 December 2026: "Why don't they lower
+     their asks if no one takes them?"). A buyer who walked comes back once the ask is 15% under what it walked from.
+   - Limits: one signing a round; the plan's count, plus one for every starter sold; a wage bill no more than 90% of
+     income or a tenth over today's; a man who has moved this window is off the market; a club not selling up lets one
+     of its best three go and two of its eleven at most, none in the last two rounds; a contender sells no starter its
+     plan does not list; fourteen men and two keepers kept.
+   - Offers: from round 2, one per NPC club, for a man at least 3 better, two to any editor's club; the fee is held back.
+   - Loans: from round 5, a club short at a place takes a man of 21 or under a bigger NPC club will not play.
+4. Releases of the candidates nobody bought.
+5. The academy fills the places left, five at most: by the line the squad is shortest in (3 keepers, 7 defenders, 7
+   midfielders, 5 forwards to 22), rated the club's eleven less 10, two either way by staff spend, a spread of 3, never above
+   76; 3% a rare talent 6 better, never above 82; 17 or 18. Each is named from the nation's name pool
+   (test/wchist/names.json, the pools built 5 December 2026 from each nation's measured names): given name and surname
+   from one tradition, the pool's cross share mixed, the least worn of three draws, never a name in use. The plan gives
+   the prospect's position and sentence only (Moukden and Kirin, 11 December 2026: "Academy callups use our name pool
+   right? The creative one").
+
+**Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
+(BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,
+requests.json the offers. A call-up and a retirement write no trades row. Then records export and check.
