@@ -22,7 +22,7 @@ const __cat = eng.PRESET_CATALOG;
 const load = async (f) => ({ clubs: /AVIUM/.test(f)
   ? __cat.filter(t => t.league === "Avium International")
   : __cat.filter(t => t.league === "Nichirin League One" || t.league === "Nichirin League Two") });
-const PROJECT = "/Users/zli/Documents/NICHIRIN/Programs/Avium Football Engine";
+const PROJECT = "/Users/zli/Documents/NICHIRIN/programs/avium-football-engine";
 const { clubs } = await load(path.join(PROJECT, "src/presets/NCH.tsv"));
 
 const sig = (r) => [r.ftHome, r.ftAway, r.pen?.home ?? -1, r.pen?.away ?? -1,

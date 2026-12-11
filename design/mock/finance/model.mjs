@@ -68,14 +68,14 @@ export function world() {
     .map(r => r.split("\t")).map(c => ({ season: c[0], player: c[2], old: c[5], neu: c[6] })));
   const pBy = new Map(players.map(p => [p.id, p])), mBy = new Map(managers.map(m => [m.id, m]));
   // The Avium Map's cities: population and income a head.
-  const cityTsv = join(ROOT, "../Avium Map/src/data/cities.tsv");
+  const cityTsv = join(ROOT, "../avium-atlas/src/data/cities.tsv");
   const cities = new Map(), market = new Map();
   for (const r of readFileSync(cityTsv, "utf8").split(/\r?\n/).slice(1).filter(Boolean).map(x => x.split("\t"))) {
     const c = { name: r[0].trim(), pop: num(r[2]), grdp: num(r[3]), pc: num(r[4]), code: (r[7] || "").trim() };
     cities.set(c.name.toLowerCase(), c); market.set(c.code, (market.get(c.code) || 0) + c.grdp);
   }
   // Where each city is (the map's coordinates: latitude and longitude).
-  for (const r of readFileSync(join(ROOT, "../Avium Map/src/data/coordinates.tsv"), "utf8").split(/\r?\n/).slice(1).filter(Boolean).map(x => x.split("\t"))) {
+  for (const r of readFileSync(join(ROOT, "../avium-atlas/src/data/coordinates.tsv"), "utf8").split(/\r?\n/).slice(1).filter(Boolean).map(x => x.split("\t"))) {
     const c = r[0] === "city" ? cities.get(r[1].trim().toLowerCase()) : null; if (c) { c.lat = +r[6]; c.lon = +r[7]; }
   }
   return { players, teams, leagues, managers, clubs, lgOf, ctx, trends, pBy, mBy, cities, market, national };

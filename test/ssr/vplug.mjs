@@ -1,5 +1,5 @@
 import fs from "node:fs"; import path from "node:path";
-const ROOT = "/Users/zli/Documents/NICHIRIN/Programs/Avium Football Engine";
+const ROOT = "/Users/zli/Documents/NICHIRIN/programs/avium-football-engine";
 const walk = (d, base = "") => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? walk(path.join(d, e.name), base + e.name + "/") : [base + e.name]) : [];
 export default {

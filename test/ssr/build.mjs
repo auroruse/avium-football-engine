@@ -1,7 +1,7 @@
 import * as esbuild from "esbuild";
 import v from "./vplug.mjs";
 await esbuild.build({
-  entryPoints: ["/Users/zli/Documents/NICHIRIN/Programs/Avium Football Engine/src/App.tsx"],
+  entryPoints: ["/Users/zli/Documents/NICHIRIN/programs/avium-football-engine/src/App.tsx"],
   bundle: true, format: "esm", platform: "node", outfile: "./test/ssr/app.mjs",
   loader: { ".tsx": "tsx", ".png": "dataurl", ".jpg": "dataurl", ".jpeg": "dataurl", ".svg": "dataurl", ".tsv": "text", ".css": "text" },
   external: ["react", "react-dom", "react/jsx-runtime"], define: { "import.meta.env.BASE_URL": "\"/\"" }, plugins: [v], logLevel: "error",

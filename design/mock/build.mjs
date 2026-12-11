@@ -223,7 +223,7 @@ const home = () => {
   const span = 1024, n = Math.ceil(W / span), pct = (span / W * 100).toFixed(4);
   let tiles = "";
   for (let ty = 0; ty < n; ty++) for (let tx = 0; tx < n; tx++) for (const layer of ["base", "borders"])
-    tiles += `<img class="tile" src="https://auroruse.github.io/avium-map/tiles/${layer}/3/${ty}/${tx}.png?v=${v[layer]}" style="left:${(tx * span / W * 100).toFixed(3)}%;top:${(ty * span / W * 100).toFixed(3)}%;width:calc(${pct}% + 1px);height:calc(${pct}% + 1px)" alt="">`;
+    tiles += `<img class="tile" src="https://auroruse.github.io/avium-atlas/tiles/${layer}/3/${ty}/${tx}.png?v=${v[layer]}" style="left:${(tx * span / W * 100).toFixed(3)}%;top:${(ty * span / W * 100).toFixed(3)}%;width:calc(${pct}% + 1px);height:calc(${pct}% + 1px)" alt="">`;
   const dots = pins.map(([t, xy]) => `<span class="dot${t.code === "NCH" ? " me" : ""}" title="${esc(t.name)}" style="left:${(xy[0] / W * 100).toFixed(2)}%;top:${(xy[1] / W * 100).toFixed(2)}%;background:${t.home}"></span>`).join("");
   const map = `<div class="map fill" style="--cx:${((x0 + x1) / 2 / W).toFixed(4)};--cy:${((y0 + y1) / 2 / W).toFixed(4)};--vx:${(W / vx).toFixed(4)};--vy:${(W / vy).toFixed(4)}">
     <div class="world">${tiles}${dots}</div>

@@ -31,7 +31,7 @@ for f in glob.glob(f"{PS}/*/*.json"):
     for nm in set(re.findall(r'"manager":"([^"]+)"', t)): last["m:" + fold(nm)] = max(last.get("m:" + fold(nm), 0), y)
 spells = set(re.findall(r"m\d{4}", open(f"{E}/src/data/spells.js").read()))
 inwork = {t.get("manager") if isinstance(t.get("manager"), str) else (t.get("manager") or {}).get("id") for t in json.load(open(f"{E}/src/data/teams.json"))}
-talo = " ".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(E, "..", "The Talopedia", "src", "content", "articles", "*.md")))
+talo = " ".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(E, "..", "the-talopedia", "src", "content", "articles", "*.md")))
 linked = {m["player"] for m in MG if m.get("player")}
 out, skip = {}, collections.Counter()
 for kind, recs in (("p", PL), ("m", MG)):

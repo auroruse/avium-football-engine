@@ -1,9 +1,9 @@
 // THE ATLAS'S PLACES: where every nation and city sits on the Avium Map, for the Registry's Atlas and the editors' city
-// list. The map publishes its own table with every deploy (auroruse.github.io/avium-map/coordinates.tsv, with its tile
+// list. The map publishes its own table with every deploy (auroruse.github.io/avium-atlas/coordinates.tsv, with its tile
 // versions beside it), and the app reads it from there when it opens, so a city added to the map is in the app as soon
 // as the map is live. src/data/atlas.json is the copy the page starts from and keeps when the map cannot be reached;
 // test/atlas.mjs writes it from a checkout of the map, read the same way.
-export const MAP_SITE = "https://auroruse.github.io/avium-map/";
+export const MAP_SITE = "https://auroruse.github.io/avium-atlas/";
 
 // A national side stands at its nation's label (a colony's too) and a club at its city; every city is kept, so a club
 // the editor moves to another city still lands on the map.

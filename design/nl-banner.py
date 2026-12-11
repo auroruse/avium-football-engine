@@ -3,12 +3,12 @@
 # in lower case Instrument Sans Bold, in the logo's four colours, under the house outline (white, with an ink keyline).
 # The logo spans exactly from the top of the first line's ink to the last line's baseline; stacked lines share a left edge.
 #
-#   "../Avium Season Preview/venv/bin/python" design/nl-banner.py
+#   "../avium-season-preview/venv/bin/python" design/nl-banner.py
 #
 # Needs Chrome and the network (the face comes from Google Fonts).
 import os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ENG = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ENG, "..", "Avium Season Preview")); sys.argv = sys.argv[:1]
+sys.path.insert(0, os.path.join(ENG, "..", "avium-season-preview")); sys.argv = sys.argv[:1]
 from PIL import Image, ImageChops
 import build_lockups as bl
 

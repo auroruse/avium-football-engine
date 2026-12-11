@@ -3087,7 +3087,7 @@ const ovrBlock = (v, size) => {
 // here, so there is nothing to drift — the map resolves the name itself (exact, then normalised)
 // and simply opens unselected if it does not know it. stopPropagation because most of these sit
 // inside rows that are themselves click targets. The map is Avium's, so Arterra's cities are plain text.
-const AVIUM_MAP_URL = "https://auroruse.github.io/avium-map/";
+const AVIUM_MAP_URL = "https://auroruse.github.io/avium-atlas/";
 const CityLink = ({ name, style }) => name ? (ARTERRA ? <span style={style}>{name}</span> :
   <a href={`${AVIUM_MAP_URL}#city=${encodeURIComponent(name)}`} target="_blank" rel="noopener noreferrer"
      onClick={e => e.stopPropagation()}
@@ -7779,7 +7779,7 @@ function Shirt({ team, size = 48, away }) {
         <TeamCrest team={team} size={Math.max(12, Math.round(size * 0.34))} /></span>
     </span>);
 }
-// THE ATLAS: Avium itself, drawn from the Avium Map's own tiles (auroruse.github.io/avium-map: the same 6000px world its
+// THE ATLAS: Avium itself, drawn from the Avium Map's own tiles (auroruse.github.io/avium-atlas: the same 6000px world its
 // coordinates are in, src/data/atlas.js; `ver` is the tiles' versions), with a pin for every national side and every club
 // it can place. Drag to move, wheel or the buttons to zoom. A pin's card shows while the pointer or focus is on it, and a
 // click opens its page.
@@ -7788,7 +7788,7 @@ function Shirt({ team, size = 48, away }) {
 // and asks the browser for the screen; Escape, the button or leaving the browser's fullscreen brings it back, with the
 // view where it was. The app body is CSS-zoomed to fit the window, so pointer distances are divided by that zoom to
 // move the map with the hand.
-const ATLAS_TILES = "https://auroruse.github.io/avium-map/tiles/", ATLAS_W = 6000, ATLAS_CRESTS_AT = 0.16, ATLAS_S_MAX = 1.6;
+const ATLAS_TILES = "https://auroruse.github.io/avium-atlas/tiles/", ATLAS_W = 6000, ATLAS_CRESTS_AT = 0.16, ATLAS_S_MAX = 1.6;
 // A club's crest on the map is sized by its rating (Moukden and Kirin, 10 October 2026, over five rounds: the gentle scale
 // was "barely noticeable"; then "now the largest clubs are too big"; "80+ OVR teams should be roughly as large as how big
 // 70+ OVR teams are right now"; then "Now smaller clubs are way too small. Keep large clubs as they are"). From 80 up it is

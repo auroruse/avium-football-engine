@@ -11,7 +11,7 @@ import base64, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
-FLAG = "/Users/zli/Documents/NICHIRIN/Programs/Avium Season Preview/assets/flags_src/arverne.png"
+FLAG = "/Users/zli/Documents/NICHIRIN/programs/avium-season-preview/assets/flags_src/arverne.png"
 OUT = os.path.join(HERE, "Superliga Coronarum.svg")
 
 PURPLE, GOLD, WHITE = "#141414", "#eeba2b", "#ffffff"   # PURPLE is now the ink: Arverne black
