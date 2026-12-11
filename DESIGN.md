@@ -2422,7 +2422,10 @@ Run once on 11 December: 524 men, the gap 5.6 to 4.0. Then "This should be aroun
 the eleven's average less 2 (`BL_TARGET=2`, three quarters of the way still), 790 men, the gap 4.0 to 2.6. Then "Yes, lift the editor leagues too. MAKE SURE the rating changelogs look realistic": `BL_SCOPE=editors`, every club of
 an editor's nation but college and Arterra clubs, 1,479 men, the gap 4.8 to 2.8. The changelog keeps every row's own
 change, its other columns and each man's chain of old to new; only the level moves, and his newest row is his record. A
-row with no id is matched by name only where one man carries it.
+row with no id is matched by name only where one man carries it. Then "Full pass, and lift the bench internationals too. ENSURE rating changelog holds up realistically": both scopes again,
+the whole gap closed (`BL_CLOSE=1`) and internationals lifted with no cap (`BL_INTL=1`); 534 NPC and 1,250 editors' men. A
+lifted man's teenage row above what a 15 to 19-year-old carries (72, 74, 76, 80, 83) comes down with his earlier rows, and
+his next row takes the difference as growth.
 
 **Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
 (BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,

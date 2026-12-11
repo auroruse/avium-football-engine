@@ -658,6 +658,7 @@ if (cmd === "run") {
 // average less 4, never to his national squad's weakest man in his line or past it, and a man in a national squad not at
 // all. His changelog rows move with him, so his history ends on his new figure as if he had always been that good.
 if (cmd === "benchlift") {
+  const INTL = process.env.BL_INTL === "1";
   const dry = REST.includes("--dry") || ARG === "--dry", TARGET = +(process.env.BL_TARGET ?? 2), CLOSE = +(process.env.BL_CLOSE ?? 0.75);
   // BL_SCOPE=editors lifts the editors' leagues instead (Moukden and Kirin, 11 December 2026: "lift the editor leagues too"):
   // every club of a nation an editor runs, never a college club or an Arterra one.
@@ -669,9 +670,11 @@ if (cmd === "benchlift") {
   const lift = new Map(); let held = 0;
   for (const t of scope) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean);
     if (!xi.length) continue; const xm = mean(xi.map(id => P.get(id).ovr));
-    for (const id of sq.slice(11).filter(Boolean)) { const p = P.get(id); if (!p || capped.has(id) || collegeMen.has(id) || p.retired) continue;
+    // BL_INTL=1 lifts the bench's internationals too, with no cap (Moukden and Kirin, 11 December 2026: "lift the bench
+    // internationals too"); a man outside his national squad is still held under it.
+    for (const id of sq.slice(11).filter(Boolean)) { const p = P.get(id); if (!p || (capped.has(id) && !INTL) || collegeMen.has(id) || p.retired) continue;
       const gap = xm - TARGET - p.ovr; if (gap <= 0) continue;
-      let d = Math.round(CLOSE * gap); const cap = natMin.get(p.nat)?.[grp(p.pos)];
+      let d = Math.round(CLOSE * gap); const cap = capped.has(id) ? null : natMin.get(p.nat)?.[grp(p.pos)];
       if (cap != null && p.ovr + d > cap - 1) { held++; d = Math.max(0, cap - 1 - p.ovr); }
       if (d > 0) lift.set(id, { d, club: t.name.trim(), name: p.name, from: p.ovr, to: p.ovr + d }); } }
   // The records, through the draft so traits follow the rating as they do for any change.
