@@ -2635,41 +2635,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "abdc0add",
-  "kind": "deal",
-  "team": "t0424",
-  "teamName": "Unión Brigantina",
-  "sides": [
-   "t0424",
-   "t0409"
-  ],
-  "names": {
-   "t0424": "Unión Brigantina",
-   "t0409": "FK Quri Wamp'u"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p6873",
-    "to": "t0424",
-    "fee": 11700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0409": [
-    "cornafiable"
-   ]
-  },
-  "locks": [
-   "p:p6873"
-  ],
-  "note": "Offseason window 1937: 3.2 better at ST as the scouts read him (80.2)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "43e95445",
   "kind": "deal",
   "team": "t0448",
