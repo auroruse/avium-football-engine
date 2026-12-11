@@ -17702,7 +17702,8 @@ export default function App() {
           {!ids.length && <tr><td colSpan={6} className="ux-dim">None</td></tr>}</tbody>
       </table></div></>), true);
   };
-  // THE TEAM COLUMN: crest, name and code; tactics (formation, time wasting, and the style, the manager's); manager; kits;
+  // THE TEAM COLUMN: crest, name and code; tactics (formation, time wasting, and the style, the manager's, set on his record and
+  // nowhere else: the user, 11 December 2026, "make style unchangeable outside of manager"); manager; kits;
   // stadium. The same for a club, a national side and a new club's draft.
   const uxTeamCol = (T, k, opts = {}) => {
     const nt = isNational(T), isNew = k.startsWith("new:"), det = ucDet, put = (c, v) => ucCell(k, c, v);
@@ -17737,8 +17738,7 @@ export default function App() {
             <label className="ux-uce-f"><span>Formation</span>{uxPick("Formation", String(T.formation || "4-3-3").trim(), FORMATIONS.map(x => [x, x]), v => put("formation", v))}</label>
             <div className="ux-uce-f"><span>Time Wasting</span><div className="ux-seg" role="group" aria-label="Time Wasting">{SH_TW.map(v => (
               <button key={v} type="button" className={"ux-btnreset" + (tw === v ? " ux-on" : "")} aria-pressed={tw === v} onClick={() => put("tw", v)}>{v}</button>))}</div></div>
-            <div className="ux-uce-f"><span>Style</span>{overseer && !isNew ? uxPick("Style", styleNow, STYLES.map(s => [s, STYLE_LBL[s]]), v => shPut(draftWith(draft, recBase, k, { style: STYLE_LBL[v] }, "teams")))
-              : <span className="ux-uce-sty"><b style={{ color: `var(--ui-style-${styleNow})` }}>{uxStyleName(styleNow)}</b><span className="ux-dim">{uxIcon("lock", "ux-xs")}The Manager's</span></span>}</div>
+            <div className="ux-uce-f"><span>Style</span><span className="ux-uce-sty"><b style={{ color: `var(--ui-style-${styleNow})` }}>{uxStyleName(styleNow)}</b><span className="ux-dim">{uxIcon("lock", "ux-xs")}The Manager's</span></span></div>
           </div></section>
         <section className="ux-psec">{secH("Manager", "manager", { q: "" })}
           {det?.sec === "manager" ? (
@@ -25340,8 +25340,7 @@ export default function App() {
                 <label className="ux-uce-f ux-np-wide"><span>Name</span><UxPersonName key={"mn" + m.id} name={M.name} surname={M.surname} commit onName={putM} /></label>
                 <div className="ux-uce-f"><span>Nationality</span><UxSidePick label="Nationality" value={M.nat} groups={edNatChoices(true)} placeholder="Search Nations" onPick={it => it.k && it.k !== M.nat && putM({ nat: it.k })} /></div>
                 <div className="ux-uce-f"><span>Born</span><input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={M.born || ""} onChange={e => e.target.value && birthDateOk(e.target.value) && putM({ born: e.target.value })} /></div>
-                <div className="ux-uce-f"><span>Style</span>{sides.length ? <span className="ux-uce-ro">{m.style ? STYLE_LBL[m.style] : "–"}<span className="ux-dim">Set By {sides[0].name}</span></span>
-                  : uxPick("Style", m.style || "balanced", STYLES.map(s => [s, STYLE_LBL[s]]), v => v && v !== m.style && putM({ style: STYLE_LBL[v] }))}</div>
+                <div className="ux-uce-f"><span>Style</span>{uxPick("Style", m.style || "balanced", STYLES.map(s => [s, STYLE_LBL[s]]), v => v && v !== m.style && putM({ style: STYLE_LBL[v] }))}</div>
               </div>), false)}
           </div>)}
         {ed && <div className="ux-col">{uxChangesPanel(cartList.filter(it => it.groups.some(g => g.kind === "managers" && g.id === m.id)))}</div>}

@@ -21,13 +21,25 @@ const ROW = 30, HEAD = 32, FIND_OVER = 10, FIND_H = 38;
 
 // fit: the select is as wide as the choice it shows, measured in its own face, rather than its longest option (Moukden and
 // Kirin, 2 December 2026: "make the button sizes adjust automatically"). Measured again when the choice or the face changes.
+// Measured on a hidden copy of the text in the page, set in every property of the select's that shapes a line: a canvas
+// takes only style, weight, size and family, so a face held on its width axis, letter spacing or numeral features came out
+// short and the last character was cut (the user, 11 December 2026: a club's formation showing "4-1-2-1"; the app's
+// tabular numerals, which a canvas ignores, made "4-1-2-1-2" 58 px on the page and 45 on the canvas).
 let measure = null;
+const SHAPES = ["fontFamily", "fontSize", "fontWeight", "fontStyle", "fontStretch", "fontVariant", "fontVariantNumeric", "fontFeatureSettings", "fontVariationSettings",
+  "fontKerning", "fontOpticalSizing", "fontSizeAdjust", "letterSpacing", "wordSpacing", "textTransform"];
 const fitWidth = (s) => {
   const o = s.options[s.selectedIndex]; if (!o) return;
   const cs = getComputedStyle(s);
-  measure = measure || document.createElement("canvas").getContext("2d");
-  measure.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  const w = measure.measureText(o.textContent || "").width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+  if (!measure) {
+    measure = document.createElement("span");
+    measure.setAttribute("aria-hidden", "true");
+    Object.assign(measure.style, { position: "fixed", left: "-9999px", top: "0", visibility: "hidden", whiteSpace: "pre", pointerEvents: "none" });
+  }
+  if (measure.parentNode !== document.body) document.body.appendChild(measure);
+  for (const k of SHAPES) measure.style[k] = cs[k];
+  measure.textContent = o.textContent || "";
+  const w = measure.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
     + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
   s.style.width = Math.ceil(w + 2) + "px";
 };
