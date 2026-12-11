@@ -303,16 +303,20 @@ function runWindow(plans, bans) {
   const moveMan = (id, from, to) => { stCache.delete(from); stCache.delete(to); if (to) moved.add(id); if (from) { const f = C(from); f.ids = f.ids.filter(x => x !== id); } else free.delete(id);
     if (to) { C(to).ids.push(id); loc.set(id, to); } else { loc.delete(id); free.add(id); } };
 
-  // 1. RETIREMENTS: NPC clubs' old men, and old free agents. A man in a national squad is still an international, and
-  // national squads are their editors' to pick, so he plays on (11 December 2026: the first apply retired 40-odd capped men
-  // and left them on their sides).
-  const capped = new Set(rec.teams.filter(isNat).flatMap(t => t.squad.map(idOf).filter(Boolean)));
+  // 1. RETIREMENTS: NPC clubs' old men, and old free agents. A man in a national squad retires like anyone; his side gets
+  // a replacement at the end of the window (7). Only a nation with nobody to take his place, or a keeper's place, keeps him.
+  const natOf = new Map(), spare = new Map();
+  for (const t of rec.teams.filter(t => isNat(t) && t.file === "AVIUM")) for (const v of t.squad) if (idOf(v)) natOf.set(idOf(v), t);
+  for (const p of P.values()) { if (p.retired || p.world === "arterra" || natOf.has(p.id) || retireWhy(p) || (free.has(p.id) && ageNow(p) >= W.RETIRE.fa)) continue;
+    const e = spare.get(p.nat) || spare.set(p.nat, { gk: 0, all: 0 }).get(p.nat); e.all++; if (grp(p.pos) === "GK") e.gk++; }
+  const canGo = (id) => { const t = natOf.get(id); if (!t) return true; const e = spare.get(t.nation), gk = grp(P.get(id).pos) === "GK";
+    if (!e || !e.all || (gk && !e.gk)) return false; e.all--; if (gk) e.gk--; return true; };
   for (const s of NPC) { const sq = xiOf(s);
     for (const id of [...s.ids]) { const p = P.get(id), why = retireWhy(p, sq.indexOf(id) < 11);
-      if (!why || onLoan.has(id) || s.keep.has(id) || capped.has(id) || banned("retire", id)) continue;
+      if (!why || onLoan.has(id) || s.keep.has(id) || banned("retire", id) || !canGo(id)) continue;
       moveMan(id, s.key, null); free.delete(id); log({ type: "retire", player: id, name: p.name, club: s.key, ovr: p.ovr, age: ageNow(p), why }); } }
   for (const id of [...free]) { const p = P.get(id), a = ageNow(p);
-    if (a >= W.RETIRE.fa && !capped.has(id) && !banned("retire", id)) { free.delete(id); log({ type: "retire", player: id, name: p.name, club: null, ovr: p.ovr, age: a, why: `${a}, a free agent with no club` }); } }
+    if (a >= W.RETIRE.fa && !banned("retire", id) && canGo(id)) { free.delete(id); log({ type: "retire", player: id, name: p.name, club: null, ovr: p.ovr, age: a, why: `${a}, a free agent with no club` }); } }
 
   // 2. WHO EACH CLUB WOULD LET GO: its plan's sell list, and the release candidates (sold if a buyer comes, else let go at the end).
   const releaseOf = new Map();
@@ -566,7 +570,25 @@ function runWindow(plans, bans) {
       log({ type: "academy", player: id, name: a.name, club: s.key, nat, ovr, age, born, pos: a.pos, kid, why: a.why || (kid ? "a rare talent" : `fills the ${POS_GROUP[a.pos] === "GK" ? "keepers" : POS_GROUP[a.pos].toLowerCase()}`) });
     }
   }
-  // 7. EACH CLUB'S WINDOW
+  // 7. NATIONAL SIDES (Moukden and Kirin, 11 December 2026: "they can retire. Pick a replacement for this automatically"):
+  // a man who retired leaves his national squad, and his place goes to the best man of that nation at it, as he is after
+  // the window, who is not in the squad and not retiring. A bench place is filled at the retired man's own position.
+  const gone = new Set(items.filter(i => i.type === "retire").map(i => i.player));
+  for (const t of rec.teams.filter(isNat)) {
+    if (t.file !== "AVIUM" || !t.squad.some(v => gone.has(idOf(v)))) continue;
+    const lab = slotLabels(sposFor, t.formation, t.squad.length, false), inSq = new Set(t.squad.map(idOf).filter(Boolean));
+    t.squad.forEach((v, i) => { const id = idOf(v); if (!id || !gone.has(id)) return;
+      const l = lab[i] && POSITIONS.includes(lab[i]) ? lab[i] : own(id)[0];
+      let best = null, bv = -1;
+      const gk = grp(P.get(id).pos) === "GK";
+      for (const p of P.values()) { if (p.nat !== t.nation || p.retired || p.world === "arterra" || gone.has(p.id) || inSq.has(p.id) || (gk && grp(p.pos) !== "GK")) continue;
+        const x = ovrAt(p.ovr, own(p.id), l); if (x > bv || (x === bv && p.ovr > best.ovr)) { bv = x; best = p; } }
+      if (!best) { log({ type: "note", club: teamKey(t), why: `${pid(id)} retired and ${t.name.trim()} has nobody left to take his place` }); return; }
+      inSq.add(best.id);
+      log({ type: "national", player: id, name: pid(id), club: teamKey(t), side: t.name.trim(), in: best.id, inName: best.name, ovr: best.ovr, at: bv, place: l, slot: i,
+        why: `${pid(id)} retired; ${best.name}, ${bv} at ${l}, is the best ${t.name.trim()} man there not in the squad` }); });
+  }
+  // 8. EACH CLUB'S WINDOW
   const clubs = NPC.map(s => { xiOf(s); return { key: s.key, name: s.name, code: s.code, league: s.league, nation: s.nation, aim: s.aim, planned: !!s.plan, summary: s.plan?.summary || "",
     before: round1(clubInfo(s.t).xiMean), after: round1(s.xiMean), withOffers: (() => { const off = items.filter(i => i.type === "offer" && i.to === s.key).map(i => i.player);
       if (!off.length) return round1(s.xiMean); const ids = [...off, ...[...s.ids].sort((a, b) => P.get(b).ovr - P.get(a).ovr)].slice(0, s.t.squad.length);
@@ -603,7 +625,7 @@ if (cmd === "run") {
   const by = (t) => win.items.filter(i => i.type === t);
   const sum = (a, k) => a.reduce((x, i) => x + (i[k] || 0), 0);
   console.log(`window ${win.season}: ${by("deal").length} deals (${M(sum(by("deal"), "fee"))}), ${by("offer").length} offers to editors' clubs (${M(sum(by("offer"), "fee"))}), ${by("free").length} free signings, ${by("loan").length} loans, ${by("walk").length} walked away`);
-  console.log(`         ${by("retire").length} retirements, ${by("release").length} releases, ${by("academy").length} academy call-ups (${by("academy").filter(i => i.kid).length} rare talents)`);
+  console.log(`         ${by("retire").length} retirements, ${by("release").length} releases, ${by("academy").length} academy call-ups (${by("academy").filter(i => i.kid).length} rare talents), ${by("national").length} national squad replacements`);
   for (const n of by("note")) console.log(`  note: ${nm(n.club)}: ${n.why}`);
   const lgs = [...new Set(win.clubs.map(c => c.league))];
   for (const l of lgs) { const cs = win.clubs.filter(c => c.league === l);
@@ -668,6 +690,14 @@ if (cmd === "apply") {
     done.push(it.id);
   }
   const next = applyDraft(rec, d);
+  // National squads: each retired man's place to the man the window picked, unless that man has since gone.
+  for (const it of win.items.filter(i => i.type === "national")) {
+    const x = dec.get(it.id); if (x?.s === "reject") continue;
+    const t = next.teams.find(tt => teamKey(tt) === it.club), np = next.players.find(p => p.id === it.in);
+    const i = t ? t.squad.findIndex(v => idOf(v) === it.player) : -1;
+    if (i < 0 || !np || np.retired || t.squad.some(v => idOf(v) === it.in)) { skipped.push(`${it.id} national ${it.name}: no longer goes`); continue; }
+    const v = t.squad[i]; t.squad[i] = typeof v === "object" && v ? { ...v, id: it.in } : it.in; done.push(it.id);
+  }
   // The trades log, a deal at a time so each keeps its own number; the books' rows with BY "offseason".
   const oldTrades = parseTrades(rd(TRADES_FILE, "")); let first = oldTrades.reduce((n, r) => Math.max(n, r.deal || 0), 0) + 1; const addTrades = [];
   // Never a new man or a man retiring (src/data/trades.js): an academy call-up and a retirement write no row.
