@@ -307,7 +307,7 @@ function runWindow(plans, bans) {
   // a replacement at the end of the window (7). Only a nation with nobody to take his place, or a keeper's place, keeps him.
   const natOf = new Map(), spare = new Map();
   for (const t of rec.teams.filter(t => isNat(t) && t.file === "AVIUM")) for (const v of t.squad) if (idOf(v)) natOf.set(idOf(v), t);
-  for (const p of P.values()) { if (p.retired || p.world === "arterra" || natOf.has(p.id) || retireWhy(p) || (free.has(p.id) && ageNow(p) >= W.RETIRE.fa)) continue;
+  for (const p of P.values()) { if (p.retired || p.world === "arterra" || natOf.has(p.id) || collegeMen.has(p.id) || retireWhy(p) || (free.has(p.id) && ageNow(p) >= W.RETIRE.fa)) continue;
     const e = spare.get(p.nat) || spare.set(p.nat, { gk: 0, all: 0 }).get(p.nat); e.all++; if (grp(p.pos) === "GK") e.gk++; }
   const canGo = (id) => { const t = natOf.get(id); if (!t) return true; const e = spare.get(t.nation), gk = grp(P.get(id).pos) === "GK";
     if (!e || !e.all || (gk && !e.gk)) return false; e.all--; if (gk) e.gk--; return true; };
@@ -581,7 +581,7 @@ function runWindow(plans, bans) {
       const l = lab[i] && POSITIONS.includes(lab[i]) ? lab[i] : own(id)[0];
       let best = null, bv = -1;
       const gk = grp(P.get(id).pos) === "GK";
-      for (const p of P.values()) { if (p.nat !== t.nation || p.retired || p.world === "arterra" || gone.has(p.id) || inSq.has(p.id) || (gk && grp(p.pos) !== "GK")) continue;
+      for (const p of P.values()) { if (p.nat !== t.nation || p.retired || p.world === "arterra" || collegeMen.has(p.id) || gone.has(p.id) || inSq.has(p.id) || (gk && grp(p.pos) !== "GK")) continue;
         const x = ovrAt(p.ovr, own(p.id), l); if (x > bv || (x === bv && p.ovr > best.ovr)) { bv = x; best = p; } }
       if (!best) { log({ type: "note", club: teamKey(t), why: `${pid(id)} retired and ${t.name.trim()} has nobody left to take his place` }); return; }
       inSq.add(best.id);
@@ -632,6 +632,29 @@ if (cmd === "run") {
     console.log(`  ${l}: eleven ${mean(cs.map(c => c.before)).toFixed(1)} -> ${mean(cs.map(c => c.after)).toFixed(1)}, spent ${M(sum(cs, "spent"))}, took ${M(sum(cs, "got"))}, balances ${M(sum(cs, "balance0"))} -> ${M(sum(cs, "balance"))}`); }
   console.log(`rows in ${join(WORK, "review/rows.json")}`);
   process.exit(0);
+}
+
+// ── RENATIONAL: A NATIONAL PLACE THE WINDOW GAVE A COLLEGE MAN, GIVEN AGAIN ───────────────────────────────────────────
+// Moukden and Kirin, 11 December 2026: "the replacements cant be ANCC PLAYERS". For a window already applied: each national
+// place it filled with a man now at a college club goes to the best man of that nation at it who is not; where there is
+// nobody, the man who retired comes back for it (a free agent, as the window left him), as he would have played on.
+if (cmd === "renational") {
+  const win = JSON.parse(readFileSync(join(WORK, "window.json"), "utf8")); let n = 0;
+  for (const it of win.items.filter(i => i.type === "national")) {
+    const t = rec.teams.find(x => teamKey(x) === it.club), i = t ? t.squad.findIndex(v => idOf(v) === it.in) : -1;
+    if (i < 0 || !collegeMen.has(it.in)) continue;
+    const lab = slotLabels(sposFor, t.formation, t.squad.length, false), l = lab[i] && POSITIONS.includes(lab[i]) ? lab[i] : own(it.in)[0], gk = grp(P.get(it.in).pos) === "GK";
+    const inSq = new Set(t.squad.map(idOf).filter(Boolean)); let best = null, bv = -1;
+    for (const p of P.values()) { if (p.nat !== t.nation || p.retired || p.world === "arterra" || collegeMen.has(p.id) || inSq.has(p.id) || (gk && grp(p.pos) !== "GK")) continue;
+      const x = ovrAt(p.ovr, own(p.id), l); if (x > bv || (x === bv && p.ovr > best.ovr)) { bv = x; best = p; } }
+    const back = !best && rec.players.find(p => p.id === it.player);
+    if (!best && !back) { console.log(`${t.name.trim()}: nobody for ${it.inName}'s place; left as it is`); continue; }
+    const to = best ? best.id : back.id, v = t.squad[i]; t.squad[i] = typeof v === "object" && v ? { ...v, id: to } : to; n++;
+    if (back) { delete back.retired; console.log(`${t.name.trim()}: ${it.inName} (college) -> ${back.name} comes out of retirement, nobody else`); }
+    else console.log(`${t.name.trim()}: ${it.inName} (college) -> ${best.name}, ${bv} at ${l}`);
+  }
+  if (n && !REST.includes("--dry") && ARG !== "--dry") { writeFileSync(join(ROOT, "src/data/teams.json"), dumpRecords(rec.teams)); writeFileSync(join(ROOT, "src/data/players.json"), dumpRecords(rec.players)); }
+  console.log(`${n} national places given again`); process.exit(0);
 }
 
 // ── APPLY ───────────────────────────────────────────────────────────────────────────────────────────────────────────
