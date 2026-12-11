@@ -88,6 +88,11 @@ export function shapeOf(path, text) {
   // line. Logs kept as lines before this read as they did, and become a body at their next save.
   return { kind: "body", body: text };
 }
+function rowsOf(path, records) {
+  const spec = rowsSpec(path), ks = records.map(spec.key);
+  if (!ks.every(k => typeof k === "string" && k) || new Set(ks).size !== ks.length) return shapeOf(path, spec.fmt(records));
+  return { kind: "rows", rows: records.map((r, i) => ({ key: ks[i], ord: i, data: rowText(r) })) };
+}
 function textOf(path, p, s) {
   if (!p) return null;
   if (p.kind === "body") return s.bodies.get(path) ?? null;
@@ -97,13 +102,32 @@ function textOf(path, p, s) {
   return spec.fmt(rows.map(r => JSON.parse(r.data)));
 }
 
+// THE RECORDS PARSED ONCE A WORKER (11 December 2026: Cloudflare's free plan gives the worker a small budget of CPU, and
+// every save parsed all 12,861 players again). A record is parsed when first read and kept, frozen, with the text it came
+// from, so the next request at any version reads it for nothing, and a change made to one in place throws rather than
+// reaching every later save. A file's array is kept for the rows it was read from, frozen too.
+const deepFreeze = (o) => { if (o && typeof o === "object" && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) deepFreeze(v); } return o; };
+const textOfRecord = new WeakMap(), arrays = new WeakMap();
+// A record's row text: the text it was read from, or written now.
+export const rowText = (r) => textOfRecord.get(r) ?? JSON.stringify(r);
+
 // One snapshot of the whole database: what every read of one save or one request sees.
 class Snapshot {
-  constructor(ver) { this.ver = ver; this.paths = new Map(); this.rows = new Map(); this.lines = new Map(); this.bodies = new Map(); this.gone = []; }
+  constructor(ver) { this.ver = ver; this.paths = new Map(); this.rows = new Map(); this.lines = new Map(); this.bodies = new Map(); this.gone = []; this.parsed = new Map(); }
   has(path) { return this.paths.has(path); }
   text(path) { return textOf(path, this.paths.get(path), this); }
   // A JSON file, parsed fresh (the caller may change what it is given).
   json(path) { const p = this.paths.get(path); if (!p) return undefined;
+    if (p.kind === "rows" && RECORD_TABLE[path]) {
+      const rows = this.rows.get(path) || []; let arr = arrays.get(rows);
+      if (arr) return arr;
+      let m = this.parsed.get(path); if (!m) this.parsed.set(path, m = new Map());
+      arr = Object.freeze(rows.map(r => { let e = m.get(r.key);
+        if (!e || e.data !== r.data) { e = { data: r.data, obj: deepFreeze(JSON.parse(r.data)) }; textOfRecord.set(e.obj, r.data); m.set(r.key, e); }
+        return e.obj; }));
+      arrays.set(rows, arr);
+      return arr;
+    }
     if (p.kind === "rows") return (this.rows.get(path) || []).map(r => JSON.parse(r.data));
     const t = this.text(path); return t == null ? undefined : JSON.parse(t); }
   // The names in a directory: a listing kept from git ("list:<dir>"), or the files kept under it.
@@ -112,7 +136,7 @@ class Snapshot {
     return [...this.paths.keys()].filter(p => p.startsWith(pre) && !p.slice(pre.length).includes("/")).map(p => p.slice(pre.length)).sort(); }
   // Every file it holds that the mirror writes to main.
   files() { return [...this.paths.keys()].filter(p => !p.startsWith("list:")); }
-  clone(ver) { const s = new Snapshot(ver); s.paths = new Map(this.paths); s.rows = new Map(this.rows); s.lines = new Map(this.lines); s.bodies = new Map(this.bodies); s.gone = [...this.gone]; return s; }
+  clone(ver) { const s = new Snapshot(ver); s.paths = new Map(this.paths); s.rows = new Map(this.rows); s.lines = new Map(this.lines); s.bodies = new Map(this.bodies); s.gone = [...this.gone]; s.parsed = this.parsed; return s; }
   dump() { return JSON.stringify({ ver: this.ver, paths: [...this.paths], rows: [...this.rows], lines: [...this.lines], bodies: [...this.bodies], gone: this.gone }); }
   static from(t) { const o = JSON.parse(t), s = new Snapshot(Number(o.ver));
     s.paths = new Map(o.paths); s.rows = new Map(o.rows); s.lines = new Map(o.lines); s.bodies = new Map(o.bodies); s.gone = o.gone; return s; }
@@ -249,7 +273,9 @@ export class Store {
       const clear = (kind) => { if (kind === "rows") st.push(table ? q(`DELETE FROM ${table}`) : q("DELETE FROM rows WHERE path = ?", path));
         if (kind === "lines") st.push(q("DELETE FROM lines WHERE path = ?", path)); if (kind === "body") st.push(q("DELETE FROM bodies WHERE path = ?", path)); };
       if (text == null) { if (was) { clear(was.kind); st.push(q("DELETE FROM paths WHERE path = ?", path)); next.paths.delete(path); next.rows.delete(path); next.lines.delete(path); next.bodies.delete(path); } continue; }
-      const sh = shapeOf(path, text);
+      // A records file handed over as its records ({ records }), not as text: each row's text is the one it was read
+      // from unless the record is new, so only the records a save changed are written out (worker.js filesFor).
+      const sh = text && typeof text === "object" ? rowsOf(path, text.records) : shapeOf(path, text);
       if (was && was.kind !== sh.kind) clear(was.kind);
       let changed = !was || was.kind !== sh.kind;
       if (sh.kind === "rows") {
@@ -328,8 +354,10 @@ export class Store {
     const s = Snapshot.from(r.map(x => x.part).join(""));
     this.keptVer = s.ver; return s;
   }
+  // Written again only every 25 versions: a cold worker reads it and then what changed since, and the dump is the
+  // heaviest thing the sync does.
   async keep(s) {
-    if (this.keptVer === s.ver) return;
+    if (this.keptVer != null && s.ver - this.keptVer < 25) return;
     const t = s.dump(), parts = [];
     for (let i = 0; i < t.length; i += SQL_PARAM) parts.push(t.slice(i, i + SQL_PARAM));
     await this.db.batch([this.db.prepare("DELETE FROM snap"), ...parts.map((p, n) => this.db.prepare("INSERT INTO snap (n, ver, part) VALUES (?, ?, ?)").bind(n, s.ver, p))]);
@@ -347,7 +375,7 @@ export class Store {
     // A commit keeps the first version it was known as: the lowest is the one whose patch is sure to cover it.
     for (const c of chunks(commits)) st.push(q(`INSERT INTO commits (sha, ver) SELECT json_extract(value, '$.sha'), json_extract(value, '$.ver') FROM json_each(?) WHERE true
                                                  ON CONFLICT (sha) DO UPDATE SET ver = min(ver, excluded.ver)`, JSON.stringify(c)));
-    if (done != null) st.push(q("DELETE FROM pending WHERE ver <= ?", done));
+    if (done != null) st.push(q("DELETE FROM pending WHERE ver <= ?", done), q("INSERT INTO meta (k, v) VALUES ('exported', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", done));
     if (st.length) await this.db.batch(st);
   }
   // One sync at a time across every worker: a lease of two minutes.

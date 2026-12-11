@@ -182,17 +182,20 @@ const namesIn = async (env, head, dir) => (storeOf(env) ? (await storeOf(env).cu
 // the files to write, by path.
 // Each man's recent form and long injury, for his value (test/form.mjs).
 const FORM_FILE = "src/data/form.json";
+// A log parsed once while its text stays the same (11 December 2026, the free plan's CPU: the 1.4 MB changelog was read
+// again by every save, twice by one that moved a man). What comes back is only ever read.
+const parsedOnce = new Map();
+const parsed = (kind, text, parse) => { const m = parsedOnce.get(kind); if (m && m.text === text) return m.out; const out = parse(text); parsedOnce.set(kind, { text, out }); return out; };
 async function tradeLog(env, head, rec, next, by, money = []) {
   const out = {};
   if (!tradeMoves(rec, next).length && !money.some(e => e?.picks?.length)) return out;
   for (const world of WORLDS) {
     const dir = `public/${world}/pstats`, now = new Date();
-    if (!tradeRows(rec, next, { season: 0, now, world, money, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) }).length) continue;
     const [old, changelog, wc, form] = await Promise.all([readText(env, head, tradesFile(world), ""), readText(env, head, `${dir}/changelog.tsv`, ""),
       namesIn(env, head, `${dir}/wc`).catch(() => []), world === "avium" ? readJson(env, head, FORM_FILE, null) : null]);
-    const rows = parseTrades(old);
+    const rows = parsed("trades:" + world, old, parseTrades);
     const season = latestWorldCup(wc) ?? icNow(now, world).getUTCFullYear();
-    const add = tradeRows(rec, next, { season, now, by, world, first: rows.reduce((n, r) => Math.max(n, r.deal || 0), 0) + 1, trends: trendsFrom(changelog),
+    const add = tradeRows(rec, next, { season, now, by, world, first: rows.reduce((n, r) => Math.max(n, r.deal || 0), 0) + 1, trends: parsed("trends:" + world, changelog, trendsFrom),
       money, pickValue, form, slotsFor: (f) => sposFor(String(f || "4-3-3").trim()) });
     if (add.length) out[tradesFile(world)] = dumpTrades([...rows, ...add]);
   }
@@ -227,9 +230,13 @@ async function logRead(env, head, live, keep = ACTIVITY_KEEP) {
 // off the ledger, each man's value as the app shows it, the draft whose picks can be dealt and the loans running.
 async function booksNow(env, head, rec, drafts, loans, over) {
   const [ledger, changelog, form] = await Promise.all([readText(env, head, FINANCE_FILE, ""), readText(env, head, "public/avium/pstats/changelog.tsv", ""), readJson(env, head, FORM_FILE, null)]);
-  const rows = parseLedger(ledger), ctx = valueContext(rec.teams, (f) => sposFor(String(f || "4-3-3").trim()), idOf, form), trends = trendsFrom(changelog);
-  const P = new Map(rec.players.map(p => [p.id, p])), d = currentDraft(drafts), now = new Date();
-  return { rows, fin: { books: booksSet(rec), balance: balancesOf(rows), value: (id) => { const p = P.get(id); return p ? valueOf(valueInputs(p, ctx, trends, now)) || 0 : 0; },
+  // A man's value is worked out only for a deal that asks for one (a transfer between two clubs), and its inputs with it.
+  const rows = parsed("ledger", ledger, parseLedger), d = currentDraft(drafts), now = new Date();
+  let ctx = null, trends = null, P = null;
+  const value = (id) => { P ??= new Map(rec.players.map(p => [p.id, p])); const p = P.get(id); if (!p) return 0;
+    ctx ??= valueContext(rec.teams, (f) => sposFor(String(f || "4-3-3").trim()), idOf, form); trends ??= parsed("trends:avium", changelog, trendsFrom);
+    return valueOf(valueInputs(p, ctx, trends, now)) || 0; };
+  return { rows, fin: { books: booksSet(rec), balance: balancesOf(rows), value,
     pickValue, draft: d && d.status !== "done" ? d : null, loans: loans || [], over } };
 }
 // What deals that went live did to the books (dealEffect, a list), as files: the ledger's new rows, dated now in the
@@ -353,16 +360,28 @@ const spellStampAt = async (env, at) => { const head = /^d1:/.test(at) ? await m
 }, 8); };
 // The files a change to the records rewrites: each records file and each sheet that differs. Every side whose manager the
 // change moves gets the move on its record first (src/data/spells.js), so a coach never inherits his side's history.
+// On the database (11 December 2026, the free plan's CPU) a file no record of which changed is not written out at all (a
+// record a change leaves alone is the same object, src/data/draft.js applyDraft), one that changed goes over as its
+// records, and the sheets are left to the sync, which writes them to main from the records (exportTo).
 async function filesFor(env, head, rec, next) {
   if (sidesMoved(rec, next).length) next = withSpells(rec, next, await spellStampAt(env, head));
-  const out = {};
-  for (const k of ["players", "managers", "teams", "leagues"]) { const a = dumpRecords(rec[k] || []), b = dumpRecords(next[k] || []); if (a !== b) out[`src/data/${k}.json`] = b; }
+  const out = {}, db = !!storeOf(env);
+  for (const k of ["players", "managers", "teams", "leagues"]) {
+    const a = rec[k] || [], b = next[k] || [];
+    if (a.length === b.length && a.every((r, i) => r === b[i])) continue;
+    if (db) { out[`src/data/${k}.json`] = { records: b }; continue; }
+    const ta = dumpRecords(a), tb = dumpRecords(b); if (ta !== tb) out[`src/data/${k}.json`] = tb;
+  }
+  if (db) return out;
   const before = sheetsFromRecords(rec), after = sheetsFromRecords(next);
   for (const f of Object.keys(after)) if (after[f] !== before[f]) out[`src/presets/${f}.tsv`] = after[f];
   return out;
 }
 // How squads are judged, against these records.
-const judge = (rec) => { const ovr = new Map(rec.players.map(r => [r.id, r.ovr])), pos = new Map(rec.players.map(r => [r.id, posList(r.pos)]));
+// Kept for the players' array it was made from: the database's is the same frozen array while nothing changes them.
+const judged = new WeakMap();
+const judge = (rec) => judged.get(rec.players) || (judged.set(rec.players, judgeOf(rec)), judged.get(rec.players));
+const judgeOf = (rec) => { const ovr = new Map(rec.players.map(r => [r.id, r.ovr])), pos = new Map(rec.players.map(r => [r.id, posList(r.pos)]));
   return { labels: (t) => slotLabels(sposFor, t.formation, t.squad.length, !NATIONAL_FILES.has(t.file)), fit: posFitCost, ovr: (id) => ovr.get(id) ?? 0, pos: (id) => pos.get(id) || [] }; };
 
 // ── the college draft (src/data/collegedraft.js) ──────────────────────────────────────────────────
@@ -469,11 +488,16 @@ async function exportTo(env, S, head) {
   if ((await S.verOf(head)) === (await S.ver())) return null;
   const s = await S.current();
   await S.keep(s).catch((e) => console.error("keep:", e?.message || e));
-  const had = await S.synced(), files = {}, shas = {};
+  // Only what changed since the last export is put together and weighed against main (11 December 2026, the free plan's
+  // CPU: every export built and hashed every file and every sheet); the sheets only when a records file changed.
+  const had = await S.synced(), files = {}, shas = {}, since = Number((await S.meta("exported")) ?? -1);
+  const moved = (p) => since < 0 || !had.has(p) || (s.paths.get(p)?.ver ?? Infinity) > since;
   const put = async (p, t) => { const sha = await blobSha(t); if (had.get(p) !== sha) { files[p] = t; shas[p] = sha; } };
-  for (const p of s.files()) if (!MAIN_ONLY(p) && !p.startsWith(SUBS)) await put(p, s.text(p));
-  const rec = Object.fromEntries(["players", "managers", "teams", "sheets", "leagues"].map(k => [k, s.json(`src/data/${k}.json`) || []]));
-  for (const [f, t] of Object.entries(sheetsFromRecords(rec))) await put(`src/presets/${f}.tsv`, t);
+  for (const p of s.files()) if (!MAIN_ONLY(p) && !p.startsWith(SUBS) && moved(p)) await put(p, s.text(p));
+  if (["players", "managers", "teams", "sheets", "leagues"].some(k => moved(`src/data/${k}.json`))) {
+    const rec = Object.fromEntries(["players", "managers", "teams", "sheets", "leagues"].map(k => [k, s.json(`src/data/${k}.json`) || []]));
+    for (const [f, t] of Object.entries(sheetsFromRecords(rec))) await put(`src/presets/${f}.tsv`, t);
+  }
   if (!Object.keys(files).length) { await S.marked({ commits: [{ sha: head, ver: s.ver }], done: s.ver }); return null; }
   const said = (await S.pending(s.ver)).map(x => x.message), who = [...new Set(said.map(m => (m.match(/^Registry: ([^,\s]+)/) || [])[1]).filter(Boolean))];
   const message = said.length === 1 ? said[0] : said.length ? `Registry: ${said.length} saves (${who.join(", ")})\n\n${said.join("\n")}` : "Registry: the database and main merged";

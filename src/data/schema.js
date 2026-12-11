@@ -159,6 +159,13 @@ export function leagueProblems(l) {
   return out;
 }
 
+// A name as two players' names are compared: accents, capitals and spacing aside. Kept by name, since every save checks
+// every player's (the registry's CPU, 11 December 2026).
+const folded = new Map();
+const foldName = (n) => { const k = String(n || ""); let f = folded.get(k);
+  if (f === undefined) { f = k.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); if (folded.size > 60000) folded.clear(); folded.set(k, f); }
+  return f; };
+
 // Everything wrong with these records, or with the ones `only` names ({ players, managers, teams, leagues }: sets of
 // keys), as lines "<record>: <field>: <why>". Names a team shares with another of its universe, ignoring capitals, too.
 export function recordProblems(rec, { only = null, teamKey = (t) => t.id, worldOf = () => "avium" } = {}) {
@@ -167,7 +174,7 @@ export function recordProblems(rec, { only = null, teamKey = (t) => t.id, worldO
   for (const k of ["players", "managers"]) for (const r of rec[k] || []) if (want(k, r.id)) { const why = personProblem(r); if (why) out.push(`${r.name || r.id}: ${why}`); }
   // A player's name is his alone (user, 6 December 2026, the archive linked by record): the app joins a man's seasons,
   // stats and rating history under his name, so two players called the same would read as one.
-  const fold = (n) => String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), held = new Map();
+  const fold = foldName, held = new Map();
   for (const r of rec.players || []) { const k = fold(r.name); held.set(k, (held.get(k) || 0) + 1); }
   for (const r of rec.players || []) if (want("players", r.id) && held.get(fold(r.name)) > 1) out.push(`${r.name}: another player is called that`);
   const names = new Map();
@@ -226,8 +233,9 @@ export function tidyDraft(d) {
 export function touched(rec, next, teamKey) {
   const only = {};
   for (const [k, key] of [["players", (r) => r.id], ["managers", (r) => r.id], ["teams", teamKey], ["leagues", (r) => r.id]]) {
-    const was = new Map((rec[k] || []).map(r => [key(r), JSON.stringify(r)])), s = new Set();
-    for (const r of next[k] || []) if (was.get(key(r)) !== JSON.stringify(r)) s.add(key(r));
+    // A record a draft leaves alone is the same object in both (src/data/draft.js applyDraft), and is not written out.
+    const was = new Map((rec[k] || []).map(r => [key(r), r])), s = new Set();
+    for (const r of next[k] || []) { const o = was.get(key(r)); if (o !== r && (!o || JSON.stringify(o) !== JSON.stringify(r))) s.add(key(r)); }
     only[k] = s;
   }
   return only;

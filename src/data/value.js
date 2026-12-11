@@ -99,7 +99,19 @@ export function trendsOf(rows) {
 // gives a formation's eleven; a 22-man national bench mirrors the XI, a club's five are GK, CB, CM, CM, ST). His club is
 // the first club sheet that names him, and a league's strength is the average rating of its clubs. `form` is
 // src/data/form.json as it stands.
+// Kept for the clubs' array and the form it was made from, when that array is frozen and so cannot change under it (the
+// registry server's records, server/store.js; its CPU, 11 December 2026: a save that moves a man made it two or three
+// times over the same clubs). What it holds is only ever read.
+const contexts = new WeakMap();
 export function valueContext(teams, slotsFor, idOf, form = null) {
+  if (!Object.isFrozen(teams) || typeof teams !== "object") return makeContext(teams, slotsFor, idOf, form);
+  const kept = contexts.get(teams);
+  if (kept && kept.form === form) return kept.ctx;
+  const ctx = makeContext(teams, slotsFor, idOf, form);
+  contexts.set(teams, { form, ctx });
+  return ctx;
+}
+function makeContext(teams, slotsFor, idOf, form) {
   const national = (t) => t.file === "AVIUM" || t.file === "ARTERRA";
   const posOf = new Map(), rank = new Map(), clubOf = new Map(), byLeague = new Map();
   for (const t of teams) {

@@ -215,7 +215,8 @@ await sync();
   const [a, b] = await Promise.all([cold.current(), cold.current()]);
   DB.batch = real;
   const kept = DB.raw.prepare("SELECT count(*) n, min(ver) v FROM snap").get();
-  ok("the mirror keeps a copy of the database in a few rows", kept.n > 0 && kept.n < 20 && kept.v === a.ver, kept);
+  // Written again only every 25 versions (store.js keep): a cold worker reads it and then what changed since.
+  ok("the mirror keeps a copy of the database in a few rows", kept.n > 0 && kept.n < 20 && kept.v <= a.ver, kept);
   ok("a cold worker starts from it, and two reads at once share it, with no whole read", a === b && full === 0, full);
   const c = await new St.Store(DB).current(), d = b.files().filter(p => c.text(p) !== b.text(p));
   ok("and it reads as the database does", c.ver === b.ver && !d.length, d); }
