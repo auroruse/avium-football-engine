@@ -58,11 +58,16 @@ jobs:
           n=0
           for w in avium arterra; do
             [ -d "public/$w/pstats" ] || continue
-            # check exits 1 when files differ, which is the point; an error it could not compare is a "!" line, and no
-            # file at all means it never got that far. Either stops the run rather than counting as nothing to upload.
+            # Every file here must come back from the check as the same (=), new (+) or changed (*). Anything short of
+            # that (a listing refused, a file it could not compare) stops the run rather than counting as nothing to
+            # upload (11 Dec 2026: a bad key read as "0 files to upload"). A folder the bucket does not have yet is all new.
+            here=$(find "public/$w/pstats" -type f ! -name index.json ! -name README.md ! -name .DS_Store | wc -l)
+            rc=0
             rclone check "public/$w/pstats" "r2:avium-pstats/$w/pstats" --one-way --checksum --fast-list \
-              --exclude index.json --exclude README.md --exclude .DS_Store --combined "$RUNNER_TEMP/diff-$w" > "$RUNNER_TEMP/check-$w.log" 2>&1 || true
-            [ -f "$RUNNER_TEMP/diff-$w" ] && ! grep -q '^! ' "$RUNNER_TEMP/diff-$w" || { cat "$RUNNER_TEMP/check-$w.log"; echo "$w: could not compare with the bucket"; exit 1; }
+              --exclude index.json --exclude README.md --exclude .DS_Store --combined "$RUNNER_TEMP/diff-$w" > "$RUNNER_TEMP/check-$w.log" 2>&1 || rc=$?
+            if [ "$rc" = 3 ] && grep -q "directory not found" "$RUNNER_TEMP/check-$w.log"; then n=$((n + here)); continue; fi
+            seen=$(grep -cE '^[=+*] ' "$RUNNER_TEMP/diff-$w" 2>/dev/null || true)
+            [ "${seen:-0}" = "$here" ] || { cat "$RUNNER_TEMP/check-$w.log"; echo "$w: compared ${seen:-0} of $here files with the bucket"; exit 1; }
             n=$((n + $(grep -cE '^[+*] ' "$RUNNER_TEMP/diff-$w" || true)))
           done
           echo "files to upload: $n"
