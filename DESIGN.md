@@ -1688,12 +1688,8 @@ on panels, no hover lift. No panel without a question to answer.
   stages between), Play Match, the live match and Full Time, the Cart and Requests, the Editor, the Documentation and the
   Simulating cover. `src/docs.js` holds the Documentation's text.
 - Who may change what, and what a saved cart becomes (outright changes, trades, new records, changes by request, the men a
-  waiting request locks), is `src/data/rules.js`, which the registry's queue (`server/ops.js`) enforces and the app
-  previews; `test/rules.mjs` checks it on the real records. The queue runs from main, so a change to the rules goes live
-  when it is pushed. The registry server (`server/worker.js`) only signs people in, answers reads and queues changes;
-  `server/queue.js` works them out on GitHub Actions (`.github/workflows/registry.yml`) within about a minute and brings
-  the registry's database up to main (`server/tables.js`), so each of the server's answers fits Cloudflare's free plan,
-  10 ms of CPU (11 December 2026). `test/registry.mjs` runs both end to end.
+  waiting request locks), is `src/data/rules.js`, which the registry server (`server/worker.js`) enforces and the app
+  previews; `test/rules.mjs` checks it on the real records. A change to the rules goes live when the server is redeployed.
   The leagues are `src/data/leagues.json` (`src/data/leagues.js` reads it), which the server writes beside the other
   records and `node test/records.mjs check` holds to the clubs; Roll Ratings is `src/data/roll.js`. Positions are
   `src/data/positions.js` (the drop table between its markers is written by `node test/posdrop.mjs write`), the bench's
@@ -2280,7 +2276,7 @@ anyone sets by hand.
 - **A move between clubs is a deal.** An editor moving a man between two clubs with books through a squad edit would
   skip the fee, so the server refuses it and names Trades; a club's My Clubs list is the overseer's where the club has
   books. The overseer's own squad edits move no money.
-- **The queue** (`server/ops.js`) reads the ledger, the loans and the draft with each save and answer, and writes
+- **The server** (`server/worker.js`) reads the ledger, the loans and the draft with each save and answer, and writes
   the fee and cash rows, the picks moved and the loans begun and ended in the same commit as the records. The money a
   save made is kept on its entry in the activity log, and Undo takes it back: each row again with its sign turned, each
   pick to the club that gave it.

@@ -118,7 +118,7 @@ export const MANAGER_HISTORY = [
 // SPELLS THE REGISTRY RECORDS ITSELF (Moukden and Kirin, 4 December 2026: "Make the editor record spells automatically
 // ... This should never happen"). A coach changed in the editor used to inherit the side's whole history, since a side
 // missing from the list above counts its manager now as having had it since tracking began. Now every change the
-// registry writes (server/ops.js filesFor: a save, an accepted deal or request, an undo) puts the side's history on its
+// registry writes (server/worker.js filesFor: a save, an accepted deal or request, an undo) puts the side's history on its
 // record as `spells`, the new man from just after the latest season filed. A record's own spells stand over the list.
 const SEASON_KIND = { wc: 0, wcq: -0.5, cwc: 2, cws: 2.5 };
 // Where a season sits, as test/tenures.mjs orders them: a World Cup first, its qualifiers the year before, then the rest.

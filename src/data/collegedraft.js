@@ -1,7 +1,7 @@
 // THE COLLEGE DRAFT (DESIGN.md, The ANCC, The draft; Moukden and Kirin, 13 October 2026). Rounds after the NL season (two from
 // 1936, the order the same each round),
 // each pick a number and the club holding it: made by hand where an editor answers for the club, and at once, by the
-// season's match ratings, everywhere else and wherever the two hours a pick run out. The registry's queue (server/ops.js)
+// season's match ratings, everywhere else and wherever the two hours a pick run out. The registry server (server/worker.js)
 // makes the picks and the app (src/App.tsx) shows the board, both judging a pick here.
 //
 // A draft, as src/data/drafts.json keeps them: { id, league (its ID), year (the season it ends, which is the draft its
