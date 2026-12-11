@@ -2394,6 +2394,10 @@ plan a club runs on what its figures suggest.
      of its best three go and two of its eleven at most, none in the last two rounds; a contender sells no starter its
      plan does not list; fourteen men and two keepers kept.
    - Offers: from round 2, one per NPC club, for a man at least 3 better, two to any editor's club; the fee is held back.
+     An offer that would overfill the NPC club's squad carries its own release: the weakest man outside its eleven, a
+     young man kept over an older one a few points better, never a man on loan, held by another request, or the
+     second-last keeper (Moukden and Kirin, 11 December 2026: "The NPC clubs' offers dont release anyone on their team and
+     some cant be accepted when theyre full").
    - Loans: from round 5, a club short at a place takes a man of 21 or under a bigger NPC club will not play.
 4. Releases of the candidates nobody bought.
 5. The academy fills the places left, five at most: by the line the squad is shortest in (3 keepers, 7 defenders, 7

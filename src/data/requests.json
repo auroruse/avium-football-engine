@@ -200,6 +200,11 @@
     "id": "p0033",
     "to": "t0134",
     "fee": 75300000
+   },
+   {
+    "kind": "player",
+    "id": "p13058",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -209,7 +214,8 @@
    ]
   },
   "locks": [
-   "p:p0033"
+   "p:p0033",
+   "p:p13058"
   ],
   "note": "Offseason window 1937: 12.7 better at GK as the scouts read him (86.7)"
  },
@@ -235,6 +241,11 @@
     "id": "p1058",
     "to": "t0127",
     "fee": 2500000
+   },
+   {
+    "kind": "player",
+    "id": "p7364",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -244,7 +255,8 @@
    ]
   },
   "locks": [
-   "p:p1058"
+   "p:p1058",
+   "p:p7364"
   ],
   "note": "Offseason window 1937: 9.3 better at CM as the scouts read him (82.3)"
  },
@@ -305,6 +317,11 @@
     "id": "p1278",
     "to": "t0053",
     "fee": 5700000
+   },
+   {
+    "kind": "player",
+    "id": "p0894",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -314,7 +331,8 @@
    ]
   },
   "locks": [
-   "p:p1278"
+   "p:p1278",
+   "p:p0894"
   ],
   "note": "Offseason window 1937: 8.5 better at RB as the scouts read him (83.5)"
  },
@@ -340,6 +358,11 @@
     "id": "p1184",
     "to": "t0141",
     "fee": 1800000
+   },
+   {
+    "kind": "player",
+    "id": "p13087",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -349,7 +372,8 @@
    ]
   },
   "locks": [
-   "p:p1184"
+   "p:p1184",
+   "p:p13087"
   ],
   "note": "Offseason window 1937: 6.8 better at CB as the scouts read him (77.8)"
  },
@@ -410,6 +434,11 @@
     "id": "p1089",
     "to": "t0142",
     "fee": 1600000
+   },
+   {
+    "kind": "player",
+    "id": "p7385",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -419,7 +448,8 @@
    ]
   },
   "locks": [
-   "p:p1089"
+   "p:p1089",
+   "p:p7385"
   ],
   "note": "Offseason window 1937: 6.2 better at ST as the scouts read him (78.2)"
  },
@@ -445,6 +475,11 @@
     "id": "p1472",
     "to": "t0129",
     "fee": 4600000
+   },
+   {
+    "kind": "player",
+    "id": "p2340",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -454,7 +489,8 @@
    ]
   },
   "locks": [
-   "p:p1472"
+   "p:p1472",
+   "p:p2340"
   ],
   "note": "Offseason window 1937: 6.3 better at ST as the scouts read him (80.3)"
  },
@@ -620,6 +656,11 @@
     "id": "p1184",
     "to": "t0138",
     "fee": 1800000
+   },
+   {
+    "kind": "player",
+    "id": "p13074",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -629,7 +670,8 @@
    ]
   },
   "locks": [
-   "p:p1184"
+   "p:p1184",
+   "p:p13074"
   ],
   "note": "Offseason window 1937: 7.2 better at RB as the scouts read him (79.2)"
  },
@@ -760,6 +802,11 @@
     "id": "p1472",
     "to": "t0430",
     "fee": 4600000
+   },
+   {
+    "kind": "player",
+    "id": "p7673",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -769,7 +816,8 @@
    ]
   },
   "locks": [
-   "p:p1472"
+   "p:p1472",
+   "p:p7673"
   ],
   "note": "Offseason window 1937: 7.4 better at ST as the scouts read him (80.4)"
  },
@@ -795,6 +843,11 @@
     "id": "p0010",
     "to": "t0427",
     "fee": 4700000
+   },
+   {
+    "kind": "player",
+    "id": "p5639",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -804,7 +857,8 @@
    ]
   },
   "locks": [
-   "p:p0010"
+   "p:p0010",
+   "p:p5639"
   ],
   "note": "Offseason window 1937: 6.9 better at CM as the scouts read him (79.9)"
  },
@@ -830,6 +884,11 @@
     "id": "p7309",
     "to": "t0143",
     "fee": 4200000
+   },
+   {
+    "kind": "player",
+    "id": "p7083",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -839,7 +898,8 @@
    ]
   },
   "locks": [
-   "p:p7309"
+   "p:p7309",
+   "p:p7083"
   ],
   "note": "Offseason window 1937: 4.6 better at ST as the scouts read him (78.6)"
  },
@@ -865,6 +925,11 @@
     "id": "p1062",
     "to": "t0061",
     "fee": 2700000
+   },
+   {
+    "kind": "player",
+    "id": "p1022",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -874,7 +939,8 @@
    ]
   },
   "locks": [
-   "p:p1062"
+   "p:p1062",
+   "p:p1022"
   ],
   "note": "Offseason window 1937: 4.9 better at LWB as the scouts read him (78.9)"
  },
@@ -970,6 +1036,11 @@
     "id": "p1190",
     "to": "t0060",
     "fee": 700000
+   },
+   {
+    "kind": "player",
+    "id": "p3746",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -979,7 +1050,8 @@
    ]
   },
   "locks": [
-   "p:p1190"
+   "p:p1190",
+   "p:p3746"
   ],
   "note": "Offseason window 1937: 5.8 better at DM as the scouts read him (76.8)"
  },
@@ -1115,6 +1187,11 @@
     "id": "p1141",
     "to": "t0431",
     "fee": 10600000
+   },
+   {
+    "kind": "player",
+    "id": "p7693",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1124,7 +1201,8 @@
    ]
   },
   "locks": [
-   "p:p1141"
+   "p:p1141",
+   "p:p7693"
   ],
   "note": "Offseason window 1937: 9.1 better at CB as the scouts read him (83.1)"
  },
@@ -1190,6 +1268,11 @@
     "id": "p3894",
     "to": "t0193",
     "fee": 7800000
+   },
+   {
+    "kind": "player",
+    "id": "p3177",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1199,7 +1282,8 @@
    ]
   },
   "locks": [
-   "p:p3894"
+   "p:p3894",
+   "p:p3177"
   ],
   "note": "Offseason window 1937: 3.6 better at CB as the scouts read him (79.6)"
  },
@@ -1225,6 +1309,11 @@
     "id": "p3955",
     "to": "t0202",
     "fee": 1700000
+   },
+   {
+    "kind": "player",
+    "id": "p3234",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1234,7 +1323,8 @@
    ]
   },
   "locks": [
-   "p:p3955"
+   "p:p3955",
+   "p:p3234"
   ],
   "note": "Offseason window 1937: 6.7 better at GK as the scouts read him (77.7)"
  },
@@ -1260,6 +1350,11 @@
     "id": "p0129",
     "to": "t0444",
     "fee": 1100000
+   },
+   {
+    "kind": "player",
+    "id": "p7932",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1269,7 +1364,8 @@
    ]
   },
   "locks": [
-   "p:p0129"
+   "p:p0129",
+   "p:p7932"
   ],
   "note": "Offseason window 1937: 4.5 better at GK as the scouts read him (76.5)"
  },
@@ -1295,6 +1391,11 @@
     "id": "p1150",
     "to": "t0054",
     "fee": 500000
+   },
+   {
+    "kind": "player",
+    "id": "p0912",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1304,7 +1405,8 @@
    ]
   },
   "locks": [
-   "p:p1150"
+   "p:p1150",
+   "p:p0912"
   ],
   "note": "Offseason window 1937: 5.4 better at CB as the scouts read him (75.4)"
  },
@@ -1330,6 +1432,11 @@
     "id": "p1283",
     "to": "t0137",
     "fee": 10800000
+   },
+   {
+    "kind": "player",
+    "id": "p1513",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1339,7 +1446,8 @@
    ]
   },
   "locks": [
-   "p:p1283"
+   "p:p1283",
+   "p:p1513"
   ],
   "note": "Offseason window 1937: 6 better at ST as the scouts read him (80)"
  },
@@ -1400,6 +1508,11 @@
     "id": "p0756",
     "to": "t0439",
     "fee": 10700000
+   },
+   {
+    "kind": "player",
+    "id": "p7833",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1409,7 +1522,8 @@
    ]
   },
   "locks": [
-   "p:p0756"
+   "p:p0756",
+   "p:p7833"
   ],
   "note": "Offseason window 1937: 9.5 better at CB as the scouts read him (82.5)"
  },
@@ -1540,6 +1654,11 @@
     "id": "p6142",
     "to": "t0198",
     "fee": 2900000
+   },
+   {
+    "kind": "player",
+    "id": "p4013",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1549,7 +1668,8 @@
    ]
   },
   "locks": [
-   "p:p6142"
+   "p:p6142",
+   "p:p4013"
   ],
   "note": "Offseason window 1937: 3.8 better at AM as the scouts read him (75.8)"
  },
@@ -1575,6 +1695,11 @@
     "id": "p2756",
     "to": "t0271",
     "fee": 700000
+   },
+   {
+    "kind": "player",
+    "id": "p13115",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1584,7 +1709,8 @@
    ]
   },
   "locks": [
-   "p:p2756"
+   "p:p2756",
+   "p:p13115"
   ],
   "note": "Offseason window 1937: 5.1 better at CB as the scouts read him (76.1)"
  },
@@ -1610,6 +1736,11 @@
     "id": "p0070",
     "to": "t0196",
     "fee": 1400000
+   },
+   {
+    "kind": "player",
+    "id": "p3197",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1619,7 +1750,8 @@
    ]
   },
   "locks": [
-   "p:p0070"
+   "p:p0070",
+   "p:p3197"
   ],
   "note": "Offseason window 1937: 3.3 better at LM as the scouts read him (76.3)"
  },
@@ -1645,6 +1777,11 @@
     "id": "p0031",
     "to": "t0059",
     "fee": 4900000
+   },
+   {
+    "kind": "player",
+    "id": "p7360",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1654,7 +1791,8 @@
    ]
   },
   "locks": [
-   "p:p0031"
+   "p:p0031",
+   "p:p7360"
   ],
   "note": "Offseason window 1937: 5.1 better at CM as the scouts read him (78.1)"
  },
@@ -1680,6 +1818,11 @@
     "id": "p3379",
     "to": "t0441",
     "fee": 6400000
+   },
+   {
+    "kind": "player",
+    "id": "p7878",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1689,7 +1832,8 @@
    ]
   },
   "locks": [
-   "p:p3379"
+   "p:p3379",
+   "p:p7878"
   ],
   "note": "Offseason window 1937: 12.7 better at GK as the scouts read him (81.7)"
  },
@@ -1715,6 +1859,11 @@
     "id": "p1489",
     "to": "t0277",
     "fee": 2400000
+   },
+   {
+    "kind": "player",
+    "id": "p4196",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1724,7 +1873,8 @@
    ]
   },
   "locks": [
-   "p:p1489"
+   "p:p1489",
+   "p:p4196"
   ],
   "note": "Offseason window 1937: 8.9 better at AM as the scouts read him (77.9)"
  },
@@ -1750,6 +1900,11 @@
     "id": "p2824",
     "to": "t0368",
     "fee": 300000
+   },
+   {
+    "kind": "player",
+    "id": "p6031",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1759,7 +1914,8 @@
    ]
   },
   "locks": [
-   "p:p2824"
+   "p:p2824",
+   "p:p6031"
   ],
   "note": "Offseason window 1937: 3.9 better at LW as the scouts read him (72.9)"
  },
@@ -1785,6 +1941,11 @@
     "id": "p4857",
     "to": "t0272",
     "fee": 700000
+   },
+   {
+    "kind": "player",
+    "id": "p4123",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1794,7 +1955,8 @@
    ]
   },
   "locks": [
-   "p:p4857"
+   "p:p4857",
+   "p:p4123"
   ],
   "note": "Offseason window 1937: 5.2 better at RM as the scouts read him (75.2)"
  },
@@ -1930,6 +2092,11 @@
     "id": "p1248",
     "to": "t0052",
     "fee": 17600000
+   },
+   {
+    "kind": "player",
+    "id": "p0879",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1939,7 +2106,8 @@
    ]
   },
   "locks": [
-   "p:p1248"
+   "p:p1248",
+   "p:p0879"
   ],
   "note": "Offseason window 1937: 8.2 better at ST as the scouts read him (81.2)"
  },
@@ -1965,6 +2133,11 @@
     "id": "p1094",
     "to": "t0058",
     "fee": 15300000
+   },
+   {
+    "kind": "player",
+    "id": "p0973",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -1974,7 +2147,8 @@
    ]
   },
   "locks": [
-   "p:p1094"
+   "p:p1094",
+   "p:p0973"
   ],
   "note": "Offseason window 1937: 6 better at ST as the scouts read him (81.8)"
  },
@@ -2035,6 +2209,11 @@
     "id": "p1041",
     "to": "t0050",
     "fee": 2300000
+   },
+   {
+    "kind": "player",
+    "id": "p0847",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2044,7 +2223,8 @@
    ]
   },
   "locks": [
-   "p:p1041"
+   "p:p1041",
+   "p:p0847"
   ],
   "note": "Offseason window 1937: 3 better at GK as the scouts read him (80)"
  },
@@ -2070,6 +2250,11 @@
     "id": "p3897",
     "to": "t0130",
     "fee": 3800000
+   },
+   {
+    "kind": "player",
+    "id": "p7368",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2079,7 +2264,8 @@
    ]
   },
   "locks": [
-   "p:p3897"
+   "p:p3897",
+   "p:p7368"
   ],
   "note": "Offseason window 1937: 4.4 better at CB as the scouts read him (77.4)"
  },
@@ -2105,6 +2291,11 @@
     "id": "p1063",
     "to": "t0274",
     "fee": 500000
+   },
+   {
+    "kind": "player",
+    "id": "p13126",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2114,7 +2305,8 @@
    ]
   },
   "locks": [
-   "p:p1063"
+   "p:p1063",
+   "p:p13126"
   ],
   "note": "Offseason window 1937: 7.6 better at LB as the scouts read him (75.6)"
  },
@@ -2140,6 +2332,11 @@
     "id": "p3867",
     "to": "t0275",
     "fee": 600000
+   },
+   {
+    "kind": "player",
+    "id": "p13130",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2149,7 +2346,8 @@
    ]
   },
   "locks": [
-   "p:p3867"
+   "p:p3867",
+   "p:p13130"
   ],
   "note": "Offseason window 1937: 10.2 better at RW as the scouts read him (75.2)"
  },
@@ -2175,6 +2373,11 @@
     "id": "p4860",
     "to": "t0309",
     "fee": 200000
+   },
+   {
+    "kind": "player",
+    "id": "p6797",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2184,7 +2387,8 @@
    ]
   },
   "locks": [
-   "p:p4860"
+   "p:p4860",
+   "p:p6797"
   ],
   "note": "Offseason window 1937: 4.7 better at GK as the scouts read him (75.7)"
  },
@@ -2355,6 +2559,11 @@
     "id": "p4848",
     "to": "t0446",
     "fee": 300000
+   },
+   {
+    "kind": "player",
+    "id": "p13271",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2364,7 +2573,8 @@
    ]
   },
   "locks": [
-   "p:p4848"
+   "p:p4848",
+   "p:p13271"
   ],
   "note": "Offseason window 1937: 4.5 better at GK as the scouts read him (76.5)"
  },
@@ -2390,6 +2600,11 @@
     "id": "p2796",
     "to": "t0200",
     "fee": 30600000
+   },
+   {
+    "kind": "player",
+    "id": "p3210",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2399,7 +2614,8 @@
    ]
   },
   "locks": [
-   "p:p2796"
+   "p:p2796",
+   "p:p3210"
   ],
   "note": "Offseason window 1937: 8 better at ST as the scouts read him (80)"
  },
@@ -2460,6 +2676,11 @@
     "id": "p1239",
     "to": "t0440",
     "fee": 1500000
+   },
+   {
+    "kind": "player",
+    "id": "p7863",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2469,7 +2690,8 @@
    ]
   },
   "locks": [
-   "p:p1239"
+   "p:p1239",
+   "p:p7863"
   ],
   "note": "Offseason window 1937: 7.9 better at GK as the scouts read him (78.9)"
  },
@@ -2495,6 +2717,11 @@
     "id": "p3510",
     "to": "t0445",
     "fee": 5100000
+   },
+   {
+    "kind": "player",
+    "id": "p7955",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2504,7 +2731,8 @@
    ]
   },
   "locks": [
-   "p:p3510"
+   "p:p3510",
+   "p:p7955"
   ],
   "note": "Offseason window 1937: 8.3 better at GK as the scouts read him (75.3)"
  },
@@ -2530,6 +2758,11 @@
     "id": "p5284",
     "to": "t0423",
     "fee": 8700000
+   },
+   {
+    "kind": "player",
+    "id": "p7550",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2539,7 +2772,8 @@
    ]
   },
   "locks": [
-   "p:p5284"
+   "p:p5284",
+   "p:p7550"
   ],
   "note": "Offseason window 1937: 3.9 better at RB as the scouts read him (76.9)"
  },
@@ -2565,6 +2799,11 @@
     "id": "p3340",
     "to": "t0448",
     "fee": 9000000
+   },
+   {
+    "kind": "player",
+    "id": "p8004",
+    "to": null
    }
   ],
   "rounds": 1,
@@ -2574,7 +2813,8 @@
    ]
   },
   "locks": [
-   "p:p3340"
+   "p:p3340",
+   "p:p8004"
   ],
   "note": "Offseason window 1937: 6.7 better at CB as the scouts read him (79.7)"
  }

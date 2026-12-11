@@ -133,6 +133,22 @@ const incomeAll = clubTeams.map(t => books.clubs[teamKey(t)]?.income || 0).sort(
 
 // What a man of a club plays at in each slot of its eleven, and its eleven as the app would pick it.
 const labelsOf = (t, n = t.squad.length) => slotLabels(sposFor, t.formation, n, true);
+// AN OFFER MAKES ITS OWN ROOM (Moukden and Kirin, 11 December 2026: "The NPC clubs' offers dont release anyone on their team
+// and some cant be accepted when theyre full"): a club whose squad the deal would overfill lets go its weakest men outside
+// its eleven, never one on loan, one another request holds, or its second-last keeper.
+// A young man is kept over an older one a few points better: a club lets a journeyman go before a prospect.
+const keepOf = (id) => { const p = P.get(id); if (!p) return 0; const a = ageNow(p); return p.ovr + (a <= 21 ? 8 : a <= 23 ? 3 : 0); };
+function releasesFor(t, deal, held) {
+  const k = teamKey(t), ids = t.squad.map(idOf).filter(Boolean), here = new Set(ids);
+  const inN = deal.moves.filter(m => m.kind === "player" && m.to === k && !here.has(m.id)).length;
+  const outN = deal.moves.filter(m => m.kind === "player" && here.has(m.id) && m.to !== k).length;
+  const need = ids.length + inN - outN - t.squad.length; if (need <= 0) return [];
+  const xi = new Set(arrange(t, ids).slice(0, 11).filter(Boolean)), lent = new Set(loans.filter(l => !l.due).map(l => l.id)), moving = new Set(deal.moves.map(m => m.id));
+  let gks = ids.filter(id => grp(P.get(id)?.pos) === "GK").length; const out = [];
+  for (const id of ids.filter(id => !xi.has(id) && !lent.has(id) && !held.has(id) && !moving.has(id)).sort((a, b) => keepOf(a) - keepOf(b))) {
+    if (out.length >= need) break; if (grp(P.get(id)?.pos) === "GK") { if (gks <= 2) continue; gks--; } out.push(id); }
+  return out;
+}
 const arrange = (t, ids) => bestSquad([...ids, ...Array(Math.max(0, t.squad.length - ids.length)).fill(null)].slice(0, t.squad.length), labelsOf(t), ovrOf, posOf, true);
 // The league's average starter at each place: what "weak" is read against (the Trades page's Find Players, TR_WEAK).
 const leagueBar = new Map();
@@ -634,6 +650,27 @@ if (cmd === "run") {
   process.exit(0);
 }
 
+// ── REROOM: OPEN OFFSEASON OFFERS GIVEN THE RELEASES THEY NEED ───────────────────────────────────────────────────────
+// For offers already filed: every open one from the offseason window whose NPC club would be overfull gets its releases,
+// then each is checked as an accept would check it.
+if (cmd === "reroom") {
+  const reqs = rj("src/data/requests.json", []), dry = REST.includes("--dry") || ARG === "--dry";
+  const npcKey = (k) => { const t = rec.teams.find(x => teamKey(x) === k); return t && !isNat(t) && !Object.values(editors.editors || {}).some(n => n.includes(t.nation)) ? t : null; };
+  const held = new Set(reqs.flatMap(r => (r.locks || []).filter(l => l.startsWith("p:")).map(l => l.slice(2))));
+  const h = { labels: (t) => slotLabels(sposFor, t.formation, t.squad.length, !isNat(t)), fit: posFitCost, ovr: (id) => (P.get(id)?.ovr ?? 0), pos: (id) => posList(P.get(id)?.pos) };
+  let n = 0;
+  for (const r of reqs) {
+    if (r.declined || r.kind !== "deal" || !String(r.note || "").startsWith("Offseason window")) continue;
+    for (const k of r.sides || []) { const t = npcKey(k); if (!t) continue;
+      for (const id of releasesFor(t, r, held)) { r.moves.push({ kind: "player", id, to: null }); r.locks = [...(r.locks || []), `p:${id}`]; held.add(id); n++;
+        console.log(`${r.id} ${t.name.trim()}: releases ${P.get(id).name} (${P.get(id).ovr}) to make room`); } }
+    const plan = dealPlan(rec, null, { sides: r.sides, moves: r.moves }, h);
+    if (plan.errors?.length || plan.need?.length) console.log(`${r.id} ${r.names?.[r.team] || r.team}: still fails: ${(plan.errors || []).join("; ") || "no room"}`);
+  }
+  if (n && !dry) writeFileSync(join(ROOT, "src/data/requests.json"), JSON.stringify(reqs, null, 1) + "\n");
+  console.log(`${n} releases added${dry ? " (dry run: nothing written)" : ""}`); process.exit(0);
+}
+
 // ── RENATIONAL: A NATIONAL PLACE THE WINDOW GAVE A COLLEGE MAN, GIVEN AGAIN ───────────────────────────────────────────
 // Moukden and Kirin, 11 December 2026: "the replacements cant be ANCC PLAYERS". For a window already applied: each national
 // place it filled with a man now at a college club goes to the best man of that nation at it who is not; where there is
@@ -702,7 +739,7 @@ if (cmd === "apply") {
   const owners = (k) => { const t = rec.teams.find(x => teamKey(x) === k); return Object.entries(editors.editors || {}).filter(([, n]) => n.includes(t.nation)).map(([u]) => u)
     .concat(Object.entries(editors.clubs || {}).filter(([, n]) => n.includes(t.nation)).map(([u]) => u)); };
   const over = (editors.overseers || [])[0] || "", tName = (k) => rec.teams.find(x => teamKey(x) === k)?.name.trim() || k;
-  const requests = rj("src/data/requests.json", []), newReq = [];
+  const requests = rj("src/data/requests.json", []), newReq = [], pending = [];
   for (const it of win.items.filter(i => i.type === "offer")) {
     const x = dec.get(it.id); if (x?.s === "reject") continue;
     const fee = x?.fee != null && x.fee !== "" ? Math.round(+x.fee) : it.fee;
@@ -713,6 +750,9 @@ if (cmd === "apply") {
     done.push(it.id);
   }
   const next = applyDraft(rec, d);
+  { const held = new Set([...requests, ...newReq].flatMap(r => (r.locks || []).filter(l => l.startsWith("p:")).map(l => l.slice(2))));
+    for (const r of newReq) { const t = next.teams.find(x => teamKey(x) === r.team); if (!t) continue;
+      for (const id of releasesFor(t, r, held)) { r.moves.push({ kind: "player", id, to: null }); r.locks.push(`p:${id}`); held.add(id); } } }
   // National squads: each retired man's place to the man the window picked, unless that man has since gone.
   for (const it of win.items.filter(i => i.type === "national")) {
     const x = dec.get(it.id); if (x?.s === "reject") continue;
