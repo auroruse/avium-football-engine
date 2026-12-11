@@ -2419,7 +2419,10 @@ don't make their national team"): `node test/offseason.mjs benchlift WORK`. NPC 
 3 to 5 in the editors' leagues. Each NPC bench man closes three quarters of the way to his eleven's average less 4, never to
 his national squad's weakest man in his line, and a man in a national squad not at all; his changelog rows move with him.
 Run once on 11 December: 524 men, the gap 5.6 to 4.0. Then "This should be around 2 to 3": run again with the target at
-the eleven's average less 2 (`BL_TARGET=2`, three quarters of the way still), 790 men, the gap 4.0 to 2.6.
+the eleven's average less 2 (`BL_TARGET=2`, three quarters of the way still), 790 men, the gap 4.0 to 2.6. Then "Yes, lift the editor leagues too. MAKE SURE the rating changelogs look realistic": `BL_SCOPE=editors`, every club of
+an editor's nation but college and Arterra clubs, 1,479 men, the gap 4.8 to 2.8. The changelog keeps every row's own
+change, its other columns and each man's chain of old to new; only the level moves, and his newest row is his record. A
+row with no id is matched by name only where one man carries it.
 
 **Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
 (BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,

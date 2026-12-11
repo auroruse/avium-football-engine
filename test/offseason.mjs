@@ -658,13 +658,16 @@ if (cmd === "run") {
 // average less 4, never to his national squad's weakest man in his line or past it, and a man in a national squad not at
 // all. His changelog rows move with him, so his history ends on his new figure as if he had always been that good.
 if (cmd === "benchlift") {
-  const dry = REST.includes("--dry") || ARG === "--dry", TARGET = +(process.env.BL_TARGET ?? 4), CLOSE = +(process.env.BL_CLOSE ?? 0.75);
+  const dry = REST.includes("--dry") || ARG === "--dry", TARGET = +(process.env.BL_TARGET ?? 2), CLOSE = +(process.env.BL_CLOSE ?? 0.75);
+  // BL_SCOPE=editors lifts the editors' leagues instead (Moukden and Kirin, 11 December 2026: "lift the editor leagues too"):
+  // every club of a nation an editor runs, never a college club or an Arterra one.
+  const scope = process.env.BL_SCOPE === "editors" ? rec.teams.filter(t => !isNat(t) && t.group && DIRECT.has(t.nation) && !COLLEGE.has(t.group) && t.file !== "ARTERRA" && t.world !== "arterra") : npcTeams;
   const capped = new Set(), natMin = new Map();
   for (const t of rec.teams.filter(t => t.file === "AVIUM")) { const m = {};
     for (const v of t.squad) { const id = idOf(v), p = id && P.get(id); if (!p) continue; capped.add(id); const g = grp(p.pos); m[g] = Math.min(m[g] ?? 99, p.ovr); }
     natMin.set(t.nation, m); }
   const lift = new Map(); let held = 0;
-  for (const t of npcTeams) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean);
+  for (const t of scope) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean);
     if (!xi.length) continue; const xm = mean(xi.map(id => P.get(id).ovr));
     for (const id of sq.slice(11).filter(Boolean)) { const p = P.get(id); if (!p || capped.has(id) || collegeMen.has(id) || p.retired) continue;
       const gap = xm - TARGET - p.ovr; if (gap <= 0) continue;
@@ -677,16 +680,18 @@ if (cmd === "benchlift") {
   // The changelog: every row of a lifted man, by his id (by name where an old row has none), moved by his lift.
   const CL = join(ROOT, "public/avium/pstats/changelog.tsv"), lines = readFileSync(CL, "utf8").split("\n"), head = lines[0].split("\t");
   const ci = (k) => head.indexOf(k), iO = ci("OLD"), iN = ci("NEW"), iR = ci("RID"), iP = ci("PLAYER");
-  const byName = new Map([...lift].map(([id, x]) => [nameKey(x.name), id])); let rows = 0; const shifted = new Set();
+  // An old row with no id is matched by name only where one man in the records carries that name.
+  const nameCount = new Map(); for (const p of rec.players) nameCount.set(nameKey(p.name), (nameCount.get(nameKey(p.name)) || 0) + 1);
+  const byName = new Map([...lift].filter(([, x]) => nameCount.get(nameKey(x.name)) === 1).map(([id, x]) => [nameKey(x.name), id])); let rows = 0; const shifted = new Set();
   for (let i = 1; i < lines.length; i++) { if (!lines[i]) continue; const c = lines[i].split("\t");
     const id = c[iR] ? (lift.has(c[iR]) ? c[iR] : null) : byName.get(nameKey(c[iP]));
     if (!id) continue; const x = lift.get(id); c[iO] = String(+c[iO] + x.d); c[iN] = String(+c[iN] + x.d); lines[i] = c.join("\t"); rows++; shifted.add(id); }
   const by = new Map(); for (const x of lift.values()) by.set(x.d, (by.get(x.d) || 0) + 1);
   console.log(`${lift.size} men lifted (${[...by].sort((a, b) => a[0] - b[0]).map(([k, v]) => `+${k} x${v}`).join(", ")}), ${held} held under their national squads; ${rows} changelog rows moved for ${shifted.size} men`);
   const gapOf = (players) => { const PP = new Map(players.map(p => [p.id, p])), g = [];
-    for (const t of npcTeams) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean), bn = sq.slice(11).filter(Boolean);
+    for (const t of scope) { const ids = t.squad.map(idOf).filter(Boolean), sq = arrange(t, ids), xi = sq.slice(0, 11).filter(Boolean), bn = sq.slice(11).filter(Boolean);
       if (xi.length && bn.length) g.push(mean(xi.map(id => PP.get(id).ovr)) - mean(bn.map(id => PP.get(id).ovr))); } return mean(g); };
-  console.log(`NPC bench under its eleven: ${gapOf(rec.players).toFixed(2)} -> ${gapOf(next.players).toFixed(2)}`);
+  console.log(`${process.env.BL_SCOPE === "editors" ? "Editors'" : "NPC"} bench under its eleven: ${gapOf(rec.players).toFixed(2)} -> ${gapOf(next.players).toFixed(2)}`);
   if (process.env.BL_TOP) for (const [id, x] of [...lift].sort((a, b) => b[1].d - a[1].d).slice(0, +process.env.BL_TOP)) console.log(`  ${x.club}: ${x.name} ${x.from} -> ${x.to}, ${ageNow(P.get(id))}`);
   if (!dry) { writeFileSync(join(ROOT, "src/data/players.json"), dumpRecords(next.players)); writeFileSync(CL, lines.join("\n"));
     wj("benchlift.json", Object.fromEntries(lift)); }
