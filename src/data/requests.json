@@ -69,6 +69,46 @@
  },
  {
   "by": "auroruse",
+  "at": "2026-12-11T15:59:01.787Z",
+  "approved": [],
+  "id": "4207bcc7",
+  "kind": "deal",
+  "team": "t0049",
+  "teamName": "RC Carnelune",
+  "sides": [
+   "t0049",
+   "t0410"
+  ],
+  "names": {
+   "t0049": "RC Carnelune",
+   "t0410": "FK Yuchayurqu"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1320",
+    "to": "t0049",
+    "fee": 12400000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0410": [
+    "cornafiable"
+   ]
+  },
+  "locks": [
+   "p:p1320"
+  ],
+  "note": "Offseason window 1937: 7.7 better at GK as the scouts read him (80.7)",
+  "declined": {
+   "by": "cornafiable",
+   "at": "2026-12-11T16:03:54.542Z",
+   "note": ""
+  }
+ },
+ {
+  "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
   "id": "49e63a17",
