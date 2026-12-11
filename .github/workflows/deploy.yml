@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # The archive is not on the site: it is served from R2 (server/pstats), and filing a season changes only that
+    # (pstats.yml). A push that changes nothing else builds nothing.
+    paths-ignore:
+      - "public/*/pstats/**"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +30,13 @@ jobs:
       url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # Everything but the archive, which the build neither needs nor ships.
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/*/pstats/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -43,6 +53,7 @@ jobs:
       - run: npm run build
         env:
           VITE_BUILT_SHA: ${{ github.sha }}
+          PSTATS_URL: https://avium-pstats.avium.workers.dev/
       # The Pages artifact by hand, stored as it is: the site is mostly images, which do not compress, so the
       # compressing upload-pages-artifact does only costs time.
       - run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist --exclude=.git --exclude=.github --exclude=.DS_Store .

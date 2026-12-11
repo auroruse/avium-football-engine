@@ -27,3 +27,6 @@ design/mock/finance/data.js
 
 # WebP copies of the photographs, made by the build (vite.config.js, webpCopies)
 .webp-cache/
+
+# the archive's index, written by scripts/pstats-index.mjs for the upload (and by the build from memory)
+public/*/pstats/index.json

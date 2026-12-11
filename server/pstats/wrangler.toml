@@ -1,0 +1,10 @@
+# The archive server (worker.js): https://avium-pstats.avium.workers.dev
+# Deploy from this folder with `npx wrangler deploy`. The bucket is filled by .github/workflows/pstats.yml.
+name = "avium-pstats"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "ARCHIVE"
+bucket_name = "avium-pstats"

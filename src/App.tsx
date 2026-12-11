@@ -115,7 +115,11 @@ const HIST = () => { try { return SHELL ? window.top.history : window.history; }
 // What Avium alone has on file, and Arterra does not yet: the stadium list, the tournament fields, the AFA rankings, the
 // managers' history, the map. Each is empty in Arterra until it has its own.
 const STADIUMS_HERE = ARTERRA ? STADIUM_IMAGES_ARTERRA : STADIUM_IMAGES, STADIUM_EXT_HERE = ARTERRA ? STADIUM_EXT_ARTERRA : STADIUM_EXT;
-const PSTATS_HERE = ARTERRA ? PSTATS_FILES_ARTERRA : PSTATS_FILES, PSTATS_DIR = WORLD + "/pstats/";
+// The archive is served from R2 (server/pstats), its address given to the deploy's build (vite.config.js, PSTATS_URL); a
+// local build or the dev server reads it from public/ as before. Its file list comes with the index (scripts/pstats-index.mjs).
+declare const __PSTATS_URL__: string;
+const PSTATS_URL = typeof __PSTATS_URL__ !== "undefined" ? __PSTATS_URL__ : "";
+const PSTATS_HERE = ARTERRA ? PSTATS_FILES_ARTERRA : PSTATS_FILES, PSTATS_DIR = PSTATS_URL + WORLD + "/pstats/";
 // The season files are asked for again every time, a file unchanged costing only the asking (GitHub Pages would otherwise
 // let the browser keep an old one ten minutes; user, 2 December 2026).
 const NO_STALE: RequestInit = { cache: "no-cache" };
@@ -9780,7 +9784,7 @@ export default function App() {
                        season: m[4] || (m[2] + "/" + m[3]), ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1),
                        boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null), ...(e.sv ? { saved: e.sv } : null) });
       }
-      await Promise.all(PSTATS_HERE.map(async (f) => {
+      await Promise.all((Array.isArray(index.files) ? index.files : PSTATS_HERE).map(async (f) => {
         if (/\.(md|json)$/i.test(f)) return;                      // seasons come off the index
         if (/^trades\.tsv$/i.test(f) && liveText(LIVE, "trades/" + WORLD) != null) { trades.push(...parseTrades(liveText(LIVE, "trades/" + WORLD))); return; }
         if (/^finance\.tsv$/i.test(f) && liveText(LIVE, "finance/" + WORLD) != null) { finance.push(...parseLedger(liveText(LIVE, "finance/" + WORLD))); return; }
@@ -17045,7 +17049,7 @@ export default function App() {
             {overseer && d.status === "waiting" && (
               <button type="button" className={"ux-btnreset ux-btn " + (drArm ? "ux-danger" : "ux-btn-pri")} disabled={!!why || drBusy} title={why || undefined}
                 onBlur={() => setDrArm(false)} onClick={() => { if (!drArm) { setDrArm(true); return; } setDrArm(false);
-                  drAct({ action: "start", order: drTables, stats: drSeason ? "public/" + PSTATS_DIR + drSeason.id : null }); }}>
+                  drAct({ action: "start", order: drTables, stats: drSeason ? "public/" + WORLD + "/pstats/" + drSeason.id : null }); }}>
                 {drArm ? "Confirm Start" : "Start Draft"}</button>)}
             {overseer && d.status === "running" && <button type="button" className="ux-btnreset ux-btn" disabled={drBusy} onClick={() => drAct({ action: "pause" })}>Pause</button>}
             {overseer && d.status === "paused" && <button type="button" className="ux-btnreset ux-btn ux-btn-pri" disabled={drBusy} onClick={() => drAct({ action: "resume" })}>Resume</button>}

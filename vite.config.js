@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
+import { WORLDS, hasArchive, pstatsFiles, pstatsIndex } from './scripts/pstats-index.mjs'
 import { fileURLToPath } from 'node:url'
 
 // WHICH STADIUMS HAVE A PHOTOGRAPH, read off the directory instead of typed out by hand. The list
@@ -58,37 +59,11 @@ const stadiumManifest = () => ({
 // Same trick for the player-stats archive: public/avium/pstats holds one TSV per competition-season
 // plus changelog.tsv, and the app needs the file list before it can fetch any of them.
 const PID = 'virtual:pstats'
-const pstatsFiles = (world = 'avium') => {
-  const dir = path.resolve(`public/${world}/pstats`)
-  if (!fs.existsSync(dir)) return []
-  return fs.readdirSync(dir, { recursive: true })
-    .map(f => String(f).split(path.sep).join('/'))
-    .filter(f => /\.(tsv|md|json)$/i.test(f) && !/README\.md$/i.test(f) && !/(^|\/)index\.json$/i.test(f))
-    .map(f => f.normalize('NFC'))
-    .sort()
-}
-// THE ARCHIVE'S INDEX (src/data/seasonfile.js): every season file's leaderboards and whether it has a report, in one
-// file the app reads at start, so opening the app fetches one file and a season's report is fetched when it is opened.
-// Served from memory in dev, written into the build as <world>/pstats/index.json.
-const pstatsIndex = (world = 'avium') => {
-  const dir = path.resolve(`public/${world}/pstats`), out = {}
-  for (const f of pstatsFiles(world)) {
-    if (!/^[^/]+\/(\d{2}-\d{2}|\d{4})\.json$/.test(f)) continue
-    const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
-    // Who managed each side, where the file says (the World Cups of 1900-1931): before tracking began (src/data/spells.js)
-    // this is the only record of it.
-    const mg = Object.fromEntries((d.sides || []).filter(x => x.manager).map(x => [x.name, x.manager]))
-    // Each name on its boards to the player record it is (test/archive-ids.mjs); a file filed since, by its own squads.
-    const ids = { ...Object.fromEntries((d.sides || []).flatMap(x => (x.squad || []).filter(m => m[0] && m[1]).map(m => [m[1], m[0]]))), ...(d.ids || {}) }
-    // How many goals were starred to keep their replays (App.tsx meStar), for the season's Saved Goals view.
-    const sv = (d.matches || []).reduce((n, x) => n + (x.r?.sv?.length || 0), 0)
-    out[f] = { r: d.report ? 1 : 0, m: d.matches?.length ? 1 : 0, st: d.stats || null, ...(Object.keys(mg).length ? { mg } : null), ...(Object.keys(ids).length ? { ids } : null), ...(sv ? { sv } : null) }
-  }
-  return JSON.stringify(out)
-}
+// The listing and the index live in scripts/pstats-index.mjs, which the Archive workflow also runs: the archive is served
+// from R2 (server/pstats), and a build only carries it when this checkout has it (a local build; the deploy leaves it out).
 const pstatsManifest = () => ({
   name: 'pstats-manifest',
-  generateBundle() { for (const w of ['avium', 'arterra']) this.emitFile({ type: 'asset', fileName: `${w}/pstats/index.json`, source: pstatsIndex(w) }) },
+  generateBundle() { for (const w of WORLDS.filter(hasArchive)) this.emitFile({ type: 'asset', fileName: `${w}/pstats/index.json`, source: pstatsIndex(w) }) },
   resolveId: (id) => (id === PID ? '\0' + PID : null),
   load: (id) => (id === '\0' + PID
     ? `export const PSTATS_FILES = ${JSON.stringify(pstatsFiles())}; export const PSTATS_FILES_ARTERRA = ${JSON.stringify(pstatsFiles('arterra'))};`
@@ -178,7 +153,7 @@ const localBuilt = () => {
 };
 const built = localBuilt();
 export default defineConfig({
-  define: { __ENGINE_HASH__: JSON.stringify(engineHash()), ...(built ? { 'import.meta.env.VITE_BUILT_SHA': JSON.stringify(built) } : null) },
+  define: { __ENGINE_HASH__: JSON.stringify(engineHash()), __PSTATS_URL__: JSON.stringify(process.env.PSTATS_URL || ''), ...(built ? { 'import.meta.env.VITE_BUILT_SHA': JSON.stringify(built) } : null) },
   plugins: [react(), stadiumManifest(), pstatsManifest(), buildStamp(), webpCopies()],
   base: './',
 })

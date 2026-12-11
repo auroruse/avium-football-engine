@@ -1,0 +1,95 @@
+name: Archive to R2
+
+# The archive (public/<world>/pstats) is served from the R2 bucket avium-pstats by server/pstats, not from the site, so
+# filing a season needs no site build. This writes the index (scripts/pstats-index.mjs) and copies to the bucket only the
+# files whose contents changed; a file gone from main goes from the bucket. The index goes up last, so it never names a
+# file the bucket does not have yet.
+# Secrets: R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY, an R2 API token with Object Read & Write on avium-pstats.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/*/pstats/**"
+      - "scripts/pstats-index.mjs"
+      - ".github/workflows/pstats.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pstats
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ENDPOINT: https://1a19e2d430ed55e17b61740642d65910.r2.cloudflarestorage.com
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            public/avium/pstats
+            public/arterra/pstats
+            scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.18.0
+      - run: node scripts/pstats-index.mjs
+      - run: sudo apt-get install -y -qq rclone > /dev/null
+      # NEVER PAST R2'S FREE TIER (user, 11 Dec 2026: "I do NOT want to pay for it"). Free each month: 10 GB stored,
+      # 1,000,000 writes, 10,000,000 reads. The bucket holds main's archive and nothing else (a sync deletes what main
+      # dropped), so storage is the archive's size: refused past 2 GB. Writes (an upload or a listing each) are counted in
+      # the bucket's own ledger, _ledger/<month>.txt, and a run that would take the month past 900,000 is refused, as is
+      # any one run past 1,000 files. Reads go only through the archive server, and the Workers free plan's 100,000
+      # requests a day (shared with the registry) caps them near 3,100,000 a month.
+      - name: Hold to the free tier
+        shell: bash
+        run: |
+          size=$(du -scb --exclude=index.json public/*/pstats | tail -1 | cut -f1)
+          echo "archive: $((size / 1048576)) MB"
+          [ "$size" -lt 2147483648 ] || { echo "the archive is past 2 GB: not uploaded"; exit 1; }
+          n=0
+          for w in avium arterra; do
+            [ -d "public/$w/pstats" ] || continue
+            # check exits 1 when files differ, which is the point; an error it could not compare is a "!" line, and no
+            # file at all means it never got that far. Either stops the run rather than counting as nothing to upload.
+            rclone check "public/$w/pstats" "r2:avium-pstats/$w/pstats" --one-way --checksum --fast-list \
+              --exclude index.json --exclude README.md --exclude .DS_Store --combined "$RUNNER_TEMP/diff-$w" > "$RUNNER_TEMP/check-$w.log" 2>&1 || true
+            [ -f "$RUNNER_TEMP/diff-$w" ] && ! grep -q '^! ' "$RUNNER_TEMP/diff-$w" || { cat "$RUNNER_TEMP/check-$w.log"; echo "$w: could not compare with the bucket"; exit 1; }
+            n=$((n + $(grep -cE '^[+*] ' "$RUNNER_TEMP/diff-$w" || true)))
+          done
+          echo "files to upload: $n"
+          [ "$n" -le 1000 ] || { echo "more than 1,000 files changed: not uploaded"; exit 1; }
+          # This run's writes: each upload, and 22 for the listings, the two indexes and the ledger itself. A ledger that
+          # cannot be read is a stop, never a zero; only "not there yet" (rclone's 3 and 4) is a new month.
+          month=$(date -u +%Y-%m); rc=0
+          used=$(rclone cat "r2:avium-pstats/_ledger/$month.txt" 2> "$RUNNER_TEMP/ledger.log") || rc=$?
+          if [ "$rc" = 3 ] || [ "$rc" = 4 ]; then used=0; elif [ "$rc" != 0 ] || ! [[ "$used" =~ ^[0-9]+$ ]]; then cat "$RUNNER_TEMP/ledger.log"; echo "could not read the ledger"; exit 1; fi
+          run=$((n + 22))
+          echo "writes this month: $used, this run: $run"
+          [ $((used + run)) -le 900000 ] || { echo "this month's writes would pass 900,000: not uploaded"; exit 1; }
+          echo $((used + run)) | rclone rcat "r2:avium-pstats/_ledger/$month.txt"
+      - name: Copy what changed, then the index
+        shell: bash
+        run: |
+          for w in avium arterra; do
+            [ -d "public/$w/pstats" ] || continue
+            rclone sync "public/$w/pstats" "r2:avium-pstats/$w/pstats" --checksum --fast-list --transfers 16 \
+              --exclude index.json --exclude README.md --exclude .DS_Store -v > "$RUNNER_TEMP/sync-$w.log" 2>&1 \
+              || { cat "$RUNNER_TEMP/sync-$w.log"; exit 1; }
+            grep -E "Copied|Deleted" "$RUNNER_TEMP/sync-$w.log" || echo "$w: nothing changed"
+            rclone copyto "public/$w/pstats/index.json" "r2:avium-pstats/$w/pstats/index.json" --checksum
+          done
+      - name: The server hands out the new index
+        run: |
+          for w in avium arterra; do
+            [ -d "public/$w/pstats" ] || continue
+            curl -fsS "https://avium-pstats.avium.workers.dev/$w/pstats/index.json" | cmp -s - "public/$w/pstats/index.json" || { echo "$w: the server's index is not main's"; exit 1; }
+          done
