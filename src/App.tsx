@@ -10803,7 +10803,11 @@ export default function App() {
   // The requests this person can answer (the overseer any of them), and the ones they asked.
   const reqFor = useMemo(() => requests.filter(r => !r.declined && (overseer
     || Object.keys(r.needs || {}).some(k => !(r.approved || []).includes(k) && ownsKey(k)))), [requests, overseer, scope, recTeam]);
-  const reqMine = useMemo(() => requests.filter(r => !!scope.login && String(r.by).toLowerCase() === scope.login.toLowerCase()), [requests, scope]);
+  // A REQUEST THAT WAITS ON ITS OWN SENDER IS HIS TO ANSWER, NOT TO WITHDRAW (Moukden and Kirin, 11 December 2026: "Why does it
+  // say withdraw for my offers instead of accept/counter/decline??? Dude I'm Nichirin's manager. I just have the NPC nations
+  // there because im admin"): the overseer files the NPC clubs' offers, so an offer for his own club carries his name twice.
+  const reqWaitsOn = (r, me) => !!me && Object.entries(r.needs || {}).some(([k, who]) => !(r.approved || []).includes(k) && (who || []).some(w => String(w).toLowerCase() === me));
+  const reqMine = useMemo(() => requests.filter(r => !!scope.login && String(r.by).toLowerCase() === scope.login.toLowerCase() && !reqWaitsOn(r, scope.login.toLowerCase())), [requests, scope]);
   // The overseer's requests in three lanes (Moukden and Kirin, 29 November 2026): "mine" waits on his own nations or on him
   // as overseer, "npc" on a side no player answers for, "player" on another player's side, his to take only if he wants.
   const reqLane = (r) => { const ks = Object.keys(r.needs || {}).filter(k => !(r.approved || []).includes(k)), me = String(scope.login || "").toLowerCase();
@@ -16238,7 +16242,7 @@ export default function App() {
   // at once; one with other nations' clubs is an offer each of them accepts, Accept, Decline or Counter, the same version
   // for all (src/data/rules.js). The cart's changes to the clubs in a deal go with it. ──
   const trMe = () => String(scope.login || "").toLowerCase();
-  const trSentByMe = (r) => String(r.by || "").toLowerCase() === trMe();
+  const trSentByMe = (r) => String(r.by || "").toLowerCase() === trMe() && !reqWaitsOn(r, trMe());
   const trTeamItem = (t) => ({ k: teamKey(t), name: t.name.trim(), team: teamOfKey(teamKey(t)), code: t.code });
   const trName = (k) => edTeamRec(k)?.name.trim() || "";
   // This person's clubs, by league (every club for the overseer).
