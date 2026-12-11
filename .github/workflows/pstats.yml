@@ -73,10 +73,12 @@ jobs:
           echo "files to upload: $n"
           [ "$n" -le 1000 ] || { echo "more than 1,000 files changed: not uploaded"; exit 1; }
           # This run's writes: each upload, and 22 for the listings, the two indexes and the ledger itself. A ledger that
-          # cannot be read is a stop, never a zero; only "not there yet" (rclone's 3 and 4) is a new month.
+          # cannot be read is a stop, never a zero; only "not there yet" is a new month, which rclone answers with nothing
+          # and a clean exit (or 3 or 4).
           month=$(date -u +%Y-%m); rc=0
           used=$(rclone cat "r2:avium-pstats/_ledger/$month.txt" 2> "$RUNNER_TEMP/ledger.log") || rc=$?
-          if [ "$rc" = 3 ] || [ "$rc" = 4 ]; then used=0; elif [ "$rc" != 0 ] || ! [[ "$used" =~ ^[0-9]+$ ]]; then cat "$RUNNER_TEMP/ledger.log"; echo "could not read the ledger"; exit 1; fi
+          if [ "$rc" = 3 ] || [ "$rc" = 4 ] || { [ "$rc" = 0 ] && [ -z "$used" ]; }; then used=0
+          elif [ "$rc" != 0 ] || ! [[ "$used" =~ ^[0-9]+$ ]]; then cat "$RUNNER_TEMP/ledger.log"; echo "could not read the ledger"; exit 1; fi
           run=$((n + 22))
           echo "writes this month: $used, this run: $run"
           [ $((used + run)) -le 900000 ] || { echo "this month's writes would pass 900,000: not uploaded"; exit 1; }
