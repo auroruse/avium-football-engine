@@ -42,17 +42,18 @@ const NOT_CLUBS = new Set(["Avium International", "All-Nichirin Collegiate Champ
 const fields = new Map();
 // NL_FIELD=nl1 (11 Dec 2026, "Minmaxx playstyles & formations ... Spartak Kanagawa to underperform next season"): the
 // other clubs of the club's own league on their present tactics, instead of the world's sixteen nearest.
-export function fieldOf(base) {
-  if (fields.has(base.code)) return fields.get(base.code);
-  if (process.env.NL_FIELD === "nl1") {
+export function fieldOf(base, mode = process.env.NL_FIELD) {
+  const key = base.code + "|" + (mode || "world");
+  if (fields.has(key)) return fields.get(key);
+  if (mode === "nl1") {
     const f = PRESET_CATALOG.filter(t => t.league === base.league && t.code !== base.code && t.world === base.world).sort((a, b) => a.code.localeCompare(b.code));
-    fields.set(base.code, f);
+    fields.set(key, f);
     return f;
   }
   const self = Number(base.skill);
   const f = PRESET_CATALOG.filter(t => !NOT_CLUBS.has(t.league) && t.world === base.world && Number(t.skill) > 0)
     .sort((a, b) => Math.abs(Number(a.skill) - self) - Math.abs(Number(b.skill) - self) || a.code.localeCompare(b.code)).slice(0, 16);
-  fields.set(base.code, f);
+  fields.set(key, f);
   return f;
 }
 
@@ -73,10 +74,11 @@ function pickedRow(base, formation) {
   return row;
 }
 
-export function nlJob(CODE, style, formation, k0, n, sel = "refit", mgmt = null) {
+// fmode, an optional eighth job entry, picks the field for that job alone ("nl1" or "world"), over NL_FIELD.
+export function nlJob(CODE, style, formation, k0, n, sel = "refit", mgmt = null, fmode = process.env.NL_FIELD) {
   const base = PRESET_CATALOG.find(t => t.code === CODE && NL.has(t.league));
   if (!base) throw new Error(`no such club ${CODE}`);
-  const field = fieldOf(base), F = field.length;
+  const field = fieldOf(base, fmode), F = field.length;
   const squad = sel === "pick" ? pickedRow(base, formation).squad : formation === base.formation ? base.squad : refitAs(base.squad, formation);
   const T = { ...base, style, formation, strategy: { ...STRAT_DEF, ...meStrategyOf(style) }, squad, ...(mgmt != null ? { mgmt: +mgmt } : {}) };
   let pts = 0, w = 0, d = 0, gf = 0, ga = 0, xf = 0, xa = 0, sw = 0;
@@ -89,7 +91,7 @@ export function nlJob(CODE, style, formation, k0, n, sel = "refit", mgmt = null)
     xf += r.xgS?.[side] ?? 0; xa += r.xgS?.[home ? "away" : "home"] ?? 0;
     if ((st.preLog?.[side] || []).some(e => e.k === "switch")) sw++;
   }
-  return { code: CODE, style, formation, sel, mgmt: T.mgmt ?? null, k0: +k0, n: +n, pts, w, d, gf, ga, xf, xa, sw };
+  return { code: CODE, style, formation, sel, mgmt: T.mgmt ?? null, field: fmode || "world", k0: +k0, n: +n, pts, w, d, gf, ga, xf, xa, sw };
 }
 
 const me = fileURLToPath(import.meta.url);
