@@ -25,6 +25,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     env:
+      # One try and one low-level retry at most, so the ledger can count every write a run could make (2 per file).
+      RCLONE_RETRIES: "1"
+      RCLONE_LOW_LEVEL_RETRIES: "2"
       RCLONE_CONFIG_R2_TYPE: s3
       RCLONE_CONFIG_R2_PROVIDER: Cloudflare
       RCLONE_CONFIG_R2_ENDPOINT: https://1a19e2d430ed55e17b61740642d65910.r2.cloudflarestorage.com
@@ -42,7 +45,10 @@ jobs:
         with:
           node-version: 24.18.0
       - run: node scripts/pstats-index.mjs
-      - run: sudo apt-get install -y -qq rclone > /dev/null
+      # rclone's own current release: Ubuntu's 1.60 had every upload refused once by R2 (NotImplemented) before a retry.
+      - run: |
+          curl -fsSL -o "$RUNNER_TEMP/rclone.deb" https://downloads.rclone.org/rclone-current-linux-amd64.deb
+          sudo dpkg -i "$RUNNER_TEMP/rclone.deb" > /dev/null && rclone version | head -1
       # NEVER PAST R2'S FREE TIER (user, 11 Dec 2026: "I do NOT want to pay for it"). Free each month: 10 GB stored,
       # 1,000,000 writes, 10,000,000 reads. The bucket holds main's archive and nothing else (a sync deletes what main
       # dropped), so storage is the archive's size: refused past 2 GB. Writes (an upload or a listing each) are counted in
@@ -72,14 +78,14 @@ jobs:
           done
           echo "files to upload: $n"
           [ "$n" -le 1000 ] || { echo "more than 1,000 files changed: not uploaded"; exit 1; }
-          # This run's writes: each upload, and 22 for the listings, the two indexes and the ledger itself. A ledger that
+          # This run's writes, at most: two tries for each upload, and 22 for the listings, the indexes and the ledger. A ledger that
           # cannot be read is a stop, never a zero; only "not there yet" is a new month, which rclone answers with nothing
           # and a clean exit (or 3 or 4).
           month=$(date -u +%Y-%m); rc=0
           used=$(rclone cat "r2:avium-pstats/_ledger/$month.txt" 2> "$RUNNER_TEMP/ledger.log") || rc=$?
           if [ "$rc" = 3 ] || [ "$rc" = 4 ] || { [ "$rc" = 0 ] && [ -z "$used" ]; }; then used=0
           elif [ "$rc" != 0 ] || ! [[ "$used" =~ ^[0-9]+$ ]]; then cat "$RUNNER_TEMP/ledger.log"; echo "could not read the ledger"; exit 1; fi
-          run=$((n + 22))
+          run=$((2 * n + 22))
           echo "writes this month: $used, this run: $run"
           [ $((used + run)) -le 900000 ] || { echo "this month's writes would pass 900,000: not uploaded"; exit 1; }
           # A file and a plain upload: R2 refuses rcat's streamed one (NotImplemented).
@@ -93,7 +99,7 @@ jobs:
             rclone sync "public/$w/pstats" "r2:avium-pstats/$w/pstats" --checksum --fast-list --transfers 16 \
               --exclude index.json --exclude README.md --exclude .DS_Store -v > "$RUNNER_TEMP/sync-$w.log" 2>&1 \
               || { cat "$RUNNER_TEMP/sync-$w.log"; exit 1; }
-            grep -E "Copied|Deleted" "$RUNNER_TEMP/sync-$w.log" || echo "$w: nothing changed"
+            grep -E "Copied|Deleted|ERROR" "$RUNNER_TEMP/sync-$w.log" || echo "$w: nothing changed"
             rclone copyto "public/$w/pstats/index.json" "r2:avium-pstats/$w/pstats/index.json" --checksum
           done
       - name: The server hands out the new index
