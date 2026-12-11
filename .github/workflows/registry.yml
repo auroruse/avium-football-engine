@@ -1,0 +1,54 @@
+name: Registry queue
+
+# THE REGISTRY'S CHANGES (server/queue.js). The registry server (server/worker.js) only queues a save, an answer, a draft
+# step, a season or an undo, and starts this; here each is worked out against main, committed and pushed, and the
+# registry's database is brought up to main, so the app's live patch carries it. A push to main from anywhere else brings
+# the database up to it too. Moukden and Kirin, 11 December 2026: "Everything needs to be optimized for the free plan".
+#
+# Needs the repository secret CLOUDFLARE_API_TOKEN: a Cloudflare API token with D1 edit rights on the account.
+on:
+  repository_dispatch:
+    types: [registry]
+  push:
+    branches: [main]
+    paths:
+      - "src/data/**"
+      - "public/*/pstats/*.tsv"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# One run at a time, in order; a run started while one waits folds into it, and every run takes all the jobs waiting.
+concurrency:
+  group: registry
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Main's history without its files, and only the files the changes read: the records, the server, and the
+      # archive's top level (the logs, the World Cups). Anything else is read from git when a change asks for it.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+          filter: blob:none
+          sparse-checkout: |
+            src
+            server
+            public/avium/pstats/wc
+            public/arterra/pstats/wc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.18.0
+      - name: Work out the queued changes and bring the database up to main
+        run: |
+          npx -y esbuild@0.25.12 server/queue.js --bundle --format=esm --platform=node --outfile="$RUNNER_TEMP/queue.mjs" --log-level=warning
+          node "$RUNNER_TEMP/queue.mjs" --run
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}

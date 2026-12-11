@@ -11,11 +11,13 @@ APP_ID = "5241706"
 CLIENT_ID = "Iv23li9roldrMcNlHXvc"
 APP_ORIGINS = "https://auroruse.github.io,http://localhost:5173"
 
-# The college draft's clock (src/data/collegedraft.js): every five minutes, a pick whose two hours are up is made.
+# Every five minutes: a draft pick whose two hours are up gets its tick queued, and jobs left waiting or commits main took
+# from outside get a run of the queue started (worker.js clock).
 [triggers]
 crons = ["*/5 * * * *"]
 
-# The registry's database (store.js): the records, the requests, the logs. Main is its mirror (worker.js sync).
+# The registry's database (tables.js): main as the app reads it, the jobs waiting, the seasons sent. Written by the queue
+# on GitHub Actions (queue.js), which needs the repository secret CLOUDFLARE_API_TOKEN (D1 edit on this account).
 [[d1_databases]]
 binding = "DB"
 database_name = "avium-registry"

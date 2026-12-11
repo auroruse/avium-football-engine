@@ -1,5 +1,5 @@
-// THE REGISTRY'S RULES: who may change what, and what a saved cart becomes. The registry server (server/worker.js)
-// enforces them, and it is the only place that counts; the app reads the same rules to show each person what they can
+// THE REGISTRY'S RULES: who may change what, and what a saved cart becomes. The registry's queue (server/ops.js,
+// on GitHub Actions) enforces them, and it is the only place that counts; the app reads the same rules to show each person what they can
 // touch. `h` is how squads are judged: h.labels(team) its slot positions (and each bench place's group), h.fit(a, b) the
 // position cost, h.ovr(id) a man's rating and h.pos(id) his own positions.
 //

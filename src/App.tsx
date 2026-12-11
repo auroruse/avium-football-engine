@@ -11031,9 +11031,26 @@ export default function App() {
   }, []);
   // No answer at all is Cloudflare stopping the registry before it runs (over the day's requests or its time), or the
   // network: said plainly, never as "Failed to fetch".
-  const authed = (path, body) => fetch(`${REGISTRY}${path}`, { method: "POST", body: JSON.stringify(body),
-    headers: { Authorization: `Bearer ${session?.token}`, "Content-Type": "application/json" } })
-    .catch(() => { throw new Error("The registry did not answer: nothing was saved. Try again in a minute; if it still fails, Cloudflare's limit for today is used up."); });
+  // A CHANGE IS QUEUED (server/worker.js; Moukden and Kirin, 11 December 2026: "Everything needs to be optimized for the
+  // free plan"): the registry answers 202 with the job, GitHub Actions works it out within a minute or so, and the answer
+  // the change's route always gave is waited for here, so every caller reads it as before. onQueued: the job is waiting.
+  // raw: a body sent as it is (a season file), the rest of what it is in the address.
+  const authed = async (path, body, { onQueued = null, raw = null } = {}) => {
+    const head = { Authorization: `Bearer ${session?.token}` };
+    const res = await fetch(`${REGISTRY}${path}`, { method: "POST", body: raw ?? JSON.stringify(body), headers: { ...head, "Content-Type": raw != null ? "text/plain" : "application/json" } })
+      .catch(() => { throw new Error("The registry did not answer: nothing was saved. Try again in a minute; if it still fails, Cloudflare's limit for today is used up."); });
+    if (res.status !== 202) return res;
+    const { queued } = await res.json().catch(() => ({}));
+    if (!queued) return res;
+    onQueued?.();
+    for (let miss = 0, until = Date.now() + 15 * 60e3; Date.now() < until; ) {
+      const w = await fetch(`${REGISTRY}/jobs/${queued}?t=25`, { headers: head }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+      if (w?.done) return new Response(JSON.stringify(w.result), { status: w.code, headers: { "Content-Type": "application/json" } });
+      if (!w && ++miss >= 10) break;
+      if (!w) await new Promise(r => setTimeout(r, 3000));
+    }
+    throw new Error("The registry has not finished this yet. It is still queued and will go through: the activity log shows it when it does.");
+  };
   // SAVE: the whole cart to the server, which puts live what this person may change and turns the rest into requests.
   // It refuses the lot on any problem, so a save that comes back is the whole cart, and the cart empties.
   // A college's new men go in with the year their course ends (DESIGN.md, The ANCC): the year picked on his form, else
@@ -11050,7 +11067,7 @@ export default function App() {
     if (saveState?.busy || !session || !draftSize(draft) || !go) return;
     setSaveState({ busy: true });
     try {
-      const res = await authed("/save", { cart: withGrads(go.draft) }), data = await res.json().catch(() => ({}));
+      const res = await authed("/save", { cart: withGrads(go.draft) }, { onQueued: () => setSaveState({ busy: true, queued: true }) }), data = await res.json().catch(() => ({}));
       if (res.status === 401) { signOut(); setSaveState({ err: "Your sign-in ran out. Sign in again: the cart is kept." }); return; }
       if (res.status === 422) { setSaveState({ errors: data.errors || [] }); loadRequests(); return; }
       if (!res.ok) throw new Error(data.error || `Registry Error ${res.status}`);
@@ -14889,7 +14906,7 @@ export default function App() {
         <div className="ux-drop-f">
           <div className={"ux-drop-msg" + (saveState?.ok ? " ux-good" : "")} role="status">
             {problems.length > 0 && holds ? uxHeldBtn(holds, problems)
-              : saveState?.busy ? <>Saving&hellip;</>
+              : saveState?.busy ? (saveState.queued ? <>Queued&hellip;</> : <>Saving&hellip;</>)
               : saveState?.ok ? (saveState.sha
                 ? <>Saved {/^d1:/.test(saveState.sha) ? <span style={mono}>{saveState.sha.slice(3)}</span>
                     : <a href={`https://github.com/auroruse/avium-football-engine/commit/${saveState.sha}`} target="_blank" rel="noreferrer" style={mono}>{saveState.sha.slice(0, 7)}</a>}
@@ -16750,7 +16767,7 @@ export default function App() {
     for (const it of items) for (const g of it.groups) c = { ...c, [g.kind]: { ...(c[g.kind] || {}), [g.id]: draft[g.kind][g.id] } };
     return c; };
   const trSave = async (cart, items) => {
-    const res = await authed("/save", { cart }), data = await res.json().catch(() => ({}));
+    const res = await authed("/save", { cart }, { onQueued: () => setTrMsg({ text: "Queued" }) }), data = await res.json().catch(() => ({}));
     if (res.status === 401) { signOut(); setTrMsg({ bad: true, text: "Your sign-in ran out. Sign in again." }); return null; }
     if (!res.ok) { setTrMsg({ bad: true, text: (data.errors || [data.error || `Registry Error ${res.status}`]).join(" ") }); loadRequests(); return null; }
     let d2 = draft; for (const it of items) d2 = withoutItem(recBase, d2, it);
@@ -17570,7 +17587,7 @@ export default function App() {
       <div className="ux-uce-foot">
         <div className={"ux-uce-sum" + (saveState?.ok ? " ux-good" : "")} role="status">
           {problems.length && holds ? uxHeldBtn(holds, problems)
-            : saveState?.busy ? "Sending"
+            : saveState?.busy ? (saveState.queued ? "Queued" : "Sending")
             : saveState?.ok && !cartList.length ? (saveState.applied || saveState.asked ? <>Sent{saveState.applied ? <>, <b style={mono}>{saveState.applied}</b> Live</> : null}{saveState.asked ? <>, <b style={mono}>{saveState.asked}</b> For Review</> : null}</> : "Nothing To Send")
             : <><b style={mono}>{nLive}</b> Live · <b style={mono}>{items.length - nLive}</b> For Review{others > 0 && <> · <b style={mono}>{others}</b> Elsewhere</>}</>}
         </div>
@@ -18640,7 +18657,9 @@ export default function App() {
     setSubBusy(true);
     try {
       const k = subFacts(f.doc), gz = await gzB64(f.text);
-      const r = await authed("/seasons", { world: WORLD, comp: f.comp, season: f.season, name: f.file, gz, size: f.text.length, engine: f.doc.made?.engine || null, matches: k.n, jobs: k.jobs, note: f.note || "" });
+      const q = new URLSearchParams({ world: WORLD, comp: f.comp, season: f.season, name: f.file || "", size: String(f.text.length), engine: f.doc.made?.engine || "",
+        matches: String(k.n || 0), jobs: String(k.jobs || 0), note: f.note || "" });
+      const r = await authed(`/seasons?${q}`, null, { raw: gz });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { uxToast((d.errors || [d.error || "The registry refused it"]).join("; ")); return; }
       setSubs(l => [...(l || []), d.season]); setSubForm({}); uxToast("Sent", false);

@@ -1,5 +1,5 @@
 // THE TRADES LOG (Moukden and Kirin, 13 October 2026; DESIGN.md, Trades): every move of a man the registry makes, written
-// by the registry server (server/worker.js) as a save or an accepted offer goes live, into public/avium/pstats/trades.tsv,
+// by the registry's queue (server/ops.js) as a save or an accepted offer goes live, into public/avium/pstats/trades.tsv,
 // a row a man. Trades between clubs, free agent signings, releases, moves between one nation's own clubs and managers
 // changing club; never a national call-up, a new man, a man retiring or the men of a club removed. The moves one save or
 // accept makes that share a club are one deal, its rows sharing a number. A season runs from one World Cup to the next
