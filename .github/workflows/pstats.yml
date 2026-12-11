@@ -82,7 +82,9 @@ jobs:
           run=$((n + 22))
           echo "writes this month: $used, this run: $run"
           [ $((used + run)) -le 900000 ] || { echo "this month's writes would pass 900,000: not uploaded"; exit 1; }
-          echo $((used + run)) | rclone rcat "r2:avium-pstats/_ledger/$month.txt"
+          # A file and a plain upload: R2 refuses rcat's streamed one (NotImplemented).
+          echo $((used + run)) > "$RUNNER_TEMP/ledger.txt"
+          rclone copyto "$RUNNER_TEMP/ledger.txt" "r2:avium-pstats/_ledger/$month.txt"
       - name: Copy what changed, then the index
         shell: bash
         run: |
