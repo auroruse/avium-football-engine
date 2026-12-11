@@ -3287,7 +3287,6 @@ tr.ux-mr-sub td { color: var(--ux-text-2); }
 .ux-uce-f .ux-seg { align-self: flex-start; margin: 0; }
 .ux-uce-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ux-uce-sty { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ux-line); border-radius: 6px; }
-.ux-uce-sty .ux-dim { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; }
 .ux-uce-ro { display: inline-flex; align-items: center; gap: 8px; height: 30px; }
 .ux-uce-kitf { grid-template-columns: 44px auto 1fr !important; }
 .ux-uce-danger { padding-top: 12px; }

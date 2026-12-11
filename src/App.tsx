@@ -17738,7 +17738,7 @@ export default function App() {
             <label className="ux-uce-f"><span>Formation</span>{uxPick("Formation", String(T.formation || "4-3-3").trim(), FORMATIONS.map(x => [x, x]), v => put("formation", v))}</label>
             <div className="ux-uce-f"><span>Time Wasting</span><div className="ux-seg" role="group" aria-label="Time Wasting">{SH_TW.map(v => (
               <button key={v} type="button" className={"ux-btnreset" + (tw === v ? " ux-on" : "")} aria-pressed={tw === v} onClick={() => put("tw", v)}>{v}</button>))}</div></div>
-            <div className="ux-uce-f"><span>Style</span><span className="ux-uce-sty"><b style={{ color: `var(--ui-style-${styleNow})` }}>{uxStyleName(styleNow)}</b><span className="ux-dim">{uxIcon("lock", "ux-xs")}The Manager's</span></span></div>
+            <div className="ux-uce-f"><span>Style</span><span className="ux-uce-sty"><b style={{ color: `var(--ui-style-${styleNow})` }}>{uxStyleName(styleNow)}</b>{edLock}</span></div>
           </div></section>
         <section className="ux-psec">{secH("Manager", "manager", { q: "" })}
           {det?.sec === "manager" ? (
