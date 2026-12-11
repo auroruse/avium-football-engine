@@ -15183,6 +15183,9 @@ export default function App() {
   const edSq = (t) => t.squad.map(v => idOf(v) ?? null), edLab = (t) => teamLabels(t);
   // The men an open request holds: none of them can move until it is settled.
   const edLockedMen = useMemo(() => new Set(requests.filter(r => !r.declined).flatMap(r => r.locks || []).filter(l => /^[pm]:/.test(l))), [requests]);
+  // College men are never called up to a national side (the user, 14 October 2026: "don't call college players up"; again
+  // 11 December 2026, "exclude them"): left out of every national side's eligible men and given no Call Up.
+  const edCollegeMen = useMemo(() => new Set(curRecs.teams.filter(t => COLLEGE_COMPS.has(t.group) && !isNational(t)).flatMap(t => (t.squad || []).map(idOf).filter(Boolean))), [curRecs]);
   // Every city on the map, for a side's city.
   const edCities = useMemo(() => [[null, Object.keys(atlas.cities).sort((a, b) => a.localeCompare(b)).map(c => ({ k: c, name: c }))]], [atlas]);
   // The sides on the rail: this person's own (every side for the overseer), the national sides first, then the clubs by league.
@@ -15355,7 +15358,7 @@ export default function App() {
     const man = (i) => { const id = sq[i], p = id ? recNow(id) : null; return { id, p, nm: p ? p.name : "" }; };
     const mgr = idOf(r.manager) ? mgrNow(idOf(r.manager)) : null;
     // A national side's eligible nationals, strongest first, and the managers it may appoint.
-    const pool = nat && mine ? curRecs.players.filter(p => !p.retired && p.nat === r.code && !sq.includes(p.id) && edHit(edNatQ, p.name))
+    const pool = nat && mine ? curRecs.players.filter(p => !p.retired && p.nat === r.code && !sq.includes(p.id) && !edCollegeMen.has(p.id) && edHit(edNatQ, p.name))
       .sort((a, b) => b.ovr - a.ovr).slice(0, 60) : [];
     const mgrChoices = nat && mine ? [[null, hireMgrs.filter(m => m.id !== idOf(r.manager) && !edLockedMen.has("m:" + m.id))
       .sort((a, b) => b.ovr - a.ovr).map(m => ({ k: m.id, name: fullDisplayName(m.name) }))]] : [];
@@ -17194,6 +17197,7 @@ export default function App() {
     if (k2.startsWith("new:")) { const x = shClubOf(k2), sq = padSq(x.c.squad); if (sq.includes(src.id)) return; sq[j] = src.id; shSetClub(k2, { squad: sq }); return; }
     const s2 = edSq(T2), id = src.id, there = s2[j] || null, nt2 = isNational(T2);
     if (there === id) return;
+    if (nt2 && edCollegeMen.has(id)) return shSay("College Player");
     if (edLockedMen.has("p:" + id) || (there && edLockedMen.has("p:" + there))) return shSay("Waiting On A Request");
     let d = draft;
     if (src.from.k) {
@@ -17668,7 +17672,7 @@ export default function App() {
     const f = edFold(ucQ), hit = (n) => !f || (" " + edFold(n)).includes(" " + f);
     const grp = (id) => GROUP_OF[ownOfId(id)[0] || posOfId(id)] || "MID";
     const fit = (id) => (place ? posFitCost(ownOfId(id).length ? ownOfId(id) : ["CM"], place) : 0);
-    const all = curRecs.players.filter(p => !p.retired && p.nat === T.code && !sqIds.includes(p.id));
+    const all = curRecs.players.filter(p => !p.retired && p.nat === T.code && !sqIds.includes(p.id) && !edCollegeMen.has(p.id));
     const ids = all.map(p => p.id).filter(id => hit(recNow(id)?.name) && (ucLine2 === "ALL" || grp(id) === ucLine2) && (!forOn || fit(id) <= 1) && !edLockedMen.has("p:" + id))
       .sort((a, b) => (forOn ? fit(a) - fit(b) : 0) || (seen(b, recNow(b)?.ovr) ?? 0) - (seen(a, recNow(a)?.ovr) ?? 0)).slice(0, 80);
     const open = pickI == null ? sqIds.findIndex((v, j) => !v && j >= 0) : -1;
@@ -17852,7 +17856,7 @@ export default function App() {
       if (subs.length) { shMovePlayer({ id, from: { k, i } }, k, subs[0]); setUcPick(subs[0]); } else shSay("No Substitute"); };
     const release = (i) => { const id = sq[i]; if (!id) return; shRelease({ id, from: { k, i } }); setUcPick(null); };
     const ntOf = (id) => curRecs.teams.find(x => isNational(x) && x.code === recNow(id)?.nat) || null;
-    const callUp = (i) => { const id = sq[i], N = ntOf(id); if (!N) return; const nk = teamKey(N), nsq = edSq(N);
+    const callUp = (i) => { const id = sq[i], N = ntOf(id); if (!N || edCollegeMen.has(id)) return; const nk = teamKey(N), nsq = edSq(N);
       if (nsq.includes(id)) return shSay("Already In The Squad");
       const j = ucOpen(N)[0];
       if (j != null) { shMovePlayer({ id, from: { k, i } }, nk, j); shSay(`Called Up To ${N.name.trim()}`); return; }
@@ -17903,7 +17907,7 @@ export default function App() {
             <button type="button" className={"ux-btnreset ux-uce-act" + (ucSwap === ucPick ? " ux-on" : "")} onClick={() => setUcSwap(ucSwap === ucPick ? null : ucPick)}>{uxIcon("swap", "ux-s")}{ucSwap === ucPick ? "Swap With" : "Swap"}</button>
             {ucPick < 11 && <button type="button" className="ux-btnreset ux-uce-act" onClick={() => toBench(ucPick)}>{uxIcon("back", "ux-s")}Move To Bench</button>}
             {!nt && <button type="button" className="ux-btnreset ux-uce-act" onClick={() => { setTab("editor"); setEdSec("trades"); }}>{uxIcon("swap", "ux-s")}Trade</button>}
-            {!nt && N && myKeys.has(teamKey(N)) && !inNT && <button type="button" className="ux-btnreset ux-uce-act" onClick={() => callUp(ucPick)}>{uxIcon("up", "ux-s")}Call Up</button>}
+            {!nt && N && myKeys.has(teamKey(N)) && !inNT && !edCollegeMen.has(pickId) && <button type="button" className="ux-btnreset ux-uce-act" onClick={() => callUp(ucPick)}>{uxIcon("up", "ux-s")}Call Up</button>}
             {uxArmBtn("rel:" + pickId, <>{uxIcon("close", "ux-s")}{nt ? "Drop" : "Release"}</>, nt ? "Confirm Drop" : "Confirm Release", () => release(ucPick))}
           </div>)}
         </div>), !nt);
