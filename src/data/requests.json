@@ -146,41 +146,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "62bc30cd",
-  "kind": "deal",
-  "team": "t0136",
-  "teamName": "Westend FC",
-  "sides": [
-   "t0136",
-   "t0225"
-  ],
-  "names": {
-   "t0136": "Westend FC",
-   "t0225": "Bankoku Genkai"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1278",
-    "to": "t0136",
-    "fee": 5700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0225": [
-    "auroruse"
-   ]
-  },
-  "locks": [
-   "p:p1278"
-  ],
-  "note": "Offseason window 1937: 8.3 better at CB as the scouts read him (83.3)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "f5502c39",
   "kind": "deal",
   "team": "t0047",
@@ -1438,45 +1403,6 @@
   "note": "Offseason window 1937: 4.8 better at RB as the scouts read him (82.8)"
  },
  {
-  "by": "cornafiable",
-  "at": "2026-12-11T16:05:57.651Z",
-  "approved": [],
-  "id": "a5a3c8ec",
-  "kind": "deal",
-  "team": "t0404",
-  "teamName": "FTK Maqarqa",
-  "sides": [
-   "t0404",
-   "t0425"
-  ],
-  "names": {
-   "t0404": "FTK Maqarqa",
-   "t0425": "Athletic Becedo"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p7012",
-    "to": "t0425",
-    "fee": 10400000
-   },
-   {
-    "kind": "player",
-    "id": "p13171",
-    "to": null
-   }
-  ],
-  "rounds": 2,
-  "needs": {
-   "t0425": []
-  },
-  "locks": [
-   "p:p7012",
-   "p:p13171"
-  ],
-  "note": "Offseason window 1937: 6.4 better at RW as the scouts read him (77.4)"
- },
- {
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
@@ -1999,7 +1925,12 @@
   "locks": [
    "p:p1320"
   ],
-  "note": "Offseason window 1937: 7.7 better at GK as the scouts read him (80.7)"
+  "note": "Offseason window 1937: 7.7 better at GK as the scouts read him (80.7)",
+  "declined": {
+   "by": "cornafiable",
+   "at": "2026-12-11T16:10:29.494Z",
+   "note": "Too important to club and even with the later funds he would be hard to replace."
+  }
  },
  {
   "by": "auroruse",
@@ -2384,7 +2315,12 @@
   "locks": [
    "p:p5461"
   ],
-  "note": "Offseason window 1937: 3.9 better at CM as the scouts read him (77.9)"
+  "note": "Offseason window 1937: 3.9 better at CM as the scouts read him (77.9)",
+  "declined": {
+   "by": "cornafiable",
+   "at": "2026-12-11T16:10:57.679Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
