@@ -133,7 +133,8 @@ it comes — no retitling, no trailing champion line, no rewriting `(6-5p)` into
 with no knockout gets the league shape; one with a knockout gets the tab shape, since a round
 stepper cannot show eight group tables to a round.
 
-The reports were converted out of `Avium/Football/` — `International/<year>/`, and
+The reports were converted out of the vault's `Avium/Football/` (archived 11 Dec 2026 at
+`~/Documents/NICHIRIN-archive-2026-12-11/Avium/Football/`) — `International/<year>/`, and
 `Nichirin League One|Two/<season>/`. Seasons older than 30/31 survive only as a final table, which
 is what their TSV in `Historical Seasons/` holds; the club and base-skill block beside it is not
 carried in, and neither are the player boards.
@@ -175,7 +176,7 @@ deviation to 33/34's, which is a change of units: every ordering and every relat
 
 Across the deciles the converted values land within 0.1 of 33/34's own distribution everywhere
 except the very bottom of the table, where a single outlier leaves 0.2. The original unscaled
-numbers are still in the vault, under `Avium/Football/Nichirin League One/<season>/`.
+numbers are in the archived vault, under `~/Documents/NICHIRIN-archive-2026-12-11/Avium/Football/Nichirin League One/<season>/`.
 
 ## Counting stats
 

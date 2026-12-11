@@ -2425,7 +2425,11 @@ change, its other columns and each man's chain of old to new; only the level mov
 row with no id is matched by name only where one man carries it. Then "Full pass, and lift the bench internationals too. ENSURE rating changelog holds up realistically": both scopes again,
 the whole gap closed (`BL_CLOSE=1`) and internationals lifted with no cap (`BL_INTL=1`); 534 NPC and 1,250 editors' men. A
 lifted man's teenage row above what a 15 to 19-year-old carries (72, 74, 76, 80, 83) comes down with his earlier rows, and
-his next row takes the difference as growth.
+his next row takes the difference as growth. That pass moved national sides (Salishia's eleven 75.1 to 77.2; Ahab Coffin
+73 to 82, past Ronald Ward), so "Don't undo, but moderate it so that the NTs dont become unbalanced. Benches still need to
+improve": a capped man's lift is held to +5, never past a national teammate in his line who was rated at or above him
+(level with him at most), and each national eleven rises 0.5 at most, its biggest lifts trimmed a point at a time. 153 of
+the 187 internationals keep a lift (674 points to 280); his changelog rows come down by what he gave back.
 
 **Applying** goes item by item through dealPlan and dealMoney, as the registry makes a deal: the books get their fee rows
 (BY `offseason`), the trades log a deal number each, loans.json the loans, players.json the academy men and the retired,
