@@ -223,7 +223,12 @@
    "p:p1058",
    "p:p7364"
   ],
-  "note": "Offseason window 1937: 9.3 better at CM as the scouts read him (82.3)"
+  "note": "Offseason window 1937: 9.3 better at CM as the scouts read him (82.3)",
+  "declined": {
+   "by": "GeneralVarah",
+   "at": "2026-12-12T14:54:11.078Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
@@ -1617,7 +1622,12 @@
   "locks": [
    "p:p1173"
   ],
-  "note": "Offseason window 1937: 3.3 better at CB as the scouts read him (77.3)"
+  "note": "Offseason window 1937: 3.3 better at CB as the scouts read him (77.3)",
+  "declined": {
+   "by": "zezelandnationstates-hash",
+   "at": "2026-12-12T14:54:36.147Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
@@ -1978,47 +1988,6 @@
    "p:p13271"
   ],
   "note": "Offseason window 1937: 4.5 better at GK as the scouts read him (76.5)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "ca3d5649",
-  "kind": "deal",
-  "team": "t0200",
-  "teamName": "CSKA Radagorsk",
-  "sides": [
-   "t0200",
-   "t0148"
-  ],
-  "names": {
-   "t0200": "CSKA Radagorsk",
-   "t0148": "RöPS"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p2796",
-    "to": "t0200",
-    "fee": 30600000
-   },
-   {
-    "kind": "player",
-    "id": "p3210",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0148": [
-    "zezelandnationstates-hash"
-   ]
-  },
-  "locks": [
-   "p:p2796",
-   "p:p3210"
-  ],
-  "note": "Offseason window 1937: 8 better at ST as the scouts read him (80)"
  },
  {
   "by": "auroruse",
