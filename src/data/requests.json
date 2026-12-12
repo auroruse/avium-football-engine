@@ -1047,88 +1047,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "b7ae73ac",
-  "kind": "deal",
-  "team": "t0193",
-  "teamName": "Inter Mantova",
-  "sides": [
-   "t0193",
-   "t0258"
-  ],
-  "names": {
-   "t0193": "Inter Mantova",
-   "t0258": "Vätterna FF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3894",
-    "to": "t0193",
-    "fee": 7800000
-   },
-   {
-    "kind": "player",
-    "id": "p3177",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0258": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p3894",
-   "p:p3177"
-  ],
-  "note": "Offseason window 1937: 3.6 better at CB as the scouts read him (79.6)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "5e64c0e9",
-  "kind": "deal",
-  "team": "t0202",
-  "teamName": "Krylia Rudanii Kuybyshev",
-  "sides": [
-   "t0202",
-   "t0262"
-  ],
-  "names": {
-   "t0202": "Krylia Rudanii Kuybyshev",
-   "t0262": "Södermalm IK"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3955",
-    "to": "t0202",
-    "fee": 1700000
-   },
-   {
-    "kind": "player",
-    "id": "p3234",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0262": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p3955",
-   "p:p3234"
-  ],
-  "note": "Offseason window 1937: 6.7 better at GK as the scouts read him (77.7)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "7630817d",
   "kind": "deal",
   "team": "t0444",
@@ -1903,47 +1821,6 @@
    "p:p0847"
   ],
   "note": "Offseason window 1937: 3 better at GK as the scouts read him (80)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "47960416",
-  "kind": "deal",
-  "team": "t0130",
-  "teamName": "Broomwich Albion",
-  "sides": [
-   "t0130",
-   "t0258"
-  ],
-  "names": {
-   "t0130": "Broomwich Albion",
-   "t0258": "Vätterna FF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3897",
-    "to": "t0130",
-    "fee": 3800000
-   },
-   {
-    "kind": "player",
-    "id": "p7368",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0258": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p3897",
-   "p:p7368"
-  ],
-  "note": "Offseason window 1937: 4.4 better at CB as the scouts read him (77.4)"
  },
  {
   "by": "auroruse",
