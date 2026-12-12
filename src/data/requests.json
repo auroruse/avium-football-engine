@@ -386,47 +386,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "edffb28a",
-  "kind": "deal",
-  "team": "t0142",
-  "teamName": "Winscor Chaplains",
-  "sides": [
-   "t0142",
-   "t0257"
-  ],
-  "names": {
-   "t0142": "Winscor Chaplains",
-   "t0257": "Östra IF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1089",
-    "to": "t0142",
-    "fee": 1600000
-   },
-   {
-    "kind": "player",
-    "id": "p7385",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0257": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1089",
-   "p:p7385"
-  ],
-  "note": "Offseason window 1937: 6.2 better at ST as the scouts read him (78.2)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "274ab359",
   "kind": "deal",
   "team": "t0129",
@@ -928,47 +887,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "15f13ac4",
-  "kind": "deal",
-  "team": "t0060",
-  "teamName": "CA Sarakusta",
-  "sides": [
-   "t0060",
-   "t0263"
-  ],
-  "names": {
-   "t0060": "CA Sarakusta",
-   "t0263": "Älvskrona IF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1190",
-    "to": "t0060",
-    "fee": 700000
-   },
-   {
-    "kind": "player",
-    "id": "p3746",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0263": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1190",
-   "p:p3746"
-  ],
-  "note": "Offseason window 1937: 5.8 better at DM as the scouts read him (76.8)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "cb3a05ea",
   "kind": "deal",
   "team": "t0422",
@@ -1038,7 +956,12 @@
   "locks": [
    "p:p1089"
   ],
-  "note": "Offseason window 1937: 4.5 better at LW as the scouts read him (78.5)"
+  "note": "Offseason window 1937: 4.5 better at LW as the scouts read him (78.5)",
+  "declined": {
+   "by": "SwiftorArrow",
+   "at": "2026-12-12T07:08:35.361Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
@@ -1073,7 +996,12 @@
   "locks": [
    "p:p1102"
   ],
-  "note": "Offseason window 1937: 6 better at LB as the scouts read him (80)"
+  "note": "Offseason window 1937: 6 better at LB as the scouts read him (80)",
+  "declined": {
+   "by": "SwiftorArrow",
+   "at": "2026-12-12T07:08:47.079Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
