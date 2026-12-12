@@ -1088,47 +1088,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "b8c326f9",
-  "kind": "deal",
-  "team": "t0054",
-  "teamName": "Club des Marins",
-  "sides": [
-   "t0054",
-   "t0263"
-  ],
-  "names": {
-   "t0054": "Club des Marins",
-   "t0263": "Älvskrona IF"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1150",
-    "to": "t0054",
-    "fee": 500000
-   },
-   {
-    "kind": "player",
-    "id": "p0912",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0263": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p1150",
-   "p:p0912"
-  ],
-  "note": "Offseason window 1937: 5.4 better at CB as the scouts read him (75.4)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "415c4292",
   "kind": "deal",
   "team": "t0137",
@@ -1862,47 +1821,6 @@
    "p:p13126"
   ],
   "note": "Offseason window 1937: 7.6 better at LB as the scouts read him (75.6)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "bf146de5",
-  "kind": "deal",
-  "team": "t0275",
-  "teamName": "Szegvári Vasutas",
-  "sides": [
-   "t0275",
-   "t0268"
-  ],
-  "names": {
-   "t0275": "Szegvári Vasutas",
-   "t0268": "Kirfjord FK"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p3867",
-    "to": "t0275",
-    "fee": 600000
-   },
-   {
-    "kind": "player",
-    "id": "p13130",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0268": [
-    "SwiftorArrow"
-   ]
-  },
-  "locks": [
-   "p:p3867",
-   "p:p13130"
-  ],
-  "note": "Offseason window 1937: 10.2 better at RW as the scouts read him (75.2)"
  },
  {
   "by": "auroruse",
