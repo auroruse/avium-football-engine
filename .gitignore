@@ -30,3 +30,14 @@ design/mock/finance/data.js
 
 # the archive's index, written by scripts/pstats-index.mjs for the upload (and by the build from memory)
 public/*/pstats/index.json
+
+# PRIVATE: tuning, experiments and design work. The repo is public; none of this is for public view. Kept on disk only.
+design/
+test/*
+# ...except what the workflows run: deploy.yml (records), books.yml (finance, form), lab.yml (rebuild, prelude, lab)
+!test/records.mjs
+!test/finance.mjs
+!test/form.mjs
+!test/rebuild.sh
+!test/prelude.js
+!test/lab.mjs
