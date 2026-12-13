@@ -1,0 +1,380 @@
+<!doctype html>
+<!-- THE 1937 WORLD CUP TROPHY (Vicily), modelled from the approved flat emblem (emblem-flat.png) and ray-marched in a
+     fragment shader. A faceless gold figure in a spiral robe lifts Avellino's planet, a pale ball with two spiral storms;
+     the base is a red tier tooled with gold crosses potent over a navy band carrying Avellino's notation, one circle and
+     four moons. Units: the trophy stands 10.3 tall, base on y = 0, front facing +z.
+     Render: design/wc1937/render.sh -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block;width:900px;height:1200px}</style></head>
+<body><canvas id="c" width="1800" height="2400"></canvas>
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+out vec4 outc;
+uniform vec2 uRes;
+uniform float uYaw, uCamY, uDist, uTgtY, uFL;
+uniform int uBg;                               // 0 studio, 1 transparent with floor shadow, 2 cutout (trophy only)
+uniform float uShift;                          // lens shift, a fraction of the width: + puts the trophy right of centre
+uniform float uExp;                            // exposure
+
+const float PI = 3.14159265;
+const vec3 BALLC = vec3(0.0, 8.87, 0.0);
+const float BALLR = 1.44;
+
+vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5*(b - a)/k, 0.0, 1.0); return mix(b, a, h) - k*h*(1.0 - h); }
+
+// ── the robe: a lathe profile over height, elliptical in section, twisting as it rises, cut with spiral folds ──
+const int NK = 11;
+const float KH[NK] = float[](1.62, 2.10, 2.80, 3.60, 4.40, 5.00, 5.60, 6.05, 6.32, 6.52, 6.68);
+const float KR[NK] = float[](1.19, 0.98, 0.76, 0.58, 0.50, 0.53, 0.68, 0.88, 0.88, 0.55, 0.15);
+float slope(int k){ int a = max(k-1, 0), b = min(k+1, NK-1); return (KR[b] - KR[a]) / (KH[b] - KH[a]); }
+float robeR(float h){
+  h = clamp(h, KH[0], KH[NK-1]);
+  int i = 0;
+  for (int k = 0; k < NK-1; k++) if (h >= KH[k]) i = k;
+  i = min(i, NK-2);
+  float dh = KH[i+1] - KH[i], t = (h - KH[i]) / dh, t2 = t*t, t3 = t2*t;
+  return (2.0*t3-3.0*t2+1.0)*KR[i] + (t3-2.0*t2+t)*dh*slope(i) + (-2.0*t3+3.0*t2)*KR[i+1] + (t3-t2)*dh*slope(i+1);
+}
+float twist(float y){ return -0.55 + 1.10 * smoothstep(1.8, 6.0, y); }
+float depthK(float y){ return mix(0.86, 0.60, smoothstep(1.8, 5.2, y)); }
+
+float robe(vec3 p){
+  float y = clamp(p.y, KH[0], KH[NK-1]);
+  float r = robeR(y), dz = depthK(y);
+  vec2 q = rot(twist(p.y)) * p.xz;
+  float d = (length(vec2(q.x, q.y / dz)) - r) * dz;
+  d = max(d, max(KH[0] - 0.02 - p.y, p.y - KH[NK-1]));
+  // spiral folds: two grooves winding up the robe, rising from lower left to upper right on the front
+  float ang = atan(q.y, q.x);
+  float s = ang / (2.0*PI) * 2.0 + p.y * 1.15;
+  float fs = fract(s);
+  float fade = smoothstep(1.75, 2.1, p.y) * (1.0 - smoothstep(5.7, 6.1, p.y));
+  // each wrap of cloth swells toward its lower edge and tucks under the next: a ledge, not a wire
+  float wrap = fs * (1.0 - smoothstep(0.88, 1.0, fs));
+  d -= 0.055 * fade * wrap;
+  d += 0.03 * fade * (1.0 - smoothstep(0.0, 0.05, min(fs, 1.0 - fs)));
+  return d;
+}
+
+float sdRoundCone(vec3 p, vec3 a, vec3 b, float r1, float r2){
+  vec3 ba = b - a; float l2 = dot(ba, ba), rr = r1 - r2, a2 = l2 - rr*rr, il2 = 1.0/l2;
+  vec3 pa = p - a; float y = dot(pa, ba), z = y - l2;
+  vec3 xv = pa*l2 - ba*y; float x2 = dot(xv, xv), y2 = y*y*l2, z2 = z*z*l2;
+  float k = sign(rr)*rr*rr*x2;
+  if (sign(z)*a2*z2 > k) return sqrt(x2 + z2)*il2 - r2;
+  if (sign(y)*a2*y2 < k) return sqrt(x2 + y2)*il2 - r1;
+  return (sqrt(x2*a2*il2) + y*rr)*il2 - r1;
+}
+float sdEll(vec3 p, vec3 r){ float k0 = length(p/r), k1 = length(p/(r*r)); return k0*(k0 - 1.0)/k1; }
+
+float figure(vec3 p){
+  float d = robe(p);
+  vec3 m = vec3(abs(p.x), p.y, p.z);                              // the arms mirror
+  float arm = sdRoundCone(m, vec3(0.66, 6.22, 0.0), vec3(1.14, 7.00, 0.05), 0.19, 0.15);
+  arm = smin(arm, sdRoundCone(m, vec3(1.14, 7.00, 0.05), vec3(1.20, 7.72, 0.03), 0.15, 0.12), 0.06);
+  vec3 h = m - vec3(1.15, 7.86, 0.02);
+  h.xy = rot(0.73) * h.xy;                                       // the palm follows the ball's curve
+  arm = smin(arm, sdEll(h, vec3(0.11, 0.38, 0.25)), 0.10);
+  d = smin(d, arm, 0.14);
+  float neck = sdRoundCone(p, vec3(0.0, 6.45, 0.0), vec3(0.0, 6.82, -0.04), 0.16, 0.13);
+  vec3 hp = p - vec3(0.0, 7.00, -0.06); hp.yz = rot(0.25) * hp.yz;  // head tipped back, looking up
+  float head = sdEll(hp, vec3(0.24, 0.29, 0.26));
+  d = smin(d, smin(neck, head, 0.07), 0.10);
+  return d;
+}
+
+float frustum(vec3 p, float y0, float y1, float r0, float r1){
+  float t = clamp((p.y - y0) / (y1 - y0), 0.0, 1.0);
+  vec2 d = vec2(length(p.xz) - mix(r0, r1, t), abs(p.y - 0.5*(y0 + y1)) - 0.5*(y1 - y0));
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - 0.008;
+}
+
+// id: 1 gold, 2 ball, 3 navy enamel, 4 red leather
+vec2 map(vec3 p){
+  vec2 res = vec2(1e9, 0.0);
+  float b = length(p - BALLC) - BALLR;
+  if (b < res.x) res = vec2(b, 2.0);
+  if (p.y < 1.7) {
+    float g = min(frustum(p, 0.0, 0.08, 1.79, 1.78), min(frustum(p, 0.85, 0.98, 1.645, 1.635), frustum(p, 1.47, 1.62, 1.59, 1.57)));
+    if (g < res.x) res = vec2(g, 1.0);
+    float n = frustum(p, 0.07, 0.86, 1.74, 1.60);
+    if (n < res.x) res = vec2(n, 3.0);
+    float r = frustum(p, 0.97, 1.48, 1.56, 1.52);
+    if (r < res.x) res = vec2(r, 4.0);
+  }
+  if (p.y > 1.4 && p.y < 8.7) {
+    float f = figure(p);
+    if (f < res.x) res = vec2(f, 1.0);
+  }
+  return res;
+}
+float mapD(vec3 p){ return map(p).x; }
+
+vec3 normal(vec3 p){
+  const vec2 e = vec2(0.0015, -0.0015);
+  return normalize(e.xyy*mapD(p + e.xyy) + e.yyx*mapD(p + e.yyx) + e.yxy*mapD(p + e.yxy) + e.xxx*mapD(p + e.xxx));
+}
+
+// ── light ──
+const vec3 L_KEY = normalize(vec3(-0.62, 0.62, 0.62));
+const vec3 L_FILL = normalize(vec3(0.85, 0.25, 0.55));
+const vec3 L_RIM1 = normalize(vec3(0.55, 0.45, -0.80));
+const vec3 L_RIM2 = normalize(vec3(-0.70, 0.35, -0.70));
+
+float softbox(vec3 d, vec3 c, float size, float soft){ return smoothstep(cos(size + soft), cos(size), dot(d, c)); }
+float strip(vec3 d, vec3 c, float w){            // a tall vertical strip light around direction c
+  vec2 a = normalize(d.xz), b = normalize(c.xz);
+  float horiz = smoothstep(cos(w + 0.05), cos(w), dot(a, b));
+  return horiz * smoothstep(-0.15, 0.05, d.y) * (1.0 - smoothstep(0.75, 0.9, d.y));
+}
+vec3 env(vec3 d){
+  vec3 c = mix(lin(vec3(0.16, 0.16, 0.17)), lin(vec3(0.34, 0.34, 0.36)), smoothstep(-0.3, 0.9, d.y));
+  c += vec3(1.3) * softbox(d, normalize(vec3(-1.0, 0.1, 0.1)), 0.7, 0.4);   // white card, left
+  c += vec3(0.9) * softbox(d, normalize(vec3(1.0, -0.1, 0.4)), 0.6, 0.4);   // white card, right
+  c += vec3(7.0) * softbox(d, L_KEY, 0.34, 0.16);
+  c += vec3(2.2) * softbox(d, normalize(vec3(0.0, 1.0, 0.15)), 0.45, 0.25);
+  c += vec3(3.2, 3.3, 3.6) * strip(d, L_FILL, 0.10);
+  c += vec3(4.5, 4.6, 5.0) * strip(d, L_RIM1, 0.07);
+  c += vec3(3.5) * strip(d, L_RIM2, 0.06);
+  c += lin(vec3(0.20, 0.19, 0.18)) * (1.0 - smoothstep(-0.25, 0.0, d.y));
+  return c;
+}
+
+float shadow(vec3 ro, vec3 rd){
+  float res = 1.0, t = 0.02;
+  for (int i = 0; i < 56; i++) {
+    float h = mapD(ro + rd*t);
+    res = min(res, 10.0*h/t);
+    t += clamp(h, 0.02, 0.4);
+    if (res < 0.002 || t > 14.0) break;
+  }
+  return clamp(res, 0.0, 1.0);
+}
+float ao(vec3 p, vec3 n){
+  float o = 0.0, s = 1.0;
+  for (int i = 1; i <= 5; i++) { float h = 0.04 * float(i); o += (h - mapD(p + n*h)) * s; s *= 0.7; }
+  return clamp(1.0 - 2.2*o, 0.0, 1.0);
+}
+
+// ── surfaces ──
+const vec3 GOLD_F0 = vec3(1.00, 0.70, 0.26);
+vec3 SAND, RED, GOLDP, NAVY, WHITE;
+
+float crossPotent(vec2 q){            // 1 inside a cross whose four arms end in short crossbars
+  vec2 a = abs(q);
+  float arms = max(step(a.x, 0.026) * step(a.y, 0.125), step(a.y, 0.026) * step(a.x, 0.125));
+  float bars = max(step(abs(a.y - 0.125), 0.024) * step(a.x, 0.062), step(abs(a.x - 0.125), 0.024) * step(a.y, 0.062));
+  return max(arms, bars);
+}
+float ringMark(vec2 q){
+  float d = length(q - vec2(0.0, 0.0));
+  float m = 1.0 - smoothstep(0.030, 0.036, abs(d - 0.165));
+  m = max(m, 1.0 - smoothstep(0.068, 0.076, length(q - vec2(-0.48, 0.0))));
+  m = max(m, 1.0 - smoothstep(0.068, 0.076, length(q - vec2(0.48, 0.0))));
+  m = max(m, 1.0 - smoothstep(0.044, 0.052, length(q - vec2(-0.84, 0.0))));
+  m = max(m, 1.0 - smoothstep(0.044, 0.052, length(q - vec2(0.84, 0.0))));
+  return m;
+}
+
+// the ball's leather, painted: panels, two spiral storms, a lace
+const vec3 ICO[12] = vec3[](
+  vec3(0.0, 1.0, 1.618), vec3(0.0, -1.0, 1.618), vec3(0.0, 1.0, -1.618), vec3(0.0, -1.0, -1.618),
+  vec3(1.0, 1.618, 0.0), vec3(-1.0, 1.618, 0.0), vec3(1.0, -1.618, 0.0), vec3(-1.0, -1.618, 0.0),
+  vec3(1.618, 0.0, 1.0), vec3(-1.618, 0.0, 1.0), vec3(1.618, 0.0, -1.0), vec3(-1.618, 0.0, -1.0));
+vec3 frameT(vec3 s){ return normalize(cross(abs(s.y) > 0.95 ? vec3(1, 0, 0) : vec3(0, 1, 0), s)); }
+vec4 storm(vec3 n, vec3 s, float R, float arms){   // rgb paint, a = coverage
+  float rho = acos(clamp(dot(n, s), -1.0, 1.0));
+  if (rho > R + 0.03) return vec4(0.0);
+  vec3 t1 = frameT(s), t2 = cross(s, t1);
+  float th = atan(dot(n, t2), dot(n, t1));
+  float f = th / (2.0*PI) + arms * pow(rho / R, 0.6);
+  float k = fract(f * 2.0);
+  float aa = 0.012 / R * arms * 2.0;
+  float redm = smoothstep(0.0, aa, k) * (1.0 - smoothstep(0.5, 0.5 + aa, k));
+  vec3 c = mix(GOLDP, RED, redm);
+  float edge = 1.0 - smoothstep(R - 0.012, R, rho);
+  float eye = smoothstep(0.03, 0.06, rho);                       // a calm eye at the centre
+  c = mix(SAND * 0.96, c, eye);
+  return vec4(c, edge);
+}
+void ballSurface(vec3 p, out vec3 alb, out float seam, out float paint){
+  vec3 n = normalize(p - BALLC);
+  n.xy = rot(0.21) * n.xy;                                         // tilted 12 degrees clockwise
+  // panels
+  float d1 = -2.0, d2 = -2.0;
+  for (int i = 0; i < 12; i++) {
+    vec3 c = normalize(ICO[i]); c.xz = rot(0.4) * c.xz;
+    float d = dot(n, c);
+    if (d > d1) { d2 = d1; d1 = d; } else if (d > d2) d2 = d;
+  }
+  float gap = acos(clamp(d2, -1.0, 1.0)) - acos(clamp(d1, -1.0, 1.0));
+  seam = 1.0 - smoothstep(0.010, 0.022, gap);
+  alb = SAND;
+  paint = 0.0;
+  vec4 s1 = storm(n, normalize(vec3(-0.42, 0.40, 0.81)), 0.72, 1.7);
+  vec4 s2 = storm(n, normalize(vec3(0.66, -0.36, 0.66)), 0.46, 1.3);
+  alb = mix(alb, s1.rgb, s1.a); alb = mix(alb, s2.rgb, s2.a);
+  paint = max(s1.a, s2.a);
+  seam *= 1.0 - paint * 0.75;
+  // lace: a short slit with five stitches, toward the top right
+  vec3 L = normalize(vec3(0.34, 0.62, 0.71));
+  vec3 u = normalize(cross(L, vec3(0.0, 0.0, 1.0)) * -1.0), v = cross(L, u);
+  float a = dot(n, v), b = dot(n, u);
+  if (dot(n, L) > 0.85) {
+    float slit = step(abs(b), 0.014) * step(abs(a), 0.24);
+    float st = 0.0;
+    for (int i = 0; i < 5; i++) { float ai = -0.18 + 0.09*float(i); st = max(st, step(abs(a - ai + b*0.35), 0.017) * step(abs(b), 0.075)); }
+    alb = mix(alb, SAND * 0.35, slit);
+    alb = mix(alb, lin(vec3(0.97, 0.95, 0.90)), st);
+    seam = max(seam, slit);
+  }
+}
+
+vec3 shade(vec3 p, vec3 rd, float id){
+  vec3 n = normal(p);
+  float occ = ao(p, n);
+  vec3 r = reflect(rd, n);
+  float nv = clamp(dot(n, -rd), 0.0, 1.0);
+  float metal = 0.0, coat = 0.04, rough = 0.5;
+  vec3 alb = vec3(0.5);
+  if (id == 1.0) { metal = 1.0; }
+  else if (id == 2.0) {
+    float seam, paint; ballSurface(p, alb, seam, paint);
+    alb *= 1.0 - 0.55 * seam;
+    coat = 0.02; rough = 0.8;
+  }
+  else if (id == 3.0) {
+    alb = NAVY; coat = 0.06;
+    float az = atan(p.x, p.z);
+    vec2 q = vec2(az * 1.67, p.y - 0.465);
+    float m = ringMark(q);
+    alb = mix(alb, WHITE, m);
+  }
+  else if (id == 4.0) {
+    alb = RED; coat = 0.05;
+    float az = atan(p.x, p.z);
+    float u = az * 1.54;
+    vec2 q = vec2(mod(u + 0.26, 0.52) - 0.26, p.y - 1.225);
+    float c = crossPotent(q);
+    alb = mix(alb, GOLDP * 1.2, c); coat = mix(0.05, 0.35, c);
+  }
+  vec3 col;
+  if (metal > 0.5) {
+    vec3 F = GOLD_F0 + (1.0 - GOLD_F0) * pow(1.0 - nv, 5.0);
+    vec3 e = env(r);
+    float sh = shadow(p + n*0.01, L_KEY);
+    e *= mix(1.0, mix(0.25, 1.0, sh), softbox(r, L_KEY, 0.6, 0.4));
+    col = F * e * mix(0.55, 1.0, occ);
+    col += F * lin(vec3(0.20, 0.15, 0.08)) * occ * 0.35;      // a little bounce so the deep folds keep their colour
+  } else {
+    float sk = shadow(p + n*0.01, L_KEY);
+    vec3 dif = vec3(3.2) * clamp(dot(n, L_KEY), 0.0, 1.0) * sk
+             + vec3(1.0, 1.02, 1.1) * clamp(dot(n, L_FILL), 0.0, 1.0) * 0.9
+             + vec3(1.2) * clamp(dot(n, L_RIM1), 0.0, 1.0) * 0.6
+             + (lin(vec3(0.30, 0.32, 0.38)) * (0.5 + 0.5*n.y)) * occ;
+    col = alb * dif * 0.32;
+    float F = coat + (1.0 - coat) * pow(1.0 - nv, 5.0);
+    vec3 e = env(r) * (id == 2.0 ? 0.08 : mix(0.08, 1.0, 1.0 - rough));
+    col = col * (1.0 - F) + e * F * occ;
+  }
+  return col;
+}
+
+vec3 backdrop(vec3 ro, vec3 rd, out float alpha){
+  alpha = 0.0;
+  vec3 top = lin(vec3(0.085, 0.095, 0.12)), bot = lin(vec3(0.020, 0.022, 0.030));
+  vec3 c = mix(bot, top, smoothstep(-0.25, 0.35, rd.y));
+  if (rd.y < 0.0) {
+    float t = -ro.y / rd.y;
+    vec3 p = ro + rd*t;
+    float r = length(p.xz);
+    vec3 hor = mix(bot, top, smoothstep(-0.25, 0.35, 0.0));
+    vec3 fl = mix(lin(vec3(0.075, 0.080, 0.100)), hor, smoothstep(2.0, 18.0, r));
+    float sh = shadow(p + vec3(0, 0.01, 0), L_KEY);
+    float con = smoothstep(1.7, 2.6, r);
+    fl *= mix(0.35, 1.0, sh) * mix(0.45, 1.0, con);
+    c = fl;
+    alpha = (1.0 - sh) * 0.5 + (1.0 - con) * 0.4;
+  }
+  // a soft light pool on the wall behind
+  c += lin(vec3(0.10, 0.11, 0.14)) * exp(-pow(length(rd.xy - vec2(0.0, 0.12)) * 3.2, 2.0)) * smoothstep(-0.12, 0.0, rd.y);
+  return c;
+}
+
+
+vec3 aces(vec3 x){ return clamp((x*(2.51*x + 0.03)) / (x*(2.43*x + 0.59) + 0.14), 0.0, 1.0); }
+
+void main(){
+  SAND = lin(vec3(0.918, 0.851, 0.682)); RED = lin(vec3(0.784, 0.137, 0.165)); GOLDP = lin(vec3(0.831, 0.643, 0.122));
+  NAVY = lin(vec3(0.118, 0.169, 0.341)); WHITE = lin(vec3(0.94, 0.94, 0.92));
+  vec3 cam = vec3(sin(uYaw) * uDist, uCamY, cos(uYaw) * uDist);
+  vec3 fw = normalize(vec3(0.0, uTgtY, 0.0) - cam), rt = normalize(cross(fw, vec3(0, 1, 0))), up = cross(rt, fw);
+  vec3 acc = vec3(0.0), hacc = vec3(0.0); float aacc = 0.0, hn = 0.0;
+  for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++) {
+    vec2 px = gl_FragCoord.xy + (vec2(sx, sy) + 0.5) / 2.0 - 0.5 - 0.5*uRes;
+    vec3 rd = normalize(fw * uFL + rt * (px.x - uShift * uRes.x) + up * px.y);
+    vec3 col; float al;
+    // bound: a cylinder round the trophy
+    float t = 0.0, hit = 0.0, id = 0.0;
+    vec2 oc = cam.xz; float bb = dot(oc, rd.xz), aa = dot(rd.xz, rd.xz), cc = dot(oc, oc) - 2.1*2.1, disc = bb*bb - aa*cc;
+    if (disc > 0.0) {
+      t = max((-bb - sqrt(disc)) / aa, 0.0);
+      float tmax = (-bb + sqrt(disc)) / aa;
+      for (int i = 0; i < 260; i++) {
+        vec3 p = cam + rd*t;
+        if (p.y < -0.05 || p.y > 10.5) { if ((p.y < -0.05 && rd.y < 0.0) || (p.y > 10.5 && rd.y > 0.0)) break; }
+        vec2 h = map(p);
+        if (h.x < 0.0006 * t * 0.1 + 0.0004) { hit = 1.0; id = h.y; break; }
+        t += h.x * 0.6;
+        if (t > tmax) break;
+      }
+    }
+    if (hit > 0.5) { col = shade(cam + rd*t, rd, id); al = 1.0; }
+    else { col = backdrop(cam, rd, al); }
+    acc += col; aacc += al;
+    if (hit > 0.5) { hacc += col; hn += 1.0; }
+  }
+  vec3 c = uBg == 2 ? hacc / max(hn, 1.0) : acc / 4.0;
+  c = aces(c * uExp);
+  c = pow(c, vec3(1.0/2.2));
+  if (uBg == 2) outc = vec4(c, hn / 4.0);
+  else if (uBg == 1) outc = vec4(c * (aacc/4.0 > 0.0 ? 1.0 : 0.0), aacc / 4.0);
+  else outc = vec4(c, 1.0);
+}
+</script>
+<script>
+const q = new URLSearchParams(location.search);
+const cv = document.getElementById('c');
+if (q.get('bg') === '1' || q.get('bg') === '2') { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; }
+const W = +(q.get('w') || 1800), H = +(q.get('h') || 2400);
+cv.width = W; cv.height = H; cv.style.width = (W/2) + 'px'; cv.style.height = (H/2) + 'px';
+const gl = cv.getContext('webgl2', {preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: false, alpha: true});
+const vs = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+  if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { document.title = 'ERR ' + gl.getShaderInfoLog(o); throw 0; } return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(pr);
+if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { document.title = 'LINK ' + gl.getProgramInfoLog(pr); throw 0; }
+gl.useProgram(pr);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+gl.uniform2f(U('uRes'), W, H);
+gl.uniform1f(U('uYaw'), +(q.get('yaw') || 0.30));
+gl.uniform1f(U('uCamY'), +(q.get('camy') || 3.6));
+gl.uniform1f(U('uDist'), +(q.get('dist') || 30));
+gl.uniform1f(U('uTgtY'), +(q.get('tgt') || 5.15));
+gl.uniform1f(U('uFL'), +(q.get('fl') || 5300) * H / 2400);
+gl.uniform1i(U('uBg'), +(q.get('bg') || 0));
+gl.uniform1f(U('uExp'), +(q.get('exp') || 1.15));
+gl.uniform1f(U('uShift'), +(q.get('shift') || 0));
+gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+gl.enable(gl.SCISSOR_TEST);
+const TW = 300, TH = 300;
+for (let y = 0; y < H; y += TH) for (let x = 0; x < W; x += TW) { gl.scissor(x, y, TW, TH); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); }
+document.title = 'done';
+</script></body></html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- THE 1937 WORLD CUP GROUND (4 December 2026), in the manner of the Nations League's (design/nations-league/ground.html):
+     the trophy off the right, ray-marched, and ribbons of light in the Vicilian flag's yellow and red that wind up the robe
+     along its folds, round the ball, and spin out from it as one great spiral storm whose arms unroll left across the content.
+     The trophy's model is spliced in from trophy.html at the MODEL marker by render-ground.sh, so the two never drift apart.
+     1440x900 at 2x. Render: design/wc1937/render-ground.sh -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block;width:1440px;height:900px}</style></head>
+<body><canvas id="c" width="2880" height="1800"></canvas>
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+out vec4 outc;
+uniform vec2 uTile;
+uniform highp sampler2D uRib;                // ribbon paths, one row each: screen x, y, camera depth, arc length from the base
+uniform vec4 uRibP[12];                      // per ribbon: unused, twist period, twist phase, colour shift
+uniform vec2 uRibT[12];                      // per ribbon: whole arc length, and the arc where it reaches the ball
+const float SC = 2.0;                        // canvas pixels per layout pixel
+const vec2 PP = vec2(1150.0, 470.0);         // principal point, layout px
+const float FL = 1680.0;
+const float DIST = 24.0, CAMY = 4.5, YAW = 0.30;
+
+//@MODEL
+
+// The flag's two colours by distance from the ball along the ribbon: white gold at the heart, gold, yellow, red, wine.
+vec3 ramp(float d){
+  vec3 c = mix(vec3(1.00, 0.95, 0.82), vec3(0.98, 0.80, 0.16), smoothstep(0.0, 0.5, d));
+  c = mix(c, vec3(0.961, 0.780, 0.102), smoothstep(0.5, 1.2, d));
+  c = mix(c, vec3(0.847, 0.141, 0.169), smoothstep(1.4, 2.6, d));
+  c = mix(c, vec3(0.50, 0.06, 0.11), smoothstep(3.0, 4.6, d));
+  return c;
+}
+float hash2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+
+const int NR = 9, NS = 280;
+float ribW(float s, vec2 rt){                // world half-width: slim on the robe, widening as the storm unrolls
+  if (s < rt.y) return mix(0.035, 0.08, s / rt.y);
+  return 0.08 + 0.0075 * (s - rt.y);
+}
+vec3 ribShade(float off, float s, float z, vec4 rp, vec2 rt, out float bodyMask){
+  float W = ribW(s, rt) * FL / z;
+  float fade = 1.0 - smoothstep(0.6, 1.0, abs(off) / (W * 2.3 + 4.0));
+  float dB = abs(s - rt.y) / 9.0;                          // distance from the ball, for the colour
+  vec3 acc = vec3(0.0); bodyMask = 0.0;
+  for (int k = 0; k < 2; k++) {
+    float psi = s / rp.y * 6.2831853 + float(k) * 3.14159265 + rp.z;
+    float fac = cos(psi);
+    float w = max(W * (0.25 + 0.75 * abs(fac)), 0.6);
+    float x = (off - W * sin(psi)) / w;
+    float body = smoothstep(1.0, 0.8, abs(x));
+    float edge = exp(-pow((abs(x) - 0.9) * 6.0, 2.0));
+    float glow = exp(-x*x * 0.3) * 0.16;
+    vec3 col = lin(ramp(dB * 1.15 + rp.w + float(k) * 0.35));
+    float lum = (0.3 + 0.7 * (fac * 0.5 + 0.5)) * (0.18 + 1.5 * exp(-dB * 2.2));      // the outer arms dim so the content reads
+    float sheen = 0.62 + 0.38 * sin(s * 3.0 + x * 1.3);
+    acc += col * (body * 0.5 * sheen + edge * 0.85 + glow) * lum * fade;
+    bodyMask = max(bodyMask, body * (0.5 + 0.5 * max(fac, 0.0)));
+  }
+  return acc;
+}
+void ribbons(vec2 px, float zt, out vec3 back, out vec3 front, out float frontMask){
+  back = vec3(0.0); front = vec3(0.0); frontMask = 0.0;
+  for (int r = 0; r < NR; r++) {
+    vec4 rp = uRibP[r]; vec2 rt = uRibT[r];
+    float d2 = 1e9, d1 = 1e9, o1 = 0.0, s1 = 0.0, z1 = 1.0, re1 = 0.0;
+    vec4 a = texelFetch(uRib, ivec2(0, r), 0);
+    for (int i = 1; i <= NS; i++) {
+      float d = 1e9, o = 0.0, sa = 0.0, za = 1.0, reach = 0.0;
+      vec4 b = a;
+      if (i < NS) {
+        b = texelFetch(uRib, ivec2(i, r), 0);
+        vec2 e = b.xy - a.xy; float L2 = max(dot(e, e), 1e-4);
+        float h = dot(px - a.xy, e) / L2, hc = clamp(h, 0.0, 1.0);
+        vec2 q = a.xy + e * hc;
+        d = length(px - q);
+        o = dot(px - q, normalize(vec2(-e.y, e.x)));
+        sa = mix(a.w, b.w, hc); za = mix(a.z, b.z, hc);
+        reach = ribW(sa, rt) * (FL / za) * 2.3 + 4.0;
+        if (i == 1 && h < 0.0) d = 1e9;                   // nothing below the base
+      }
+      if (d1 < re1 && d1 <= d2 && d1 < d) {
+        float m; vec3 c = ribShade(o1, s1, z1, rp, rt, m);
+        if (z1 < zt) { front += c; frontMask = max(frontMask, m); } else back += c;
+      }
+      d2 = d1; d1 = d; o1 = o; s1 = sa; z1 = za; re1 = reach;
+      a = b;
+    }
+  }
+}
+vec3 dust(vec2 px, vec2 P){
+  vec2 g = floor(px / 9.0); float h = hash2(g);
+  if (h < 0.986) return vec3(0.0);
+  vec2 c = (g + vec2(hash2(g + 1.7), hash2(g + 4.1))) * 9.0;
+  float s = exp(-dot(px - c, px - c) / 1.2);
+  float near = exp(-length(px - P) / 520.0);
+  return vec3(1.0, 0.92, 0.75) * s * (0.25 + 1.4 * near) * hash2(g + 9.0);
+}
+vec3 aces(vec3 x){ return clamp((x*(2.51*x + 0.03)) / (x*(2.43*x + 0.59) + 0.14), 0.0, 1.0); }
+
+void main(){
+  SAND = lin(vec3(0.918, 0.851, 0.682)); RED = lin(vec3(0.784, 0.137, 0.165)); GOLDP = lin(vec3(0.831, 0.643, 0.122));
+  NAVY = lin(vec3(0.118, 0.169, 0.341)); WHITE = lin(vec3(0.94, 0.94, 0.92));
+  vec2 fc = gl_FragCoord.xy;
+  vec2 px = vec2(fc.x, 1800.0 - fc.y) / SC;
+  vec3 cam = vec3(sin(YAW) * DIST, CAMY, cos(YAW) * DIST);
+  vec3 fw = vec3(-sin(YAW), 0.0, -cos(YAW)), rt = vec3(-fw.z, 0.0, fw.x), up = cross(rt, fw);
+  vec3 bq = BALLC - cam; float bz = dot(bq, fw);
+  vec2 P = PP + vec2(dot(bq, rt), -dot(bq, up)) * FL / bz;   // the ball on screen
+  // the ground: wine black, warmer toward the ball
+  float rr = length(px - P);
+  vec3 col = mix(lin(vec3(0.030, 0.016, 0.020)), lin(vec3(0.075, 0.040, 0.040)), smoothstep(1300.0, 0.0, rr));
+  col += lin(vec3(1.0, 0.92, 0.72)) * (exp(-rr / 60.0) * 1.2 + exp(-rr / 200.0) * 0.20 + exp(-rr / 650.0) * 0.012);
+  // the trophy, four samples where it might be
+  vec3 tc = vec3(0.0); float cov = 0.0, zt = 1e9;
+  if (px.x > PP.x - 260.0 && px.x < PP.x + 300.0) {
+    vec2 o4[4] = vec2[](vec2(0.125, 0.375), vec2(0.375, -0.125), vec2(-0.125, -0.375), vec2(-0.375, 0.125));
+    for (int sI = 0; sI < 4; sI++) {
+      vec2 q = px + o4[sI] / SC;
+      vec3 rd = normalize(fw * FL + rt * (q.x - PP.x) - up * (q.y - PP.y));
+      float t = 0.0, hit = 0.0, id = 0.0;
+      vec2 oc = cam.xz; float bb = dot(oc, rd.xz), aa = dot(rd.xz, rd.xz), cc = dot(oc, oc) - 2.1*2.1, disc = bb*bb - aa*cc;
+      if (disc > 0.0) {
+        t = max((-bb - sqrt(disc)) / aa, 0.0);
+        float tmax = (-bb + sqrt(disc)) / aa;
+        for (int i = 0; i < 260; i++) {
+          vec3 p = cam + rd*t;
+          if ((p.y < -0.05 && rd.y < 0.0) || (p.y > 10.5 && rd.y > 0.0)) break;
+          vec2 h = map(p);
+          if (h.x < 0.0006 * t * 0.1 + 0.0004) { hit = 1.0; id = h.y; break; }
+          t += h.x * 0.6;
+          if (t > tmax) break;
+        }
+      }
+      if (hit > 0.5) { tc += shade(cam + rd*t, rd, id); cov += 1.0; zt = min(zt, t * dot(rd, fw)); }
+    }
+    tc /= 4.0; cov /= 4.0;
+  }
+  vec3 rb, rf; float fm;
+  ribbons(px, zt, rb, rf, fm);
+  col += rb + dust(px, P) * clamp(dot(rb + rf, vec3(3.0)), 0.0, 1.0);
+  col = col * (1.0 - cov) + tc;
+  col = col * (1.0 - 0.3 * fm * cov) + rf * mix(1.0, 0.7, cov);
+  col *= mix(1.0, 0.55, smoothstep(0.45, 1.0, length((px - P + vec2(80.0, -160.0)) / 1500.0)));
+  col = aces(col * 1.05);
+  col = pow(col, vec3(1.0/2.2));
+  col += (hash2(fc + uTile) - 0.5) / 255.0;
+  outc = vec4(col, 1.0);
+}
+</script>
+<script>
+const cv = document.getElementById('c'), gl = cv.getContext('webgl2', {preserveDrawingBuffer: true, antialias: false});
+const vs = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+  if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { document.title = 'ERR ' + gl.getShaderInfoLog(o); throw 0; } return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(pr);
+if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { document.title = 'LINK ' + gl.getProgramInfoLog(pr); throw 0; }
+gl.useProgram(pr);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+// ── the ribbon paths ──
+// Each starts at the base, winds up the robe with its folds (a helix hugging the profile), and at the shoulders goes over to
+// a log spiral round the ball: a storm seen from a little above, so near the ball its arms pass in front of the trophy above
+// and behind it below. Further out the arms flatten to the ball's depth and unroll off the frame.
+const FL = 1680, DIST = 24, CAMY = 4.5, YAW = 0.30, PPX = 1150, PPY = 470, NR = 9, NS = 280, NA = 90;
+const cam = [Math.sin(YAW)*DIST, CAMY, Math.cos(YAW)*DIST], fw = [-Math.sin(YAW), 0, -Math.cos(YAW)];
+const rt = [-fw[2], 0, fw[0]], up = [rt[1]*fw[2]-rt[2]*fw[1], rt[2]*fw[0]-rt[0]*fw[2], rt[0]*fw[1]-rt[1]*fw[0]];
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const add = (a, b, k = 1) => [a[0] + b[0]*k, a[1] + b[1]*k, a[2] + b[2]*k];
+function proj(w){ const q = [w[0]-cam[0], w[1]-cam[1], w[2]-cam[2]]; const z = dot(q, fw);
+  return [PPX + FL*dot(q, rt)/z, PPY - FL*dot(q, up)/z, z]; }
+const KH = [1.62, 2.10, 2.80, 3.60, 4.40, 5.00, 5.60, 6.05, 6.32, 6.52, 6.68], KR = [1.19, 0.98, 0.76, 0.58, 0.50, 0.53, 0.68, 0.88, 0.88, 0.55, 0.15];
+function robeR(y){ if (y <= KH[0]) return 1.6; for (let i = 1; i < KH.length; i++) if (y <= KH[i]) { const t = (y - KH[i-1]) / (KH[i] - KH[i-1]); return KR[i-1] + (KR[i] - KR[i-1]) * t; } return 0.9; }
+let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const BALL = [0, 8.87, 0], back = [-fw[0], 0, -fw[2]];
+const TILT = 0.62;                                          // how far the storm's plane leans toward the camera
+const data = new Float32Array(NS * NR * 4), prm = new Float32Array(NR * 4), tot = new Float32Array(NR * 2);
+for (let r = 0; r < NR; r++) {
+  const W = [];
+  // the robe: from the base's top up to the shoulders, round with the folds, hugging the profile
+  const ph0 = r * 2 * Math.PI / NR + rnd() * 0.3, y0 = 1.70 + rnd() * 0.5, y1 = 7.0 + rnd() * 0.4, K = -1.7;
+  for (let i = 0; i < NA; i++) {
+    const y = y0 + (y1 - y0) * i / (NA - 1), rho = Math.max(robeR(Math.min(y, 6.5)), 0.8) + 0.32 + 0.25 * Math.max(0, y - 6.3);
+    const ph = ph0 + K * (y - y0);
+    W.push([rho * Math.cos(ph), y, rho * Math.sin(ph)]);
+  }
+  // the storm: a log spiral in a plane through the ball, picked up where the robe left off
+  const E = W[NA - 1], v = add(E, BALL, -1);
+  const e1 = rt, e2 = [up[0] * Math.cos(TILT) + back[0] * Math.sin(TILT), up[1] * Math.cos(TILT), up[2] * Math.cos(TILT) + back[2] * Math.sin(TILT)];
+  let th = Math.atan2(dot(v, e2), dot(v, e1));
+  // each arm first rides round the ball's rim to its own bearing, so the arms leave evenly spaced
+  const r0 = Math.max(Math.hypot(dot(v, e1), dot(v, e2)), 1.9), rMax = 24 + rnd() * 6, turns = 1.55 + rnd() * 0.25;
+  const extra = r * 2 * Math.PI / NR * 0.85, span = extra + turns * 2 * Math.PI;
+  const B = Math.log(rMax / r0) / (turns * 2 * Math.PI);
+  for (let i = 1; i <= NS - NA; i++) {
+    const u = i / (NS - NA), da = u * span, a = th + da, rad = r0 * Math.exp(B * Math.max(0, da - extra)) + 0.25 * Math.min(da, extra) / Math.max(extra, 1e-3);
+    const x = rad * Math.cos(a), yv = rad * Math.sin(a), flat = Math.min(1, 3.2 / rad);
+    const p = add(add(BALL, e1, x), [up[0]*yv*Math.cos(TILT), up[1]*yv*Math.cos(TILT), up[2]*yv*Math.cos(TILT)]);
+    W.push(add(p, back, yv * Math.sin(TILT) * flat));
+  }
+  const S = W.map(proj);
+  const arc = [0];
+  for (let i = 1; i < NS; i++) arc.push(arc[i-1] + Math.hypot(W[i][0]-W[i-1][0], W[i][1]-W[i-1][1], W[i][2]-W[i-1][2]));
+  for (let i = 0; i < NS; i++) data.set([S[i][0], S[i][1], S[i][2], arc[i]], (r * NS + i) * 4);
+  tot[r * 2] = arc[NS - 1]; tot[r * 2 + 1] = arc[NA - 1];
+  prm.set([0, 6.0 + rnd() * 3.0, rnd() * 6.28, r % 3 === 0 ? 1.1 : r % 3 === 1 ? 0.0 : -0.4], r * 4);
+}
+gl.uniform2fv(gl.getUniformLocation(pr, 'uRibT'), tot);
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, NS, NR, 0, gl.RGBA, gl.FLOAT, data);
+gl.uniform1i(gl.getUniformLocation(pr, 'uRib'), 0);
+gl.uniform4fv(gl.getUniformLocation(pr, 'uRibP'), prm);
+gl.enable(gl.SCISSOR_TEST);
+const TW = 240, TH = 200;                                   // tiles, so no single draw trips the GPU watchdog
+for (let y = 0; y < 1800; y += TH) for (let x = 0; x < 2880; x += TW) {
+  gl.scissor(x, y, TW, TH); gl.uniform2f(gl.getUniformLocation(pr, 'uTile'), x, y);
+  gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+}
+document.title = 'done';
+</script></body></html>

@@ -1,0 +1,15 @@
+Wikimedia Commons files behind each badge (check each file page's licence before public use).
+shamrock2   PAN  Shamrock (Flag of Montreal).svg
+anchor      SPE  Coa Illustration Elements Anchor.svg
+naples      PAL  Coat of Arms of the Metropolitan City of Naples.svg
+turin       TAS  Stemma di Torino (CoA of Turin).svg
+belgrade    SCB  Small coat of arms of Belgrade.svg (the tower only)
+foi         CON  Meuble héraldique Foi.svg
+hittite     ISK  Hittite sun disk.svg
+oakleaf     AZM  Heraldry oak leaf fructed.svg
+sword       GZA  Coa Illustration Elements Arms Sword.svg
+tulip       KRS  Coa Illustration Elements Plants Tulip.svg
+eagle       AET  Coa Illustration Elements Animal Eagle v2.svg
+bglion      LEO  Coat of arms of Bulgaria (1927–1946).svg
+kingfisher  ODE  Kingfisher icon.svg
+

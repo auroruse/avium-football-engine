@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- AFA WORLD CUP · VICILY 1937 match art, in the layout of the earlier World Cup banners (1933nch, 1935skj): the trophy
+     (the flat one, trophy-flat.png from icons.py) on the left at the full height of the type block, AFA WORLD CUP over VICILY 1937.
+       ?mode=stacked  in-match banner: the ball's top on the AFA line's cap top, the base's foot on VICILY 1937's baseline.
+       ?mode=line     full-time strip: one line, both parts at one cap height, the trophy from cap top to baseline
+                      with the same overshoot top and bottom.
+     Every edge is measured ink. Type: Paytone One (the AFA line), Semplicita Bold
+     (Nebiolo, 1930; Studio Di Lena digitisation, fonts/). Outline as the 1933 and 1935 banners: thin white, mitred. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family:'Paytone One'; src:url('fonts/PaytoneOne-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+@font-face { font-family:'Semplicita'; src:url('fonts/SemplicitaBold.otf') format('opentype'); font-weight:700; font-display:block; }
+* { margin:0; padding:0; }
+html, body { background:transparent; }
+body { width:5200px; height:700px; position:relative; }
+.t { position:absolute; white-space:nowrap; line-height:1; }
+.afa { font:400 10px 'Paytone One'; color:#f5c71a; }
+.afa, .host { -webkit-text-stroke:0 #fff; paint-order:stroke fill; stroke-linejoin:miter; }
+.host { font:700 10px 'Semplicita'; color:#d8242b; word-spacing:-0.12em; }
+#tro { position:absolute; }
+#tro { filter:url(#ring); }
+</style></head><body>
+<!-- the trophy's share of the outline: grown from its alpha by blur and threshold at full size, so it is smooth. -->
+<svg width="0" height="0" style="position:absolute"><filter id="ring" x="-50%" y="-12%" width="200%" height="124%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="RW" result="bw"/>
+  <feComponentTransfer in="bw" result="mw"><feFuncA type="linear" slope="140" intercept="-11.2"/></feComponentTransfer>
+  <feFlood flood-color="#ffffff"/><feComposite in2="mw" operator="in" result="white"/>
+  <feMerge><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter></svg>
+<div id="art">
+<img id="tro" src="trophy-flat.png">
+<div class="t afa" id="afa">AFA WORLD CUP</div>
+<div class="t host" id="host">VICILY 1937</div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const MODE = q.get('mode') || 'stacked';
+const C = 200;                                       // VICILY 1937 cap height, px
+const PAD = 60;
+function ink(font, s, ws){
+  const x = document.createElement('canvas').getContext('2d');
+  x.font = font.replace('SIZE', '1000px'); x.wordSpacing = (ws || 0) + 'px';
+  const h = x.measureText('H'), m = x.measureText(s);
+  return { cap: h.actualBoundingBoxAscent / 1000, L: m.actualBoundingBoxLeft / 1000, R: m.actualBoundingBoxRight / 1000 };
+}
+function baselineOf(el){
+  const b = document.createElement('span');
+  b.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+  el.appendChild(b); const off = b.getBoundingClientRect().top - el.getBoundingClientRect().top; b.remove(); return off;
+}
+function put(el, x, base, size, m){ el.style.fontSize = size + 'px'; el.style.left = (x + m.L * size) + 'px';
+  el.style.top = '0px'; el.style.top = (base - baselineOf(el)) + 'px'; return x + (m.L + m.R) * size; }
+Promise.all([document.fonts.load("700 100px 'Semplicita'"), document.fonts.load("400 100px 'Paytone One'")]).then(() => {
+  const tro = document.getElementById('tro'), afa = document.getElementById('afa'), host = document.getElementById('host');
+  // outline width / C and the keyline's share of it; the blur-threshold edge sits about 1.41 sigma out
+  // the 1933/1935 banners: a thin white outline, the same width on every line, mitred on the letters (a stroke
+  // under the fill), smooth round the trophy
+  const RING = 0.055 * C;
+  document.querySelector('#ring feGaussianBlur').setAttribute('stdDeviation', (RING / 1.41).toFixed(2));
+  for (const el of [afa, host]) el.style.webkitTextStroke = (2 * RING) + 'px #fff';
+  const go = () => {
+    const ia = ink("400 SIZE 'Paytone One'", afa.textContent), ih = ink("700 SIZE 'Semplicita'", host.textContent, -120);
+    const ar = tro.naturalWidth / tro.naturalHeight;
+    let right, bottom;
+    if (MODE === 'stacked') {
+      const K_AFA = 0.40, K_GAP = 0.24, K_SIDE = 0.30;
+      const top = PAD, baseA = top + K_AFA * C, baseH = baseA + K_GAP * C + C;
+      const H = baseH - top, W = H * ar;
+      Object.assign(tro.style, { left: PAD + 'px', top: top + 'px', width: W + 'px', height: H + 'px' });
+      const x0 = PAD + W + K_SIDE * C;
+      const r1 = put(afa, x0, baseA, K_AFA * C / ia.cap, ia), r2 = put(host, x0, baseH, C / ih.cap, ih);
+      right = Math.max(r1, r2) + PAD; bottom = baseH + PAD;
+    } else {
+      const OV = 0.55, K_SIDE = 0.30, K_WORD = 0.42;  // trophy overshoots the caps by OV*C above and below
+      const top = PAD + OV * C, base = top + C;
+      const H = C * (1 + 2 * OV), W = H * ar;
+      Object.assign(tro.style, { left: PAD + 'px', top: (top - OV * C) + 'px', width: W + 'px', height: H + 'px' });
+      const x0 = PAD + W + K_SIDE * C;
+      const r1 = put(afa, x0, base, C / ia.cap, ia);
+      right = put(host, r1 + K_WORD * C, base, C / ih.cap, ih) + PAD; bottom = base + OV * C + PAD;
+    }
+    document.body.style.width = Math.ceil(right) + 'px'; document.body.style.height = Math.ceil(bottom) + 'px';
+    document.title = 'done ' + Math.round(right) + 'x' + Math.round(bottom);
+  };
+  if (tro.complete) go(); else tro.onload = go;
+});
+</script></body></html>
