@@ -31,7 +31,12 @@
   },
   "locks": [
    "p:p0005"
-  ]
+  ],
+  "declined": {
+   "by": "auroruse",
+   "at": "2026-12-14T18:11:57.692Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
