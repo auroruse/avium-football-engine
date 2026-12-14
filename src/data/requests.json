@@ -787,46 +787,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "cb3a05ea",
-  "kind": "deal",
-  "team": "t0422",
-  "teamName": "Virenia Balompié",
-  "sides": [
-   "t0422",
-   "t0417"
-  ],
-  "names": {
-   "t0422": "Virenia Balompié",
-   "t0417": "Tolosa FC"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p7031",
-    "to": "t0422",
-    "fee": 8900000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0417": [
-    "vlxq2"
-   ]
-  },
-  "locks": [
-   "p:p7031"
-  ],
-  "note": "Offseason window 1937: 6.9 better at LB as the scouts read him (80.9)",
-  "declined": {
-   "by": "vlxq2",
-   "at": "2026-12-11T16:19:03.073Z",
-   "note": ""
-  }
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "455ded80",
   "kind": "deal",
   "team": "t0434",
@@ -900,46 +860,6 @@
   "declined": {
    "by": "SwiftorArrow",
    "at": "2026-12-12T07:08:47.079Z",
-   "note": ""
-  }
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "62dd9180",
-  "kind": "deal",
-  "team": "t0436",
-  "teamName": "Panattenzese",
-  "sides": [
-   "t0436",
-   "t0417"
-  ],
-  "names": {
-   "t0436": "Panattenzese",
-   "t0417": "Tolosa FC"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p7306",
-    "to": "t0436",
-    "fee": 6400000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0417": [
-    "vlxq2"
-   ]
-  },
-  "locks": [
-   "p:p7306"
-  ],
-  "note": "Offseason window 1937: 3.6 better at RW as the scouts read him (75.6)",
-  "declined": {
-   "by": "vlxq2",
-   "at": "2026-12-11T16:18:50.826Z",
    "note": ""
   }
  },

@@ -3244,7 +3244,8 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
 const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
   : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI",
-  BRE: "Brestovi XI", HEE: "Holy Evrian Empire", NMK: "Nordmark", ARL: "Arlbern", YMI: "Ymiria", USE: "U.S.E." };
+  BRE: "Brestovi XI", HEE: "Holy Evrian Empire", NMK: "Nordmark", ARL: "Arlbern", YMI: "Ymiria", USE: "U.S.E.",
+  BOR: "Stade Bordigal", TOL: "Tolosa FC", CAN: "AS Canas" };
 const formerName = (code) => FORMER_TEAMS[code] || code;
 // A side the sheets no longer carry keeps its badge wherever its name is printed (public/avium/badges/<CODE>.png), unlinked.
 const formerCrest = (code, size) => (FORMER_TEAMS[code] ? <TeamCrest team={{ code }} size={size} /> : <span className="ux-crest-gap" style={{ width: size }} />);

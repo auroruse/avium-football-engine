@@ -5,7 +5,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1934 World Cup	Neuhollmar	A	oldWC
 1934 World Cup	Rudania	B	oldWC
 1934 World Cup	Seignid	B	oldWC
-1934 World Cup	Numidia	B	oldWC
+1934 World Cup	Barbary	B	oldWC
 1934 World Cup	South Pelagonia	B	oldWC
 1934 World Cup	Karjania	C	oldWC
 1934 World Cup	Vicily	C	oldWC
@@ -94,7 +94,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1935 World Cup	Vicily	H	wc1935
 1935 World Cup	Furan	H	wc1935
 1935 World Cup	Shivon	H	wc1935
-1935 World Cup	Numidia	H	wc1935
+1935 World Cup	Barbary	H	wc1935
 1935 Club World Cup	CSKA Radagorsk	A	cwc1935
 1935 Club World Cup	IK Malmhug	A	cwc1935
 1935 Club World Cup	Sepāh Kuhestan	A	cwc1935
@@ -258,7 +258,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1935 Nations League	Gonenite Islands		nl1935
 1935 Nations League	Livonia		nl1935
 1935 Nations League	Karjania		nl1935
-1935 Nations League	Numidia		nl1935
+1935 Nations League	Barbary		nl1935
 1935 Nations League	Arunya		nl1935
 1935 Nations League	Ponurvia		nl1935
 1935 Nations League	Tierra Arcadia		nl1935
@@ -326,7 +326,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1936 Western Qualifiers	Salishia		wcq1936w
 1936 Western Qualifiers	Iriria		wcq1936w
 1936 Western Qualifiers	South Pelagonia		wcq1936w
-1936 Western Qualifiers	Numidia		wcq1936w
+1936 Western Qualifiers	Barbary		wcq1936w
 1936 Western Qualifiers	Marskapia		wcq1936w
 1936 Western Qualifiers	Noradia		wcq1936w
 1936 Western Qualifiers	West Bangala		wcq1936w
@@ -373,7 +373,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1936 World Cup	Karjania	H	wc1935
 1936 World Cup	Salishia	H	wc1935
 1936 World Cup	Selmira	H	wc1935
-1936 World Cup	Numidia	H	wc1935
+1936 World Cup	Barbary	H	wc1935
 1936 Nations League	Alemannia		nl1936
 1936 Nations League	Nichirin		nl1936
 1936 Nations League	Karjania		nl1936
@@ -418,7 +418,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1936 Nations League	Salishia		nl1936
 1936 Nations League	Iriria		nl1936
 1936 Nations League	South Pelagonia		nl1936
-1936 Nations League	Numidia		nl1936
+1936 Nations League	Barbary		nl1936
 1936 Nations League	Marskapia		nl1936
 1936 Nations League	Noradia		nl1936
 1936 Nations League	West Bangala		nl1936
@@ -435,12 +435,12 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1936 Nations League	Aphirica del Nord		nl1936
 1936 Nations League	Sankt Gerold Island		nl1936
 1936 Nations League	Antiqa		nl1936
-1936 Nations League	Carestur		nl1936
+1936 Nations League	Independent XI		nl1936
 1937 World Cup Qualifiers	Arverne	Western Conference	wcq1937
 1937 World Cup Qualifiers	Askurias	Western Conference	wcq1937
 1937 World Cup Qualifiers	E.S.U.	Western Conference	wcq1937
 1937 World Cup Qualifiers	Hollosend	Western Conference	wcq1937
-1937 World Cup Qualifiers	Carestur	Western Conference	wcq1937
+1937 World Cup Qualifiers	Independent XI	Western Conference	wcq1937
 1937 World Cup Qualifiers	Antiqa	Western Conference	wcq1937
 1937 World Cup Qualifiers	Auritania	Western Conference	wcq1937
 1937 World Cup Qualifiers	Ponurvia	Western Conference	wcq1937
@@ -451,7 +451,7 @@ PRESET	TEAM	GROUP	FORMAT	WORLD
 1937 World Cup Qualifiers	Shashanka	Western Conference	wcq1937
 1937 World Cup Qualifiers	Salishia	Western Conference	wcq1937
 1937 World Cup Qualifiers	Iriria	Western Conference	wcq1937
-1937 World Cup Qualifiers	Numidia	Western Conference	wcq1937
+1937 World Cup Qualifiers	Barbary	Western Conference	wcq1937
 1937 World Cup Qualifiers	South Pelagonia	Western Conference	wcq1937
 1937 World Cup Qualifiers	Noradia	Western Conference	wcq1937
 1937 World Cup Qualifiers	West Bangala	Western Conference	wcq1937

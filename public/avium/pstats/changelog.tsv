@@ -3049,22 +3049,22 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1901	World Cup	Mirosław Śliwiński	COR	FWD	63	65		p9264
 1901	World Cup	Ondřej Pokorný	COR	DEF	70	73		p9270
 1901	World Cup	Walenty Gorczyca	COR	MID	65	67		p9269
-1901	World Cup	Abdelaziz Benali	CRS	GK	71	72		p9611
-1901	World Cup	Ahmed Sahraoui	CRS	FWD	75	76		p9625
-1901	World Cup	Dòmergue Roques	CRS	DEF	67	66		p9610
-1901	World Cup	Jacme Rivals	CRS	MID	62	65		p9636
-1901	World Cup	Lounès Escriu	CRS	MID	69	71		p9633
-1901	World Cup	Marcel Nègre	CRS	MID	73	74		p9623
-1901	World Cup	Privat Calmels	CRS	MID	67	66		p9615
-1901	World Cup	Remèsi Valat	CRS	DEF	67	66		p9614
-1901	World Cup	Rigal Merabet	CRS	FWD	65	67		p9631
-1901	World Cup	Ròc Farré	CRS	GK	63	64		p9621
-1901	World Cup	Tayeb Vaysse	CRS	MID	71	70		p9613
-1901	World Cup	Tomàs Labadie	CRS	DEF	60	62		p9627
-1901	World Cup	Tonin Lespinasse	CRS	DEF	64	65		p9628
-1901	World Cup	Vincenç Abadie	CRS	MID	69	71		p9632
-1901	World Cup	Youcef Benmohamed	CRS	MID	68	66		p9616
-1901	World Cup	Zéphirin Michel	CRS	MID	71	72		p9620
+1901	World Cup	Abdelaziz Benali	IX	GK	71	72		p9611
+1901	World Cup	Ahmed Sahraoui	IX	FWD	75	76		p9625
+1901	World Cup	Dòmergue Roques	IX	DEF	67	66		p9610
+1901	World Cup	Jacme Rivals	IX	MID	62	65		p9636
+1901	World Cup	Lounès Escriu	IX	MID	69	71		p9633
+1901	World Cup	Marcel Nègre	IX	MID	73	74		p9623
+1901	World Cup	Privat Calmels	IX	MID	67	66		p9615
+1901	World Cup	Remèsi Valat	IX	DEF	67	66		p9614
+1901	World Cup	Rigal Merabet	IX	FWD	65	67		p9631
+1901	World Cup	Ròc Farré	IX	GK	63	64		p9621
+1901	World Cup	Tayeb Vaysse	IX	MID	71	70		p9613
+1901	World Cup	Tomàs Labadie	IX	DEF	60	62		p9627
+1901	World Cup	Tonin Lespinasse	IX	DEF	64	65		p9628
+1901	World Cup	Vincenç Abadie	IX	MID	69	71		p9632
+1901	World Cup	Youcef Benmohamed	IX	MID	68	66		p9616
+1901	World Cup	Zéphirin Michel	IX	MID	71	72		p9620
 1901	World Cup	Bryhtnoth Daleton	EIV	DEF	64	66		p10472
 1901	World Cup	Cenhelm Hereweard	EIV	DEF	64	67		p10483
 1901	World Cup	Cerdic Greenfield	EIV	DEF	71	74		p10481
@@ -3745,17 +3745,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1902	World Cup	Stanley Whitaker	CAL	FWD	63	62		p9975
 1902	World Cup	Tobias Zielinski	CAL	DEF	64	66		p9986
 1902	World Cup	Vernon Notah	CAL	MID	73	74		p9968
-1902	World Cup	Ahmed Sahraoui	CRS	FWD	76	74		p9625
-1902	World Cup	Andreu Moncunill	CRS	DEF	68	69		p9626
-1902	World Cup	Jacme Rivals	CRS	MID	65	72		p9636
-1902	World Cup	Larbi Boukhari	CRS	FWD	67	72		p9634
-1902	World Cup	Lounès Escriu	CRS	MID	71	76		p9633
-1902	World Cup	Manuèl Rigaud	CRS	FWD	66	73		p9635
-1902	World Cup	Rigal Merabet	CRS	FWD	67	70		p9631
-1902	World Cup	Ròc Farré	CRS	GK	64	66		p9621
-1902	World Cup	Tomàs Labadie	CRS	DEF	62	67		p9627
-1902	World Cup	Tonin Lespinasse	CRS	DEF	65	67		p9628
-1902	World Cup	Vincenç Abadie	CRS	MID	71	75		p9632
+1902	World Cup	Ahmed Sahraoui	IX	FWD	76	74		p9625
+1902	World Cup	Andreu Moncunill	IX	DEF	68	69		p9626
+1902	World Cup	Jacme Rivals	IX	MID	65	72		p9636
+1902	World Cup	Larbi Boukhari	IX	FWD	67	72		p9634
+1902	World Cup	Lounès Escriu	IX	MID	71	76		p9633
+1902	World Cup	Manuèl Rigaud	IX	FWD	66	73		p9635
+1902	World Cup	Rigal Merabet	IX	FWD	67	70		p9631
+1902	World Cup	Ròc Farré	IX	GK	64	66		p9621
+1902	World Cup	Tomàs Labadie	IX	DEF	62	67		p9627
+1902	World Cup	Tonin Lespinasse	IX	DEF	65	67		p9628
+1902	World Cup	Vincenç Abadie	IX	MID	71	75		p9632
 1902	World Cup	Arthur Prideaux	ELV	DEF	84	83		p8545
 1902	World Cup	Shane Maguire	ELV	FWD	77	79		p8571
 1902	World Cup	Michael Beal	ELV	FWD	87	88		p8561
@@ -6844,17 +6844,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1907	World Cup	Tomasz Piątek	COR	MID	64	66		p9289
 1907	World Cup	Wawrzyniec Wróbel	COR	MID	61	63		p9288
 1907	World Cup	Wiesław Jaworski	COR	MID	74	73		p9263
-1907	World Cup	Amanieu Roudière	CRS	MID	70	71		p9641
-1907	World Cup	Ammar Zeroual	CRS	DEF	65	63		p9624
-1907	World Cup	Gerau Jammes	CRS	DEF	70	71		p9640
-1907	World Cup	Jenő Cazals	CRS	MID	54	57		p9657
-1907	World Cup	Lounès Escriu	CRS	MID	76	77		p9633
-1907	World Cup	Lucien Berger	CRS	MID	76	77		p9639
-1907	World Cup	Raimon Sabatier	CRS	FWD	67	68		p9643
-1907	World Cup	Smaïl Belaïd	CRS	DEF	70	73		p9652
-1907	World Cup	Teofile Séguier	CRS	MID	77	79		p9638
-1907	World Cup	Tomàs Labadie	CRS	DEF	67	68		p9627
-1907	World Cup	Vincenç Abadie	CRS	MID	75	76		p9632
+1907	World Cup	Amanieu Roudière	IX	MID	70	71		p9641
+1907	World Cup	Ammar Zeroual	IX	DEF	65	63		p9624
+1907	World Cup	Gerau Jammes	IX	DEF	70	71		p9640
+1907	World Cup	Jenő Cazals	IX	MID	54	57		p9657
+1907	World Cup	Lounès Escriu	IX	MID	76	77		p9633
+1907	World Cup	Lucien Berger	IX	MID	76	77		p9639
+1907	World Cup	Raimon Sabatier	IX	FWD	67	68		p9643
+1907	World Cup	Smaïl Belaïd	IX	DEF	70	73		p9652
+1907	World Cup	Teofile Séguier	IX	MID	77	79		p9638
+1907	World Cup	Tomàs Labadie	IX	DEF	67	68		p9627
+1907	World Cup	Vincenç Abadie	IX	MID	75	76		p9632
 1907	World Cup	Shane Maguire	ELV	FWD	85	86		p8571
 1907	World Cup	Michael Beal	ELV	FWD	89	88		p8561
 1907	World Cup	Gilbert Thornber	ELV	MID	68	71		p8589
@@ -7475,18 +7475,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1908	World Cup	Walenty Gorczyca	COR	MID	68	67		p9269
 1908	World Cup	Wawrzyniec Wróbel	COR	MID	63	65		p9288
 1908	World Cup	Wiesław Jaworski	COR	MID	73	70		p9263
-1908	World Cup	Amanieu Roudière	CRS	MID	71	72		p9641
-1908	World Cup	Désiré Fontaine	CRS	DEF	71	73		p9648
-1908	World Cup	Fulcran Bonnafous	CRS	DEF	65	70		p9645
-1908	World Cup	Jenő Cazals	CRS	MID	57	65		p9657
-1908	World Cup	Larbi Boukhari	CRS	FWD	72	71		p9634
-1908	World Cup	Lounès Escriu	CRS	MID	77	76		p9633
-1908	World Cup	Maurice Fournel	CRS	FWD	68	71		p9649
-1908	World Cup	Raimon Sabatier	CRS	FWD	68	69		p9643
-1908	World Cup	Smaïl Belaïd	CRS	DEF	73	78		p9652
-1908	World Cup	Tomàs Labadie	CRS	DEF	68	67		p9627
-1908	World Cup	Tonin Lespinasse	CRS	DEF	67	64		p9628
-1908	World Cup	Vincenç Abadie	CRS	MID	76	75		p9632
+1908	World Cup	Amanieu Roudière	IX	MID	71	72		p9641
+1908	World Cup	Désiré Fontaine	IX	DEF	71	73		p9648
+1908	World Cup	Fulcran Bonnafous	IX	DEF	65	70		p9645
+1908	World Cup	Jenő Cazals	IX	MID	57	65		p9657
+1908	World Cup	Larbi Boukhari	IX	FWD	72	71		p9634
+1908	World Cup	Lounès Escriu	IX	MID	77	76		p9633
+1908	World Cup	Maurice Fournel	IX	FWD	68	71		p9649
+1908	World Cup	Raimon Sabatier	IX	FWD	68	69		p9643
+1908	World Cup	Smaïl Belaïd	IX	DEF	73	78		p9652
+1908	World Cup	Tomàs Labadie	IX	DEF	68	67		p9627
+1908	World Cup	Tonin Lespinasse	IX	DEF	67	64		p9628
+1908	World Cup	Vincenç Abadie	IX	MID	76	75		p9632
 1908	World Cup	Aldfrith Shawing	EIV	DEF	73	74		p10494
 1908	World Cup	Burgred Greying	EIV	MID	70	71		p10491
 1908	World Cup	Cerdic Greenfield	EIV	DEF	74	73		p10481
@@ -9346,20 +9346,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1911	World Cup	Norris Tallsalt	CAL	MID	70	71		p10000
 1911	World Cup	Tobias Zielinski	CAL	DEF	71	70		p9986
 1911	World Cup	Tsinnie Chee	CAL	DEF	74	75		p9997
-1911	World Cup	Aladár Miquel	CRS	DEF	71	72		p9650
-1911	World Cup	Amar Makhlouf	CRS	DEF	61	64		p9659
-1911	World Cup	Ammar Zeroual	CRS	DEF	63	62		p9624
-1911	World Cup	Gasto Casas	CRS	FWD	71	72		p9651
-1911	World Cup	Jenő Cazals	CRS	MID	65	67		p9657
-1911	World Cup	Lucien Berger	CRS	MID	77	76		p9639
-1911	World Cup	Lőrinc Nagy	CRS	MID	57	60		p9664
-1911	World Cup	Manuèl Rigaud	CRS	FWD	73	72		p9635
-1911	World Cup	Marcèl Aubry	CRS	FWD	69	70		p9653
-1911	World Cup	Maurelhon Monestier	CRS	DEF	72	73		p9654
-1911	World Cup	Smaïl Belaïd	CRS	DEF	78	79		p9652
-1911	World Cup	Tomàs Labadie	CRS	DEF	67	66		p9627
-1911	World Cup	Tonin Lespinasse	CRS	DEF	64	62		p9628
-1911	World Cup	Vincenç Abadie	CRS	MID	75	74		p9632
+1911	World Cup	Aladár Miquel	IX	DEF	71	72		p9650
+1911	World Cup	Amar Makhlouf	IX	DEF	61	64		p9659
+1911	World Cup	Ammar Zeroual	IX	DEF	63	62		p9624
+1911	World Cup	Gasto Casas	IX	FWD	71	72		p9651
+1911	World Cup	Jenő Cazals	IX	MID	65	67		p9657
+1911	World Cup	Lucien Berger	IX	MID	77	76		p9639
+1911	World Cup	Lőrinc Nagy	IX	MID	57	60		p9664
+1911	World Cup	Manuèl Rigaud	IX	FWD	73	72		p9635
+1911	World Cup	Marcèl Aubry	IX	FWD	69	70		p9653
+1911	World Cup	Maurelhon Monestier	IX	DEF	72	73		p9654
+1911	World Cup	Smaïl Belaïd	IX	DEF	78	79		p9652
+1911	World Cup	Tomàs Labadie	IX	DEF	67	66		p9627
+1911	World Cup	Tonin Lespinasse	IX	DEF	64	62		p9628
+1911	World Cup	Vincenç Abadie	IX	MID	75	74		p9632
 1911	World Cup	Cenred Haywick	EIV	GK	69	72		p10502
 1911	World Cup	Dunstan Godbold	EIV	DEF	77	76		p10489
 1911	World Cup	Eardwulf Fernbury	EIV	MID	77	74		p10485
@@ -9979,17 +9979,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1912	World Cup	Franciszek Brzozowski	COR	MID	72	69		p9291
 1912	World Cup	Jaroslav Rusnák	COR	DEF	65	68		p9295
 1912	World Cup	Remigiusz Raczyński	COR	MID	69	74		p9298
-1912	World Cup	Amanieu Roudière	CRS	MID	72	71		p9641
-1912	World Cup	Amar Makhlouf	CRS	DEF	64	68		p9659
-1912	World Cup	Désiré Fontaine	CRS	DEF	73	72		p9648
-1912	World Cup	Fulcran Bonnafous	CRS	DEF	70	71		p9645
-1912	World Cup	Jenő Cazals	CRS	MID	67	68		p9657
-1912	World Cup	Lőrinc Nagy	CRS	MID	60	66		p9664
-1912	World Cup	Marcèl Aubry	CRS	FWD	70	71		p9653
-1912	World Cup	Maurelhon Monestier	CRS	DEF	73	74		p9654
-1912	World Cup	Raimon Sabatier	CRS	FWD	69	68		p9643
-1912	World Cup	Smaïl Belaïd	CRS	DEF	79	80		p9652
-1912	World Cup	Teofile Séguier	CRS	MID	79	76		p9638
+1912	World Cup	Amanieu Roudière	IX	MID	72	71		p9641
+1912	World Cup	Amar Makhlouf	IX	DEF	64	68		p9659
+1912	World Cup	Désiré Fontaine	IX	DEF	73	72		p9648
+1912	World Cup	Fulcran Bonnafous	IX	DEF	70	71		p9645
+1912	World Cup	Jenő Cazals	IX	MID	67	68		p9657
+1912	World Cup	Lőrinc Nagy	IX	MID	60	66		p9664
+1912	World Cup	Marcèl Aubry	IX	FWD	70	71		p9653
+1912	World Cup	Maurelhon Monestier	IX	DEF	73	74		p9654
+1912	World Cup	Raimon Sabatier	IX	FWD	69	68		p9643
+1912	World Cup	Smaïl Belaïd	IX	DEF	79	80		p9652
+1912	World Cup	Teofile Séguier	IX	MID	79	76		p9638
 1912	World Cup	Douglas Atkinson	ELV	DEF	80	79		p8575
 1912	World Cup	Eamon Farrell	ELV	FWD	80	81		p8585
 1912	World Cup	Gilbert Thornber	ELV	MID	79	80		p8589
@@ -11219,12 +11219,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1914	World Cup	Rex Wieczorek	CAL	FWD	72	75		p10010
 1914	World Cup	Thurman Vance	CAL	DEF	72	77		p10013
 1914	World Cup	Tsinnie Chee	CAL	DEF	74	72		p9997
-1914	World Cup	Amar Makhlouf	CRS	DEF	68	71		p9659
-1914	World Cup	Ferenc Molnár	CRS	GK	66	73		p9658
-1914	World Cup	Fulcran Bonnafous	CRS	DEF	71	66		p9645
-1914	World Cup	Jaumet Azéma	CRS	DEF	64	69		p9656
-1914	World Cup	Lőrinc Nagy	CRS	MID	66	76		p9664
-1914	World Cup	Matieu Lacombe	CRS	FWD	67	74		p9663
+1914	World Cup	Amar Makhlouf	IX	DEF	68	71		p9659
+1914	World Cup	Ferenc Molnár	IX	GK	66	73		p9658
+1914	World Cup	Fulcran Bonnafous	IX	DEF	71	66		p9645
+1914	World Cup	Jaumet Azéma	IX	DEF	64	69		p9656
+1914	World Cup	Lőrinc Nagy	IX	MID	66	76		p9664
+1914	World Cup	Matieu Lacombe	IX	FWD	67	74		p9663
 1914	World Cup	Duncan Harrison	ELV	MID	82	84		p8595
 1914	World Cup	Eamon Farrell	ELV	FWD	81	80		p8585
 1914	World Cup	George Clifford	ELV	FWD	81	78		p8584
@@ -12276,14 +12276,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1921	World Cup	Rex Wieczorek	CAL	FWD	75	74		p10010
 1921	World Cup	Timothy Dressler	CAL	MID	73	74		p10027
 1921	World Cup	Yazhi Benally	CAL	FWD	74	75		p10030
-1921	World Cup	Andrieu Chardar	CRS	MID	69	71		p7052
-1921	World Cup	Dauzàs Lassalle	CRS	MID	74	75		p9671
-1921	World Cup	Marià Puig	CRS	DEF	75	76		p9674
-1921	World Cup	Nándor Torras	CRS	DEF	74	75		p9672
-1921	World Cup	Octave Rolland	CRS	FWD	67	68		p9675
-1921	World Cup	Pèire Cathala	CRS	MID	81	82		p9673
-1921	World Cup	Siurana Peyre	CRS	MID	73	74		p9670
-1921	World Cup	Slimane Mansouri	CRS	FWD	72	73		p9676
+1921	World Cup	Andrieu Chardar	IX	MID	69	71		p7052
+1921	World Cup	Dauzàs Lassalle	IX	MID	74	75		p9671
+1921	World Cup	Marià Puig	IX	DEF	75	76		p9674
+1921	World Cup	Nándor Torras	IX	DEF	74	75		p9672
+1921	World Cup	Octave Rolland	IX	FWD	67	68		p9675
+1921	World Cup	Pèire Cathala	IX	MID	81	82		p9673
+1921	World Cup	Siurana Peyre	IX	MID	73	74		p9670
+1921	World Cup	Slimane Mansouri	IX	FWD	72	73		p9676
 1921	World Cup	Bryn Jenkins	ELV	FWD	72	74		p8615
 1921	World Cup	Duncan Harrison	ELV	MID	83	82		p8595
 1921	World Cup	Ezequiel Mulholland	ELV	MID	82	83		p1147
@@ -12899,20 +12899,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1922	World Cup	Leopold Dziedzic	COR	FWD	76	75		p9300
 1922	World Cup	Rudolf Šimko	COR	MID	59	65		p10629
 1922	World Cup	Tibor Tomko	COR	FWD	71	70		p9299
-1922	World Cup	Andrieu Chardar	CRS	MID	71	74		p7052
-1922	World Cup	Anselm Barraud	CRS	FWD	72	73		p9666
-1922	World Cup	Antòni Bassols	CRS	MID	78	77		p9667
-1922	World Cup	Ferenc Molnár	CRS	GK	73	72		p9658
-1922	World Cup	Jaumet Azéma	CRS	DEF	69	67		p9656
-1922	World Cup	Jules Joly	CRS	MID	79	80		p9668
-1922	World Cup	Léopold Bouchard	CRS	DEF	70	72		p9678
-1922	World Cup	Lőrinc Nagy	CRS	MID	76	75		p9664
-1922	World Cup	Marià Puig	CRS	DEF	76	77		p9674
-1922	World Cup	Matieu Lacombe	CRS	FWD	74	73		p9663
-1922	World Cup	Miquèl Simon	CRS	MID	74	77		p9680
-1922	World Cup	Pèire Cathala	CRS	MID	82	83		p9673
-1922	World Cup	Ronan Brival	CRS	DEF	59	65		p0849
-1922	World Cup	Slimane Mansouri	CRS	FWD	73	75		p9676
+1922	World Cup	Andrieu Chardar	IX	MID	71	74		p7052
+1922	World Cup	Anselm Barraud	IX	FWD	72	73		p9666
+1922	World Cup	Antòni Bassols	IX	MID	78	77		p9667
+1922	World Cup	Ferenc Molnár	IX	GK	73	72		p9658
+1922	World Cup	Jaumet Azéma	IX	DEF	69	67		p9656
+1922	World Cup	Jules Joly	IX	MID	79	80		p9668
+1922	World Cup	Léopold Bouchard	IX	DEF	70	72		p9678
+1922	World Cup	Lőrinc Nagy	IX	MID	76	75		p9664
+1922	World Cup	Marià Puig	IX	DEF	76	77		p9674
+1922	World Cup	Matieu Lacombe	IX	FWD	74	73		p9663
+1922	World Cup	Miquèl Simon	IX	MID	74	77		p9680
+1922	World Cup	Pèire Cathala	IX	MID	82	83		p9673
+1922	World Cup	Ronan Brival	IX	DEF	59	65		p0849
+1922	World Cup	Slimane Mansouri	IX	FWD	73	75		p9676
 1922	World Cup	Alfred Naylor	ELV	FWD	81	82		p8617
 1922	World Cup	Duncan Harrison	ELV	MID	82	81		p8595
 1922	World Cup	Ezequiel Mulholland	ELV	MID	83	85		p1147
@@ -14275,19 +14275,19 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1924	World Cup	Seweryn Hryniewiecki	COR	MID	75	76		p9314
 1924	World Cup	Tibor Tomko	COR	FWD	70	69		p9299
 1924	World Cup	Włodzimierz Andrzejewski	COR	MID	82	81		p9303
-1924	World Cup	Andrieu Chardar	CRS	MID	74	75		p7052
-1924	World Cup	Belkacem Farkas	CRS	MID	76	77		p10657
-1924	World Cup	Guilhèm Castanhèr	CRS	MID	67	71		p7547
-1924	World Cup	Hector Mallet	CRS	FWD	69	71		p7050
-1924	World Cup	Jaumet Azéma	CRS	DEF	67	66		p9656
-1924	World Cup	Loís Cler	CRS	MID	75	76		p7075
-1924	World Cup	Léopold Bouchard	CRS	DEF	72	73		p9678
-1924	World Cup	Lőrinc Nagy	CRS	MID	75	73		p9664
-1924	World Cup	Marià Puig	CRS	DEF	77	78		p9674
-1924	World Cup	Matieu Lacombe	CRS	FWD	73	72		p9663
-1924	World Cup	Miquèl Simon	CRS	MID	77	78		p9680
-1924	World Cup	Ramon Vidal	CRS	DEF	72	74		p6896
-1924	World Cup	Ronan Brival	CRS	DEF	65	68		p0849
+1924	World Cup	Andrieu Chardar	IX	MID	74	75		p7052
+1924	World Cup	Belkacem Farkas	IX	MID	76	77		p10657
+1924	World Cup	Guilhèm Castanhèr	IX	MID	67	71		p7547
+1924	World Cup	Hector Mallet	IX	FWD	69	71		p7050
+1924	World Cup	Jaumet Azéma	IX	DEF	67	66		p9656
+1924	World Cup	Loís Cler	IX	MID	75	76		p7075
+1924	World Cup	Léopold Bouchard	IX	DEF	72	73		p9678
+1924	World Cup	Lőrinc Nagy	IX	MID	75	73		p9664
+1924	World Cup	Marià Puig	IX	DEF	77	78		p9674
+1924	World Cup	Matieu Lacombe	IX	FWD	73	72		p9663
+1924	World Cup	Miquèl Simon	IX	MID	77	78		p9680
+1924	World Cup	Ramon Vidal	IX	DEF	72	74		p6896
+1924	World Cup	Ronan Brival	IX	DEF	65	68		p0849
 1924	World Cup	Beorhtwulf Nutwick	EIV	DEF	74	73		p10522
 1924	World Cup	Beornred Dyerbury	EIV	FWD	73	74		p10527
 1924	World Cup	Camdenu Haileye	EIV	DEF	62	65		p1335
@@ -15174,19 +15174,19 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	World Cup	Przemysław Nowak	COR	DEF	55	58		p1309
 1925	World Cup	Rudolf Šimko	COR	MID	68	70		p10629
 1925	World Cup	Seweryn Hryniewiecki	COR	MID	76	77		p9314
-1925	World Cup	Aleix Fontcuberta	CRS	DEF	61	64		p0780
-1925	World Cup	Andrieu Chardar	CRS	MID	75	76		p7052
-1925	World Cup	Antòni Bassols	CRS	MID	77	76		p9667
-1925	World Cup	Belkacem Farkas	CRS	MID	77	78		p10657
-1925	World Cup	Jules Joly	CRS	MID	80	79		p9668
-1925	World Cup	Loís Cler	CRS	MID	76	77		p7075
-1925	World Cup	Marià Puig	CRS	DEF	78	79		p9674
-1925	World Cup	Mehdi Belhaj	CRS	MID	69	72		p6902
-1925	World Cup	Miquèl Simon	CRS	MID	78	79		p9680
-1925	World Cup	Pèire-Joan Marty	CRS	MID	71	73		p7031
-1925	World Cup	Ramon Vidal	CRS	DEF	74	76		p6896
-1925	World Cup	Roger Casadevall	CRS	MID	69	71		p0815
-1925	World Cup	Ronan Brival	CRS	DEF	68	71		p0849
+1925	World Cup	Aleix Fontcuberta	IX	DEF	61	64		p0780
+1925	World Cup	Andrieu Chardar	IX	MID	75	76		p7052
+1925	World Cup	Antòni Bassols	IX	MID	77	76		p9667
+1925	World Cup	Belkacem Farkas	IX	MID	77	78		p10657
+1925	World Cup	Jules Joly	IX	MID	80	79		p9668
+1925	World Cup	Loís Cler	IX	MID	76	77		p7075
+1925	World Cup	Marià Puig	IX	DEF	78	79		p9674
+1925	World Cup	Mehdi Belhaj	IX	MID	69	72		p6902
+1925	World Cup	Miquèl Simon	IX	MID	78	79		p9680
+1925	World Cup	Pèire-Joan Marty	IX	MID	71	73		p7031
+1925	World Cup	Ramon Vidal	IX	DEF	74	76		p6896
+1925	World Cup	Roger Casadevall	IX	MID	69	71		p0815
+1925	World Cup	Ronan Brival	IX	DEF	68	71		p0849
 1925	World Cup	Camdenu Haileye	EIV	DEF	65	67		p1335
 1925	World Cup	Colibyr Burhtun	EIV	MID	63	66		p1325
 1925	World Cup	Cyneheard Brunee	EIV	MID	70	72		p1336
@@ -15691,7 +15691,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1925	nl1	Filippo Castiglione	SSK	DEF	85	86		p0035
 1925	nl1	Gen'ya Yasumoto	SSK	GK	70	69		p12186
 1925	nl1	Gorō Tsujino	SSK	MID	64	65		p12639
-1925	World Cup	Hector Mallet	CRS	FWD	71	73		p7050
+1925	World Cup	Hector Mallet	IX	FWD	71	73		p7050
 1925	nl1	Hugh Ashby	SSK	MID	67	69		p12648
 1925	nl1	Joko Hardjowirogo	SSK	MID	69	68		p12305
 1925	nl1	Lakan Abesamis	SSK	DEF	71	72		p12638
@@ -16059,21 +16059,21 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1926	World Cup	Miłosz Zawadzki	COR	FWD	66	69		p1307
 1926	World Cup	Przemysław Nowak	COR	DEF	58	64		p1309
 1926	World Cup	Rudolf Šimko	COR	MID	70	72		p10629
-1926	World Cup	Aleix Fontcuberta	CRS	DEF	64	67		p0780
-1926	World Cup	Antòni Bassols	CRS	MID	76	75		p9667
-1926	World Cup	Belkacem Farkas	CRS	MID	78	79		p10657
-1926	World Cup	Bernat Delpech	CRS	DEF	65	68		p7040
-1926	World Cup	Guilhèm Castanhèr	CRS	MID	71	72		p7547
-1926	World Cup	Hector Mallet	CRS	FWD	73	75		p7050
-1926	World Cup	Loís Cler	CRS	MID	77	78		p7075
-1926	World Cup	Marià Puig	CRS	DEF	79	78		p9674
-1926	World Cup	Miquèl Simon	CRS	MID	79	80		p9680
-1926	World Cup	Nándor Torras	CRS	DEF	75	74		p9672
-1926	World Cup	Pèire-Joan Marty	CRS	MID	73	75		p7031
-1926	World Cup	Ramon Vidal	CRS	DEF	76	77		p6896
-1926	World Cup	Roger Casadevall	CRS	MID	71	73		p0815
-1926	World Cup	Ronan Brival	CRS	DEF	71	73		p0849
-1926	World Cup	Siurana Peyre	CRS	MID	74	73		p9670
+1926	World Cup	Aleix Fontcuberta	IX	DEF	64	67		p0780
+1926	World Cup	Antòni Bassols	IX	MID	76	75		p9667
+1926	World Cup	Belkacem Farkas	IX	MID	78	79		p10657
+1926	World Cup	Bernat Delpech	IX	DEF	65	68		p7040
+1926	World Cup	Guilhèm Castanhèr	IX	MID	71	72		p7547
+1926	World Cup	Hector Mallet	IX	FWD	73	75		p7050
+1926	World Cup	Loís Cler	IX	MID	77	78		p7075
+1926	World Cup	Marià Puig	IX	DEF	79	78		p9674
+1926	World Cup	Miquèl Simon	IX	MID	79	80		p9680
+1926	World Cup	Nándor Torras	IX	DEF	75	74		p9672
+1926	World Cup	Pèire-Joan Marty	IX	MID	73	75		p7031
+1926	World Cup	Ramon Vidal	IX	DEF	76	77		p6896
+1926	World Cup	Roger Casadevall	IX	MID	71	73		p0815
+1926	World Cup	Ronan Brival	IX	DEF	71	73		p0849
+1926	World Cup	Siurana Peyre	IX	MID	74	73		p9670
 1926	World Cup	Camdenu Haileye	EIV	DEF	67	70		p1335
 1926	World Cup	Ceolmund Burngate	EIV	FWD	74	73		p10531
 1926	World Cup	Colibyr Burhtun	EIV	MID	66	71		p1325
@@ -16944,18 +16944,18 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1927	World Cup	Robert Gruszka	COR	FWD	68	69		p6012
 1927	World Cup	Rudolf Šimko	COR	MID	72	73		p10629
 1927	World Cup	Vladimír Baláž	COR	FWD	76	75		p9306
-1927	World Cup	Aleix Fontcuberta	CRS	DEF	67	70		p0780
-1927	World Cup	Andrieu Chardar	CRS	MID	76	75		p7052
-1927	World Cup	Bernat Delpech	CRS	DEF	68	70		p7040
-1927	World Cup	Bertrand Cayla	CRS	FWD	73	76		p7038
-1927	World Cup	Guilhèm Castanhèr	CRS	MID	72	73		p7547
-1927	World Cup	Marià Puig	CRS	DEF	78	76		p9674
-1927	World Cup	Miquèl Simon	CRS	MID	80	79		p9680
-1927	World Cup	Pèire Cathala	CRS	MID	83	81		p9673
-1927	World Cup	Pèire-Joan Marty	CRS	MID	75	76		p7031
-1927	World Cup	Ramon Vidal	CRS	DEF	77	78		p6896
-1927	World Cup	Roger Casadevall	CRS	MID	73	74		p0815
-1927	World Cup	Siurana Peyre	CRS	MID	73	72		p9670
+1927	World Cup	Aleix Fontcuberta	IX	DEF	67	70		p0780
+1927	World Cup	Andrieu Chardar	IX	MID	76	75		p7052
+1927	World Cup	Bernat Delpech	IX	DEF	68	70		p7040
+1927	World Cup	Bertrand Cayla	IX	FWD	73	76		p7038
+1927	World Cup	Guilhèm Castanhèr	IX	MID	72	73		p7547
+1927	World Cup	Marià Puig	IX	DEF	78	76		p9674
+1927	World Cup	Miquèl Simon	IX	MID	80	79		p9680
+1927	World Cup	Pèire Cathala	IX	MID	83	81		p9673
+1927	World Cup	Pèire-Joan Marty	IX	MID	75	76		p7031
+1927	World Cup	Ramon Vidal	IX	DEF	77	78		p6896
+1927	World Cup	Roger Casadevall	IX	MID	73	74		p0815
+1927	World Cup	Siurana Peyre	IX	MID	73	72		p9670
 1927	World Cup	Claude Loxley	ELV	MID	79	80		p10582
 1927	World Cup	Fletcher Lancaster	ELV	FWD	75	77		p2341
 1927	World Cup	Harry Caine	ELV	FWD	83	85		p1148
@@ -17825,20 +17825,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1928	World Cup	Robert Gruszka	COR	FWD	69	70		p6012
 1928	World Cup	Rudolf Šimko	COR	MID	73	74		p10629
 1928	World Cup	Vladimír Baláž	COR	FWD	75	74		p9306
-1928	World Cup	Aleix Fontcuberta	CRS	DEF	70	73		p0780
-1928	World Cup	Antonin Bosc	CRS	MID	69	71		p7091
-1928	World Cup	Bernat Delpech	CRS	DEF	70	75		p7040
-1928	World Cup	Bertrand Cayla	CRS	FWD	76	78		p7038
-1928	World Cup	Guilhèm Castanhèr	CRS	MID	73	74		p7547
-1928	World Cup	Hector Mallet	CRS	FWD	75	76		p7050
-1928	World Cup	Malik Oussekine	CRS	MID	74	77		p6894
-1928	World Cup	Marc Ferran	CRS	DEF	72	75		p6897
-1928	World Cup	Miquèl Simon	CRS	MID	79	78		p9680
-1928	World Cup	Pèire Cathala	CRS	MID	81	80		p9673
-1928	World Cup	Pèire-Joan Marty	CRS	MID	76	77		p7031
-1928	World Cup	Ramon Vidal	CRS	DEF	78	79		p6896
-1928	World Cup	Roger Casadevall	CRS	MID	74	75		p0815
-1928	World Cup	Ronan Brival	CRS	DEF	73	74		p0849
+1928	World Cup	Aleix Fontcuberta	IX	DEF	70	73		p0780
+1928	World Cup	Antonin Bosc	IX	MID	69	71		p7091
+1928	World Cup	Bernat Delpech	IX	DEF	70	75		p7040
+1928	World Cup	Bertrand Cayla	IX	FWD	76	78		p7038
+1928	World Cup	Guilhèm Castanhèr	IX	MID	73	74		p7547
+1928	World Cup	Hector Mallet	IX	FWD	75	76		p7050
+1928	World Cup	Malik Oussekine	IX	MID	74	77		p6894
+1928	World Cup	Marc Ferran	IX	DEF	72	75		p6897
+1928	World Cup	Miquèl Simon	IX	MID	79	78		p9680
+1928	World Cup	Pèire Cathala	IX	MID	81	80		p9673
+1928	World Cup	Pèire-Joan Marty	IX	MID	76	77		p7031
+1928	World Cup	Ramon Vidal	IX	DEF	78	79		p6896
+1928	World Cup	Roger Casadevall	IX	MID	74	75		p0815
+1928	World Cup	Ronan Brival	IX	DEF	73	74		p0849
 1928	World Cup	Camdenu Haileye	EIV	DEF	70	71		p1335
 1928	World Cup	Cliftun Suþgeat	EIV	MID	69	71		p1328
 1928	World Cup	Colibyr Burhtun	EIV	MID	71	73		p1325
@@ -18680,20 +18680,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1929	World Cup	Patryk Lubomirski	COR	MID	77	75		p9313
 1929	World Cup	Robert Gruszka	COR	FWD	70	71		p6012
 1929	World Cup	Zbigniew Lewandowski	COR	MID	69	72		p1301
-1929	World Cup	Ahmed Abdallah	CRS	MID	77	79		p6892
-1929	World Cup	Aleix Fontcuberta	CRS	DEF	73	75		p0780
-1929	World Cup	Antonin Bosc	CRS	MID	71	74		p7091
-1929	World Cup	Belkacem Farkas	CRS	MID	79	78		p10657
-1929	World Cup	Bertrand Cayla	CRS	FWD	78	80		p7038
-1929	World Cup	Elek Schwartz	CRS	DEF	71	74		p7071
-1929	World Cup	Lamine Benachour	CRS	MID	74	76		p6898
-1929	World Cup	Malik Oussekine	CRS	MID	77	79		p6894
-1929	World Cup	Marc Ferran	CRS	DEF	75	77		p6897
-1929	World Cup	Pierre-Jean Gide	CRS	DEF	72	75		p6895
-1929	World Cup	Pèire-Joan Marty	CRS	MID	77	79		p7031
-1929	World Cup	Ramon Vidal	CRS	DEF	79	80		p6896
-1929	World Cup	Roger Casadevall	CRS	MID	75	76		p0815
-1929	World Cup	Ronan Brival	CRS	DEF	74	75		p0849
+1929	World Cup	Ahmed Abdallah	IX	MID	77	79		p6892
+1929	World Cup	Aleix Fontcuberta	IX	DEF	73	75		p0780
+1929	World Cup	Antonin Bosc	IX	MID	71	74		p7091
+1929	World Cup	Belkacem Farkas	IX	MID	79	78		p10657
+1929	World Cup	Bertrand Cayla	IX	FWD	78	80		p7038
+1929	World Cup	Elek Schwartz	IX	DEF	71	74		p7071
+1929	World Cup	Lamine Benachour	IX	MID	74	76		p6898
+1929	World Cup	Malik Oussekine	IX	MID	77	79		p6894
+1929	World Cup	Marc Ferran	IX	DEF	75	77		p6897
+1929	World Cup	Pierre-Jean Gide	IX	DEF	72	75		p6895
+1929	World Cup	Pèire-Joan Marty	IX	MID	77	79		p7031
+1929	World Cup	Ramon Vidal	IX	DEF	79	80		p6896
+1929	World Cup	Roger Casadevall	IX	MID	75	76		p0815
+1929	World Cup	Ronan Brival	IX	DEF	74	75		p0849
 1929	World Cup	Camdenu Haileye	EIV	DEF	71	72		p1335
 1929	World Cup	Cliftun Suþgeat	EIV	MID	71	73		p1328
 1929	World Cup	Colibyr Burhtun	EIV	MID	73	74		p1325
@@ -19523,20 +19523,20 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1930	World Cup	Seweryn Hryniewiecki	COR	MID	77	75		p9314
 1930	World Cup	Sławomir Jędrzejczyk	COR	FWD	75	76		p1315
 1930	World Cup	Zbigniew Lewandowski	COR	MID	72	74		p1301
-1930	World Cup	Ahmed Abdallah	CRS	MID	79	81		p6892
-1930	World Cup	Aleix Fontcuberta	CRS	DEF	75	77		p0780
-1930	World Cup	Andrieu Chardar	CRS	MID	75	74		p7052
-1930	World Cup	Bertrand Cayla	CRS	FWD	80	81		p7038
-1930	World Cup	Elek Schwartz	CRS	DEF	74	76		p7071
-1930	World Cup	Etienne Balibar	CRS	MID	76	79		p6893
-1930	World Cup	Gaston Bories	CRS	MID	76	77		p7035
-1930	World Cup	Lamine Benachour	CRS	MID	76	78		p6898
-1930	World Cup	Malik Oussekine	CRS	MID	79	81		p6894
-1930	World Cup	Marc Ferran	CRS	DEF	77	78		p6897
-1930	World Cup	Marçal Vidiella	CRS	DEF	72	75		p0773
-1930	World Cup	Maurici Torniaire	CRS	MID	72	73		p7074
-1930	World Cup	Pierre-Jean Gide	CRS	DEF	75	78		p6895
-1930	World Cup	Pèire-Joan Marty	CRS	MID	79	78		p7031
+1930	World Cup	Ahmed Abdallah	IX	MID	79	81		p6892
+1930	World Cup	Aleix Fontcuberta	IX	DEF	75	77		p0780
+1930	World Cup	Andrieu Chardar	IX	MID	75	74		p7052
+1930	World Cup	Bertrand Cayla	IX	FWD	80	81		p7038
+1930	World Cup	Elek Schwartz	IX	DEF	74	76		p7071
+1930	World Cup	Etienne Balibar	IX	MID	76	79		p6893
+1930	World Cup	Gaston Bories	IX	MID	76	77		p7035
+1930	World Cup	Lamine Benachour	IX	MID	76	78		p6898
+1930	World Cup	Malik Oussekine	IX	MID	79	81		p6894
+1930	World Cup	Marc Ferran	IX	DEF	77	78		p6897
+1930	World Cup	Marçal Vidiella	IX	DEF	72	75		p0773
+1930	World Cup	Maurici Torniaire	IX	MID	72	73		p7074
+1930	World Cup	Pierre-Jean Gide	IX	DEF	75	78		p6895
+1930	World Cup	Pèire-Joan Marty	IX	MID	79	78		p7031
 1930	World Cup	Bodruith Gêmdubân	DEM	MID	65	71		p6509
 1930	World Cup	Bodruith Ithhêrdum	DEM	MID	73	75		p6501
 1930	World Cup	Bogi Dankhul	DEM	MID	67	73		p6502
@@ -20332,22 +20332,22 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1931	World Cup	Peter Baláž	COR	DEF	74	77		p1300
 1931	World Cup	Sławomir Jędrzejczyk	COR	FWD	76	77		p1315
 1931	World Cup	Zbigniew Lewandowski	COR	MID	74	76		p1301
-1931	World Cup	Ahmed Abdallah	CRS	MID	81	82		p6892
-1931	World Cup	Aleix Fontcuberta	CRS	DEF	77	78		p0780
-1931	World Cup	Andrieu Chardar	CRS	MID	74	73		p7052
-1931	World Cup	Bertrand Cayla	CRS	FWD	81	82		p7038
-1931	World Cup	Elek Schwartz	CRS	DEF	76	78		p7071
-1931	World Cup	Etienne Balibar	CRS	MID	79	82		p6893
-1931	World Cup	Gaston Bories	CRS	MID	77	78		p7035
-1931	World Cup	Guillaume Sabatier	CRS	MID	76	79		p6900
-1931	World Cup	Károly Kovács	CRS	MID	77	78		p7078
-1931	World Cup	Lamine Benachour	CRS	MID	78	79		p6898
-1931	World Cup	Loís Cler	CRS	MID	78	77		p7075
-1931	World Cup	Malik Oussekine	CRS	MID	81	82		p6894
-1931	World Cup	Marc Ferran	CRS	DEF	78	79		p6897
-1931	World Cup	Marçal Vidiella	CRS	DEF	75	78		p0773
-1931	World Cup	Maurici Torniaire	CRS	MID	73	74		p7074
-1931	World Cup	Pierre-Jean Gide	CRS	DEF	78	81		p6895
+1931	World Cup	Ahmed Abdallah	IX	MID	81	82		p6892
+1931	World Cup	Aleix Fontcuberta	IX	DEF	77	78		p0780
+1931	World Cup	Andrieu Chardar	IX	MID	74	73		p7052
+1931	World Cup	Bertrand Cayla	IX	FWD	81	82		p7038
+1931	World Cup	Elek Schwartz	IX	DEF	76	78		p7071
+1931	World Cup	Etienne Balibar	IX	MID	79	82		p6893
+1931	World Cup	Gaston Bories	IX	MID	77	78		p7035
+1931	World Cup	Guillaume Sabatier	IX	MID	76	79		p6900
+1931	World Cup	Károly Kovács	IX	MID	77	78		p7078
+1931	World Cup	Lamine Benachour	IX	MID	78	79		p6898
+1931	World Cup	Loís Cler	IX	MID	78	77		p7075
+1931	World Cup	Malik Oussekine	IX	MID	81	82		p6894
+1931	World Cup	Marc Ferran	IX	DEF	78	79		p6897
+1931	World Cup	Marçal Vidiella	IX	DEF	75	78		p0773
+1931	World Cup	Maurici Torniaire	IX	MID	73	74		p7074
+1931	World Cup	Pierre-Jean Gide	IX	DEF	78	81		p6895
 1931	World Cup	Beonetun Hocere	EIV	MID	72	75		p1327
 1931	World Cup	Cliftun Suþgeat	EIV	MID	74	76		p1328
 1931	World Cup	Colibyr Burhtun	EIV	MID	75	76		p1325
@@ -21731,17 +21731,17 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Isak Nanlong	AAD	MID	46	47		p2270
 1934	Nations League	Pau Atong	AAD	DEF	40	39		p2269
 1934	Nations League	Thura Maung	AAD	MID	37	38		p2284
-1934	Nations League	Amaury Cousteau	CNM	FWD	68	66		p1782
-1934	Nations League	Armand Picard	CNM	FWD	64	62		p1780
-1934	Nations League	Boualem Hamraoui	CNM	MID	68	66		p1779
-1934	Nations League	Chérif Guerroudj	CNM	FWD	73	71		p1771
-1934	Nations League	Hamza Benali	CNM	GK	66	64		p1761
-1934	Nations League	Lakhdar Meziane	CNM	FWD	66	68		p1770
-1934	Nations League	Gaston Fabre	CNM	MID	65	64		p1776
-1934	Nations League	Koceïla Idir	CNM	MID	67	66		p1765
-1934	Nations League	Ouahid Rahmani	CNM	MID	65	64		p1767
-1934	Nations League	Tahar Djaballah	CNM	DEF	71	70		p1763
-1934	Nations League	Yacine Belkacem	CNM	FWD	66	65		p1781
+1934	Nations League	Amaury Cousteau	ABB	FWD	68	66		p1782
+1934	Nations League	Armand Picard	ABB	FWD	64	62		p1780
+1934	Nations League	Boualem Hamraoui	ABB	MID	68	66		p1779
+1934	Nations League	Chérif Guerroudj	ABB	FWD	73	71		p1771
+1934	Nations League	Hamza Benali	ABB	GK	66	64		p1761
+1934	Nations League	Lakhdar Meziane	ABB	FWD	66	68		p1770
+1934	Nations League	Gaston Fabre	ABB	MID	65	64		p1776
+1934	Nations League	Koceïla Idir	ABB	MID	67	66		p1765
+1934	Nations League	Ouahid Rahmani	ABB	MID	65	64		p1767
+1934	Nations League	Tahar Djaballah	ABB	DEF	71	70		p1763
+1934	Nations League	Yacine Belkacem	ABB	FWD	66	65		p1781
 1934	Nations League	Kabiru Mainasara	ACS	FWD	60	57		p2032
 1934	Nations League	Garba Magaji	ACS	FWD	57	55		p2033
 1934	Nations League	Lawan Zanna	ACS	FWD	53	55		p2042
@@ -22207,8 +22207,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Siavash Mehrian	VAR	MID	74	75		p1374
 1934	Karjanian Cup	Sándor Bodor	VKS	MID	75	73		p2546
 1934	Karjanian Cup	Chu Hwang	VKS	DEF	74	73		p2545
-1934	Nations League	Alceste Derocles	CNM	DEF	75	76		p1762
-1934	Nations League	Sofiane Mansouri	CNM	MID	77	78		p1769
+1934	Nations League	Alceste Derocles	ABB	DEF	75	76		p1762
+1934	Nations League	Sofiane Mansouri	ABB	MID	77	78		p1769
 1934	Nations League	Lakhdar Hamidi	ADV	MID	79	81		p1656
 1934	Nations League	Neçirvan Barzani	ADV	FWD	81	82		p1660
 1934	Nations League	Tamer Khalil	ADV	MID	77	75		p1657
@@ -22822,7 +22822,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	World Cup Qualifiers	Nicanor Arandia	AUR	FWD	79	78		p1208
 1935	World Cup Qualifiers	Ánselmo Fernandez	AUR	MID	77	76		p0039
 1935	World Cup Qualifiers	Galsan Badmaev	AXE	MID	57	58		p2072
-1935	World Cup Qualifiers	Sofiane Mansouri	CNM	FWD	78	79		p1769
+1935	World Cup Qualifiers	Sofiane Mansouri	ABB	FWD	78	79		p1769
 1935	World Cup Qualifiers	Kannan Kurup	CAH	FWD	74	75		p1451
 1935	World Cup Qualifiers	Made Djelantik	CAH	FWD	78	79		p0041
 1935	World Cup Qualifiers	Cyprian Kulleh	CAH	FWD	74	73		p1461
@@ -23030,9 +23030,9 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	World Cup	Sixten Karlsson	SKJ	MID	79	78		p1189
 1935	World Cup	Gustav Gyllenhaal	SKJ	DEF	78	77		p1186
 1935	World Cup	Kent Forsberg	SKJ	MID	79	78		p1190
-1935	World Cup	Sofiane Mansouri	CNM	FWD	79	80		p1769
-1935	World Cup	Chérif Guerroudj	CNM	FWD	71	70		p1771
-1935	World Cup	Lakhdar Meziane	CNM	FWD	68	69		p1770
+1935	World Cup	Sofiane Mansouri	ABB	FWD	79	80		p1769
+1935	World Cup	Chérif Guerroudj	ABB	FWD	71	70		p1771
+1935	World Cup	Lakhdar Meziane	ABB	FWD	68	69		p1770
 1935	World Cup	Yassine Benali	MSK	GK	79	80		p1871
 1935	World Cup	Zakaria Bouhaddou	MSK	MID	76	77		p0944
 1935	World Cup	Montasir El Andaloussi	MSK	DEF	63	64		p1872
@@ -25338,7 +25338,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Nations League	Fedor Frolov	PER	FWD	72	73		p1705
 1935	Nations League	Dmitry Belov	GIA	DEF	70	71		p1588
 1935	Nations League	Haoyu Shi	GUA	MID	71	72		p1621
-1935	Nations League	Tahar Djaballah	CNM	DEF	70	71		p1763
+1935	Nations League	Tahar Djaballah	ABB	DEF	70	71		p1763
 1935	Nations League	Aandeg Debaasige	ATA	GK	62	63		p1891
 1935	Nations League	Gerben Verhoeven	AKG	DEF	56	57		p2048
 1935	Nations League	Narra Catacutan	SGD	DEF	84	83		p0020
@@ -25382,7 +25382,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	Nations League	Gleb Vorontsov	GIA	MID	75	74		p1595
 1935	Nations League	Yanbo Ma	GUA	DEF	71	70		p1610
 1935	Nations League	Ruben Sihombing	CAH	MID	70	69		p1450
-1935	Nations League	Hamza Benali	CNM	GK	64	63		p1761
+1935	Nations League	Hamza Benali	ABB	GK	64	63		p1761
 1935	World Cup Qualifiers	Đại Đông Nguyễn	GAI	FWD	79	72		p0811
 1935	World Cup Qualifiers	Vĩnh Phúc Đoàn	GAI	DEF	77	78		p0941
 1935	World Cup Qualifiers	Quang Diệu Cao	GAI	DEF	75	76		p1486
@@ -25490,7 +25490,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	World Cup	Dezeb Nilakhîn	DEM	MID	73	72		p6504
 1936	World Cup	Feng Ji	GUA	DEF	71	70		p1611
 1936	World Cup	Maoz Shaked	SHI	MID	71	70		p1682
-1936	World Cup	Chérif Guerroudj	CNM	FWD	70	69		p1771
+1936	World Cup	Chérif Guerroudj	ABB	FWD	70	69		p1771
 1936	World Cup	Tsirú Diköl	NIR	DEF	72	71		p1741
 1936	World Cup	Tariq Mutairi	ADV	DEF	69	68		p1664
 1936	World Cup	Duchí Siwöl	NIR	MID	68	67		p1746
@@ -27506,66 +27506,6 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Allskyärnskan	Erik Sundqvist	VAT	MID	80	79		p1187
 1936	Allskyärnskan	François Ducreux	VAT	DEF	71	70		p3896
 1936	Allskyärnskan	Kiromasa Kuroki	VAT	GK	74	73		p3902
-1936	Division d'Onor	Frédéric Anglade	BOR	MID	72	73		p0863
-1936	Division d'Onor	Fabrice Duquesnoy	BOR	DEF	73	74		p0852
-1936	Division d'Onor	Grégoire Sauveterre	BOR	MID	76	77		p0854
-1936	Division d'Onor	Hisao Tsukahara	BOR	MID	72	73		p5155
-1936	Division d'Onor	Xavier Montbrun	BOR	DEF	77	78		p0850
-1936	Division d'Onor	Aurèle Castelnau	BOR	DEF	77	76		p0851
-1936	Division d'Onor	Régis Chambonnet	BOR	FWD	74	73		p0859
-1936	Division d'Onor	Antòni Franceschetti	CAN	MID	76	77		p7079
-1936	Division d'Onor	Elek Schwartz	CAN	DEF	78	79		p7071
-1936	Division d'Onor	Franz Kekeiss	CAN	MID	75	76		p7076
-1936	Division d'Onor	Joan Cornilli	CAN	MID	74	75		p7077
-1936	Division d'Onor	Károly Kovács	CAN	MID	78	79		p7078
-1936	Division d'Onor	Maurici Torniaire	CAN	DEF	74	75		p7074
-1936	Division d'Onor	Andrieu Caleca	CAN	DEF	75	74		p7083
-1936	Division d'Onor	Josèp Beraudo	CAN	DEF	73	71		p7073
-1936	Division d'Onor	Loís Cler	CAN	MID	77	75		p7075
-1936	Division d'Onor	Zsolt Dobó	CAV	DEF	70	71		p5787
-1936	Division d'Onor	Emili Sauvaire	CAV	FWD	69	70		p7067
-1936	Division d'Onor	Saïd Ben-Aïssa	CAV	FWD	72	73		p7059
-1936	Division d'Onor	Andrieu Wilson	CAV	MID	74	73		p7058
-1936	Division d'Onor	Ferenc Győri	CAV	MID	72	71		p7057
-1936	Division d'Onor	Ramon Reboul	CAV	FWD	72	71		p7061
-1936	Division d'Onor	Joan Schnoeck	CAV	DEF	73	71		p7054
-1936	Division d'Onor	Humayun Piker	EOP	FWD	72	73		p1810
-1936	Division d'Onor	Renat Roque	EOP	DEF	71	72		p7090
-1936	Division d'Onor	Émile Pujol	EOP	MID	71	72		p7104
-1936	Division d'Onor	Antonin Bosc	EOP	DEF	74	75		p7091
-1936	Division d'Onor	Marcèl Causse	EOP	DEF	72	73		p7093
-1936	Division d'Onor	Moussa Ben-Kaddour	EOP	FWD	76	77		p7096
-1936	Division d'Onor	Andrieu Combes	EOP	GK	73	72		p7089
-1936	Division d'Onor	Franz Neubauer	EOP	MID	75	74		p7097
-1936	Division d'Onor	Periklis Voulgaris	EOP	DEF	71	70		p1413
-1936	Division d'Onor	Pèire Vernet	EOP	FWD	74	73		p7099
-1936	Division d'Onor	Marçal Vidiella	FCB	DEF	77	78		p0773
-1936	Division d'Onor	Aleix Fontcuberta	FCB	GK	78	79		p0780
-1936	Division d'Onor	Ansgar Vielhauer	FCB	MID	77	78		p0783
-1936	Division d'Onor	Gaku Ibusuki	FCB	FWD	80	81		p0779
-1936	Division d'Onor	Orkun Çeti̇n	FCB	MID	85	86		p1284
-1936	Division d'Onor	Wyatt Bradford	FCB	DEF	82	83		p1078
-1936	Division d'Onor	Ellison Hargrove	FCB	DEF	78	77		p0771
-1936	Division d'Onor	Nil Berenguer	FCB	MID	77	76		p0782
-1936	Division d'Onor	Stacho Buchta	FCB	FWD	82	81		p1429
-1936	Division d'Onor	Federico Soberon	FCB	DEF	76	74		p3268
-1936	Division d'Onor	Youssef Valverde	FCB	MID	82	80		p0775
-1936	Division d'Onor	Bastien Cavaillès	OM	MID	76	77		p0814
-1936	Division d'Onor	Enzo Gorlomi	OM	DEF	76	77		p0805
-1936	Division d'Onor	Sergei Smirnov	OM	DEF	80	81		p0803
-1936	Division d'Onor	Nabil Ouazzani	OM	MID	81	82		p0809
-1936	Division d'Onor	Roger Casadevall	OM	MID	76	77		p0815
-1936	Division d'Onor	Rachid Benyahia	OM	DEF	77	76		p0802
-1936	Division d'Onor	Théo Santini	OM	MID	77	76		p0807
-1936	Division d'Onor	Conan Neitzel	OM	MID	74	72		p0808
-1936	Division d'Onor	Bertrand Cayla	TOL	FWD	82	83		p7038
-1936	Division d'Onor	Enric Estève	TOL	FWD	73	74		p7037
-1936	Division d'Onor	Rachid Ben-Slimane	TOL	MID	79	80		p7033
-1936	Division d'Onor	Gaston Bories	TOL	MID	78	77		p7035
-1936	Division d'Onor	Miquèl Soulié	TOL	DEF	76	75		p7032
-1936	Division d'Onor	Hector Mallet	TOL	FWD	76	74		p7050
-1936	Division d'Onor	Loís Falguièras	TOL	MID	77	75		p7045
-1936	Division d'Onor	Léonard Peyre	TOL	MID	76	74		p7034
 1936	Livländische Liga	Albertas Kreickamas	ECH	DEF	72	73		p6932
 1936	Livländische Liga	Klaus Erhardt	ECH	DEF	73	74		p6919
 1936	Livländische Liga	Ernst Tiesenhausen	ECH	DEF	73	74		p1545
@@ -28009,11 +27949,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Club World Cup	Kerem Janabi	ECH	GK	73	72		p1651
 1936	Club World Cup	Natsuo Umezawa	ECH	MID	73	72		p5307
 1936	Club World Cup	Valdemārs Liepiņš	ECH	FWD	77	76		p1549
-1936	Club World Cup	Marçal Vidiella	FCB	DEF	78	79		p0773
-1936	Club World Cup	Youssef Valverde	FCB	MID	80	79		p0775
+1936	Club World Cup	Marçal Vidiella	FCB	DEF	77	78		p0773
+1936	Club World Cup	Youssef Valverde	FCB	MID	82	81		p0775
 1936	Club World Cup	Pau Puigcorbé	FCB	MID	81	79		p0777
-1936	Club World Cup	Stacho Buchta	FCB	FWD	81	79		p1429
-1936	Club World Cup	Wyatt Bradford	FCB	DEF	83	81		p1078
+1936	Club World Cup	Stacho Buchta	FCB	FWD	82	80		p1429
+1936	Club World Cup	Wyatt Bradford	FCB	DEF	82	80		p1078
 1936	Club World Cup	Pacha Pelka	FKQ	FWD	74	75		p7018
 1936	Club World Cup	Yuraq Rimachi	FKQ	DEF	72	71		p6764
 1936	Club World Cup	Harvey Payne	HAN	MID	77	76		p1157
@@ -28033,10 +27973,10 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Club World Cup	Oseas Mattsson	MLM	MID	76	75		p1202
 1936	Club World Cup	Wilhelm Wilhelmson	MLM	DEF	79	78		p3872
 1936	Club World Cup	Sōtarō Nagata	MLM	MID	76	74		p3265
-1936	Club World Cup	Nabil Ouazzani	OM	MID	82	83		p0809
+1936	Club World Cup	Nabil Ouazzani	OM	MID	81	82		p0809
 1936	Club World Cup	Octave Étienne	OM	FWD	75	76		p0816
-1936	Club World Cup	Sergei Smirnov	OM	DEF	81	82		p0803
-1936	Club World Cup	Bastien Cavaillès	OM	MID	77	76		p0814
+1936	Club World Cup	Sergei Smirnov	OM	DEF	80	81		p0803
+1936	Club World Cup	Bastien Cavaillès	OM	MID	76	75		p0814
 1936	Club World Cup	Olivier De Verley	OM	DEF	77	76		p0804
 1936	Club World Cup	Hjalmar Lindström	OT	FWD	86	87		p1191
 1936	Club World Cup	Spencer Jackson	OT	GK	77	78		p1068
@@ -28099,12 +28039,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Club World Shield	Francisco Alameda	ATO	DEF	83	81		p0930
 1936	Club World Shield	Vahid Lorestani	ATO	GK	86	84		p1358
 1936	Club World Shield	Ferdinand Dumas	AYA	MID	81	82		p1100
-1936	Club World Shield	Elek Schwartz	CAN	DEF	79	80		p7071
-1936	Club World Shield	Károly Kovács	CAN	MID	79	80		p7078
-1936	Club World Shield	Franz Kekeiss	CAN	MID	76	75		p7076
-1936	Club World Shield	Loís Cler	CAN	MID	75	74		p7075
+1936	Club World Shield	Elek Schwartz	CAN	DEF	78	79		p7071
+1936	Club World Shield	Károly Kovács	CAN	MID	78	79		p7078
+1936	Club World Shield	Franz Kekeiss	CAN	MID	75	74		p7076
+1936	Club World Shield	Loís Cler	CAN	MID	77	76		p7075
 1936	Club World Shield	Pèire Vandini	CAN	DEF	74	73		p7072
-1936	Club World Shield	Josèp Beraudo	CAN	DEF	71	69		p7073
+1936	Club World Shield	Josèp Beraudo	CAN	DEF	73	71		p7073
 1936	Club World Shield	Yeray Bengoetxea	CGV	MID	83	84		p0952
 1936	Club World Shield	Iñaki Larrañaga	CGV	DEF	75	76		p0946
 1936	Club World Shield	Beñat Oiarzabal	CGV	DEF	75	74		p0948
@@ -28208,11 +28148,11 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Club World Shield	Dénes Kender	SZT	DEF	71	69		p4195
 1936	Club World Shield	Walter Katona	SZT	MID	72	70		p4198
 1936	Club World Shield	Andrieu Lacombe	TOL	GK	77	78		p7029
-1936	Club World Shield	Léonard Peyre	TOL	MID	74	75		p7034
-1936	Club World Shield	Gaston Bories	TOL	MID	77	76		p7035
+1936	Club World Shield	Léonard Peyre	TOL	MID	76	77		p7034
+1936	Club World Shield	Gaston Bories	TOL	MID	78	77		p7035
 1936	Club World Shield	Jòrdi Cabrol	TOL	DEF	75	74		p7030
 1936	Club World Shield	Lucien-Marc Galtier	TOL	FWD	76	75		p7039
-1936	Club World Shield	Bertrand Cayla	TOL	FWD	83	81		p7038
+1936	Club World Shield	Bertrand Cayla	TOL	FWD	82	80		p7038
 1936	Club World Shield	Ansgar Kessler	TYN	GK	78	79		p2368
 1936	Club World Shield	Yassine Idrissi	TYN	MID	77	76		p6901
 1936	Club World Shield	Philip Klein	TYN	DEF	77	75		p2371
@@ -28248,7 +28188,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Nations League	Amaru Apaza Huanca	ANT	FWD	85	84		p6527
 1936	Nations League	Inti Mamani Quri	ANT	MID	82	81		p6523
 1936	Nations League	Ullanta Cusi	ANT	DEF	79	78		p6520
-1936	Nations League	Nabil Ouazzani	ARV	MID	83	84		p0809
+1936	Nations League	Nabil Ouazzani	ARV	MID	82	83		p0809
 1936	Nations League	Côme Delacroix	ARV	MID	83	82		p0758
 1936	Nations League	Pyrros Dimitrakopoulos	AST	MID	76	77		p1408
 1936	Nations League	Leonidas Stamatiou	AST	DEF	77	76		p1403
@@ -28256,12 +28196,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Nations League	Themistoklis Zervas	AST	MID	82	81		p1406
 1936	Nations League	Daulat Siregar	CAH	FWD	78	77		p1452
 1936	Nations League	Made Djelantik	CAH	FWD	77	76		p0041
-1936	Nations League	Ahmed Abdallah	CRS	MID	82	83		p6892
-1936	Nations League	Károly Kovács	CRS	MID	80	81		p7078
-1936	Nations League	Malik Oussekine	CRS	FWD	80	81		p6894
-1936	Nations League	Rachid Ben-Slimane	CRS	MID	80	79		p7033
-1936	Nations League	Elek Schwartz	CRS	DEF	80	78		p7071
-1936	Nations League	Pierre-Jean Gide	CRS	GK	81	79		p6895
+1936	Nations League	Ahmed Abdallah	IX	MID	82	83		p6892
+1936	Nations League	Károly Kovács	IX	MID	79	80		p7078
+1936	Nations League	Malik Oussekine	IX	FWD	80	81		p6894
+1936	Nations League	Rachid Ben-Slimane	IX	MID	79	78		p7033
+1936	Nations League	Elek Schwartz	IX	DEF	79	77		p7071
+1936	Nations League	Pierre-Jean Gide	IX	GK	81	79		p6895
 1936	Nations League	Callum Davies	ELV	DEF	78	79		p1142
 1936	Nations League	Ellis West	ELV	FWD	82	83		p2362
 1936	Nations League	Ivo Haldane	ELV	MID	89	88		p1145
@@ -28296,7 +28236,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	Nations League	Siegmund Stracke	PON	FWD	78	77		p0761
 1936	Nations League	Ivan Dolgorukiy	RUD	GK	84	85		p1220
 1936	Nations League	Vitali Korovin	RUD	DEF	78	79		p1223
-1936	Nations League	Sergei Smirnov	RUD	DEF	82	81		p0803
+1936	Nations League	Sergei Smirnov	RUD	DEF	81	80		p0803
 1936	Nations League	Lennart Sommar	SKJ	MID	82	83		p1199
 1936	Nations League	Rikard Storgård	SKJ	GK	78	79		p1193
 1936	Nations League	Erik Sundqvist	SKJ	MID	80	79		p1187
@@ -28376,16 +28316,16 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1937	World Cup Qualifiers	Irgen Mu	AXE	MID	56	55		p2073
 1937	World Cup Qualifiers	Linus Kitingan	CAH	DEF	79	80		p1445
 1937	World Cup Qualifiers	Raka Wijaya	CAH	GK	75	76		p1444
-1937	World Cup Qualifiers	Fethi Kateb	CNM	MID	66	67		p1766
-1937	World Cup Qualifiers	Hakim Zerguine	CNM	MID	68	67		p1768
+1937	World Cup Qualifiers	Fethi Kateb	ABB	MID	66	67		p1766
+1937	World Cup Qualifiers	Hakim Zerguine	ABB	MID	68	67		p1768
 1937	World Cup Qualifiers	Bartosz Jastrzębski	COR	MID	83	84		p1303
 1937	World Cup Qualifiers	Erik Záhorský	COR	DEF	77	78		p1302
 1937	World Cup Qualifiers	Peter Baláž	COR	DEF	81	82		p1300
-1937	World Cup Qualifiers	Ahmed Abdallah	CRS	MID	83	84		p6892
-1937	World Cup Qualifiers	Ramon Vidal	CRS	DEF	80	81		p6896
-1937	World Cup Qualifiers	Malik Oussekine	CRS	FWD	81	80		p6894
-1937	World Cup Qualifiers	Pierre-Jean Gide	CRS	GK	79	78		p6895
-1937	World Cup Qualifiers	Elek Schwartz	CRS	DEF	78	76		p7071
+1937	World Cup Qualifiers	Ahmed Abdallah	IX	MID	83	84		p6892
+1937	World Cup Qualifiers	Ramon Vidal	IX	DEF	80	81		p6896
+1937	World Cup Qualifiers	Malik Oussekine	IX	FWD	81	80		p6894
+1937	World Cup Qualifiers	Pierre-Jean Gide	IX	GK	79	78		p6895
+1937	World Cup Qualifiers	Elek Schwartz	IX	DEF	77	75		p7071
 1937	World Cup Qualifiers	Gimli Vanadzor	DEM	MID	73	74		p6512
 1937	World Cup Qualifiers	Tasâl Azsâlul'Abad	DEM	MID	70	71		p6516
 1937	World Cup Qualifiers	Bodruith Ithhêrdum	DEM	MID	75	74		p6501

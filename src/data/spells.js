@@ -84,7 +84,6 @@ export const MANAGER_HISTORY = [
   { side: "t0334", name: "Ōtase Threshers", spells: [["m0288", "1932"], ["m0061", NOV_1936]] },          // Kumagai; Tatara
   { side: "t0346", name: "Western Black Grizzlies", spells: [["m0300", "1932"], ["m0069", NOV_1936]] },  // Bowie; Argyros
   { side: "t0158", name: "Kalaraava JK", spells: [["m0126", "1932"], ["m0068", "cws/1936"]] },           // Erdős; von Schöning
-  { side: "t0417", name: "Tolosa FC", spells: [["m0170", "1937"]] },                                  // Onogi, at a club founded 25 November 2026
   // The 1936 close-season review (2 December 2026): boards sacked managers who clearly fell short, and the jobs they
   // left were filled from the free list, by poaching, or with a new man; each poached side hired in turn.
   { side: "t0128", name: "Prestune-Chicheham", spells: [["m0062", "1932"], ["m0077", CLOSE_1936]] },

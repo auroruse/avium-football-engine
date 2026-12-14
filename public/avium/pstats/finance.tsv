@@ -335,14 +335,6 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1935	2026-11-28T16:55:13.163Z	t0050	Universite Lutéce	staff	-1940000		books
 1935	2026-11-28T16:55:13.163Z	t0050	Universite Lutéce	ground	-6538000		books
 1935	2026-11-28T16:55:13.163Z	t0050	Universite Lutéce	ops	-18180000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	gate	6311000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	tv	17086000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	prize	4556000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	commercial	11846000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	wages	-18035000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	staff	-583000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	ground	-759000		books
-1936	2026-11-28T16:55:13.163Z	t0051	Stade Bordigal	ops	-5970000		books
 1935	2026-11-28T16:55:13.163Z	t0052	ARF Brulignon	gate	67311000		books
 1935	2026-11-28T16:55:13.163Z	t0052	ARF Brulignon	tv	14606000		books
 1935	2026-11-28T16:55:13.163Z	t0052	ARF Brulignon	prize	10623000		books
@@ -2479,14 +2471,6 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-28T16:55:13.163Z	t0415	Pamananqa Llaqta	staff	-674000		books
 1936	2026-11-28T16:55:13.163Z	t0415	Pamananqa Llaqta	ground	-1671000		books
 1936	2026-11-28T16:55:13.163Z	t0415	Pamananqa Llaqta	ops	-6345000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	gate	4883000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	tv	17086000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	prize	13668000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	commercial	12117000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	wages	-39709000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	staff	-698000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	ground	-586000		books
-1936	2026-11-28T16:55:13.163Z	t0417	Tolosa FC	ops	-7163000		books
 1936	2026-11-28T18:09:37.187Z	t0203	Spartak Kanagawa	fee	-95000000	p1506	auroruse
 1936	2026-11-28T18:09:37.187Z	t0211	Locomotive Fūchumachi	fee	95000000	p1506	auroruse
 1936	2026-11-28T18:09:37.187Z	t0218	Nikaidō Izumiya	fee	-76500000	p1747	auroruse
@@ -4984,42 +4968,6 @@ SEASON	DATE	TEAM	CLUB	LINE	AMOUNT	REF	BY
 1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-295000	admin	books
 1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-266000	staff	books
 1936	2026-11-30T22:54:03.870Z	t0364	Zoryansk Rangers	ops	-235000	travel	books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	gate	6624000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	tv	14092000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	prize	7046000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	commercial	6219000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	wages	-21359000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	staff	-1740000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ground	-795000		books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-1457000	matchday	books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-1866000	selling	books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-1691000	admin	books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-3327000	staff	books
-1936	2026-11-30T22:54:03.870Z	t0418	Cavares Olimpic	ops	-678000	travel	books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	gate	16098000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	tv	14092000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	prize	19444000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	commercial	8828000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	wages	-38592000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	staff	-942000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ground	-1449000		books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-3542000	matchday	books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-2648000	selling	books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-2683000	admin	books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-4350000	staff	books
-1936	2026-11-30T22:54:03.870Z	t0419	AS Canas	ops	-1127000	travel	books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	gate	12793000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	tv	14092000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	prize	2349000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	commercial	6332000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	wages	-23663000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	staff	-1598000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ground	-1795000		books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-2814000	matchday	books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-1900000	selling	books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-1315000	admin	books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-3681000	staff	books
-1936	2026-11-30T22:54:03.870Z	t0420	Estadi Olimpic de Pestelliére	ops	-642000	travel	books
 1936	2026-12-01T22:38:01.290Z	t0124	Winscor FC	fee	-15000000	p0822	auroruse
 1936	2026-12-01T22:38:01.290Z	t0049	RC Carnelune	fee	15000000	p0822	auroruse
 1936	2026-12-01T22:38:33.600Z	t0124	Winscor FC	fee	-16000000	p1158	auroruse
