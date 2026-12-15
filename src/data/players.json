@@ -10328,7 +10328,7 @@
 {"id":"p10414","name":"Maoxun NONG","nat":"GUA","ovr":69,"born":"1896-09-08","pos":["CM","DM"],"retired":true},
 {"id":"p10415","name":"Guoxian SHANG","nat":"GUA","ovr":74,"born":"1897-07-08","pos":["ST"],"retired":true},
 {"id":"p10416","name":"Haolei QIAO","nat":"GUA","ovr":70,"born":"1897-02-03","pos":["ST","LW"],"retired":true},
-{"id":"p10417","name":"Changfa HU","nat":"GUA","ovr":76,"born":"1899-01-01","pos":["DM"],"retired":true},
+{"id":"p10417","name":"Changfa HU","nat":"GUA","ovr":76,"born":"1899-01-01","pos":["DM"],"badges":["firsttouch","manon:1","drives:1","heavytouch"]},
 {"id":"p10418","name":"Hanping TONG","nat":"GUA","ovr":70,"born":"1899-07-20","pos":["LB"],"retired":true},
 {"id":"p10419","name":"Yingjie XU","nat":"GUA","ovr":69,"born":"1899-05-23","pos":["LW"],"retired":true},
 {"id":"p10420","name":"Junzhi DIAN","nat":"GUA","ovr":67,"born":"1900-09-13","pos":["AM"],"retired":true},
