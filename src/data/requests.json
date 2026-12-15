@@ -1040,41 +1040,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "8e4b4979",
-  "kind": "deal",
-  "team": "t0199",
-  "teamName": "Beining Zhonghang",
-  "sides": [
-   "t0199",
-   "t0473"
-  ],
-  "names": {
-   "t0199": "Beining Zhonghang",
-   "t0473": "CD Monteblanco"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0849",
-    "to": "t0199",
-    "fee": 2100000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0473": [
-    "redeguaicurus-stack"
-   ]
-  },
-  "locks": [
-   "p:p0849"
-  ],
-  "note": "Offseason window 1937: 11.1 better at GK as the scouts read him (76.1)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "298a5418",
   "kind": "deal",
   "team": "t0198",
