@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Avium Football Engine</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <style>*,*::before,*::after{box-sizing:border-box;}html,body{overflow:hidden;}body{margin:0;background:#0a0f0c;}</style>
+    <!-- The entrance (src/Shell.tsx, Intro) is decided before the first paint, so the page never shows before it. Only the
+         top page plays it; a universe's frame (?universe=) does not. -->
+    <script>if (!/[?&]universe=/.test(location.search)) document.documentElement.classList.add('intro')</script>
+    <style>html.intro body{background:#000}*,*::before,*::after{box-sizing:border-box;}html,body{overflow:hidden;}body{margin:0;background:#0a0f0c;}</style>
   </head>
   <body>
     <div id="root"></div>

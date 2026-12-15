@@ -9,6 +9,7 @@
 // it is in ("?world=arterra", else Avium) and is handed to that frame ({ type: "go" }). A frame asks for the other
 // universe with { type: "universe", to }. The last universe open is remembered in this browser.
 import { useEffect, useRef, useState } from "react";
+import markUrl from "./header.png";
 
 type World = "avium" | "arterra";
 // The build this shell is, on each frame's address, so a frame is never an older page than the shell (src/main.tsx).
@@ -55,6 +56,34 @@ const fitOf = (): Fit => {
 };
 const remembered = (): World => { try { return localStorage.getItem(KEY) === "arterra" ? "arterra" : "avium"; } catch { return "avium"; } };
 
+// THE ENTRANCE, a loading screen (user, 15 December 2026: "have the Engine use the same loading screen as the Anthology and
+// Atlas"; src/scripts/intro.js there, src/intro.ts in the Atlas): black, the wordmark, and a hairline bar under it that fills
+// as the first universe's copy loads and draws. It lasts as long as that takes, never less than MIN_HOLD; then it waits DELAY
+// and fades. It plays when the page is opened, never when a universe is switched to in Settings. The copy says it has drawn
+// with { type: "ready" } (App.tsx).
+const MIN_HOLD = 1000, MAX_WAIT = 8000, DELAY = 350, FADE = 450;
+function Intro({ progress, ready, done }: { progress: number; ready: boolean; done: () => void }) {
+  const [shown, setShown] = useState(false), [held, setHeld] = useState(false), [late, setLate] = useState(false), [fade, setFade] = useState(false);
+  const bar = useRef(0); if (progress > bar.current) bar.current = Math.min(1, progress);   // the bar only moves forward
+  useEffect(() => {
+    const a = setTimeout(() => setHeld(true), MIN_HOLD), b = setTimeout(() => setLate(true), MAX_WAIT), c = setTimeout(done, 12000);
+    return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); };
+  }, []);
+  const go = held && (ready || late);
+  useEffect(() => {
+    if (!go) return;
+    const a = setTimeout(() => setFade(true), DELAY), b = setTimeout(done, DELAY + FADE);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [go]);
+  return (
+    <div className="intro-ui" style={{ opacity: fade ? 0 : 1, transition: `opacity ${FADE}ms ease` }}>
+      <div className="logo">
+        <img alt="Avium Football Engine" src={markUrl} style={{ opacity: shown ? 1 : 0 }} ref={el => { if (el && !shown) el.decode().catch(() => {}).then(() => setShown(true)); }} />
+        <div className="bar"><i style={{ transform: `scaleX(${go ? 1 : bar.current})` }} /></div>
+      </div>
+    </div>);
+}
+
 export default function Shell() {
   const boot = useRef<{ world: World; hash: string } | null>(null);
   if (!boot.current) { const h = window.location.hash, w = worldOfHash(h) || remembered(); boot.current = { world: w, hash: bare(h) ? HOME[w] : h }; }
@@ -66,6 +95,9 @@ export default function Shell() {
   const first = useRef<Partial<Record<World, string>>>({ [boot.current.world]: boot.current.hash });
   const activeRef = useRef(active); activeRef.current = active;
   const [fit, setFit] = useState<Fit>(fitOf);
+  const [entering, setEntering] = useState(() => document.documentElement.classList.contains("intro"));
+  const [framed, setFramed] = useState(false), [drawn, setDrawn] = useState(false);
+  const endIntro = () => { setEntering(false); document.documentElement.classList.remove("intro"); };
   useEffect(() => {
     const on = () => setFit(f => { const n = fitOf(); return f && n && f.s === n.s && f.w === n.w && f.h === n.h ? f : n; });
     on();
@@ -87,6 +119,7 @@ export default function Shell() {
       if (e.origin !== window.location.origin || !m || m.afe !== true || !WORLDS.includes(m.world)) return;
       const w = m.world as World;
       if (e.source !== frames.current[w]?.contentWindow) return;
+      if (m.type === "ready" && w === boot.current!.world) setDrawn(true);
       if (m.type === "hello") say(w, { type: "active", on: w === activeRef.current });
       if (m.type === "route" && typeof m.hash === "string") {
         at.current[w] = m.hash;
@@ -119,11 +152,12 @@ export default function Shell() {
   }, [active, loaded]);
 
   return (<>
+    {entering && <Intro progress={drawn ? 1 : framed ? 0.6 : 0.15} ready={drawn} done={endIntro} />}
     {loaded.map(w => (
       <iframe key={w} ref={el => { frames.current[w] = el; }} title={`${NAME[w]} Football Engine`}
         src={`${window.location.pathname}?universe=${w}${BUILD ? `&v=${BUILD}` : ""}${first.current[w] || HOME[w]}`}
         allow="fullscreen; clipboard-read; clipboard-write" allowFullScreen
-        onLoad={() => { say(w, { type: "active", on: w === activeRef.current }); if (w === activeRef.current) { try { frames.current[w]?.contentWindow?.focus(); } catch {} } }}
+        onLoad={() => { if (w === boot.current!.world) setFramed(true); say(w, { type: "active", on: w === activeRef.current }); if (w === activeRef.current) { try { frames.current[w]?.contentWindow?.focus(); } catch {} } }}
         // The copy not on screen keeps its size, so nothing in it lays out again on the way back; it is only unseen.
         style={{ position: "fixed", left: 0, top: 0, border: 0, display: "block",
                  ...(fit ? { width: fit.w, height: fit.h, transform: `scale(${fit.s})`, transformOrigin: "0 0" } : { width: "100%", height: "100%" }),

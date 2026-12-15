@@ -8088,6 +8088,8 @@ function AtlasMap({ pins, card, onOpen, focus, radius = 10, ver = ATLAS_HERE.til
 }
 export default function App() {
   const [tab, setTab] = useState("leagues");
+  // The shell's entrance lifts once this copy has drawn (src/Shell.tsx, Intro).
+  useEffect(() => { const r = requestAnimationFrame(() => requestAnimationFrame(() => shellSay({ type: "ready" }))); return () => cancelAnimationFrame(r); }, []);
   const [uiTheme, setUiTheme] = useState(() => { if (!THEMES_ENABLED) return UI_THEME_DEFAULT; try { const v = localStorage.getItem(ukey("avium-theme")); return UI_THEME_IDS.has(v) ? v : (!ARTERRA && OLD_THEMES[v]) || UI_THEME_DEFAULT; } catch { return UI_THEME_DEFAULT; } });
   useEffect(() => { if (!THEMES_ENABLED) return; try { localStorage.setItem(ukey("avium-theme"), uiTheme); } catch {} }, [uiTheme]);
   // THE UNIVERSE (the top of this file, WORLD): this copy of the app is one universe's, and holds nothing of the other.
