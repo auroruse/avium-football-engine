@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
+import { matte } from './matte.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FACE = { N: 500, cx: 0.5, cy: 0.486, w: 0.452 };       // src/imgnorm.js
@@ -59,7 +60,7 @@ if (flag('--check')) {
 }
 if (!files.length) { console.error('Which pictures? (or --check)'); process.exit(1); }
 
-// The subject on its own, cleaned: a mask's loose specks and soft fringe are what shows as a halo on a dark card.
+// The subject on its own, cleaned: specks the mask left apart from him are dropped (the edge itself is scripts/matte.mjs's).
 async function clean(buffer, size) {
   const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true }), { width: W, height: H } = info, n = W * H;
   const seen = new Uint8Array(n), keep = new Uint8Array(n), stack = [], comps = [];
@@ -73,9 +74,7 @@ async function clean(buffer, size) {
   const biggest = Math.max(0, ...comps.map((c) => c.length));
   for (const c of comps) if (c.length >= Math.max(biggest * 0.02, n * 0.002)) for (const j of c) keep[j] = 1;
   const alpha = Buffer.alloc(n); for (let i = 0; i < n; i++) alpha[i] = keep[i] ? data[i * 4 + 3] : 0;
-  // smooth the edge, then pull it in a little: a soft fringe is mostly the old backdrop
-  const soft = await sharp(alpha, { raw: { width: W, height: H, channels: 1 } }).blur(0.6).linear(1.35, -0.2 * 255).extractChannel(0).raw().toBuffer();
-  for (let i = 0; i < n; i++) data[i * 4 + 3] = Math.min(data[i * 4 + 3], soft[i]);
+  for (let i = 0; i < n; i++) data[i * 4 + 3] = alpha[i];
   return sharp(data, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
 }
 const hasAlpha = async (f) => { const { data, info } = await sharp(f).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); let t = 0; for (let i = 3; i < data.length; i += 4) if (data[i] < 250) t++; return t / (info.width * info.height) > 0.05; };
@@ -101,9 +100,20 @@ for (const f of files) {
   if (fs.existsSync(to) && !flag('--replace')) { console.log(`already there, not written (--replace to replace): ${name}`); continue; }
   const { w, h, face } = s, ideal = Math.round(face.w / FACE.w), side = Math.min(ideal, w, h);
   const left = Math.round(Math.max(0, Math.min(w - side, face.x + face.w / 2 - FACE.cx * side))), top = Math.round(Math.max(0, Math.min(h - side, face.y + face.h / 2 - FACE.cy * side)));
-  const subject = fs.existsSync(lifted[f] || '') ? lifted[f] : null, from = subject || (await hasAlpha(f) || flag('--keep-background') ? await sharp(f).rotate().png().toBuffer() : upright[f]);
-  let cut = await sharp(from).extract({ left, top, width: side, height: side }).resize(FACE.N, FACE.N, { kernel: 'lanczos3' }).png().toBuffer();
-  if (subject || await hasAlpha(f)) cut = await clean(cut);
+  const subject = fs.existsSync(lifted[f] || '') ? lifted[f] : null, region = { left, top, width: side, height: side };
+  let cut;
+  if (subject) {
+    // matted at up to 1000 px from the picture itself, the mask serving only as its outline, then brought down to the frame
+    const S = Math.min(side, 1000), shape = { width: S, height: S, fit: 'fill', kernel: 'lanczos3' };
+    const rgb = await sharp(upright[f]).extract(region).resize(shape).removeAlpha().raw().toBuffer();
+    const mask = await sharp(subject).extract(region).resize(shape).ensureAlpha().extractChannel(3).raw().toBuffer();
+    cut = await sharp(matte(rgb, mask, S, S), { raw: { width: S, height: S, channels: 4 } }).resize(FACE.N, FACE.N, { kernel: 'lanczos3' }).png().toBuffer();
+    cut = await clean(cut);
+  } else {
+    const transparent = await hasAlpha(f), from = transparent || flag('--keep-background') ? await sharp(f).rotate().png().toBuffer() : upright[f];
+    cut = await sharp(from).extract(region).resize(FACE.N, FACE.N, { kernel: 'lanczos3' }).png().toBuffer();
+    if (transparent) cut = await clean(cut);
+  }
   fs.writeFileSync(to, cut);
   const after = asFraction(find([to])[to]);
   if (after && !out) faces[`${world}/${name}`] = after;
