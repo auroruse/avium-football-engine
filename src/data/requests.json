@@ -2591,5 +2591,23 @@
    "p:p7988",
    "m:m0047"
   ]
+ },
+ {
+  "by": "SwiftorArrow",
+  "at": "2026-12-17T14:50:58.734Z",
+  "approved": [],
+  "id": "e87de741",
+  "kind": "details",
+  "team": "t0452",
+  "teamName": "Slottsstadens BK",
+  "patch": {
+   "code": "KNS"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
