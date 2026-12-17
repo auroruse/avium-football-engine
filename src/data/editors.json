@@ -1,24 +1,9 @@
 {
   "overseers": ["auroruse"],
   "editors": {
-    "auroruse": ["NCH"],
-    "that1sealguy": ["ESU"],
-    "zezelandnationstates-hash": ["KAR", "KFK", "KKM"],
-    "GeneralVarah": ["VAR"],
-    "mrrv533-creator": ["ALE"],
-    "SwiftorArrow": ["SKJ"],
-    "michaelnguyen2803": ["AUR", "GAI"],
-    "khanategolden-tech": ["SHI"],
-    "Aetheryis": ["COR"],
-    "Foxomexray": ["EIV"],
-    "the-giathster": ["GIA"],
-    "Maciejosss": ["SYL"],
-    "demaruzipatriot": ["DEM"],
-    "macaroniatmine": ["SAL"],
-    "El-Prinz": ["PER"],
-    "cornafiable": ["ANT"],
+    "zezelandnationstates-hash": ["KFK", "KKM"],
+    "michaelnguyen2803": ["AUR"],
     "waffledogefern": ["GOA"],
-    "redeguaicurus-stack": ["MSK"],
     "Annoyingrealm": ["PON"]
   },
   "clubs": {

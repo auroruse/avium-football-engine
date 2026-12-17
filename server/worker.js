@@ -38,6 +38,7 @@ import { FINANCE_FILE, LOANS_FILE, balancesOf, booksSet, dumpLedger, parseLedger
 import { valueContext, valueInputs, valueOf } from "../src/data/value.js";
 import { sheetsFromRecords } from "../src/data/sheets.js";
 import { owns, planSave, scopeOf, settleMany, settleRequest } from "../src/data/rules.js";
+import { ACCOUNTS_URL, NATIONS_URL, accountsFrom, codesFrom, withWriters, writersFrom } from "../src/data/writers.js";
 import { sidesMoved, spellStamp, withSpells } from "../src/data/spells.js";
 import { seasonTsv } from "../src/data/seasonfile.js";
 import { DRAFT_FILE, currentDraft, dumpDrafts, pickDue, ratingBoard, runDraft, startDraft, steerDraft } from "../src/data/collegedraft.js";
@@ -201,6 +202,23 @@ async function tradeLog(env, head, rec, next, by, money = []) {
   }
   return out;
 }
+// WHO WRITES FOR WHICH AVIUM NATION (src/data/writers.js): the Talopedia's list and the Atlas's addresses, read from their
+// main and kept a minute (GitHub's raw copy can itself be up to five minutes old). When they cannot be read, the last good
+// read stands, however old; with none yet, the answer is a 503, never every writer stripped of their nations.
+let writers = null;
+async function writersOf(env) {
+  if (writers && writers.until > Date.now()) return writers.list;
+  try {
+    const get = async (u) => { const r = await fetch(u, { headers: { "User-Agent": UA } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); };
+    const [a, n] = await Promise.all([get(ACCOUNTS_URL), get(NATIONS_URL)]);
+    writers = { list: writersFrom(accountsFrom(a), codesFrom(n)), until: Date.now() + 60_000 };
+    return writers.list;
+  } catch (e) {
+    if (writers) { console.warn("writers list unreadable, keeping the last read:", e?.message); writers.until = Date.now() + 60_000; return writers.list; }
+    throw Object.assign(new Error("Writers List Unavailable"), { status: 503 });
+  }
+}
+const editorsOf = async (env, eds) => withWriters(eds, await writersOf(env));
 async function readMain(env) {
   const S = storeOf(env);
   const head = S ? "d1:" + (await S.current()).ver : await mainHead(env);
@@ -208,7 +226,7 @@ async function readMain(env) {
   const [players, managers, teams, sheets, editors, requests, leagues, drafts, activity, loans] = await Promise.all(["players", "managers", "teams", "sheets", "editors"]
     .map(f => readJson(env, head, `src/data/${f}.json`)).concat(readJson(env, head, "src/data/requests.json", []), readJson(env, head, "src/data/leagues.json", []),
       readJson(env, head, DRAFT_FILE, []), readJson(env, head, ACTIVITY_FILE, []), readJson(env, head, LOANS_FILE, [])));
-  return { head, tree, rec: { players, managers, teams, sheets, leagues }, editors, requests, drafts, activity, loans };
+  return { head, tree, rec: { players, managers, teams, sheets, leagues }, editors: await editorsOf(env, editors), requests, drafts, activity, loans };
 }
 
 // THE ACTIVITY LOG'S FILES (src/data/activity.js): the live log, and any month of the archive the oldest entries roll into.
@@ -679,7 +697,7 @@ async function handle(req, env, ctx) {
 
   const login = await who(req, env);
   if (!login) return json({ error: "Sign in first" }, 401);
-  if (path === "/me") return json(scopeOf(await readOne(env, "src/data/editors.json"), login));
+  if (path === "/me") return json(scopeOf(await editorsOf(env, await readOne(env, "src/data/editors.json")), login));
 
   if (path === "/save" && req.method === "POST") {
     const { cart } = await body(req);

@@ -4,6 +4,9 @@ import headerImg from "./header.png";
 // vite.config.js. Adding a photograph is the whole job; there is no list to update.
 import { STADIUM_IMAGES, STADIUM_EXT, STADIUM_IMAGES_ARTERRA, STADIUM_EXT_ARTERRA, PHOTO_WEBP } from "virtual:stadium-images";
 import { PSTATS_FILES, PSTATS_FILES_ARTERRA } from "virtual:pstats";
+// Who writes for which Avium nation, from the Talopedia (src/data/writers.js), laid into editors.json wherever it is read.
+import { WRITERS } from "virtual:writers";
+import { withWriters } from "./data/writers.js";
 // THE PLAYERS, MANAGERS AND TEAMS (src/data): one record a person, squads as links to players. Written back out as
 // the preset sheets just below the imports, and parsed exactly as the files were.
 import playersRec from "./data/players.json";
@@ -169,7 +172,7 @@ const finM = (v, sign) => { if (v == null) return "\u2013"; const a = Math.abs(v
 const FIN_CLR = { gate: "#81a1c1", tv: "#b48ead", prize: "#ebcb8b", commercial: "#8fbcbb", wages: "#bf616a", staff: "#d08770", ground: "#8a9ab0", ops: "#5e6f88" };
 let LIVE = (globalThis as any).__aviumLive || null;
 let RAW = applyLive(RAW_BUILT, LIVE);
-let EDITORS = RAW.editors;
+let EDITORS = withWriters(RAW.editors, WRITERS);
 const recordsOf = (raw) => scopeRecords({ players: raw.players, managers: raw.managers, teams: raw.teams, sheets: raw.sheets, leagues: raw.leagues }, WORLD);
 // This universe's records, out of them all (src/data/worlds.js): everything below is built from these.
 const RECORDS_BUILT = recordsOf(RAW);
@@ -11017,7 +11020,7 @@ export default function App() {
         const trades = liveText(d, "trades/" + WORLD), tradesWas = liveText(LIVE, "trades/" + WORLD);
         const books = liveText(d, "finance/" + WORLD), booksWas = liveText(LIVE, "finance/" + WORLD);
         const raw = applyLive(RAW_BUILT, d);
-        LIVE = d; RAW = raw; EDITORS = raw.editors; BUILT_NOW = recordsOf(raw);
+        LIVE = d; RAW = raw; EDITORS = withWriters(raw.editors, WRITERS); BUILT_NOW = recordsOf(raw);
         const base = baseOver(BUILT_NOW);
         recBaseRef.current = base; setRecBase(base); showRecords(applyDraft(base, draftRef.current));
         if (trades != null && trades !== tradesWas) setPstats(p => (p ? { ...p, trades: parseTrades(trades) } : p));

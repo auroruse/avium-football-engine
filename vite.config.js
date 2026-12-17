@@ -6,6 +6,7 @@ import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { WORLDS, hasArchive, pstatsFiles, pstatsIndex } from './scripts/pstats-index.mjs'
 import { fileURLToPath } from 'node:url'
+import { ACCOUNTS_URL, NATIONS_URL, accountsFrom, codesFrom, writersFrom } from './src/data/writers.js'
 
 // WHICH STADIUMS HAVE A PHOTOGRAPH, read off the directory instead of typed out by hand. The list
 // is a predicate in half a dozen places -- whether a venue card draws a picture, whether a row in
@@ -152,8 +153,34 @@ const localBuilt = () => {
   catch { return null; }
 };
 const built = localBuilt();
+
+// WHO WRITES FOR WHICH AVIUM NATION (src/data/writers.js), as `import { WRITERS } from 'virtual:writers'`: the
+// Talopedia's list and the Atlas's addresses read from their main once when the build or the dev server starts. With no
+// network, or when main's copy fails its check, a checkout of each beside this one stands in, with a warning; with neither the build stops rather than ship
+// an app that leaves every writer out.
+const WID = 'virtual:writers'
+const sibling = (rel) => path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', rel)
+async function readList(url, local, parse) {
+  try { const r = await fetch(url, { signal: AbortSignal.timeout(10_000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return parse(await r.text()) }
+  catch (e) {
+    if (!fs.existsSync(local)) throw new Error(`Could not read ${url}: ${e.message}`)
+    console.warn(`[writers] ${url} could not be read (${e.message}); using ${local}`)
+    return parse(fs.readFileSync(local, 'utf8'))
+  }
+}
+const writersModule = () => {
+  let list = null
+  const read = async () => writersFrom(await readList(ACCOUNTS_URL, sibling('the-talopedia/src/lib/accounts.json'), accountsFrom),
+    await readList(NATIONS_URL, sibling('avium-atlas/src/data/nations.tsv'), codesFrom))
+  return {
+    name: 'writers',
+    async buildStart() { list = await read() },
+    resolveId: (id) => (id === WID ? '\0' + WID : null),
+    async load(id) { if (id !== '\0' + WID) return null; list ||= await read(); return `export const WRITERS = ${JSON.stringify(list)};` },
+  }
+}
 export default defineConfig({
   define: { __ENGINE_HASH__: JSON.stringify(engineHash()), __PSTATS_URL__: JSON.stringify(process.env.PSTATS_URL || ''), ...(built ? { 'import.meta.env.VITE_BUILT_SHA': JSON.stringify(built) } : null) },
-  plugins: [react(), stadiumManifest(), pstatsManifest(), buildStamp(), webpCopies()],
+  plugins: [react(), stadiumManifest(), pstatsManifest(), writersModule(), buildStamp(), webpCopies()],
   base: './',
 })

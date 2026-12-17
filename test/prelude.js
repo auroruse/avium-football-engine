@@ -19,6 +19,7 @@ import { cartItems, withoutItem } from "../src/data/cart.js";
 import { fetchAtlas } from "../src/data/atlas.js";
 // The universe a copy of the app is (App.tsx, WORLD): the harnesses are Avium's.
 import { WORLD_NAME, scopeRecords } from "../src/data/worlds.js";
+import { withWriters } from "../src/data/writers.js";
 // (ageOf: attachRecords reads it at module scope for each man's age; the long-injury calendar for the season's stats sheet.)
 import { ageOf, icNow, setClockWorld } from "../src/data/icclock.js";
 import { LONG_HEAD, LONG_SLOTS, LONG_YEAR, longBack, longMiss, longPlaceOfFile, longPlaceOfName, longSpan, parseLongBlock } from "../src/data/longout.js";
@@ -57,6 +58,9 @@ const STADIUM_IMAGES = (() => {
   return existsSync(d) ? readdirSync(d).filter(f => /\.(jpe?g)$/i.test(f))
     .map(f => f.replace(/\.(jpe?g)$/i, "").normalize("NFC")).sort() : [];
 })();
+
+// virtual:writers is stripped with the imports too: the harnesses sign nobody in.
+const WRITERS = {};
 
 // Same story as STADIUM_IMAGES: virtual:pstats is stripped with the imports, so the harness
 // reads the directory itself.
