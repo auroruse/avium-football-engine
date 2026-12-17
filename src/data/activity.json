@@ -1,4 +1,5 @@
 [
+{"id":"0d72fdd3","by":"redeguaicurus-stack","at":"2026-12-17T23:10:48.587Z","what":"save","changes":[{"kind":"teams","id":"t0473","name":"CD Monteblanco","field":"squad","from":[null,"p5532","p1610","p1611","p2484","p1626","p3657","p3870","p3866","p3541","p7086",null,null,null,null,null,null,null,null,null,null,null],"to":["p7029","p5532","p1610","p1611","p2484","p1626","p3657","p3870","p3866","p3541","p7086",null,null,null,null,null,null,null,null,null,null,null]}]},
 {"id":"15dc0fad","by":"SwiftorArrow","at":"2026-12-17T14:50:58.734Z","what":"save","changes":[{"kind":"teams","id":"t0452","name":"Slottsstadens BK","field":"name","from":"Slottsstadens BK","to":"Kronåsen FK"}]},
 {"id":"ef11ab9f","by":"SwiftorArrow","at":"2026-12-17T14:47:55.353Z","what":"save","changes":[{"kind":"teams","id":"t0261","name":"Jyllands FF","field":"name","from":"Jyllands FF","to":"Jylland FF"}]},
 {"id":"00cf1d89","by":"SwiftorArrow","at":"2026-12-17T14:47:13.241Z","what":"save","changes":[{"kind":"teams","id":"t0451","name":"Skyärnia AIK","field":"name","from":"Skyärnia AIK","to":"Skyärnias IK"}]},
