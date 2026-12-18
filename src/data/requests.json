@@ -2591,5 +2591,28 @@
    "p:p7988",
    "m:m0047"
   ]
+ },
+ {
+  "by": "waffledogefern",
+  "at": "2026-12-18T21:56:30.379Z",
+  "approved": [],
+  "id": "bd49d847",
+  "kind": "new",
+  "what": "managers",
+  "teamName": "Sergei KURCHATOV",
+  "rec": {
+   "name": "Sergei KURCHATOV",
+   "nat": "GOA",
+   "born": "2001-10-21",
+   "style": "possession",
+   "ovr": 89,
+   "what": "managers"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
