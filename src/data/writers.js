@@ -38,13 +38,13 @@ export function writersFrom(accounts, codes) {
 }
 
 // editors.json with the Talopedia's writers laid into "editors": each account keeps its own nations and gains the
-// Talopedia's. Logins are matched without case; an account already in editors.json keeps its spelling there.
+// Talopedia's, which come first (the app's "Your Nation" is the first, and the Talopedia only ever names a full nation, never a colony). Logins are matched without case; an account already in editors.json keeps its spelling there.
 export function withWriters(editors, writers) {
   const book = { ...(editors?.editors || {}) }, key = new Map(Object.keys(book).map(u => [u.toLowerCase(), u]));
   for (const [login, codes] of Object.entries(writers || {})) {
     const k = key.get(login.toLowerCase()) ?? login;
     key.set(login.toLowerCase(), k);
-    book[k] = [...new Set([...(book[k] || []), ...codes])];
+    book[k] = [...new Set([...codes, ...(book[k] || [])])];
   }
   return { ...(editors || {}), editors: book };
 }
