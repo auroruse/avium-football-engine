@@ -1,4 +1,5 @@
 [
+{"id":"af93549f","by":"waffledogefern","at":"2026-12-18T21:44:05.116Z","what":"save","changes":[{"kind":"teams","id":"t0038","name":"Goanya","field":"manager","from":"m0037","to":null}]},
 {"id":"171224ad","by":"auroruse","at":"2026-12-18T16:53:34.627Z","what":"save","changes":[{"kind":"players","id":"p5382","name":"Gorō TAGUCHI","field":"badges","from":["quickstep:1","drives:1","losesman:1"],"to":["interceptor","spills"]}]},
 {"id":"c582d922","by":"auroruse","at":"2026-12-18T16:53:07.568Z","what":"save","changes":[{"kind":"players","id":"p5366","name":"Margiris RADVILA","field":"badges","from":["quickrelease:2"],"to":["shotstopper:2"]}]},
 {"id":"e8d83908","by":"auroruse","at":"2026-12-18T16:52:55.130Z","what":"save","changes":[{"kind":"players","id":"p5378","name":"Ginzō TAKAHASHI","field":"badges","from":["drives:2","ballwatcher:1"],"to":["interceptor:2","ballwatcher:1"]}]},
