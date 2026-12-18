@@ -10915,6 +10915,8 @@ export default function App() {
     return m; }, [curRecs, drafts]);
   HIDDEN.men = hiddenMen; HIDDEN.see = overseer;
   const collegeNames = useMemo(() => collegeLeagues(curRecs.leagues), [curRecs]);
+  // A college side's own rating, and its lines, show to the overseer alone (DESIGN.md, The ANCC; the user, 18 December 2026).
+  const hidTeam = (t) => !overseer && !!t && collegeNames.has(t.league);
   const draftNow = useMemo(() => currentDraft(drafts), [drafts]);
   const draftMine = useMemo(() => (!draftNow || overseer || scope.role !== "editor" ? []
     : [...new Set(draftNow.picks.map(p => p.club).filter(Boolean))].filter(k => { const t = curRecs.teams.find(x => teamKey(x) === k); return !!t && owns(scope, t); })),
@@ -14039,7 +14041,7 @@ export default function App() {
       <div className="ux-card">
         <div className="ux-card-top" style={{ ["--k1"]: k1, ["--k2"]: k2 }}>
           {photo && <StadiumImg name={st} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 0, border: "none" }} />}
-          <span className="ux-card-rtg">{uxBadge(t.skill)}</span>
+          <span className="ux-card-rtg">{!hidTeam(t) && uxBadge(t.skill)}</span>
         </div>
         <span className="ux-card-crest"><TeamCrest team={t} size={52} /></span>
         <div className="ux-card-id">
@@ -15989,7 +15991,7 @@ export default function App() {
                   <td><span className="ux-fx">{stripVenue(r.location || "") || "–"}</span></td>
                   <td><span className="ux-fx">{stripVenue(r.stadium || "") || "–"}</span></td>
                   <td><span className={"ux-fx" + (m ? "" : " ux-dim")}>{m ? fullDisplayName(m.name) : "Vacant"}</span></td>
-                  <td className="ux-c">{tm && uxBadge(tm.skill)}</td>
+                  <td className="ux-c">{tm && !hidTeam(tm) && uxBadge(tm.skill)}</td>
                 </tr>); })}</tbody></table></div>), true)}
           <div className="ux-col ux-ed-side">
             {uxPanel("Pyramid", null, (
@@ -19684,9 +19686,9 @@ export default function App() {
                   </div>
                 </div></section>
               {/* The side's rating, then its eleven by line and its bench, as Play Match compares them (uxLinesOf). */}
-              <section className="ux-psec"><h3 className="ux-psec-h">Strength</h3>
+              {!hidTeam(t) && <section className="ux-psec"><h3 className="ux-psec-h">Strength</h3>
                 <div className="ux-pstr">{[["OVR", t.skill], ...["ATT", "MID", "DEF", "BENCH"].map(l => [l, lines[l]])].map(([l, v]) => (
-                  <div key={l}><OvrBadge v={v} /><span>{l}</span></div>))}</div></section>
+                  <div key={l}><OvrBadge v={v} /><span>{l}</span></div>))}</div></section>}
               <section className="ux-psec"><h3 className="ux-psec-h">{"Age & Value"}</h3>
                 <div className="ux-strip ux-pfig">
                   <div><b style={mono}>{sqFacts.age != null ? sqFacts.age.toFixed(1) : "–"}</b><span>Average Age</span></div>
@@ -20036,7 +20038,7 @@ export default function App() {
         </div>);
     };
     // The rating badge at the row's height: the small one's face on a 14 px line, so it sits in a 16 px row with room.
-    const badge = (t) => <span style={{ ...ovrBlock(t.skill, "sm"), ...mono, padding: "0 4px", lineHeight: "14px", verticalAlign: "middle" }}>{showOvr(t.skill)}</span>;
+    const badge = (t) => hidTeam(t) ? null : <span style={{ ...ovrBlock(t.skill, "sm"), ...mono, padding: "0 4px", lineHeight: "14px", verticalAlign: "middle" }}>{showOvr(t.skill)}</span>;
     const clubCell = (t) => <div className="ux-nlg-club"><TeamCrest team={t} size={14} /><SlideName text={t.name} /></div>;
     const gdOf = (v) => { const d = Number(String(v ?? "").replace(/[^\d-]/g, "")); return v == null || v === "" || !isFinite(d) ? "" : d > 0 ? "+" + d : String(d); };
     // `slim`: the layout found no room for the form chips beside this table's names (NlgLayout).
@@ -21029,8 +21031,8 @@ export default function App() {
     const fv = (r, f) => { const c = fc?.get(r.t.id); return c && c.last ? f(c) : null; };
     const { k, asc } = uxTmSort, dir = asc ? 1 : -1;
     const val = (r) => fin && FIN_TM[k] ? fv(r, FIN_TM[k]) : k === "name" ? r.t.name : k === "nat" ? (nt ? r.conf : r.natT?.name || r.natCode) : k === "league" ? r.t.league
-      : k === "ovr" ? r.t.skill : k === "city" ? r.t.city || null : k === "style" ? STYLE_LBL[r.t.style || "balanced"]
-      : k === "shape" ? r.t.formation || "4-3-3" : k === "value" ? r.value : r.L[k.toUpperCase()];
+      : k === "ovr" ? (hidTeam(r.t) ? null : r.t.skill) : k === "city" ? r.t.city || null : k === "style" ? STYLE_LBL[r.t.style || "balanced"]
+      : k === "shape" ? r.t.formation || "4-3-3" : k === "value" ? r.value : hidTeam(r.t) ? null : r.L[k.toUpperCase()];
     rows.sort((a, b) => { const va = val(a), vb = val(b), na = va == null || va === "", nb = vb == null || vb === "";
       if (na || nb) return na === nb ? (b.t.skill || 0) - (a.t.skill || 0) : na ? 1 : -1;
       const d = typeof va === "string" ? va.localeCompare(vb) : va - vb; return d ? d * dir : (b.t.skill || 0) - (a.t.skill || 0) || a.t.name.localeCompare(b.t.name); });
@@ -21101,8 +21103,8 @@ export default function App() {
                       <span style={{ color: fv(r, FIN_TM.wpct) > 0.75 ? "var(--ux-loss)" : "var(--ux-text-3)" }}> ({Math.round(100 * fv(r, FIN_TM.wpct))}%)</span></>}</td>
                     <td className="ux-n" style={mono}>{fv(r, FIN_TM.fans) == null ? dash : fv(r, FIN_TM.fans).toLocaleString("en-US")}</td>
                     {money(fv(r, FIN_TM.res), true, true)}{money(fv(r, FIN_TM.next), true, true)}</> : <>
-                  <td className="ux-c">{r.t.skill != null ? uxBadge(r.t.skill) : dash}</td>
-                  {UX_TM_STRENGTH.map(l => <td key={l} className="ux-c">{r.L[l] != null ? uxBadge(r.L[l]) : dash}</td>)}
+                  <td className="ux-c">{r.t.skill != null && !hidTeam(r.t) ? uxBadge(r.t.skill) : dash}</td>
+                  {UX_TM_STRENGTH.map(l => <td key={l} className="ux-c">{r.L[l] != null && !hidTeam(r.t) ? uxBadge(r.L[l]) : dash}</td>)}
                   <td title={r.t.city || undefined}>{r.t.city ? <SlideName text={r.t.city} /> : dash}</td>
                   <td>{uxStyleName(r.t.style)}</td>
                   <td style={mono}>{r.t.formation || "4-3-3"}</td></>}
@@ -21215,7 +21217,7 @@ export default function App() {
         <section className="ux-panel ux-plc" aria-label={t.name}>
           {uxTmBanner(r, go)}
           <dl className="ux-plc-facts ux-tmf">
-            <div><dt>OVR</dt><dd>{t.skill != null ? uxBadge(t.skill) : "–"}</dd></div>
+            <div><dt>OVR</dt><dd>{t.skill != null && !hidTeam(t) ? uxBadge(t.skill) : "–"}</dd></div>
             <div><dt>Style</dt><dd>{uxStyleName(t.style)}</dd></div>
             <div><dt>Formation</dt><dd style={mono}>{t.formation || "4-3-3"}</dd></div>
             <div><dt>Value</dt><dd style={mono}>{value != null ? moneyLabel(value) : "–"}</dd></div>
@@ -21227,7 +21229,7 @@ export default function App() {
               {mOvr != null ? uxBadge(mOvr) : null}
             </button>)}
         </section>
-        {uxPanel("Strength", null, (
+        {!hidTeam(t) && uxPanel("Strength", null, (
           <div className="ux-tms">{UX_TM_STRENGTH.map(l => (
             <div key={l} className="ux-tms-row">
               <span className="ux-tms-l" style={mono}>{l}</span>
@@ -24902,7 +24904,7 @@ export default function App() {
     // first, less the side the other picker holds. A random side comes from the same league as the one it replaces.
     const groupsBut = (other) => rosterLeagues.map(([lg, ts]) => [lg, [...ts].filter(t => t.id !== other?.id && !t.short)
       .sort((p, q) => (Number(q.skill) || 0) - (Number(p.skill) || 0) || p.name.localeCompare(q.name))
-      .map(t => ({ k: t.id, name: t.name, team: t, code: t.code, rating: t.skill }))]).filter(([, its]) => its.length);
+      .map(t => ({ k: t.id, name: t.name, team: t, code: t.code, rating: hidTeam(t) ? null : t.skill }))]).filter(([, its]) => its.length);
     // A random side from every league in this world, not just the one picked ("should be truly random not just from that
     // league", Moukden and Kirin, 10 October 2026): any club for a club, any national side for a national side.
     const randomFor = (side) => {
@@ -25035,7 +25037,7 @@ export default function App() {
     // ATT, MID and DEF are the eleven's by line and BENCH the bench's (uxLinesOf; user, 11 October 2026: "only keep ATT,
     // MID, DEF, and BENCH", so OVR and XI OVR are gone).
     const cmpL = hT && aT ? [uxLinesOf(sh.home.xi, sh.home.bench, hT.skill), uxLinesOf(sh.away.xi, sh.away.bench, aT.skill)] : null;
-    const cmpRows = cmpL ? ["ATT", "MID", "DEF", "BENCH"].map(l => [l, cmpL[0][l], cmpL[1][l]]) : [];
+    const cmpRows = cmpL ? ["ATT", "MID", "DEF", "BENCH"].map(l => [l, hidTeam(hT) ? null : cmpL[0][l], hidTeam(aT) ? null : cmpL[1][l]]) : [];
     const barPct = (v) => (v == null ? 0 : Math.max(4, Math.min(100, (v - 60) / 30 * 100)));
     const strength = uxPanel("Strength Comparison", null, hT && aT ? (
       <div className="ux-mcmp">{cmpRows.map(([l, a, b]) => (

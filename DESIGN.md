@@ -1275,7 +1275,7 @@ dock, Trades and its totals, Play Match, Live Match, tournaments and Rating Chan
 age, college, year and figures, his match ratings included. The overseer sees the ratings ringed in a dashed line
 ("Hidden from everyone but you"), except on Live Match and Full Time, which are streamed and copied, where nobody does.
 A college side's own
-ratings (OVR, XI, Bench, the lines and the squad's value) show to all (the user, 12 October 2026: "Shown"). Full Time's banner and its copied text show no OVR for a college side (the user, 18 December 2026: "ANCC team rating should not be visible here"). A list sorted
+ratings (OVR, XI, Bench, the lines and the squad's value) show to all (the user, 12 October 2026: "Shown"). A college side's own rating and lines (OVR, ATT, MID, DEF, BENCH) now show to the overseer alone on its club page, the Teams page, the Sheet's club table, Play Match's pickers and Strength Comparison, and league tables, and to no one on Full Time's banner and copied text (the user, 18 December 2026: "ANCC team rating should not be visible here", then "hide them there as well"). This supersedes the "Shown" above. A list sorted
 by rating or value puts a hidden man last, as a man with none. The records still carry the ratings, so anyone can play a
 college side (the same day: "Hidden In The App"), and the moment a man leaves a college he shows like anyone else.
 
