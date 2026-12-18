@@ -2574,3 +2574,5 @@ DEAL	SEASON	DATE	KIND	ID	NAME	POS	OVR	AGE	VALUE	FROM	FROM CLUB	TO	TO CLUB	BY	FEE
 1651	1936	2026-12-17T23:10:48.117Z	player	p7029	Andrieu LACOMBE	GK	78	29	12200000			t0473	CD Monteblanco	redeguaicurus-stack	
 1652	1936	2026-12-18T16:22:28.818Z	manager	m0283	Facundo SAN MARTÍN		73	58		t0329	Manshu Carmine Hearth			auroruse	
 1652	1936	2026-12-18T16:22:28.818Z	manager	m0196	Chōji KANESHIRO		70	44				t0329	Manshu Carmine Hearth	auroruse	
+1653	1936	2026-12-18T16:46:38.466Z	manager	m0196	Chōji KANESHIRO		70	44		t0329	Manshu Carmine Hearth			auroruse	
+1653	1936	2026-12-18T16:46:38.466Z	manager	m0191	Sadamu KOSHIMIZU		72	47				t0329	Manshu Carmine Hearth	auroruse	
