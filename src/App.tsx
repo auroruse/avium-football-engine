@@ -27066,7 +27066,7 @@ export default function App() {
                 const tm = { home: m.hT, away: m.aT }, codeOf = (sd) => tm[sd]?.code || abbr(tm[sd]?.name, tm[sd]?.code);
                 const mn = (tk) => { const x = meTickMin(m, tk); return fmtMin(x.min, x.add); };
                 const sideOf = (sd) => { const t = tm[sd];
-                  return { name: t?.name || "", code: codeOf(sd), manager: t?.manager || "", style: t?.manager ? STYLE_LBL[t.style || "balanced"] : "", ovr: xiOvr(sd).toFixed(1) }; };
+                  return { name: t?.name || "", code: codeOf(sd), manager: t?.manager || "", style: t?.manager ? STYLE_LBL[t.style || "balanced"] : "", ovr: t && collegeNames.has(t.league) ? "" : xiOvr(sd).toFixed(1) }; };
                 const stat = ([lab, h0, a0, dp, pc]) => { const f = (v) => (dp ? num(v).toFixed(dp) : num(v)) + (pc ? "%" : ""); return [lab, f(h0), f(a0)]; };
                 const sheet = (sd) => { const { start, rest, sat } = MEN[sd];
                   const one = (q, bench) => { const played = !sat.has(q), place = q.inGoal ? "GK" : q.spos;
@@ -27125,7 +27125,7 @@ export default function App() {
                       <div className="ux-ft2-bi" style={{ height: INFO_H }}>
                         <FitLine className="ux-ft2-bn ux-ft2-t" end={r}>{t?.name || ""}</FitLine>
                         {mg && <span className="ux-ft2-bm"><span>{mg.first && mg.first + " "}<b>{mg.last}</b></span>{uxStyleName(t.style)}</span>}
-                        <span className="ux-ft2-bx"><span className="ux-ft2-t">{t?.code || abbr(t?.name, t?.code)}</span><span style={mono}>{xiOvr(sd).toFixed(1)}</span></span>
+                        <span className="ux-ft2-bx"><span className="ux-ft2-t">{t?.code || abbr(t?.name, t?.code)}</span>{!(t && collegeNames.has(t.league)) && <span style={mono}>{xiOvr(sd).toFixed(1)}</span>}</span>
                       </div>
                     </div>); };
                 const scorerLines = (sd) => { const by = new Map(), add = (full, short, txt) => { const k2 = full || short; if (!by.has(k2)) by.set(k2, [sn(full, short), []]); by.get(k2)[1].push(txt); };
