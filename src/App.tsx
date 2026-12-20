@@ -14343,6 +14343,8 @@ export default function App() {
   const [uxPsYear, setUxPsYear] = useState(null);
   const [uxPsSort, setUxPsSort] = useState({ k: "ovr", asc: false });
   const [uxPsAge, setUxPsAge] = useState("");
+  // A college competition picked: Year (Recruit to Senior) in Age's place (user, 20 December 2026: "Replace \"all ages\" filter in players list with a filter for years when ANCC is selected as competition").
+  const [uxPsCourse, setUxPsCourse] = useState("");
   const [uxPsStatus, setUxPsStatus] = useState("");
   const [uxPsTrait, setUxPsTrait] = useState("");   // a trait's id: only the men who carry it
   // The Retired view's own filters: the Hall of Fame, and the decade a man last played in.
@@ -14588,7 +14590,7 @@ export default function App() {
     for (const p of playerIndex) {
       const nm = p.fullName || p.name, id = p.rid || rid.get(nm) || null, rec = id ? recNow(id) : null;
       out.set(nm, { rid: id, age: rec?.born ? ageOf(rec.born) : null, value: rec && pstats && !veiled(id) ? valueOf(valueInputs(rec, uxValueCtx, uxTrends)) : null,
-        badges: seen(id, rec?.badges) || [], ovr: seen(id, p.ovr) });
+        badges: seen(id, rec?.badges) || [], ovr: seen(id, p.ovr), course: rec ? courseName(rec.grad) : null });
     }
     return out;
   }, [uxScreen, teams, playerIndex, recById, draft, pstats, uxValueCtx, uxTrends, hiddenMen, overseer]);
@@ -14763,7 +14765,7 @@ export default function App() {
       if (cf === "FA" ? p.clubs.length > 0 : cf && !p.clubs.some(c => c.name === cf)) continue;
       if (lf && !p.clubs.some(c => c.league === lf)) continue;
       const f = uxPsFacts.get(nm) || null;
-      if (!uxAgeOk(uxPsAge, f?.age)) continue;
+      if (collegeNames.has(lf) ? uxPsCourse && f?.course !== uxPsCourse : !uxAgeOk(uxPsAge, f?.age)) continue;
       if (uxPsTrait && !(f?.badges || []).some(k => traitId(k) === uxPsTrait)) continue;
       if (uxPsStatus) { const rid = f?.rid || null, h = hurt(p, rid, nm);
         if (uxPsStatus === "inj" ? !h : uxPsStatus === "fit" ? h || !!p.ret : uxPsStatus === "loan" ? !rid || !onLoan.has(rid) : false) continue; }
@@ -14813,11 +14815,11 @@ export default function App() {
       return d ? d * dir : tie(a, b);
     });
     return hidden.length ? out.concat(hidden) : out;
-  }, [uxScreen, pstats, playerIndex, uxRetired, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
+  }, [uxScreen, pstats, playerIndex, uxRetired, playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsCourse, uxPsTrait, uxPsStatus, longIdx, uxPsView, uxPsSort,
       uxPsHof, uxPsEra, uxClOvr, uxClubOf, uxPsFacts, uxPsSeason, uxPsMinGp, uxPsY, uxYear, uxWAvg, uxCareers, careerRtg, teams, teamByName, natTeamByCode, hiddenMen, overseer, collegeNames]);
   // A new list starts at its top; coming back to the page (Back from a player) finds it where it was left.
   useEffect(() => { if (uxPsBox.current) uxPsBox.current.scrollTop = 0; setUxPsTop(0); },
-    [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsTrait, uxPsStatus, uxPsHof, uxPsEra, uxPsView, uxPsY, uxPsSort, world]);
+    [playerSearch, playerPosFilter, playerNatFilter, playerClubFilter, playerCompFilter, uxPsAge, uxPsCourse, uxPsTrait, uxPsStatus, uxPsHof, uxPsEra, uxPsView, uxPsY, uxPsSort, world]);
   useLayoutEffect(() => { if (uxScreen === "players" && uxPsBox.current) uxPsBox.current.scrollTop = uxPsTop; }, [uxScreen]);
   useEffect(() => { if (uxMgBox.current) uxMgBox.current.scrollTop = 0; uxMgTop.current = 0; }, [uxMgQ, uxMgStyle, uxMgSeat, uxMgNat, uxMgView, uxMgEra, uxMgSort, world]);
   useLayoutEffect(() => { if (uxScreen === "managers" && uxMgBox.current) uxMgBox.current.scrollTop = uxMgTop.current; }, [uxScreen]);
@@ -20693,7 +20695,9 @@ export default function App() {
             <UxSidePick label="Club" value={playerClubFilter} placeholder="Search Clubs" onPick={it => setPlayerClubFilter(it.k)}
               groups={[[null, [{ k: "", name: "All Clubs" }, { k: "FA", name: "Free Agents" }]],
                 ...playerClubItems.filter(([lg]) => !playerCompFilter || lg === playerCompFilter)]} />
-            {uxPickG("Age", uxPsAge, [[null, UX_AGES]], setUxPsAge)}
+            {collegeNames.has(playerCompFilter)
+              ? uxPickG("Year", uxPsCourse, [[null, [["", "All Years"], [RECRUIT, RECRUIT], ...YEARS.map(y => [y, y])]]], setUxPsCourse)
+              : uxPickG("Age", uxPsAge, [[null, UX_AGES]], setUxPsAge)}
             {uxPickG("Trait", uxPsTrait, [[null, [["", "All Traits"]]], ...FAMILIES.map(f => [f, BADGES.filter(b => b.fam === f && !b.flaw).map(b => [b.id, b.name])]), ["Flaws", BADGES.filter(b => b.flaw).map(b => [b.id, b.name])]], setUxPsTrait)}
             {uxPickG("Status", uxPsStatus, [[null, [["", "All Statuses"], ["fit", "Available"], ["inj", "Injured"], ["loan", "On Loan"]]]], setUxPsStatus)}</>}
             {warnChips.map(c => (
