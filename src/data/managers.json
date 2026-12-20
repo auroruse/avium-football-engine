@@ -796,5 +796,6 @@
 {"id":"m0801","name":"Sebastiu LUCIANI","nat":"MSK","ovr":66,"born":"1891-08-20","style":"Vertical Tiki-Taka"},
 {"id":"m0802","name":"Bohdan GAREK","nat":"MSK","ovr":65,"born":"1879-07-03","style":"Catenaccio"},
 {"id":"m0803","name":"Vlado ALBANEK","nat":"MSK","ovr":66,"born":"1886-03-24","style":"Catenaccio"},
-{"id":"m0804","name":"Andreu VESCANI","nat":"MSK","ovr":62,"born":"1879-01-03","style":"Kick and Rush"}
+{"id":"m0804","name":"Andreu VESCANI","nat":"MSK","ovr":62,"born":"1879-01-03","style":"Kick and Rush"},
+{"id":"m0805","name":"Sergei KURCHATOV","nat":"KAL","ovr":89,"born":"2001-10-21","world":"arterra","style":"Tiki-Taka"}
 ]
