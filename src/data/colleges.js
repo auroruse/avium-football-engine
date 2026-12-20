@@ -9,12 +9,17 @@
 // next year"), whose record waits in src/data/drafts.json.
 export const COLLEGE_SEASON = 1936;
 
-// A course is four years.
-export const YEARS = ["First Year", "Second Year", "Third Year", "Final Year"];
+// A course is four years, named the American way (user, 20 December 2026: "replace the years with Freshman, Sophomore, etc.").
+export const YEARS = ["Freshman", "Sophomore", "Junior", "Senior"];
+// A man signed for the course that starts next season, made before the colleges move on (the class of 1940, made at the
+// 1936 season's end): the year before Freshman.
+export const RECRUIT = "Recruit";
 export const gradOk = (v) => Number.isInteger(v) && v >= 1900 && v <= 2100;
 // His year, 1 to 4, from his graduation year; null once it falls outside the course.
 export const yearOf = (grad, season = COLLEGE_SEASON) => { const y = 4 - (grad - season); return gradOk(grad) && y >= 1 && y <= 4 ? y : null; };
-// The graduation year of a man joining at this age: 21 or more Final Year, 20 Third, 19 Second, 18 or less First.
+// What his year is called: Freshman to Senior, Recruit the year before, null outside both.
+export const courseName = (grad, season = COLLEGE_SEASON) => { const y = yearOf(grad, season); return y ? YEARS[y - 1] : gradOk(grad) && grad - season === 4 ? RECRUIT : null; };
+// The graduation year of a man joining at this age: 21 or more Senior, 20 Junior, 19 Sophomore, 18 or less Freshman.
 export const gradFor = (age, season = COLLEGE_SEASON) => season + 3 - Math.max(0, Math.min(3, (age ?? 18) - 18));
 
 // The college leagues by name, and the men at their clubs.

@@ -20,7 +20,7 @@ import { leagueMaps } from "./data/leagues.js";
 import { seasonDivisions, seasonCupName, seasonZones, cupDates, seasonCalendar, matchdayDone, matchdayNow, matchdayLabel, leagueDayOf, leagueDays, seasonHorizon, cupEntry, compPlayerStats, koMatches, groupMatches, postSpecs, postBuild } from "./data/season.js";
 import { parseTrades } from "./data/trades.js";
 import { applyLive, liveText } from "./data/live.js";
-import { COLLEGE_SEASON, YEARS, collegeLeagues, collegeMen, gradFor, yearOf } from "./data/colleges.js";
+import { COLLEGE_SEASON, YEARS, RECRUIT, collegeLeagues, collegeMen, courseName, gradFor, yearOf } from "./data/colleges.js";
 import { applyDraft, draftChanges, draftSize, draftWith, idOf, teamKey } from "./data/draft.js";
 import { autoOrder, currentDraft, draftName, draftPool, makesWay, pickDue, pickName } from "./data/collegedraft.js";
 import { BADGES, FAMILIES, LEVEL_NAME, LEVEL_TIER, badgeOf, badgeOrder, budgetOf, maxLevelOf, traitCost, traitId, traitKey, traitLv, traitsProblem, withTrait } from "./data/badges.js";
@@ -20334,7 +20334,7 @@ export default function App() {
     const ovr = ed ? R?.ovr ?? null : seen(rid, p?.ovr ?? rec?.ovr ?? null), born = (ed ? R : rec)?.born || null, died = (ed ? R : rec)?.died || null, age = lifeAge(born, died);
     const value = rec && pstats && !veiled(rid) ? valueOf(valueInputs(rec, uxValueCtx, uxTrends)) : null, retired = !p && !!rec?.retired;
     // A man at a college (DESIGN.md, The ANCC) shows his year where another man's value stands.
-    const course = hidMan(rid) ? yearOf(rec?.grad) : null;
+    const course = hidMan(rid) ? courseName(rec?.grad) : null;
     // Positions: each spot he plays on a club sheet or in his country's eleven, with the side that plays him there; a
     // national bench slot only when nothing else says where he plays, as the player index reads it.
     const spots = new Map(), benched = [], sheets = [];
@@ -20431,7 +20431,7 @@ export default function App() {
               <div><dt>{shown.length > 1 ? "Positions" : "Position"}</dt>
                 <dd>{shown.length ? shown.map(x => <span key={x} style={{ color: POS_CLR[x] || "inherit" }}>{x}</span>) : "–"}</dd></div>
               <div title={died ? "Died " + uxDate(died) : undefined}><dt>Age</dt><dd>{died ? uxDied(age) : age ?? "–"}{born && <small style={mono}>{uxDate(born)}</small>}</dd></div>
-              {hidMan(rid) ? <div><dt>Year</dt><dd>{course ? YEARS[course - 1] : "–"}</dd></div>
+              {hidMan(rid) ? <div><dt>Year</dt><dd>{course || "–"}</dd></div>
                 : retired ? <div><dt>Status</dt><dd>{rec?.hof ? <span className="ux-gold">Hall Of Fame</span> : "Retired"}<small style={mono}>{rec?.hof || years[0] || ""}</small></dd></div>
                 : <div><dt>Value</dt><dd>{value != null ? moneyLabel(value) : "–"}</dd></div>}
               {!retired && !hidMan(rid) && finWage(rid) != null && <div><dt>Wage</dt><dd>{finM(finWage(rid))}</dd></div>}
@@ -20448,7 +20448,7 @@ export default function App() {
                 : <span className="ux-uce-ro">{natOptions.name.get(R.nat) || R.nat}{edLock}</span>}</div>
               <div className="ux-uce-f"><span>Born</span>{overseer ? <input className="ux-ed-in" type="date" aria-label="Date Of Birth" value={R.born || ""} onChange={e => e.target.value && putP({ born: e.target.value })} />
                 : <span className="ux-uce-ro">{R.born ? uxDate(R.born) : "–"}{edLock}</span>}</div>
-              {hidMan(rid) && overseer && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", String(yearOf(R.grad) || ""), [...(yearOf(R.grad) ? [] : [["", "None"]]), ...YEARS.map((y, i) => [String(i + 1), y])], v => v && putP({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
+              {hidMan(rid) && overseer && <label className="ux-uce-f"><span>Year</span>{uxPick("Year", courseName(R.grad) === RECRUIT ? "0" : String(yearOf(R.grad) || ""), [...(courseName(R.grad) ? [] : [["", "None"]]), ["0", RECRUIT], ...YEARS.map((y, i) => [String(i + 1), y])], v => v && putP({ grad: COLLEGE_SEASON + 4 - +v }))}</label>}
               {/* RETIRED (user, 6 December 2026: "Retire button should function as if it was already pressed for retired players,
                   and move HOF marker next to it"): Retire stays pressed, a second press and a confirm bring him back as a
                   free agent; the Hall of Fame beside it, inducted the year he retired. */}

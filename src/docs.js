@@ -402,7 +402,7 @@ export const DOCS = [
     ] },
     { id: "college-players", title: "College Players", body: [
       "The All-Nichirin Collegiate Championship is Nichirin's third tier: thirty-two college sides in four conferences. A player at a college shows no rating, value or traits, and no rating changes, to anyone but Kirin. Everyone sees his name, positions, age, college, year and figures, his match ratings included. A college side's own rating, its lines and its squad's value still show, and the moment a player leaves a college he shows like anyone else.",
-      "A college course runs four years, First Year to Final Year. A player's year stands on his page where a value would.",
+      "A college course runs four years, Freshman to Senior; a man signed for next season's course is a Recruit until it starts. A player's year stands on his page where a value would.",
     ] },
   ] },
   { id: "finances", title: "Finances", sections: [
