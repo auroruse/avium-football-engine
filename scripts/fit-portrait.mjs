@@ -25,6 +25,11 @@ import { matte } from './matte.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FACE = { N: 500, cx: 0.5, cy: 0.486, w: 0.452 };       // src/imgnorm.js
+// THE EYES SIZE THE CUT (the user, 20 Dec 2026: "switch it to eye distance"). The face box is thrown off by face paint (Durí
+// Karí's read two thirds of its width) and the head by hair; the pupils are not. The house portraits' pupils, read by the same
+// finder over all 255 in public/avium/players that day: 0.170 of the frame apart (10th to 90th percentile 0.158 to 0.183), their
+// midpoint 0.503 across and 0.375 down. A portrait whose pupils are not found falls back to the face box and the head below.
+const EYE = { d: 0.1701, x: 0.5028, y: 0.3746 };
 const args = process.argv.slice(2), flag = (f) => args.includes(f);
 const world = args.includes('--world') ? args[args.indexOf('--world') + 1] : 'avium';
 const out = args.includes('--out') ? path.resolve(args[args.indexOf('--out') + 1]) : null;   // --out <folder>: a trial run, written there and not into the app
@@ -98,16 +103,38 @@ for (const f of files) {
   const name = path.basename(f, path.extname(f)).normalize('NFC'), to = path.join(DIR, `${name}.png`), s = seen[upright[f]];
   if (!s?.face) { console.log(`no face found, not written: ${name}`); continue; }
   if (fs.existsSync(to) && !flag('--replace')) { console.log(`already there, not written (--replace to replace): ${name}`); continue; }
-  const { w, h, face } = s, ideal = Math.round(face.w / FACE.w), side = Math.min(ideal, w, h);
-  const left = Math.round(Math.max(0, Math.min(w - side, face.x + face.w / 2 - FACE.cx * side))), top = Math.round(Math.max(0, Math.min(h - side, face.y + face.h / 2 - FACE.cy * side)));
-  const subject = fs.existsSync(lifted[f] || '') ? lifted[f] : null, region = { left, top, width: side, height: side };
+  const { w, h, face, eyes } = s;
+  const ipd = eyes ? Math.hypot(eyes.rx - eyes.lx, eyes.ry - eyes.ly) : 0, emx = eyes ? (eyes.lx + eyes.rx) / 2 : 0, emy = eyes ? (eyes.ly + eyes.ry) / 2 : 0;
+  const byEyes = ipd > 0.02 * w, ideal = Math.round(byEyes ? ipd / EYE.d : face.w / FACE.w);
+  let side = Math.min(ideal, w, h);
+  const place = (sd) => byEyes
+    ? [Math.round(Math.max(0, Math.min(w - sd, emx - EYE.x * sd))), Math.round(Math.max(0, Math.min(h - sd, emy - EYE.y * sd)))]
+    : [Math.round(Math.max(0, Math.min(w - sd, face.x + face.w / 2 - FACE.cx * sd))), Math.round(Math.max(0, Math.min(h - sd, face.y + face.h / 2 - FACE.cy * sd)))];
+  let [left, top] = place(side);
+  const subject = fs.existsSync(lifted[f] || '') ? lifted[f] : null;
+  // THE HEAD, NOT ONLY THE FACE BOX (20 Dec 2026: Durí Karí's face paint hid his face's edges from the finder, which found
+  // it at two thirds of its width, so the cut zoomed in until his head filled the frame: "the transparent crop is literally
+  // dogshit"). The house portraits' heads, measured across the mask 0.40 of the way down, run 0.42 to 0.56 of the frame
+  // (10th to 90th percentile of public/avium/players, median 0.466). A cut whose head falls outside that is sized again by
+  // the head, to the nearer end of the range, keeping the face's centre.
+  let note2 = '';
+  if (subject && !byEyes) {
+    const { data: A, info } = await sharp(subject).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+    const headAt = (sd, t) => { const y = Math.min(info.height - 1, Math.round(t + 0.40 * sd)); let a = -1, b = -1; for (let x = 0; x < info.width; x++) if (A[y * info.width + x] > 128) { if (a < 0) a = x; b = x; } return a < 0 ? 0 : b - a; };
+    const hw = headAt(side, top), frac = hw / side, LO = 0.424, HI = 0.564;
+    if (hw && (frac > HI || frac < LO)) {
+      side = Math.min(Math.round(hw / (frac > HI ? HI : LO)), w, h); [left, top] = place(side);
+      note2 = ` (head ${frac.toFixed(3)} of the frame by the face box; sized by the head to ${(headAt(side, top) / side).toFixed(3)})`;
+    }
+  }
+  const region = { left, top, width: side, height: side };
   let cut;
   if (subject) {
     // matted at up to 1000 px from the picture itself, the mask serving only as its outline, then brought down to the frame
     const S = Math.min(side, 1000), shape = { width: S, height: S, fit: 'fill', kernel: 'lanczos3' };
     const rgb = await sharp(upright[f]).extract(region).resize(shape).removeAlpha().raw().toBuffer();
     const mask = await sharp(subject).extract(region).resize(shape).ensureAlpha().extractChannel(3).raw().toBuffer();
-    cut = await sharp(matte(rgb, mask, S, S), { raw: { width: S, height: S, channels: 4 } }).resize(FACE.N, FACE.N, { kernel: 'lanczos3' }).png().toBuffer();
+    cut = await sharp(matte(rgb, mask, S, S, { chin: (face.y + face.h - top) / side * S }), { raw: { width: S, height: S, channels: 4 } }).resize(FACE.N, FACE.N, { kernel: 'lanczos3' }).png().toBuffer();
     cut = await clean(cut);
   } else {
     const transparent = await hasAlpha(f), from = transparent || flag('--keep-background') ? await sharp(f).rotate().png().toBuffer() : upright[f];
@@ -115,11 +142,22 @@ for (const f of files) {
     if (transparent) cut = await clean(cut);
   }
   fs.writeFileSync(to, cut);
-  const after = asFraction(find([to])[to]);
-  if (after && !out) faces[`${world}/${name}`] = after;
+  // The face where this cut put it, for src/imgnorm.js, which re-frames every portrait to the house face on load: from the fit's
+  // own numbers, not a second look by the finder, which can read the cut differently (Sórbulu Namú: 0.452 as cut, 0.548 on a
+  // second look, so the app shrank him). Where the head sized the cut the face box was wrong, so the face is recorded at the
+  // house width and the app leaves the frame as cut (20 Dec 2026, Durí Karí zoomed 25% by the app after a good cut).
+  const r4 = (v) => Math.round(v * 1e4) / 1e4;
+  // Cut by the eyes, the entry is the one under which src/imgnorm.js puts the pupils at the house distance and place: as cut,
+  // or, where the picture was too tight to cut to it, scaled and moved the rest of the way (a point p shows at c + (p - f) k).
+  let after;
+  if (byEyes) {
+    const ex = (emx - left) / side, ey = (emy - top) / side, k = EYE.d / (ipd / side);
+    after = [r4(ex - (EYE.x - FACE.cx) / k), r4(ey - (EYE.y - FACE.cy) / k), r4(FACE.w / k)];
+  } else after = [r4((face.x + face.w / 2 - left) / side), r4((face.y + face.h / 2 - top) / side), note2 ? FACE.w : r4(face.w / side)];
+  if (!out) faces[`${world}/${name}`] = after;
   made++;
-  const note = side < ideal ? ` (picture too tight: face ${(face.w / side).toFixed(3)} of the frame, not ${FACE.w})` : '';
-  console.log(`${name}: ${w}x${h}, face ${(face.w / w).toFixed(3)} wide; cut ${side}px square at ${left},${top}${note}`);
+  const note = side < ideal ? (byEyes ? ` (picture too tight: pupils ${(ipd / side).toFixed(3)} of the frame, not ${EYE.d}; the app scales the rest)` : ` (picture too tight: face ${(face.w / side).toFixed(3)} of the frame, not ${FACE.w})`) : '';
+  console.log(`${name}: ${w}x${h}, ${byEyes ? `pupils ${(ipd / w).toFixed(3)} apart` : `no pupils found, face ${(face.w / w).toFixed(3)} wide`}; cut ${side}px square at ${left},${top}${note}${note2}`);
 }
 if (made && !out) write(faces);
 if (out) fs.mkdirSync(out, { recursive: true });

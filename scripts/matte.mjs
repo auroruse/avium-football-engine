@@ -44,7 +44,7 @@ function spread(rgb, w, W, H, scale, square = false) {
   return out;
 }
 
-export function matte(rgb, mask, W, H) {
+export function matte(rgb, mask, W, H, opts = {}) {
   const n = W * H, s = Math.max(1, Math.min(W, H) / 500);   // sizes below are for a 500 px square
   const A0 = new Float32Array(n); for (let i = 0; i < n; i++) A0[i] = mask[i] / 255;
   const solid = new Uint8Array(n), any = new Uint8Array(n);
@@ -66,6 +66,51 @@ export function matte(rgb, mask, W, H) {
     let sd = 0; for (let c = 0; c < 3; c++) sd += Math.max(0, B2[c][i] - B[c][i] * B[c][i]);
     const plain = clamp(1 - (Math.sqrt(sd / 3) - 0.03) / 0.07), conf = sep * plain;
     a[i] = conf * solved + (1 - conf) * soft[i];
+  }
+  // HOLES IN THE HAIR (20 Dec 2026, Durí Karí: "the white edges on his hair???"). The mask counts the backdrop seen between
+  // strands as subject wherever it is enclosed, and the band above only reaches 5 px inside, so those gaps stayed white at
+  // full alpha. Here a pixel well inside the outline is backdrop again when it is the backdrop's colour, beside dark hair,
+  // near the outline (not deep in the face, where eye whites and teeth are), above the chin (opts.chin, a row; else the
+  // shoulders), never the white shirt, and as grey as the backdrop (skin, however pale, is warmer than it).
+  {
+    let br = 0, bgc = 0, bb = 0, k = 0;
+    for (let i = 0; i < n; i += 7) if (bg[i]) { br += rgb[i * 3]; bgc += rgb[i * 3 + 1]; bb += rgb[i * 3 + 2]; k++; }
+    if (k > 50) {
+      const Bc = [br / k / 255, bgc / k / 255, bb / k / 255];
+      const dark = new Uint8Array(n); for (let i = 0; i < n; i++) dark[i] = (0.3 * rgb[i * 3] + 0.59 * rgb[i * 3 + 1] + 0.11 * rgb[i * 3 + 2]) / 255 < 0.3 ? 1 : 0;
+      const Hc = spread(rgb, dark, W, H, s);
+      const hairNear = morph(dark, W, H, Math.round(4 * s), true), deep = morph(solid, W, H, Math.round(35 * s), false);
+      let shoulder = H; for (let y = 0; y < H; y++) { let c = 0; for (let x = 0; x < W; x++) c += any[y * W + x]; if (c > 0.8 * W) { shoulder = y; break; } }
+      const lim = Math.min(shoulder - Math.round(4 * s), opts.chin != null ? Math.round(opts.chin) : H);
+      for (let y = 0; y < lim; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x; if (!a[i] || deep[i] || !hairNear[i]) continue;
+        let d = 0; for (let c = 0; c < 3; c++) d += (rgb[i * 3 + c] / 255 - Bc[c]) ** 2; d = Math.sqrt(d);
+        const warm = Math.abs((rgb[i * 3] - rgb[i * 3 + 2]) / 255 - (Bc[0] - Bc[2]));
+        if (d > 0.45 || warm > 0.08) continue;
+        // how much of it is hair: its colour between the backdrop's and the dark hair's beside it, as the band solves its edge
+        let num = 0, den = 0; for (let c = 0; c < 3; c++) { const df = Hc[c][i] - Bc[c]; num += (rgb[i * 3 + c] / 255 - Bc[c]) * df; den += df * df; }
+        if (den < 0.09) continue;                                  // the hair beside it is too pale to tell from the backdrop
+        a[i] = Math.min(a[i], clamp(num / den)); for (let c = 0; c < 3; c++) B[c][i] = Bc[c];
+      }
+    }
+  }
+  // THE SHIRT BELOW THE CHIN (20 Dec 2026, blue slivers along Durí Karí's collar): Apple's mask cuts into the shadowed inside
+  // of a collar, which the band then reads as half backdrop. Below the chin a clear patch the backdrop cannot reach (enclosed
+  // by the subject on every side) is the shirt, and is made whole.
+  if (opts.chin != null) {
+    const out0 = new Uint8Array(n), q = [];
+    for (let x = 0; x < W; x++) for (const y of [0, H - 1]) { const i = y * W + x; if (a[i] < 0.9 && !out0[i]) { out0[i] = 1; q.push(i); } }
+    for (let y = 0; y < H; y++) for (const x of [0, W - 1]) { const i = y * W + x; if (a[i] < 0.9 && !out0[i]) { out0[i] = 1; q.push(i); } }
+    while (q.length) { const i = q.pop(), x = i % W, y = (i / W) | 0;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) if (j >= 0 && !out0[j] && a[j] < 0.9) { out0[j] = 1; q.push(j); } }
+    for (let y = Math.max(0, Math.round(opts.chin)); y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (a[i] < 0.9 && !out0[i]) { a[i] = 1; } }
+    // and a crease the mask cut along a seam, open to the outline at one end, closed over (narrower than ~4 px at 500)
+    const a8 = new Uint8Array(n); for (let i = 0; i < n; i++) a8[i] = Math.round(a[i] * 255);
+    const r = Math.max(1, Math.round(4 * s)), closed = morph(morph(a8, W, H, r, true), W, H, r, false);
+    for (let y = Math.max(0, Math.round(opts.chin)); y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; a[i] = Math.max(a[i], closed[i] / 255); }
+    // the shirt runs off the bottom of the frame, as on every house portrait: the last rows carry the opacity above them
+    const k = Math.round(8 * s), ref = (H - 1 - k) * W;
+    for (let y = H - k; y < H; y++) for (let x = 0; x < W; x++) a[y * W + x] = Math.max(a[y * W + x], a[ref + x]);
   }
   // tidy: no faint haze outside, no pinholes inside
   for (let i = 0; i < n; i++) { let v = a[i]; v = v < 0.04 ? 0 : v > 0.96 ? 1 : v; a[i] = v; }
