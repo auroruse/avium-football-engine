@@ -2222,5 +2222,71 @@
    "p:p7988",
    "m:m0047"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-12-20T13:12:54.075Z",
+  "approved": [],
+  "id": "ae67e6aa",
+  "kind": "deal",
+  "team": "t0002",
+  "teamName": "Alemannia Haneburg 1900",
+  "sides": [
+   "t0002",
+   "t0206"
+  ],
+  "names": {
+   "t0002": "Alemannia Haneburg 1900",
+   "t0206": "Imperial Sports Society"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p5241",
+    "to": "t0002",
+    "fee": 20500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0206": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p5241"
+  ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-12-20T13:14:18.888Z",
+  "approved": [],
+  "id": "c836417c",
+  "kind": "deal",
+  "team": "t0003",
+  "teamName": "SpVgg Leinenfeld",
+  "sides": [
+   "t0003",
+   "t0428"
+  ],
+  "names": {
+   "t0003": "SpVgg Leinenfeld",
+   "t0428": "Red Star Lutèce"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p7629",
+    "to": "t0003",
+    "fee": 15000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0428": []
+  },
+  "locks": [
+   "p:p7629"
+  ]
  }
 ]
