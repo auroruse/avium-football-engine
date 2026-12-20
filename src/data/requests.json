@@ -111,42 +111,12 @@
   "locks": [
    "p:p0002"
   ],
-  "note": "Offseason window 1937: 11.8 better at CB as the scouts read him (87.8)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "78773d6d",
-  "kind": "deal",
-  "team": "t0125",
-  "teamName": "Toteham Lilywhite",
-  "sides": [
-   "t0125",
-   "t0003"
-  ],
-  "names": {
-   "t0125": "Toteham Lilywhite",
-   "t0003": "SpVgg Leinenfeld"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0035",
-    "to": "t0125",
-    "fee": 11900000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0003": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0035"
-  ],
-  "note": "Offseason window 1937: 10.4 better at CB as the scouts read him (85.4)"
+  "note": "Offseason window 1937: 11.8 better at CB as the scouts read him (87.8)",
+  "declined": {
+   "by": "mrrv533-creator",
+   "at": "2026-12-20T13:05:02.961Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
@@ -187,7 +157,12 @@
    "p:p0033",
    "p:p13058"
   ],
-  "note": "Offseason window 1937: 12.7 better at GK as the scouts read him (86.7)"
+  "note": "Offseason window 1937: 12.7 better at GK as the scouts read him (86.7)",
+  "declined": {
+   "by": "mrrv533-creator",
+   "at": "2026-12-20T13:04:31.897Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
@@ -831,47 +806,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "7630817d",
-  "kind": "deal",
-  "team": "t0444",
-  "teamName": "Azmaşirspor",
-  "sides": [
-   "t0444",
-   "t0009"
-  ],
-  "names": {
-   "t0444": "Azmaşirspor",
-   "t0009": "SV Bairath Mürrental"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0129",
-    "to": "t0444",
-    "fee": 1100000
-   },
-   {
-    "kind": "player",
-    "id": "p7932",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0009": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0129",
-   "p:p7932"
-  ],
-  "note": "Offseason window 1937: 4.5 better at GK as the scouts read him (76.5)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "415c4292",
   "kind": "deal",
   "team": "t0137",
@@ -947,7 +881,12 @@
   "locks": [
    "p:p0003"
   ],
-  "note": "Offseason window 1937: 4.8 better at RB as the scouts read him (82.8)"
+  "note": "Offseason window 1937: 4.8 better at RB as the scouts read him (82.8)",
+  "declined": {
+   "by": "mrrv533-creator",
+   "at": "2026-12-20T13:03:56.634Z",
+   "note": ""
+  }
  },
  {
   "by": "auroruse",
@@ -999,47 +938,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "298a5418",
-  "kind": "deal",
-  "team": "t0198",
-  "teamName": "FK Eichenhain",
-  "sides": [
-   "t0198",
-   "t0375"
-  ],
-  "names": {
-   "t0198": "FK Eichenhain",
-   "t0375": "SpVgg Travemar"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p6142",
-    "to": "t0198",
-    "fee": 2900000
-   },
-   {
-    "kind": "player",
-    "id": "p4013",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0375": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p6142",
-   "p:p4013"
-  ],
-  "note": "Offseason window 1937: 3.8 better at AM as the scouts read him (75.8)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "c61cba69",
   "kind": "deal",
   "team": "t0271",
@@ -1081,88 +979,6 @@
    "at": "2026-12-12T14:55:20.853Z",
    "note": ""
   }
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "7d703a42",
-  "kind": "deal",
-  "team": "t0196",
-  "teamName": "Yeniçeri Azmaşir",
-  "sides": [
-   "t0196",
-   "t0005"
-  ],
-  "names": {
-   "t0196": "Yeniçeri Azmaşir",
-   "t0005": "FC Eisenfeld 02"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0070",
-    "to": "t0196",
-    "fee": 1400000
-   },
-   {
-    "kind": "player",
-    "id": "p3197",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0005": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0070",
-   "p:p3197"
-  ],
-  "note": "Offseason window 1937: 3.3 better at LM as the scouts read him (76.3)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "3e3aa70d",
-  "kind": "deal",
-  "team": "t0059",
-  "teamName": "Deportivo Velazquita",
-  "sides": [
-   "t0059",
-   "t0002"
-  ],
-  "names": {
-   "t0059": "Deportivo Velazquita",
-   "t0002": "Alemannia Haneburg 1900"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0031",
-    "to": "t0059",
-    "fee": 4900000
-   },
-   {
-    "kind": "player",
-    "id": "p7360",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0002": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0031",
-   "p:p7360"
-  ],
-  "note": "Offseason window 1937: 5.1 better at CM as the scouts read him (78.1)"
  },
  {
   "by": "auroruse",
@@ -1341,41 +1157,6 @@
   "by": "auroruse",
   "at": "2026-12-11T16:04:06.735Z",
   "approved": [],
-  "id": "6164b335",
-  "kind": "deal",
-  "team": "t0124",
-  "teamName": "Winscor FC",
-  "sides": [
-   "t0124",
-   "t0019"
-  ],
-  "names": {
-   "t0124": "Winscor FC",
-   "t0019": "RasenBallsport Züharin"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0298",
-    "to": "t0124",
-    "fee": 22700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0019": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0298"
-  ],
-  "note": "Offseason window 1937: 3.2 better at AM as the scouts read him (80.2)"
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
   "id": "cc1f98b4",
   "kind": "deal",
   "team": "t0049",
@@ -1457,47 +1238,6 @@
    "at": "2026-12-11T16:26:29.100Z",
    "note": ""
   }
- },
- {
-  "by": "auroruse",
-  "at": "2026-12-11T16:04:06.735Z",
-  "approved": [],
-  "id": "a0a557fa",
-  "kind": "deal",
-  "team": "t0274",
-  "teamName": "Újkeleti Hajós SK",
-  "sides": [
-   "t0274",
-   "t0009"
-  ],
-  "names": {
-   "t0274": "Újkeleti Hajós SK",
-   "t0009": "SV Bairath Mürrental"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p1063",
-    "to": "t0274",
-    "fee": 500000
-   },
-   {
-    "kind": "player",
-    "id": "p13126",
-    "to": null
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0009": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p1063",
-   "p:p13126"
-  ],
-  "note": "Offseason window 1937: 7.6 better at LB as the scouts read him (75.6)"
  },
  {
   "by": "auroruse",
@@ -1792,74 +1532,6 @@
    "at": "2026-12-11T16:26:56.664Z",
    "note": ""
   }
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-12-12T15:00:32.846Z",
-  "approved": [],
-  "id": "2ef8c827",
-  "kind": "deal",
-  "team": "t0154",
-  "teamName": "Åulot FK",
-  "sides": [
-   "t0154",
-   "t0001"
-  ],
-  "names": {
-   "t0154": "Åulot FK",
-   "t0001": "Arminia Berelstein"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p7308",
-    "to": "t0154",
-    "fee": 13700000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0001": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p7308"
-  ]
- },
- {
-  "by": "zezelandnationstates-hash",
-  "at": "2026-12-12T15:02:51.149Z",
-  "approved": [],
-  "id": "503aec07",
-  "kind": "deal",
-  "team": "t0148",
-  "teamName": "RöPS",
-  "sides": [
-   "t0148",
-   "t0007"
-  ],
-  "names": {
-   "t0148": "RöPS",
-   "t0007": "Sparta Amberdam"
-  },
-  "moves": [
-   {
-    "kind": "player",
-    "id": "p0104",
-    "to": "t0148",
-    "fee": 30300000
-   }
-  ],
-  "rounds": 1,
-  "needs": {
-   "t0007": [
-    "mrrv533-creator"
-   ]
-  },
-  "locks": [
-   "p:p0104"
-  ]
  },
  {
   "by": "Annoyingrealm",
