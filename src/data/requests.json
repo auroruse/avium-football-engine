@@ -2288,5 +2288,135 @@
   "locks": [
    "p:p7629"
   ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-12-20T13:15:56.083Z",
+  "approved": [],
+  "id": "2e100ecc",
+  "kind": "deal",
+  "team": "t0007",
+  "teamName": "Sparta Amberdam",
+  "sides": [
+   "t0007",
+   "t0256"
+  ],
+  "names": {
+   "t0007": "Sparta Amberdam",
+   "t0256": "Haraldia Malmhug"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p3872",
+    "to": "t0007",
+    "fee": 17200000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0256": [
+    "SwiftorArrow"
+   ]
+  },
+  "locks": [
+   "p:p3872"
+  ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-12-20T13:17:01.418Z",
+  "approved": [],
+  "id": "1ca5a859",
+  "kind": "deal",
+  "team": "t0010",
+  "teamName": "Eintracht Eisenfeld",
+  "sides": [
+   "t0010",
+   "t0137"
+  ],
+  "names": {
+   "t0010": "Eintracht Eisenfeld",
+   "t0137": "Armoury FC"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p2433",
+    "to": "t0010",
+    "fee": 15000000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0137": []
+  },
+  "locks": [
+   "p:p2433"
+  ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-12-20T13:17:45.615Z",
+  "approved": [],
+  "id": "7d81ea2d",
+  "kind": "deal",
+  "team": "t0011",
+  "teamName": "Velesi Prauvenburg",
+  "sides": [
+   "t0011",
+   "t0057"
+  ],
+  "names": {
+   "t0011": "Velesi Prauvenburg",
+   "t0057": "Club Gimnastico"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p12991",
+    "to": "t0011",
+    "fee": 13500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0057": []
+  },
+  "locks": [
+   "p:p12991"
+  ]
+ },
+ {
+  "by": "mrrv533-creator",
+  "at": "2026-12-20T13:19:24.649Z",
+  "approved": [],
+  "id": "d699f58e",
+  "kind": "deal",
+  "team": "t0018",
+  "teamName": "1. SC Nürbrecht 1888",
+  "sides": [
+   "t0018",
+   "t0428"
+  ],
+  "names": {
+   "t0018": "1. SC Nürbrecht 1888",
+   "t0428": "Red Star Lutèce"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p13184",
+    "to": "t0018",
+    "fee": 16500000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0428": []
+  },
+  "locks": [
+   "p:p13184"
+  ]
  }
 ]
