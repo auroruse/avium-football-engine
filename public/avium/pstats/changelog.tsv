@@ -21319,7 +21319,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	nl2	Kaname Kuramoto	KOS	MID	75	76		p3395
 1934	nl2	Tatsuhiko Minagawa	KOS	DEF	72	74		p3394
 1934	nl2	Pradip Chowdhury	ASR	FWD	75	77		p1482
-1934	nl2	Sibö Kurbli	ASR	GK	71	72		p1739
+1934	nl2	Sibö Dukúrbli	ASR	GK	71	72		p1739
 1934	nl2	Mircea Ionescu	ASR	MID	73	74		p3425
 1934	nl2	Hengbo Liu	ASR	DEF	72	74		p1522
 1934	nl2	Yūya Tachikawa	RYO	GK	74	75		p3473
@@ -21378,7 +21378,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	nl2	Tomoki Kameyama	MAT	DEF	71	72		p3561
 1934	nl2	Sōta Mizoguchi	MAT	FWD	68	69		
 1934	nl2	Nobuyuki Sakurai	MAT	DEF	69	70		p3562
-1934	nl2	Yëría Kaché	MAT	MID	73	74		p1745
+1934	nl2	Sórbulu Namú	MAT	MID	73	74		p1745
 1934	nl2	Kōhei Morisaki	MRG	GK	72	73		p3676
 1934	nl2	Vilgot Sundkvist	MRG	MID	76	77		p3681
 1934	nl2	Tomohiro Arimatsu	VAL	FWD	73	74		p3506
@@ -22069,12 +22069,12 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Duchí Siwöl	NIR	MID	65	67		p1746
 1934	Nations League	Namú Suriá	NIR	DEF	70	72		p1740
 1934	Nations League	Tsirú Diköl	NIR	DEF	69	71		p1741
-1934	Nations League	Yëría Kaché	NIR	MID	74	75		p1745
+1934	Nations League	Sórbulu Namú	NIR	MID	74	75		p1745
 1934	Nations League	Dowá Tuvöl	NIR	DEF	66	67		p1742
 1934	Nations League	Juní Börá	NIR	FWD	65	66		p1749
 1934	Nations League	Kanë Dabá	NIR	MID	65	66		p1743
 1934	Nations League	Këbö Wirbli	NIR	MID	63	62		p1758
-1934	Nations League	Sibö Kurbli	NIR	GK	72	73		p1739
+1934	Nations League	Sibö Dukúrbli	NIR	GK	72	73		p1739
 1934	Nations League	Sulá Bikakö	NIR	DEF	66	67		p1744
 1934	Nations League	Talí Sabákö	NIR	MID	63	64		p1756
 1934	Nations League	Ioannes Dongolawi	NDH	DEF	55	57		p1961
@@ -22982,8 +22982,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	World Cup	Claude Lemaitre	ARV	DEF	80	79		p1099
 1935	World Cup	Antoine Bagradian	ARV	MID	79	78		p0760
 1935	World Cup	Durí Karí	NIR	MID	80	81		p1747
-1935	World Cup	Yëría Kaché	NIR	MID	75	76		p1745
-1935	World Cup	Sibö Kurbli	NIR	GK	73	74		p1739
+1935	World Cup	Sórbulu Namú	NIR	MID	75	76		p1745
+1935	World Cup	Sibö Dukúrbli	NIR	GK	73	74		p1739
 1935	World Cup	Duchí Siwöl	NIR	MID	67	68		p1746
 1935	World Cup	Sulá Bikakö	NIR	MID	67	68		p1744
 1935	World Cup	Bikëí Yëköl	NIR	MID	66	67		p1754
@@ -24784,7 +24784,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1935	nl2	Matej Holešovský	SEN	DEF	73	72		p3463
 1935	nl2	Toma Piecha	SEN	MID	71	70		p1428
 1935	nl2	Levi Nez	SUM	FWD	75	76		p3432
-1935	nl2	Yëría Kaché	SUM	MID	76	77		p1745
+1935	nl2	Sórbulu Namú	SUM	MID	76	77		p1745
 1935	nl2	Gakuto Minamikawa	SUM	MID	76	77		p3430
 1935	nl2	Diedrich Fassbender	SUM	MID	78	77		p1266
 1935	nl2	Hengbo Liu	SUM	DEF	76	77		p1522
@@ -25669,7 +25669,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	nl1	Alvaro Valdovinos	SUM	DEF	77	78		p1111
 1936	nl1	Cameron Lyons	SUM	DEF	76	77		p2303
 1936	nl1	Fructuoso Teixeirinha	SUM	MID	73	74		p5702
-1936	nl1	Yëría Kaché	SUM	MID	77	78		p1745
+1936	nl1	Sórbulu Namú	SUM	MID	77	78		p1745
 1936	nl1	Alceste Derocles	SUM	DEF	75	74		p1762
 1936	nl1	Kanata Murakumo	SUM	MID	74	73		p3408
 1936	nl1	Miika Kyllönen	SUM	DEF	72	71		p3429
@@ -28402,7 +28402,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1937	World Cup Qualifiers	Yohannis Ballana	NDH	MID	71	72		p5583
 1937	World Cup Qualifiers	Döra Máruki	NIR	FWD	74	76		p5794
 1937	World Cup Qualifiers	Durí Karí	NIR	MID	83	84		p1747
-1937	World Cup Qualifiers	Sibö Kurbli	NIR	GK	74	75		p1739
+1937	World Cup Qualifiers	Sibö Dukúrbli	NIR	GK	74	75		p1739
 1937	World Cup Qualifiers	Dowá Tuvöl	NIR	DEF	67	66		p1742
 1937	World Cup Qualifiers	Sulá Bikakö	NIR	MID	69	68		p1744
 1937	World Cup Qualifiers	Kiyoshi Murandin	NKI	MID	76	77		p0023
