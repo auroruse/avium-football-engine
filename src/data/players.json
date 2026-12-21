@@ -1052,7 +1052,7 @@
 {"id":"p1073","name":"Rocco DE LUCA","nat":"ESU","ovr":80,"born":"1907-08-16","pos":["CM"],"badges":["longshot:1","deadball","longball"]},
 {"id":"p1074","name":"Trent HAWTHORNE","nat":"ESU","ovr":92,"born":"1904-06-14","pos":["ST","LW"],"badges":["finisher:3","vision:2","incisive:1"]},
 {"id":"p1075","name":"Horace PESHLAKAI","nat":"ESU","ovr":85,"born":"1910-07-24","pos":["ST"],"badges":["longshot","drawsfoul:1","poacher:2","greedy:1"]},
-{"id":"p1076","name":"Leon VOGEL","nat":"ESU","ovr":80,"born":"1909-12-21","pos":["RW"],"badges":["longshot:1","deadball","poacher:1"]},
+{"id":"p1076","name":"Leon VOGEL","nat":"ESU","ovr":80,"born":"1909-12-21","pos":["RW","RWB"],"badges":["longshot:1","deadball","poacher:1"]},
 {"id":"p1077","name":"Parker TURNER","nat":"ESU","ovr":77,"born":"1907-05-10","pos":["GK"],"badges":["shotstopper","safehands:1"]},
 {"id":"p1078","name":"Wyatt BRADFORD","nat":"ESU","ovr":80,"born":"1907-02-22","pos":["RB","CB"],"badges":["aerial:2","longball"]},
 {"id":"p1079","name":"Alden MADDOX","nat":"ESU","ovr":76,"born":"1909-05-23","pos":["AM","LM"],"badges":["crosser:2"]},
