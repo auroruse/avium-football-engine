@@ -1,4 +1,6 @@
 [
+{"id":"8c5331a0","by":"auroruse","at":"2026-12-21T11:36:33.783Z","what":"save","changes":[{"kind":"players","id":"p5803","name":"Dalisay TOLENTINO-RAMA","field":"name","from":"Dalisay TOLENTINO-RAMA","to":"Dalisay RAMA"}]},
+{"id":"b4637bb3","by":"auroruse","at":"2026-12-21T11:36:13.980Z","what":"save","changes":[{"kind":"players","id":"p7278","name":"Siddhārtha KAPILAVASTU","field":"nat","from":"NHO","to":"NSH"}]},
 {"id":"dc9f2de7","by":"auroruse","at":"2026-12-20T16:28:05.267Z","what":"save","changes":[{"kind":"players","id":"p13419","name":"Luther BÜREN","field":"nat","from":"ELV","to":"ALE"}]},
 {"id":"b77202b9","by":"auroruse","at":"2026-12-20T16:27:58.084Z","what":"save","changes":[{"kind":"players","id":"p13419","name":"Luther BOWEN III","field":"name","from":"Luther BOWEN III","to":"Luther BÜREN"}]},
 {"id":"756bfb3e","by":"auroruse","at":"2026-12-20T15:29:23.217Z","what":"save","changes":[{"kind":"players","id":"p1745","name":"Yëría KACHÉ","field":"name","from":"Yëría KACHÉ","to":"Sórbulu NAMÚ"},{"kind":"players","id":"p1739","name":"Sibö KURBLI","field":"name","from":"Sibö KURBLI","to":"Sibö DUKÚRBLI"}]},
