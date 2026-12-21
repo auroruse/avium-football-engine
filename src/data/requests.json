@@ -2258,5 +2258,46 @@
    "at": "2026-12-20T14:40:08.028Z",
    "note": ""
   }
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-12-21T12:55:35.653Z",
+  "approved": [],
+  "id": "853b255a",
+  "kind": "deal",
+  "team": "t0367",
+  "teamName": "VII. Kerületi AC",
+  "sides": [
+   "t0367",
+   "t0286"
+  ],
+  "names": {
+   "t0367": "VII. Kerületi AC",
+   "t0286": "Āzādī Rāhgozar"
+  },
+  "moves": [
+   {
+    "kind": "player",
+    "id": "p1239",
+    "to": "t0367",
+    "fee": 1574000
+   },
+   {
+    "kind": "player",
+    "id": "p6003",
+    "to": "t0286",
+    "fee": 100000
+   }
+  ],
+  "rounds": 1,
+  "needs": {
+   "t0286": [
+    "GeneralVarah"
+   ]
+  },
+  "locks": [
+   "p:p1239",
+   "p:p6003"
+  ]
  }
 ]
