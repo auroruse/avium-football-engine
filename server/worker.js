@@ -37,14 +37,14 @@ import { applyDraft, draftChanges, dumpRecords, idOf, teamKey } from "../src/dat
 import { FINANCE_FILE, LOANS_FILE, balancesOf, booksSet, dumpLedger, parseLedger, pickValue } from "../src/data/finance.js";
 import { valueContext, valueInputs, valueOf } from "../src/data/value.js";
 import { sheetsFromRecords } from "../src/data/sheets.js";
-import { owns, planSave, scopeOf, settleMany, settleRequest } from "../src/data/rules.js";
+import { allOverseers, owns, planSave, scopeOf, settleMany, settleRequest } from "../src/data/rules.js";
 import { ACCOUNTS_URL, NATIONS_URL, accountsFrom, codesFrom, withWriters, writersFrom } from "../src/data/writers.js";
 import { sidesMoved, spellStamp, withSpells } from "../src/data/spells.js";
 import { seasonTsv } from "../src/data/seasonfile.js";
 import { DRAFT_FILE, currentDraft, dumpDrafts, pickDue, ratingBoard, runDraft, startDraft, steerDraft } from "../src/data/collegedraft.js";
 import { posFitCost, posList, slotLabels } from "../src/data/positions.js";
 import { dumpTrades, latestWorldCup, parseTrades, tradeMoves, tradeRows, tradesFile, trendsFrom } from "../src/data/trades.js";
-import { WORLDS, sealDraft } from "../src/data/worlds.js";
+import { WORLDS, sealDraft, entryWorld, outsideWorld, WORLD_NAME } from "../src/data/worlds.js";
 import { ACTIVITY_DIR, ACTIVITY_FILE, ACTIVITY_KEEP, activityEntry, archiveFile, archiveWith, dumpActivity, logWith, markUndone, mergeEntries, publicLog, rollLog, undoPlan } from "../src/data/activity.js";
 import { icNow } from "../src/data/icclock.js";
 import { LIVE_FILES, liveFileDiff } from "../src/data/live.js";
@@ -693,18 +693,24 @@ async function handle(req, env, ctx) {
   // The overseer reads the whole log; everyone else what publicLog leaves (src/data/activity.js).
   if (path === "/activity" && req.method === "GET") { const head = await liveHead(env);
     const [log, eds, l] = await Promise.all([readJson(env, head, ACTIVITY_FILE, []).then(live => logRead(env, head, live)), readOne(env, "src/data/editors.json"), who(req, env)]);
-    return json(scopeOf(eds, l).role === "overseer" ? log : publicLog(log, eds?.overseers)); }
+    const s = scopeOf(eds, l);
+    if (s.role === "overseer") return json(log);
+    const shown = publicLog(log, allOverseers(eds));
+    if (!s.worlds) return json(shown);
+    // A universe's overseer reads their universe's entries whole, the other's as everyone does.
+    const { rec } = await readMain(env), all = allOverseers(eds);
+    return json(log.map(e => (s.worlds.includes(entryWorld(rec, e)) ? e : publicLog([e], all)[0])).filter(Boolean)); }
 
   const login = await who(req, env);
   if (!login) return json({ error: "Sign in first" }, 401);
   if (path === "/me") return json(scopeOf(await editorsOf(env, await readOne(env, "src/data/editors.json")), login));
 
   if (path === "/save" && req.method === "POST") {
-    const { cart } = await body(req);
+    const { cart, world } = await body(req);
     let errors = null;
     const result = await withMain(env, async ({ head, rec, editors, requests, activity, drafts, loans }) => {
       const books = await booksNow(env, head, rec, drafts, loans, scopeOf(editors, login).role === "overseer");
-      const plan = planSave(rec, editors, requests, login, cart, { ...judge(rec), money: books.fin });
+      const plan = planSave(rec, editors, requests, login, cart, { ...judge(rec), money: books.fin, world });
       if (plan.errors.length) { errors = plan.errors; return { result: null }; }
       const nothing = { result: { sha: null, applied: 0, apply: null, requests: [], waiting: requests } };
       if (!plan.apply && !plan.requests.length && !plan.money?.length) return nothing;
@@ -797,8 +803,9 @@ async function handle(req, env, ctx) {
     if (!doc || doc.v !== 1 || !Array.isArray(doc.sides) || !Array.isArray(doc.matches)) return json({ error: "Not a season file" }, 400);
     let errors = null;
     const result = await withMain(env, async ({ head, rec, editors }) => {
-      const scope = scopeOf(editors, login);
+      const scope = scopeOf(editors, login, world);
       if (scope.role === "viewer") { errors = ["Only editors can send a season"]; return { result: null }; }
+      // A universe's overseer sends only that universe's sides unchecked: the other's are held to their own nations'.
       if (scope.role !== "overseer") {
         const byKey = new Map(rec.teams.map(t => [teamKey(t), t]));
         const out = doc.sides.filter(s => !(s.id && byKey.has(s.id) && owns(scope, byKey.get(s.id)))).map(s => s.name);
@@ -819,8 +826,9 @@ async function handle(req, env, ctx) {
     if (!["approve", "decline", "withdraw"].includes(action)) return json({ error: "Unknown action" }, 400);
     let errors = null, filed = null;
     const result = await withMain(env, async ({ head, editors }) => {
-      const list = await readJson(env, head, SUBS_LIST, []), e = list.find(x => x.id === ss[1]), scope = scopeOf(editors, login);
+      const list = await readJson(env, head, SUBS_LIST, []), e = list.find(x => x.id === ss[1]);
       if (!e || e.status) { errors = ["No such season waiting"]; return { result: null }; }
+      const scope = scopeOf(editors, login, e.world);
       if (action === "withdraw" ? String(e.by).toLowerCase() !== login.toLowerCase() && scope.role !== "overseer" : scope.role !== "overseer") {
         errors = [action === "withdraw" ? "Only the sender can withdraw it" : "That is the overseer's to do"]; return { result: null }; }
       const files = {}, at = new Date().toISOString();
@@ -852,14 +860,17 @@ async function handle(req, env, ctx) {
       // An entry rolled into the archive is found there, and marked undone there.
       let e = (activity || []).find(x => x.id === u[1]), month = null;
       if (!e) for (const m of await archiveMonths(env, head)) { const a = await readJson(env, head, archiveFile(m), []); e = a.find(x => x.id === u[1]); if (e) { month = [m, a]; break; } }
-      const scope = scopeOf(editors, login);
       if (!e) { errors = ["No such entry"]; return { result: null }; }
+      const scope = scopeOf(editors, login, entryWorld(rec, e));
       if (scope.role !== "overseer" && String(e.by).toLowerCase() !== login.toLowerCase()) { errors = ["Only the overseer or whoever made it can undo it"]; return { result: null }; }
       const p = undoPlan(rec, e, judge(rec));
       if (p.errors.length) { errors = p.errors; return { result: null }; }
       const z = sealDraft(rec, p.apply, applyDraft);
       if (z.problems.length) { errors = z.problems; return { result: null }; }
       const next = applyDraft(rec, p.apply), at = new Date().toISOString();
+      // A universe's overseer undoing someone else's: nothing of the other may move with it.
+      if (scope.keeper && String(e.by).toLowerCase() !== login.toLowerCase() && (e.money || outsideWorld(rec, next, scope.keeper).length)) {
+        errors = [`You oversee ${WORLD_NAME[scope.keeper]} alone`]; return { result: null }; }
       const back = activityEntry(rec, p.apply, { id: crypto.randomUUID().slice(0, 8), by: login, at, what: "undo", undoes: e.id });
       const log = logWith(month ? activity : markUndone(activity, e.id, login, at), back);
       // The money of the deals it made goes back with it.
@@ -868,7 +879,8 @@ async function handle(req, env, ctx) {
       // What the app is sent back: the log as it now reads, the entry marked undone wherever it sits.
       const full = (await logRead(env, head, log)).map(x => (x.id === e.id && !x.undone ? { ...x, undone: { by: login, at } } : x));
       if (month) files[archiveFile(month[0])] = dumpActivity(archiveWith(files[archiveFile(month[0])] ? JSON.parse(files[archiveFile(month[0])]) : [], markUndone(month[1], e.id, login, at)));
-      return { files, message: `Registry: ${login} undoes ${e.by}'s ${e.what}`, result: { apply: p.apply, activity: scope.role === "overseer" ? full : publicLog(full, editors?.overseers) } };
+      return { files, message: `Registry: ${login} undoes ${e.by}'s ${e.what}`, result: { apply: p.apply, activity: scope.role === "overseer" && !scope.keeper ? full
+        : full.map(x => (scope.worlds?.includes(entryWorld(rec, x)) ? x : publicLog([x], allOverseers(editors))[0])).filter(Boolean) } };
     });
     return errors ? json({ errors }, 422) : json(result);
   }

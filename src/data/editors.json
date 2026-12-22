@@ -1,5 +1,8 @@
 {
   "overseers": ["auroruse"],
+  "worldOverseers": {
+    "arterra": ["waffledogefern"]
+  },
   "editors": {
     "zezelandnationstates-hash": ["KFK", "KKM"],
     "michaelnguyen2803": ["AUR"],

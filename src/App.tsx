@@ -52,7 +52,7 @@ import editorsRec from "./data/editors.json";
 // and until then the copy it was built with (test/atlas.mjs).
 import atlasRec from "./data/atlas.json";
 import { fetchAtlas } from "./data/atlas.js";
-import { OVERSEER, clubLevel, clubNations, isNational, liveNewMan, mgrNations, natLevel, owns, ownersOf, planSave } from "./data/rules.js";
+import { OVERSEER, clubLevel, clubNations, isNational, liveNewMan, mgrNations, natLevel, owns, ownersOf, planSave, scopeIn, allOverseers } from "./data/rules.js";
 import { activitySize, publicLog } from "./data/activity.js";
 import { cartItems, withoutItem } from "./data/cart.js";
 import { arrangeBench, bestSquad, placeFor, sortBench, vacate, without } from "./data/squads.js";
@@ -10729,9 +10729,11 @@ export default function App() {
   // everything, an editor the teams of their nations, anyone else nothing. Its last answer is kept beside the session,
   // so the page knows at once, and it is asked again on every load.
   const [session, setSession] = useState(readSession);          // { token, login }, or null when signed out
-  const [scope, setScope] = useState(() => { const s = readSession(); if (!s) return VIEWER;
+  const [myScope, setScope] = useState(() => { const s = readSession(); if (!s) return VIEWER;
     try { const c = JSON.parse(localStorage.getItem(SCOPE_KEY)); if (c && c.login === s.login && c.role) return c; } catch {}
     return { ...VIEWER, login: s.login }; });
+  // An Arterra overseer is overseer in Arterra's copy of the app and nowhere else (src/data/rules.js scopeIn).
+  const scope = useMemo(() => scopeIn(myScope, WORLD), [myScope]);
   const [acctOpen, setAcctOpen] = useState(false);              // the account menu in the header
   // VIEWER MODE (Moukden and Kirin, 13 October 2026: "add a viewer mode in settings for the overseer so I can view the app
   // as a normie"): the overseer sees the app as someone signed out does, his session kept. Settings turns it on and off,
@@ -10784,7 +10786,7 @@ export default function App() {
   const [actBusy, setActBusy] = useState(null);                 // the entry whose undo is on its way
   const [actMsg, setActMsg] = useState({});                     // why an undo was refused, by entry
   // Everyone but the overseer sees only public changes (src/data/activity.js publicLog).
-  const shownActivity = useMemo(() => (overseer ? activity : publicLog(activity, EDITORS.overseers)), [activity, overseer]);
+  const shownActivity = useMemo(() => (overseer ? activity : publicLog(activity, allOverseers(EDITORS))), [activity, overseer]);
   const loadActivity = useCallback(() => fetch(`${REGISTRY}/activity`, session?.token ? { headers: { Authorization: `Bearer ${session.token}` } } : undefined).then(r => (r.ok ? r.json() : null))
     .then(a => { if (Array.isArray(a)) setActivity(a); }).catch(() => {}), [session?.token]);
   const loadActRef = useRef(loadActivity); loadActRef.current = loadActivity;
@@ -11068,7 +11070,7 @@ export default function App() {
     if (saveState?.busy || !session || !draftSize(draft) || !go) return;
     setSaveState({ busy: true });
     try {
-      const res = await authed("/save", { cart: withGrads(go.draft) }), data = await res.json().catch(() => ({}));
+      const res = await authed("/save", { cart: withGrads(go.draft), world: WORLD }), data = await res.json().catch(() => ({}));
       if (res.status === 401) { signOut(); setSaveState({ err: "Your sign-in ran out. Sign in again: the cart is kept." }); return; }
       if (res.status === 422) { setSaveState({ errors: data.errors || [] }); loadRequests(); return; }
       if (!res.ok) throw new Error(data.error || `Registry Error ${res.status}`);
@@ -16780,7 +16782,7 @@ export default function App() {
     for (const it of items) for (const g of it.groups) c = { ...c, [g.kind]: { ...(c[g.kind] || {}), [g.id]: draft[g.kind][g.id] } };
     return c; };
   const trSave = async (cart, items) => {
-    const res = await authed("/save", { cart }), data = await res.json().catch(() => ({}));
+    const res = await authed("/save", { cart, world: WORLD }), data = await res.json().catch(() => ({}));
     if (res.status === 401) { signOut(); setTrMsg({ bad: true, text: "Your sign-in ran out. Sign in again." }); return null; }
     if (!res.ok) { setTrMsg({ bad: true, text: (data.errors || [data.error || `Registry Error ${res.status}`]).join(" ") }); loadRequests(); return null; }
     let d2 = draft; for (const it of items) d2 = withoutItem(recBase, d2, it);

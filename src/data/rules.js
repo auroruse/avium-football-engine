@@ -22,7 +22,7 @@ import { clubInLeague, conferencesProblem, leagueNameFree, leagueRecord } from "
 import { badgeOrder, traitsProblem } from "./badges.js";
 import { gradOk } from "./colleges.js";
 import { pickName } from "./collegedraft.js";
-import { manWorld, nationWorlds, sealDraft, teamWorld, WORLD_NAME } from "./worlds.js";
+import { manWorld, nationWorlds, outsideWorld, requestWorlds, sealDraft, teamWorld, WORLD_NAME, WORLDS } from "./worlds.js";
 import { personProblem, placeProblem, stadiumProblem, tidyDraft } from "./schema.js";
 
 export const NATIONAL = new Set(["AVIUM", "ARTERRA"]);
@@ -38,12 +38,32 @@ export const OVERSEER = "@overseer";
 // any nations whose clubs and leagues alone they keep (editors.json "clubs": the user, 11 October 2026, "Give the
 // Karjanian access to the Turulian LEAGUE (not NT)"); and any nations whose managers alone they may make (editors.json
 // "managers": Moukden and Kirin, 15 October 2026, "Give Karjania the ability to make Turulian managers").
-export function scopeOf(editors, login) {
+//
+// A UNIVERSE'S OVERSEER (editors.json "worldOverseers") has every right in that universe alone: pass `world`, the one
+// being acted on, and they stand as overseer there; with none, or in the other, they are only what the lists above make
+// them. `worlds` says which universes they oversee, and `keeper` that the standing comes from that and nothing else.
+export function scopeOf(editors, login, world) {
   const l = lc(login), mine = (book) => Object.entries(book || {}).filter(([u]) => lc(u) === l).flatMap(([, n]) => n);
-  const overseer = (editors?.overseers || []).some(o => lc(o) === l);
+  const global = (editors?.overseers || []).some(o => lc(o) === l);
+  const worlds = WORLDS.filter(w => (editors?.worldOverseers?.[w] || []).some(o => lc(o) === l));
+  const overseer = global || worlds.includes(world);
   const nations = mine(editors?.editors), clubs = mine(editors?.clubs).filter(c => !nations.includes(c));
   const managers = mine(editors?.managers).filter(c => !nations.includes(c));
-  return { login: String(login || ""), role: overseer ? "overseer" : nations.length || clubs.length || managers.length ? "editor" : "viewer", nations, clubs, managers };
+  return { login: String(login || ""), role: overseer ? "overseer" : nations.length || clubs.length || managers.length ? "editor" : "viewer", nations, clubs, managers,
+    ...(worlds.length ? { worlds } : null), ...(overseer && !global ? { keeper: world } : null) };
+}
+// The same standing as the app shows it in one universe (/me answers with none named).
+export const scopeIn = (scope, world) => (scope?.role !== "overseer" && scope?.worlds?.includes(world) ? { ...scope, role: "overseer", keeper: world } : scope);
+// Everyone who oversees anything, for what the public log leaves out.
+export const allOverseers = (editors) => [...(editors?.overseers || []), ...Object.values(editors?.worldOverseers || {}).flat()];
+// Why a universe's overseer may not have a change: it reaches the other. None for anyone else.
+function keeperProblems(rec, scope, apply, requests = [], money = []) {
+  const w = scope?.keeper;
+  if (!w) return [];
+  const names = apply ? outsideWorld(rec, applyDraft(rec, apply), w) : [];
+  if (names.length || money.length || requests.some(r => r && requestWorlds(rec, r).some(x => x !== w)))
+    return [`You oversee ${WORLD_NAME[w]} alone${names.length ? `: ${names.slice(0, 6).join(", ")}` : ""}`];
+  return [];
 }
 // The nations whose clubs and leagues someone keeps: their own, and those whose clubs alone they were given.
 export const clubNations = (scope) => [...(scope.nations || []), ...(scope.clubs || [])];
@@ -557,13 +577,15 @@ export function planSave(rec, editors, pending, login, cart, ...rest) {
   // A cart's names are tidied before anything is judged (src/data/schema.js tidyDraft): a stray space is no refusal.
   const plan = sealed(rec, planSave0(rec, editors, pending, login, tidyDraft(cart), ...rest));
   if (plan.errors.length) return { scope: plan.scope, errors: plan.errors, apply: null, requests: [] };
+  const over = keeperProblems(rec, plan.scope, plan.apply, plan.requests, plan.money || []);
+  if (over.length) return { scope: plan.scope, errors: over, apply: null, requests: [] };
   const natW = nationWorlds(rec.teams), by = new Map(rec.teams.map(t => [teamKey(t), t])), bad = [];
   for (const r of plan.requests || []) { const ws = new Set([r.team, r.other, ...(r.sides || [])].filter(k => by.has(k)).map(k => teamWorld(by.get(k), natW)));
     if (ws.size > 1) bad.push(`${r.teamName}: ${[...ws].map(w => WORLD_NAME[w]).join(" and ")} never trade`); }
   return bad.length ? { scope: plan.scope, errors: bad, apply: null, requests: [] } : plan;
 }
 function planSave0(rec, editors, pending, login, cart, h, now = new Date().toISOString(), newId = () => crypto.randomUUID().slice(0, 8)) {
-  const scope = scopeOf(editors, login), over = scope.role === "overseer";
+  const scope = scopeOf(editors, login, h?.world), over = scope.role === "overseer";
   const none = { scope, errors: [], apply: null, requests: [] };
   if (scope.role === "viewer") return { ...none, errors: ["Not an approved editor"] };
   const group = (g) => g == null || (typeof g === "object" && !Array.isArray(g) && Object.values(g).every(p => p && typeof p === "object" && !Array.isArray(p)));
@@ -793,9 +815,16 @@ const draftSizeOf = (d) => ["players", "managers", "teams", "leagues"].reduce((n
 // declined one stays, with its note, until its maker dismisses it), `apply` the draft to go live when the last answer is
 // in. A counter is the deal changed by a club it waits on, from that club's side: the new version, which every other club
 // then accepts again.
-export function settleRequest(rec, ...rest) { return sealed(rec, settleRequest0(rec, ...rest)); }
-function settleRequest0(rec, editors, request, login, action, h, extra = {}) {
-  const scope = scopeOf(editors, login), over = scope.role === "overseer";
+export function settleRequest(rec, editors, request, login, ...rest) {
+  // A request is in the universe it reaches into; one reaching both is no universe overseer's to answer.
+  const ws = requestWorlds(rec, request), world = ws.length === 1 ? ws[0] : undefined, scope = scopeOf(editors, login, world);
+  const s = sealed(rec, settleRequest0(rec, editors, request, login, world, ...rest));
+  if (s.errors?.length) return s;
+  const over = keeperProblems(rec, scope, s.apply, s.request ? [s.request] : [], s.money ? [s.money] : []);
+  return over.length ? { errors: over } : s;
+}
+function settleRequest0(rec, editors, request, login, world, action, h, extra = {}) {
+  const scope = scopeOf(editors, login, world), over = scope.role === "overseer";
   const teamBy = new Map(rec.teams.map(t => [teamKey(t), t]));
   const answersFor = Object.keys(request.needs || {}).filter(k => over || (k !== OVERSEER && owns(scope, teamBy.get(k))));
   if (action === "withdraw") {

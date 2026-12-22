@@ -84,3 +84,52 @@ export function sealDraft(rec, d, applyDraft) {
   const next = applyDraft(rec, out), natW = nationWorlds(next.teams), key = (t) => t.id || t.file + "|" + t.code;
   return { d: out, problems: [...worldProblems(next), ...recordProblems(next, { only: touched(rec, next, key), teamKey: key, worldOf: (t) => teamWorld(t, natW) })] };
 }
+
+// A UNIVERSE'S OWN OVERSEER (Moukden and Kirin, 23 December 2026: "Make waffledogefern Overseer for Arterra ... Make sure
+// her powers dont leak over to Avium"; editors.json "worldOverseers"). Her powers are checked on what a change would
+// leave, not on what it says it is: every record it adds, changes or drops, before and after, is of her universe.
+const PARTS = ["players", "managers", "teams", "leagues"];
+const partKey = (k, r) => (k === "teams" ? r.id || r.file + "|" + r.code : r.id);
+const partWorld = (k, r, natW) => (k === "teams" ? teamWorld(r, natW) : k === "leagues" ? leagueWorld(r, natW) : manWorld(r));
+// The names of the records of another universe that `next` changes.
+export function outsideWorld(rec, next, world) {
+  const out = [], a = nationWorlds(rec.teams), b = nationWorlds(next.teams);
+  for (const k of PARTS) {
+    const was = new Map((rec[k] || []).map(r => [partKey(k, r), r])), now = new Map((next[k] || []).map(r => [partKey(k, r), r]));
+    for (const id of new Set([...was.keys(), ...now.keys()])) {
+      const x = was.get(id), y = now.get(id);
+      if (x === y || JSON.stringify(x) === JSON.stringify(y)) continue;
+      if ((x && partWorld(k, x, a) !== world) || (y && partWorld(k, y, b) !== world)) out.push((y || x).name);
+    }
+  }
+  return out;
+}
+// Every universe a request reaches into. A side, man or nation not on file counts as Avium's.
+export function requestWorlds(rec, r) {
+  const natW = nationWorlds(rec.teams), by = new Map(rec.teams.map(t => [partKey("teams", t), t]));
+  const P = new Map(rec.players.map(p => [p.id, p])), M = new Map(rec.managers.map(m => [m.id, m]));
+  const out = new Set();
+  for (const k of [r.team, r.other, ...(r.sides || []), r.rec?.side, ...Object.keys(r.needs || {})])
+    if (k && k !== "@overseer") out.add(teamWorld(by.get(k), natW));
+  for (const c of [r.rec?.nat, r.rec?.nation, ...(r.rec?.men || []).map(m => m?.nat)]) if (c) out.add(natW.get(c) || "avium");
+  if (r.player) out.add(manWorld(P.get(r.player)));
+  const men = [...(r.ins || []), ...(r.outs || [])].map(m => (m.kind === "manager" ? M : P).get(m.id));
+  for (const v of [...(r.rec?.squad || []), ...(r.rec?.clubs || []).flatMap(c => c.squad || [])]) if (typeof v === "string") men.push(P.get(v));
+  for (const m of men) out.add(manWorld(m));
+  for (const m of r.moves || []) if (m.id) out.add(manWorld(P.get(m.id) || M.get(m.id)));
+  return [...out];
+}
+// The one universe an entry of the activity log is wholly in, or null.
+export function entryWorld(rec, e) {
+  const natW = nationWorlds(rec.teams), at = {};
+  for (const k of PARTS) at[k] = new Map((rec[k] || []).map(r => [partKey(k, r), r]));
+  const worlds = new Set();
+  const see = (k, r) => worlds.add(r ? partWorld(k, r, natW) : "avium");
+  for (const c of e?.changes || []) see(c.kind, at[c.kind]?.get(c.id));
+  for (const k of PARTS) {
+    for (const x of e?.added?.[k] || []) see(k, at[k].get(x.id));
+    for (const x of e?.dropped?.[k] || []) see(k, x.rec || at[k].get(x.id));
+  }
+  if (e?.money) worlds.add("avium");
+  return worlds.size === 1 ? [...worlds][0] : null;
+}
