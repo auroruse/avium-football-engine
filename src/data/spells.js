@@ -104,7 +104,7 @@ export const MANAGER_HISTORY = [
   { side: "t0228", name: "Manshu Yusen Ryōgaku", spells: [["m0183", "1932"], ["m0165", CLOSE_1936]] },
   { side: "t0202", name: "Krylia Rudanii Kuybyshev", spells: [["m0167", "1932"], ["m0188", CLOSE_1936]] },
   { side: "t0199", name: "Beining Zhonghang", spells: [["m0165", "1932"], ["m0300", CLOSE_1936]] },
-  { side: "t0110", name: "Kienam", spells: [["m0093", "1932"], ["m0178", CLOSE_1936]] },
+  { side: "t0110", name: "Neuwarnow", spells: [["m0093", "1932"], ["m0178", CLOSE_1936]] },
   // Moves the registry made before it recorded spells itself, each at the first season filed after it: 29 November 2026
   // after the Antiqan Premier League's 1936, 2 and 3 December after the 1936 Club World Shield.
   { side: "t0413", name: "FK Piqwa Hukllachasqa", spells: [["m0354", "1932"], ["m0304", "after:apl/1936"], ["m0112", "after:cws/1936"]] },

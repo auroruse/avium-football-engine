@@ -12958,7 +12958,7 @@ export default function App() {
       return x ? uxWhen(x) + (after ? 0 : -0.001) : Infinity; };
     // The list in spells.js with each record's own spells over it: the registry writes a side's moves onto its record.
     // A move still in the cart is dated here the way the registry will date it (after the latest season filed), so a
-    // coach moved in the cart never takes his new side's past (5 December 2026: Appelgren shown with Kienam's history).
+    // coach moved in the cart never takes his new side's past (5 December 2026: Appelgren shown with Neuwarnow's history).
     const recs = applyDraft(recBase, draft), stamp = spellStamp(S.map(x => x.id));
     const next = stamp && sidesMoved(recBase, recs).length ? withSpells(recBase, recs, stamp) : recBase;
     return new Map((ARTERRA ? [] : managerHistory(next.teams)).map(h => [h.side || "former:" + (h.former.key || h.former.code), { ...h, cuts: h.spells.map(([m, p]) => [m, point(p)]) }]));
@@ -25324,7 +25324,7 @@ export default function App() {
     // Each side's newest season: a club's league finish, a national side's AFA place; and its last five, newest on the right.
     const afaYear = Math.max(...Object.keys(AFA_HERE).map(Number));
     // A manager's numbers are the matches he ran, never his side's before he came (5 December 2026: Appelgren, moved to
-    // Kienam, showed Kienam's results and none of his own at Hävnia and Karjania).
+    // Neuwarnow, showed Neuwarnow's results and none of his own at Hävnia and Karjania).
     const mine = (t, s) => uxMgrAt(t, s)?.id === m.id, feedOf = (t) => {
       const ys = (pstats?.seasons || []).filter(s => s.md && regRecordComps(t).includes(s.comp) && mine(t, s)).map(uxYearOf);
       return ys.length ? uxSideFeed(t, Math.max(...ys)).filter(f => mine(t, f.s)) : []; };

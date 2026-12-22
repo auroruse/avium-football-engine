@@ -37,6 +37,14 @@ jobs:
             /*
             !/public/*/pstats/
           sparse-checkout-cone-mode: false
+      # The Atlas's flags and nation list, which the build cuts the national badges from (scripts/flag-badges.mjs).
+      - uses: actions/checkout@v4
+        with:
+          repository: auroruse/avium-atlas
+          path: .atlas
+          sparse-checkout: |
+            src/assets/flags
+            src/data
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -53,6 +61,7 @@ jobs:
       - run: npm run build
         env:
           VITE_BUILT_SHA: ${{ github.sha }}
+          ATLAS: .atlas
           PSTATS_URL: https://avium-pstats.avium.workers.dev/
       # The Pages artifact by hand, stored as it is: the site is mostly images, which do not compress, so the
       # compressing upload-pages-artifact does only costs time.
