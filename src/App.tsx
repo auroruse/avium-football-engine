@@ -72,7 +72,8 @@ import { toBlob } from "html-to-image";
 import { groundBg } from "./groundArt.js";
 import cityPopRec from "./data/citypop.json";
 // A city's population, for what a drawn ground shows behind its far stand (src/groundArt.js).
-const cityPop = (c) => cityPopRec[String(c || "").normalize("NFC")] || 0;
+let CITY_POP = cityPopRec;                                      // swapped for the deployed map's figures once they are read
+const cityPop = (c) => CITY_POP[String(c || "").normalize("NFC")] || 0;
 // Arterra has no population figures (citypop.json is Avium's), so its grounds size their city off the capacity: a 40,000
 // ground stands in a city of a million, 60,000 in about 3.4 million, 82,000 in about 8.6 million (user, 5 December 2026).
 const groundPop = (city, cap) => (WORLD === "arterra" ? (+cap > 0 ? Math.round(Math.max(40000, Math.min(2e7, 1e6 * Math.pow(+cap / 40000, 3)))) : 0) : cityPop(city));
@@ -3242,12 +3243,12 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // mechanism until it gets one. THO and LEC left when the records they appeared in were renamed. The sides retconned out
 // of the world (9 and 10 October 2026) keep their results under the players who would not play for Rudania (1 December
 // 2026): Polabiny as the Mirovi XI, Morozia the Brestovi XI. Demâruz (East Kaukasos before it),
-// removed 22 December 2026, is the Caucasus XI.
+// removed 22 December 2026, is the Caucasus XI, and Uj-Pannonia the Arecaváros XI.
 // Albinya's World Cup and the scratch side of the early tournaments are the Independent XI. Nitravia played the 1934
 // qualifiers and has no side since.
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
 const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
-  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI", CAU: "Caucasus XI",
+  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI", CAU: "Caucasus XI", ARX: "Arecaváros XI",
   BRE: "Brestovi XI", HEE: "Holy Evrian Empire", NMK: "Nordmark", ARL: "Arlbern", YMI: "Ymiria", USE: "U.S.E.",
   BOR: "Stade Bordigal", TOL: "Tolosa FC", CAN: "AS Canas" };
 const formerName = (code) => FORMER_TEAMS[code] || code;
@@ -13982,13 +13983,21 @@ export default function App() {
   const teamByKey = useMemo(() => new Map(teams.filter(t => t.rkey).map(t => [t.rkey, t])), [teams]);
   const teamByArch = useMemo(() => { const m = new Map(); for (const t of teams) m.set(archKey(t.name), t); return m; }, [teams]);
   // The map's places as it is deployed now, so a city added to the map is on the Atlas and in the editors' city list
-  // without a new build; the copy the app was built with until they arrive, and if they never do.
+  // without a new build or a reload: read on opening, every five minutes and on coming back to the tab. The copy the app
+  // was built with stands until they arrive, and if they never do.
   const [atlas, setAtlas] = useState(ATLAS_HERE);
   useEffect(() => {
     if (ARTERRA) return;                                        // the map is Avium's
-    let live = true;
-    fetchAtlas().then(a => { if (live) setAtlas(a); }).catch(() => {});
-    return () => { live = false; };
+    let live = true, seen = "";
+    const read = () => { if (document.hidden) return; fetchAtlas().then(a => {
+      const now = JSON.stringify(a);
+      if (!live || now === seen) return;                        // unchanged: no redraw
+      seen = now; if (Object.keys(a.pop).length) CITY_POP = a.pop; setAtlas(a);
+    }).catch(() => {}); };
+    read();
+    const timer = setInterval(read, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", read);
+    return () => { live = false; clearInterval(timer); document.removeEventListener("visibilitychange", read); };
   }, []);
   // Every national side and club the map can place: a nation at its label, a club at its city.
   const atlasPins = useMemo(() => {

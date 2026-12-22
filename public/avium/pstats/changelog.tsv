@@ -21985,14 +21985,14 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1934	Nations League	Weilin Fu	GUA	MID	70	69		p1624
 1934	Nations League	Yuxuan Cui	GUA	FWD	70	71		p1628
 1934	Nations League	Zixuan Wang	GUA	GK	71	72		p1608
-1934	Nations League	Darsing Teron	GUP	FWD	59	56		p1933
-1934	Nations League	Swrang Narzary	GUP	DEF	61	59		p1917
-1934	Nations League	Amarjyoti Bhuyan	GUP	FWD	62	63		p1922
-1934	Nations League	Gusztáv Molnár	GUP	DEF	62	63		p1915
-1934	Nations League	Jenő Szántó	GUP	FWD	58	59		p1923
-1934	Nations League	Khagen Basumatary	GUP	DEF	60	61		p1914
-1934	Nations League	Lajos Újföldi	GUP	MID	68	69		p1919
-1934	World Cup	Nilotpal Konwar	GUP	DEF	55	56		p1925
+1934	Nations League	Darsing Teron	ARX	FWD	59	56		p1933
+1934	Nations League	Swrang Narzary	ARX	DEF	61	59		p1917
+1934	Nations League	Amarjyoti Bhuyan	ARX	FWD	62	63		p1922
+1934	Nations League	Gusztáv Molnár	ARX	DEF	62	63		p1915
+1934	Nations League	Jenő Szántó	ARX	FWD	58	59		p1923
+1934	Nations League	Khagen Basumatary	ARX	DEF	60	61		p1914
+1934	Nations League	Lajos Újföldi	ARX	MID	68	69		p1919
+1934	World Cup	Nilotpal Konwar	ARX	DEF	55	56		p1925
 1934	Club World Cup	Anton Westerberg	HAV	DEF	73	74		p3863
 1934	Club World Cup	Arvid Wettergren	HAV	FWD	72	71		p3871
 1934	Club World Cup	Wojciech Borucki	HAV	DEF	70	69		
@@ -25405,7 +25405,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	World Cup	Alparslan Kangal	SEL	DEF	75	76		p5410
 1936	World Cup	Keigo Ikeda	NKI	DEF	76	78		p1383
 1936	World Cup	Leonidas Stamatiou	AST	DEF	74	77		p1403
-1936	World Cup	Amarjyoti Bhuyan	GUP	FWD	63	65		p1922
+1936	World Cup	Amarjyoti Bhuyan	ARX	FWD	63	65		p1922
 1936	World Cup	Trent Hawthorne	ESU	FWD	91	92		p1074
 1936	World Cup	Kamron Chancellor	HOL	MID	91	92		p0026
 1936	World Cup	Miltiadis Galanis	AST	FWD	89	90		p1409
@@ -25502,7 +25502,7 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1936	World Cup	Jaroslav Navrátil	AKN	MID	64	63		p1986
 1936	World Cup	Raphael Simet	AKN	FWD	62	61		p1989
 1936	World Cup	Ferdinand Steiner	AKN	DEF	61	60		p1981
-1936	World Cup	Tivadar Lakatos	GUP	MID	61	60		p1921
+1936	World Cup	Tivadar Lakatos	ARX	MID	61	60		p1921
 1936	World Cup	Eleu Pokipala	AED	FWD	60	59		p2010
 1936	World Cup	Aloysius Kaviu	AKN	DEF	60	59		p1980
 1936	World Cup	Anass Berrada	MSK	DEF	60	59		p1882
@@ -28361,8 +28361,8 @@ SEASON	COMPETITION	PLAYER	TEAM	POS	OLD	NEW	BATCH	RID
 1937	World Cup Qualifiers	Chenguang Pei	GUA	FWD	77	78		p1617
 1937	World Cup Qualifiers	Heng Kong	GUA	DEF	79	78		p1609
 1937	World Cup Qualifiers	Zhihao Tang	GUA	DEF	70	69		p1620
-1937	World Cup Qualifiers	Jenő Szántó	GUP	FWD	59	60		p1923
-1937	World Cup Qualifiers	Ritupon Gogoi	GUP	DEF	59	58		p1916
+1937	World Cup Qualifiers	Jenő Szántó	ARX	FWD	59	60		p1923
+1937	World Cup Qualifiers	Ritupon Gogoi	ARX	DEF	59	58		p1916
 1937	World Cup Qualifiers	Simón Arismendi	HOL	FWD	79	82		p0042
 1937	World Cup Qualifiers	Dale Landry	HOL	MID	80	79		p1114
 1937	World Cup Qualifiers	Thaddeus Van Horn	HOL	MID	81	80		p7130

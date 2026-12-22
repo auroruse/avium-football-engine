@@ -68,6 +68,10 @@ export const MANAGER_HISTORY = [
         "natl/1932": "Brestovi XI", "natl/1933": "Brestovi XI", "natl/1934": "Brestovi XI",
         "wcq/1935": "Brestovi XI" } },
     spells: [["m0088", "1932"]] },                                                                    // Fazekas
+  // Uj-Pannonia, removed 22 December 2026 with its men Turulian or West Bangalan, is the Arecaváros XI.
+  { former: { key: "GUP", code: "ARX", name: "Arecaváros XI", nt: true,
+      as: { "natl/1932": "Arecaváros XI", "natl/1933": "Arecaváros XI", "natl/1934": "Arecaváros XI", "natl/1935": "Arecaváros XI", "natl/1936": "Arecaváros XI", "wc/1934": "Arecaváros XI", "wcq/1932": "Arecaváros XI", "wcq/1933": "Arecaváros XI", "wcq/1934": "Arecaváros XI", "wcq/1935": "Arecaváros XI", "wcq/1936": "Arecaváros XI", "wcq/1937": "Arecaváros XI" } },
+    spells: [["m0090", "1932"]] },                                                                    // Räisänen
   // Clubs.
   { former: { key: "CSB", code: "CSB", name: "CSKA Bramytolne" }, spells: [["m0163", "1932"]] },            // Skoryk; club removed 8 November 2026
   { side: "t0142", name: "Winscor Chaplains", spells: [["m0086", "1932"], ["m0117", SEP_1934]] },        // Khan; Rogan

@@ -1,7 +1,7 @@
 // THE ATLAS'S PLACES: where every nation and city sits on the Avium Map, for the Registry's Atlas and the editors' city
 // list. The map publishes its own table with every deploy (auroruse.github.io/avium-atlas/coordinates.tsv, with its tile
-// versions beside it), and the app reads it from there when it opens, so a city added to the map is in the app as soon
-// as the map is live. src/data/atlas.json is the copy the page starts from and keeps when the map cannot be reached;
+// versions and cities.json beside it), and the app reads them from there when it opens and again while it stays open, so
+// a city added to the map, moved or given a new population is in the app as soon as the map is live. src/data/atlas.json is the copy the page starts from and keeps when the map cannot be reached;
 // test/atlas.mjs writes it from a checkout of the map, read the same way.
 export const MAP_SITE = "https://auroruse.github.io/avium-atlas/";
 
@@ -23,10 +23,14 @@ export function atlasFrom(tsv, tiles) {
   return { size: 6000, tiles: { base: tiles.base, borders: tiles.borders }, nations: sort(nations), cities: sort(cities) };
 }
 
+// Each city's population, the map's own figures (src/data/citypop.json is the copy the app starts from).
+export const popsFrom = (cities) => Object.fromEntries((cities || []).filter(c => c?.name && +c.population > 0).map(c => [String(c.name).normalize("NFC"), +c.population]));
+
 // The places as the map is deployed now. "no-cache" has the browser ask the map each time (a short answer when nothing
 // has changed) instead of keeping its own copy for ten minutes.
 export async function fetchAtlas(site = MAP_SITE) {
   const get = async (f) => { const r = await fetch(site + f, { cache: "no-cache" }); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
-  const [tsv, tiles] = await Promise.all([get("coordinates.tsv").then(r => r.text()), get("tiles.json").then(r => r.json())]);
-  return atlasFrom(tsv, tiles);
+  const [tsv, tiles, cities] = await Promise.all([get("coordinates.tsv").then(r => r.text()), get("tiles.json").then(r => r.json()),
+    get("cities.json").then(r => r.json())]);
+  return { ...atlasFrom(tsv, tiles), pop: popsFrom(cities) };
 }
