@@ -3241,12 +3241,13 @@ const PSTATS_STAT_ORDER = ["G", "A", "RTG", "CC", "DC", "SV"];
 // Slytlia has a badge and a record but no preset row yet, so it is a former side by the same
 // mechanism until it gets one. THO and LEC left when the records they appeared in were renamed. The sides retconned out
 // of the world (9 and 10 October 2026) keep their results under the players who would not play for Rudania (1 December
-// 2026): Polabiny as the Mirovi XI, Morozia the Brestovi XI. East Kaukasos's results are Demâruz's (5 December 2026).
+// 2026): Polabiny as the Mirovi XI, Morozia the Brestovi XI. Demâruz (East Kaukasos before it),
+// removed 22 December 2026, is the Caucasus XI.
 // Albinya's World Cup and the scratch side of the early tournaments are the Independent XI. Nitravia played the 1934
 // qualifiers and has no side since.
 // Arterra's are the Arterra Cup's entrants with no side in the engine; a code without a badge file gets the plain shield.
 const FORMER_TEAMS = ARTERRA ? { ASU: "Astrosun", BAS: "Bassyria", CAR: "Carolinaca", FER: "Ferganistan", HOD: "Hodregal", NES: "NE Sigmabiber", NSB: "New Sigmabiber" }
-  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI",
+  : { CAL: "Calveria", SLY: "Slytlia", CSB: "CSKA Bramytolne", IX: "Independent XI", NIT: "Nitravia", MIR: "Mirovi XI", CAU: "Caucasus XI",
   BRE: "Brestovi XI", HEE: "Holy Evrian Empire", NMK: "Nordmark", ARL: "Arlbern", YMI: "Ymiria", USE: "U.S.E.",
   BOR: "Stade Bordigal", TOL: "Tolosa FC", CAN: "AS Canas" };
 const formerName = (code) => FORMER_TEAMS[code] || code;

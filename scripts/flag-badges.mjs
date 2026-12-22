@@ -15,7 +15,7 @@ const atlas = resolve(process.argv[2] || process.env.ATLAS || join(root, "../avi
 if (!existsSync(join(atlas, "src/assets/flags"))) { console.log(`flag badges: no atlas at ${atlas}, kept as committed`); process.exit(0); }
 
 // The sides with a crest of their own: never written. A side given one is added here.
-const CRESTS = new Set("NCH ALE ESU ASK ARV HOL VIC ELV KAR SKJ TUR VAR GAI DEM MSK KKM KFK".split(" "));
+const CRESTS = new Set("NCH ALE ESU ASK ARV HOL VIC ELV KAR SKJ TUR VAR GAI MSK KKM KFK".split(" "));
 
 // Where the circle sits on the flag, for those whose main feature is not dead centre: x and y are the point of the flag
 // (fractions of its width and height) put at the middle of the circle, h the circle's diameter as a fraction of the

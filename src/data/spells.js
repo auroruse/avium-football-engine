@@ -52,8 +52,14 @@ export const MANAGER_HISTORY = [
   // Sides retconned out of the world (9 and 10 October 2026), their seasons in the archive under the names of the
   // players who would not play for Rudania (1 December 2026): Polabiny as the Mirovi XI, Morozia as the Brestovi XI.
   // Albinya's one World Cup is still an Independent XI. `as` gives the name each went by in each season it played, `key`
-  // keeps them apart. East Kaukasos's seasons are Demâruz's (5 December 2026), its coaches with them.
-  { side: "t0397", name: "Demâruz", spells: [["m0179", "1932"], ["m0192", SEP_1934], ["m0337", "1936"]] },  // Kurobe; Shulha; now
+  // keeps them apart. Demâruz, removed 22 December 2026 with its men Rudanian, is the Caucasus XI.
+  { former: { key: "DEM", code: "CAU", name: "Caucasus XI", nt: true,
+      as: {
+        "natl/1932": "Caucasus XI", "natl/1933": "Caucasus XI", "natl/1934": "Caucasus XI",
+        "natl/1936": "Caucasus XI", "wc/1933": "Caucasus XI", "wc/1936": "Caucasus XI",
+        "wcq/1932": "Caucasus XI", "wcq/1933": "Caucasus XI", "wcq/1934": "Caucasus XI",
+        "wcq/1935": "Caucasus XI", "wcq/1936": "Caucasus XI", "wcq/1937": "Caucasus XI" } },
+    spells: [["m0179", "1932"], ["m0192", SEP_1934], ["m0337", "1936"]] },                               // Kurobe; Shulha; Barza'abbad
   { former: { key: "ALB", code: "IX", name: "Independent XI", nt: true, as: { "wc/1935": "Independent XI" } },
     spells: [["m0080", "1932"]] },                                                                    // Etxebarria Zubeldia
   { former: { key: "MOR", code: "BRE", name: "Brestovi XI", nt: true,
