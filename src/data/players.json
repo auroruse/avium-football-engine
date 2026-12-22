@@ -3050,7 +3050,7 @@
 {"id":"p3093","name":"Isto KINNUNEN","nat":"KAR","ovr":47,"born":"1911-02-28","pos":["CM"]},
 {"id":"p3094","name":"Miika KOIVU","nat":"KAR","ovr":47,"born":"1901-07-16","pos":["CM"]},
 {"id":"p3095","name":"Sampsa HAAVISTO","nat":"KAR","ovr":47,"born":"1905-09-28","pos":["ST"]},
-{"id":"p3096","name":"Albinas BIKULCIUS","nat":"LIV","ovr":47,"born":"1907-04-16","pos":["GK"]},
+{"id":"p3096","name":"Albinas BIKULCIUS","nat":"LVO","ovr":47,"born":"1907-04-16","pos":["GK"]},
 {"id":"p3097","name":"Clarenzio MAZZIOTTA","nat":"VIC","ovr":50,"born":"1907-07-24","pos":["LB"]},
 {"id":"p3098","name":"Aurélien BEAUX","nat":"ARV","ovr":47,"born":"1914-04-15","pos":["CB"]},
 {"id":"p3099","name":"Stephan SCHÖNBEIN","nat":"ALE","ovr":48,"born":"1904-07-23","pos":["CB"]},
