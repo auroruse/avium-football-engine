@@ -58,7 +58,7 @@ jobs:
       - name: Hold to the free tier
         shell: bash
         run: |
-          size=$(du -scb --exclude=index.json public/*/pstats | tail -1 | cut -f1)
+          size=$(du -scb --exclude=index.json --exclude=index-old.json public/*/pstats | tail -1 | cut -f1)
           echo "archive: $((size / 1048576)) MB"
           [ "$size" -lt 2147483648 ] || { echo "the archive is past 2 GB: not uploaded"; exit 1; }
           n=0
@@ -67,10 +67,10 @@ jobs:
             # Every file here must come back from the check as the same (=), new (+) or changed (*). Anything short of
             # that (a listing refused, a file it could not compare) stops the run rather than counting as nothing to
             # upload (11 Dec 2026: a bad key read as "0 files to upload"). A folder the bucket does not have yet is all new.
-            here=$(find "public/$w/pstats" -type f ! -name index.json ! -name README.md ! -name .DS_Store | wc -l)
+            here=$(find "public/$w/pstats" -type f ! -name index.json ! -name index-old.json ! -name README.md ! -name .DS_Store | wc -l)
             rc=0
             rclone check "public/$w/pstats" "r2:avium-pstats/$w/pstats" --one-way --checksum --fast-list \
-              --exclude index.json --exclude README.md --exclude .DS_Store --combined "$RUNNER_TEMP/diff-$w" > "$RUNNER_TEMP/check-$w.log" 2>&1 || rc=$?
+              --exclude index.json --exclude index-old.json --exclude README.md --exclude .DS_Store --combined "$RUNNER_TEMP/diff-$w" > "$RUNNER_TEMP/check-$w.log" 2>&1 || rc=$?
             if [ "$rc" = 3 ] && grep -q "directory not found" "$RUNNER_TEMP/check-$w.log"; then n=$((n + here)); continue; fi
             seen=$(grep -cE '^[=+*] ' "$RUNNER_TEMP/diff-$w" 2>/dev/null || true)
             [ "${seen:-0}" = "$here" ] || { cat "$RUNNER_TEMP/check-$w.log"; echo "$w: compared ${seen:-0} of $here files with the bucket"; exit 1; }
@@ -97,10 +97,13 @@ jobs:
           for w in avium arterra; do
             [ -d "public/$w/pstats" ] || continue
             rclone sync "public/$w/pstats" "r2:avium-pstats/$w/pstats" --checksum --fast-list --transfers 16 \
-              --exclude index.json --exclude README.md --exclude .DS_Store -v > "$RUNNER_TEMP/sync-$w.log" 2>&1 \
+              --exclude index.json --exclude index-old.json --exclude README.md --exclude .DS_Store -v > "$RUNNER_TEMP/sync-$w.log" 2>&1 \
               || { cat "$RUNNER_TEMP/sync-$w.log"; exit 1; }
             grep -E "Copied|Deleted|ERROR" "$RUNNER_TEMP/sync-$w.log" || echo "$w: nothing changed"
-            rclone copyto "public/$w/pstats/index.json" "r2:avium-pstats/$w/pstats/index.json" --checksum
+            # The old seasons' boards first: an index in place never names a file that is not.
+            for i in index-old.json index.json; do
+              [ ! -f "public/$w/pstats/$i" ] || rclone copyto "public/$w/pstats/$i" "r2:avium-pstats/$w/pstats/$i" --checksum
+            done
           done
       - name: The server hands out the new index
         run: |

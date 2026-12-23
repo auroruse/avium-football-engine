@@ -3318,10 +3318,10 @@ function parseStatBoards(text) {
 // 1 December 2026: read off the whole field, 1934's World Cup went to a Varahmehri injured in the round of 16 and
 // 1935's to the third-placed side's playmaker. The bar is still set by the whole tournament. Leagues keep the open
 // field, and so do the WC qualifiers, which have no winner.
-// MVP_PICKS names the man where the user has chosen between winners the boards cannot separate (one decimal):
-// Tsukumo's Sherman, Howlader and Saint John all averaged 7.4 in the 1936 Club World Cup.
+// MVP_PICKS ("comp|season" to a name) is for the user's choice between winners the boards cannot separate (one decimal).
+// Empty since the history replay of 23 December 2026 gave every season new boards.
 const MVP_MIN_SHARE = 0.5;
-const MVP_PICKS = { "Club World Cup|1936": "Cooper Saint John", "Club World Shield|1936": "Herv\u00e9 Thibodeau" };
+const MVP_PICKS: Record<string, string> = {};
 const mvpFromWinner = (comp) => !LG.tier.has(LG.now.get(comp) || comp) && !/Qualifiers$/.test(comp);
 function seasonMVP(boards, only, pick) {
   const rtg = boards?.RTG || [];
@@ -9790,7 +9790,7 @@ export default function App() {
         relinkBoards(boards, long, e.ids);
         seasons.push({ id: f.replace(/\.json$/i, ".tsv"), md: !!e.r, matches: !!e.m, comp: PSTATS_COMP[m[1]] || m[1].toUpperCase(),
                        season: m[4] || (m[2] + "/" + m[3]), ord: yr * 10 + (PSTATS_KIND[m[1]] ?? 1),
-                       boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null), ...(e.sv ? { saved: e.sv } : null) });
+                       ...(e.old ? { old: true, codes: e.codes || null } : null), boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null), ...(e.sv ? { saved: e.sv } : null) });
       }
       await Promise.all((Array.isArray(index.files) ? index.files : PSTATS_HERE).map(async (f) => {
         if (/\.(md|json)$/i.test(f)) return;                      // seasons come off the index
@@ -9799,6 +9799,7 @@ export default function App() {
         const res = await fetch(PSTATS_DIR + f, NO_STALE).catch(() => null);
         if (!res || !res.ok) return;
         const text = await res.text();
+        if (/(^|\/)changelog-old\.tsv$/i.test(f)) return;       // the changes before 1932 come with the old boards (below)
         if (/(^|\/)changelog\.tsv$/i.test(f)) { changelog.push(...parseChangelog(text)); return; }
         if (/(^|\/)winners\.tsv$/i.test(f)) { winnersRaw.push([f.split("/")[0], text]); return; }
         if (/^trades\.tsv$/i.test(f)) { trades.push(...parseTrades(text)); return; }
@@ -9833,6 +9834,7 @@ export default function App() {
       await Promise.all(seasons.filter(s => !PSTATS_COMP[s.id.split("/")[0]]).map(async (s) => {
         const codes = new Set();
         for (const k of Object.keys(s.boards || {})) for (const e of s.boards[k]) if (e.team) codes.add(e.team);
+        for (const c of s.codes || []) codes.add(c);
         let lg = codes.size ? detectLeague(codes, null) : null;
         if (!lg && s.md) {
           const path = s.id.replace(/\.tsv$/i, ".md");
@@ -9848,6 +9850,28 @@ export default function App() {
     })();
     return () => { dead = true; };
   }, [tab, pstats]);
+  // THE SEASONS BEFORE 1932 bring their boards in a file of their own (scripts/pstats-index.mjs), fetched the first time the
+  // Registry shows anything past its front page: a career, a history, a record, and the rating changes of those years with them (changelog-old.tsv; user, 23 December 2026: "Load old seasons
+  // on demand"). Their results and reports are there from the start; `old` marks a season whose boards are still to come.
+  const oldAsked = useRef(false);
+  const wantOld = tab === "leagues" && reg.sec !== "home" && !!pstats?.seasons.some(s => s.old);
+  useEffect(() => {
+    if (!wantOld || oldAsked.current) return;
+    oldAsked.current = true;
+    (async () => {
+      const [index, log] = await Promise.all([fetch(PSTATS_DIR + "index-old.json", NO_STALE).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(PSTATS_DIR + "changelog-old.tsv", NO_STALE).then(r => (r.ok ? r.text() : "")).catch(() => "")]);
+      if (!index) { oldAsked.current = false; return; }
+      const oldLog = log ? parseChangelog(log) : [];
+      const got = new Map();
+      for (const [f, e] of Object.entries(index)) {
+        const tsv = e.st ? seasonTsv({ stats: e.st }) : null, boards = tsv ? parseStatBoards(tsv) : {}, long = tsv ? parseLongBlock(tsv) : null;
+        relinkBoards(boards, long, e.ids);
+        got.set(f.replace(/\.json$/i, ".tsv"), { boards, ...(long ? { long } : null), ...(e.mg ? { mgrs: e.mg } : null), ...(e.sv ? { saved: e.sv } : null) });
+      }
+      setPstats(p => (p ? { ...p, changelog: [...oldLog, ...(p.changelog || [])], seasons: p.seasons.map(s => (s.old && got.has(s.id) ? { ...s, ...got.get(s.id), old: false } : s)) } : p));
+    })();
+  }, [wantOld]);
   // A player's career average rating: GP-weighted across every archive season that recorded
   // one, so a nine-game cup run cannot outvote a thirty-six-game league year. Keyed on the
   // folded name, which is how every other lookup into the archive is keyed.

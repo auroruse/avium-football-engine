@@ -30,6 +30,7 @@ design/mock/finance/data.js
 
 # the archive's index, written by scripts/pstats-index.mjs for the upload (and by the build from memory)
 public/*/pstats/index.json
+public/*/pstats/index-old.json
 
 # PRIVATE: tuning, experiments and design work. The repo is public; none of this is for public view. Kept on disk only.
 design/

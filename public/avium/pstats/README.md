@@ -257,7 +257,12 @@ engine's man of the match, rank kept.
 
 Season MVPs are read off these boards, so 27 of them changed hands; no World Cup's did.
 
-## changelog.tsv
+## changelog.tsv and changelog-old.tsv
+
+Two files of one shape, split on 23 December 2026: `changelog.tsv` holds the seasons from 1932 on (the registry server reads
+it on every deal, so it stays small), `changelog-old.tsv` everything before. The app loads the old one with the old seasons'
+boards (`index-old.json`), the first time a page past the Registry's front page is opened.
+
 
 Every post-tournament rating adjustment, one row per player:
 

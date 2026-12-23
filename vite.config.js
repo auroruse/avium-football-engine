@@ -64,16 +64,17 @@ const PID = 'virtual:pstats'
 // from R2 (server/pstats), and a build only carries it when this checkout has it (a local build; the deploy leaves it out).
 const pstatsManifest = () => ({
   name: 'pstats-manifest',
-  generateBundle() { for (const w of WORLDS.filter(hasArchive)) this.emitFile({ type: 'asset', fileName: `${w}/pstats/index.json`, source: pstatsIndex(w) }) },
+  generateBundle() { for (const w of WORLDS.filter(hasArchive)) for (const old of [false, true]) { const source = pstatsIndex(w, old)
+    if (source != null) this.emitFile({ type: 'asset', fileName: `${w}/pstats/${old ? 'index-old' : 'index'}.json`, source }) } },
   resolveId: (id) => (id === PID ? '\0' + PID : null),
   load: (id) => (id === '\0' + PID
     ? `export const PSTATS_FILES = ${JSON.stringify(pstatsFiles())}; export const PSTATS_FILES_ARTERRA = ${JSON.stringify(pstatsFiles('arterra'))};`
     : null),
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      const m = /\/(avium|arterra)\/pstats\/index\.json(\?|$)/.exec(req.url || '')
+      const m = /\/(avium|arterra)\/pstats\/index(-old)?\.json(\?|$)/.exec(req.url || '')
       if (!m) return next()
-      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(pstatsIndex(m[1]))
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(pstatsIndex(m[1], !!m[2]) ?? '{}')
     })
     server.watcher.add(path.resolve('public/avium/pstats'))
     const bust = (f) => {

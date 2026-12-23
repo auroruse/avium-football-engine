@@ -83,8 +83,7 @@ for (const r of recoded) {
       const after = JSON.stringify(out);
       if (after !== JSON.stringify(d)) { comps.add(comp); put(p, t, after); }
     }
-  const cl = join(dir, "changelog.tsv");
-  if (existsSync(cl)) {
+  for (const cl of [join(dir, "changelog.tsv"), join(dir, "changelog-old.tsv")]) if (existsSync(cl)) {
     const lgs = new Set([r.t.group, ...comps].filter(Boolean).map(x => String(x).toLowerCase())), t = readFileSync(cl, "utf8"), lines = t.split("\n"), h = lines[0].split("\t");
     const ti = h.indexOf("TEAM"), ci = h.indexOf("COMPETITION");
     if (ti >= 0 && ci >= 0) put(cl, t, lines.map((ln, i) => { if (!i) return ln; const c = ln.split("\t");
@@ -135,8 +134,7 @@ for (const world of ["avium", "arterra"]) {
       if (clash) { leftAlone.push(`${p.slice(ROOT.length)} (${clash})`); continue; }
       put(p, t, JSON.stringify(swapNames(d, rs)));
     }
-  const cl = join(dir, "changelog.tsv");
-  if (existsSync(cl)) {
+  for (const cl of [join(dir, "changelog.tsv"), join(dir, "changelog-old.tsv")]) if (existsSync(cl)) {
     const t = readFileSync(cl, "utf8"), lines = t.split("\n"), h = lines[0].split("\t"), pi = h.indexOf("PLAYER"), ri = h.indexOf("RID");
     if (pi >= 0 && ri >= 0) put(cl, t, lines.map((ln, i) => { if (!i) return ln; const c = ln.split("\t"), to = pName.get(c[ri]);
       return to && c[pi] && nfc(c[pi]) !== to.full ? (c[pi] = to.full, c.join("\t")) : ln; }).join("\n"));
