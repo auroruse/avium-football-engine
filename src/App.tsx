@@ -3184,11 +3184,15 @@ const PSTATS_COMP = { nl1: "Nichirin League One", nl2: "Nichirin League Two", wc
                       // vote for one league: the Karjanian Cup's own record carries eight Premier
                       // sides, a Secondary one and a Frederikka guest, and detectLeague would file
                       // it under the Premier League. Named here, which also keeps it out of
-                      // detection altogether. A LEAGUE season still needs no entry -- ksl's ten
-                      // clubs carry it 8-2 to the Secondary League on their own.
+                      // detection altogether.
                       kc: "Karjanian Cup", kpl: "Karjanian Premier League",
+                      // A division's clubs of long ago may be another division's now, and detection goes by where they are
+                      // now: the Sekundliga of 1927 read as a second Primaliga. Every league with old seasons is named.
+                      ksl: "Karjanian Secondary League", kol: "Karjanian Kolmonen", mpl: "Marskapian Primaliga", msl: "Marskapian Sekundliga",
+                      allskyarnskan: "Allskyärnskan", tfl: "Turulországi Felsőliga", lvo: "Livländische Liga", hhh: "Hagbia Haleumi Hashiboniti",
+                      gpl: "Giathkik Premier League", ancc: "All-Nichirin Collegiate Championship",
                       // Varahmehr: the second division by name, and the cup both divisions enter.
-                      lyb: "Liga-ye Bālande", jym: "Jām-e Mellī",
+                      lym: "Liga-ye Mellī", lyb: "Liga-ye Bālande", jym: "Jām-e Mellī",
                       // Winners-only stubs and generated historical seasons carry no boards for
                       // detection to read, so the historical league folders are named outright.
                       ao: "Alemannische Oberliga", "2ao": "2. Alemannische Oberliga", "3l": "3. Liga", "1aa": "1. Alemannische Amateursliga", ca: "Championnat Arvernois",
