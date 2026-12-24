@@ -20951,5 +20951,6 @@
 {"id":"p21040","name":"Petru Santu DA PASSANO","nat":"MSK","ovr":68,"born":"1907-03-21","pos":["LB"],"retired":true},
 {"id":"p21041","name":"Aqaro TUZATESCA","nat":"ANT","ovr":77,"born":"1919-11-09","pos":["ST"],"badges":["ontherun","losesman:1"]},
 {"id":"p21042","name":"Titu RIMACHI","nat":"ANT","ovr":76,"born":"1919-01-24","pos":["AM"],"badges":["trickster:1","incisive:1"]},
-{"id":"p21043","name":"Pahuac MAITA","nat":"ANT","ovr":77,"born":"1919-04-15","pos":["RW"],"badges":["incisive:1","crosser:2","composed","losesman"]}
+{"id":"p21043","name":"Pahuac MAITA","nat":"ANT","ovr":77,"born":"1919-04-15","pos":["RW"],"badges":["incisive:1","crosser:2","composed","losesman"]},
+{"id":"p21044","name":"Mikos HUAMAN","nat":"ANT","ovr":77,"born":"1918-12-08","pos":["RW","LW"],"badges":["crosser:2","composed","outoflegs:1"]}
 ]
