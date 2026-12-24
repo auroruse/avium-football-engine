@@ -20949,5 +20949,6 @@
 {"id":"p21038","name":"Erich BREVERN-DE LA GARDIE","surname":"Brevern-de la Gardie","nat":"LVO","ovr":71,"born":"1904-08-01","pos":["GK"],"retired":true},
 {"id":"p21039","name":"Romualdas VITKAUSKAS","nat":"LVO","ovr":65,"born":"1904-05-21","pos":["GK"],"retired":true},
 {"id":"p21040","name":"Petru Santu DA PASSANO","nat":"MSK","ovr":68,"born":"1907-03-21","pos":["LB"],"retired":true},
-{"id":"p21041","name":"Aqaro TUZATESCA","nat":"ANT","ovr":77,"born":"1919-11-09","pos":["ST"],"badges":["ontherun","losesman:1"]}
+{"id":"p21041","name":"Aqaro TUZATESCA","nat":"ANT","ovr":77,"born":"1919-11-09","pos":["ST"],"badges":["ontherun","losesman:1"]},
+{"id":"p21042","name":"Titu RIMACHI","nat":"ANT","ovr":76,"born":"1919-01-24","pos":["AM"],"badges":["trickster:1","incisive:1"]}
 ]
