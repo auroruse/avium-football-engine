@@ -1,4 +1,5 @@
 [
+{"id":"f2a088ed","by":"cornafiable","at":"2026-12-24T13:06:47.137Z","what":"save","changes":[{"kind":"teams","id":"t0410","name":"FK Yuchayurqu","field":"squad","from":["p1320","p6684","p0850","p6775","p6687","p12946","p6838","p2606","p6505","p1227","p12948","p6802","p6686","p5327","p3268","p5593","p6814","p6832","p5528","p2748","p6693","p6688"],"to":["p1320","p6684","p0850","p6775","p6687","p12946","p6838","p2606","p6505","p1227","p12948","p6802","p6686","p5327","p3268","p5593","p6814","p6832","p6688","p2748","p6693","p5528"]}]},
 {"id":"f8d7c306","by":"cornafiable","at":"2026-12-24T13:03:44.688Z","what":"save","changes":[{"kind":"teams","id":"t0404","name":"FTK Maqarqa","field":"manager","from":"m0078","to":"m0345"}]},
 {"id":"42de9a8d","by":"cornafiable","at":"2026-12-24T13:03:33.569Z","what":"save","changes":[{"kind":"teams","id":"t0404","name":"FTK Maqarqa","field":"manager","from":"m0354","to":"m0078"}]},
 {"id":"306c984f","by":"cornafiable","at":"2026-12-24T13:01:38.593Z","what":"save","changes":[{"kind":"teams","id":"t0404","name":"FTK Maqarqa","field":"manager","from":"m0345","to":"m0354"}]},
