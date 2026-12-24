@@ -2299,5 +2299,29 @@
    "p:p1239",
    "p:p6003"
   ]
+ },
+ {
+  "by": "cornafiable",
+  "at": "2026-12-24T11:18:36.976Z",
+  "approved": [],
+  "id": "b62e2bec",
+  "kind": "new",
+  "what": "managers",
+  "teamName": "Amaru AQARI",
+  "rec": {
+   "name": "Amaru AQARI",
+   "nat": "ANT",
+   "born": "1883-10-15",
+   "style": "counterattack",
+   "ovr": 71,
+   "what": "managers",
+   "side": "t0404"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
