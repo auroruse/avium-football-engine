@@ -2323,5 +2323,60 @@
    ]
   },
   "locks": []
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-12-24T12:50:25.849Z",
+  "approved": [],
+  "id": "0cb5a116",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "Pietari Spartacus",
+  "rec": {
+   "name": "Pietari Spartacus",
+   "code": "PSP",
+   "home": "#a11313",
+   "away": "#ffffff",
+   "stadium": "Spartacus Areena (8,000)",
+   "location": "Pietari",
+   "group": "Karjanian Kolmonen",
+   "formation": "4-2-2-2",
+   "timeWasting": "Never",
+   "manager": "m0190",
+   "squad": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "KAR"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "m:m0190"
+  ]
  }
 ]
