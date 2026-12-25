@@ -2357,5 +2357,160 @@
   "locks": [
    "p:p6814"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-12-25T11:06:39.740Z",
+  "approved": [],
+  "id": "95025922",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "Pietari Spartacus",
+  "rec": {
+   "name": "Pietari Spartacus",
+   "code": "PSP",
+   "home": "#8c0e0e",
+   "away": "#ffffff",
+   "stadium": "Spartacus Areena (8,000)",
+   "location": "Pietari",
+   "group": "Karjanian Kolmonen",
+   "formation": "4-3-3",
+   "timeWasting": "Never",
+   "manager": "m0354",
+   "squad": [
+    "p13126",
+    {
+     "name": "Pellervo TOIVONEN",
+     "nat": "KAR",
+     "born": "1900-08-11",
+     "pos": [
+      "LB"
+     ],
+     "ovr": 66
+    },
+    {
+     "name": "Usko ROUDALAINEN",
+     "nat": "KAR",
+     "born": "1915-06-10",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 69
+    },
+    {
+     "name": "Leif KJÆRGAARD",
+     "nat": "SKJ",
+     "born": "1916-05-01",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 70,
+     "badges": [
+      "tackler"
+     ]
+    },
+    "p7300",
+    {
+     "name": "Jyrki RÄSÄNEN",
+     "nat": "KAR",
+     "born": "1904-02-02",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 65
+    },
+    {
+     "name": "Teodor DVOŘÁČEK",
+     "nat": "ALE",
+     "born": "1914-11-12",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 69,
+     "auto": true
+    },
+    {
+     "name": "Ralf NIINISTÖ",
+     "nat": "KAR",
+     "born": "1917-01-11",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 68,
+     "auto": true
+    },
+    "p1725",
+    "p3205",
+    "p1727",
+    {
+     "name": "Roni MÄKELLINEN",
+     "nat": "KAR",
+     "born": "1920-04-24",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 68
+    },
+    {
+     "name": "Immo VIINANEN",
+     "nat": "KAR",
+     "born": "1908-01-26",
+     "pos": [
+      "CB",
+      "LB"
+     ],
+     "ovr": 65
+    },
+    {
+     "name": "Karim TABASI",
+     "nat": "VAR",
+     "born": "1916-09-26",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 58
+    },
+    {
+     "name": "Keke LAPPALAINEN",
+     "nat": "KAR",
+     "born": "1897-07-05",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 66
+    },
+    {
+     "name": "Vajiravudh SUKSABAIJAI",
+     "nat": "GAI",
+     "born": "1904-01-26",
+     "pos": [
+      "LW",
+      "RW"
+     ],
+     "ovr": 65
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "KAR"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p13126",
+   "p:p7300",
+   "p:p1725",
+   "p:p3205",
+   "p:p1727",
+   "m:m0354"
+  ]
  }
 ]
