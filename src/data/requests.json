@@ -2512,5 +2512,211 @@
    "p:p1727",
    "m:m0354"
   ]
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-12-26T11:47:37.553Z",
+  "approved": [],
+  "id": "861d65e3",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "Helios Roudanjärvi",
+  "rec": {
+   "name": "Helios Roudanjärvi",
+   "code": "HRJ",
+   "home": "#1528a1",
+   "away": "#ffffff",
+   "stadium": "Valokupu (7,000)",
+   "location": "Roudanjärvi",
+   "group": "Karjanian Kolmonen",
+   "formation": "3-4-2-1",
+   "timeWasting": "Never",
+   "manager": {
+    "id": "my4c7jvtpr4d",
+    "name": "Eivo TURPINEN",
+    "nat": "KAR",
+    "born": "1895-06-21",
+    "style": "verticaltiki",
+    "ovr": 70
+   },
+   "squad": [
+    {
+     "name": "Yrjänä HIRVONEN",
+     "nat": "KAR",
+     "born": "1917-01-06",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 69,
+     "auto": true
+    },
+    {
+     "name": "Veeti KIVIMÄKI",
+     "nat": "KAR",
+     "born": "1915-06-02",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 70,
+     "auto": true
+    },
+    {
+     "name": "Nguyễn HOÀNG LONG",
+     "nat": "GAI",
+     "born": "1917-06-19",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 69,
+     "auto": true
+    },
+    {
+     "name": "Teemo VAINIO",
+     "nat": "KAR",
+     "born": "1905-05-07",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 71,
+     "auto": true
+    },
+    {
+     "name": "Sampo LEPPÄNEN",
+     "nat": "KAR",
+     "born": "1915-08-21",
+     "pos": [
+      "LWB"
+     ],
+     "ovr": 73,
+     "auto": true
+    },
+    {
+     "name": "Gurbhagat VAHANDI",
+     "nat": "ELV",
+     "born": "1918-06-18",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 70,
+     "auto": true
+    },
+    {
+     "name": "Jarno JUHOLA",
+     "nat": "KAR",
+     "born": "1917-09-18",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 70,
+     "auto": true
+    },
+    {
+     "name": "Joona TIKKANEN",
+     "nat": "KAR",
+     "born": "1915-01-29",
+     "pos": [
+      "RWB"
+     ],
+     "ovr": 66,
+     "auto": true
+    },
+    {
+     "name": "Tuomo AALTONEN",
+     "nat": "KAR",
+     "born": "1912-08-27",
+     "pos": [
+      "AM"
+     ],
+     "ovr": 71,
+     "auto": true
+    },
+    {
+     "name": "Atte LEINO",
+     "nat": "KAR",
+     "born": "1915-12-22",
+     "pos": [
+      "AM"
+     ],
+     "ovr": 69,
+     "auto": true
+    },
+    {
+     "name": "Iltay GUNAYDIN",
+     "nat": "SEL",
+     "born": "1914-06-23",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 68,
+     "auto": true
+    },
+    {
+     "name": "Vihtori ISOTALO",
+     "nat": "KAR",
+     "born": "1904-01-15",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 64,
+     "auto": true
+    },
+    {
+     "name": "Olli SIIMES",
+     "nat": "KAR",
+     "born": "1915-07-23",
+     "pos": [
+      "CB",
+      "LWB"
+     ],
+     "ovr": 67,
+     "auto": true
+    },
+    {
+     "name": "Kalervo LUOMA",
+     "nat": "KAR",
+     "born": "1907-02-06",
+     "pos": [
+      "CM",
+      "RWB"
+     ],
+     "ovr": 64,
+     "auto": true
+    },
+    {
+     "name": "Harranamuwa KURTA",
+     "nat": "VAR",
+     "born": "1907-03-25",
+     "pos": [
+      "AM"
+     ],
+     "ovr": 64,
+     "auto": true
+    },
+    {
+     "name": "Valde JANTUNEN",
+     "nat": "KAR",
+     "born": "1914-06-19",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 63,
+     "auto": true
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "KAR"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": []
  }
 ]
