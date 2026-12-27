@@ -2718,5 +2718,207 @@
    ]
   },
   "locks": []
+ },
+ {
+  "by": "zezelandnationstates-hash",
+  "at": "2026-12-27T12:24:12.166Z",
+  "approved": [],
+  "id": "e0e4e75c",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "VV Pietari",
+  "rec": {
+   "name": "VV Pietari",
+   "code": "VVP",
+   "home": "#1eab16",
+   "away": "#ffffff",
+   "stadium": "VV Park (3,000)",
+   "location": "Pietari",
+   "group": "Karjanian Kolmonen",
+   "formation": "4-3-3",
+   "timeWasting": "Never",
+   "manager": {
+    "id": "my5t5h1xuhmd",
+    "name": "Yrjö KUVULAINEN",
+    "nat": "KAR",
+    "born": "1882-06-29",
+    "style": "zonamista",
+    "ovr": null
+   },
+   "squad": [
+    {
+     "name": "Karri PAAVOLA",
+     "nat": "KAR",
+     "born": "1898-06-13",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 58,
+     "auto": true
+    },
+    {
+     "name": "Mattias KARJALAINEN",
+     "nat": "KAR",
+     "born": "1910-09-10",
+     "pos": [
+      "LB"
+     ],
+     "ovr": 63,
+     "auto": true
+    },
+    {
+     "name": "Viljo JÄRVENPÄÄ",
+     "nat": "KAR",
+     "born": "1915-06-09",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 63,
+     "auto": true
+    },
+    {
+     "name": "Aare NIEMINEN",
+     "nat": "KAR",
+     "born": "1916-05-16",
+     "pos": [
+      "CB"
+     ],
+     "ovr": 65,
+     "auto": true
+    },
+    {
+     "name": "Siimon KANGAS",
+     "nat": "KAR",
+     "born": "1918-01-28",
+     "pos": [
+      "RB"
+     ],
+     "ovr": 56,
+     "auto": true
+    },
+    {
+     "name": "Markku KOTKA",
+     "nat": "KAR",
+     "born": "1919-09-19",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 61,
+     "auto": true
+    },
+    "p7302",
+    {
+     "name": "Jami JOUTSEN",
+     "nat": "KAR",
+     "born": "1898-10-20",
+     "pos": [
+      "CM"
+     ],
+     "ovr": 62,
+     "auto": true
+    },
+    {
+     "name": "Tenho KOIVU",
+     "nat": "KAR",
+     "born": "1905-01-18",
+     "pos": [
+      "LW"
+     ],
+     "ovr": 64,
+     "auto": true
+    },
+    {
+     "name": "Théophile CÉRIN",
+     "nat": "ARV",
+     "born": "1911-06-11",
+     "pos": [
+      "ST"
+     ],
+     "ovr": 63,
+     "auto": true
+    },
+    {
+     "name": "Kaarle EROLA",
+     "nat": "KAR",
+     "born": "1899-06-16",
+     "pos": [
+      "RW",
+      "LW"
+     ],
+     "ovr": 63,
+     "auto": true
+    },
+    {
+     "name": "Toivo VUORELA",
+     "nat": "KAR",
+     "born": "1915-11-02",
+     "pos": [
+      "GK"
+     ],
+     "ovr": 56,
+     "auto": true
+    },
+    {
+     "name": "Jere ASIKALAINEN",
+     "nat": "KAR",
+     "born": "1905-12-18",
+     "pos": [
+      "CB",
+      "LB"
+     ],
+     "ovr": 61,
+     "auto": true
+    },
+    {
+     "name": "Mikko KESKILAINEN",
+     "nat": "KAR",
+     "born": "1907-10-16",
+     "pos": [
+      "CM",
+      "RB"
+     ],
+     "ovr": 51,
+     "auto": true
+    },
+    {
+     "name": "Toppi MÄNNERHEIM",
+     "nat": "KAR",
+     "born": "1904-03-23",
+     "pos": [
+      "CM",
+      "LW"
+     ],
+     "ovr": 55,
+     "auto": true
+    },
+    {
+     "name": "Uđđi SÁLÁJUOKSA",
+     "nat": "KAR",
+     "born": "1900-05-25",
+     "pos": [
+      "ST",
+      "RW"
+     ],
+     "ovr": 61,
+     "auto": true
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "KAR"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p7302"
+  ]
  }
 ]
