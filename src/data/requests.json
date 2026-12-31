@@ -2920,5 +2920,77 @@
   "locks": [
    "p:p7302"
   ]
+ },
+ {
+  "by": "redeguaicurus-stack",
+  "at": "2026-12-31T22:26:40.199Z",
+  "approved": [],
+  "id": "85f3e716",
+  "kind": "new",
+  "what": "teams",
+  "teamName": "Colina CF",
+  "rec": {
+   "name": "Colina CF",
+   "code": "CLN",
+   "home": "#00009b",
+   "away": "#ff0000",
+   "stadium": "Mauricio Municipal Stadium (12,000)",
+   "location": "Mauricio",
+   "group": "Marskapian Sekundliga",
+   "formation": "4-3-3",
+   "timeWasting": "Never",
+   "manager": {
+    "id": "myc4rt4fn2je",
+    "name": "Geraldini MOSSEKELI",
+    "nat": "MSK",
+    "born": "1888-08-12",
+    "style": "balanced",
+    "ovr": null
+   },
+   "squad": [
+    "p2078",
+    "p1863",
+    "p1869",
+    "p1873",
+    "p1787",
+    "p1844",
+    "p4692",
+    "p7899",
+    "p1886",
+    "p4096",
+    "p6954",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "what": "teams",
+   "nation": "MSK"
+  },
+  "needs": {
+   "@overseer": [
+    "auroruse"
+   ]
+  },
+  "locks": [
+   "p:p2078",
+   "p:p1863",
+   "p:p1869",
+   "p:p1873",
+   "p:p1787",
+   "p:p1844",
+   "p:p4692",
+   "p:p7899",
+   "p:p1886",
+   "p:p4096",
+   "p:p6954"
+  ]
  }
 ]
